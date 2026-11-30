@@ -1,7 +1,9 @@
 import { createPixelRig } from './pixel-rig.js';
-import {atlasTravel, eyeFrameAt, installEyePatches, createViewBlend} from './awareness.js';
+import {atlasOpticPose, eyeFrameAt, installEyePatches, createViewBlend} from './awareness.js';
 import {installCastFingers,installSeatedSupport} from './cinematic-rig.js';
 import registration from './cast-registration.json' with {type:'json'};
+import {mountHeadAttachment} from './worker-attachments.mjs';
+import {liftShoulderKeepingWrist} from './worker-groove.mjs';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const SIDES = ['left', 'right'];
@@ -48,19 +50,20 @@ function placeLink(node, a, b, from, to, thickness) {
   transform(node,m);
 }
 
-function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0) {
+function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0, bendReserve = 0, outwardAmount = 0, exactBranch = null) {
   const dx=wrist.x-shoulder.x, dy=wrist.y-shoulder.y;
   const d=Math.max(.0001,Math.hypot(dx,dy));
   // A fixed-view source cannot articulate perspective and depth. Long reaches
   // extend the links just enough to retain actual grip registration. Short
   // reaches foreshorten the longer bone and keep the joint inside both ends.
-  const stretch=Math.max(1,d/(upper+lower)*1.001);
+  const stretch=Math.max(1,d/(upper+lower)*(exactBranch===null?1.001+bendReserve:1));
   const a=Math.min(upper*stretch,lower*stretch+d*.97);
   const b=Math.min(lower*stretch,a+d*.97);
   const along=(a*a-b*b+d*d)/(2*d);
   // Turning the elbow through depth foreshortens its projected bend.
-  const swivel=Math.cos(Math.PI*inwardAmount);
-  const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1)*swivel;
+  const swivel=exactBranch===null?Math.cos(Math.PI*inwardAmount):exactBranch;
+  const branch=side==='right'?1-2*Math.max(0,Math.min(1,outwardAmount)):1;
+  const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1)*branch*swivel;
   return { x:shoulder.x+(along*dx-across*dy)/d, y:shoulder.y+(along*dy+across*dx)/d, stretch };
 }
 
@@ -98,12 +101,14 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   }
 
   const rearUpper=element(body,'g',{'data-cast-part':'rear-upper-arms'});
+  const steadyLap=character==='aureus'?element(body,'g'):null;
   const trunk=element(body,'g',{'data-cast-part':'seated-body'});
-  installSeatedSupport({character,trunk,defs,sprite,uid});
+  installSeatedSupport({character,trunk,lapParent:steadyLap??trunk,defs,sprite,uid});
   const face=element(trunk,'g',{'data-cast-part':character==='atlas'?'optic':'head'});
-  let updateFace;
+  let updateFace,headMatrix=new DOMMatrix();
   if (character==='nexus') {
-    const frontFace=element(face,'g');
+    const views=element(face,'g');
+    const frontFace=element(views,'g');
     const view=element(frontFace,'svg',{overflow:'hidden'});
     element(view,'use',{href:'#'+uid+'-sheet'});
     const eyes=element(frontFace,'svg',{overflow:'hidden','data-cast-part':'gaze',display:'none'});
@@ -118,13 +123,13 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       thinking:[[465,157,9,3],[544,157,9,3]]
     };
     for(const key of HEAD_VIEWS){
-      const layer=element(face,'g',{display:'none'});
+      const layer=element(views,'g',{display:'none'});
       sprite(layer,key);
       trackers[key]=installEyePatches({defs,parent:layer,id:uid+'-nexus-'+key+'-sockets',draw:p=>sprite(p,key),
         ellipses:sockets[key],travel:[2,1]});
       layers[key]=layer;
     }
-    const paintViews=createViewBlend({defs,parent:face,layers,id:uid+'-head-blend',
+    const paintViews=createViewBlend({defs,parent:views,layers,id:uid+'-head-blend',
       bounds:{x:400,y:0,width:210,height:310}});
     let currentKey, currentPatch;
     updateFace=pose=>{
@@ -155,7 +160,8 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
         }
         eyes.setAttribute('opacity',Math.min(depth,1));
       }
-      face.setAttribute('transform','rotate('+pose.tilt+' '+spec.neck.join(' ')+')');
+      headMatrix=new DOMMatrix().translate(0,pose.headBob*7).translate(...spec.neck).rotate(pose.tilt+pose.headBob*.7).translate(-spec.neck[0],-spec.neck[1]);
+      transform(face,headMatrix);
     };
   } else if (character==='atlas') {
     // The photographic white shell and black rim remain fixed. Only pixels
@@ -171,12 +177,17 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     element(carrier,'ellipse',{cx:572,cy:361,rx:56,ry:54,fill:metalFill,stroke:'#26221b','stroke-width':2});
     sprite(carrier,'optic');
     const shutter=element(recess,'path',{d:'M470 295H670V360Q572 371 470 360ZM470 425H670V369Q572 359 470 369Z',fill:'#393b3a'});
+    const drowsyLid=element(recess,'path',{d:'M470 295H670V347Q572 373 470 347Z',fill:'#393b3a',stroke:'#777977','stroke-width':1.4});
     updateFace=pose=>{
-      const {x,y}=atlasTravel(pose.viewWeights||{[pose.view]:1},pose.gazeX,pose.gazeY);
-      const scale=pose.expression==='surprised'?1.12:pose.expression==='delighted'||pose.expression==='happy'?1.05:pose.expression==='determined'||pose.expression==='focused'?.94:1;
+      // The shell has no separate head. Only the mounted lens and lids perform.
+      const {x,y,scale,lid}=atlasOpticPose({
+        weights:pose.viewWeights||{[pose.view]:1},gazeX:pose.gazeX,gazeY:pose.gazeY,
+        expression:pose.expression,headBob:pose.headBob,blink:pose.blink
+      });
       carrier.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+') translate(572 361) scale('+scale+') translate(-572 -361)');
       face.setAttribute('data-expression',pose.expression);
-      shutter.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
+      shutter.setAttribute('display',lid==='closed'?'inline':'none');
+      drowsyLid.setAttribute('display',lid==='drowsy'?'inline':'none');
     };
   } else {
     sprite(face,'head');
@@ -194,12 +205,18 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       // Keep the head rigid: remove the trunk's recline foreshortening at
       // the neck, then translate/tilt and allow only a subtle fixed-view yaw.
       const head=new DOMMatrix().translate(nx,ny).scale(1/(1-.026*recline),1/(1-.095*recline))
-        .rotate(pose.tilt).translate(yaw*2,pitch*5).skewX(yaw*2).translate(-nx,-ny);
-      transform(face,head);
+        .translate(0,4.7*pose.headBob).rotate(pose.tilt-.6*pose.headBob).translate(yaw*2,pitch*5).skewX(yaw*2).translate(-nx,-ny);
+      headMatrix=head;transform(face,head);
       dim.setAttribute('display',pose.blink||pose.expression==='sleepy'?'inline':'none');
     };
   }
 
+  const attachment=mountHeadAttachment(character==='atlas'?trunk:face,spec.scale);
+  const attachmentPoints={
+    nexus:{crown:{x:504,y:302-150/.54},mouth:{x:520,y:199}},
+    atlas:{crown:{x:571,y:362-113/.52},mouth:{x:571,y:454}},
+    aureus:{crown:{x:283,y:216-150/.81},mouth:{x:286,y:170}}
+  }[character];
   const behind=element(body,'g',{'data-cast-part':'arms-behind'});
   const front=element(armLayer,'g',{'data-cast':character,'data-cast-part':'arms-front','pointer-events':'none'});
   const tabletopClip=character==='atlas'?element(defs,'clipPath',{
@@ -282,7 +299,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
 
   function solveDecorativeContact(side,target) {
     const shoulder=world[side+'Shoulder'];
-    if(side!=='right'||!shoulder||![target?.x,target?.y,target?.angle].every(Number.isFinite))return undefined;
+    if(!SIDES.includes(side)||!shoulder||![target?.x,target?.y,target?.angle].every(Number.isFinite))return undefined;
     const wrist=project(handMatrix(side,target),spec[side][2]);
     const [upper,lower]=armLengths(side);
     const length=Math.hypot(wrist.x-shoulder.x,wrist.y-shoulder.y);
@@ -293,9 +310,11 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   let gazeFrame;
   const eyeCenter={nexus:[504,124],atlas:[571.5,361.5],aureus:[282,118]}[character];
   function setPose(next={}) {
+    const {torsoSway=0,writingElbowRoom=0,hatElbowOutward=0,...driverPose}=next;
     Object.assign(pose,next);
+    pose.headBob=Number.isFinite(next.headBob)?Math.max(0,Math.min(1,next.headBob)):0;
     pose.viewWeights=next.viewWeights||null;
-    driver.setPose(next);
+    driver.setPose(driverPose);
     const canonical=driver.getAnchors();
     const seat=canonical.seat;
     const pitch=Math.max(0,Math.min(1,pose.recline/18));
@@ -303,10 +322,15 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     const bodyFrame=new DOMMatrix().translate(seat.x,seat.y).scale(spec.scale).translate(-sx,-sy)
       .translate(hx,hy).rotate(pose.lean).translate(-hx,-hy)
       .translate(sx,sy).scale(1-.026*pitch,1-.095*pitch).translate(-sx,-sy);
+    const hinge=project(bodyFrame,spec.hinge);
+    const swayedBody=torsoSway?new DOMMatrix().translate(hinge.x,hinge.y)
+      .rotate(torsoSway).translate(-hinge.x,-hinge.y).multiply(bodyFrame):bodyFrame;
     // Atlas rides low at the desk, with arm arches retained above the shell.
-    const visibleBody=character==='atlas'?bodyFrame.translate(0,100):bodyFrame;
+    const visibleBody=character==='atlas'?swayedBody.translate(0,100):swayedBody;
+    if(steadyLap)transform(steadyLap,bodyFrame);
     transform(trunk,visibleBody);
     updateFace(pose);
+    attachment.update(visibleBody.multiply(headMatrix),attachmentPoints);
     gazeFrame=eyeFrameAt(visibleBody,...eyeCenter);
     world.seat=seat;world.sceneNeck=project(visibleBody,spec.neck);
     for (const side of SIDES) {
@@ -319,9 +343,10 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const inward=side==='left'?1:-1;
       const shoulderSource=character==='aureus'?[srcShoulder[0]+inward*15,srcShoulder[1]]:srcShoulder;
       // Keep Atlas arches 40 px higher relative to its lowered shell.
-      const shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource);
+      let shoulder=project(character==='atlas'?bodyFrame.translate(0,20):bodyFrame,shoulderSource);
+      const socket=torsoSway?project(character==='atlas'?swayedBody.translate(0,20):swayedBody,shoulderSource):shoulder;
       // An omitted decorative contact always restores the ordinary work driver.
-      const decorative=supportsDecorativeReach&&side==='right'&&next.rightContact;
+      const decorative=supportsDecorativeReach&&next[side+'Contact'];
       const grip=decorative||driver.getGripPose(side);
       const mode=pose[side+'Grip']??'open';
       const amount=mode==='open'?0:Math.min(1,Math.max(0,pose[side+'GripAmount']??1));
@@ -330,7 +355,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const handFrame=handMatrix(side,grip,restAngle);
       const wrist=project(handFrame,srcWrist);
       const approvalRoll=character==='aureus'&&side==='right'&&mode==='thumbs-up'?80*amount:0;
-      let visibleGrip=grip;
+      let visibleGrip={...grip,angle:grip.angle+restAngle};
       if(approvalRoll){
         // Roll the approving fist around the same wrist joint as the forearm.
         const [x,y]=srcWrist;
@@ -342,11 +367,20 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       // to bend outward while the palms stay registered to the desk.
       // Ease it away with the resting pose; all held-object reaches retain
       // the original calibrated links and exact grip coordinates.
-      const relaxedLength=character==='aureus'&&!decorative?1+.15*restWeight:1;
+      const requestedScale=next[side+'CelebrationLinkScale']??(mode==='pistol'?next[side+'PistolLinkScale']:null);
+      const celebrationScale=decorative&&Number.isFinite(requestedScale)?Math.min(1.15,Math.max(1,requestedScale)):null;
+      const relaxedLength=celebrationScale??(character==='aureus'&&!decorative?1+.15*restWeight:1);
       const requestedInward=next[side+'ElbowInward'];
-      const inwardAmount=character==='atlas'&&Number.isFinite(requestedInward)
+      const inwardAmount=(character==='atlas'||mode==='pistol')&&Number.isFinite(requestedInward)
         ?Math.max(0,Math.min(1,requestedInward)):0;
-      const elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount);
+  const swivel=Math.cos(Math.PI*inwardAmount);
+  const branch=side==='right'?1-2*Math.max(0,Math.min(1,outwardAmount)):1;
+  const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1)*branch*swivel;
+      const restDrop=character==='nexus'?Math.max(0,Math.min(8,next.shoulderRestDrop??0)):0;
+      const lift=(next[side+'ShoulderLift']??0)-restDrop+shoulder.y-socket.y;
+      const lifted=liftShoulderKeepingWrist(shoulder,elbow,wrist,lift,socket.x-shoulder.x);
+      shoulder=lifted.shoulder;elbow={...elbow,...lifted.elbow};
+      arm.group.setAttribute('data-shoulder-lift',lifted.lift.toFixed(4));
       visibleGrips[side]={...visibleGrip};
       placeLink(arm.upper,srcShoulder,srcElbow,shoulder,elbow,spec.scale);
       if(arm.tabletopUpper){
@@ -357,8 +391,12 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       placeLink(arm.fore,srcElbow,srcWrist,elbow,wrist,spec.scale);
       transform(arm.palm,handFrame);
       transform(arm.fingers,handFrame);
+      const alternateHand=mode==='pistol'?Math.max(0,Math.min(1,(amount-.25)/.5)):0;
+      arm.palm.setAttribute('opacity',1-alternateHand);
+      arm.fingers.setAttribute('opacity',1-alternateHand);
       const [gx,gy]=srcGrip;
-      const bend=(character==='aureus'?{sheet:.16,pen:.25,capsule:.22}:{sheet:.28,pen:.48,capsule:.38})[mode]??0;
+      const sonnyPen=character==='nexus'&&side==='right'&&mode==='pen';
+      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22,pistol:.32}:{sheet:.28,pen:.48,capsule:.38,pistol:.42})[mode]??0;
       // The opposed-digit salute is articulated at each knuckle; avoid
       // rotating its whole hand a second time around the contact origin.
       const knuckleTurn=mode==='thumbs-up'?0:amount*(side==='left'?-5:5);
@@ -378,6 +416,8 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   return {
     setPose,getGazeFrame:()=>({...gazeFrame}),getGripPose:side=>visibleGrips[side]?{...visibleGrips[side]}:undefined,getGripLayer:side=>arms[side]?.propLayer,
     solveDecorativeContact:supportsDecorativeReach?solveDecorativeContact:undefined,
+    getAttachments:()=>attachment.read(),
+    getDecorativeArmGeometry:side=>supportsDecorativeReach?{lengths:armLengths(side),shoulder:{...world[side+'Shoulder']}}:null,
     getAnchors:()=>({neck:{x:spec.neck[0],y:spec.neck[1]},...structuredClone(world)}),
     destroy(){driver.destroy();body.remove();front.remove();}
   };

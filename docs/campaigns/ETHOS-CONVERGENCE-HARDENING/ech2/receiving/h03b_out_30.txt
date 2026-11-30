@@ -1,0 +1,5 @@
+trials=30  trials with >1 SMTP submission=7
+  submissions=1 final_state=sent child_results=('DeskError', 'sent') x8
+  submissions=1 final_state=sent child_results=('PermissionError', 'sent') x15
+  submissions=2 final_state=sent child_results=('PermissionError', 'sent') x2
+  submissions=2 final_state=sent child_results=('sent', 'sent') x5

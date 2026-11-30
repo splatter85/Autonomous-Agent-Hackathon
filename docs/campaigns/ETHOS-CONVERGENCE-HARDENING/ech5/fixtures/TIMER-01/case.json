@@ -1,0 +1,21 @@
+{
+  "case_id": "TIMER-01",
+  "evidence_bundle": [
+    "desk/",
+    "owner-ledger.json",
+    "monitor.jsonl",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted",
+    "native"
+  ],
+  "notes": "Clock injection proves scripted decisions only.",
+  "steps": [
+    "signed start --duration-minutes N",
+    "A admitted and open at the deadline; B queued",
+    "observe to the drain cap (deadline + 30 min)",
+    "separate runs: idle at deadline; STOP before deadline"
+  ],
+  "summary": "Signed timed owner start; A active at the deadline with B waiting; idle and STOP variants."
+}

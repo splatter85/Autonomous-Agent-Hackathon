@@ -1,0 +1,32 @@
+source: f8202ec + new tests only
+test_a_late_send_outcome_never_settles_a_newer_reservation (test_receiving.ReplyTest.test_a_late_send_outcome_never_settles_a_newer_reservation) ... FAIL
+test_check_evidence_for_an_earlier_attempt_never_settles_a_retry (test_receiving.ReplyTest.test_check_evidence_for_an_earlier_attempt_never_settles_a_retry) ... FAIL
+
+======================================================================
+FAIL: test_a_late_send_outcome_never_settles_a_newer_reservation (test_receiving.ReplyTest.test_a_late_send_outcome_never_settles_a_newer_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 1008, in test_a_late_send_outcome_never_settles_a_newer_reservation
+    self.assertEqual(stored['state'], 'pending')   # the retry's own outcome is still unknown
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sent' != 'pending'
+- sent
++ pending
+
+
+======================================================================
+FAIL: test_check_evidence_for_an_earlier_attempt_never_settles_a_retry (test_receiving.ReplyTest.test_check_evidence_for_an_earlier_attempt_never_settles_a_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 1022, in test_check_evidence_for_an_earlier_attempt_never_settles_a_retry
+    self.assertEqual(stored['state'], 'pending')   # the retry's body was never seen at the destination
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sent' != 'pending'
+- sent
++ pending
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.563s
+
+FAILED (failures=2)

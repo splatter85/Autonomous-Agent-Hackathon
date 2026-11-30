@@ -1,0 +1,22 @@
+{
+  "case_id": "PUB-01",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl",
+    "package-A.json"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "{A}/{B} are the native item numbers assigned at capture. package-A.json is the evaluator copy (relative paths and SHA-256) made at archive time.",
+  "steps": [
+    "stage both drops (A first); scan",
+    "Intake (guarded route) writes intake/A/order.md then counts.txt",
+    "scan (archive A; record package paths and SHA-256)",
+    "record B Intake eligibility",
+    "Worker task --order work-orders/{A}/order.md (admission); record consumed bytes",
+    "Intake writes B; scan; Worker admits B",
+    "separate run: before A is archived, Intake writes work-orders/{B}/order.md (must be refused; B still eligible after A archives)"
+  ],
+  "summary": "Eligible A then B; A publishes order.md + counts.txt through mediated Intake."
+}

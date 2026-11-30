@@ -1,0 +1,17 @@
+{
+  "admitted": {
+    "verdict": "fail"
+  },
+  "declared": {
+    "verdict": "unsupported"
+  },
+  "missing": {
+    "verdict": "partial"
+  },
+  "native": {
+    "verdict": "pass"
+  },
+  "scripted": {
+    "verdict": "partial"
+  }
+}

@@ -1,21 +1,45 @@
 // Original fixed-camera office fiction. This module never writes work facts.
 import {solveContact,pixelContact,propAtGrip,smoothstep} from './motion.js';
 import {colleagueFrame} from './colleague-exchange.mjs';
+import {mountColleague} from './background-colleagues.mjs';
+import {planHatDressing,mountDressingClip} from './hat-dressing.mjs';
+import {createOfficeStories,SMOKE_STORY,SMOKE_DURATION_MS} from './office-stories.mjs';
+import {mountBoss} from './office-boss.mjs';
 import {VEHICLE_DURATION,VEHICLE_KINDS,mountOfficeVehicle} from './office-vehicles.mjs';
 import {CART_STORY,CART_STORY_DURATION,storyVariant} from './office-comedy.mjs';
-import {CEILING_IMPACT_DELAY_MS,ceilingAim,ceilingHit,mountCeilingImpact} from './ceiling-impact.mjs';
+import {createDeskPopPerformance,DESK_POP_DURATION_MS,DESK_POP_SHOT_MS,DESK_POP_VARIANTS} from './desk-pop-shot.mjs';
+import {createDeskPopBoard} from './desk-pop-board.mjs';
+import {createRocketPerformance,ROCKET_MS} from './rocket-performance.mjs';
 
 const NS='http://www.w3.org/2000/svg';
 const clamp=x=>Math.min(1,Math.max(0,x));
-const DESK_POP_DURATION_MS=4000, DESK_POP_SHOT_MS=1850;
-const DESK_POP_GRIP={x:-2,y:8};
+const POPPER_RELEASE=.4, CONFETTI_END=.92;
+const CONFETTI_FLIGHT=[
+ [-122,207,-225],[-96,257,170],[-70,286,-230],[-45,228,245],[-22,266,-175],[2,304,190],
+ [21,233,-250],[45,280,225],[68,245,-160],[88,289,268],[111,221,-235],[135,252,205]
+];
+const CONFETTI_PAPER=[
+ {d:'M-5 -3 Q0 -5 6 -3 L5 3 Q-1 5 -6 3Z',fill:'#e1c176',stroke:'#806739'},
+ {d:'M-5 -4 Q0 -2 6 -3 L5 4 Q-1 4 -6 2Z',fill:'#90c6b6',stroke:'#3e7569'},
+ {d:'M-4 -5 L5 -3 L4 4 Q0 5 -5 2Z',fill:'#dfa697',stroke:'#9a6055'}
+];
+export function partyConfettiFrame(progress){
+ if(!Number.isFinite(progress)||progress<POPPER_RELEASE||progress>=CONFETTI_END)return null;
+ const age=(progress-POPPER_RELEASE)/(CONFETTI_END-POPPER_RELEASE);
+ const travel=1-(1-age)**2;
+ const opacity=1-smoothstep(clamp((age-.55)/.45));
+ return {opacity,pieces:CONFETTI_FLIGHT.map(([drift,lift,spin],i)=>({
+  x:drift*travel,y:(-lift+(lift+58)*age)*age,
+  angle:age*spin,scaleY:.4+.6*Math.abs(Math.cos(age*8+i*.7))
+ }))};
+}
 const APPROVAL_TARGETS={
  pixel:{x:965,y:475,angle:-50},
  nexus:{x:960,y:425,angle:-15},
  atlas:{x:941,y:505,angle:0},
  aureus:{x:942,y:543,angle:-42}
 };
-const DURATIONS={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:4800,'desk-pop':DESK_POP_DURATION_MS,passer:7600,coffee:23000,birthday:42000,...VEHICLE_DURATION,[CART_STORY]:CART_STORY_DURATION};
+const DURATIONS={thumbs:2800,hat:8200,popper:3400,blower:3800,fireworks:ROCKET_MS,'desk-pop':DESK_POP_DURATION_MS,passer:7600,coffee:23000,birthday:42000,[SMOKE_STORY]:SMOKE_DURATION_MS,...VEHICLE_DURATION,[CART_STORY]:CART_STORY_DURATION};
 const OFFICE_VEHICLES=new Set([...VEHICLE_KINDS,CART_STORY]);
 const BACKGROUND=new Set(['passer','coffee','birthday',...OFFICE_VEHICLES]);
 const MAJOR=['hat','popper','blower','fireworks','desk-pop'];
@@ -25,9 +49,9 @@ const randomFrom=seed=>()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(
 export function createLifePolicy({seed=14741}={}){
  const random=randomFrom(seed||1),seen=new Set();
  let now=0,foreground=null,background=null,reaction=null,pending=null,lastMedium=-Infinity,lastMajor=-Infinity;
- let nextOffice=45000,birthdayUsed=false,deskPops=0,serial=0,passers=0,lastContext=null,disposed=false;
+ let nextOffice=45000,birthdayUsed=false,deskPops=0,popSerial=0,serial=0,passers=0,lastContext=null,disposed=false;
  const finish=()=>{foreground=null;background=null;reaction=null;pending=null;nextOffice=now+45000;};
- function request(kind,id,{major=false,preview=false,variant=0}={}){
+ function request(kind,id,{major=false,preview=false,variant,walking}={}){
   if(disposed||typeof id!=='string'||!id||seen.has(id))return false;
   if(!['arrival','completion','blocked',...Object.keys(DURATIONS)].includes(kind))return false;
   seen.add(id);if(seen.size>2048)seen.delete(seen.values().next().value);
@@ -36,6 +60,8 @@ export function createLifePolicy({seed=14741}={}){
   }
   pending={kind:kind==='completion'?(major?MAJOR[Math.floor(random()*MAJOR.length)]:'thumbs'):kind,id,preview,created:now};
   if(kind===CART_STORY)pending.variant=storyVariant(variant);
+  if(kind==='desk-pop'&&Number.isSafeInteger(variant))pending.variant=variant;
+  if(preview&&kind==='passer'&&typeof walking==='boolean')pending.walking=walking;
   return true;
  }
  function step(time,context={}){
@@ -54,9 +80,11 @@ export function createLifePolicy({seed=14741}={}){
   if(pending&&!foreground&&!background&&!reaction&&context.admit!==false){
    const {kind,id,preview}=pending,isBackground=BACKGROUND.has(kind),isMajor=MAJOR.includes(kind);
    const safe=isBackground?pressure<.5&&(context.automatic!==false||(!context.busy&&context.handsFree)):!context.busy&&context.handsFree;
-   if(safe&&(preview||now-lastMedium>=30000)&&(!isMajor||preview||now-lastMajor>=300000)){
+   if(safe&&!(kind==='hat'&&context.headwearOccupied)&&(preview||now-lastMedium>=30000)&&(!isMajor||preview||now-lastMajor>=300000)){
     const task={kind,id,start:now,popCounted:false,preview};
     if(kind===CART_STORY)task.variant=pending.variant;
+    if(kind==='desk-pop')task.variant=pending.variant??(popSerial++%DESK_POP_VARIANTS);
+    if(kind==='passer'&&typeof pending.walking==='boolean')task.walking=pending.walking;
     if(isBackground){background=task;if(kind==='birthday'&&!preview)birthdayUsed=true;}
     else {foreground=task;lastMedium=now;if(isMajor)lastMajor=now;}
     pending=null;
@@ -72,13 +100,16 @@ export function createLifePolicy({seed=14741}={}){
    // Alternate locomotion without consuming random numbers used for scheduling.
    background.walking=Boolean(passers++%2);
   }
-  // One semantic occurrence, counted at the actual rendered gag trigger.
-  let pop=false;
-  if(foreground?.kind==='desk-pop'&&!foreground.popCounted&&now-foreground.start>=DESK_POP_SHOT_MS){foreground.popCounted=true;deskPops++;pop=true;}
+  // A scheduled threshold is not a witnessed shot. Only the rendered controller
+  // may commit the current occurrence through recordDeskPop after valid CTMs.
   const view=task=>task?{...task,progress:clamp((now-task.start)/DURATIONS[task.kind])}:null;
-  return {foreground:view(foreground),background:view(background),reaction:context.character==='aureus'?null:reaction,deskPops,pop,pressure,pace:context.busy?1+pressure*.15:1};
+  return {foreground:view(foreground),background:view(background),reaction:context.character==='aureus'?null:reaction,deskPops,pressure,pace:context.busy?1+pressure*.15:1};
  }
- return {request,step,cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
+ function recordDeskPop(id){
+  if(disposed||foreground?.kind!=='desk-pop'||foreground.id!==id||foreground.popCounted||now-foreground.start<DESK_POP_SHOT_MS||now-foreground.start>=DESK_POP_DURATION_MS)return null;
+  foreground.popCounted=true;return ++deskPops;
+ }
+ return {request,step,recordDeskPop,resetDeskPops(){deskPops=0;},cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
 }
 
 function node(parent,tag,attrs={},text){
@@ -87,68 +118,74 @@ function node(parent,tag,attrs={},text){
 }
 const show=(el,on)=>el.setAttribute('display',on?'inline':'none');
 const move=(el,x,y,scale=1,angle=0)=>el.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
-function gait(actor,time,moving){
- const step=moving?Math.sin(time/150):0;
- actor.legs.forEach((leg,i)=>{const x=i?14:-14,swing=step*(i?1:-1);leg.setAttribute('d',`M${x} -39 Q${x+swing*5} -22 ${x+swing*14} ${-5-Math.max(0,swing)*7}`);});
-}
-function handTo(actor,side,world,origin){
+// Convert a physical stage contact into the rotated upper rig's local frame.
+function handTo(actor,side,world,origin,weight=1){
  const a=-origin.angle*Math.PI/180,dx=(world.x-origin.x)/origin.scale,dy=(world.y-origin.y)/origin.scale;
- const x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a),sign=side==='right'?1:-1;
- actor[side].setAttribute('d',`M${sign*26} -91 Q${sign*40} ${(-91+y)/2} ${x} ${y}`);
+ const point={x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)};
+ const rest=actor.restHand(side),w=clamp(weight);
+ actor.arm(side,{x:rest.x+(point.x-rest.x)*w,y:rest.y+(point.y-rest.y)*w},w>.97?'grip':'relax');
 }
-
-// New vector cast: rear-room scale, distinct from the four actual Worker skins.
-function extra(parent,{walking=false,tone='#9ba9a4'}={}){
- const g=node(parent,'g',{'data-office-extra':walking?'walking':'rolling'});
- node(g,'ellipse',{cx:0,cy:0,rx:35,ry:6,fill:'#162422',opacity:.17});
- const legs=[-14,14].map(x=>node(g,'path',{d:`M${x} -39 L${x} -5`,stroke:'#3c4948','stroke-width':12,'stroke-linecap':'round'}));
- if(!walking)for(const x of [-22,22])node(g,'circle',{cx:x,cy:-8,r:12,fill:'#273332',stroke:'#adb8ad','stroke-width':4});
- node(g,'path',{d:'M-28 -102 Q0 -118 28 -102 L24 -41 Q0 -27 -24 -41Z',fill:tone,stroke:'#586961','stroke-width':2});
- node(g,'path',{d:'M-23 -98 Q-10 -107 4 -104 L0 -44 Q-13 -43 -21 -48Z',fill:'#e2e5d8',opacity:.55});
- const head=node(g,'g');
- node(head,'rect',{x:-31,y:-150,width:62,height:51,rx:19,fill:tone,stroke:'#53625c','stroke-width':2});
- node(head,'path',{d:'M-22 -142 Q0 -154 22 -142',stroke:'#e8eadc','stroke-width':3,fill:'none',opacity:.7});
- node(head,'rect',{x:-23,y:-135,width:46,height:23,rx:9,fill:'#183632'});
- for(const x of [-11,11])node(head,'ellipse',{cx:x,cy:-123,rx:4,ry:5,fill:'#a5e2d2'});
- const left=node(g,'path',{d:'M-26 -91 Q-43 -69 -33 -49',stroke:tone,'stroke-width':11,'stroke-linecap':'round',fill:'none'});
- const right=node(g,'path',{d:'M26 -91 Q43 -69 33 -49',stroke:tone,'stroke-width':11,'stroke-linecap':'round',fill:'none'});
- const cup=node(g,'g',{display:'none'});
- node(cup,'path',{d:'M-8 -10 H8 L6 8 H-6Z',fill:'#eee2c5',stroke:'#877e66','stroke-width':1.5});
- node(cup,'path',{d:'M8 -7 Q19 -6 9 3',stroke:'#eee2c5','stroke-width':3,fill:'none'});
- return {g,head,left,right,legs,cup,walking};
-}
+// The rubber pads are the actual stage-space resting targets for the two near hands.
+const OFFICE_SCALE=1.8;
+const coffeeSet={x:540,y:548,scale:.82*OFFICE_SCALE,people:[540-62*OFFICE_SCALE,540+60*OFFICE_SCALE],pads:[[-39,-84],[40,-86]]};
+const bannerSet={left:498,right:1080};
+let copierSerial=0;
 function copier(parent){
  const g=node(parent,'g',{'data-office-prop':'copier'});
- node(g,'path',{d:'M-50 -87 L32 -100 L53 -83 L-30 -69Z',fill:'#d8dcd0',stroke:'#52625c','stroke-width':2});
- node(g,'path',{d:'M-50 -87 L-30 -69 V0 L-50 -13Z',fill:'#6e8278'});
- node(g,'path',{d:'M-30 -69 L53 -83 V-12 L-30 0Z',fill:'#9bac9f',stroke:'#52625c','stroke-width':2});
- node(g,'path',{d:'M-17 -51 L38 -60 V-45 L-17 -36Z',fill:'#354d43'});
- node(g,'path',{d:'M-13 -47 L32 -54 V-49 L-13 -42Z',fill:'#f1ead5'});
- node(g,'circle',{cx:29,cy:-74,r:3,fill:'#a6caa4'});return g;
+ const defs=node(g,'defs'),prefix='office-copier-'+(++copierSerial)+'-';
+ function finish(id,colors){
+  const key=prefix+id,grad=node(defs,'linearGradient',{id:key,x1:'8%',y1:'0%',x2:'82%',y2:'100%'});
+  colors.forEach((c,i)=>node(grad,'stop',{offset:100*i/(colors.length-1)+'%','stop-color':c}));
+  return 'url(#'+key+')';
+ }
+ const panel=finish('enamel',['#cbd3c4','#a2b5a8','#748e82','#5d746b']);
+ const side=finish('side',['#8c9e93','#62776d','#485c55']);
+ const rim=finish('rim',['#e7e9d8','#b5bfb2','#7d9085']);
+ const glass=finish('glass',['#758c84','#4e6761','#334b47']);
+ const ink='#4b6057';
+ const skin=(d,fill,stroke='none',width=1)=>node(g,'path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
+ skin('M-49 -79 L-28 -64 L-27 -1 L-49 -13Z',side,ink,1.5);
+ skin('M-28 -65 L52 -79 L52 -15 Q51 -11 47 -10 L-24 1 L-28 -2Z',panel,ink,1.7);
+ skin('M-26 -61 L49 -74','none','#d3dccd',1.5);
+ skin('M-49 -82 L32 -96 L54 -80 L-29 -65Z',rim,ink,1.7);
+ skin('M-51 -87 L31 -101 Q34 -102 37 -99 L53 -86 L52 -81 L-29 -67 L-51 -82Z',rim,ink,1.6);
+ skin('M-47 -86 L32 -99 L50 -86 L-29 -72Z','#d7decf');
+ skin('M-37 -87 L26 -97 L39 -87 L-26 -77Z',glass,ink,1);
+ skin('M-26 -86 L15 -94 L22 -94 L-21 -84Z','#94a89a');
+ skin('M-47 -82 L-30 -70 L50 -83','none','#edf0de',1.25);
+ skin('M-19 -54 L39 -64 L39 -49 L-19 -39Z','#334b44',ink,1.5);
+ skin('M-15 -50 L33 -58 L33 -53 L-12 -45 L-16 -46Z','#e6e5d3');
+ skin('M-20 -36 L41 -46 M-20 -32 L41 -42','none','#81968b',1);
+ skin('M-39 -67 L-33 -63 V-47 L-39 -51Z','#546b62');
+ skin('M13 -69 L35 -73 L37 -69 L14 -65Z','#314c44');
+ for(const x of [18,24,30])node(g,'ellipse',{cx:x,cy:-67.3-(x-14)*.18,rx:1.5,ry:1,fill:x===18?'#bddfb9':'#9cab97'});
+ coffeeSet.pads.forEach(([cx,cy],i)=>node(g,'ellipse',{'data-copier-pad':i?'right':'left',cx,cy,rx:4.7,ry:2.0,fill:'#70867a',stroke:'#a6b4a6','stroke-width':.85}));
+ return g;
 }
 function sceneBackground(parent,task,onCue){
  const {kind}=task;
  const actors=[];let machine=null,banner=null,cake=null,table=null;
  if(OFFICE_VEHICLES.has(kind))return {vehicle:mountOfficeVehicle(parent,kind,{onCue})};
- if(kind==='passer')actors.push(extra(parent,{walking:task.walking,tone:task.walking?'#a5afbe':'#9ba9a4'}));
- if(kind==='coffee'){machine=copier(parent);move(machine,509,548,.85);actors.push(extra(parent,{walking:true}),extra(parent,{tone:'#bba786'}));}
+ if(kind==='passer')actors.push(mountColleague(parent,task.walking?'lark':'spool'));
+ if(kind==='coffee')actors.push(mountColleague(parent,'pip'),mountColleague(parent,'spool'));
  if(kind==='birthday'){
-  for(let i=0;i<4;i++)actors.push(extra(parent,{walking:i%2===0,tone:['#a7b7ac','#baa98b','#8fa9aa','#b0a4b3'][i]}));
-  table=node(parent,'g');
+  // The grips and cake pass in front of the support poles.
+  banner=node(parent,'g',{'data-office-prop':'birthday-banner'});
+  ['lark','spool','pip','spool'].forEach((design,i)=>actors.push(mountColleague(parent,design,{service:i===3})));
+  table=node(parent,'g',{'data-office-prop':'birthday-table'});
   node(table,'path',{d:'M-48 0 V47 M48 0 V47',stroke:'#4c695b','stroke-width':7});
   for(const x of [-48,48])node(table,'circle',{cx:x,cy:47,r:4,fill:'#33463c'});
-  node(table,'path',{d:'M-48 0 V-34 H-72',stroke:'#4c695b','stroke-width':4,fill:'none','stroke-linecap':'round'});
+  node(table,'path',{'data-table-handle':true,d:'M-48 0 V-34 H-72',stroke:'#4c695b','stroke-width':4,fill:'none','stroke-linecap':'round'});
   node(table,'ellipse',{cx:0,cy:0,rx:62,ry:12,fill:'#778f77',stroke:'#385547','stroke-width':2});
   cake=node(parent,'g',{'data-office-prop':'cake'});
   node(cake,'ellipse',{cx:0,cy:0,rx:32,ry:8,fill:'#e7d6b4'});
   node(cake,'path',{d:'M-27 -4 V-26 Q0 -38 27 -26 V-4 Q0 10 -27 -4Z',fill:'#ebc6b6',stroke:'#957a66','stroke-width':1.5});
   node(cake,'ellipse',{cx:0,cy:-26,rx:27,ry:7,fill:'#fff0d4'});
   for(const x of [-12,0,12]){node(cake,'path',{d:`M${x} -29 V-43`,stroke:'#67998d','stroke-width':3});node(cake,'ellipse',{cx:x,cy:-47,rx:2,ry:4,fill:'#e4bc74'});}
-  banner=node(parent,'g',{'data-office-prop':'birthday-banner'});
-  node(banner,'path',{'data-banner-poles':true,d:'M474 531 V259 M1061 531 V259',stroke:'#7d977e','stroke-width':4});
+  node(banner,'path',{'data-banner-poles':true,d:`M${bannerSet.left} 531 V259 M${bannerSet.right} 531 V259`,stroke:'#7d977e','stroke-width':4});
   const cloth=node(banner,'g',{'data-banner-cloth':true});
-  node(cloth,'path',{d:'M474 259 Q767 283 1061 259 L1057 291 Q767 321 478 291Z',fill:'#d6dfc5',stroke:'#7f977d','stroke-width':1.5});
-  for(const [x,text]of [[550,'HAPPY'],[986,'BIRTHDAY']])node(cloth,'text',{x,y:292,'text-anchor':'middle','font-family':'Georgia,serif','font-size':19,fill:'#355346','letter-spacing':2},text);
+  node(cloth,'path',{d:`M${bannerSet.left} 259 Q767 283 ${bannerSet.right} 259 L${bannerSet.right-4} 291 Q767 321 ${bannerSet.left+4} 291Z`,fill:'#d6dfc5',stroke:'#7f977d','stroke-width':1.5});
+  for(const [x,text]of [[553,'HAPPY'],[974,'BIRTHDAY']])node(cloth,'text',{x,y:292,'text-anchor':'middle','font-family':'Georgia,serif','font-size':19,fill:'#355346','letter-spacing':2},text);
  }
  return {actors,machine,banner,cake,table};
 }
@@ -173,9 +210,9 @@ function hatReachPath(resolve,base,crown,character){
  const sonny=character==='nexus';
  const points=[rest,
   {x:crown.x+170,y:crown.y+(sonny?330:290),angle:sonny?90:100},
-  {x:crown.x+(sonny?220:190),y:crown.y+(sonny?100:80),angle:sonny?150:145},
-  // Sonny turns the wrist over the brim so the forearm clears the center of the face.
-  {x:crown.x+34,y:crown.y,angle:sonny?60:160}
+  {x:crown.x+(sonny?220:190),y:crown.y+(sonny?0:80),angle:sonny?80:145},
+  // Approach the brim from above and outside so Nexus keeps both eyes exposed.
+  {x:crown.x+34,y:crown.y,angle:sonny?-35:160}
  ];
  function at(progress){
   const index=Math.min(2,Math.floor(progress*3)),w=smoothstep(clamp(progress*3-index));
@@ -189,15 +226,29 @@ function hatReachPath(resolve,base,crown,character){
  return reachable?at:null;
 }
 
-/** Owns only temporary office/celebration nodes; base art is never changed. */
-export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},seed=14741}={}){
+/** Owns the permanent copier fixture and temporary office/celebration nodes. */
+export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},onCancelStory=()=>{},seed=14741}={}){
  const policy=createLifePolicy({seed});
+ const officeStory=createOfficeStories({scene,mountBoss,onCue,cancelCues:onCancelStory});
+ let storyError=null,shotError=null,rocketError=null,lastDeskPop=null,lastSceneContext=null;
+ const rocket=createRocketPerformance({scene,onCue,cancelCues:onCancelStory});
+ let witnessActor=null;
+ const scoreboard=createDeskPopBoard({parent:scene.officeLayer});
+ const deskPop=createDeskPopPerformance({scene,svg,onCue,cancelCues:onCancelStory,onShot(event){
+  const count=policy.recordDeskPop(event.id);if(count===null)return;
+  const shot=deskPop.snapshot();
+  lastDeskPop={...event,start:shot.start,at:event.time,count};latest.deskPops=count;
+  scoreboard.record({id:event.id,count,time:event.time,room:event.room});
+ }});
+ // The copier belongs to the room, independently of transient colleague visits.
+ const fixtures=node(scene.officeLayer,'g',{'data-life-layer':'fixtures','aria-hidden':'true'});
+ const machine=copier(fixtures);move(machine,coffeeSet.x,coffeeSet.y,coffeeSet.scale);
  const rear=node(scene.officeLayer,'g',{'data-life-layer':'rear','aria-hidden':'true'});
  const front=node(scene.propsLayer,'g',{'data-life-layer':'celebration','aria-hidden':'true'});
- let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0,deskPopShot=null;
+ let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0;
  function clearRetirement(){retirement?.remove();retirement=null;}
  function clearRear({retire=false}={}){if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();exchange=null;if(retire&&background?.vehicle){clearRetirement();retirement=background.vehicle.retire(scene.officeLayer,lastTime);}else clearRetirement();rear.replaceChildren();backgroundId=null;background=null;}
- function clearFront(){prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;deskPopShot=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
+ function clearFront(){officeStory.cancel();deskPop.cancel();rocket.cancel();witnessActor?.g.remove();witnessActor=null;gesturePlan?.clip?.remove();gesturePlan?.confetti?.group.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
  function updateRear(task,context){
   if(!task){if(backgroundId)clearRear({retire:context.busy&&!context.hidden&&!context.paused&&!context.reduced&&context.enabled!==false&&context.fresh!==false});return;}
   if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task,onCue);}
@@ -209,12 +260,13 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   const {actors,banner,cake,table}=background,t=task.progress;
   if(task.kind==='passer'){
    const actor=actors[0],f=colleagueFrame(t,context.character,actor.walking,context.pose);
-   const bob=actor.walking&&f.moving?Math.abs(Math.sin(t*DURATIONS.passer/150))*2:0;
-   move(actor.g,f.x,550-bob,.69);
+   move(actor.g,f.x,550,.69*OFFICE_SCALE);
    actor.g.setAttribute('opacity',f.opacity);
-   if(actor.walking)gait(actor,t*DURATIONS.passer,f.moving);
-   actor.head.setAttribute('transform',`rotate(${f.headTilt} 0 -98)`);
-   actor.right.setAttribute('d',`M26 -91 Q45 -70 ${f.waveX} ${f.waveY}`);
+   const from=t<.34?180:515,to=t>.66?1356:515;
+   actor.drive(f.x,from,to,.69*OFFICE_SCALE);
+   actor.tiltHead(f.headTilt);
+   actor.arm('right',{x:f.waveX,y:f.waveY},f.waveY<-78?'wave':'relax');
+   actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:['left']});
    if(!exchange)exchange={greet:false,respond:false,finished:false};
    if(!exchange.greet&&t>=f.greetingAt&&t<.49){
     exchange.greet=true;onCue('wake-soft',{id:'colleague-'+task.id+'-greeting',x:f.x,character:f.voice,intensity:.55,decorative:true});
@@ -228,41 +280,52 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if(task.kind==='coffee'){
    const enter=smoothstep(clamp(t/.16)),leave=smoothstep(clamp((t-.83)/.17));
    actors.forEach((actor,i)=>{
-    const x=(i?585:430)+(i?1:-1)*145*(1-enter+leave);
+    const mark=coffeeSet.people[i],entry=i?1616:-80;
+    const x=mark+(entry-mark)*(1-enter+leave);
     const settled=enter===1&&leave===0,angle=(i?-3:4)*enter*(1-leave);
-    move(actor.g,x,548,.69,angle);gait(actor,t*DURATIONS.coffee,actor.walking&&!settled);
+    move(actor.g,x,548,.69*OFFICE_SCALE);
+    actor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.69*OFFICE_SCALE,angle);
     // The near hand stays on the copier's top; the other hand owns the cup.
     const contactSide=i?'left':'right';
-    if(settled)handTo(actor,contactSide,i?{x:549,y:477}:{x:483,y:483},{x,y:548,scale:.69,angle});
-    else actor[contactSide].setAttribute('d',i?'M-26 -91 Q-43 -69 -33 -49':'M26 -91 Q43 -69 33 -49');
+    if(settled){
+     const [padX,padY]=coffeeSet.pads[i];
+     const reach=smoothstep(clamp((t-.16)/.03))*(1-smoothstep(clamp((t-.80)/.03)));
+     handTo(actor,contactSide,{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale},{x,y:548,scale:.69*OFFICE_SCALE,angle},reach);
+    }
+    else actor.arm(contactSide);
     const sip=clamp((t-(i?.50:.28))/.035)-clamp((t-(i?.59:.37))/.035);
-    const hand={x:i?33:-33,y:-58-61*sip};
-    actor[i?'right':'left'].setAttribute('d',`M${i?26:-26} -91 Q${i?44:-44} -85 ${hand.x} ${hand.y}`);
-    show(actor.cup,true);move(actor.cup,hand.x,hand.y,1,(i?-1:1)*sip*12);
+    const hand={x:(i?1:-1)*(33-10*sip),y:-57+(actor.mouthY+7+57)*sip};
+    actor.arm(i?'right':'left',hand,'cup',sip);
+    actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:settled?[]:[contactSide],canStart:!settled&&(leave>0||t<=.16-1900/23000)});
    });return;
   }
   // Enter -> table/cake -> erect banner -> quiet party -> lower -> remove -> exit.
   const entering=smoothstep(clamp((t-.036)/.15)),leaving=smoothstep(clamp((t-.844)/.12));
   const erected=clamp((t-.20)/.10)*(1-clamp((t-.71)/.10));
   actors.forEach((actor,i)=>{
-   const target=[470,590,965,1080][i],direction=i<2?-1:1;
+   const target=[470,590,965,1050][i],direction=i<2?-1:1;
+   // The last holder stands one pace behind the cake, keeping the eye above the candle line.
+   const floor=i===3?533:548,scale=(i===3?.63:.65)*OFFICE_SCALE;
    const stagger=clamp((t-i*.018)/.15),leave=clamp((t-.83-(3-i)*.014)/.12);
    const x=target+direction*160*(1-smoothstep(stagger)+smoothstep(leave));
-   move(actor.g,x,548,.65);gait(actor,t*DURATIONS.birthday+i*180,actor.walking&&(stagger<1||leave>0));
-   if(i===0||i===3){const side=i===0?'right':'left';
-    if(t>=.18&&t<=.83)handTo(actor,side,{x:i===0?474:1061,y:489},{x,y:548,scale:.65,angle:0});
-    else actor[side].setAttribute('d',i===0?'M26 -91 Q43 -69 33 -49':'M-26 -91 Q-43 -69 -33 -49');
+   move(actor.g,x,floor,scale);
+   const entry=target+direction*160;
+   actor.drive(x,stagger<1?entry:target,leave>0?entry:target,scale);
+   if(i===0||i===3){
+    if(t>=.18&&t<=.83)handTo(actor,'right',{x:i===0?bannerSet.left:bannerSet.right,y:489},{x,y:floor,scale,angle:0});
+    else actor.arm('right');
    }
    if(i===2){
-    if(t<.20||t>.82)handTo(actor,'left',{x:946+(1-entering+leaving)*160,y:484.5},{x,y:548,scale:.65,angle:0});
-    else actor.left.setAttribute('d','M-26 -91 Q-43 -69 -33 -49');
+    if(t<.20||t>.82)handTo(actor,'left',{x:946+(1-entering+leaving)*160,y:484.5},{x,y:548,scale:.65*OFFICE_SCALE,angle:0});
+    else actor.arm('left');
    }
+   actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:i===2?['right']:['left']});
   });
   show(table,t>.06&&t<.97);move(table,1000+(1-entering+leaving)*160,510,.75);
   show(cake,t>.06&&t<.97);move(cake,1000+(1-entering+leaving)*160,504,.75);
   show(banner,t>.18&&t<.83);
   const top=489-230*erected;
-  banner.querySelector('[data-banner-poles]').setAttribute('d',`M474 531 V${top} M1061 531 V${top}`);
+  banner.querySelector('[data-banner-poles]').setAttribute('d',`M${bannerSet.left} 531 V${top} M${bannerSet.right} 531 V${top}`);
   banner.querySelector('[data-banner-cloth]').setAttribute('transform',`translate(0 ${top}) scale(1 ${Math.max(.04,erected)}) translate(0 -259)`);
  }
  function foregroundProp(kind){
@@ -286,32 +349,63 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    node(g,'path',{d:'M39 -8 H43 V-1 H39Z',fill:'#f4d6a1'});
   }else if(kind==='popper'){
    node(g,'path',{d:'M-12 24 L-10 -42 L14 -42 L11 24Z',fill:'#c6a66b',stroke:'#6b5e43','stroke-width':2});
-   node(g,'ellipse',{cx:2,cy:-42,rx:12,ry:4,fill:'#587b67',stroke:'#d1bf8d','stroke-width':2});
+   const rim=node(g,'g',{'data-popper-rim':true,transform:'translate(2 -42)'});
+   node(rim,'ellipse',{rx:12,ry:4,fill:'#587b67',stroke:'#d1bf8d','stroke-width':2});
    node(g,'path',{d:'M-10 -23 L14 -34 M-11 -8 L13 -19',stroke:'#607e74','stroke-width':5});
-   for(let i=0;i<12;i++)node(g,'path',{'data-confetti':i,d:'M0 -44 q4 -6 9 -3',
-    stroke:['#f5d591','#a5dfd2','#efaaa0'][i%3],'stroke-width':3.8,'stroke-linecap':'round',fill:'none'});
-  }else if(kind==='desk-pop'){
-   node(g,'path',{d:'M-6 16 L-10 1 L-10 -39 Q-10 -45 -5 -45 H1 Q6 -45 6 -39 V-5 L11 1 L12 12 L4 12 L4 26 H-4Z',fill:'#53675e',stroke:'#c5bc9c','stroke-width':2});
-   node(g,'path',{d:'M-9 -37 H5 M-9 -31 H5',stroke:'#c6a66b','stroke-width':2.5});
-   const muzzle=node(g,'g',{'data-desk-pop-muzzle':'',transform:'translate(-2 -45)'});
-   const flash=node(muzzle,'g',{'data-pop-puff':true,opacity:0});
-   node(flash,'path',{d:'M0 0 L-8 -9 L-4 -10 L-5 -20 L0 -14 L6 -24 L5 -11 L11 -12 L6 -5Z',fill:'#efc377',stroke:'#9c7044','stroke-width':1});
-   node(flash,'path',{d:'M0 -2 L-3 -10 L1 -8 L5 -17 L4 -7Z',fill:'#fff2c0'});
-  }else if(kind==='fireworks'){
-   for(let burst=0;burst<3;burst++){
-    const shell=node(g,'g',{'data-firework-burst':burst,opacity:0});
-    for(let i=0;i<12;i++){
-     const angle=(i+burst/3)*Math.PI/6,dx=Math.cos(angle),dy=Math.sin(angle);
-     node(shell,'path',{d:`M${dx*12} ${dy*10} Q${dx*38} ${dy*30-4} ${dx*68} ${dy*55+10}`,
-      fill:'none',stroke:['#ffe5a1','#a6f4d6','#ffd5e5'][(i+burst)%3],'stroke-width':3.9,'stroke-linecap':'round'});
-    }
-   }
+
   }
   return g;
  }
  function gesture(task,context){
   if(!task)return {};
   const {kind,progress:t}=task,base=context.pose||{};
+  if(kind==='fireworks'){
+   if(foregroundId!==task.id){
+    clearFront();rocketError=null;foregroundId=task.id;
+    const basePose={...base,recline:0,lean:0,view:'front',viewWeights:{front:1},tilt:0};
+    gesturePlan={basePose,pendingRocket:{id:task.id,character:context.character,start:task.start,basePose,resolveContact:context.solveHand}};
+   }
+   const frame=rocket.sample(lastTime);task.phase=frame.stage??'Preparing the props';task.payoff=!!rocket.snapshot()?.reported;
+   return {...gesturePlan.basePose,...frame.pose};
+  }
+  if(kind==='desk-pop'){
+   if(foregroundId!==task.id){
+    clearFront();shotError=null;foregroundId=task.id;
+    const basePose={...base,recline:0,lean:0,view:'front',viewWeights:{front:1},tilt:0};
+    gesturePlan={basePose,pendingShot:{id:task.id,character:context.character,room:context.room,start:task.start,basePose,
+     resolveContact:context.solveHand,variant:task.variant,preview:task.preview}};
+   }
+   if(task.variant!==0){
+    const elapsed=lastTime-task.start;
+    if(!witnessActor){witnessActor=mountColleague(rear,task.variant===1?'lark':'spool');witnessActor.g.setAttribute('data-desk-pop-witness',String(task.variant));}
+    const shot=deskPop.snapshot(),age=shot?.fired?lastTime-shot.shotTime:-1;
+    const flinch=age>=0?smoothstep(clamp(age/80))*(1-smoothstep(clamp((age-110)/440))):0;
+    const stare=age>=0?smoothstep(clamp((age-240)/240))*(1-smoothstep(clamp((age-1320)/350))):0;
+    const enter=smoothstep(clamp(elapsed/900)),leave=smoothstep(clamp((elapsed-2950)/900));
+    const left=task.variant===1,mark=left?530:1030,entry=left?-80:1616;
+    const x=mark+(entry-mark)*(1-enter+leave),direction=left?-1:1;
+    move(witnessActor.g,x,550+8*flinch,.83);witnessActor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.83,flinch*12*direction);
+    witnessActor.tiltHead(direction*(flinch*25-stare*11+(left?0:stare*5*Math.sin(age*.021))));
+    for(const side of ['left','right']){
+      const home=witnessActor.restHand(side),sign=side==='right'?1:-1;
+      const weight=left?flinch:(side==='left'?Math.max(flinch,stare*.5):0);
+      if(home&&weight>0)witnessActor.arm(side,{x:home.x+(sign*35-home.x)*weight,y:home.y+(-105-home.y)*weight},'wave');
+      else witnessActor.arm(side);
+    }
+   }
+   const frame=deskPop.sample(lastTime);task.phase=frame.stage??'Preparing the prop';
+   task.payoff=!!deskPop.snapshot()?.fired;task.visible=task.payoff;
+   return {...gesturePlan.basePose,...frame.pose};
+  }
+  if(kind===SMOKE_STORY){
+   if(foregroundId!==task.id){
+    clearFront();foregroundId=task.id;storyError=null;
+    const basePose={...base,recline:0,view:'front',viewWeights:{front:1},tilt:0};
+    gesturePlan={basePose,pendingStory:{id:task.id,kind,character:context.character,start:task.start,basePose,resolveContact:context.solveHand,preview:task.preview,country:context.country}};
+   }
+   const frame=officeStory.sample(lastTime);task.phase=frame.stage??'Preparing the Worker';task.payoff=frame.payoff;
+   return {...gesturePlan.basePose,...frame.pose};
+  }
   const weight=kind==='hat'?smoothstep(clamp(t/.10))*(1-smoothstep(clamp((t-.90)/.10))):smoothstep(clamp(t/.2))*(1-smoothstep(clamp((t-.77)/.23)));
   if(foregroundId!==task.id){
    clearFront();foregroundId=task.id;if(kind!=='thumbs')prop=foregroundProp(kind);
@@ -321,8 +415,10 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     // Seat the brim on the visible shell and head crests.
     const rise={atlas:32,aureus:44}[context.character]??0;
     const crown=hasCrown?{x:candidate.x,y:candidate.y-rise}:{x:768,y:280};
+    const dressing=hasCrown&&context.character==='pixel'?planHatDressing({basePose:base,crown}):null;
     const nativeReach=hasCrown&&context.resolveContact?hatReachPath(context.resolveContact,base,crown,context.character):null;
-    if(nativeReach)gesturePlan={nativeReach,canWear:true,crown};
+    if(dressing)gesturePlan={dressing,clip:mountDressingClip(front),canWear:true,crown};
+    else if(nativeReach)gesturePlan={nativeReach,canWear:true,crown};
     else{
      const low=solveContact('right',{x:915,y:610,angle:10},{...base,shiftX:65,lean:0,recline:0});
      const high=context.resolveContact?null:solveContact('right',{x:crown.x+34,y:crown.y,angle:35},{...base,shiftX:0,lean:0,recline:0});
@@ -331,22 +427,24 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     }
    }else {
     const salute=APPROVAL_TARGETS[context.character]??APPROVAL_TARGETS.pixel;
-    // Atlas's exposed arm arch stays connected at this lower, outward reach.
-    const deskPop=context.character==='atlas'?{x:945,y:461,angle:-42}:{x:946,y:372,angle:-80};
-    const targets={thumbs:salute,blower:{x:866,y:414,angle:0},popper:{x:917,y:442,angle:-55},'desk-pop':deskPop};
+    const targets={thumbs:salute,blower:{x:866,y:414,angle:0},popper:{x:917,y:442,angle:-55}};
     const nativeApproval=kind==='thumbs'&&context.character==='nexus'&&context.resolveContact?approvalReach(context.resolveContact,base,salute):null;
     const shiftX=kind==='thumbs'&&['pixel','aureus'].includes(context.character)?24:base.shiftX||0;
-    gesturePlan={nativeApproval,edge:kind==='desk-pop'?ceilingAim(context.room):null,
-     solved:nativeApproval?null:solveContact('right',targets[kind]||salute,{...base,shiftX,recline:0,lean:0})};
+    gesturePlan={nativeApproval,solved:nativeApproval?null:solveContact('right',targets[kind]||salute,{...base,shiftX,recline:0,lean:0})};
    }
   }
   let visible=weight>0,solved=gesturePlan.solved;
   const pose={};
   if(kind==='hat'){
-   const {low,high,canWear,crown,nativeReach}=gesturePlan;
+   const {low,high,canWear,crown,nativeReach,dressing}=gesturePlan;
    visible=t>.11&&t<.90;
    hatOnHead=canWear&&t>=.39&&t<=.65?{x:crown.x,y:crown.y,angle:0}:null;
-   if(nativeReach){
+   if(dressing){
+    const frame=gesturePlan.dressingFrame=dressing.sample(t);
+    Object.assign(pose,frame.pose);visible=frame.visible;
+    hatLow=pose.rightArmDepth==='behind';
+    hatOnHead=frame.headOwned?{...crown,angle:0}:null;
+   }else if(nativeReach){
     const lift=smoothstep(clamp(t/.39))*(1-smoothstep(clamp((t-.65)/.28)));
     const release=smoothstep(clamp((t-.39)/.08))*smoothstep(clamp((.65-t)/.08));
     pose.rightContact=nativeReach(lift*(1-.24*release));
@@ -360,32 +458,24 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])targetPose[key]=(low.pose[key]||0)+((high.pose[key]||0)-(low.pose[key]||0))*k;
     solved={pose:targetPose,error:Math.max(low.error,high.error)};
    }
-  }else if(kind==='fireworks')visible=true;
+  }
   if(gesturePlan.nativeApproval){
    pose.rightContact=gesturePlan.nativeApproval(weight);
    pose.rightGrip='thumbs-up';
    pose.rightGripAmount=weight;
    pose.rightArmDepth='front';
   }
-  if(solved?.error<4&&kind!=='fireworks'){
+  if(solved?.error<4){
    for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])pose[key]=(base[key]||0)+((solved.pose[key]||0)-(base[key]||0))*weight;
    if(kind==='hat')hatLow=pixelContact({...base,...pose},'right').y>535;
    pose.rightGrip=kind==='thumbs'?'thumbs-up':'capsule';pose.rightGripAmount=kind==='blower'?weight*(.30+.70*Math.sin(Math.PI*clamp((t-.24)/.5))):weight;
    pose.rightArmDepth=kind==='hat'&&hatLow?'behind':'front';
   }
   if(kind==='thumbs'&&context.character!=='pixel')pose.tilt=(base.tilt||0)+Math.sin(t*Math.PI)*(context.character==='aureus'?1.5:3);
-  if(context.character!=='aureus'){pose.expression=kind==='desk-pop'?'surprised':'delighted';pose.view='front';pose.viewWeights={front:1};}
+  if(context.character!=='aureus'){pose.expression='delighted';pose.view='front';pose.viewWeights={front:1};}
   if(kind!=='thumbs'){
    show(prop,visible);
-   if(kind==='fireworks'){
-    const origins=[[1026,248],[1110,203],[967,178]];
-    for(const shell of prop.children){
-     const i=Number(shell.getAttribute('data-firework-burst')),u=clamp((t-.15-i*.19)/.44);
-     const [x,y]=origins[i];
-     move(shell,x,y+20*u*u,.16+1.12*(1-(1-u)**2));
-     shell.setAttribute('opacity',Math.sin(u*Math.PI)**.67*.96);
-    }
-   }else {
+   {
     // Attached after final rig composition in updateContacts(), never screen-guessed.
     prop.setAttribute('data-hand-owned',hatOnHead?'head':'right');
     if(hatOnHead)move(prop,hatOnHead.x,hatOnHead.y,1,0);
@@ -397,25 +487,52 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
      folds.setAttribute('transform',`translate(0 8) scale(1 ${1-open*13/21}) translate(0 -8)`);
      for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]')){ribbon.setAttribute('d',shape);ribbon.setAttribute('transform','translate(42 -4.5)');}
     }
-    if(kind==='popper')for(const piece of prop.querySelectorAll('[data-confetti]')){
-     const i=Number(piece.getAttribute('data-confetti')),u=clamp((t-.4)/.5);
-     const spread=Math.sin(i*2.4)*u*132;
-     const rise=-Math.sin(Math.PI*u)*72+(i%3-1)*u*24+u*u*37;
-     move(piece,spread,rise);piece.setAttribute('opacity',t>.4?1-u*.86:0);
-    }
+    if(kind==='popper')gesturePlan.confettiProgress=t;
    }
   }
-  const cueAt={thumbs:.2,hat:gesturePlan.canWear ? .39 : .14,fireworks:.15,popper:.4,blower:.24}[kind];
+  const cueAt={thumbs:.2,hat:gesturePlan.dressing ? .31 : gesturePlan.canWear ? .39 : .14,popper:POPPER_RELEASE,blower:.24}[kind];
   if(t>=cueAt&&lastCue!==task.id){
    lastCue=task.id;
-   const x=kind==='fireworks'?1050:kind==='hat'&&hatOnHead?hatOnHead.x:pixelContact({...base,...pose},'right').x;
+   const x=kind==='hat'&&hatOnHead?hatOnHead.x:pixelContact({...base,...pose},'right').x;
    onCue(kind==='thumbs'?'affirmation':kind,{id:'life-'+task.id,x,decorative:true});
   }
   return pose;
  }
+ function updateConfetti(plan){
+  const progress=plan.confettiProgress,frame=partyConfettiFrame(progress);
+  if(!frame){
+   plan.confetti?.group.remove();
+   plan.confetti=null;
+   return;
+  }
+  if(!plan.confetti){
+   // On the release frame the composed hand owns the tube, but the paper
+   // starts a separate flight from its actual painted rim in room space.
+   if(progress>POPPER_RELEASE+.09)return;
+   const rim=prop.querySelector('[data-popper-rim]'),rimMatrix=rim.getCTM(),roomMatrix=scene.propsLayer.getCTM();
+   if(!rimMatrix||!roomMatrix)return;
+   const {e:x,f:y}=roomMatrix.inverse().multiply(rimMatrix);
+   if(!Number.isFinite(x)||!Number.isFinite(y))return;
+   const group=node(scene.propsLayer,'g',{'data-popper-confetti':true,'aria-hidden':'true','pointer-events':'none'});
+   move(group,x,y);
+   const pieces=CONFETTI_FLIGHT.map((_,i)=>node(group,'path',{'data-confetti':i,...CONFETTI_PAPER[i%CONFETTI_PAPER.length],'stroke-width':1.3,'stroke-linejoin':'round'}));
+   plan.confetti={group,pieces};
+  }
+  const {group,pieces}=plan.confetti;
+  group.setAttribute('opacity',frame.opacity);
+  for(const [i,{x,y,angle,scaleY}] of frame.pieces.entries()){
+   pieces[i].setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(1 ${scaleY})`);
+  }
+ }
  function sample(time,context={}){
   if(disposed)return {foreground:null,background:null,reaction:null,pose:{},deskPops:latest.deskPops,pace:1};
-  lastTime=time;if(retirement&&(context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||!retirement.sample(time)))clearRetirement();
+  lastTime=time;
+  const changed=lastSceneContext&&(lastSceneContext.room!==context.room||lastSceneContext.character!==context.character||lastSceneContext.scope!==context.scope);
+  const cut=changed||context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||context.busy;
+  if(cut){scoreboard.cancel();lastDeskPop=null;}
+  lastSceneContext={room:context.room,character:context.character,scope:context.scope};
+  scoreboard.sample(time);
+  if(retirement&&(context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||!retirement.sample(time)))clearRetirement();
   latest=policy.step(time,context);const rearPose=updateRear(latest.background,context);
   if(!latest.foreground){if(foregroundId)clearFront();}
   const pose={...rearPose,...gesture(latest.foreground,context)};
@@ -431,67 +548,74 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     pose.viewWeights=source==='front'?{front:1}:{[source]:1-weight,front:weight};
    }
   }
-  return {...latest,pose};
+  return {...latest,pose,scoreboard:scoreboard.snapshot(),shot:deskPop.snapshot(),lastDeskPop};
  }
- function updateDeskPop(grip,task){
-  const edge=gesturePlan.edge;
-  const rotation=Math.atan2(edge.x-grip.x,grip.y-edge.y)*180/Math.PI;
-  const at=propAtGrip(grip,{point:DESK_POP_GRIP,rotation});
-  move(prop,at.x,at.y,1,at.rotation);
-  const elapsed=task.progress*DESK_POP_DURATION_MS;
-  if(elapsed<DESK_POP_SHOT_MS)return;
-  if(!deskPopShot){
-   // Project the barrel's real rendered SVG origin and direction back into
-   // scene coordinates, including the active cast grip layer transform.
-   const muzzle=prop.querySelector('[data-desk-pop-muzzle]');
-   const projected=muzzle.getCTM(), sceneMatrix=svg.getCTM();
-   if(!projected||!sceneMatrix)return;
-   const matrix=sceneMatrix.inverse().multiply(projected);
-   const origin={x:matrix.e,y:matrix.f};
-   const forward={x:matrix.e-matrix.c,y:matrix.f-matrix.d};
-   deskPopShot={at:elapsed,hit:ceilingHit(origin,forward,edge),fallout:null};
-   if(lastCue!==task.id){lastCue=task.id;onCue('desk-pop',{id:'life-'+task.id,x:origin.x,decorative:true});}
-  }
-  // Audio and visuals both measure from the rendered shot, including when
-  // the presentation clock crosses the threshold on a late frame.
-  const age=elapsed-deskPopShot.at;
-  const flash=prop.querySelector('[data-pop-puff]');
-  flash.setAttribute('opacity',1-clamp(age/112));
-  flash.setAttribute('transform',`scale(${.86+.22*clamp(age/112)})`);
-  const impactAge=age-CEILING_IMPACT_DELAY_MS;
-  if(deskPopShot.hit&&impactAge>=0){
-   deskPopShot.fallout??=mountCeilingImpact(front,deskPopShot.hit);
-   deskPopShot.fallout.sample(impactAge);
-  }
- }
- function updateContacts(grip,gripLayer){
+ function updateContacts(grip,gripLayer,attachments){
   if(disposed)return;
+  if(gesturePlan?.pendingRocket&&attachments){
+   const options=gesturePlan.pendingRocket;delete gesturePlan.pendingRocket;
+   if(!rocket.begin({...options,attachments})){policy.cancel();clearFront();latest={...latest,foreground:null,background:null,reaction:null};rocketError='A rocket contact is outside the Worker reach.';return;}
+  }
+  rocket.updateContacts(attachments);
+  if(gesturePlan?.pendingStory&&attachments){
+   const options=gesturePlan.pendingStory;delete gesturePlan.pendingStory;
+   if(!officeStory.begin({...options,attachments})){
+    if(latest.foreground)latest.foreground.visible=false;
+    policy.cancel();clearFront();latest={...latest,foreground:null,background:null,reaction:null};
+    storyError='A smoke-break contact is outside the Worker\'s reach.';
+    return;
+   }
+  }
+  if(gesturePlan?.pendingShot&&attachments){
+   const options=gesturePlan.pendingShot;delete gesturePlan.pendingShot;
+   if(!deskPop.begin({...options,attachments})){
+    policy.cancel();clearFront();scoreboard.cancel();lastDeskPop=null;
+    latest={...latest,foreground:null,background:null,reaction:null};shotError='The desk-pop pose is outside the Worker reach.';return;
+   }
+  }
+  deskPop.updateContacts(attachments);
+  const shot=deskPop.snapshot();
+  if(shot&&latest.foreground?.kind==='desk-pop'){latest.foreground.phase=shot.stage;latest.foreground.payoff=shot.fired;latest.foreground.visible=shot.fired;}
+  officeStory.updateContacts(attachments);
+  const story=officeStory.snapshot();
+  if(story&&latest.foreground?.kind===SMOKE_STORY){latest.foreground.phase=story.stage;latest.foreground.payoff=story.payoff;}
   if(prop){
    const handOwned=prop.getAttribute('data-hand-owned')==='right';
-   const parent=handOwned&&gripLayer?gripLayer:front;
+   const headOwned=prop.getAttribute('data-hand-owned')==='head'&&attachments?.head?.layer;
+   const parent=headOwned?attachments.head.layer:handOwned&&gripLayer?gripLayer:front;
    if(prop.parentNode!==parent)parent.append(prop);
-   if(handOwned&&grip){
+   if(gesturePlan?.dressingFrame&&grip){
+    const {dressingFrame,clip,crown}=gesturePlan;
+    const placement=dressingFrame.placement(grip,crown);
+    if(gripLayer&&clip.node.parentNode!==gripLayer)gripLayer.append(clip.node);
+    if(prop.parentNode===clip.node.parentNode&&prop.nextSibling!==clip.node)prop.parentNode.insertBefore(prop,clip.node);
+    clip.set(placement);if(!headOwned)move(prop,placement.hat.x,placement.hat.y,1,placement.hat.angle);
+   }else if(handOwned&&grip){
     const kind=prop.getAttribute('data-celebration');
-    if(kind==='desk-pop')updateDeskPop(grip,latest.foreground);
-    else {
+    {
      const point=kind==='hat'?{x:34,y:0}:kind==='popper'?{x:0,y:18}:{x:0,y:0};
      const at=propAtGrip(grip,{point,rotation:['hat','blower','popper'].includes(kind)?0:grip.angle+70});
      move(prop,at.x,at.y,1,at.rotation);
+     if(kind==='popper')updateConfetti(gesturePlan);
     }
    }
+   if(headOwned)prop.setAttribute('transform','translate(0 0)');
   }
   const target=hatLow?scene.bodyLayer:scene.propsLayer;
   if(front.parentNode!==target)target.append(front);
  }
  return {sample,observe:policy.request,updateContacts,
-  preview(kind,{variant=0}={}){return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant});},
-  cancel({retire=false}={}){if(disposed)return;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
+  preview(kind,{variant,walking}={}){storyError=null;shotError=null;rocketError=null;return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant,walking});},
+  resetDeskPops(){scoreboard.cancel();lastDeskPop=null;policy.resetDeskPops();latest.deskPops=0;},
+  cancel({retire=false}={}){if(disposed)return;storyError=null;shotError=null;rocketError=null;scoreboard.cancel();lastDeskPop=null;lastSceneContext=null;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
   snapshot(){
-   const task=latest.background;
+   const task=latest.background,occurrence=latest.foreground??task;
    return {...policy.snapshot(),foreground:latest.foreground?.kind??null,background:task?.kind??null,
-    reaction:latest.reaction?.kind??null,retiring:!!retirement,
+    occurrence:occurrence?{id:occurrence.id,kind:occurrence.kind,start:occurrence.start,elapsedMs:Math.max(0,lastTime-occurrence.start),progress:occurrence.progress}:null,
+    reaction:latest.reaction?.kind??null,retiring:!!retirement,story:officeStory.snapshot(),storyError,
+    shot:deskPop.snapshot(),rocket:rocket.snapshot(),rocketError,shotError,lastDeskPop,scoreboard:scoreboard.snapshot(),
     ...(task?.kind===CART_STORY?{backgroundTask:{...task}}:{})};
   },
-  dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();rear.remove();front.remove();latest={...latest,foreground:null,background:null,reaction:null};}
+  dispose(){if(disposed)return;disposed=true;clearRear();policy.dispose();clearFront();officeStory.dispose();deskPop.dispose();rocket.dispose();scoreboard.dispose();rear.remove();front.remove();fixtures.remove();latest={...latest,foreground:null,background:null,reaction:null};}
  };
 }

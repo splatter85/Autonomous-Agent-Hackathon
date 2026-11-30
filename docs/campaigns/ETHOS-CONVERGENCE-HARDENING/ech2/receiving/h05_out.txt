@@ -1,0 +1,12 @@
+=== H-05a: body differs from what was sent (body_sha256 recorded but unused) ===
+send -> Uncertain: reply outcome unknown (timed out after accept); ru
+recorded body_sha256: 0c8484deb56aa272
+check -> {'found': 1, 'partial': 0, 'state': 'sent'} => state sent
+=== H-05b: two exact matches (duplicate delivery) ===
+send -> Uncertain: reply outcome unknown (timed out after accept); ru
+check -> {'order': '000001', 'message_id': '<receiving-000001-115e79ec8aedeb39@agentware.local>', 'found': 2, 'partial': 0, 'state': 'sent'}
+=== H-05c: Message-ID only (wrong recipient / wrong subject) ===
+send -> Uncertain: reply outcome unknown (timed out after accept); ru
+wrong recipient -> {'found': 0, 'partial': 1, 'state': 'pending'}
+send -> Uncertain: reply outcome unknown (timed out after accept); ru
+wrong subject -> {'found': 0, 'partial': 1, 'state': 'pending'}

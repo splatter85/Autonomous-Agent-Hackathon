@@ -1,0 +1,85 @@
+source: 292ac18 + new tests only
+test_a_unit_only_change_is_a_revision_not_a_duplicate (test_receiving.UnitsTest.test_a_unit_only_change_is_a_revision_not_a_duplicate) ... FAIL
+test_equal_quantities_in_different_units_do_not_match (test_receiving.UnitsTest.test_equal_quantities_in_different_units_do_not_match) ... ERROR
+test_quantities_in_different_units_are_never_subtracted (test_receiving.UnitsTest.test_quantities_in_different_units_are_never_subtracted) ... FAIL
+test_repeated_lines_in_different_units_are_never_added (test_receiving.UnitsTest.test_repeated_lines_in_different_units_are_never_added) ... FAIL
+test_repeated_lines_in_the_same_unit_are_still_added (test_receiving.UnitsTest.test_repeated_lines_in_the_same_unit_are_still_added) ... ok
+test_the_report_and_the_drafted_reply_agree_on_units (test_receiving.UnitsTest.test_the_report_and_the_drafted_reply_agree_on_units) ... FAIL
+test_verify_report_rejects_matches_across_units (test_receiving.UnitsTest.test_verify_report_rejects_matches_across_units) ... FAIL
+
+======================================================================
+ERROR: test_equal_quantities_in_different_units_do_not_match (test_receiving.UnitsTest.test_equal_quantities_in_different_units_do_not_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 511, in test_equal_quantities_in_different_units_do_not_match
+    self.assert_units_flagged_not_compared('6 EA', '6 PK', '6 EA')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 502, in assert_units_flagged_not_compared
+    self.assertEqual(line[check]['flag'], 'units', check)
+                     ~~~~~~~~~~~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_a_unit_only_change_is_a_revision_not_a_duplicate (test_receiving.UnitsTest.test_a_unit_only_change_is_a_revision_not_a_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 490, in test_a_unit_only_change_is_a_revision_not_a_duplicate
+    self.assertEqual((again['status'], again['current'], again['supersedes']), ('revision', '000002', '000001'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('duplicate', '000001', None) != ('revision', '000002', '000001')
+
+First differing element 0:
+'duplicate'
+'revision'
+
+- ('duplicate', '000001', None)
++ ('revision', '000002', '000001')
+
+======================================================================
+FAIL: test_quantities_in_different_units_are_never_subtracted (test_receiving.UnitsTest.test_quantities_in_different_units_are_never_subtracted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 514, in test_quantities_in_different_units_are_never_subtracted
+    self.assert_units_flagged_not_compared('1000 EA', '10 PK', '1000 EA')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 502, in assert_units_flagged_not_compared
+    self.assertEqual(line[check]['flag'], 'units', check)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'short' != 'units'
+- short
++ units
+ : slip_vs_po
+
+======================================================================
+FAIL: test_repeated_lines_in_different_units_are_never_added (test_receiving.UnitsTest.test_repeated_lines_in_different_units_are_never_added)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 531, in test_repeated_lines_in_different_units_are_never_added
+    self.assertIsNone(line['shipped'])               # never 10
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 10 is not None
+
+======================================================================
+FAIL: test_the_report_and_the_drafted_reply_agree_on_units (test_receiving.UnitsTest.test_the_report_and_the_drafted_reply_agree_on_units)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 546, in test_the_report_and_the_drafted_reply_agree_on_units
+    self.assertIn('| TAG-02 | 6 | 6 | 6 | units differ; not compared | units differ; not compared | matches |',
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  report)
+                  ^^^^^^^
+AssertionError: '| TAG-02 | 6 | 6 | 6 | units differ; not compared | units differ; not compared | matches |' not found in '# Receiving report\n\nWorker notes here.\n\n## Differences for PO-OP2-731\n\nShipments compared: SH-OP2-731 (order 000001).\n\n| Item | Ordered (PO) | Shipped (slip) | Counted (dock) | Slip vs PO (paperwork) | Dock vs slip (physical) | Dock vs PO |\n| --- | ---: | ---: | ---: | --- | --- | --- |\n| TAG-02 | 6 | 6 | 6 | matches | matches | matches |\n\nFlagged items: none.\n\nSources:\n\n- Slip work-orders/000001/packing-slip.csv (sha256 16a65bc58987d95c81ff7bd84e4b0130a7b41e66a64d65e9aa78f10b96f7ccca)\n- Purchase order records/PO-OP2-731/purchase-order.csv (sha256 e88b52db9d3304f203ea4971b639041a9730dc0bb5879ffdc6baafd02339d897)\n- Dock count records/PO-OP2-731/dock-count.csv (sha256 05291844338ea9478cd4257753132b00a9f745f7c1ef3965e0c43dd9d484a28e)\n'
+
+======================================================================
+FAIL: test_verify_report_rejects_matches_across_units (test_receiving.UnitsTest.test_verify_report_rejects_matches_across_units)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 524, in test_verify_report_rejects_matches_across_units
+    self.assertTrue(any(p.startswith('table row for TAG-02') for p in self.verify(name)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.194s
+
+FAILED (failures=5, errors=1)

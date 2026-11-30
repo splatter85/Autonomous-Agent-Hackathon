@@ -1,0 +1,48 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-f-f4-complete-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "operation": "complete",
+        "item_id": "agent-visualizer-polish-f-f4",
+        "expected_revision": "5d778c83ce93416400c79e0411f9aeb15810ada262e0c90d0decb31f572d7d58",
+        "what": "Added three original background colleague rigs: Lark, Spool and Pip, including a Spool service variant for the fourth birthday station; retained choreography with simpler hands and distinct plated silhouettes, optics, stance and locomotion.",
+        "why": "The supporting cast needed readable original identities and improved material/contact quality at native workshop scale.",
+        "result": "F4 engineering scope independently qualified and published to origin/work/agent-visualizer-polish-f-20261129 at 4c66cf0bd7127c5af2f3b00fa195a68e3e4ff8fd; exact remote readback verified, main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261.",
+        "checks": [
+          "15 focused Node tests pass.",
+          "Eight scene/room combinations and 24 phase samples independently reviewed in actual production and solo renders.",
+          "280 of 280 walking stance samples grounded with maximum 0.019 scene-pixel slip; 315 of 315 rolling travel frames show wheel rotation.",
+          "Independent actual-render reviewer and lead inspected original designs; F5 prop/occlusion refinements are separately tracked. Worker, E courier source and live desks preserved."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "Assigned F4 implementation, independent actual-render and motion review, and isolated branch publication are complete."
+        },
+        "stage_assessment": {
+          "disposition": "unchanged",
+          "basis": "Proceed with F5 supporting scene refinements and owner-requested actual-music motion, then F6 consolidated qualification.",
+          "affected_stage_ids": [],
+          "changes": []
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "operation": "update",
+        "item_id": "agent-visualizer-polish-f",
+        "expected_revision": "d7221c0f48fd0fdbe3984d707c047d025e60eed37b7602516cc9ef3fa7c4caf7",
+        "changes": {
+          "next_action": "F1-F4 are published and engineering-qualified. Finish independent F5 music/source review, publish supporting prop and actual-bass motion refinements, then complete F6 matched performance/export qualification and isolated delivery."
+        },
+        "progress": {
+          "percent": null,
+          "basis": "F1-F4 delivered; F5 visual/contact fixes passed independent review, music review and F6 final qualification remain."
+        }
+      }
+    }
+  ]
+}

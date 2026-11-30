@@ -1,0 +1,4098 @@
+{
+  "host": "splatter",
+  "browser": "147.0.7727.15",
+  "runs": [
+    {
+      "character": "pixel",
+      "room": "bright",
+      "rows": [
+        {
+          "phase": "Set the ashtray down",
+          "clock": {
+            "targetMs": 2300,
+            "elapsedMs": 2300,
+            "reached": true,
+            "generation": 1
+          },
+          "story": {
+            "id": "preview-1795992410725-0.5",
+            "kind": "smoke-break",
+            "character": "pixel",
+            "preview": true,
+            "elapsedMs": 2300,
+            "stage": "Set the ashtray down",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "storage",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 253.0721438406344,
+              "mouthGap": 221.65824178312482,
+              "trayGap": 87.75671772213626
+            },
+            "lit": false,
+            "dragged": false,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 768.0000100433826,
+            "y": 406.9199948608875,
+            "angle": 0
+          },
+          "flame": {
+            "x": 4,
+            "y": -48
+          },
+          "ember": {
+            "x": 42,
+            "y": 0
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 61.220911460055866,
+            "mouth": 908.2554148079922,
+            "tray": 1066.887997870442,
+            "rightGrip": 1061.227213608852,
+            "leftGrip": 896.0160948259548
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": false,
+            "fire": false,
+            "glow": false,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "storage",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {}
+        },
+        {
+          "phase": "Strike the lighter",
+          "clock": {
+            "targetMs": 4680,
+            "elapsedMs": 4680,
+            "reached": true,
+            "generation": 1
+          },
+          "story": {
+            "id": "preview-1795992410725-0.5",
+            "kind": "smoke-break",
+            "character": "pixel",
+            "preview": true,
+            "elapsedMs": 4680,
+            "stage": "Strike the lighter",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "left"
+            },
+            "contacts": {
+              "flameGap": 1.0589109051322918,
+              "mouthGap": 128.15799663770525,
+              "trayGap": 201.3367679968401
+            },
+            "lit": true,
+            "dragged": false,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 768.0000100433826,
+            "y": 406.9199948608875,
+            "angle": 0
+          },
+          "flame": {
+            "x": 775.6306723275151,
+            "y": 458.0815990484619
+          },
+          "ember": {
+            "x": 775.7428673584773,
+            "y": 459.13455872884015
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 1.0589201166636117,
+            "mouth": 128.15799449216982,
+            "tray": 201.33677541903143,
+            "rightGrip": 0.000009888180912009251,
+            "leftGrip": 0.00000785975729759859
+          },
+          "visible": {
+            "tray": true,
+            "lighter": true,
+            "cigarette": true,
+            "fire": true,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "left",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "flame": 82,
+            "lighter": 890,
+            "ember": 37
+          }
+        },
+        {
+          "phase": "Take a drag",
+          "clock": {
+            "targetMs": 7580,
+            "elapsedMs": 7580,
+            "reached": true,
+            "generation": 1
+          },
+          "story": {
+            "id": "preview-1795992410725-0.5",
+            "kind": "smoke-break",
+            "character": "pixel",
+            "preview": true,
+            "elapsedMs": 7580,
+            "stage": "Take a drag",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 229.5569505892076,
+              "mouthGap": 0.46956132938569245,
+              "trayGap": 198.12701303767597
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 768.0000100433826,
+            "y": 406.9199948608875,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 852.30317710198,
+            "y": 390.96890629714005
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 249.13483456430862,
+            "mouth": 0.46960677077579155,
+            "tray": 198.1270043239754,
+            "rightGrip": 0.00005793117243006395,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "filter": 60
+          }
+        },
+        {
+          "phase": "Exhale",
+          "clock": {
+            "targetMs": 8620,
+            "elapsedMs": 8620,
+            "reached": true,
+            "generation": 1
+          },
+          "story": {
+            "id": "preview-1795992410725-0.5",
+            "kind": "smoke-break",
+            "character": "pixel",
+            "preview": true,
+            "elapsedMs": 8620,
+            "stage": "Exhale",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 231.11277984703094,
+              "mouthGap": 80.78330266602389,
+              "trayGap": 122.33762890757835
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 768.0000100433826,
+            "y": 406.9199948608875,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 894.7733018710862,
+            "y": 454.37053872377504
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 260.7320362507946,
+            "mouth": 80.78326891552676,
+            "tray": 122.33767081204564,
+            "rightGrip": 0.0000432968070762802,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "smoke": 82
+          }
+        },
+        {
+          "phase": "Bell says “Put it out!”",
+          "clock": {
+            "targetMs": 12200,
+            "elapsedMs": 12200,
+            "reached": true,
+            "generation": 1
+          },
+          "story": {
+            "id": "preview-1795992410725-0.5",
+            "kind": "smoke-break",
+            "character": "pixel",
+            "preview": true,
+            "elapsedMs": 12200,
+            "stage": "Bell says “Put it out!”",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 231.79306085842555,
+              "mouthGap": 126.64630974558825,
+              "trayGap": 75.08331516006662
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 768.0000100433826,
+            "y": 406.9199948608875,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 909.5732837511628,
+            "y": 499.9096776614941
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 266.19235166862353,
+            "mouth": 126.64628215295939,
+            "tray": 75.08334802938387,
+            "rightGrip": 0.00003943627716250917,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": true,
+            "caption": true
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "bell": 5800,
+            "gripper": 175,
+            "caption": 5208
+          },
+          "soloCapture": {
+            "metadata": {
+              "version": 1,
+              "source": "synthetic-only",
+              "eventId": "office.smoke-break",
+              "phase": "Bell says “Put it out!”",
+              "bookmark": "Bell reprimands the Worker",
+              "targetMs": 12200,
+              "elapsedMs": 12200,
+              "generation": 1,
+              "character": "pixel",
+              "room": "bright",
+              "styles": {
+                "machine": "retro",
+                "inbound": "classic",
+                "outlet": "classic"
+              },
+              "sound": false,
+              "reducedMotion": false,
+              "speed": 1,
+              "inspection": {
+                "view": "story",
+                "solo": true
+              },
+              "viewBox": "410 145 900 506.84",
+              "width": 1536,
+              "height": 865,
+              "ownership": {
+                "held": [],
+                "idlePen": false,
+                "receivingPaper": null,
+                "story": {
+                  "id": "preview-1795992410725-0.5",
+                  "kind": "smoke-break",
+                  "character": "pixel",
+                  "preview": true,
+                  "elapsedMs": 12200,
+                  "stage": "Bell says “Put it out!”",
+                  "owners": {
+                    "tray": "desk",
+                    "cigarette": "right",
+                    "lighter": "storage"
+                  },
+                  "contacts": {
+                    "flameGap": 231.79306085842555,
+                    "mouthGap": 126.64630974558825,
+                    "trayGap": 75.08331516006662
+                  },
+                  "lit": true,
+                  "dragged": true,
+                  "extinguished": false,
+                  "boss": true,
+                  "payoff": true
+                }
+              }
+            },
+            "bytes": 868294
+          }
+        },
+        {
+          "phase": "Extinguish the stub",
+          "clock": {
+            "targetMs": 15050,
+            "elapsedMs": 15050,
+            "reached": true,
+            "generation": 1
+          },
+          "story": {
+            "id": "preview-1795992410725-0.5",
+            "kind": "smoke-break",
+            "character": "pixel",
+            "preview": true,
+            "elapsedMs": 15050,
+            "stage": "Extinguish the stub",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 264.98702856966503,
+              "mouthGap": 212.77264917778479,
+              "trayGap": 0.5726635958585699
+            },
+            "lit": false,
+            "dragged": true,
+            "extinguished": true,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 768.0000100433826,
+            "y": 406.9199948608875,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 946.5047045565017,
+            "y": 564.7124901709861
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 303.60672393665783,
+            "mouth": 212.77261890865168,
+            "tray": 0.5726949258809404,
+            "rightGrip": 0.00008246584747269745,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": false,
+            "bell": true,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "ash": 24,
+            "well": 157
+          }
+        },
+        {
+          "phase": "Bell leaves",
+          "clock": {
+            "targetMs": 18400,
+            "elapsedMs": 18400,
+            "reached": true,
+            "generation": 1
+          },
+          "story": {
+            "id": "preview-1795992410725-0.5",
+            "kind": "smoke-break",
+            "character": "pixel",
+            "preview": true,
+            "elapsedMs": 18400,
+            "stage": "Bell leaves",
+            "owners": {
+              "tray": "storage",
+              "cigarette": "storage",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 237.82243537139587,
+              "mouthGap": 173.68559438196246,
+              "trayGap": 51.49951412130417
+            },
+            "lit": false,
+            "dragged": true,
+            "extinguished": true,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 768.0000100433826,
+            "y": 406.9199948608875,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 912.854303097342,
+            "y": 603.4548656503512
+          },
+          "well": {
+            "x": 916.9657592773438,
+            "y": 572.0210571289062
+          },
+          "distances": {
+            "flame": 277.9838608280811,
+            "mouth": 173.6940818392342,
+            "tray": 31.70155185606751,
+            "rightGrip": 0.0740925143531759,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": false,
+            "lighter": false,
+            "cigarette": false,
+            "fire": false,
+            "glow": false,
+            "bell": true,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "storage",
+            "lighter": "storage",
+            "tray": "storage"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {}
+        }
+      ],
+      "generation": 1,
+      "continuous": {
+        "flame": [
+          {
+            "ms": 4428,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4444,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4460,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4476,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4492,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4508,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4524,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4540,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4556,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4572,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4588,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4604,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4620,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4636,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4652,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4668,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4680,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4680,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4696,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4712,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4728,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4744,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4760,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4776,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4792,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4808,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4824,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4840,
+            "error": 1.0589109051322918
+          },
+          {
+            "ms": 4856,
+            "error": 1.0589109051322918
+          }
+        ],
+        "mouth": [
+          {
+            "ms": 7240,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7256,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7272,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7288,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7304,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7320,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7336,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7352,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7368,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7384,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7400,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7416,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7432,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7448,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7464,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7480,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7496,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7512,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7528,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7544,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7560,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7576,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7580,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7580,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7596,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7612,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7628,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7644,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7660,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7676,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7692,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7708,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7724,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7740,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7756,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7772,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7788,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7804,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7820,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7836,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7852,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7868,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7884,
+            "error": 0.46956132938569245
+          },
+          {
+            "ms": 7900,
+            "error": 0.46956132938569245
+          }
+        ],
+        "tray": [
+          {
+            "ms": 14792,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14808,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14824,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14840,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14856,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14872,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14888,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14904,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14920,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14936,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14952,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14968,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 14984,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15000,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15016,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15032,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15048,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15050,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15050,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15066,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15082,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15098,
+            "error": 0.5726635958585699
+          },
+          {
+            "ms": 15114,
+            "error": 0.5726635958585699
+          }
+        ]
+      }
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "rows": [
+        {
+          "phase": "Set the ashtray down",
+          "clock": {
+            "targetMs": 2300,
+            "elapsedMs": 2300,
+            "reached": true,
+            "generation": 2
+          },
+          "story": {
+            "id": "preview-1795992418615-0.5",
+            "kind": "smoke-break",
+            "character": "nexus",
+            "preview": true,
+            "elapsedMs": 2300,
+            "stage": "Set the ashtray down",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "storage",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 241.26830440832555,
+              "mouthGap": 364.2875113937564,
+              "trayGap": 92.7450789738752
+            },
+            "lit": false,
+            "dragged": false,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 778.2600026130676,
+            "y": 225.05997985601425,
+            "angle": 0
+          },
+          "flame": {
+            "x": 4,
+            "y": -48
+          },
+          "ember": {
+            "x": 42,
+            "y": 0
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 61.220911460055866,
+            "mouth": 852.5042559600693,
+            "tray": 1066.887997870442,
+            "rightGrip": 1051.4014665204381,
+            "leftGrip": 896.4627052004626
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": false,
+            "fire": false,
+            "glow": false,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "storage",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {}
+        },
+        {
+          "phase": "Strike the lighter",
+          "clock": {
+            "targetMs": 4680,
+            "elapsedMs": 4680,
+            "reached": true,
+            "generation": 2
+          },
+          "story": {
+            "id": "preview-1795992418615-0.5",
+            "kind": "smoke-break",
+            "character": "nexus",
+            "preview": true,
+            "elapsedMs": 4680,
+            "stage": "Strike the lighter",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "left"
+            },
+            "contacts": {
+              "flameGap": 0,
+              "mouthGap": 290.2043562267601,
+              "trayGap": 202.10832897215593
+            },
+            "lit": true,
+            "dragged": false,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 778.2600026130676,
+            "y": 225.05997985601425,
+            "angle": 0
+          },
+          "flame": {
+            "x": 775.5956420898438,
+            "y": 457.9097900390625
+          },
+          "ember": {
+            "x": 775.5956141398624,
+            "y": 457.90978967325606
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 0.00002795237507448499,
+            "mouth": 290.20435622676007,
+            "tray": 202.10832897215593,
+            "rightGrip": 0,
+            "leftGrip": 0.00002795237507448499
+          },
+          "visible": {
+            "tray": true,
+            "lighter": true,
+            "cigarette": true,
+            "fire": true,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "left",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "flame": 81,
+            "lighter": 902,
+            "ember": 31
+          }
+        },
+        {
+          "phase": "Take a drag",
+          "clock": {
+            "targetMs": 7580,
+            "elapsedMs": 7580,
+            "reached": true,
+            "generation": 2
+          },
+          "story": {
+            "id": "preview-1795992418615-0.5",
+            "kind": "smoke-break",
+            "character": "nexus",
+            "preview": true,
+            "elapsedMs": 7580,
+            "stage": "Take a drag",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 381.8287849989782,
+              "mouthGap": 0,
+              "trayGap": 366.1900507701007
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 778.2600026130676,
+            "y": 225.05997985601425,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 862.671710171945,
+            "y": 208.65200500581474
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 387.3032549643416,
+            "mouth": 0.0000012065359164092354,
+            "tray": 366.19005175140995,
+            "rightGrip": 0.0000012065359164092354,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "filter": 55,
+            "eyeOcclusion": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "phase": "Exhale",
+          "clock": {
+            "targetMs": 8620,
+            "elapsedMs": 8620,
+            "reached": true,
+            "generation": 2
+          },
+          "story": {
+            "id": "preview-1795992418615-0.5",
+            "kind": "smoke-break",
+            "character": "nexus",
+            "preview": true,
+            "elapsedMs": 8620,
+            "stage": "Exhale",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 231.26933244920693,
+              "mouthGap": 246.67738497559688,
+              "trayGap": 123.03482689803482
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 778.2600026130676,
+            "y": 225.05997985601425,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 894.6399560314977,
+            "y": 453.6626875290032
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 260.76007803680517,
+            "mouth": 246.67738086157414,
+            "tray": 123.03483796326903,
+            "rightGrip": 0.000027428168756832238,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "smoke": 22
+          }
+        },
+        {
+          "phase": "Bell says “Put it out!”",
+          "clock": {
+            "targetMs": 12200,
+            "elapsedMs": 12200,
+            "reached": true,
+            "generation": 2
+          },
+          "story": {
+            "id": "preview-1795992418615-0.5",
+            "kind": "smoke-break",
+            "character": "nexus",
+            "preview": true,
+            "elapsedMs": 12200,
+            "stage": "Bell says “Put it out!”",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 188.36934934443332,
+              "mouthGap": 265.3745975806227,
+              "trayGap": 126.35607019380389
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 778.2600026130676,
+            "y": 225.05997985601425,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 857.4120698703252,
+            "y": 475.8941121479506
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 218.9500462460567,
+            "mouth": 265.3745975806227,
+            "tray": 126.35607019380389,
+            "rightGrip": 0,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": true,
+            "caption": true
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "bell": 5743,
+            "gripper": 151,
+            "caption": 5154
+          },
+          "soloCapture": {
+            "metadata": {
+              "version": 1,
+              "source": "synthetic-only",
+              "eventId": "office.smoke-break",
+              "phase": "Bell says “Put it out!”",
+              "bookmark": "Bell reprimands the Worker",
+              "targetMs": 12200,
+              "elapsedMs": 12200,
+              "generation": 2,
+              "character": "nexus",
+              "room": "study",
+              "styles": {
+                "machine": "retro",
+                "inbound": "classic",
+                "outlet": "classic"
+              },
+              "sound": false,
+              "reducedMotion": false,
+              "speed": 1,
+              "inspection": {
+                "view": "story",
+                "solo": true
+              },
+              "viewBox": "410 145 900 506.84",
+              "width": 1536,
+              "height": 865,
+              "ownership": {
+                "held": [],
+                "idlePen": false,
+                "receivingPaper": null,
+                "story": {
+                  "id": "preview-1795992418615-0.5",
+                  "kind": "smoke-break",
+                  "character": "nexus",
+                  "preview": true,
+                  "elapsedMs": 12200,
+                  "stage": "Bell says “Put it out!”",
+                  "owners": {
+                    "tray": "desk",
+                    "cigarette": "right",
+                    "lighter": "storage"
+                  },
+                  "contacts": {
+                    "flameGap": 188.36934934443332,
+                    "mouthGap": 265.3745975806227,
+                    "trayGap": 126.35607019380389
+                  },
+                  "lit": true,
+                  "dragged": true,
+                  "extinguished": false,
+                  "boss": true,
+                  "payoff": true
+                }
+              }
+            },
+            "bytes": 810848
+          }
+        },
+        {
+          "phase": "Extinguish the stub",
+          "clock": {
+            "targetMs": 15050,
+            "elapsedMs": 15050,
+            "reached": true,
+            "generation": 2
+          },
+          "story": {
+            "id": "preview-1795992418615-0.5",
+            "kind": "smoke-break",
+            "character": "nexus",
+            "preview": true,
+            "elapsedMs": 15050,
+            "stage": "Extinguish the stub",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 265.5023110795003,
+              "mouthGap": 324.3940425872298,
+              "trayGap": 0
+            },
+            "lit": false,
+            "dragged": true,
+            "extinguished": true,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 778.2600026130676,
+            "y": 225.05997985601425,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 946.9999915539651,
+            "y": 564.9999714676587
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 304.1381147509585,
+            "mouth": 324.39401436234704,
+            "tray": 0.000029756175911276605,
+            "rightGrip": 0.000029756175911276605,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": false,
+            "bell": true,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "ash": 17,
+            "well": 159
+          }
+        },
+        {
+          "phase": "Bell leaves",
+          "clock": {
+            "targetMs": 18400,
+            "elapsedMs": 18400,
+            "reached": true,
+            "generation": 2
+          },
+          "story": {
+            "id": "preview-1795992418615-0.5",
+            "kind": "smoke-break",
+            "character": "nexus",
+            "preview": true,
+            "elapsedMs": 18400,
+            "stage": "Bell leaves",
+            "owners": {
+              "tray": "storage",
+              "cigarette": "storage",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 237.84149377412126,
+              "mouthGap": 325.6565463249256,
+              "trayGap": 51.456355813457826
+            },
+            "lit": false,
+            "dragged": true,
+            "extinguished": true,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 778.2600026130676,
+            "y": 225.05997985601425,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 912.8885438199983,
+            "y": 603.4338085214449
+          },
+          "well": {
+            "x": 917,
+            "y": 572
+          },
+          "distances": {
+            "flame": 278.0371625538685,
+            "mouth": 325.64716050524316,
+            "tray": 31.70155185606751,
+            "rightGrip": 0.07301332308093439,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": false,
+            "lighter": false,
+            "cigarette": false,
+            "fire": false,
+            "glow": false,
+            "bell": true,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "storage",
+            "lighter": "storage",
+            "tray": "storage"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {}
+        }
+      ],
+      "generation": 2,
+      "continuous": {
+        "flame": [
+          {
+            "ms": 4428,
+            "error": 0
+          },
+          {
+            "ms": 4444,
+            "error": 0
+          },
+          {
+            "ms": 4460,
+            "error": 0
+          },
+          {
+            "ms": 4476,
+            "error": 0
+          },
+          {
+            "ms": 4492,
+            "error": 0
+          },
+          {
+            "ms": 4508,
+            "error": 0
+          },
+          {
+            "ms": 4524,
+            "error": 0
+          },
+          {
+            "ms": 4540,
+            "error": 0
+          },
+          {
+            "ms": 4556,
+            "error": 0
+          },
+          {
+            "ms": 4572,
+            "error": 0
+          },
+          {
+            "ms": 4588,
+            "error": 0
+          },
+          {
+            "ms": 4604,
+            "error": 0
+          },
+          {
+            "ms": 4620,
+            "error": 0
+          },
+          {
+            "ms": 4636,
+            "error": 0
+          },
+          {
+            "ms": 4652,
+            "error": 0
+          },
+          {
+            "ms": 4668,
+            "error": 0
+          },
+          {
+            "ms": 4680,
+            "error": 0
+          },
+          {
+            "ms": 4680,
+            "error": 0
+          },
+          {
+            "ms": 4696,
+            "error": 0
+          },
+          {
+            "ms": 4712,
+            "error": 0
+          },
+          {
+            "ms": 4728,
+            "error": 0
+          },
+          {
+            "ms": 4744,
+            "error": 0
+          },
+          {
+            "ms": 4760,
+            "error": 0
+          },
+          {
+            "ms": 4776,
+            "error": 0
+          },
+          {
+            "ms": 4792,
+            "error": 0
+          },
+          {
+            "ms": 4808,
+            "error": 0
+          },
+          {
+            "ms": 4824,
+            "error": 0
+          },
+          {
+            "ms": 4840,
+            "error": 0
+          },
+          {
+            "ms": 4856,
+            "error": 0
+          }
+        ],
+        "mouth": [
+          {
+            "ms": 7240,
+            "error": 0
+          },
+          {
+            "ms": 7256,
+            "error": 0
+          },
+          {
+            "ms": 7272,
+            "error": 0
+          },
+          {
+            "ms": 7288,
+            "error": 0
+          },
+          {
+            "ms": 7304,
+            "error": 0
+          },
+          {
+            "ms": 7320,
+            "error": 0
+          },
+          {
+            "ms": 7336,
+            "error": 0
+          },
+          {
+            "ms": 7352,
+            "error": 0
+          },
+          {
+            "ms": 7368,
+            "error": 0
+          },
+          {
+            "ms": 7384,
+            "error": 0
+          },
+          {
+            "ms": 7400,
+            "error": 0
+          },
+          {
+            "ms": 7416,
+            "error": 0
+          },
+          {
+            "ms": 7432,
+            "error": 0
+          },
+          {
+            "ms": 7448,
+            "error": 0
+          },
+          {
+            "ms": 7464,
+            "error": 0
+          },
+          {
+            "ms": 7480,
+            "error": 0
+          },
+          {
+            "ms": 7496,
+            "error": 0
+          },
+          {
+            "ms": 7512,
+            "error": 0
+          },
+          {
+            "ms": 7528,
+            "error": 0
+          },
+          {
+            "ms": 7544,
+            "error": 0
+          },
+          {
+            "ms": 7560,
+            "error": 0
+          },
+          {
+            "ms": 7576,
+            "error": 0
+          },
+          {
+            "ms": 7580,
+            "error": 0
+          },
+          {
+            "ms": 7580,
+            "error": 0
+          },
+          {
+            "ms": 7596,
+            "error": 0
+          },
+          {
+            "ms": 7612,
+            "error": 0
+          },
+          {
+            "ms": 7628,
+            "error": 0
+          },
+          {
+            "ms": 7644,
+            "error": 0
+          },
+          {
+            "ms": 7660,
+            "error": 0
+          },
+          {
+            "ms": 7676,
+            "error": 0
+          },
+          {
+            "ms": 7692,
+            "error": 0
+          },
+          {
+            "ms": 7708,
+            "error": 0
+          },
+          {
+            "ms": 7724,
+            "error": 0
+          },
+          {
+            "ms": 7740,
+            "error": 0
+          },
+          {
+            "ms": 7756,
+            "error": 0
+          },
+          {
+            "ms": 7772,
+            "error": 0
+          },
+          {
+            "ms": 7788,
+            "error": 0
+          },
+          {
+            "ms": 7804,
+            "error": 0
+          },
+          {
+            "ms": 7820,
+            "error": 0
+          },
+          {
+            "ms": 7836,
+            "error": 0
+          },
+          {
+            "ms": 7852,
+            "error": 0
+          },
+          {
+            "ms": 7868,
+            "error": 0
+          },
+          {
+            "ms": 7884,
+            "error": 0
+          },
+          {
+            "ms": 7900,
+            "error": 0
+          }
+        ],
+        "tray": [
+          {
+            "ms": 14792,
+            "error": 0
+          },
+          {
+            "ms": 14808,
+            "error": 0
+          },
+          {
+            "ms": 14824,
+            "error": 0
+          },
+          {
+            "ms": 14840,
+            "error": 0
+          },
+          {
+            "ms": 14856,
+            "error": 0
+          },
+          {
+            "ms": 14872,
+            "error": 0
+          },
+          {
+            "ms": 14888,
+            "error": 0
+          },
+          {
+            "ms": 14904,
+            "error": 0
+          },
+          {
+            "ms": 14920,
+            "error": 0
+          },
+          {
+            "ms": 14936,
+            "error": 0
+          },
+          {
+            "ms": 14952,
+            "error": 0
+          },
+          {
+            "ms": 14968,
+            "error": 0
+          },
+          {
+            "ms": 14984,
+            "error": 0
+          },
+          {
+            "ms": 15000,
+            "error": 0
+          },
+          {
+            "ms": 15016,
+            "error": 0
+          },
+          {
+            "ms": 15032,
+            "error": 0
+          },
+          {
+            "ms": 15048,
+            "error": 0
+          },
+          {
+            "ms": 15050,
+            "error": 0
+          },
+          {
+            "ms": 15050,
+            "error": 0
+          },
+          {
+            "ms": 15066,
+            "error": 0
+          },
+          {
+            "ms": 15082,
+            "error": 0
+          },
+          {
+            "ms": 15098,
+            "error": 0
+          },
+          {
+            "ms": 15114,
+            "error": 0
+          }
+        ]
+      }
+    },
+    {
+      "character": "atlas",
+      "room": "bright",
+      "rows": [
+        {
+          "phase": "Set the ashtray down",
+          "clock": {
+            "targetMs": 2300,
+            "elapsedMs": 2300,
+            "reached": true,
+            "generation": 3
+          },
+          "story": {
+            "id": "preview-1795992426552-0.5",
+            "kind": "smoke-break",
+            "character": "atlas",
+            "preview": true,
+            "elapsedMs": 2300,
+            "stage": "Set the ashtray down",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "storage",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 253.0721438406344,
+              "mouthGap": 159.34566106567692,
+              "trayGap": 87.75671772213626
+            },
+            "lit": false,
+            "dragged": false,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 769.5600037574768,
+            "y": 521.1199998855591,
+            "angle": 0
+          },
+          "flame": {
+            "x": 4,
+            "y": -48
+          },
+          "ember": {
+            "x": 42,
+            "y": 0
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 61.220911460055866,
+            "mouth": 966.1500577004541,
+            "tray": 1066.887997870442,
+            "rightGrip": 1061.227213608852,
+            "leftGrip": 896.0160948259548
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": false,
+            "fire": false,
+            "glow": false,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "storage",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {}
+        },
+        {
+          "phase": "Strike the lighter",
+          "clock": {
+            "targetMs": 4680,
+            "elapsedMs": 4680,
+            "reached": true,
+            "generation": 3
+          },
+          "story": {
+            "id": "preview-1795992426552-0.5",
+            "kind": "smoke-break",
+            "character": "atlas",
+            "preview": true,
+            "elapsedMs": 4680,
+            "stage": "Strike the lighter",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "left"
+            },
+            "contacts": {
+              "flameGap": 0.05405735058419242,
+              "mouthGap": 109.71260833185077,
+              "trayGap": 163.00926676367146
+            },
+            "lit": true,
+            "dragged": false,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 769.5600037574768,
+            "y": 521.1199998855591,
+            "angle": 0
+          },
+          "flame": {
+            "x": 808.6452026367188,
+            "y": 478.904296875
+          },
+          "ember": {
+            "x": 808.5962855265811,
+            "y": 478.8812862552873
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 0.054058970428385984,
+            "mouth": 109.71261331846434,
+            "tray": 163.00926672150706,
+            "rightGrip": 0.000010478620513155866,
+            "leftGrip": 0.0000035345366635642733
+          },
+          "visible": {
+            "tray": true,
+            "lighter": true,
+            "cigarette": true,
+            "fire": true,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "left",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "flame": 82,
+            "lighter": 699,
+            "ember": 30
+          }
+        },
+        {
+          "phase": "Take a drag",
+          "clock": {
+            "targetMs": 7580,
+            "elapsedMs": 7580,
+            "reached": true,
+            "generation": 3
+          },
+          "story": {
+            "id": "preview-1795992426552-0.5",
+            "kind": "smoke-break",
+            "character": "atlas",
+            "preview": true,
+            "elapsedMs": 7580,
+            "stage": "Take a drag",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 176.53940703182585,
+              "mouthGap": 0.7149270997913779,
+              "trayGap": 110.271711426985
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 769.5600037574768,
+            "y": 521.1199998855591,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 854.238116421945,
+            "y": 505.37543945405696
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 210.59258517505648,
+            "mouth": 0.7149049665406284,
+            "tray": 110.27173375460026,
+            "rightGrip": 0.000023465497304137855,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "filter": 43
+          }
+        },
+        {
+          "phase": "Exhale",
+          "clock": {
+            "targetMs": 8620,
+            "elapsedMs": 8620,
+            "reached": true,
+            "generation": 3
+          },
+          "story": {
+            "id": "preview-1795992426552-0.5",
+            "kind": "smoke-break",
+            "character": "atlas",
+            "preview": true,
+            "elapsedMs": 8620,
+            "stage": "Exhale",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 231.2428004966117,
+              "mouthGap": 72.21142190665684,
+              "trayGap": 121.56908435381209
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 769.5600037574768,
+            "y": 521.1199998855591,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 895.1919579846227,
+            "y": 455.0228559860345
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 260.9471291074025,
+            "mouth": 72.21142948821083,
+            "tray": 121.56909731891412,
+            "rightGrip": 0.000013519115691219082,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "smoke": 46
+          }
+        },
+        {
+          "phase": "Bell says “Put it out!”",
+          "clock": {
+            "targetMs": 12200,
+            "elapsedMs": 12200,
+            "reached": true,
+            "generation": 3
+          },
+          "story": {
+            "id": "preview-1795992426552-0.5",
+            "kind": "smoke-break",
+            "character": "atlas",
+            "preview": true,
+            "elapsedMs": 12200,
+            "stage": "Bell says “Put it out!”",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 193.61430134095585,
+              "mouthGap": 31.992309605492455,
+              "trayGap": 86.71805172303644
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 769.5600037574768,
+            "y": 521.1199998855591,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 873.9728608859502,
+            "y": 518.2340169331068
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 229.24217775483083,
+            "mouth": 31.992307444337317,
+            "tray": 86.7180501360341,
+            "rightGrip": 0.000018960464168574804,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": true,
+            "caption": true
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "bell": 5878,
+            "gripper": 193,
+            "caption": 5294,
+            "lensOcclusion": 0
+          },
+          "soloCapture": {
+            "metadata": {
+              "version": 1,
+              "source": "synthetic-only",
+              "eventId": "office.smoke-break",
+              "phase": "Bell says “Put it out!”",
+              "bookmark": "Bell reprimands the Worker",
+              "targetMs": 12200,
+              "elapsedMs": 12200,
+              "generation": 3,
+              "character": "atlas",
+              "room": "bright",
+              "styles": {
+                "machine": "retro",
+                "inbound": "classic",
+                "outlet": "classic"
+              },
+              "sound": false,
+              "reducedMotion": false,
+              "speed": 1,
+              "inspection": {
+                "view": "story",
+                "solo": true
+              },
+              "viewBox": "410 145 900 506.84",
+              "width": 1536,
+              "height": 865,
+              "ownership": {
+                "held": [],
+                "idlePen": false,
+                "receivingPaper": null,
+                "story": {
+                  "id": "preview-1795992426552-0.5",
+                  "kind": "smoke-break",
+                  "character": "atlas",
+                  "preview": true,
+                  "elapsedMs": 12200,
+                  "stage": "Bell says “Put it out!”",
+                  "owners": {
+                    "tray": "desk",
+                    "cigarette": "right",
+                    "lighter": "storage"
+                  },
+                  "contacts": {
+                    "flameGap": 193.61430134095585,
+                    "mouthGap": 31.992309605492455,
+                    "trayGap": 86.71805172303644
+                  },
+                  "lit": true,
+                  "dragged": true,
+                  "extinguished": false,
+                  "boss": true,
+                  "payoff": true
+                }
+              }
+            },
+            "bytes": 856178
+          }
+        },
+        {
+          "phase": "Extinguish the stub",
+          "clock": {
+            "targetMs": 15050,
+            "elapsedMs": 15050,
+            "reached": true,
+            "generation": 3
+          },
+          "story": {
+            "id": "preview-1795992426552-0.5",
+            "kind": "smoke-break",
+            "character": "atlas",
+            "preview": true,
+            "elapsedMs": 15050,
+            "stage": "Extinguish the stub",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 265.8823262461417,
+              "mouthGap": 197.2407740257502,
+              "trayGap": 0.3818417127688109
+            },
+            "lit": false,
+            "dragged": true,
+            "extinguished": true,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 769.5600037574768,
+            "y": 521.1199998855591,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 947.3817664563088,
+            "y": 564.9911824051587
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 304.5104518591427,
+            "mouth": 197.24079878329638,
+            "tray": 0.3818682719752605,
+            "rightGrip": 0.00002918910875379285,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": false,
+            "bell": true,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "ash": 17,
+            "well": 156
+          }
+        },
+        {
+          "phase": "Bell leaves",
+          "clock": {
+            "targetMs": 18400,
+            "elapsedMs": 18400,
+            "reached": true,
+            "generation": 3
+          },
+          "story": {
+            "id": "preview-1795992426552-0.5",
+            "kind": "smoke-break",
+            "character": "atlas",
+            "preview": true,
+            "elapsedMs": 18400,
+            "stage": "Bell leaves",
+            "owners": {
+              "tray": "storage",
+              "cigarette": "storage",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 237.82243537139587,
+              "mouthGap": 120.17557915486721,
+              "trayGap": 51.49951412130417
+            },
+            "lit": false,
+            "dragged": true,
+            "extinguished": true,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 769.5600037574768,
+            "y": 521.1199998855591,
+            "angle": 0
+          },
+          "flame": {
+            "x": 644.9899291992188,
+            "y": 529.1332397460938
+          },
+          "ember": {
+            "x": 912.854303097342,
+            "y": 603.4548656503512
+          },
+          "well": {
+            "x": 916.9657592773438,
+            "y": 572.0210571289062
+          },
+          "distances": {
+            "flame": 277.9838608280811,
+            "mouth": 120.23016564353186,
+            "tray": 31.70155185606751,
+            "rightGrip": 0.0740925143531759,
+            "leftGrip": 40.55151561216251
+          },
+          "visible": {
+            "tray": false,
+            "lighter": false,
+            "cigarette": false,
+            "fire": false,
+            "glow": false,
+            "bell": true,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "storage",
+            "lighter": "storage",
+            "tray": "storage"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {}
+        }
+      ],
+      "generation": 3,
+      "continuous": {
+        "flame": [
+          {
+            "ms": 4428,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4444,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4460,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4476,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4492,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4508,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4524,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4540,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4556,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4572,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4588,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4604,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4620,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4636,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4652,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4668,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4680,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4680,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4696,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4712,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4728,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4744,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4760,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4776,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4792,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4808,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4824,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4840,
+            "error": 0.05405735058419242
+          },
+          {
+            "ms": 4856,
+            "error": 0.05405735058419242
+          }
+        ],
+        "mouth": [
+          {
+            "ms": 7240,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7256,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7272,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7288,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7304,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7320,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7336,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7352,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7368,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7384,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7400,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7416,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7432,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7448,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7464,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7480,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7496,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7512,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7528,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7544,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7560,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7576,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7580,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7580,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7596,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7612,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7628,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7644,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7660,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7676,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7692,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7708,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7724,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7740,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7756,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7772,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7788,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7804,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7820,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7836,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7852,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7868,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7884,
+            "error": 0.7149270997913779
+          },
+          {
+            "ms": 7900,
+            "error": 0.7149270997913779
+          }
+        ],
+        "tray": [
+          {
+            "ms": 14792,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14808,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14824,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14840,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14856,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14872,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14888,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14904,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14920,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14936,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14952,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14968,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 14984,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15000,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15016,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15032,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15048,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15050,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15050,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15066,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15082,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15098,
+            "error": 0.3818417127688109
+          },
+          {
+            "ms": 15114,
+            "error": 0.3818417127688109
+          }
+        ]
+      }
+    },
+    {
+      "character": "aureus",
+      "room": "study",
+      "rows": [
+        {
+          "phase": "Set the ashtray down",
+          "clock": {
+            "targetMs": 2300,
+            "elapsedMs": 2300,
+            "reached": true,
+            "generation": 4
+          },
+          "story": {
+            "id": "preview-1795992434348-0.5",
+            "kind": "smoke-break",
+            "character": "aureus",
+            "preview": true,
+            "elapsedMs": 2300,
+            "stage": "Set the ashtray down",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "storage",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 241.26830440832555,
+              "mouthGap": 309.58188581515304,
+              "trayGap": 92.7450789738752
+            },
+            "lit": false,
+            "dragged": false,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 777.7199982404709,
+            "y": 284.99998819828033,
+            "angle": 0
+          },
+          "flame": {
+            "x": 4,
+            "y": -48
+          },
+          "ember": {
+            "x": 42,
+            "y": 0
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 61.220911460055866,
+            "mouth": 869.7406215541155,
+            "tray": 1066.887997870442,
+            "rightGrip": 1051.4014665204381,
+            "leftGrip": 896.4627052004626
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": false,
+            "fire": false,
+            "glow": false,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "storage",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {}
+        },
+        {
+          "phase": "Strike the lighter",
+          "clock": {
+            "targetMs": 4680,
+            "elapsedMs": 4680,
+            "reached": true,
+            "generation": 4
+          },
+          "story": {
+            "id": "preview-1795992434348-0.5",
+            "kind": "smoke-break",
+            "character": "aureus",
+            "preview": true,
+            "elapsedMs": 4680,
+            "stage": "Strike the lighter",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "left"
+            },
+            "contacts": {
+              "flameGap": 5.684341886080802e-14,
+              "mouthGap": 263.4970748461199,
+              "trayGap": 162.99478009870398
+            },
+            "lit": true,
+            "dragged": false,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 777.7199982404709,
+            "y": 284.99998819828033,
+            "angle": 0
+          },
+          "flame": {
+            "x": 808.5956420898438,
+            "y": 478.9097900390625
+          },
+          "ember": {
+            "x": 808.5956141398624,
+            "y": 478.90978967325606
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 0.00002795237507448499,
+            "mouth": 263.4970748461199,
+            "tray": 162.99478009870398,
+            "rightGrip": 0,
+            "leftGrip": 0.000027952375075228887
+          },
+          "visible": {
+            "tray": true,
+            "lighter": true,
+            "cigarette": true,
+            "fire": true,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "left",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "flame": 83,
+            "lighter": 935,
+            "ember": 32
+          }
+        },
+        {
+          "phase": "Take a drag",
+          "clock": {
+            "targetMs": 7580,
+            "elapsedMs": 7580,
+            "reached": true,
+            "generation": 4
+          },
+          "story": {
+            "id": "preview-1795992434348-0.5",
+            "kind": "smoke-break",
+            "character": "aureus",
+            "preview": true,
+            "elapsedMs": 7580,
+            "stage": "Take a drag",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 329.92554713204436,
+              "mouthGap": 0,
+              "trayGap": 308.3185387481951
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 777.7199982404709,
+            "y": 284.99998819828033,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 862.1317321446013,
+            "y": 268.5920227060101
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 339.0553107421591,
+            "mouth": 0.000028018499198686475,
+            "tray": 308.31852343362397,
+            "rightGrip": 0.000028018499198686475,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "filter": 60,
+            "eyeOcclusion": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "phase": "Exhale",
+          "clock": {
+            "targetMs": 8620,
+            "elapsedMs": 8620,
+            "reached": true,
+            "generation": 4
+          },
+          "story": {
+            "id": "preview-1795992434348-0.5",
+            "kind": "smoke-break",
+            "character": "aureus",
+            "preview": true,
+            "elapsedMs": 8620,
+            "stage": "Exhale",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 231.1556134503574,
+              "mouthGap": 188.24843734643218,
+              "trayGap": 122.78086558367241
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": false,
+            "payoff": false
+          },
+          "mouth": {
+            "x": 777.7199982404709,
+            "y": 284.99998819828033,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 894.6374535900915,
+            "y": 453.94457839814385
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 260.6763789582352,
+            "mouth": 188.24842614563903,
+            "tray": 122.78087364771372,
+            "rightGrip": 0.000016896329354096773,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": false,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "smoke": 61
+          }
+        },
+        {
+          "phase": "Bell says “Put it out!”",
+          "clock": {
+            "targetMs": 12200,
+            "elapsedMs": 12200,
+            "reached": true,
+            "generation": 4
+          },
+          "story": {
+            "id": "preview-1795992434348-0.5",
+            "kind": "smoke-break",
+            "character": "aureus",
+            "preview": true,
+            "elapsedMs": 12200,
+            "stage": "Bell says “Put it out!”",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 193.9587486633034,
+              "mouthGap": 249.3757717581095,
+              "trayGap": 85.9927932744152
+            },
+            "lit": true,
+            "dragged": true,
+            "extinguished": false,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 777.7199982404709,
+            "y": 284.99998819828033,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 874.4120698703252,
+            "y": 518.8941121479505
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 229.63455047415053,
+            "mouth": 249.3757717581095,
+            "tray": 85.9927932744152,
+            "rightGrip": 0,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": true,
+            "bell": true,
+            "caption": true
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "bell": 5764,
+            "gripper": 151,
+            "caption": 5178
+          },
+          "soloCapture": {
+            "metadata": {
+              "version": 1,
+              "source": "synthetic-only",
+              "eventId": "office.smoke-break",
+              "phase": "Bell says “Put it out!”",
+              "bookmark": "Bell reprimands the Worker",
+              "targetMs": 12200,
+              "elapsedMs": 12200,
+              "generation": 4,
+              "character": "aureus",
+              "room": "study",
+              "styles": {
+                "machine": "retro",
+                "inbound": "classic",
+                "outlet": "classic"
+              },
+              "sound": false,
+              "reducedMotion": false,
+              "speed": 1,
+              "inspection": {
+                "view": "story",
+                "solo": true
+              },
+              "viewBox": "410 145 900 506.84",
+              "width": 1536,
+              "height": 865,
+              "ownership": {
+                "held": [],
+                "idlePen": false,
+                "receivingPaper": null,
+                "story": {
+                  "id": "preview-1795992434348-0.5",
+                  "kind": "smoke-break",
+                  "character": "aureus",
+                  "preview": true,
+                  "elapsedMs": 12200,
+                  "stage": "Bell says “Put it out!”",
+                  "owners": {
+                    "tray": "desk",
+                    "cigarette": "right",
+                    "lighter": "storage"
+                  },
+                  "contacts": {
+                    "flameGap": 193.9587486633034,
+                    "mouthGap": 249.3757717581095,
+                    "trayGap": 85.9927932744152
+                  },
+                  "lit": true,
+                  "dragged": true,
+                  "extinguished": false,
+                  "boss": true,
+                  "payoff": true
+                }
+              }
+            },
+            "bytes": 918516
+          }
+        },
+        {
+          "phase": "Extinguish the stub",
+          "clock": {
+            "targetMs": 15050,
+            "elapsedMs": 15050,
+            "reached": true,
+            "generation": 4
+          },
+          "story": {
+            "id": "preview-1795992434348-0.5",
+            "kind": "smoke-break",
+            "character": "aureus",
+            "preview": true,
+            "elapsedMs": 15050,
+            "stage": "Extinguish the stub",
+            "owners": {
+              "tray": "desk",
+              "cigarette": "right",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 265.5023110795003,
+              "mouthGap": 277.76005933277344,
+              "trayGap": 0
+            },
+            "lit": false,
+            "dragged": true,
+            "extinguished": true,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 777.7199982404709,
+            "y": 284.99998819828033,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 946.9999915539651,
+            "y": 564.9999714676587
+          },
+          "well": {
+            "x": 947,
+            "y": 565
+          },
+          "distances": {
+            "flame": 304.1381147509585,
+            "mouth": 277.7600325099252,
+            "tray": 0.000029756175911276605,
+            "rightGrip": 0.000029756175911276605,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": true,
+            "lighter": false,
+            "cigarette": true,
+            "fire": false,
+            "glow": false,
+            "bell": true,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "right",
+            "lighter": "storage",
+            "tray": "desk"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {
+            "ash": 17,
+            "well": 159
+          }
+        },
+        {
+          "phase": "Bell leaves",
+          "clock": {
+            "targetMs": 18400,
+            "elapsedMs": 18400,
+            "reached": true,
+            "generation": 4
+          },
+          "story": {
+            "id": "preview-1795992434348-0.5",
+            "kind": "smoke-break",
+            "character": "aureus",
+            "preview": true,
+            "elapsedMs": 18400,
+            "stage": "Bell leaves",
+            "owners": {
+              "tray": "storage",
+              "cigarette": "storage",
+              "lighter": "storage"
+            },
+            "contacts": {
+              "flameGap": 237.84149377412126,
+              "mouthGap": 270.3085844101249,
+              "trayGap": 51.456355813457826
+            },
+            "lit": false,
+            "dragged": true,
+            "extinguished": true,
+            "boss": true,
+            "payoff": true
+          },
+          "mouth": {
+            "x": 777.7199982404709,
+            "y": 284.99998819828033,
+            "angle": 0
+          },
+          "flame": {
+            "x": 645,
+            "y": 529
+          },
+          "ember": {
+            "x": 912.8885438199983,
+            "y": 603.4338085214449
+          },
+          "well": {
+            "x": 917,
+            "y": 572
+          },
+          "distances": {
+            "flame": 278.0371625538685,
+            "mouth": 270.30484112801116,
+            "tray": 31.70155185606751,
+            "rightGrip": 0.07301332308093439,
+            "leftGrip": 40.595120357286646
+          },
+          "visible": {
+            "tray": false,
+            "lighter": false,
+            "cigarette": false,
+            "fire": false,
+            "glow": false,
+            "bell": true,
+            "caption": false
+          },
+          "owners": {
+            "cigarette": "storage",
+            "lighter": "storage",
+            "tray": "storage"
+          },
+          "caption": "Put it out!",
+          "operationalHeld": [],
+          "observation": null,
+          "busy": false,
+          "painted": {}
+        }
+      ],
+      "generation": 4,
+      "continuous": {
+        "flame": [
+          {
+            "ms": 4428,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4444,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4460,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4476,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4492,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4508,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4524,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4540,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4556,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4572,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4588,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4604,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4620,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4636,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4652,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4668,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4680,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4680,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4696,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4712,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4728,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4744,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4760,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4776,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4792,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4808,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4824,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4840,
+            "error": 5.684341886080802e-14
+          },
+          {
+            "ms": 4856,
+            "error": 5.684341886080802e-14
+          }
+        ],
+        "mouth": [
+          {
+            "ms": 7240,
+            "error": 0
+          },
+          {
+            "ms": 7256,
+            "error": 0
+          },
+          {
+            "ms": 7272,
+            "error": 0
+          },
+          {
+            "ms": 7288,
+            "error": 0
+          },
+          {
+            "ms": 7304,
+            "error": 0
+          },
+          {
+            "ms": 7320,
+            "error": 0
+          },
+          {
+            "ms": 7336,
+            "error": 0
+          },
+          {
+            "ms": 7352,
+            "error": 0
+          },
+          {
+            "ms": 7368,
+            "error": 0
+          },
+          {
+            "ms": 7384,
+            "error": 0
+          },
+          {
+            "ms": 7400,
+            "error": 0
+          },
+          {
+            "ms": 7416,
+            "error": 0
+          },
+          {
+            "ms": 7432,
+            "error": 0
+          },
+          {
+            "ms": 7448,
+            "error": 0
+          },
+          {
+            "ms": 7464,
+            "error": 0
+          },
+          {
+            "ms": 7480,
+            "error": 0
+          },
+          {
+            "ms": 7496,
+            "error": 0
+          },
+          {
+            "ms": 7512,
+            "error": 0
+          },
+          {
+            "ms": 7528,
+            "error": 0
+          },
+          {
+            "ms": 7544,
+            "error": 0
+          },
+          {
+            "ms": 7560,
+            "error": 0
+          },
+          {
+            "ms": 7576,
+            "error": 0
+          },
+          {
+            "ms": 7580,
+            "error": 0
+          },
+          {
+            "ms": 7580,
+            "error": 0
+          },
+          {
+            "ms": 7596,
+            "error": 0
+          },
+          {
+            "ms": 7612,
+            "error": 0
+          },
+          {
+            "ms": 7628,
+            "error": 0
+          },
+          {
+            "ms": 7644,
+            "error": 0
+          },
+          {
+            "ms": 7660,
+            "error": 0
+          },
+          {
+            "ms": 7676,
+            "error": 0
+          },
+          {
+            "ms": 7692,
+            "error": 0
+          },
+          {
+            "ms": 7708,
+            "error": 0
+          },
+          {
+            "ms": 7724,
+            "error": 0
+          },
+          {
+            "ms": 7740,
+            "error": 0
+          },
+          {
+            "ms": 7756,
+            "error": 0
+          },
+          {
+            "ms": 7772,
+            "error": 0
+          },
+          {
+            "ms": 7788,
+            "error": 0
+          },
+          {
+            "ms": 7804,
+            "error": 0
+          },
+          {
+            "ms": 7820,
+            "error": 0
+          },
+          {
+            "ms": 7836,
+            "error": 0
+          },
+          {
+            "ms": 7852,
+            "error": 0
+          },
+          {
+            "ms": 7868,
+            "error": 0
+          },
+          {
+            "ms": 7884,
+            "error": 0
+          },
+          {
+            "ms": 7900,
+            "error": 0
+          }
+        ],
+        "tray": [
+          {
+            "ms": 14792,
+            "error": 0
+          },
+          {
+            "ms": 14808,
+            "error": 0
+          },
+          {
+            "ms": 14824,
+            "error": 0
+          },
+          {
+            "ms": 14840,
+            "error": 0
+          },
+          {
+            "ms": 14856,
+            "error": 0
+          },
+          {
+            "ms": 14872,
+            "error": 0
+          },
+          {
+            "ms": 14888,
+            "error": 0
+          },
+          {
+            "ms": 14904,
+            "error": 0
+          },
+          {
+            "ms": 14920,
+            "error": 0
+          },
+          {
+            "ms": 14936,
+            "error": 0
+          },
+          {
+            "ms": 14952,
+            "error": 0
+          },
+          {
+            "ms": 14968,
+            "error": 0
+          },
+          {
+            "ms": 14984,
+            "error": 0
+          },
+          {
+            "ms": 15000,
+            "error": 0
+          },
+          {
+            "ms": 15016,
+            "error": 0
+          },
+          {
+            "ms": 15032,
+            "error": 0
+          },
+          {
+            "ms": 15048,
+            "error": 0
+          },
+          {
+            "ms": 15050,
+            "error": 0
+          },
+          {
+            "ms": 15050,
+            "error": 0
+          },
+          {
+            "ms": 15066,
+            "error": 0
+          },
+          {
+            "ms": 15082,
+            "error": 0
+          },
+          {
+            "ms": 15098,
+            "error": 0
+          },
+          {
+            "ms": 15114,
+            "error": 0
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "cuts": [
+    "stop",
+    "reset",
+    "replace",
+    "reduced"
+  ],
+  "passed": true,
+  "sources": {
+    "visualizer/prototype/index.html": "291f8f1451e09e7078e02d26d7e5930d0aa95b9f96724c244f7c70d27ac0c43c",
+    "visualizer/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/app.js": "01df7bfb2a8a44c3628a92ccd92b651501d4cfb927ebd21fda1bf1b23b8e3856",
+    "visualizer/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "visualizer/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "visualizer/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "visualizer/prototype/entertainment-director.mjs": "82e1a31b9a5e43175843063bab5f7dc1fab0f946e36761cb7c6d15d3094c55c1",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0",
+    "visualizer/prototype/pixel-head.js": "d9ee9c8c75690dcf81a87a1096183426839df894e7197747077f13668ea432b5",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/sound.js": "f2bca68ff2f589d98be1a7a82bd47f61915c85a159b3e407ab0a559ae9ed60f9",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "cfda7fb4b64ef7c64e4a047f998a51ca1db0c5d9974a9aa974bccb430361543e",
+    "visualizer/prototype/worker-attachments.mjs": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+    "visualizer/prototype/automatic-dj.mjs": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6",
+    "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/office-story-audio.mjs": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/background-colleagues.mjs": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6",
+    "visualizer/prototype/hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+    "visualizer/prototype/office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/automatic-dj-core.mjs": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72",
+    "visualizer/prototype/office-stories.mjs": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9",
+    "visualizer/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "visualizer/prototype/music-tags.mjs": "9a7aca22c16f3476eb893f862393c0188a4d4550ac385eb78e0cf50063687f39",
+    "visualizer/prototype/c18-dj-library.mjs": "de3863427aa2df36e54566c4c715304d693f957c81596b71ce817571c8fcb4bf",
+    "visualizer/prototype/cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/test-studio-runtime.mjs": "348a0c6d5c71445acf2c3e8645ca6cba5a55cead1ebe13e8435d7cda3e2a5bc9",
+    "visualizer/prototype/test-studio-catalog.mjs": "a2efde9972c590c5bd1e80e41abf866813139e8d8a24e6140cd16d3af7a20e77",
+    "visualizer/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+    "visualizer/prototype/test-studio-inspector.mjs": "3cd505261984cc8697e6455ccc080c28db310b892935dd3ec1412d9a8238e26c",
+    "visualizer/prototype/cast-rig.js": "5066058c01cfcec2c74c3db48df978c9df7e55a61f32fd38499025ac313ae127",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  },
+  "driverSha256": "16ea7e00122200293f2ad0a026902a65becab25f5ebf4d6e0b3788c64cfd3948"
+}

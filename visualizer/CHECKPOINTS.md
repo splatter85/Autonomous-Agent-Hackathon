@@ -302,7 +302,7 @@ Implemented occasional safe character-specific writing/desk/window closeups usin
 
 205/205 tests; 9 rendered sequences/45 originals; 16 core +6 supplementary +4 defect checks; four native-time recordings/435 camera changes. Independent actual-image reviews closed Pixel blend magnification, raw SVG focus, role priority and active-art gates. A mislabeled derived filmstrip was corrected with image geometry, preserving its original. Every one of 67 served runtime files matches. Full D1 archive: 160 files / 48,827,574 bytes, individually hashed.
 
-Windows ABBA has 2,164 native intervals, ~60.002 FPS, p95 16.7-16.8ms/max16.8ms, none >25ms. Task/frame 1.153 to 1.382ms; script/frame .371 to .397ms. Limited active-scene process measurements; no old Mac timing comparison or long-run/hardware CPU claim.
+Windows ABBA has 2,164 native intervals, ~60.002 FPS, p95 16.7-16.8ms/max 16.8 ms, none >25ms. Task/frame 1.153 to 1.382ms; script/frame .371 to .397ms. Limited active-scene process measurements; no old Mac timing comparison or long-run/hardware CPU claim.
 
 Next: D2/P40 physical indicators, then combined D3. Native parent remains active. No replay, sandbox controls, shifts, scheduling, C21, main merge or concurrent Builder modification. Final native/RAM and remote publication are retained separately from the tested source.
 
@@ -356,6 +356,41 @@ Frozen runtime a85f798ef000934022b64dcfaba782e4e99552e2 on work/agent-visualizer
 
 Email uses authoritative capture evidence for pneumatic arrival and a visible gripper/feeder handoff. Physical receiving uses Bolt, Reginald, Tank or Zip and twelve complete routines. Three independent machine families and three inbound/outlet pipe families share fixed contacts. Unknown/replay/stale/imported evidence cannot invent arrivals or idle/role activity. Source counts advance independently of the bounded visual queue. Original synthesized footsteps/feeder cues, safe glances/camera visits and lifecycle cleanup reuse the existing infrastructure.
 
-252 tests pass. Final actual 27-equipment/12-delivery matrix,21 email positions,four native films,all-cast source/UI/lifecycle checks and independently retested defects pass. Matched same-PC ABBA has7,940 intervals,~60FPS,p95 16.7–16.8ms,max16.8ms,none>25ms. Active Tank adds.556ms task/interval against baseline idle; existing scenarios add-.009 to.090ms. Added resources and bounded heap behavior are reported without universal performance claims. The canonical export has79 payloads/13,361,575 bytes (+81,689), all hash-verified;12 fresh/no-op/tamper/refresh/config/race/backup checks pass. Separate Hermes/Codex copies are staged, not deployed.
+252 tests pass. Final actual 27-equipment/12-delivery matrix,21 email positions,four native films,all-cast source/UI/lifecycle checks and independently retested defects pass. Matched same-PC ABBA has7,940 intervals,~60FPS,p95 16.7–16.8ms,max 16.8 ms,none>25ms. Active Tank adds.556ms task/interval against baseline idle; existing scenarios add-.009 to.090ms. Added resources and bounded heap behavior are reported without universal performance claims. The canonical export has79 payloads/13,361,575 bytes (+81,689), all hash-verified;12 fresh/no-op/tamper/refresh/config/race/backup checks pass. Separate Hermes/Codex copies are staged, not deployed.
 
 [Closeout](prototype/work-notes/polish-e-closeout.md), [independent qualification](prototype/evidence/polish-e/qualification/README.md), [exact target/native/NAV/RAM and handoff receipt](prototype/evidence/polish-e/delivery.md). Existing AV16 consistent-cut/coverage/restart and owner visual/listening/fatigue acceptance remain separate. No live desk mutation, separate backup deployment or contest submission.
+
+## Package F - F1/F2 checkpoint (2026-11-29)
+
+Owner approved Package F and assigned F1/F2 in this instance; F3-F6 continue in a new one.
+[Campaign](../docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md),
+[specification](prototype/work-notes/polish-f-specification.md),
+[closeout](prototype/work-notes/polish-f-f1-f2-closeout.md),
+[next-instance handoff](prototype/work-notes/polish-f-handoff.md),
+[Git/native/export receipt](prototype/evidence/polish-f/delivery.md).
+
+The nine-module Animation Test Studio reuses canonical index.html in source-disabled synthetic mode.
+227 source-bound entries include 200 direct controls and 27 coupled/source references; 265 Node tests
+and actual Windows browser checks pass. Independent review verifies all seven camera subjects,
+work interventions, held-pen motion, visual speed, hidden/pause/Stop/Reset and zero residual audio loops.
+F4 plans three original background colleagues with higher-quality silhouettes/materials and simpler
+hands than the main Worker; none are drawn yet. Native IDs agent-visualizer-polish-f-f1 through -f6.
+Preserve qualified A-E/C21 and the a85f798 release. AV16 and owner acceptance remain separate.
+
+## Package F - F3-F6 continuation complete (2026-11-29)
+
+All six Package F engineering stages and the scoped native campaign are complete on `work/agent-visualizer-polish-f-20261129`. Runtime `f388f7965dcf217788f050db7e75ed5bad653961` is published and exported to an immutable 88-file copy on Splatter, preview port 58022. The earlier F1/F2 preview 58021 and qualified E release remain intact.
+
+F3 adds five inspection views/solo layers, six continuous capture recipes with 18 bookmarks, bounded PNG/contact-sheet/metadata export and supported silent Repeat. F4 adds original Lark, Spool and Pip designs with simpler grippers. F5 repairs measured cup/mouth, copier, banner/head and table contacts, and follows actual soundtrack bass accents with four cast-specific head/optic motions during current quiet idle or head-down work.
+
+F6 passes 275 Node tests, 200 direct studio actions, independent actual-render/contact/motion/source reviews, 4,340 native Windows timing intervals (max 16.8 ms, music task cost +0.185ms/frame), twelve complete cleanup sequences, all 88 exact Git/manifest payloads and 107 local import/HTML edges, twelve safe export/refresh boundaries, and cold normal/studio loading with a decoded 1536 x 865 timed capture. Source applicability, real-time versus controlled sampling and canceled duplicate capture-image requests are explicit in evidence.
+
+[Complete closeout](prototype/work-notes/polish-f-closeout.md), [performance](prototype/evidence/polish-f/performance/README.md), [independent integration/export review](prototype/work-notes/polish-f-integration-review.md), [cold release check](prototype/evidence/polish-f/export-browser/README.md) and [final delivery](prototype/evidence/polish-f/delivery-final.md). Three requested native GPT-6.2 Astra Ultra helpers were available; root alone owned Git/native integration. AV16 producer semantics and owner visual/listening/fatigue acceptance remain open. No main/live desk deployment or submission occurred.
+
+## Package G - defects, architecture and extended office life complete (2026-11-29)
+
+Frozen runtime `b12ea00f2a3fdb1818b907c01d720296ae5fb097` completes G1-G7 on the isolated F/G branch. Defects are repaired, actual composed attachment and finite ownership contracts govern props, the copier is permanent, four local music folders drive workload and audible Country hats, and the finite cigarette/lighter/Bell story cleans up on work and interruption. The later desk-pop addition provides a digital board on two chains with a ten-second hold, witnessed counting, visible flash/recoil/side casing, three variants and an actual muzzle-ray ceiling hit with falling chips.
+
+322 Node checks, 207 Studio actions, 27 reference rows, 48 shot combinations, 32 board/headwear combinations, nine interruption routes and cold exported recipes pass. Native G5/G6 ABBA records 5,100 intervals, max 16.8 ms, none over 25 ms; full events leave no temporary event nodes or additional documents/listeners. The immutable export has 98 payloads / 13,582,442 bytes and 127 resolved dependency edges. New Splatter preview port 58023 preserves both previous F listeners and all E/F copies.
+
+[Final closeout](prototype/work-notes/polish-g-closeout.md), [delivery/native/publication receipt](prototype/evidence/polish-g/delivery-final.md), [G5 preserved checkpoint](prototype/evidence/polish-g/g5-delivery.md) and [independent preservation](prototype/evidence/polish-g/g7-independent-preservation.md). All three native GPT-6.2 Astra Ultra helpers were available with disjoint authorship and rotated independent actual-render/motion reviews; root alone integrates Git and native records. The scoped G completion leaves AV16 producer semantics, owner visual/listening/fatigue acceptance, main and live desks separate.

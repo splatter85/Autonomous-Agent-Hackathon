@@ -1,5 +1,21 @@
 /** Shared contact solver and deterministic cosmetic motion; no operational state. */
 const rad = Math.PI / 180;
+export const WRITING_PEN_ROTATION=140;
+// Keep the same barrel angle relative to the opposed pads as the hand rolls.
+export const WRITING_HAND_ROTATION=WRITING_PEN_ROTATION-99;
+export const PEN_PINCH=Object.freeze({x:-26,y:0});
+
+export function writingPenAngles(character) {
+  // Pixel's palm keeps its own reach calibration around the steeper shaft.
+  return character==='pixel'
+    ? {barrel:75,hand:52}
+    : {barrel:WRITING_PEN_ROTATION,hand:WRITING_HAND_ROTATION};
+}
+
+export function penGripAtNib(nib,rotation=WRITING_PEN_ROTATION,angle=WRITING_HAND_ROTATION){
+  return {x:nib.x+PEN_PINCH.x*Math.cos(rotation*rad),y:nib.y+PEN_PINCH.x*Math.sin(rotation*rad),angle};
+}
+
 const clamp = (n,a,b)=>Math.max(a,Math.min(b,n));
 const specs = {
   left:{shoulder:[395,582],elbow:[281,724],wrist:[325,819],grip:[356,867]},
@@ -15,16 +31,37 @@ export function pixelContact(pose,side){
   const angle=((pose[side+'Shoulder']||0)+(pose[side+'Elbow']||0)+(pose[side+'Wrist']||0))*rad;
   return{x:768+(pose.shiftX||0)+.48*(p[0]-543),y:177+.48*(p[1]+86*.095*recline*1.55),angle:Math.atan2(Math.sin(angle)*sy,Math.cos(angle)*sx)/rad+(pose.lean||0)};
 }
+// Shoulder-width stance. The elbow should sit this far outside its shoulder
+// (rest is 114 px). Stronger pulls are tried first; the first one that keeps the
+// fingertip registered and the hand angle close to the plain solution wins.
+const ELBOW_LEVELS=[{out:84,pull:.03,cap:120},{out:76,pull:.015,cap:60},{out:68,pull:.008,cap:30},{out:58,pull:.004,cap:12}];
+/** How far the elbow sits outside its shoulder, in source px (rest is 114). */
+export function elbowOutward(pose,side){
+  const s=specs[side],elbow=turn(s.elbow,s.shoulder,pose[side+'Shoulder']||0);
+  return (elbow[0]-s.shoulder[0])*(side==='left'?-1:1);
+}
+const ELBOW_BASE={out:20,pull:.003,cap:4};
 export function solveContact(side,target,initial={},options={}){
+  const plain=solveOnce(side,target,initial,options.preferElbowOut?ELBOW_BASE:null);
+  if(!options.preferElbowOut)return plain;
+  const tolerance=Math.max(1.5,plain.error+.5);
+  const handAngle=r=>Number.isFinite(target.angle)?Math.abs(((r.contact.angle-target.angle+540)%360)-180):0;
+  for(const level of ELBOW_LEVELS){
+    const wide=solveOnce(side,target,initial,level);
+    if(wide.error<=tolerance&&handAngle(wide)<=handAngle(plain)+24)return wide;
+  }
+  return plain;
+}
+function solveOnce(side,target,initial,elbowPull){
   const keys=['Shoulder','Elbow','Wrist'].map(j=>side+j),limits=[135,145,95];
   const base={...initial,recline:0};
   const anchor=pixelContact(base,side),continuity=Math.hypot(anchor.x-target.x,anchor.y-target.y)<35?.005:0;
   const cost=p=>{const g=pixelContact(p,side);const angle=Number.isFinite(target.angle)?((g.angle-target.angle+540)%360)-180:0;
-    // A weak, bounded elbow preference chooses the outward alternative in
-    // desk-working poses without moving a registered fingertip off its prop.
+    // A bounded elbow preference chooses the outward alternative without
+    // moving a registered fingertip off its prop.
     const s=specs[side],elbow=turn(s.elbow,s.shoulder,p[keys[0]]||0);
     const outward=(elbow[0]-s.shoulder[0])*(side==='left'?-1:1);
-    const elbowCost=options.preferElbowOut?Math.min(4,.003*Math.max(0,20-outward)**2):0;
+    const elbowCost=elbowPull?Math.min(elbowPull.cap,elbowPull.pull*Math.max(0,elbowPull.out-outward)**2):0;
     return(g.x-target.x)**2+(g.y-target.y)**2+angle**2*.015+(p[keys[2]]||0)**2*.00003+continuity*keys.reduce((sum,key)=>sum+((p[key]||0)-(base[key]||0))**2,0)+elbowCost;};
   const candidates=[base,...[-65,65].map(elbow=>({...base,[keys[1]]:elbow,[keys[2]]:0})),...[-100,100].map(shoulder=>({...base,[keys[0]]:shoulder,[keys[1]]:0,[keys[2]]:0}))];
   let best=base,bestCost=Infinity;

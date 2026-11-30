@@ -59,6 +59,32 @@ export function atlasTravel(weights, gazeX, gazeY) {
   return {x,y};
 }
 
+const atlasExpressions = Object.freeze({
+  neutral: {x:0, y:0, scale:1},
+  focused: {x:0, y:0, scale:.94},
+  curious: {x:5, y:-3, scale:1.02},
+  happy: {x:0, y:0, scale:1.05},
+  concerned: {x:0, y:4, scale:.9},
+  sleepy: {x:0, y:6, scale:.91},
+  surprised: {x:0, y:0, scale:1.12},
+  delighted: {x:0, y:-2, scale:1.08},
+  determined: {x:0, y:2, scale:.87},
+  wake: {x:0, y:-5, scale:1.1}
+});
+
+/** Expression offsets share the fixed aperture with deliberate gaze and music motion. */
+export function atlasOpticPose({weights,gazeX,gazeY,expression,headBob,blink}={}) {
+  const shape=Object.hasOwn(atlasExpressions,expression)?atlasExpressions[expression]:atlasExpressions.neutral;
+  const gaze=atlasTravel(weights,gazeX,gazeY);
+  const x=clamp(gaze.x+shape.x,-30,30);
+  const travelY=11-3*Math.abs(x)/30;
+  // Leave the central blue core clear at the narrow ends of the aperture.
+  const coreLimit=Math.min(travelY,39.5-28*shape.scale);
+  const bob=clamp(Number.isFinite(headBob)?headBob:0,0,1);
+  const y=clamp(gaze.y+shape.y+(travelY-gaze.y)*.78*bob,-coreLimit,coreLimit);
+  return {x,y,scale:shape.scale,lid:blink?'closed':expression==='sleepy'?'drowsy':'open'};
+}
+
 function setAttribute(node, name, value) {
   if (node.getAttribute(name)!==value) node.setAttribute(name,value);
 }
@@ -210,7 +236,18 @@ export function createAwareness({character='pixel',seed=0}={}) {
     let view=views.includes(target?.view)?target.view:baseView;
     let gaze=lookAt(target,eyeFrame)||{x:limit(base.gazeX),y:limit(base.gazeY)};
     let tilt=0;
-    if (reaction) {
+    const contact=(character==='pixel'||character==='nexus') && validPoint(target) && validPoint(eyeFrame) && target.contact;
+    if (contact) {
+      const dx=target.x-eyeFrame.x, dy=target.y-eyeFrame.y;
+      // Use the registered down-facing art when the sheet is under the chin.
+      // A side view pitches toward a low target and lifts toward a high one.
+      const side=contact==='right'?1:contact==='left'?-1:dx/Math.hypot(dx,45);
+      view=contact==='sheet'&&dy>Math.abs(dx)*1.4?'working':side<0?'left':'right';
+      const pitch=side*gaze.y*(character==='pixel'?11:12);
+      // In the down-facing portrait it is the chin, below the pivoting face,
+      // that should point toward the fingertips. Counter the torso's roll.
+      tilt=view==='working'?clamp(-pitch-(base.lean||0),-12,12):pitch;
+    } else if (reaction) {
       result.label=reaction.kind;
       gaze=lookAt(reaction.point,eyeFrame)||gaze;
       view=gaze.x<-.13?'left':gaze.x>.13?'right':'front';
@@ -242,7 +279,8 @@ export function createAwareness({character='pixel',seed=0}={}) {
     const alpha=-Math.expm1(-dt/profile.eye);
     eyeX+=(gaze.x-eyeX)*alpha; eyeY+=(gaze.y-eyeY)*alpha;
     twist+=(tilt-twist)*(-Math.expm1(-dt/(profile.eye*2)));
-    result.pose={viewWeights:headTurn(view,baseView),gazeX:eyeX,gazeY:eyeY,tilt:(base.tilt||0)+twist};
+    result.pose={viewWeights:headTurn(view,baseView),gazeX:eyeX,gazeY:eyeY,tilt:contact?twist:(base.tilt||0)+twist};
+    if (contact) result.pose.view=view;
     if (working && cosmetic && now<blinkUntil && !reaction) result.pose.blink=true;
     return result;
   }

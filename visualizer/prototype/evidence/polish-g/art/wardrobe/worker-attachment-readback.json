@@ -1,0 +1,434 @@
+{
+  "source": "G2 native public pose cases plus exact component bob inputs on isolated duplicate physical rigs",
+  "productionMountMatrixErrors": {
+    "pixel/pose.view-front": 1.6182661056518555e-05,
+    "pixel/pose.view-working": 1.6182661056518555e-05,
+    "pixel/pose.preset-relaxed": 1.555888513848913e-05,
+    "pixel/pose.tilt": 1.746461271068256e-05,
+    "nexus/pose.view-front": 4.5776369006489404e-07,
+    "nexus/pose.view-working": 4.5776369006489404e-07,
+    "nexus/pose.preset-relaxed": 3.3575170448330027e-06,
+    "nexus/pose.tilt": 4.989545232092496e-06,
+    "atlas/pose.view-front": 3.403425216674805e-05,
+    "atlas/pose.view-working": 3.403425216674805e-05,
+    "atlas/pose.preset-relaxed": 2.380575028837484e-05,
+    "atlas/pose.lean": 3.0095910346972232e-05,
+    "aureus/pose.view-front": 5.722045841594081e-07,
+    "aureus/pose.view-working": 5.722045841594081e-07,
+    "aureus/pose.preset-relaxed": 8.803221476227918e-06,
+    "aureus/pose.tilt": 5.165075435797917e-06
+  },
+  "componentFrames": [
+    {
+      "c": "pixel",
+      "view": "front",
+      "bob": 0,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 1.6182661056518555e-05,
+      "crown": {
+        "x": 768.0000100433826,
+        "y": 206.7999993339181,
+        "angle": 0
+      },
+      "mouth": {
+        "x": 768.0000100433826,
+        "y": 406.9199948608875,
+        "angle": 0
+      }
+    },
+    {
+      "c": "pixel",
+      "view": "working",
+      "bob": 1,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 1.589814030467096e-05,
+      "crown": {
+        "x": 764.6793388466605,
+        "y": 200.30989356637465,
+        "angle": -0.799999999999997
+      },
+      "mouth": {
+        "x": 767.6247066442551,
+        "y": 411.24261491889933,
+        "angle": -0.799999999999997
+      }
+    },
+    {
+      "c": "pixel",
+      "view": "working",
+      "bob": 0.4,
+      "lean": -8,
+      "recline": 15,
+      "tilt": -9,
+      "maxMatrixError": 2.8069913469153107e-05,
+      "crown": {
+        "x": 687.0603939390755,
+        "y": 246.50763285592114,
+        "angle": -16.781028275587975
+      },
+      "mouth": {
+        "x": 746.8363228990103,
+        "y": 431.6790424415011,
+        "angle": -16.781028275587975
+      }
+    },
+    {
+      "c": "pixel",
+      "view": "right",
+      "bob": 1,
+      "lean": 7,
+      "recline": 12,
+      "tilt": 10,
+      "maxMatrixError": 2.3449293166777352e-05,
+      "crown": {
+        "x": 843.1162722011798,
+        "y": 242.25967538896782,
+        "angle": 15.776200137957115
+      },
+      "mouth": {
+        "x": 787.1220200571781,
+        "y": 429.5688411258096,
+        "angle": 15.776200137957115
+      }
+    },
+    {
+      "c": "pixel",
+      "view": "front",
+      "bob": 1,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 1.6006827763703768e-05,
+      "crown": {
+        "x": 764.8305951772386,
+        "y": 211.1421262867519,
+        "angle": -0.799999999999997
+      },
+      "mouth": {
+        "x": 767.6247066442551,
+        "y": 411.24261491889933,
+        "angle": -0.799999999999997
+      }
+    },
+    {
+      "c": "nexus",
+      "view": "front",
+      "bob": 0,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 4.5776369006489404e-07,
+      "crown": {
+        "x": 769.6200022697449,
+        "y": 130.67997610569,
+        "angle": 0
+      },
+      "mouth": {
+        "x": 778.2600026130676,
+        "y": 225.05997985601425,
+        "angle": 0
+      }
+    },
+    {
+      "c": "nexus",
+      "view": "working",
+      "bob": 1,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 1.5125682466532453e-06,
+      "crown": {
+        "x": 771.452552467851,
+        "y": 134.47117080727074,
+        "angle": 0.7
+      },
+      "mouth": {
+        "x": 778.938867420366,
+        "y": 228.94968583727947,
+        "angle": 0.7
+      }
+    },
+    {
+      "c": "nexus",
+      "view": "working",
+      "bob": 0.4,
+      "lean": -8,
+      "recline": 15,
+      "tilt": -9,
+      "maxMatrixError": 1.1097905485257797e-05,
+      "crown": {
+        "x": 703.7842887331343,
+        "y": 182.46102288558933,
+        "angle": -16.21470358420734
+      },
+      "mouth": {
+        "x": 737.7079975183524,
+        "y": 263.22323589474837,
+        "angle": -16.21470358420734
+      }
+    },
+    {
+      "c": "nexus",
+      "view": "right",
+      "bob": 1,
+      "lean": 7,
+      "recline": 12,
+      "tilt": 10,
+      "maxMatrixError": 2.2857208023197018e-05,
+      "crown": {
+        "x": 835.6061846916737,
+        "y": 176.98164981411824,
+        "angle": 17.209903840958198
+      },
+      "mouth": {
+        "x": 816.0261287186108,
+        "y": 263.60924256803867,
+        "angle": 17.209903840958198
+      }
+    },
+    {
+      "c": "nexus",
+      "view": "front",
+      "bob": 1,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 1.5125682466532453e-06,
+      "crown": {
+        "x": 771.452552467851,
+        "y": 134.47117080727074,
+        "angle": 0.7
+      },
+      "mouth": {
+        "x": 778.938867420366,
+        "y": 228.94968583727947,
+        "angle": 0.7
+      }
+    },
+    {
+      "c": "atlas",
+      "view": "front",
+      "bob": 0,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 3.403425216674805e-05,
+      "crown": {
+        "x": 769.5600037574768,
+        "y": 360.28000578513513,
+        "angle": 0
+      },
+      "mouth": {
+        "x": 769.5600037574768,
+        "y": 521.1199998855591,
+        "angle": 0
+      }
+    },
+    {
+      "c": "atlas",
+      "view": "working",
+      "bob": 1,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 3.403425216674805e-05,
+      "crown": {
+        "x": 769.5600037574768,
+        "y": 360.28000578513513,
+        "angle": 0
+      },
+      "mouth": {
+        "x": 769.5600037574768,
+        "y": 521.1199998855591,
+        "angle": 0
+      }
+    },
+    {
+      "c": "atlas",
+      "view": "working",
+      "bob": 0.4,
+      "lean": -8,
+      "recline": 15,
+      "tilt": -9,
+      "maxMatrixError": 2.5224345449714747e-05,
+      "crown": {
+        "x": 745.8245502213523,
+        "y": 386.6250812176062,
+        "angle": -7.999999999999999
+      },
+      "mouth": {
+        "x": 766.43703708946,
+        "y": 533.2905461819819,
+        "angle": -7.999999999999999
+      }
+    },
+    {
+      "c": "atlas",
+      "view": "right",
+      "bob": 1,
+      "lean": 7,
+      "recline": 12,
+      "tilt": 10,
+      "maxMatrixError": 9.590870433839882e-06,
+      "crown": {
+        "x": 790.7599059253919,
+        "y": 381.4431649134021,
+        "angle": 7.000000000000001
+      },
+      "mouth": {
+        "x": 772.3998675188802,
+        "y": 530.9736781269509,
+        "angle": 7.000000000000001
+      }
+    },
+    {
+      "c": "atlas",
+      "view": "front",
+      "bob": 1,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 3.403425216674805e-05,
+      "crown": {
+        "x": 769.5600037574768,
+        "y": 360.28000578513513,
+        "angle": 0
+      },
+      "mouth": {
+        "x": 769.5600037574768,
+        "y": 521.1199998855591,
+        "angle": 0
+      }
+    },
+    {
+      "c": "aureus",
+      "view": "front",
+      "bob": 0,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 5.722045841594081e-07,
+      "crown": {
+        "x": 775.2899982333183,
+        "y": 172.259987866437,
+        "angle": 0
+      },
+      "mouth": {
+        "x": 777.7199982404709,
+        "y": 284.99998819828033,
+        "angle": 0
+      }
+    },
+    {
+      "c": "aureus",
+      "view": "working",
+      "bob": 1,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 1.2245834568602731e-06,
+      "crown": {
+        "x": 773.748069905608,
+        "y": 178.82905908269802,
+        "angle": -0.6000000000000014
+      },
+      "mouth": {
+        "x": 777.3585256190588,
+        "y": 291.5374313733136,
+        "angle": -0.6000000000000014
+      }
+    },
+    {
+      "c": "aureus",
+      "view": "working",
+      "bob": 0.4,
+      "lean": -8,
+      "recline": 15,
+      "tilt": -9,
+      "maxMatrixError": 2.0367766865092563e-05,
+      "crown": {
+        "x": 704.4221103082659,
+        "y": 211.133661788884,
+        "angle": -17.24000081380991
+      },
+      "mouth": {
+        "x": 740.1562400780124,
+        "y": 318.0882604931418,
+        "angle": -17.24000081380991
+      }
+    },
+    {
+      "c": "aureus",
+      "view": "right",
+      "bob": 1,
+      "lean": 7,
+      "recline": 12,
+      "tilt": 10,
+      "maxMatrixError": 4.02953737648204e-05,
+      "crown": {
+        "x": 837.8313244025057,
+        "y": 206.2865236527045,
+        "angle": 16.400000034229933
+      },
+      "mouth": {
+        "x": 812.1080701794281,
+        "y": 316.23723735717425,
+        "angle": 16.400000034229933
+      }
+    },
+    {
+      "c": "aureus",
+      "view": "front",
+      "bob": 1,
+      "lean": 0,
+      "recline": 0,
+      "tilt": 0,
+      "maxMatrixError": 1.363511614727031e-06,
+      "crown": {
+        "x": 773.719230611258,
+        "y": 176.07521000091623,
+        "angle": -0.6000000000000014
+      },
+      "mouth": {
+        "x": 777.3296863247089,
+        "y": 288.78358229153184,
+        "angle": -0.6000000000000014
+      }
+    }
+  ],
+  "browserErrors": [],
+  "photos": {
+    "poses-atlas.jpg": "36a62fbb4573eaf891ddd0ff9185cd5bd6fd7eef32f1259c32fbd8633b1dc66e",
+    "poses-aureus.jpg": "4f4d12a28599c857880d0be377fe09e5f62b9839703fa2e910642906d1d32b41",
+    "poses-nexus.jpg": "c0d1a538c280547b96eb1842e7062b6c2fbaffc79843d621fb1c4137dd129c47",
+    "poses-pixel.jpg": "c8554848fcde05eeebc0670382a1236bec1d00e1da633c29e48c5d3fcdbcbf13"
+  },
+  "nativePhysicalTargets": {
+    "pixel": [
+      768,
+      407
+    ],
+    "nexus": [
+      778,
+      225
+    ],
+    "atlas": [
+      770,
+      521
+    ],
+    "aureus": [
+      778,
+      285
+    ]
+  },
+  "authoredArtSourceSHA256": {
+    "cowboy-hats.mjs": "dde38c0449b8675dc48c1e7149a1a461e6b1fc0c936ad5feff4f0bc9b3ca8189",
+    "office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+    "background-colleagues.mjs": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6",
+    "hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6"
+  }
+}

@@ -1,0 +1,859 @@
+"""Launch Desk: one double click starts the desk and opens the Viewer in its own window.
+
+  pythonw -B setup/launch.py --desk DESK [--compose-project NAME] [--permissions full|standard]
+                             [--no-mailpit] [--port N]
+  pythonw -B setup/launch.py --desk DESK --stop
+
+Setup.cmd makes two shortcuts in the desk folder (and, with --desktop-shortcut only, on the Desktop):
+"Launch Desk" runs the first line and "Stop Desk" the second. Run with pythonw, so no console shows.
+
+Start, in order; everything already running is reused, never doubled:
+  0. refuses the machine's live receiving desk (by folder name or its Mailpit ports);
+  1. Mailpit: the sandbox named by DESK/mail.json, always through setup/bootstrap.py's start_mailpit,
+     which reuses a running one and refuses another desk's mailbox exactly as Setup does;
+  2. the Hermes gateways (`hermes [-p PROFILE] gateway ensure`), as enroll.py does;
+  3. the Viewer: tools/desk_view.py --serve on loopback port VIEWER_PORT with --mailpit from mail.json;
+     one this launcher started for this desk (same pid and process start time) is reused;
+  4. waits until the Viewer answers, then opens it in its own app window: Microsoft Edge with --app and a
+     profile folder inside the desk (DESK/.viewer-window), so it has its own window and taskbar entry.
+     Without Edge the default browser opens it, and a message says so;
+  5. the desk itself: when the inbox watcher and monitor already run, nothing more is started; otherwise
+     setup/start.py's own steps run (enrollment reused, read back, one watcher and one monitor). A desk that
+     is working is not waited on: the Viewer shows it.
+A second launcher while one is still starting does nothing but say so.
+
+Closing the Viewer window stops nothing. Stop Desk (--stop) asks first, then signs the owner STOP with the
+existing owner control (runtime/ethos/owner_controls.py sign-control --action stop); the monitor applies
+it and the Viewer shows "Stopped by owner". Only a signed start releases it.
+
+Setup records the environment the desk was made with (HERMES_HOME, ETHOS_OWNER_HOME, HERMES_GATEWAY_LOCK_DIR,
+HERMES_BIN, AGENTWARE_COMPOSE_PROJECT, when set) in DESK/.launch/env.json; a double click, which has none of
+them, applies them first. A launcher run from a wrapper that sets them records them the same way.
+
+Progress, failures and step times ("time Mailpit: 2.1 s ok") go to DESK/.launch/launch.log; a failure also shows a short message box with the next
+step, and a finished start shows "Desk ready" with the Run state and, when Run is off, the sign-start command.
+No key or secret is written. Prose shows the Windows user folder as "~"; pasteable commands use
+command_path (relative to the repository folder, the launcher's working folder, else the full path).
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import datetime
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+import webbrowser
+from pathlib import Path
+from types import SimpleNamespace
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / 'tools'))
+sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
+sys.path.insert(0, str(REPO / 'setup'))
+from shown_path import command_path, shown_path  # noqa: E402
+
+DISPLAY_NAME = 'Launch Desk'  # the product name is not chosen yet: rename here only
+STOP_NAME = 'Stop Desk'
+ICON = REPO / 'tools' / 'desk-launch.ico'  # same picture as desk.ico (the Viewer favicon); see make_desk_icon.py
+STOP_ICON = REPO / 'tools' / 'desk-stop.ico'
+VIEWER_PORT = 8770  # fixed, so the window keeps one address; not desk_view's manual default 8765
+LAUNCH_DIR = '.launch'  # DESK/.launch: launch.log, launch.lock, viewer.json
+WINDOW_DIR = '.viewer-window'  # DESK/.viewer-window: the Viewer window's own Edge profile
+VIEWER_WAIT = 30
+LOG_LIMIT = 512 * 1024
+DESK_MAILBOX = 'receiving-desk@agentware.local'
+INTAKE_PROFILE = 'agentware-v15-work-intake'
+LIVE_DESK_NAMES = ('agentware-v15-receiving',)  # the live desk's folder name (matched by name, not by path)
+LIVE_PORTS = (57394, 57395)  # the live desk's Mailpit SMTP and HTTP ports
+
+MB_OK, MB_YESNO, MB_ICONERROR, MB_ICONQUESTION, MB_ICONINFO, MB_DEFBUTTON2 = 0x0, 0x4, 0x10, 0x20, 0x40, 0x100
+IDOK, IDYES, IDNO = 1, 6, 7
+LOCK_HELD = (13, 36)  # EACCES, EDEADLOCK: msvcrt.locking on a region another process holds
+ENV_KEYS = ('HERMES_HOME', 'ETHOS_OWNER_HOME', 'HERMES_GATEWAY_LOCK_DIR', 'HERMES_BIN', 'AGENTWARE_COMPOSE_PROJECT')
+STOP_WAIT = 15  # seconds Stop Desk waits for the monitor to apply the signed STOP
+
+
+class LaunchError(Exception):
+    def __init__(self, step, problem, action):
+        super().__init__(problem)
+        self.step, self.problem, self.action = step, problem, action
+
+
+# --- plain words, no user folder ------------------------------------------------------------------
+
+def scrub(text) -> str:
+    """User-facing text: the user folder becomes "~" and any other C:/Users/NAME becomes C:/Users/<user>."""
+    text = str(text)
+    home = os.path.expanduser('~')
+    if home and home != '~':
+        for form in {home, home.replace('\\', '/'), home.replace('/', '\\')}:
+            text = re.sub(re.escape(form), '~', text, flags=re.IGNORECASE)
+    return re.sub(r'(?i)\b([a-z]:[\\/]+users[\\/]+)(?!public\b)[^\\/\s"\'<>]+', r'\1<user>', text)
+
+
+class Log:
+    """DESK/.launch/launch.log, appended, kept small; every line scrubbed."""
+
+    def __init__(self, desk: Path):
+        self.path = desk / LAUNCH_DIR / 'launch.log'
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with contextlib.suppress(OSError):
+            if self.path.stat().st_size > LOG_LIMIT:
+                self.path.unlink()
+
+    def __call__(self, text):
+        self.raw(scrub(text))
+
+    def raw(self, text):
+        """As written: setup/start.py's own output, whose prose already uses shown_path and whose pasteable
+        commands use command_path (scrubbing would turn them into "~" paths no shell can run)."""
+        stamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        with open(self.path, 'a', encoding='utf-8', errors='replace') as handle:
+            for line in str(text).splitlines() or ['']:
+                handle.write(f'{stamp}  {line}\n')
+
+
+def message(text, title=DISPLAY_NAME, flags=MB_OK | MB_ICONINFO, command=None) -> int:
+    """A Windows message box: the text scrubbed, then `command` (a pasteable command) as it is. Returns the
+    button pressed. When no box can be shown, it prints and answers a question with No (IDNO): nothing is
+    ever confirmed without a press of Yes."""
+    text = scrub(text) + (f'\n\n{command}' if command else '')
+    try:
+        import ctypes
+        pressed = ctypes.windll.user32.MessageBoxW(None, text, title, flags | 0x10000)  # MB_SETFOREGROUND
+        if pressed:
+            return pressed
+    except (ImportError, AttributeError, OSError):
+        pass
+    print(f'{title}: {text}', file=sys.stderr)
+    return IDNO if flags & 0xF == MB_YESNO else IDOK
+
+
+# --- the environment the desk was made with ------------------------------------------------------
+
+def env_path(desk: Path) -> Path:
+    return desk / LAUNCH_DIR / 'env.json'
+
+
+def read_env(desk: Path) -> dict:
+    try:
+        found = json.loads(env_path(desk).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in found.items() if k in ENV_KEYS and isinstance(v, str) and v} if isinstance(found, dict) else {}
+
+
+def record_env(desk: Path, environ=None) -> dict:
+    """Write the set ENV_KEYS of `environ` (default: this process) to DESK/.launch/env.json."""
+    environ = os.environ if environ is None else environ
+    values = {k: environ[k] for k in ENV_KEYS if environ.get(k)}
+    env_path(desk).parent.mkdir(parents=True, exist_ok=True)
+    env_path(desk).write_text(json.dumps(values, indent=2) + '\n', encoding='utf-8')
+    return values
+
+
+def apply_env(desk: Path, environ=None) -> list[str]:
+    """Apply DESK/.launch/env.json: the desk's own record wins over whatever this process inherited.
+
+    A double click inherits the Windows user environment, which may name another Hermes home (a machine-wide
+    HERMES_HOME set for the owner's live Hermes); the desk's sessions live where the desk was made, so the
+    record wins (seen on a real run: an inherited HERMES_HOME pointed a disposable desk's launch at the live
+    home). The file is written by Setup, or once here when it is missing (a first launch from a wrapper); it is
+    never rewritten from an inherited environment. Returns the keys applied from the file."""
+    environ = os.environ if environ is None else environ
+    saved = read_env(desk)
+    if not saved and not env_path(desk).exists():
+        record_env(desk, environ)
+        return []
+    applied = [k for k in saved if environ.get(k) != saved[k]]
+    for key in applied:
+        environ[key] = saved[key]
+    return applied
+
+
+# --- the Viewer and its window --------------------------------------------------------------------
+
+def viewer_base(port: int) -> str:
+    return f'http://127.0.0.1:{port}'
+
+
+def viewer_url(port: int) -> str:
+    return viewer_base(port) + '/prototype/'
+
+
+def viewer_argv(desk: Path, port: int, mailpit: str | None, viewer: str | None = None,
+                viewer_current: str | None = None) -> list[str]:
+    import start
+    selection = ['--viewer-current', str(viewer_current)] if viewer_current else (['--viewer', str(viewer)] if viewer else [])
+    return ([start.console_python(), '-B', str(REPO / 'tools' / 'desk_view.py'), '--root', str(desk), '--serve',
+             '--control', '--port', str(port)] + (['--mailpit', mailpit] if mailpit else [])
+            + selection)
+
+
+def window_argv(edge: str, url: str, desk: Path) -> list[str]:
+    return [edge, f'--app={url}', f'--user-data-dir={desk / WINDOW_DIR}', '--no-first-run',
+            '--no-default-browser-check']
+
+
+def edge_candidates(env=None) -> list[str]:
+    env = os.environ if env is None else env
+    found = []
+    for var in ('ProgramFiles(x86)', 'ProgramFiles', 'LOCALAPPDATA'):
+        if env.get(var):
+            found.append(str(Path(env[var]) / 'Microsoft' / 'Edge' / 'Application' / 'msedge.exe'))
+    return found
+
+
+def find_edge(env=None, which=shutil.which, is_file=os.path.isfile) -> str | None:
+    """msedge.exe on PATH, in the registry's App Paths, or in its usual install folders; None if absent."""
+    hit = which('msedge')
+    if hit:
+        return hit
+    try:
+        import winreg
+        for hive in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
+            with contextlib.suppress(OSError):
+                with winreg.OpenKey(hive, r'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe') as key:
+                    value = winreg.QueryValue(key, None)
+                    if value and is_file(value):
+                        return value
+    except ImportError:
+        pass
+    return next((path for path in edge_candidates(env) if is_file(path)), None)
+
+
+def open_window(url: str, desk: Path, edge_finder=find_edge, popen=subprocess.Popen, browser=webbrowser.open) -> str:
+    """'edge' when the Viewer opened in its own Edge app window, 'browser' for the default-browser fallback."""
+    edge = edge_finder()
+    if edge:
+        (desk / WINDOW_DIR).mkdir(parents=True, exist_ok=True)
+        try:
+            popen(window_argv(edge, url, desk), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                  stderr=subprocess.DEVNULL, close_fds=True)
+            return 'edge'
+        except OSError:
+            pass
+    browser(url)
+    return 'browser'
+
+
+def _get(url: str, timeout: float = 1.5):
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    return opener.open(url, timeout=timeout)
+
+
+def viewer_answers(port: int) -> bool:
+    """A desk view answers on this port (its own Server header on the static page)."""
+    try:
+        with _get(viewer_url(port) + 'index.html') as reply:
+            return reply.status == 200 and (reply.headers.get('Server') or '').startswith('desk-view')
+    except (OSError, ValueError):
+        return False
+
+
+def port_free(port: int) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        try:
+            probe.bind(('127.0.0.1', port))
+            return True
+        except OSError:
+            return False
+
+
+def process_started(pid) -> int | None:
+    """The creation time (FILETIME ticks) of a running process, else None (exited, absent or unreadable).
+
+    Stored beside the pid, it tells this launcher's Viewer apart from a later process that reuses the pid."""
+    if type(pid) is not int or pid <= 0:
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+        handle = kernel.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return None
+        try:
+            code = wintypes.DWORD()
+            if not kernel.GetExitCodeProcess(handle, ctypes.byref(code)) or code.value != 259:  # STILL_ACTIVE
+                return None
+            created, ended, kernel_time, user_time = (wintypes.FILETIME() for _ in range(4))
+            if not kernel.GetProcessTimes(handle, ctypes.byref(created), ctypes.byref(ended),
+                                          ctypes.byref(kernel_time), ctypes.byref(user_time)):
+                return None
+            return (created.dwHighDateTime << 32) | created.dwLowDateTime
+        finally:
+            kernel.CloseHandle(handle)
+    except (ImportError, AttributeError, OSError):
+        return None
+
+
+def record_path(desk: Path) -> Path:
+    return desk / LAUNCH_DIR / 'viewer.json'
+
+
+def read_record(desk: Path) -> dict:
+    try:
+        found = json.loads(record_path(desk).read_text(encoding='utf-8'))
+        return found if isinstance(found, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def spawn_hidden(desk: Path, name: str, argv: list[str]) -> int:
+    """setup/start.py's own hidden spawn (output in DESK/.start/NAME.log)."""
+    import start
+    return start.Start.spawn(SimpleNamespace(desk=desk), name, argv)
+
+
+def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, answers=viewer_answers,
+                  free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep,
+                  viewer: str | None = None, viewer_current: str | None = None) -> str:
+    """'reused' or 'started'. Never a second server for this desk; never another program's port.
+
+    The Viewer is this desk's only when DESK/.launch/viewer.json names its port, its pid and that pid's
+    creation time: a stale record whose pid now belongs to another process is not trusted."""
+    if spawn is None:  # spawn(name, argv); the real one also needs this desk
+        spawn = lambda name, argv: spawn_hidden(desk, name, argv)
+    record = read_record(desk)
+    current_root = str(Path(viewer_current).resolve()) if viewer_current else None
+    ours = (record.get('port') == port and record.get('started') is not None
+            and started(record.get('pid')) == record.get('started'))
+    if answers(port):
+        if ours:
+            recorded_root = record.get('viewer_current')
+            if recorded_root != current_root:
+                if recorded_root is not None or current_root is None:
+                    raise LaunchError('Viewer', 'the active Viewer uses a different release selection',
+                                      'restart only the local Viewer with the intended release selection')
+                log('Reopening this desk’s existing Viewer. The shared release will load on the next Viewer start.')
+            log(f'Viewer already running on {viewer_base(port)} (pid {record.get("pid")}); reused')
+            return 'reused'
+        raise LaunchError('Viewer', f'port {port} already serves a Viewer that this launcher did not start '
+                          '(another desk, or one started by hand)',
+                          f'close that Viewer, or give this shortcut another port (--port N), then double-click '
+                          f'{DISPLAY_NAME} again')
+    if not free(port):
+        raise LaunchError('Viewer', f'loopback port {port} is in use by another program',
+                          f'close that program, or give this shortcut another port (--port N), then double-click '
+                          f'{DISPLAY_NAME} again')
+    pid = spawn('viewer', viewer_argv(desk, port, mailpit, viewer, current_root))
+    record_path(desk).parent.mkdir(parents=True, exist_ok=True)
+    record_path(desk).write_text(json.dumps({'pid': pid, 'port': port, 'started': started(pid), 'at': time.time(),
+                                             'viewer_current': current_root}),
+                                 encoding='utf-8')
+    log(f'started the Viewer (pid {pid}) on {viewer_base(port)}' + ('' if mailpit else ' without Mailpit'))
+    deadline = time.monotonic() + wait
+    while not answers(port):
+        if started(pid) is None:
+            raise LaunchError('Viewer', 'the Viewer exited as soon as it started',
+                              'read .start/viewer.log in the desk folder, then double-click '
+                              f'{DISPLAY_NAME} again')
+        if time.monotonic() > deadline:
+            raise LaunchError('Viewer', f'the Viewer did not answer on {viewer_base(port)} within {wait} s',
+                              'read .start/viewer.log in the desk folder, then double-click '
+                              f'{DISPLAY_NAME} again')
+        sleep(0.5)
+    return 'started'
+
+
+# --- Mailpit, gateways and the desk ---------------------------------------------------------------
+
+def ensure_mailpit(desk: Path, args, log) -> str | None:
+    """The Mailpit URL for the Viewer (None without one), started through bootstrap when it is down."""
+    import desk_view
+    import start
+    url = start.read_mail(desk).get('mailpit_http')
+    if args.no_mailpit or not url:
+        log('no Mailpit for this desk (' + ('--no-mailpit' if args.no_mailpit else 'no mail.json') + ')')
+        return None
+    try:
+        url = desk_view.check_mailpit(url)
+    except ValueError:
+        log(f'mail.json names {url!r}, which the Viewer does not accept; the Viewer runs without Mailpit')
+        return None
+    import bootstrap
+    # Always through bootstrap.start_mailpit, also when Mailpit already answers: it reuses a running one without
+    # recreating it, and it holds the same shared-mailbox guard Setup does (another desk's Mailpit is refused).
+    # The ports mail.json names are pinned, so a Mailpit started again after a reboot keeps them.
+    smtp, http = mail_ports(start.read_mail(desk))
+    try:
+        ports = bootstrap.start_mailpit(smtp, http, args.compose_project, desk, explicit_project=args.explicit_project)
+    except bootstrap.SetupError as err:
+        problem = err.problem
+        if 'asked port' in problem:
+            problem = (f'this desk\'s mail.json names SMTP {smtp} and HTTP {http}, but the Mailpit sandbox does not '
+                       f'run on them: {problem}')
+        raise LaunchError('Mailpit', problem, launcher_words(err.action)) from None
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise LaunchError('Mailpit', f'Docker could not be asked to start Mailpit: {exc}',
+                          f'start Docker Desktop, then double-click {DISPLAY_NAME} again') from None
+    log(f'Mailpit (Compose project {args.compose_project}) up: http {ports["http"]}, smtp {ports["smtp"]}')
+    return url
+
+
+def mail_ports(mail: dict) -> tuple[int | None, int | None]:
+    """(SMTP port, HTTP port) that mail.json names; None for one it does not name."""
+    smtp = mail.get('smtp_port') if type(mail.get('smtp_port')) is int else None
+    found = re.search(r':(\d+)/?$', str(mail.get('mailpit_http') or ''))
+    return smtp, int(found.group(1)) if found else None
+
+
+def launcher_words(action: str) -> str:
+    """Setup's next-step text, said for someone who started from the shortcut."""
+    return (action.replace('run Setup.cmd again', f'double-click {DISPLAY_NAME} again')
+            .replace('Setup.cmd again', f'{DISPLAY_NAME} again'))
+
+
+def refuse_live_desk(desk: Path):
+    """This launcher never runs against the machine's live receiving desk or its Mailpit ports."""
+    import start
+    mail = start.read_mail(desk)
+    ports = {mail.get('smtp_port')}
+    found = re.search(r':(\d+)/?$', str(mail.get('mailpit_http') or ''))
+    if found:
+        ports.add(int(found.group(1)))
+    if desk.name.lower() in LIVE_DESK_NAMES or ports & set(LIVE_PORTS):
+        raise LaunchError('Desk', 'this is the live receiving desk (by its folder name or its Mailpit ports), '
+                          f'which {DISPLAY_NAME} does not start',
+                          'use a disposable desk made by Setup.cmd --desk PATH (with its own Mailpit ports)')
+
+
+def ensure_gateways(desk: Path, log, run=subprocess.run, hermes=None):
+    hermes = hermes or os.environ.get('HERMES_BIN') or shutil.which('hermes') or 'hermes'
+    profiles = ['default'] + ([INTAKE_PROFILE] if (desk / 'role-bindings.json').is_file() else [])
+    for profile in profiles:
+        argv = [hermes, *(('-p', profile) if profile != 'default' else ()), 'gateway', 'ensure', '--json']
+        try:
+            done = run(argv, capture_output=True, encoding='utf-8', errors='replace', timeout=240)
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise LaunchError('Hermes gateway', f'hermes could not be run: {exc}',
+                              'check that Hermes Agent is installed and on PATH, then double-click '
+                              f'{DISPLAY_NAME} again') from None
+        if done.returncode:
+            raise LaunchError('Hermes gateway', f'`{subprocess.list2cmdline(argv[1:])}` did not finish',
+                              f'open Hermes Desktop (or run `hermes gateway ensure`), then double-click {DISPLAY_NAME} '
+                              'again')
+        log(f'gateway ready for profile {profile}')
+
+
+def desk_running(desk: Path) -> bool:
+    """The inbox watcher and the monitor supervisor already hold their locks for this desk."""
+    import inbox
+    import monitor
+    supervising, watching = monitor.process_owners(monitor.dir_state(desk))
+    return bool(supervising and watching and inbox.watcher_state(desk)['live'])
+
+
+def start_args(args):
+    """setup/start.py's arguments from the shortcut's (Setup's own choices), enroll.py's defaults otherwise."""
+    import bootstrap
+    return bootstrap.start_args(argparse.Namespace(
+        permissions=getattr(args, 'permissions', 'full'), provider=getattr(args, 'provider', None),
+        model=getattr(args, 'model', None), reasoning=getattr(args, 'reasoning', None),
+        timeout=getattr(args, 'timeout', None) or 900))
+
+
+def launcher_start_class():
+    import start
+
+    class LauncherStart(start.Start):
+        """setup/start.py's steps, except that a working desk is not waited on: the Viewer shows it."""
+
+        async def skip_messages(self, rows, why):
+            self.note(why)
+            self.report['enrollment'] = 'skipped: ' + why
+            return {}
+
+    return LauncherStart
+
+
+def start_desk(desk: Path, args, log, running=desk_running) -> str:
+    """'reused' when the watcher and monitor already run, else 'started' through setup/start.py's steps."""
+    if running(desk):
+        log('inbox watcher and monitor already running; reused')
+        return 'reused'
+    import start
+    rerun = f'double-click "{DISPLAY_NAME}" in the desk folder again'
+    runner = launcher_start_class()(desk, start_args(args), rerun, out=getattr(log, 'raw', log))
+    try:
+        runner.run_all()
+    except start.StartError as err:
+        raise LaunchError(err.step, err.problem, err.action) from None
+    return 'started'
+
+
+# --- one launcher at a time -----------------------------------------------------------------------
+
+def acquire_lock(desk: Path):
+    """An open, locked handle, or None while another launcher holds this desk's lock. Any other problem
+    (an unwritable desk, a missing folder) is a LaunchError, not "already starting"."""
+    path = desk / LAUNCH_DIR / 'launch.lock'
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handle = open(path, 'a+b')
+    except OSError as exc:
+        raise LaunchError('Start', f'the launch lock in the desk folder cannot be opened: {exc}',
+                          'check that the desk folder exists and is writable, then double-click '
+                          f'{DISPLAY_NAME} again') from None
+    try:
+        import msvcrt
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+    except ImportError:
+        pass
+    except OSError as exc:
+        handle.close()
+        if exc.errno in LOCK_HELD:
+            return None
+        raise LaunchError('Start', f'the launch lock in the desk folder cannot be taken: {exc}',
+                          f'check the desk folder, then double-click {DISPLAY_NAME} again') from None
+    return handle
+
+
+def hide_consoles():
+    """pythonw has no console; without this every `hermes` or `docker` call would flash one."""
+    flag = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+    if not flag or getattr(subprocess.Popen, '_desk_hidden', False):
+        return
+    original = subprocess.Popen.__init__
+
+    def init(self, *args, **kwargs):
+        kwargs['creationflags'] = kwargs.get('creationflags', 0) | flag
+        original(self, *args, **kwargs)
+
+    subprocess.Popen.__init__ = init
+    subprocess.Popen._desk_hidden = True
+
+
+# --- the two entries ------------------------------------------------------------------------------
+
+@contextlib.contextmanager
+def timed(log, name: str, rows: list | None = None):
+    """Log how long one step took ("time NAME: 1.2 s ok"), also when it fails; append a row to `rows`."""
+    began = time.monotonic()
+    status = 'failed'
+    try:
+        yield
+        status = 'ok'
+    finally:
+        seconds = round(time.monotonic() - began, 1)
+        log(f'time {name}: {seconds:.1f} s {status}')
+        if rows is not None:
+            rows.append({'step': name, 'seconds': seconds, 'status': status})
+
+
+def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
+    lock = acquire_lock(desk)
+    if lock is None:
+        notify(f'{DISPLAY_NAME} is already starting this desk. The Viewer window opens when it is ready.\n\n'
+               'Progress: .launch/launch.log in the desk folder.')
+        return 0
+    began = time.monotonic()
+    try:
+        log(f'{DISPLAY_NAME}: desk {shown_path(desk)}')
+        refuse_live_desk(desk)
+        with timed(log, 'Mailpit'):
+            mailpit = ensure_mailpit(desk, args, log)
+        with timed(log, 'Hermes gateways'):
+            ensure_gateways(desk, log)
+        with timed(log, 'Viewer'):
+            ensure_viewer(desk, args.port, mailpit, log, viewer=getattr(args, 'viewer', None),
+                          viewer_current=getattr(args, 'viewer_current', None))
+            how = opener(viewer_url(args.port), desk)
+        log(f'Viewer opened ({"its own Edge window" if how == "edge" else "default browser"})')
+        if how != 'edge':
+            notify('Microsoft Edge was not found, so the Viewer opened in your default browser instead '
+                   f'({viewer_url(args.port)}).')
+        with timed(log, 'Desk (watcher, monitor, start steps)'):
+            state = start_desk(desk, args, log)
+        log(f'desk {state}; done')
+    finally:
+        lock.close()  # before the closing box: an unanswered box must not block the next double click
+    ready(desk, log, notify, port=args.port)
+    log(f'time launch total: {time.monotonic() - began:.1f} s')
+    return 0
+
+
+def readiness(desk: Path, port: int | None = None) -> tuple[str | None, list[str]]:
+    """(Run line, problems) as observed now, read only. Run line None: the Run state could not be read.
+    With `port`, the Viewer must answer there too."""
+    import inbox
+    import monitor
+    import objectives
+    import sqlite3
+    try:
+        current = objectives.load(desk)
+        run = current['run']
+        if not isinstance(run, dict) or type(run.get('enabled')) is not bool or type(run.get('owner_hold')) is not bool:
+            raise ValueError('unknown Run state')
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None, ['the Run state could not be read']
+    problems = []
+    task = current.get('current_task')
+    if run['owner_hold']:
+        run_line = 'Run is OFF (stopped by owner; press Start work in the Viewer)'
+    elif objectives.timer_expired_by_timer(run):
+        run_line = 'Run is OFF (timer expired; press Start work in the Viewer)'
+    elif objectives.timer_blocks_new_work(run):
+        run_line = ('Run is finishing existing work (timer elapsed; no new orders)' if run['enabled'] else
+                    'Run is OFF (timer elapsed; awaiting monitor expiry)')
+    elif objectives.idle_pause(run):
+        if task is None or (isinstance(task, dict) and task.get('state') == 'waiting'):
+            run_line = 'resting between orders (new work resumes automatically)'
+        else:
+            run_line = 'Run is OFF (paused with an unfinished task; check the Worker)'
+            problems.append('the current task is not in a confirmed waiting state')
+    else:
+        run_line = 'Run is ' + ('ON' if run['enabled'] else 'OFF (press Start work in the Viewer)')
+    directory = desk / monitor.STATE_DIR  # read-only: readiness must not create a monitor directory
+    try:
+        supervising, watching = monitor.process_owners(directory)
+        child = monitor.read_json(directory / monitor.CHILD, {})
+        if (directory / monitor.STOP).exists():
+            problems.append('monitor stop requested')
+        elif not watching:
+            problems.append('monitor not running' + (' (supervisor is starting or restarting it)' if supervising else ''))
+        elif not monitor.guard_held(directory, monitor.WATCH_GUARD):
+            problems.append('monitor presence is unverified (no active process guard)')
+        elif not isinstance(child, dict) or child.get('state') != 'running' or child.get('guarded') is not True:
+            problems.append('monitor has not recorded a guarded running cycle')
+        elif not isinstance(child.get('owner_controls'), dict) or child['owner_controls'].get('ok') is not True:
+            problems.append('monitor cannot verify owner controls')
+        watcher = inbox.watcher_state(desk)
+        if not watcher['live']:
+            problems.append('inbox watcher not running')
+        elif not inbox.lock_held(desk / inbox.WATCH_GUARD):
+            problems.append('inbox watcher presence is unverified (no active process guard)')
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error, subprocess.SubprocessError):
+        problems.append('monitor or inbox watcher status could not be verified')
+    if port is not None and not viewer_answers(port):
+        problems.append(f'the Viewer does not answer on {viewer_base(port)}')
+    return run_line, problems
+
+
+def ready(desk: Path, log, notify=message, port: int | None = None):
+    """Log observed readiness and Run state without a box or changing any process or control."""
+    run_line, problems = readiness(desk, port)
+    if run_line is None:
+        log('Desk not ready: the Run state could not be read; check the Viewer and .launch/launch.log')
+        return
+    if problems:
+        log('Desk not ready: ' + '; '.join(problems) + '. ' + run_line
+            + f'. Check .start/*.log and double-click {DISPLAY_NAME} again.')
+    else:
+        log('Desk ready: ' + run_line)
+
+
+def stop_applied(desk: Path) -> bool:
+    """The monitor has applied a STOP: the owner ledger says stopped and the desk is held."""
+    import objectives
+    import owner_controls
+    try:
+        ledger = owner_controls.read_ledger(desk, owner_controls.default_ledger_dir(desk))
+        return bool(ledger and ledger.get('stopped')) and owner_controls.desk_held(objectives.load(desk)['run'])
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def stop(desk: Path, log, ask=message, run=subprocess.run, applied=stop_applied, wait=STOP_WAIT,
+         sleep=time.sleep) -> int:
+    """Ask, then sign the owner STOP with the existing owner control. Nothing else is stopped."""
+    import owner_controls
+    answer = ask('Sign the owner STOP for this desk?\n\nThe roles stop working. The monitor and the Viewer keep '
+                 'running so they can apply and show it. Only a signed start releases it.',
+                 STOP_NAME, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2)  # Enter means No
+    if answer != IDYES:
+        log('Stop Desk: not confirmed; nothing changed')
+        return 0
+    home = Path(owner_controls.default_hermes_home()).absolute()
+    import start
+    argv = [start.console_python(), '-B', str(REPO / 'runtime' / 'ethos' / 'owner_controls.py'), '--root', str(desk),
+            '--hermes-home', str(home), 'sign-control', '--action', 'stop']
+    done = run(argv, capture_output=True, encoding='utf-8', errors='replace', timeout=120)
+    log('Stop Desk: owner_controls.py sign-control --action stop -> exit ' + str(done.returncode))
+    if done.returncode:
+        detail = ' '.join(((done.stderr or '') + ' ' + (done.stdout or '')).split())[-300:]
+        log(detail)
+        ask(f'STOP was not signed: {detail or "owner_controls.py failed"}\n\nNext: type stop in the Worker chat, '
+            'or read .launch/launch.log in the desk folder.', STOP_NAME, MB_OK | MB_ICONERROR)
+        return 1
+    deadline = time.monotonic() + wait
+    while not applied(desk):
+        if time.monotonic() > deadline:
+            log(f'Stop Desk: STOP signed, but not applied after {wait} s')
+            ask(f'STOP was signed, but the desk has not applied it after {wait} seconds. The monitor applies it, '
+                'so the monitor may not be running.\n\nNext: type stop in the Worker chat now, then double-click '
+                f'{DISPLAY_NAME} (it starts the monitor, which applies the signed STOP).', STOP_NAME,
+                MB_OK | MB_ICONERROR)
+            return 1
+        sleep(1)
+    log('Stop Desk: STOP applied')
+    ask('STOP applied: the desk is held, and the Viewer shows "Stopped by owner". Only a signed start releases it.',
+        STOP_NAME, MB_OK | MB_ICONINFO)
+    return 0
+
+
+def parse(argv=None):
+    import bootstrap
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--desk', required=True, help='the desk folder')
+    ap.add_argument('--compose-project', default=None, help=f'Mailpit Compose project (default {bootstrap.PROJECT})')
+    ap.add_argument('--permissions', choices=('full', 'standard'), default='full')
+    ap.add_argument('--no-mailpit', action='store_true', help='no email sandbox for this desk')
+    ap.add_argument('--port', type=int, default=VIEWER_PORT, help=f'Viewer loopback port (default {VIEWER_PORT})')
+    viewers = ap.add_mutually_exclusive_group()
+    viewers.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    viewers.add_argument('--viewer-current', help='shared release root and current.json for normal viewing')
+    ap.add_argument('--provider', default=None, help='model provider for a fresh enrollment (the Setup choice)')
+    ap.add_argument('--model', default=None, help='model for a fresh enrollment (the Setup choice)')
+    ap.add_argument('--reasoning', default=None,
+                    help='reasoning effort of a fresh enrollment for the Director, Continuity and Intake (the Setup '
+                         "choice); the Worker uses enroll.py's --worker-reasoning (default medium)")
+    ap.add_argument('--timeout', type=float, default=None, help='seconds start.py waits (the Setup choice, default 900)')
+    ap.add_argument('--stop', action='store_true', help=f'{STOP_NAME}: ask, then sign the owner STOP')
+    args = ap.parse_args(argv)
+    if not 1024 <= args.port <= 65535:
+        ap.error('--port must be between 1024 and 65535')
+    if args.timeout is not None and not (args.timeout > 0 and args.timeout != float('inf')):
+        ap.error('--timeout must be a positive number of seconds')
+    args.explicit_project = bool(args.compose_project)
+    args.compose_project = args.compose_project or os.environ.get('AGENTWARE_COMPOSE_PROJECT') or bootstrap.PROJECT
+    return args
+
+
+def main(argv=None) -> int:
+    for name in ('stdout', 'stderr'):  # pythonw has neither; nothing may fail for want of a console
+        if getattr(sys, name) is None:
+            setattr(sys, name, open(os.devnull, 'w', encoding='utf-8'))
+    try:
+        args = parse(argv)
+    except SystemExit as exc:
+        if exc.code:
+            message('The shortcut has arguments this launcher does not understand.\n\nNext: run Setup.cmd again to '
+                    'remake the shortcuts.', flags=MB_OK | MB_ICONERROR)
+        return int(exc.code or 0)
+    desk = Path(args.desk).resolve()
+    if not desk.is_dir():
+        message(f'The desk folder {shown_path(desk)} does not exist.\n\nNext: run Setup.cmd (or Setup.cmd --start) '
+                'first; it makes the desk and this shortcut.', flags=MB_OK | MB_ICONERROR)
+        return 1
+    log = None
+    try:
+        os.chdir(REPO)  # the shortcut's working folder; pasteable commands are relative to it
+        log = Log(desk)
+        applied = apply_env(desk)
+        if applied:
+            log('environment from .launch/env.json: ' + ', '.join(applied))
+        if not args.explicit_project:  # the recorded AGENTWARE_COMPOSE_PROJECT counts, as it does for Setup
+            import bootstrap
+            args.compose_project = os.environ.get('AGENTWARE_COMPOSE_PROJECT') or bootstrap.PROJECT
+        hide_consoles()
+        return stop(desk, log) if args.stop else launch(desk, args, log)
+    except LaunchError as err:
+        if log is None:
+            message(f'{DISPLAY_NAME} stopped at "{err.step}": {err.problem}\n\nNext: {err.action}',
+                    flags=MB_OK | MB_ICONERROR)
+            return 1
+        log(f'FAILED at step "{err.step}": {err.problem}\nNext: {err.action}')
+        message(f'{DISPLAY_NAME} stopped at "{err.step}": {err.problem}\n\nNext: {err.action}\n\n'
+                'Details: .launch/launch.log in the desk folder.', flags=MB_OK | MB_ICONERROR)
+        return 1
+    except Exception as exc:  # noqa: BLE001 - a double click has no console: always leave a log line and a box
+        if log is None:  # the log itself could not be written
+            message(f'{DISPLAY_NAME} could not write its log in the desk folder: {type(exc).__name__}: {exc}\n\n'
+                    'Next: check that the desk folder is writable, then double-click it again.',
+                    flags=MB_OK | MB_ICONERROR)
+            return 1
+        log(f'FAILED: {type(exc).__name__}: {exc}')
+        message(f'{DISPLAY_NAME} stopped: {type(exc).__name__}: {exc}\n\nNext: check that Hermes and Docker '
+                f'are running, then double-click {DISPLAY_NAME} again. Details: .launch/launch.log in the desk '
+                'folder.', flags=MB_OK | MB_ICONERROR)
+        return 1
+
+
+# --- shortcuts (Setup.cmd makes them) -------------------------------------------------------------
+
+def pythonw() -> str:
+    found = Path(sys.executable).with_name('pythonw.exe')
+    return str(found if found.is_file() else Path(sys.executable))
+
+
+def desktop_folder() -> Path | None:
+    """The user's Desktop as Windows reports it (also when it is redirected)."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+        buffer = ctypes.create_unicode_buffer(wintypes.MAX_PATH)
+        if ctypes.windll.shell32.SHGetFolderPathW(None, 0x10, None, 0, buffer) == 0:  # CSIDL_DESKTOPDIRECTORY
+            return Path(buffer.value)
+    except (ImportError, AttributeError, OSError):
+        pass
+    return None
+
+
+def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_mailpit=False, provider=None,
+                       model=None, reasoning=None, timeout=None, viewer=None) -> list[str]:
+    """The Launch Desk arguments: Setup's own choices, so a start from the shortcut matches Setup's."""
+    extra = ['--compose-project', compose_project] if compose_project else []
+    extra += ['--permissions', permissions] if permissions != 'full' else []
+    extra += ['--no-mailpit'] if no_mailpit else []
+    for flag, value in (('--provider', provider), ('--model', model), ('--reasoning', reasoning)):
+        extra += [flag, value] if value else []
+    extra += ['--timeout', f'{timeout:g}'] if timeout and timeout != 900 else []
+    extra += ['--viewer', str(viewer)] if viewer else []
+    return ['-B', str(REPO / 'setup' / 'launch.py'), '--desk', str(desk), *extra]
+
+
+def shortcut_plan(desk: Path, desktop: bool = False, desktop_dir=desktop_folder, **launch_args) -> list[dict]:
+    """Launch Desk and Stop Desk in the desk folder; on the Desktop only when asked (desktop=True)."""
+    folders = [desk]
+    if desktop:
+        found = desktop_dir()
+        if found is None:
+            raise OSError('Windows did not report a Desktop folder')
+        folders.append(Path(found))
+    args = launcher_arguments(desk, **launch_args)
+    plan = []
+    for folder in folders:
+        for name, extra, about, icon in ((DISPLAY_NAME, [], 'Launch the desk and open the Viewer', ICON),
+                                         (STOP_NAME, ['--stop'], 'Sign the owner STOP for this desk', STOP_ICON)):
+            plan.append({'path': str(folder / f'{name}.lnk'), 'target': pythonw(),
+                         'arguments': subprocess.list2cmdline(args + extra), 'cwd': str(REPO),
+                         'icon': f'{icon},0', 'description': about})
+    return plan
+
+
+PS_SHORTCUTS = ('$shell = New-Object -ComObject WScript.Shell; '
+                'foreach ($i in ($env:DESK_SHORTCUTS | ConvertFrom-Json)) { '
+                '$s = $shell.CreateShortcut($i.path); $s.TargetPath = $i.target; $s.Arguments = $i.arguments; '
+                '$s.WorkingDirectory = $i.cwd; $s.IconLocation = $i.icon; $s.Description = $i.description; $s.Save() }')
+
+
+def make_shortcuts(desk: Path, desktop: bool = False, run=subprocess.run, desktop_dir=desktop_folder,
+                   **launch_args) -> list[str]:
+    """Write the .lnk files with WScript.Shell through PowerShell. Returns their paths."""
+    plan = shortcut_plan(desk, desktop, desktop_dir, **launch_args)
+    env = dict(os.environ, DESK_SHORTCUTS=json.dumps(plan))
+    done = run(['powershell', '-NoProfile', '-NonInteractive', '-Command', PS_SHORTCUTS], env=env,
+               capture_output=True, text=True, timeout=60)
+    if done.returncode:
+        raise OSError('PowerShell could not write the shortcuts: ' + ' '.join((done.stderr or '').split())[-200:])
+    missing = [Path(item['path']).name for item in plan if not Path(item['path']).is_file()]
+    if missing:
+        raise OSError('PowerShell reported success, but these shortcuts are missing: ' + ', '.join(missing))
+    return [item['path'] for item in plan]
+
+
+if __name__ == '__main__':
+    sys.exit(main())

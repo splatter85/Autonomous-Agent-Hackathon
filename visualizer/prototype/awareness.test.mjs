@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAwareness,atlasTravel,eyeFrameAt,createViewBlend} from './awareness.js';
+import {createAwareness,atlasOpticPose,atlasTravel,eyeFrameAt,createViewBlend} from './awareness.js';
 
 const robots=['pixel','nexus','atlas','aureus'];
 const frame={x:800,y:330,xx:1,xy:0,yx:0,yy:1};
@@ -17,6 +17,25 @@ test('moving targets are projected onto the current local eye axes',()=>{
   const r=steps(a,80,{eyeFrame:f,target:{x:585,y:800}});
   assert.ok(r.pose.gazeX>.9);
   assert.equal(r.pose.gazeY,0);
+});
+
+test('Pixel and Sonny follow painted tube travel and pitch down over the review sheet',()=>{
+  for(const character of ['pixel','nexus']){
+    const a=createAwareness({character});
+    const follow=(x,y,contact)=>steps(a,40,{target:{x,y,contact}}).pose;
+    const high=follow(100,70,'left'),low=follow(270,465,'left');
+    assert.equal(high.viewWeights.left,1);
+    assert.ok(high.gazeY<-.65&&high.tilt>6);
+    assert.ok(low.gazeY>.5&&low.tilt< -5);
+    a.observe({id:'role',kind:'director',point:{x:450,y:64}});
+    const tray=follow(890,655,'sheet');
+    assert.equal(tray.viewWeights.working,1);
+    assert.ok(tray.gazeX>0&&tray.gazeY>.85&&tray.tilt< -7);
+    const outlet=follow(1434,110,'right');
+    assert.equal(outlet.viewWeights.right,1);
+    assert.ok(outlet.gazeX>.9&&outlet.gazeY<-.7&&outlet.tilt< -7);
+    assert.deepEqual(a.sample({...input,target:{x:1434,y:110,contact:'right'},reducedMotion:true}).pose,{});
+  }
 });
 
 test('eyes lead head turns, source priority wins, then eyes reacquire the moving nib for all robots',()=>{
@@ -59,6 +78,24 @@ test('Atlas blue lens tracks in side and down views without traversing the stati
     }
     assert.ok(atlasTravel(weights,1,0).x-atlasTravel(weights,-1,0).x>=21);
     assert.ok(atlasTravel(weights,0,1).y-atlasTravel(weights,0,-1).y>=9);
+  }
+});
+
+test('Atlas expressions use distinct optic poses, keep the gaze readable, and give blink the lid',()=>{
+  const expressions=['neutral','focused','curious','happy','concerned','sleepy','surprised','delighted','determined','wake'];
+  const front=expressions.map(expression=>atlasOpticPose({expression}));
+  assert.equal(new Set(front.map(pose=>JSON.stringify(pose))).size,expressions.length);
+  assert.equal(atlasOpticPose({expression:'sleepy'}).lid,'drowsy');
+  assert.equal(atlasOpticPose({expression:'sleepy',blink:true}).lid,'closed');
+  assert.deepEqual(atlasOpticPose({expression:'unknown'}),front[0]);
+  for(const expression of expressions)for(const view of ['front','left','right','working','thinking']){
+    const weights={[view]:1};
+    assert.ok(atlasOpticPose({weights,expression,gazeX:1}).x-atlasOpticPose({weights,expression,gazeX:-1}).x>=16);
+    for(const gazeX of [-1,0,1])for(const gazeY of [-1,0,1])for(const headBob of [0,1]){
+      const {x,y,scale}=atlasOpticPose({weights,gazeX,gazeY,expression,headBob});
+      assert.ok(Math.abs(x)+28*scale<=69.5);
+      assert.ok(Math.abs(y)+28*scale<=39.5+1e-9);
+    }
   }
 });
 

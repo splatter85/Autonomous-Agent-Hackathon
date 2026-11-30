@@ -1,0 +1,54 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-g-g5-complete-g6-start-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g5",
+        "expected_revision": "7912bdb26f5efa723c8a1bf284414d055111b985ca8a07b31d618d96090aed7f",
+        "operation": "complete",
+        "what": "Qualified and published the G2-G4 runtime, independent native motion/render/lifecycle and all catalog regressions, matched performance, exact standalone export and preservation proof.",
+        "why": "Create the required isolated checkpoint before the owner's later desk-pop enhancement.",
+        "result": "Runtime fba1743572ec0474b24715e1e47d4daaf624acba; checkpoint records72b7d05ae4196eedc0f2533adf58443e16b6e262; standalone package-g-checkpoint-fba1743. All310Node and206Studio cases pass. Matched4339intervals p95 16.7-16.8ms,max16.8ms, no>25ms.96rawGit payloads and125staticedges verified; fresh exported smoke/Country scenes pass.",
+        "checks": [
+          "evidence/polish-g/g5-delivery.md, performance/receipt.json and g5-export-{closure,browser,recipes}.",
+          "All37prior native records,16priorRAM,59artfiles, selectedBuilder, qualifiedE/F and live desks preserved; independent AV16/owner gates remain open.",
+          "This is a checkpoint; final scoped NAV/RAM closeout moves to G7 after already-admitted later owner additions."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "All G5 checkpoint gates passed and exact evidence published on the isolated target."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g6",
+        "expected_revision": "29819aeb98be4ca83938c68cdd11ad89e17d948f3bfa00159d7e37cd08e816d7",
+        "operation": "update",
+        "changes": {
+          "status": "active"
+        },
+        "progress": {
+          "percent": 0,
+          "basis": "G5 checkpoint complete. Begin owner-authorized chained digital counter, witnessed-shot event, recoil/casing/muzzle flash and bounded pose variation with actual barrel-ray debris."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g",
+        "expected_revision": "0d9dd0aa401cbff2ab03d42e2436630a2e09e048a90e5b6b08b70f9bc2fd9961",
+        "operation": "update",
+        "changes": {},
+        "progress": {
+          "percent": 75,
+          "basis": "G1-G5 complete and qualified/published. Later owner addition G6 active; extended G7 qualification and final native/Git handoff remain."
+        }
+      }
+    }
+  ]
+}

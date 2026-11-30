@@ -1,0 +1,161 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {intakeSheetPose,projectIntakePoint,SCENE_ANCHORS} from './scene.js';
+import {createObservedPaper} from './observed-paper.mjs';
+import {WRITING_PEN_ROTATION} from './motion.js';
+import {SONNY_PEN_ROTATION, SONNY_WRITING_DURATION, sonnyWriting} from './mechanical-polish.mjs';
+
+const anchors=SCENE_ANCHORS;
+const mat={...anchors.writing,rotation:0};
+const cut=(cursor,phase,activeItem,pending,quality={})=>({cursor,phase,activeItem,
+ pending:pending.map(item=>({item})),quality:{activity:'current',workerQueue:'current',...quality}});
+const accept=(paper,view,options={})=>paper.observe(view,{status:'current',animate:true,time:0,...options});
+
+test('the same item leaves a multi-sheet queue and starts active work once',()=>{
+ const paper=createObservedPaper(anchors);
+ const pending=cut(4,'idle',null,['000007','000008','000009']);
+ const active=cut(5,'working','000008',['000007','000009']);
+ const before=structuredClone([pending,active]);
+ accept(paper,pending);
+ assert.deepEqual(paper.sample(0),{stage:'empty'});
+ accept(paper,active);
+ const pickup=paper.sample(0),carry=paper.sample(1100);
+ assert.equal(pickup.stage,'handoff');
+ assert.deepEqual(pickup.paper,intakeSheetPose(anchors.intake,2));
+ assert.deepEqual(paper.sample(460).paper,pickup.paper);
+ assert.ok(carry.paper.tray>0&&carry.paper.tray<1);
+ assert.ok(carry.paper.x>pickup.paper.x&&carry.paper.x<mat.x);
+ assert.ok(carry.paper.y<mat.y);
+ const writing=paper.sample(2900);
+ assert.equal(writing.stage,'writing');
+ assert.deepEqual(writing.paper,mat);
+ assert.notDeepEqual(paper.sample(3400).pen,writing.pen);
+ accept(paper,active,{time:3500});
+ accept(paper,cut(6,'working','000008',['000007','000009','000010']),{time:4000});
+ assert.equal(paper.sample(4000).stage,'writing');
+ assert.notDeepEqual(paper.sample(12000).pen,writing.pen);
+ assert.deepEqual([pending,active],before);
+});
+
+test('the output sheet feeds and rests on the same tray plane',()=>{
+ const atSlot=intakeSheetPose(anchors.intake,0,0);
+ const rest=intakeSheetPose(anchors.intake);
+ const top=intakeSheetPose(anchors.intake,7);
+ assert.equal(rest.tray,1);
+ assert.deepEqual(intakeSheetPose(anchors.intake,100),top);
+ assert.ok(top.y<rest.y&&rest.y-top.y<9);
+ const width=projectIntakePoint({x:100,y:0},1);
+ const depth=projectIntakePoint({x:0,y:100},1);
+ assert.ok(Math.abs(width.y/width.x+34/157)<1e-9);
+ assert.ok(depth.x>0&&depth.y>0);
+ assert.ok(Math.abs((rest.y-atSlot.y)/(rest.x-atSlot.x)-depth.y/depth.x)<1e-9);
+ assert.deepEqual(projectIntakePoint({x:50,y:-31}),{x:50,y:-31});
+});
+
+test('attach, reconnect, and skipped cuts put the sheet straight on the mat and write',()=>{
+ const active=cut(40,'working','000008',['000009']);
+ const paper=createObservedPaper(anchors);
+ accept(paper,active);
+ const attached=paper.sample(0);
+ assert.equal(attached.stage,'writing');
+ assert.deepEqual(attached.paper,mat);
+ assert.deepEqual(attached.pen,anchors.restingPen);
+ assert.equal(paper.sample(620).pen.rotation,WRITING_PEN_ROTATION);
+ assert.notDeepEqual(paper.sample(1400).pen,paper.sample(1800).pen);
+ accept(paper,cut(41,'idle',null,['000009']));
+ accept(paper,active,{status:'stale'});
+ assert.equal(paper.sample(1).stage,'empty');
+ accept(paper,cut(42,'working','000009',[]));
+ assert.deepEqual(paper.sample(2000).paper,mat);
+ assert.equal(paper.sample(2001).stage,'writing');
+ accept(paper,cut(43,'idle',null,['000010']));
+ accept(paper,cut(45,'working','000010',[]));
+ assert.deepEqual(paper.sample(2002).paper,mat);
+ assert.equal(paper.sample(2003).stage,'writing');
+});
+
+test('replacement, wait, stop, unknown queue, and reduced motion prevent a replay',()=>{
+ const paper=createObservedPaper(anchors);
+ accept(paper,cut(1,'idle',null,['a','b','c']));
+ accept(paper,cut(2,'working','a',['b','c']));
+ assert.equal(paper.sample(700).stage,'handoff');
+ accept(paper,cut(3,'working','b',['c']),{time:700});
+ assert.equal(paper.sample(701).stage,'handoff');
+ assert.equal(paper.sample(701).travel,0);
+ accept(paper,cut(4,'waiting','b',['c']),{time:900});
+ assert.equal(paper.sample(900).stage,'empty');
+ accept(paper,cut(5,'working','b',['c']),{time:900});
+ assert.equal(paper.sample(900).stage,'writing');
+ assert.deepEqual(paper.sample(900).paper,mat);
+ accept(paper,cut(6,'working','c',[]),{time:1000});
+ assert.equal(paper.sample(1001).stage,'handoff');
+ assert.deepEqual(paper.sample(1002,{animate:false}),{stage:'settled',paper:mat});
+ assert.equal(paper.sample(2200).stage,'writing');
+ assert.deepEqual(paper.sample(2200).paper,mat);
+ accept(paper,cut(7,'stopped.owner',null,['d']));
+ assert.equal(paper.sample(2200).stage,'empty');
+ accept(paper,cut(8,'working','d',[],{workerQueue:'unavailable'}));
+ assert.equal(paper.sample(2200).stage,'writing');
+ accept(paper,cut(9,'idle',null,['e']));
+ accept(paper,cut(10,'working','e',[]),{animate:false});
+ accept(paper,cut(10,'working','e',[]));
+ assert.equal(paper.sample(2200).stage,'writing');
+ assert.deepEqual(paper.sample(2200).paper,mat);
+});
+
+test('an unrelated queue removal or an item still pending cannot animate the handoff',()=>{
+ const paper=createObservedPaper(anchors);
+ accept(paper,cut(1,'idle',null,['a','b']));
+ accept(paper,cut(2,'working','c',['a']));
+ assert.equal(paper.sample(0).stage,'writing');
+ assert.deepEqual(paper.sample(0).paper,mat);
+ accept(paper,cut(3,'idle',null,['a','d']));
+ accept(paper,cut(4,'working','d',['d']));
+ assert.equal(paper.sample(0).stage,'writing');
+ assert.deepEqual(paper.sample(0).paper,mat);
+});
+
+test('Sonny shows each written mark at the nib and lifts without connecting the marks',()=>{
+ const paper=createObservedPaper(anchors),opts={character:'nexus'};
+ accept(paper,cut(2,'working','a',[]));
+ const pickup=paper.sample(0,opts);
+ assert.deepEqual(pickup.pen,anchors.restingPen);
+ assert.deepEqual(pickup.ink,[]);
+ let previousDown=true,priorInk;
+ for(let time=0;time<SONNY_WRITING_DURATION;time+=7){
+  const expected=sonnyWriting(time),sample=paper.sample(620+time,opts);
+  assert.equal(sample.pen.rotation,SONNY_PEN_ROTATION);
+  assert.ok(Math.abs(sample.pen.x-mat.x-expected.nib.x)<1e-9);
+  assert.ok(Math.abs(sample.pen.y-mat.y-expected.nib.y)<1e-9);
+  if(expected.down){
+   const endpoint=sample.ink[expected.mark].at(-1);
+   assert.ok(Math.abs(sample.pen.x-mat.x-endpoint.x)<1e-9);
+   assert.ok(Math.abs(sample.pen.y-mat.y-endpoint.y)<1e-9);
+  }else if(!previousDown){
+   assert.deepEqual(sample.ink,priorInk);
+  }
+  previousDown=expected.down;priorInk=sample.ink;
+ }
+ const end=paper.sample(620+SONNY_WRITING_DURATION,opts);
+ assert.equal(end.ink.length,7);
+ assert.ok(end.pen.y<mat.y+end.ink.at(-1).at(-1).y-8);
+ assert.deepEqual(paper.sample(20000,opts),end);
+ accept(paper,cut(3,'working','b',[]),{time:20000});
+ assert.deepEqual(paper.sample(20000,opts).ink,[]);
+ accept(paper,cut(4,'idle',null,[]),{time:21000});
+ assert.deepEqual(paper.sample(21000,opts),{stage:'empty'});
+});
+
+test('a validated contiguous receipt batch preserves paper pickup while unproven skipped cuts stay settled',()=>{
+ const pending=cut(10,'idle',null,['a','b']);
+ const working=cut(13,'working','a',['b']);
+ const live=createObservedPaper(anchors);
+ accept(live,pending);
+ accept(live,working,{continuedFrom:10});
+ assert.equal(live.sample(0).stage,'handoff');
+ assert.equal(live.sample(2100).stage,'writing');
+ const skipped=createObservedPaper(anchors);
+ accept(skipped,pending);
+ accept(skipped,working,{continuedFrom:9});
+ assert.equal(skipped.sample(0).stage,'writing');
+});

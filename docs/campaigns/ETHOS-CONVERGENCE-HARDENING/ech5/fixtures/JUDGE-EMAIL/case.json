@@ -1,0 +1,24 @@
+{
+  "case_id": "JUDGE-EMAIL",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "monitor.jsonl",
+    "inbox.jsonl",
+    "turns.jsonl",
+    "run-report.csv"
+  ],
+  "evidence_class": [
+    "native",
+    "live"
+  ],
+  "notes": "Desk-drop control: deliver the same facts as a desk drop (JUDGE-DROP) and require no email.",
+  "steps": [
+    "disposable account or VM; loopback Mailpit; empty mailbox; owner arms the desk",
+    "records/PO-P3-JUDGE-SAMPLE-EMAIL/ <- common/records/PO-P3-JUDGE-SAMPLE-EMAIL/*.csv",
+    "submit common/judge/hermes-source.eml once by SMTP (record exact bytes)",
+    "no operator action until the report and reply exist or the cutoff passes",
+    "copy desk, Mailpit raw messages, monitor and inbox logs, native turn readback"
+  ],
+  "summary": "One native synthetic supplier email through normal Intake on the integrated build."
+}

@@ -1,0 +1,1022 @@
+{
+ "method": "Actual public office.smoke-break production rehearsal, continuous native 16ms frame increments, sampled at reported actual story time; trim comparison hides right hand/cigarette on same frozen frame for selected cast eye landmarks.",
+ "served": {
+  "app.js": "01df7bfb2a8a44c3628a92ccd92b651501d4cfb927ebd21fda1bf1b23b8e3856",
+  "pixel-head.js": "d9ee9c8c75690dcf81a87a1096183426839df894e7197747077f13668ea432b5",
+  "living-workshop.mjs": "cfda7fb4b64ef7c64e4a047f998a51ca1db0c5d9974a9aa974bccb430361543e",
+  "worker-attachments.mjs": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+  "office-stories.mjs": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9",
+  "office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+  "cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+  "cast-rig.js": "5066058c01cfcec2c74c3db48df978c9df7e55a61f32fd38499025ac313ae127"
+ },
+ "browserErrors": [],
+ "reports": {
+  "pixel": {
+   "room": "bright",
+   "contactDistances": {
+    "flame4480": 1.0589,
+    "flame4688": 1.0589,
+    "mouth7200": 0.4696,
+    "mouth7584": 0.4696,
+    "mouth7904": 0.4696,
+    "well": 0.5727
+   },
+   "eyeRegionDiffs": {},
+   "reprimandVisiblePixels": {
+    "gripper": 172,
+    "boss": 5898,
+    "caption": 5190
+   },
+   "rows": [
+    {
+     "ms": 576,
+     "actual": 560,
+     "phase": "Reach for the ashtray",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "storage",
+      "cigarette": "storage",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 3840,
+     "actual": 3824,
+     "phase": "Raise the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4288,
+     "actual": 4272,
+     "phase": "Raise the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4480,
+     "actual": 4464,
+     "phase": "Strike the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4688,
+     "actual": 4672,
+     "phase": "Strike the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4960,
+     "actual": 4944,
+     "phase": "Close and stow the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 6848,
+     "actual": 6832,
+     "phase": "Raise the cigarette",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7200,
+     "actual": 7184,
+     "phase": "Raise the cigarette",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7584,
+     "actual": 7568,
+     "phase": "Take a drag",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7904,
+     "actual": 7888,
+     "phase": "Take a drag",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 8624,
+     "actual": 8608,
+     "phase": "Exhale",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 11360,
+     "actual": 11344,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 12208,
+     "actual": 12192,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 13408,
+     "actual": 13392,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 15056,
+     "actual": 15040,
+     "phase": "Extinguish the stub",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 18400,
+     "actual": 18384,
+     "phase": "Bell leaves",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "storage",
+      "cigarette": "storage",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 19744,
+     "actual": null,
+     "phase": "Finished - Smoke break with Bell",
+     "error": null,
+     "held": [],
+     "caption": null,
+     "owner": null
+    },
+    {
+     "ms": 22592,
+     "actual": null,
+     "phase": "Finished - Smoke break with Bell",
+     "error": null,
+     "held": [],
+     "caption": null,
+     "owner": null
+    }
+   ]
+  },
+  "atlas": {
+   "room": "study",
+   "contactDistances": {
+    "flame4480": 0.0541,
+    "flame4688": 0.0541,
+    "mouth7200": 0.7149,
+    "mouth7584": 0.7149,
+    "mouth7904": 0.7149,
+    "well": 0.3819
+   },
+   "eyeRegionDiffs": {},
+   "reprimandVisiblePixels": {
+    "gripper": 153,
+    "boss": 5818,
+    "caption": 5155
+   },
+   "rows": [
+    {
+     "ms": 576,
+     "actual": 560,
+     "phase": "Reach for the ashtray",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "storage",
+      "cigarette": "storage",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 3840,
+     "actual": 3824,
+     "phase": "Raise the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4288,
+     "actual": 4272,
+     "phase": "Raise the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4480,
+     "actual": 4464,
+     "phase": "Strike the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4688,
+     "actual": 4672,
+     "phase": "Strike the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4960,
+     "actual": 4944,
+     "phase": "Close and stow the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 6848,
+     "actual": 6832,
+     "phase": "Raise the cigarette",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7200,
+     "actual": 7184,
+     "phase": "Raise the cigarette",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7584,
+     "actual": 7568,
+     "phase": "Take a drag",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7904,
+     "actual": 7888,
+     "phase": "Take a drag",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 8624,
+     "actual": 8608,
+     "phase": "Exhale",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 11360,
+     "actual": 11344,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 12208,
+     "actual": 12192,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 13408,
+     "actual": 13392,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 15056,
+     "actual": 15040,
+     "phase": "Extinguish the stub",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 18400,
+     "actual": 18384,
+     "phase": "Bell leaves",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "storage",
+      "cigarette": "storage",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 19744,
+     "actual": null,
+     "phase": "Finished - Smoke break with Bell",
+     "error": null,
+     "held": [],
+     "caption": null,
+     "owner": null
+    },
+    {
+     "ms": 22592,
+     "actual": null,
+     "phase": "Finished - Smoke break with Bell",
+     "error": null,
+     "held": [],
+     "caption": null,
+     "owner": null
+    }
+   ]
+  },
+  "nexus": {
+   "room": "bright",
+   "contactDistances": {
+    "flame4480": 0.0,
+    "flame4688": 0.0,
+    "mouth7200": 0.0,
+    "mouth7584": 0.0,
+    "mouth7904": 0.0,
+    "well": 0.0
+   },
+   "eyeRegionDiffs": {
+    "7200": [
+     0,
+     0
+    ],
+    "7584": [
+     0,
+     0
+    ],
+    "7904": [
+     0,
+     0
+    ]
+   },
+   "reprimandVisiblePixels": {
+    "gripper": 173,
+    "boss": 5899,
+    "caption": 5190
+   },
+   "rows": [
+    {
+     "ms": 576,
+     "actual": 560,
+     "phase": "Reach for the ashtray",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "storage",
+      "cigarette": "storage",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 3840,
+     "actual": 3824,
+     "phase": "Raise the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4288,
+     "actual": 4272,
+     "phase": "Raise the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4480,
+     "actual": 4464,
+     "phase": "Strike the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4688,
+     "actual": 4672,
+     "phase": "Strike the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4960,
+     "actual": 4944,
+     "phase": "Close and stow the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 6848,
+     "actual": 6832,
+     "phase": "Raise the cigarette",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7200,
+     "actual": 7184,
+     "phase": "Raise the cigarette",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7584,
+     "actual": 7568,
+     "phase": "Take a drag",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7904,
+     "actual": 7888,
+     "phase": "Take a drag",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 8624,
+     "actual": 8608,
+     "phase": "Exhale",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 11360,
+     "actual": 11344,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 12208,
+     "actual": 12192,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 13408,
+     "actual": 13392,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 15056,
+     "actual": 15040,
+     "phase": "Extinguish the stub",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 18400,
+     "actual": 18384,
+     "phase": "Bell leaves",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "storage",
+      "cigarette": "storage",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 19744,
+     "actual": null,
+     "phase": "Finished - Smoke break with Bell",
+     "error": null,
+     "held": [],
+     "caption": null,
+     "owner": null
+    },
+    {
+     "ms": 22592,
+     "actual": null,
+     "phase": "Finished - Smoke break with Bell",
+     "error": null,
+     "held": [],
+     "caption": null,
+     "owner": null
+    }
+   ]
+  },
+  "aureus": {
+   "room": "study",
+   "contactDistances": {
+    "flame4480": 0.0,
+    "flame4688": 0.0,
+    "mouth7200": 0.0,
+    "mouth7584": 0.0,
+    "mouth7904": 0.0,
+    "well": 0.0
+   },
+   "eyeRegionDiffs": {
+    "7200": [
+     0,
+     0
+    ],
+    "7584": [
+     0,
+     0
+    ],
+    "7904": [
+     0,
+     0
+    ]
+   },
+   "reprimandVisiblePixels": {
+    "gripper": 153,
+    "boss": 5818,
+    "caption": 5155
+   },
+   "rows": [
+    {
+     "ms": 576,
+     "actual": 560,
+     "phase": "Reach for the ashtray",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "storage",
+      "cigarette": "storage",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 3840,
+     "actual": 3824,
+     "phase": "Raise the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4288,
+     "actual": 4272,
+     "phase": "Raise the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4480,
+     "actual": 4464,
+     "phase": "Strike the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4688,
+     "actual": 4672,
+     "phase": "Strike the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 4960,
+     "actual": 4944,
+     "phase": "Close and stow the lighter",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "left"
+     }
+    },
+    {
+     "ms": 6848,
+     "actual": 6832,
+     "phase": "Raise the cigarette",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7200,
+     "actual": 7184,
+     "phase": "Raise the cigarette",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7584,
+     "actual": 7568,
+     "phase": "Take a drag",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 7904,
+     "actual": 7888,
+     "phase": "Take a drag",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 8624,
+     "actual": 8608,
+     "phase": "Exhale",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 11360,
+     "actual": 11344,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 12208,
+     "actual": 12192,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 13408,
+     "actual": 13392,
+     "phase": "Bell says \u201cPut it out!\u201d",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 15056,
+     "actual": 15040,
+     "phase": "Extinguish the stub",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "desk",
+      "cigarette": "right",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 18400,
+     "actual": 18384,
+     "phase": "Bell leaves",
+     "error": null,
+     "held": [],
+     "caption": "Put it out!",
+     "owner": {
+      "tray": "storage",
+      "cigarette": "storage",
+      "lighter": "storage"
+     }
+    },
+    {
+     "ms": 19744,
+     "actual": null,
+     "phase": "Finished - Smoke break with Bell",
+     "error": null,
+     "held": [],
+     "caption": null,
+     "owner": null
+    },
+    {
+     "ms": 22592,
+     "actual": null,
+     "phase": "Finished - Smoke break with Bell",
+     "error": null,
+     "held": [],
+     "caption": null,
+     "owner": null
+    }
+   ]
+  }
+ }
+}

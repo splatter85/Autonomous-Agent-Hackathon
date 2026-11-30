@@ -1,0 +1,6047 @@
+{
+  "host": "splatter",
+  "browser": "147.0.7727.15",
+  "rows": [
+    {
+      "actor": "pixel",
+      "room": "bright",
+      "eyeMax": 0,
+      "rows": [
+        {
+          "t": 384,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.000019336871437897797,
+          "headGap": null,
+          "handleGap": 0.00004216237806820013,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -2.134744435904845,
+            "rightElbow": 0.41014185108160073,
+            "rightWrist": -0.646569187255551,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "behind",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.5576955020446953,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 960,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.000060294531169275206,
+          "headGap": null,
+          "handleGap": 0.00004981978464310885,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -61.37937492871275,
+            "rightElbow": -28.65875417911402,
+            "rightWrist": -39.00000144056284,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1408,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.0000014757416301867375,
+          "headGap": null,
+          "handleGap": 0.00011636480331718575,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -98.09162266846022,
+            "rightElbow": -61.318091888828675,
+            "rightWrist": -24.510446408097174,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1728,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.0000014757416301867375,
+          "headGap": null,
+          "handleGap": 0.00004014837002779758,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -132.74592189977318,
+            "rightElbow": -26.255422409680293,
+            "rightWrist": 10.903421484189664,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1904,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.0000014757418069698124,
+          "headGap": null,
+          "handleGap": 0.00005250938885677234,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -132.8599946437514,
+            "rightElbow": -26.140005419367185,
+            "rightWrist": 11.019994526350771,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2016,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.000017527474244381233,
+          "handleGap": 0.00004175682481558678,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -132.85999999999993,
+            "rightElbow": -26.14,
+            "rightWrist": 11.019999999999996,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2112,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.000017527474244381233,
+          "handleGap": 0.00004175682481558678,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -132.85999999999993,
+            "rightElbow": -26.14,
+            "rightWrist": 11.019999999999996,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2368,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.000017527474244381233,
+          "handleGap": 0.000051421846684440706,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -132.6008710216442,
+            "rightElbow": -26.402182584039878,
+            "rightWrist": 10.755191315071755,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2784,
+          "direction": "don",
+          "character": "pixel",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.000017527474244381233,
+          "handleGap": 0.00011153336713350607,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -67.7197459528605,
+            "rightElbow": 13.01078550328166,
+            "rightWrist": -20.510886626733015,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 3312,
+          "direction": "don",
+          "character": "pixel",
+          "state": "worn",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.000017527474244381233,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "open",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 384,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.000017527474244381233,
+          "handleGap": 0.00010366381175564796,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -52.731975453511645,
+            "rightElbow": 10.131231476673506,
+            "rightWrist": -15.971406196407317,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 960,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.000017527474244381233,
+          "handleGap": 0.00004175359337081292,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -132.8599999960992,
+            "rightElbow": -26.140000003946696,
+            "rightWrist": 11.019999996013766,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1408,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.000001475741666920883,
+          "headGap": null,
+          "handleGap": 0.00011100479414497296,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -132.85497802839393,
+            "rightElbow": -26.14508115109699,
+            "rightWrist": 11.014867954540748,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1728,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.0000014757416301867375,
+          "headGap": null,
+          "handleGap": 0.0000021643143235691275,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -117.81341331799163,
+            "rightElbow": -41.363897390021606,
+            "rightWrist": -4.3563845989130385,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1904,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.0000014757418753872303,
+          "headGap": null,
+          "handleGap": 0.00008412451823998589,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -67.46931290325597,
+            "rightElbow": -92.30125847426868,
+            "rightWrist": -55.80394985893991,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2016,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.000026671037729011883,
+          "headGap": null,
+          "handleGap": 0.00003927881982583092,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -48.29109473363642,
+            "rightElbow": -111.70547497254275,
+            "rightWrist": -75.40252491985682,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2112,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.000025714076679451937,
+          "headGap": null,
+          "handleGap": 0.00006143803460521398,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -48.94671339362311,
+            "rightElbow": -106.102843064025,
+            "rightWrist": -73.10313875892626,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2368,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.00006762877367281257,
+          "headGap": null,
+          "handleGap": 0.0001178081832073612,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -67.92035703379065,
+            "rightElbow": 12.085570606899106,
+            "rightWrist": -21.057905108506535,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2784,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": true,
+          "clamped": true,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": 0.000019336874629214196,
+          "headGap": null,
+          "handleGap": 0.00010239259780740565,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -4.910113604461768,
+            "rightElbow": 0.943364952208577,
+            "rightWrist": -1.4871701310811054,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "behind",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.8678292446013629,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 3312,
+          "direction": "doff",
+          "character": "pixel",
+          "state": "absent",
+          "owner": null,
+          "eyes": [
+            {
+              "x": 731.11934730845,
+              "y": 342.85159739540387
+            },
+            {
+              "x": 804.8806409422803,
+              "y": 342.85159739540387
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 768.0000100433826,
+            "y": 206.7999993339181,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "open",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "nexus",
+      "room": "study",
+      "eyeMax": 1,
+      "rows": [
+        {
+          "t": 384,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.000030330209384253865,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "behind",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.39290475387315327,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 866.3711794932244,
+              "y": 589.0058929598539,
+              "angle": 2.822076956983491
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 960,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.00001311346411879565,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 952.9678609774884,
+              "y": 350.5601417668059,
+              "angle": 86.66303532306412
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1408,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.000023239763595344167,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 891.9567126150253,
+              "y": 123.92711037274076,
+              "angle": 26.874310156004903
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1728,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.000007923458036381488,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 831.3096481067975,
+              "y": 119.25535455186477,
+              "angle": -9.879012149182074
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1904,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.000018998396974230557,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 831.1100140868884,
+              "y": 119.23997637318263,
+              "angle": -9.999994319321601
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2016,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 4.5776371848660347e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.983947753906248,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 831.110004713138,
+              "y": 119.23997565110525,
+              "angle": -10
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 2112,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 4.5776371848660347e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.49999999999998834,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 831.110004713138,
+              "y": 119.23997565110525,
+              "angle": -10
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 2368,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 4.5776371848660347e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 834.8000678512046,
+              "y": 119.52422805613838,
+              "angle": -7.76374865066299
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 2784,
+          "direction": "don",
+          "character": "nexus",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 4.5776371848660347e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 939.617450049356,
+              "y": 460.6844473860329,
+              "angle": 89.99696244575381
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 3312,
+          "direction": "don",
+          "character": "nexus",
+          "state": "worn",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 4.5776371848660347e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "open",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 384,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 4.5776371848660347e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 931.768860826376,
+              "y": 474.43453059383364,
+              "angle": 80.65587433892192
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 960,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 4.5776371848660347e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 831.1129759053896,
+              "y": 119.24020452755309,
+              "angle": -9.998199398646264
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 1408,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.000010050628830359293,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 831.1187934592014,
+              "y": 119.24065266450916,
+              "angle": -9.994673845810283
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1728,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.00002558953398853926,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 857.4424175269528,
+              "y": 121.2684102313801,
+              "angle": 5.9579637211966485
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1904,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.0000035731995086726948,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 945.5475581065189,
+              "y": 128.05531256027754,
+              "angle": 59.35142397722085
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2016,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.00000741569385086975,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 979.1105693427936,
+              "y": 130.64073354282024,
+              "angle": 79.69127355612447
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2112,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.00000863690424674426,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 977.7341190155156,
+              "y": 146.23851295308168,
+              "angle": 80.47147081355732
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2368,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.000016673508813066486,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 939.938016146656,
+              "y": 458.0563616211737,
+              "angle": 89.92049653077224
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2784,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": 0.000023425376276017743,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "behind",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.6890726703388973,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 869.4539262750525,
+              "y": 583.6051739829187,
+              "angle": 6.491043249141585
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 3312,
+          "direction": "doff",
+          "character": "nexus",
+          "state": "absent",
+          "owner": null,
+          "eyes": [
+            {
+              "x": 748.5600014328957,
+              "y": 183.47997820377347
+            },
+            {
+              "x": 791.7600031495094,
+              "y": 183.47997820377347
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.6200022697449,
+            "y": 130.67997610569,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "open",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "atlas",
+      "room": "bright",
+      "eyeMax": 0,
+      "rows": [
+        {
+          "t": 384,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.000032550475143906355,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 1.227830287897501,
+            "rightElbow": -6.810727121818192,
+            "rightWrist": -6.44441311327418,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "behind",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.39290475387315327,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 960,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.000028259316982916242,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -25.15833711958199,
+            "rightElbow": -142.37733852606334,
+            "rightWrist": -65.14287893568705,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 1408,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.000015648670592937845,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -72.87779143636978,
+            "rightElbow": -116.90238107598803,
+            "rightWrist": -91.1164520784239,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 1728,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.00002643330111623085,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -95.19868814564435,
+            "rightElbow": -118.69187769099108,
+            "rightWrist": -89.36793630193239,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 1904,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.000013696811313542031,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -95.29999511512258,
+            "rightElbow": -118.69999960837275,
+            "rightWrist": -89.3600003826587,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 2016,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.00003526485129454908,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -95.3,
+            "rightElbow": -118.7,
+            "rightWrist": -89.36,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.983947753906248,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 2112,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.00003526485129454908,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -95.3,
+            "rightElbow": -118.7,
+            "rightWrist": -89.36,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.49999999999998834,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 2368,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.00003526485129454908,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -93.52847816566867,
+            "rightElbow": -118.5579746877005,
+            "rightWrist": -89.49877282423158,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 2784,
+          "direction": "don",
+          "character": "atlas",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.00003526485129454908,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 10.15630752662201,
+            "rightElbow": -108.10845784432581,
+            "rightWrist": -89.51722364593728,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 3312,
+          "direction": "don",
+          "character": "atlas",
+          "state": "worn",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.00003526485129454908,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "open",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 384,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.00003526485129454908,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 18.099999989346767,
+            "rightElbow": -100.39999994090707,
+            "rightWrist": -94.99999994408529,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 960,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 0.00003526485129454908,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -95.29846010589287,
+            "rightElbow": -118.69987654459729,
+            "rightWrist": -89.36012062817974,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 1408,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.00001946183878882629,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -95.29545801645189,
+            "rightElbow": -118.69963586300808,
+            "rightWrist": -89.36035579797684,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 1728,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.000013576120676424831,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -84.1230342587851,
+            "rightElbow": -117.80392747117556,
+            "rightWrist": -90.23555178388953,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 1904,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.00002727949007614592,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -63.185142284238104,
+            "rightElbow": -116.12530822474614,
+            "rightWrist": -91.87572936818698,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 2016,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.000003310170192378504,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -59.31557091925648,
+            "rightElbow": -118.49594869238497,
+            "rightWrist": -89.47712765948292,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 2112,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.000032536478621627176,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -38.767615701605,
+            "rightElbow": -133.51905989442656,
+            "rightWrist": -74.28659694181658,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 2368,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.000019791557206859765,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": -0.8353912429663595,
+            "rightElbow": -118.77466211732035,
+            "rightWrist": -81.93069807148332,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 2784,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": 0.00003558279695100315,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 2.7126317619607834,
+            "rightElbow": -15.046863475185802,
+            "rightWrist": -14.237570021341135,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "behind",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.6890726703388973,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        },
+        {
+          "t": 3312,
+          "direction": "doff",
+          "character": "atlas",
+          "state": "absent",
+          "owner": null,
+          "eyes": [
+            {
+              "x": 770.0799696445465,
+              "y": 472.75998014211655
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 769.5600037574768,
+            "y": 360.28000578513513,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "open",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "aureus",
+      "room": "study",
+      "eyeMax": 2,
+      "rows": [
+        {
+          "t": 384,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.00002077048107445933,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "behind",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.39290475387315327,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 866.5489702149465,
+              "y": 589.0554364574291,
+              "angle": 59.31696924659229
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 960,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.00002511440218075543,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 951.9639275871901,
+              "y": 392.18372965078345,
+              "angle": 115.01634104621147
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1408,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.000007136372151711381,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 893.2456600684949,
+              "y": 196.12384223837972,
+              "angle": 153.85428164066585
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1728,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.000030176900789313008,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 843.4040714018598,
+              "y": 157.28783165108177,
+              "angle": 159.97983535819702
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": 1904,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.000028117890864332016,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 843.2400061369561,
+              "y": 157.1599938245746,
+              "angle": 159.99999905322028
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": 2016,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 5.722046125811289e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.983947753906248,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 843.239998433325,
+              "y": 157.15998782199108,
+              "angle": 160
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": 2112,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 5.722046125811289e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.49999999999998834,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 843.239998433325,
+              "y": 157.15998782199108,
+              "angle": 160
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": 2368,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 5.722046125811289e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 846.2726037304285,
+              "y": 159.52296008222822,
+              "angle": 159.62729144177717
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2784,
+          "direction": "don",
+          "character": "aureus",
+          "state": "don",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 5.722046125811289e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 945.2872546471481,
+              "y": 462.2644058204306,
+              "angle": 99.99858247468511
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 3312,
+          "direction": "don",
+          "character": "aureus",
+          "state": "worn",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": {
+            "trackId": "wardrobe-review",
+            "country": true
+          },
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 5.722046125811289e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "open",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 384,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 5.722046125811289e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 936.850177292378,
+              "y": 475.8504998163762,
+              "angle": 95.63940802483023
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 960,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "head",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": 5.722046125811289e-7,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 843.2424402488235,
+              "y": 157.16189045742243,
+              "angle": 159.99969989977438
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": 1408,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.0000208193003906251,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 843.2472212901894,
+              "y": 157.16561579158753,
+              "angle": 159.99911230763504
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": 1728,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.00001594748859317946,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 864.8807703108845,
+              "y": 174.0222361619363,
+              "angle": 157.34033937980055
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1904,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.00002250560011865566,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 937.2882349060923,
+              "y": 230.44132585883654,
+              "angle": 148.44142933712985
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2016,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.00002487140815275698,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 964.871330873171,
+              "y": 251.93376692392272,
+              "angle": 145.05145440731258
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2112,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.00002989920266738723,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 964.3470566062036,
+              "y": 262.16087495114084,
+              "angle": 142.87838133899203
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2368,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.0000170588688744393,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 1,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 945.4490051717738,
+              "y": 460.5904150126539,
+              "angle": 100.35776561152494
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2784,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "doff",
+          "owner": "right",
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": 0.000029869960089868347,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "behind",
+            "leftGrip": "open",
+            "rightGrip": "capsule",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0.6890726703388973,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0,
+            "rightContact": {
+              "x": 869.8628617086305,
+              "y": 583.7191287015094,
+              "angle": 61.02915351626607
+            }
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 3312,
+          "direction": "doff",
+          "character": "aureus",
+          "state": "absent",
+          "owner": null,
+          "eyes": [
+            {
+              "x": 754.6349981725216,
+              "y": 243.68998807668692
+            },
+            {
+              "x": 794.3249982893467,
+              "y": 242.47498807311064
+            }
+          ],
+          "clip": false,
+          "clamped": false,
+          "parent": null,
+          "partyHats": 0,
+          "deck": null,
+          "held": {},
+          "crown": {
+            "x": 775.2899982333183,
+            "y": 172.259987866437,
+            "angle": 0
+          },
+          "brimGap": null,
+          "headGap": null,
+          "handleGap": null,
+          "pose": {
+            "leftShoulder": 0,
+            "leftElbow": 0,
+            "leftWrist": 0,
+            "leftElbowInward": 0,
+            "rightShoulder": 0,
+            "rightElbow": 0,
+            "rightWrist": 0,
+            "rightElbowInward": 0,
+            "recline": 0,
+            "lean": 0,
+            "shiftX": 0,
+            "armDepth": "front",
+            "leftArmDepth": "front",
+            "rightArmDepth": "front",
+            "leftGrip": "open",
+            "rightGrip": "open",
+            "leftGripAmount": 0,
+            "rightGripAmount": 0,
+            "view": "front",
+            "expression": "neutral",
+            "tilt": 0,
+            "gazeX": 0,
+            "gazeY": 0,
+            "blink": false,
+            "headBob": 0
+          },
+          "observation": null,
+          "eyePixels": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "cuts": [
+    {
+      "action": "stop-don",
+      "before": "don",
+      "after": "absent",
+      "clip": false
+    },
+    {
+      "action": "stop-doff",
+      "before": "doff",
+      "after": "absent",
+      "clip": false
+    },
+    {
+      "action": "reduced",
+      "before": "don",
+      "after": "absent",
+      "clip": false
+    },
+    {
+      "action": "actual tagged to untagged while writing",
+      "worn": {
+        "w": {
+          "state": "worn",
+          "progress": 1,
+          "owner": "head",
+          "character": "pixel",
+          "handling": false,
+          "pendingRemoval": false
+        },
+        "held": {},
+        "phase": "At rest",
+        "busy": false,
+        "deck": {
+          "trackId": "wardrobe-review",
+          "country": true
+        },
+        "observation": null
+      },
+      "writing": {
+        "w": {
+          "state": "worn",
+          "progress": 1,
+          "owner": "head",
+          "character": "pixel",
+          "handling": false,
+          "pendingRemoval": false
+        },
+        "held": {
+          "pen": {
+            "side": "right",
+            "point": {
+              "x": -26,
+              "y": 0
+            },
+            "rotation": 131,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "phase": "Writing with the nib on the paper",
+        "busy": true,
+        "deck": {
+          "trackId": "wardrobe-review",
+          "country": true
+        },
+        "observation": null
+      },
+      "untagged": {
+        "track": {
+          "trackId": "plain",
+          "country": false
+        },
+        "owner": "head",
+        "held": {
+          "pen": {
+            "side": "right",
+            "point": {
+              "x": -26,
+              "y": 0
+            },
+            "rotation": 130.98752565775993,
+            "scale": 1,
+            "followAngle": false
+          }
+        },
+        "pending": {
+          "state": "worn",
+          "progress": 1,
+          "owner": "head",
+          "character": "pixel",
+          "handling": false,
+          "pendingRemoval": true
+        }
+      },
+      "terminal": {
+        "w": {
+          "state": "absent",
+          "progress": 0,
+          "owner": null,
+          "character": null,
+          "handling": false,
+          "pendingRemoval": false
+        },
+        "held": {},
+        "phase": "At rest",
+        "busy": false,
+        "deck": {
+          "trackId": "plain",
+          "country": false
+        },
+        "observation": null
+      }
+    }
+  ],
+  "studio": {
+    "summaries": [
+      {
+        "actor": "pixel",
+        "rows": [
+          {
+            "ms": 1600,
+            "state": {
+              "state": "don",
+              "progress": 0.5000000000000003,
+              "owner": "right",
+              "character": "pixel",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 1600,
+              "error": null
+            },
+            "phase": "Lift the hat to the crown",
+            "owner": "right",
+            "brimGap": 0.0000014757419277333288,
+            "headGap": null,
+            "handleGap": 0.00003777131865266806
+          },
+          {
+            "ms": 2400,
+            "state": {
+              "state": "don",
+              "progress": 0.7500000000000006,
+              "owner": "head",
+              "character": "pixel",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 2400,
+              "error": null
+            },
+            "phase": "Seat the brim and lower the hand",
+            "owner": "head",
+            "brimGap": null,
+            "headGap": 0.000017527474128499157,
+            "handleGap": 0.00006803164510940882
+          },
+          {
+            "ms": 4600,
+            "state": {
+              "state": "worn",
+              "progress": 1,
+              "owner": "head",
+              "character": "pixel",
+              "handling": false,
+              "pendingRemoval": false,
+              "elapsedMs": 4600,
+              "error": null
+            },
+            "phase": "Wearing the cowboy hat",
+            "owner": "head",
+            "brimGap": null,
+            "headGap": 0.000017527474128499157,
+            "handleGap": null,
+            "capture": {
+              "metadata": {
+                "version": 1,
+                "source": "synthetic-only",
+                "eventId": "office.country-hat",
+                "phase": "Wearing the cowboy hat",
+                "bookmark": "Wear the hat",
+                "targetMs": 4600,
+                "elapsedMs": 4600,
+                "generation": 1,
+                "character": "pixel",
+                "room": "bright",
+                "styles": {
+                  "machine": "retro",
+                  "inbound": "classic",
+                  "outlet": "classic"
+                },
+                "sound": false,
+                "reducedMotion": false,
+                "speed": 1,
+                "inspection": {
+                  "view": "wardrobe",
+                  "solo": true
+                },
+                "viewBox": "225 -64 1120 630.73",
+                "width": 1536,
+                "height": 865,
+                "ownership": {
+                  "held": [],
+                  "idlePen": false,
+                  "receivingPaper": null,
+                  "wardrobe": {
+                    "state": "worn",
+                    "progress": 1,
+                    "owner": "head",
+                    "character": "pixel",
+                    "handling": false,
+                    "pendingRemoval": false,
+                    "elapsedMs": 4600,
+                    "error": null
+                  }
+                }
+              },
+              "bytes": 482579
+            }
+          },
+          {
+            "ms": 8000,
+            "state": {
+              "state": "doff",
+              "progress": 0.4374999999999995,
+              "owner": "right",
+              "character": "pixel",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 8000,
+              "error": null
+            },
+            "phase": "Carry the hat down",
+            "owner": "right",
+            "brimGap": 0.000001475741834979598,
+            "headGap": null,
+            "handleGap": 0.00011452068906516157
+          },
+          {
+            "ms": 9600,
+            "state": {
+              "state": "absent",
+              "progress": 0,
+              "owner": null,
+              "character": null,
+              "handling": false,
+              "pendingRemoval": false,
+              "elapsedMs": 9600,
+              "error": null
+            },
+            "phase": "Cowboy hat stowed",
+            "owner": null,
+            "brimGap": null,
+            "headGap": null,
+            "handleGap": null
+          }
+        ]
+      },
+      {
+        "actor": "nexus",
+        "rows": [
+          {
+            "ms": 1600,
+            "state": {
+              "state": "don",
+              "progress": 0.5000000000000003,
+              "owner": "right",
+              "character": "nexus",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 1600,
+              "error": null
+            },
+            "phase": "Lift the hat to the crown",
+            "owner": "right",
+            "brimGap": 0.000012230910895895438,
+            "headGap": null,
+            "handleGap": null
+          },
+          {
+            "ms": 2400,
+            "state": {
+              "state": "don",
+              "progress": 0.7500000000000006,
+              "owner": "head",
+              "character": "nexus",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 2400,
+              "error": null
+            },
+            "phase": "Seat the brim and lower the hand",
+            "owner": "head",
+            "brimGap": null,
+            "headGap": 4.5776369006489404e-7,
+            "handleGap": null
+          },
+          {
+            "ms": 4600,
+            "state": {
+              "state": "worn",
+              "progress": 1,
+              "owner": "head",
+              "character": "nexus",
+              "handling": false,
+              "pendingRemoval": false,
+              "elapsedMs": 4600,
+              "error": null
+            },
+            "phase": "Wearing the cowboy hat",
+            "owner": "head",
+            "brimGap": null,
+            "headGap": 4.5776369006489404e-7,
+            "handleGap": null,
+            "capture": {
+              "metadata": {
+                "version": 1,
+                "source": "synthetic-only",
+                "eventId": "office.country-hat",
+                "phase": "Wearing the cowboy hat",
+                "bookmark": "Wear the hat",
+                "targetMs": 4600,
+                "elapsedMs": 4600,
+                "generation": 2,
+                "character": "nexus",
+                "room": "study",
+                "styles": {
+                  "machine": "retro",
+                  "inbound": "classic",
+                  "outlet": "classic"
+                },
+                "sound": false,
+                "reducedMotion": false,
+                "speed": 1,
+                "inspection": {
+                  "view": "wardrobe",
+                  "solo": true
+                },
+                "viewBox": "225 -64 1120 630.73",
+                "width": 1536,
+                "height": 865,
+                "ownership": {
+                  "held": [],
+                  "idlePen": false,
+                  "receivingPaper": null,
+                  "wardrobe": {
+                    "state": "worn",
+                    "progress": 1,
+                    "owner": "head",
+                    "character": "nexus",
+                    "handling": false,
+                    "pendingRemoval": false,
+                    "elapsedMs": 4600,
+                    "error": null
+                  }
+                }
+              },
+              "bytes": 420782
+            }
+          },
+          {
+            "ms": 8000,
+            "state": {
+              "state": "doff",
+              "progress": 0.4374999999999995,
+              "owner": "right",
+              "character": "nexus",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 8000,
+              "error": null
+            },
+            "phase": "Carry the hat down",
+            "owner": "right",
+            "brimGap": 0.000009115636606414341,
+            "headGap": null,
+            "handleGap": null
+          },
+          {
+            "ms": 9600,
+            "state": {
+              "state": "absent",
+              "progress": 0,
+              "owner": null,
+              "character": null,
+              "handling": false,
+              "pendingRemoval": false,
+              "elapsedMs": 9600,
+              "error": null
+            },
+            "phase": "Cowboy hat stowed",
+            "owner": null,
+            "brimGap": null,
+            "headGap": null,
+            "handleGap": null
+          }
+        ]
+      },
+      {
+        "actor": "atlas",
+        "rows": [
+          {
+            "ms": 1600,
+            "state": {
+              "state": "don",
+              "progress": 0.5000000000000003,
+              "owner": "right",
+              "character": "atlas",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 1600,
+              "error": null
+            },
+            "phase": "Lift the hat to the crown",
+            "owner": "right",
+            "brimGap": 0.000015865766995850314,
+            "headGap": null,
+            "handleGap": null
+          },
+          {
+            "ms": 2400,
+            "state": {
+              "state": "don",
+              "progress": 0.7500000000000006,
+              "owner": "head",
+              "character": "atlas",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 2400,
+              "error": null
+            },
+            "phase": "Seat the brim and lower the hand",
+            "owner": "head",
+            "brimGap": null,
+            "headGap": 0.00003526485118482945,
+            "handleGap": null
+          },
+          {
+            "ms": 4600,
+            "state": {
+              "state": "worn",
+              "progress": 1,
+              "owner": "head",
+              "character": "atlas",
+              "handling": false,
+              "pendingRemoval": false,
+              "elapsedMs": 4600,
+              "error": null
+            },
+            "phase": "Wearing the cowboy hat",
+            "owner": "head",
+            "brimGap": null,
+            "headGap": 0.00003526485118482945,
+            "handleGap": null,
+            "capture": {
+              "metadata": {
+                "version": 1,
+                "source": "synthetic-only",
+                "eventId": "office.country-hat",
+                "phase": "Wearing the cowboy hat",
+                "bookmark": "Wear the hat",
+                "targetMs": 4600,
+                "elapsedMs": 4600,
+                "generation": 3,
+                "character": "atlas",
+                "room": "bright",
+                "styles": {
+                  "machine": "retro",
+                  "inbound": "classic",
+                  "outlet": "classic"
+                },
+                "sound": false,
+                "reducedMotion": false,
+                "speed": 1,
+                "inspection": {
+                  "view": "wardrobe",
+                  "solo": true
+                },
+                "viewBox": "225 -64 1120 630.73",
+                "width": 1536,
+                "height": 865,
+                "ownership": {
+                  "held": [],
+                  "idlePen": false,
+                  "receivingPaper": null,
+                  "wardrobe": {
+                    "state": "worn",
+                    "progress": 1,
+                    "owner": "head",
+                    "character": "atlas",
+                    "handling": false,
+                    "pendingRemoval": false,
+                    "elapsedMs": 4600,
+                    "error": null
+                  }
+                }
+              },
+              "bytes": 422847
+            }
+          },
+          {
+            "ms": 8000,
+            "state": {
+              "state": "doff",
+              "progress": 0.4374999999999995,
+              "owner": "right",
+              "character": "atlas",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 8000,
+              "error": null
+            },
+            "phase": "Carry the hat down",
+            "owner": "right",
+            "brimGap": 0.000013110593749123882,
+            "headGap": null,
+            "handleGap": null
+          },
+          {
+            "ms": 9600,
+            "state": {
+              "state": "absent",
+              "progress": 0,
+              "owner": null,
+              "character": null,
+              "handling": false,
+              "pendingRemoval": false,
+              "elapsedMs": 9600,
+              "error": null
+            },
+            "phase": "Cowboy hat stowed",
+            "owner": null,
+            "brimGap": null,
+            "headGap": null,
+            "handleGap": null
+          }
+        ]
+      },
+      {
+        "actor": "aureus",
+        "rows": [
+          {
+            "ms": 1600,
+            "state": {
+              "state": "don",
+              "progress": 0.5000000000000003,
+              "owner": "right",
+              "character": "aureus",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 1600,
+              "error": null
+            },
+            "phase": "Lift the hat to the crown",
+            "owner": "right",
+            "brimGap": 0.00001833748160439481,
+            "headGap": null,
+            "handleGap": null
+          },
+          {
+            "ms": 2400,
+            "state": {
+              "state": "don",
+              "progress": 0.7500000000000006,
+              "owner": "head",
+              "character": "aureus",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 2400,
+              "error": null
+            },
+            "phase": "Seat the brim and lower the hand",
+            "owner": "head",
+            "brimGap": null,
+            "headGap": 5.722045841594081e-7,
+            "handleGap": null
+          },
+          {
+            "ms": 4600,
+            "state": {
+              "state": "worn",
+              "progress": 1,
+              "owner": "head",
+              "character": "aureus",
+              "handling": false,
+              "pendingRemoval": false,
+              "elapsedMs": 4600,
+              "error": null
+            },
+            "phase": "Wearing the cowboy hat",
+            "owner": "head",
+            "brimGap": null,
+            "headGap": 5.722045841594081e-7,
+            "handleGap": null,
+            "capture": {
+              "metadata": {
+                "version": 1,
+                "source": "synthetic-only",
+                "eventId": "office.country-hat",
+                "phase": "Wearing the cowboy hat",
+                "bookmark": "Wear the hat",
+                "targetMs": 4600,
+                "elapsedMs": 4600,
+                "generation": 4,
+                "character": "aureus",
+                "room": "study",
+                "styles": {
+                  "machine": "retro",
+                  "inbound": "classic",
+                  "outlet": "classic"
+                },
+                "sound": false,
+                "reducedMotion": false,
+                "speed": 1,
+                "inspection": {
+                  "view": "wardrobe",
+                  "solo": true
+                },
+                "viewBox": "225 -64 1120 630.73",
+                "width": 1536,
+                "height": 865,
+                "ownership": {
+                  "held": [],
+                  "idlePen": false,
+                  "receivingPaper": null,
+                  "wardrobe": {
+                    "state": "worn",
+                    "progress": 1,
+                    "owner": "head",
+                    "character": "aureus",
+                    "handling": false,
+                    "pendingRemoval": false,
+                    "elapsedMs": 4600,
+                    "error": null
+                  }
+                }
+              },
+              "bytes": 505061
+            }
+          },
+          {
+            "ms": 8000,
+            "state": {
+              "state": "doff",
+              "progress": 0.4374999999999995,
+              "owner": "right",
+              "character": "aureus",
+              "handling": true,
+              "pendingRemoval": false,
+              "elapsedMs": 8000,
+              "error": null
+            },
+            "phase": "Carry the hat down",
+            "owner": "right",
+            "brimGap": 0.00001964618434673438,
+            "headGap": null,
+            "handleGap": null
+          },
+          {
+            "ms": 9600,
+            "state": {
+              "state": "absent",
+              "progress": 0,
+              "owner": null,
+              "character": null,
+              "handling": false,
+              "pendingRemoval": false,
+              "elapsedMs": 9600,
+              "error": null
+            },
+            "phase": "Cowboy hat stowed",
+            "owner": null,
+            "brimGap": null,
+            "headGap": null,
+            "handleGap": null
+          }
+        ]
+      }
+    ],
+    "storage": [],
+    "requests": [],
+    "audioContexts": 0
+  },
+  "passed": true,
+  "driverSha256": "35767a628663a84bb3d12bb1f4d37beae9ad4313698226af6dcfbbb38aa1026d",
+  "waveSha256": "9ffad060ad158228998d99299105d10f20f6ff5eb064f67940a7de5dafb164b0",
+  "sources": {
+    "visualizer/prototype/index.html": "291f8f1451e09e7078e02d26d7e5930d0aa95b9f96724c244f7c70d27ac0c43c",
+    "visualizer/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "visualizer/prototype/app.js": "124029407246641ec526f4e350f50a883a5dbe798f11acffc7a9bcd608c8cb28",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "visualizer/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "visualizer/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "visualizer/prototype/entertainment-director.mjs": "82e1a31b9a5e43175843063bab5f7dc1fab0f946e36761cb7c6d15d3094c55c1",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0",
+    "visualizer/prototype/pixel-head.js": "f480127fe1b6ce77d4f7aab919dc45104f92c51c842180b08f7d25a0e81f27a7",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/sound.js": "f2bca68ff2f589d98be1a7a82bd47f61915c85a159b3e407ab0a559ae9ed60f9",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "b72cd15056f76e5ef938049dcee637192df41bbcd530560fe0fe2ba1793bf565",
+    "visualizer/prototype/worker-attachments.mjs": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+    "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "visualizer/prototype/country-wardrobe.mjs": "9da8d5c428d9d0a9e6d2d3932545f0e48283ddb2661f3735543011f47a26d2ae",
+    "visualizer/prototype/automatic-dj.mjs": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+    "visualizer/prototype/hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/background-colleagues.mjs": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6",
+    "visualizer/prototype/office-stories.mjs": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9",
+    "visualizer/prototype/office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/automatic-dj-core.mjs": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72",
+    "visualizer/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "visualizer/prototype/music-tags.mjs": "9a7aca22c16f3476eb893f862393c0188a4d4550ac385eb78e0cf50063687f39",
+    "visualizer/prototype/c18-dj-library.mjs": "de3863427aa2df36e54566c4c715304d693f957c81596b71ce817571c8fcb4bf",
+    "visualizer/prototype/office-story-audio.mjs": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/cast-rig.js": "5066058c01cfcec2c74c3db48df978c9df7e55a61f32fd38499025ac313ae127",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+    "visualizer/prototype/test-studio-runtime.mjs": "9f1b557f5b55595b6ec72b711105b29e8149ecf90dad77d6cfd9cc72d1f9df91",
+    "visualizer/prototype/test-studio-catalog.mjs": "5445617879f4e22300603afa29f68bd451c0c6ec27fec18d277890032ce0cfa7",
+    "visualizer/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+    "visualizer/prototype/test-studio-inspector.mjs": "e84ff370ac20d4bee33c642047e5217428302a531023d3f40e2ec8e65db3cdea"
+  },
+  "errors": []
+}

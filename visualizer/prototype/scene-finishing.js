@@ -21,8 +21,14 @@ export function installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id})
   const floor=add(deskPropsLayer,'g',{'data-detail':'desk-contact-shadows'});
   deskPropsLayer.insertBefore(floor,deskPropsLayer.children[0]);
   const shadows={};
-  for(const [key,[rx,ry]] of Object.entries(shapes))
-    shadows[key]=add(floor,'ellipse',{rx,ry,fill:shadow,display:'none'});
+  function placeShadow(name) {
+    const shape=shadows[name],prop=props[name];
+    if(shape&&prop.previousSibling!==shape)prop.before(shape);
+  }
+  for(const [name,[rx,ry]] of Object.entries(shapes)){
+    shadows[name]=add(props[name].parentNode,'ellipse',{'data-prop-shadow':name,rx,ry,fill:shadow,display:'none','pointer-events':'none'});
+    placeShadow(name);
+  }
   // Fixed-camera tabletop receives diffuse torso occlusion and two tighter
   // moving contact pools. Paint behind the props and clip to the desk plane.
   const cast=add(floor,'g',{'data-detail':'cast-contact-shadows','clip-path':'url(#'+id('desk')+')','pointer-events':'none'});
@@ -31,15 +37,17 @@ export function installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id})
   for(const side of ['left','right']){
     hands[side]=add(cast,'ellipse',{'data-shadow-hand':side,fill:shadow,display:'none'});
   }
-  function setCastContact(anchors={}){
+  function setCastContact(anchors={},pose={},hidden=false){
     const seat=anchors.seat;
-    if(Number.isFinite(seat?.x)){
-      bodyShadow.setAttribute('display','inline');
+    const bodyVisible=!hidden&&Number.isFinite(seat?.x);
+    bodyShadow.setAttribute('display',bodyVisible?'inline':'none');
+    if(bodyVisible){
       bodyShadow.setAttribute('cx',seat.x+6);bodyShadow.setAttribute('cy',535);
     }
     for(const side of ['left','right']){
       const point=anchors[side+'Grip'],finger=anchors[side+'Fingertip'];
-      const valid=Number.isFinite(point?.x)&&Number.isFinite(point?.y)&&point.y>=465&&point.y<790;
+      const depth=pose[side+'ArmDepth']??pose.armDepth;
+      const valid=!hidden&&depth!=='behind'&&Number.isFinite(point?.x)&&Number.isFinite(point?.y)&&point.y>=465&&point.y<790;
       const pool=hands[side];
       pool.setAttribute('display',valid?'inline':'none');
       if(!valid)continue;
@@ -84,5 +92,5 @@ export function installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id})
     shape.setAttribute('transform',`translate(${x} ${y}) rotate(${name==='pen'?pose.rotation||0:0}) scale(${scale*(1+height*.30)})`);
     shape.setAttribute('opacity',owner ? .24-height*.17 : .33);
   }
-  return {update,setCastContact};
+  return {update,setCastContact,placeShadow};
 }

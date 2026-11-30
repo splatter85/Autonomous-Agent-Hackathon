@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {measurePulseGrid} from './c18-dj-prepare.mjs';
+import {measurePulseGrid, prepareLocalTrack} from './c18-dj-prepare.mjs';
 import {validateDjConfig, planHandoff} from './automatic-dj-core.mjs';
 
 function signal(period, {duration=36, silent=false, drift=false} = {}) {
@@ -38,23 +38,59 @@ test('silence, insufficient sample duration and changing tempo leave the ordinar
   }
 });
 
+test('owner setup accepts bounded encoder padding and rejects longer metadata or decoded audio', async () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  let metadata = 360.25;
+  Object.defineProperty(globalThis, 'document', {configurable:true, value:{
+    createElement: () => ({
+      get duration() { return metadata; },
+      set src(_) { queueMicrotask(() => this.onloadedmetadata()); },
+      removeAttribute() {},
+      load() {}
+    })
+  }});
+  try {
+    const file = new File(['placeholder bytes'], 'six-minutes.mp3', {type:'audio/mpeg'});
+    let decoded = 360.25;
+    let decodes = 0;
+    const context = {async decodeAudioData() {
+      decodes++;
+      return {duration:decoded, numberOfChannels:2, sampleRate:44100, getChannelData:() => new Float32Array()};
+    }};
+    assert.equal((await prepareLocalTrack(file,context)).blob.size, file.size);
+    metadata = 360.251;
+    await assert.rejects(prepareLocalTrack(file,context), /6 minutes/);
+    assert.equal(decodes, 1);
+    metadata = 360;
+    decoded = 360.251;
+    await assert.rejects(prepareLocalTrack(file,context), /readable duration/);
+    assert.equal(decodes, 2);
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'document', previous);
+    else delete globalThis.document;
+  }
+});
+
 test('denied optional browser storage falls back to the served configuration, corrupt local data fails closed', async () => {
   const {createAutomaticDj} = await import('./automatic-dj.mjs');
-  for (const [readLocalManifest,expected,fetches] of [
-    [async()=>{throw new DOMException('Storage unavailable','SecurityError');},'unavailable',1],
-    [async()=>({version:7}),'invalid',0]
+  for (const [readLocalManifest,expected] of [
+    [async()=>{throw new DOMException('Storage unavailable','SecurityError');},'unavailable'],
+    [async()=>({version:7}),'invalid']
   ]) {
-    let requests = 0;
+    const requests = [];
     let settled;
     const result = new Promise(resolve=>{settled=resolve;});
     const dj = createAutomaticDj({readLocalManifest,storage:null,
-      fetchFile:async()=>{requests++;return new Response(JSON.stringify({version:1,groups:{calm:[],ramp:[],high:[]},tracks:[]}));},
+      fetchFile:async url=>{
+        requests.push(url.pathname.split('/').at(-1));
+        return new Response(JSON.stringify({version:1,groups:{calm:[],ramp:[],high:[]},tracks:[]}));
+      },
       onStatus:state=>{if(state.status!=='loading')settled(state.status);}
     });
     try {
       dj.start();
       assert.equal(await result,expected);
-      assert.equal(requests,fetches);
+      assert.deepEqual(requests,['automatic-dj.config.json']);
     } finally { dj.dispose(); }
   }
 });

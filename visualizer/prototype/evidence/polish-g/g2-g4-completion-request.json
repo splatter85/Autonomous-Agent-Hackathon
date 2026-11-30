@@ -1,0 +1,94 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-g-g2-g4-complete-g5-checkpoint-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g2",
+        "expected_revision": "0cfaac832f0ce92174a2613234c4d726d0e5d3d000b6157ea298d420c48dcdc8",
+        "operation": "complete",
+        "what": "Integrated post-composition head/shell/mouth and both-grip attachments, exclusive physical headwear and finite cancellable story ownership; actual audible-deck Country metadata and existing bounded sound lifetime.",
+        "why": "Shared contracts now preserve the true head and grip frames across bobbing, lean, work interruption and source/lifecycle cuts.",
+        "result": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+        "checks": [
+          "Independent native four-cast head matrices and physical attachment review; Nexus raster-isolation regression repaired with bit-identical bare/mixed-view controls. Worn hats defer doff during work; no additional perpetual loop.",
+          "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+          "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "Implemented, independently rendered/reviewed and published to the authorized isolated branch."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g3",
+        "expected_revision": "90e93a76d8f51515f23e53feea8a6b25ce67acc1836e50e9cf6a398c3ae0153d",
+        "operation": "complete",
+        "what": "Added seven original cowboy hats, physical dressing/removal, actual dominant Country playback, four local folder pickers and durable content-ID music storage.",
+        "why": "The owner can organize Idle, Work ramping up, Working hard and Country songs; hats follow heard content and available hands.",
+        "result": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+        "checks": [
+          "1320 final native Worker samples; material gap <=0.0001 scene units, largest handoff <=0.0472, all optic windows clear. Real Country colleague/cup/copier/banner review, crossfade boundary, storage deletion durability, work deferral, Stop/reduced cuts and silent synthetic Studio passed.",
+          "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+          "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "Implemented, independently rendered/reviewed and published to the authorized isolated branch."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g4",
+        "expected_revision": "a1ee837e6f20d7411764bbae34b6344063e4a13dc2ed8547e813c453e8a56b46",
+        "operation": "complete",
+        "what": "Added finite cigarette/lighter/drag/Bell reprimand/extinguish/stow story for all four Workers with original local sound cues.",
+        "why": "Implement the authorized decorative office gag without inventing Director or Continuity facts or leaking hand/audio ownership.",
+        "result": "Integrated and published isolated target fba1743572ec0474b24715e1e47d4daaf624acba. GitHub readback matches; main remains eefcaa2af4fb58d4824e2657c6e69523f64cc261. 310 Node checks and206/206 full Studio cases pass. G5 combined performance/export checkpoint and laterG6/G7 remain.",
+        "checks": [
+          "28 public native marks,384 contact dwells, independent actual-room/caption/optic review; max flame/mouth/tray gaps1.059/.715/.573 scene units. Real Web Audio interruption and sparse-time no-replay evidence passed.",
+          "Source-pinned native evidence under visualizer/prototype/evidence/polish-g/{art,studio,music}; g5-studio-full-verified/receipt.json.",
+          "All37 prior native records/order,16priorRAM,59artfiles, selectedBuilder, protectedsource/adapters and qualifiedE/F preserved."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "Implemented, independently rendered/reviewed and published to the authorized isolated branch."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g5",
+        "expected_revision": "6ea177dc990b5d8bed7387dcbb0c0abdf76d19788304db7788664e0f565d036d",
+        "operation": "update",
+        "changes": {
+          "status": "active"
+        },
+        "progress": {
+          "percent": 65,
+          "basis": "Full206-case native Studio and310Node checks pass; final matchedABBA and immutable standalone export verification in progress."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g",
+        "expected_revision": "7c99aac575bc5d953b76c81838fcf6b6301b27c6a33bb9799159aedc6f7e6b2a",
+        "operation": "update",
+        "changes": {},
+        "progress": {
+          "percent": 65,
+          "basis": "G1-G4 integrated and independently reviewed; G5 checkpoint qualification active. Authorized later desk-popG6 and extended finalG7 remain planned."
+        }
+      }
+    }
+  ]
+}

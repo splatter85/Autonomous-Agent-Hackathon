@@ -6,6 +6,81 @@
     {
       "evidence_refs": [
         {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/TEST_DESK_RESPONSIVENESS_20261130.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "0e8588da-54c6-5589-8cd4-dc6c8b890895",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T06:23:21.634116+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "814ecaa4ac8e61ce7724c4b26dba683bb143f9d301908b40a76b9de0bb288fe6",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-32137a5d60214be2b75b4e34765097c7"
+              },
+              "event_id": "b3fc6209-920b-5b6a-adc4-5c817cc90a2f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T09:07:11.847116+00:00",
+              "work_event_id": "work-881e455dc2f07152bf46"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "802c04b3aec11f1dafcbf9d7c7a5d548df9ec831c1b65e16fc052edd6aecf62a",
+        "progress": {
+          "basis": "Locally integrated test-desk repairs on current Workshop design 8bfd518; tested runtime 30b4707. One real managed SMTP job, 000132, arrived once, animated in 2.452 seconds, closed with report/reply evidence, and left zero actionable backlog. No campaign stage changed.",
+          "percent": 100,
+          "updated_on": "2026-11-30"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "814ecaa4ac8e61ce7724c4b26dba683bb143f9d301908b40a76b9de0bb288fe6",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-32137a5d60214be2b75b4e34765097c7"
+              },
+              "event_id": "b3fc6209-920b-5b6a-adc4-5c817cc90a2f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T09:07:11.847116+00:00",
+              "work_event_id": "work-881e455dc2f07152bf46"
+            },
+            "checks": [
+              "337 integrated Python tests PASS; 51 follow-up controls/feed tests PASS independently; 52 launcher tests PASS; 419 Node tests PASS; independent review APPROVED; both arrival routes in headed fixtures PASS; one real SMTP item 000132 source-to-screen and closed task/report/reply VERIFIED; actual observer teardown incomplete after successful item outcome."
+            ],
+            "date": "2026-11-30",
+            "id": "work-881e455dc2f07152bf46",
+            "result": "Locally integrated test-desk repairs on current Workshop design 8bfd518; tested runtime 30b4707. One real managed SMTP job, 000132, arrived once, animated in 2.452 seconds, closed with report/reply evidence, and left zero actionable backlog. No campaign stage changed.",
+            "status": "completed",
+            "what": "Locally integrated test-desk repairs on current Workshop design 8bfd518; tested runtime 30b4707. One real managed SMTP job, 000132, arrived once, animated in 2.452 seconds, closed with report/reply evidence, and left zero actionable backlog. No campaign stage changed.",
+            "why": "Reduce poll latency, restore source-backed live arrival cues and tray alignment, preserve current design, and keep managed feeding responsive without weakening STOP or Intake guards."
+          }
+        ]
+      },
+      "id": "test-desk-responsiveness-20261130",
+      "status": "completed",
+      "summary": "Owner-approved test-desk-only repair: faster eligible monitor rescans, guarded Worker idle pause, source-backed live arrival cues, visually aligned intake tray, durable bounded sandbox feeding, and honest launcher readiness. Baseline d6a35f0. Local target fix/test-desk-responsiveness-20261130. Independent review and focused tests before integration; no live desk, protected home, role instruction, answer-key, push or publication changes.",
+      "title": "Repair test desk responsiveness and live Viewer arrivals",
+      "type": "slice"
+    },
+    {
+      "evidence_refs": [
+        {
           "path": "WORK.md"
         },
         {
@@ -1073,55 +1148,20 @@
               "target_ref": "refs/remotes/origin/main",
               "verification": "raw-git-ancestry",
               "verified": true
-            },
-            {
-              "context": {
-                "app": null,
-                "model": null,
-                "session": null
-              },
-              "event_id": "805ead52-e849-516e-a709-02b6db77198d",
-              "human": null,
-              "kind": "stage-order",
-              "order": [
-                "agent-visualizer-av0",
-                "agent-visualizer-av1",
-                "agent-visualizer-av2",
-                "agent-visualizer-av3",
-                "agent-visualizer-av4",
-                "agent-visualizer-av5",
-                "agent-visualizer-av6",
-                "agent-visualizer-av7",
-                "agent-visualizer-av8",
-                "agent-visualizer-av9",
-                "agent-visualizer-av10",
-                "agent-visualizer-sound",
-                "agent-visualizer-awareness",
-                "agent-visualizer-acting",
-                "agent-visualizer-cinematic",
-                "agent-visualizer-av-qualification",
-                "agent-visualizer-av11",
-                "agent-visualizer-av12",
-                "agent-visualizer-living-workshop",
-                "agent-visualizer-adaptive-music",
-                "agent-visualizer-receiving-delivery"
-              ],
-              "reason": "Owner requested new Package E stage and handoff; append without renumbering existing stages.",
-              "recorded_at": "2026-11-29T17:23:25.292690+00:00"
             }
           ],
           "profile": "eutonos.work-attribution.v1"
         },
         "checkpoint": {
           "checks": [
-            "AV20 native completion write-91970a9311ad52540e763925; 252 tests; final matrix/films and non-author reviews; 7940 Windows intervals; 79-file export and12 refresh boundaries; main1776a1f ancestry preserved."
+            "213 viewer tests; all 75 runtime blobs unchanged D; inherited 24 Windows ABBA windows and native movies; 13 exporter checks plus independent provenance/rollback review; actual read-only adapter Current-Last-known-Current and 39 source files/75 viewer files preserved; independent native NAV routes; C20 tree and 44-member ancillary archive verified; EUTONOS 68-source plan now 13.806s under unchanged 30s budget."
           ],
           "date": "2026-11-29",
-          "result": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",
-          "what": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",
-          "why": "Owner-approved evidence-based receiving expansion with one canonical viewer and preserved A-D/C21 functionality."
+          "result": "C21 engineering integration delivered: cumulative qualified A-D, authoritative C20 archive, immutable standalone viewer distribution and latest upstream main preserved. EUTONOS RAM tree-read repair is published and actual native capture independently verified. Supplied Hermes adapter passed a real stable-desk browser and interrupted-poll recovery; six historical Stage4 rows, four effective reports and three independent destination receipts remain distinct. Full AV16 source coverage, consistent cut, restart history and facet meaning remain blocked; owner visual/listening/fatigue acceptance remains open.",
+          "what": "C21 engineering integration delivered: cumulative qualified A-D, authoritative C20 archive, immutable standalone viewer distribution and latest upstream main preserved. EUTONOS RAM tree-read repair is published and actual native capture independently verified. Supplied Hermes adapter passed a real stable-desk browser and interrupted-poll recovery; six historical Stage4 rows, four effective reports and three independent destination receipts remain distinct. Full AV16 source coverage, consistent cut, restart history and facet meaning remain blocked; owner visual/listening/fatigue acceptance remains open.",
+          "why": "Close the owner-authorized five follow-ups and preserve source-pinned continuity after the new per-entry adapter/canonical viewer direction, without implying whole-campaign acceptance."
         },
-        "last_work_request": "fbb20d11b51163a69d64faf483dcc5d54a5de7a3df296e34bb78ecd2b43d7ea1",
+        "last_work_request": "0873236e80b3fa27637eab8fab3800366183d967572f8769df767ccddee1f334",
         "progress": {
           "basis": "Bounded engineering follow-up complete; overall campaign effort remains unknown because maintained source and owner acceptance are open.",
           "percent": null,
@@ -1205,40 +1245,6 @@
               "to": {
                 "agent-visualizer-adaptive-music": "AV19",
                 "agent-visualizer-living-workshop": "AV18"
-              }
-            },
-            {
-              "event_id": "805ead52-e849-516e-a709-02b6db77198d",
-              "from": {
-                "agent-visualizer-receiving-delivery": null
-              },
-              "order": [
-                "agent-visualizer-av0",
-                "agent-visualizer-av1",
-                "agent-visualizer-av2",
-                "agent-visualizer-av3",
-                "agent-visualizer-av4",
-                "agent-visualizer-av5",
-                "agent-visualizer-av6",
-                "agent-visualizer-av7",
-                "agent-visualizer-av8",
-                "agent-visualizer-av9",
-                "agent-visualizer-av10",
-                "agent-visualizer-sound",
-                "agent-visualizer-awareness",
-                "agent-visualizer-acting",
-                "agent-visualizer-cinematic",
-                "agent-visualizer-av-qualification",
-                "agent-visualizer-av11",
-                "agent-visualizer-av12",
-                "agent-visualizer-living-workshop",
-                "agent-visualizer-adaptive-music",
-                "agent-visualizer-receiving-delivery"
-              ],
-              "reason": "Owner requested new Package E stage and handoff; append without renumbering existing stages.",
-              "recorded_at": "2026-11-29T17:23:25.292690+00:00",
-              "to": {
-                "agent-visualizer-receiving-delivery": "AV20"
               }
             }
           ],
@@ -1347,17 +1353,12 @@
               "former_labels": [],
               "id": "agent-visualizer-adaptive-music",
               "label": "AV19"
-            },
-            {
-              "former_labels": [],
-              "id": "agent-visualizer-receiving-delivery",
-              "label": "AV20"
             }
           ]
         }
       },
       "id": "agent-visualizer",
-      "next_action": "Retain qualified release; coordinate entry-owned capture qualification and separate owner visual/listening acceptance.",
+      "next_action": "C21 engineering and canonical pinned distribution are qualified. The supplied Hermes adapter passed an actual stable-desk source-to-screen and poll-recovery check; full AV16 still needs source coverage, consistent-cut, facet meaning and restart-history qualification. Then obtain owner visual/listening/fatigue acceptance. Keep one canonical viewer, per-entry adapters and release copies; no Codex deployment or new polish scope.",
       "status": "active",
       "summary": "Continue the existing visualizer from C7/C8, preserve artwork/provenance, integrate with the contest repository and EUTONOS, refine observed defects and qualify a read-only connection to actual ETHOS activity. The original receiving-desk campaign and role contracts remain owned by the contest Builder.",
       "title": "Agent Visualizer contest integration",
@@ -2815,86 +2816,990 @@
       "type": "stage"
     },
     {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
       "extensions": {
         "attribution": {
           "creator": {
             "context": {
-              "app": null,
-              "model": null,
-              "session": null
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
             },
-            "event_id": "2ebeff6d-4093-57e7-b48c-823855aa8c7a",
+            "event_id": "693d5ed9-3986-5677-85df-25337338128f",
             "human": null,
             "kind": "created",
-            "recorded_at": "2026-11-29T17:23:25.292690+00:00"
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
           },
           "events": [
             {
-              "completed_revision": "ceab3787693026dd30eb06100732bc203f89c5becda85990f4080127ef00c6f3",
               "context": {
-                "app": "ChatGPT Desktop Commander",
-                "model": "gpt-6.2-astra",
-                "session": null
+                "app": "Claude Code",
+                "model": "claude-opus-5-5",
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
               },
-              "event_id": "2154cfdd-71c3-5dc0-a52d-62be4680b0d6",
+              "event_id": "8262040c-d90e-5c67-8eb6-d3285cba693f",
               "human": null,
-              "kind": "completed",
-              "recorded_at": "2026-11-29T18:35:12.144993+00:00",
-              "work_event_id": "work-09e7ba852fdb273664de"
+              "kind": "stage-order",
+              "order": [
+                "ethos-convergence-hardening-1",
+                "ethos-convergence-hardening-2",
+                "ethos-convergence-hardening-3",
+                "ethos-convergence-hardening-4",
+                "ethos-convergence-hardening-5",
+                "ethos-convergence-hardening-6",
+                "ethos-convergence-hardening-7",
+                "ethos-convergence-hardening-8",
+                "ethos-convergence-hardening-9",
+                "ethos-convergence-hardening-10",
+                "ethos-convergence-hardening-11",
+                "ethos-convergence-hardening-12"
+              ],
+              "reason": "Mirror the Codex master ECH stage order and shared labels (plan f5c4584, board 3f5f791).",
+              "recorded_at": "2026-11-29T17:49:26.628264+00:00"
             }
           ],
           "profile": "eutonos.work-attribution.v1"
         },
-        "last_work_request": "e6ed9e46a4672f2cbdefe8a128d45bcad2104c0edcc06c74c8afc86d617f7b72",
+        "checkpoint": {
+          "checks": [
+            "Lifecycle filing only; no code or runtime change."
+          ],
+          "date": "2026-11-29",
+          "result": "Campaign active; ECH-1 to ECH-7 completed; ECH-8 active; ECH-9..ECH-12 planned.",
+          "what": "ECH-7 completed on Hermes after joint verification; ECH-8 activated.",
+          "why": "Advance the campaign under Rick's approval to run all ECH stages without asking between them."
+        },
+        "last_work_request": "d8297d7c4cc310936d36433b31d9a11608494c3057df85f79c4d5814f1d7e36a",
         "progress": {
-          "basis": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",
-          "percent": 100,
+          "basis": "Seven of twelve unequal stages complete; remaining effort unknown.",
+          "percent": null,
           "updated_on": "2026-11-29"
         },
-        "stage_assessment": {
-          "affected_stage_ids": [],
-          "basis": "Package E engineering scope is complete. Existing AV16 source qualification and AV17/AV11/AV15 owner acceptance remain open; no successor work is admitted.",
-          "changes": [],
-          "disposition": "unchanged"
+        "stage_order": {
+          "history": [
+            {
+              "event_id": "8262040c-d90e-5c67-8eb6-d3285cba693f",
+              "from": {
+                "ethos-convergence-hardening-1": null,
+                "ethos-convergence-hardening-10": null,
+                "ethos-convergence-hardening-11": null,
+                "ethos-convergence-hardening-12": null,
+                "ethos-convergence-hardening-2": null,
+                "ethos-convergence-hardening-3": null,
+                "ethos-convergence-hardening-4": null,
+                "ethos-convergence-hardening-5": null,
+                "ethos-convergence-hardening-6": null,
+                "ethos-convergence-hardening-7": null,
+                "ethos-convergence-hardening-8": null,
+                "ethos-convergence-hardening-9": null
+              },
+              "order": [
+                "ethos-convergence-hardening-1",
+                "ethos-convergence-hardening-2",
+                "ethos-convergence-hardening-3",
+                "ethos-convergence-hardening-4",
+                "ethos-convergence-hardening-5",
+                "ethos-convergence-hardening-6",
+                "ethos-convergence-hardening-7",
+                "ethos-convergence-hardening-8",
+                "ethos-convergence-hardening-9",
+                "ethos-convergence-hardening-10",
+                "ethos-convergence-hardening-11",
+                "ethos-convergence-hardening-12"
+              ],
+              "reason": "Mirror the Codex master ECH stage order and shared labels (plan f5c4584, board 3f5f791).",
+              "recorded_at": "2026-11-29T17:49:26.628264+00:00",
+              "to": {
+                "ethos-convergence-hardening-1": "ECH-1",
+                "ethos-convergence-hardening-10": "ECH-10",
+                "ethos-convergence-hardening-11": "ECH-11",
+                "ethos-convergence-hardening-12": "ECH-12",
+                "ethos-convergence-hardening-2": "ECH-2",
+                "ethos-convergence-hardening-3": "ECH-3",
+                "ethos-convergence-hardening-4": "ECH-4",
+                "ethos-convergence-hardening-5": "ECH-5",
+                "ethos-convergence-hardening-6": "ECH-6",
+                "ethos-convergence-hardening-7": "ECH-7",
+                "ethos-convergence-hardening-8": "ECH-8",
+                "ethos-convergence-hardening-9": "ECH-9"
+              }
+            }
+          ],
+          "profile": "eutonos.stage-order.v1",
+          "rows": [
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-1",
+              "label": "ECH-1"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-2",
+              "label": "ECH-2"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-3",
+              "label": "ECH-3"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-4",
+              "label": "ECH-4"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-5",
+              "label": "ECH-5"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-6",
+              "label": "ECH-6"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-7",
+              "label": "ECH-7"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-8",
+              "label": "ECH-8"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-9",
+              "label": "ECH-9"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-10",
+              "label": "ECH-10"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-11",
+              "label": "ECH-11"
+            },
+            {
+              "former_labels": [],
+              "id": "ethos-convergence-hardening-12",
+              "label": "ECH-12"
+            }
+          ]
+        }
+      },
+      "id": "ethos-convergence-hardening",
+      "next_action": "Native Hermes runs wait on Rick's dependency-environment decision (option A, option B or hold). Activating ECH-8 starts nothing native.",
+      "status": "active",
+      "summary": "Hermes mirror of the Codex master campaign (plan f5c4584, board 3f5f791). Repair serious defects and adapt the strongest native mechanisms from both receiving desks. Synchronized ECH-1..ECH-12 stages; Hermes status, evidence, Git, closeout and RAM are owned here by Claude Code; local integration target campaign/ech.",
+      "title": "ETHOS Convergence & Hardening (ECH)",
+      "type": "campaign"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "2637aaba-c362-5907-bac4-3d678b44003a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "d37de6b0098eeeda59c1f2c3f0aadcf4dad8d807f2304aa79a0a5546fac31175",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "6064a998-6c9f-5520-9cff-7194a73e71c9",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T17:56:19.877636+00:00",
+              "work_event_id": "work-93e85027f4968f5c61be"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "sha256 of git show f5c4584:docs/campaigns/ETHOS-CONVERGENCE-HARDENING/CAMPAIGN.md and REVIEW_REFERENCE.md match the reference digests.",
+            "Board batch plan and submit completed (request write-batch-dc9f528bb808808e2e1fb294); boards stage-order check for ethos-convergence-hardening: ok, 12 rows, no errors or warnings.",
+            "git diff --check clean; derived views (CURRENT_TASKS, WORK_ORDER, eutonos.work.json) add only the new campaign row.",
+            "No code or runtime file changed, so the test suites were not run."
+          ],
+          "date": "2026-11-29",
+          "result": "Hermes local side of ECH-1 is filed. Master digests independently verified: CAMPAIGN.md 69a9123df35511419ddf5a4e12f91dc75f18dd03b795527a1ea1a72b7cccbff9 and REVIEW_REFERENCE.md 10d8df3277e8c32377345f6011d7dcf5daddfd50aa1898c409b86b4bcea79b4d at f5c4584. Coordination route: ordinary queued Crosstalk between claude:a8710436-8b53-4f3d-b93e-bd586b5eee3b and codex:01a222bd-1b81-7d20-9b49-8594845c9736, acknowledged by delivery state; automatic steering omitted (Codex reports a manual Steer click passed on mobile and Windows Desktop; accessibility automation untested and not used). ECH-1 stays active pending joint verification.",
+          "what": "Hermes mirror filed at campaign/ech 945f3adb900f34c1ad961b8d07e071a17fdace00: campaign ethos-convergence-hardening, stages ECH-1..ECH-12 with the master titles and a 12-row stage order, docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md mirror note (master pins, digests, ownership, targets, profile, judge-material status, Crosstalk route) and a WORK.md pointer section.",
+          "why": "ECH-1 requires matching native campaign and stage records in both repositories, explicit owners, exact local targets, the verified reference digests and separate local closeouts."
+        },
+        "last_work_request": "c817e174b019f77486e78685bff95751ca6558fdae93eb49c467ce670b0429ef",
+        "progress": {
+          "basis": "Hermes ECH-1 closeout 46cb19fbea6593d4dba954cdfc14a05a5f0ef0dc (RAM closeout-5825e213c082464bb4e8, sha256 32d5b717778961b86037f95edceaabff530190675edc8e50e711084eb3023729) verified by Codex (letter CTP0-d656d5143cc6). Codex refs read back by Claude: Codex closeout d66a912 (RAM closeout-da31b28c2dcfe46d9697, sha256 ed6b8c9a...); Codex master completion b2baa7b103bc7850c859dc92fd44cce87b3dcd04 with joint RAM closeout-9f4cbeb50c6100a72c67 revision 1, path RAM/record-31c911fe2b2efbd190a4385302dfef54598d9e5c2f9a78245454922d00234702.json, sha256 36e7050a1a8bf0cab99b99e6602d69055acee83d4affc8415724b1ff2edbee19 (Codex repository).",
+          "percent": 100,
+          "updated_on": "2026-11-29"
         },
         "work_history": [
           {
             "attribution": {
-              "completed_revision": "ceab3787693026dd30eb06100732bc203f89c5becda85990f4080127ef00c6f3",
+              "completed_revision": "d37de6b0098eeeda59c1f2c3f0aadcf4dad8d807f2304aa79a0a5546fac31175",
               "context": {
-                "app": "ChatGPT Desktop Commander",
-                "model": "gpt-6.2-astra",
-                "session": null
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
               },
-              "event_id": "2154cfdd-71c3-5dc0-a52d-62be4680b0d6",
+              "event_id": "6064a998-6c9f-5520-9cff-7194a73e71c9",
               "human": null,
               "kind": "completed",
-              "recorded_at": "2026-11-29T18:35:12.144993+00:00",
-              "work_event_id": "work-09e7ba852fdb273664de"
+              "recorded_at": "2026-11-29T17:56:19.877636+00:00",
+              "work_event_id": "work-93e85027f4968f5c61be"
             },
             "checks": [
-              "252/252 unit tests; final rendered matrix and four native films; source/lifecycle/UI/audio non-author review; matched Windows ABBA; 12 standalone export/refresh checks; current main ancestry and runtime blobs."
+              "Claude read back the Codex joint RAM with git show and sha256sum (as reported by the coordinator).",
+              "Codex independently verified the Hermes closeout and RAM (Codex letter CTP0-d656d5143cc6, as relayed by the coordinator).",
+              "No code or runtime changed; test suites not run."
             ],
             "date": "2026-11-29",
-            "id": "work-09e7ba852fdb273664de",
-            "result": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",
-            "stage_assessment": {
-              "affected_stage_ids": [],
-              "basis": "Package E engineering scope is complete. Existing AV16 source qualification and AV17/AV11/AV15 owner acceptance remain open; no successor work is admitted.",
-              "changes": [],
-              "disposition": "unchanged"
-            },
+            "id": "work-93e85027f4968f5c61be",
+            "result": "Hermes ECH-1 closeout 46cb19fbea6593d4dba954cdfc14a05a5f0ef0dc (RAM closeout-5825e213c082464bb4e8, sha256 32d5b717778961b86037f95edceaabff530190675edc8e50e711084eb3023729) verified by Codex (letter CTP0-d656d5143cc6). Codex refs read back by Claude: Codex closeout d66a912 (RAM closeout-da31b28c2dcfe46d9697, sha256 ed6b8c9a...); Codex master completion b2baa7b103bc7850c859dc92fd44cce87b3dcd04 with joint RAM closeout-9f4cbeb50c6100a72c67 revision 1, path RAM/record-31c911fe2b2efbd190a4385302dfef54598d9e5c2f9a78245454922d00234702.json, sha256 36e7050a1a8bf0cab99b99e6602d69055acee83d4affc8415724b1ff2edbee19 (Codex repository).",
             "status": "completed",
-            "what": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",
-            "why": "Owner-approved evidence-based receiving expansion with one canonical viewer and preserved A-D/C21 functionality."
+            "what": "Recorded Hermes local ECH-1 completion after both local closeouts were verified.",
+            "why": "ECH-1 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified."
           }
         ]
       },
-      "id": "agent-visualizer-receiving-delivery",
-      "parent_id": "agent-visualizer",
+      "id": "ethos-convergence-hardening-1",
+      "parent_id": "ethos-convergence-hardening",
       "status": "completed",
-      "summary": "E1-E6: source-specific email tube and walking desk-drop delivery, shared feeder anchors, three distinct machine and pipe styles, four original couriers with twelve choreographies, audiovisual integration and consolidated qualification. See visualizer/prototype/work-notes/polish-e-specification.md. Preserve AV16 and owner acceptance; canonical viewer only.",
-      "title": "Receiving & Delivery Expansion (Package E)",
+      "summary": "Create matching native campaign/stage records in both repositories. Agree on exact source pins, Crosstalk routes, per-repository Git targets, reference digest, separate local closeout/RAM records. Verify both boards; two independent local closeouts gate joint completion.",
+      "title": "ECH-1 — Mirror campaigns and establish coordination",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "692f0310-76cb-51d3-b6e7-f23314e49c6f",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "f93949e0e447ba80e1229ef57b3b8c6fbab17667332e74239f6480536fc91382",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "ae825a6e-bfb4-5ade-b6a0-4b6fb17be973",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T18:10:49.829025+00:00",
+              "work_event_id": "work-54582671bcc5658bddbd"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "Suites at baseline: ethos 320 OK, operator 117 OK (reviewer run).",
+            "Scripted reproductions h01, h01d, h03a-d, h05, h02, h04, run_matrix_probe on disposable fixtures; after path changes, h01, h02, h04 and run_matrix_probe re-ran from the repo and reproduced their recorded outputs exactly.",
+            "200 scripted STOP/Run tests OK (owner_controls, run_timer, objectives, monitor, monitor_policy, intake_scope, review_fixes).",
+            "Secret scan of 5317 tracked text files at e2e6111: no credential found.",
+            "Owner username grep over the committed ECH directory: no match. git diff --check clean.",
+            "No runtime or code file changed."
+          ],
+          "date": "2026-11-29",
+          "result": "Baseline e2e6111 = origin/main; campaign/ech records-only; receiving/inbox/plugins unchanged since 98a512f. Profile: unguarded Worker/Director/Continuity, Intake guard enabled (stale disabled role-scope block noted). Candidates 529f272/38e2226 local-only on 2766a13, not the build selection; secret scan clean. H-01 reproduced; H-02 owner design choice plus latent no-work omission; H-03 reproduced (lost update, concurrent sends 7/30, .tmp collision; crash hold as designed); H-04 Intake design limit; H-05 reproduced; C-01 S+T; C-02..C-04 scripted only; C-05 partial. No native evidence for any finding.",
+          "what": "Filed docs/campaigns/ETHOS-CONVERGENCE-HARDENING/ECH2_BASELINE.md and the scripted reproduction artifacts under ech2/ at campaign/ech d5adea2df0ac3948619ed60bf2890e92a034c1a5; corrected the mirror profile line to Worker, Director and Continuity and recorded the Codex-reported steering decision.",
+          "why": "ECH-2 requires a pinned baseline, the effective profile and a reproduce-or-resolve disposition for each serious finding, with severity, evidence and unresolved risk exchanged with Codex."
+        },
+        "last_work_request": "253a225961f427090f72d1bd8509b1407b0f16ea372473ed577ea7e131b6412c",
+        "progress": {
+          "basis": "Codex independently verified Hermes evidence d5adea2 and closeout 292ac18 (RAM closeout-064adce8fb3ce56d1a4a, sha256 27b9e8b1df3572cf8c032c2c46d65902bb94ddb999841b1f7ac9cb7357e84d74; Crosstalk CTP0-1add75ed8656). Claude verified the Codex closeout 8749ec1769a44805ebeb64b8389d4ee23ad53172 (RAM closeout-e90ac1276555258a9498, sha256 c74f849783c59c8fb97f6d00cccdbf3c961316e65a588b22b9c037b2a050add6; handback CTP0-fa2bc682054a).",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "f93949e0e447ba80e1229ef57b3b8c6fbab17667332e74239f6480536fc91382",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "ae825a6e-bfb4-5ade-b6a0-4b6fb17be973",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T18:10:49.829025+00:00",
+              "work_event_id": "work-54582671bcc5658bddbd"
+            },
+            "checks": [
+              "Codex independently verified the Hermes ECH-2 evidence and closeout (CTP0-1add75ed8656, as relayed by the coordinator).",
+              "Claude verified the Codex ECH-2 closeout (CTP0-fa2bc682054a, as relayed by the coordinator).",
+              "No code or runtime changed; test suites not run."
+            ],
+            "date": "2026-11-29",
+            "id": "work-54582671bcc5658bddbd",
+            "result": "Codex independently verified Hermes evidence d5adea2 and closeout 292ac18 (RAM closeout-064adce8fb3ce56d1a4a, sha256 27b9e8b1df3572cf8c032c2c46d65902bb94ddb999841b1f7ac9cb7357e84d74; Crosstalk CTP0-1add75ed8656). Claude verified the Codex closeout 8749ec1769a44805ebeb64b8389d4ee23ad53172 (RAM closeout-e90ac1276555258a9498, sha256 c74f849783c59c8fb97f6d00cccdbf3c961316e65a588b22b9c037b2a050add6; handback CTP0-fa2bc682054a).",
+            "status": "completed",
+            "what": "Recorded Hermes local ECH-2 completion after both local closeouts were verified.",
+            "why": "ECH-2 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified."
+          }
+        ]
+      },
+      "id": "ethos-convergence-hardening-2",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "completed",
+      "summary": "Pin current completed builds and preserve release candidates. Read delta from review pins; reproduce each serious finding or document exact verified resolution. Exchange severity, evidence and unresolved risks.",
+      "title": "ECH-2 — Refresh baselines and reproduce findings",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "61a606c5-771d-599f-ba81-80632aeca6ec",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "ea5f26ca781added3e7c26d79579ef6dea6254dfcf73f779677f4e62204f0557",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "b2a284f2-4439-5e25-aa09-6f441203a9e7",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T18:56:26.217521+00:00",
+              "work_event_id": "work-5c05228c8bc0aa645293"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "Operator suite 136 OK (baseline 117); ethos 320 OK; each suite in its own process.",
+            "H-03b concurrent sends: 0 of 30 trials with a second submission after the fix (7 of 30 before).",
+            "Failing-first and after-fix outputs filed under docs/campaigns/ETHOS-CONVERGENCE-HARDENING/ech3/.",
+            "Non-author Claude Sonnet/high review accepted (537996f with nits; 046c4e3 accepted; 6 OS processes sending at once gave 1 SMTP message).",
+            "Codex independently reran its fixtures (evidence 6b082fe, baef1d6; RAM closeout-86199fa063a9dfe44b2b, closeout-b2e5c3ddd2a37d775ff8).",
+            "Owner username grep over the new docs: no match. No native or live run; native_monitor_recovery fix verified by Codex's variant only."
+          ],
+          "date": "2026-11-29",
+          "result": "H-01, H-03, H-05 repaired and merged into campaign/ech; operator 136 OK, ethos 320 OK; H-03b 0 of 30 second submissions (7 of 30 before). H-02, Intake, guard, STOP, timer, setup unchanged; H-04 and setup-time Run authority held. No native or live run.",
+          "what": "Filed ECH3_REPAIRS.md and the ech3/ evidence at campaign/ech d29bbb7 (source pin e2e6111 plus the receiving repairs).",
+          "why": "ECH-3 requires repaired serious defects with failing-first tests, independent review and evidence; the joint gate with Codex remains."
+        },
+        "last_work_request": "717463ef534363501e2ff40078b26c8f3f97bd50b1adbe26058107404a5d3cec",
+        "progress": {
+          "basis": "Codex verified Hermes integration d29bbb7 and closeout 42f185d (RAM closeout-5471673013b49f20d894, sha256 4f0ab155b922c7c57ade59a811c867a5d9a14454cb4c67ff07df68d55e4a2eef; Codex evidence 97ceba5, 405c40b and ccb8712; Crosstalk CTP0-1979cbdf3dc9). Claude verified the Codex closeout (planning commit d1936f6, RAM closeout-57c8375f36fa00323b90, sha256 d29e4adf9d22f6beec3600b3e142ec9055c1fc7892da031d4e3d94031c9823be; handback CTP0-d4550664898c). Codex master completion 5956a9df80a176e7518baafb0d7c10b7bffa637d, paired RAM closeout-5e1a60f21ed9ee9ccf8e, sha256 e05bea33615a1b34c66734f645976d0083ac74a9f31e7809b9fcd751e198d564 (CTP0-35b0a2e9ab4e).",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "ea5f26ca781added3e7c26d79579ef6dea6254dfcf73f779677f4e62204f0557",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "b2a284f2-4439-5e25-aa09-6f441203a9e7",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T18:56:26.217521+00:00",
+              "work_event_id": "work-5c05228c8bc0aa645293"
+            },
+            "checks": [
+              "Codex independently verified the Hermes ECH-3 integration and closeout (CTP0-1979cbdf3dc9, as relayed by the coordinator).",
+              "Claude verified the Codex ECH-3 closeout (CTP0-d4550664898c, as relayed by the coordinator).",
+              "No code or runtime changed; test suites not run."
+            ],
+            "date": "2026-11-29",
+            "id": "work-5c05228c8bc0aa645293",
+            "result": "Codex verified Hermes integration d29bbb7 and closeout 42f185d (RAM closeout-5471673013b49f20d894, sha256 4f0ab155b922c7c57ade59a811c867a5d9a14454cb4c67ff07df68d55e4a2eef; Codex evidence 97ceba5, 405c40b and ccb8712; Crosstalk CTP0-1979cbdf3dc9). Claude verified the Codex closeout (planning commit d1936f6, RAM closeout-57c8375f36fa00323b90, sha256 d29e4adf9d22f6beec3600b3e142ec9055c1fc7892da031d4e3d94031c9823be; handback CTP0-d4550664898c). Codex master completion 5956a9df80a176e7518baafb0d7c10b7bffa637d, paired RAM closeout-5e1a60f21ed9ee9ccf8e, sha256 e05bea33615a1b34c66734f645976d0083ac74a9f31e7809b9fcd751e198d564 (CTP0-35b0a2e9ab4e).",
+            "status": "completed",
+            "what": "Recorded Hermes local ECH-3 completion after both local closeouts were verified.",
+            "why": "ECH-3 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified."
+          }
+        ]
+      },
+      "id": "ethos-convergence-hardening-3",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "completed",
+      "summary": "Repair confirmed correctness, access, queue availability, transactional and uncertain-effect defects first. Use failing reproductions, non-author verification and scoped local integration. Keep contest stabilization separate from invasive convergence.",
+      "title": "ECH-3 — Repair serious defects",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "c878e5a8-83f1-535c-a1ba-21daee929068",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "eee27c6c7270b614b88b0704ef6b9e0d35a85243ef5f786ae6a66fc80ca00b12",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "2d689bb4-f995-5ca5-8e77-cee271c0fa31",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T19:14:38.733232+00:00",
+              "work_event_id": "work-9489b8797c077191cb59"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "Hermes focused tests OK: export, inbox 9, monitor 25, receiving 21.",
+            "Codex refs 5956a9d, ea22a5c, 087e8cc."
+          ],
+          "date": "2026-11-29",
+          "result": "Dispositions agreed for H-04, H-05, C-05; lock and supervisor changes deferred; equivalents kept native. Scripted trials only; no native run.",
+          "what": "Filed the Hermes ECH-4 comparison (02a23b9) and the agreed dispositions with Codex (5956a9d, ea22a5c, 087e8cc).",
+          "why": "ECH-4 requires agreed transfer, equivalent or defer decisions per mechanism before ECH-5."
+        },
+        "last_work_request": "4f4af0d0ebdcd659799eb22f3a4958801d2c7ba9597f517b91c592b1911bf426",
+        "progress": {
+          "basis": "Codex verified the Hermes closeout b24ea13 (RAM closeout-3544315834ac32d5f16a, sha256 3b0fcb7e6ecc17f06f98eac092892a4eb5c25b5f172f8cd4f0860592bcd25dea; Crosstalk CTP0-2d0fd24cd7a0). Claude verified the Codex closeout e0fbeaf (RAM closeout-4b54dcdfb0d05f3307a7, sha256 4bd760eda09e155299c1074b76dfbc27579532fafdd328de719023accac72945; CTP0-d4c8249b405d). Codex master completion 2c07597a9367c5abc8fb26724d1445a33adfd75c, paired RAM closeout-ed86a6223b2ce69aa9cc, sha256 2a292ba80af6421cbc68e9c351e7c2df64cb7f9a348b05d66a967256f7a12009 (CTP0-8914f5734c85).",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "eee27c6c7270b614b88b0704ef6b9e0d35a85243ef5f786ae6a66fc80ca00b12",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "2d689bb4-f995-5ca5-8e77-cee271c0fa31",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T19:14:38.733232+00:00",
+              "work_event_id": "work-9489b8797c077191cb59"
+            },
+            "checks": [
+              "Codex independently verified the Hermes ECH-4 closeout (CTP0-2d0fd24cd7a0, as relayed by the coordinator).",
+              "Claude verified the Codex ECH-4 closeout (CTP0-d4c8249b405d, as relayed by the coordinator).",
+              "No code or runtime changed; test suites not run."
+            ],
+            "date": "2026-11-29",
+            "id": "work-9489b8797c077191cb59",
+            "result": "Codex verified the Hermes closeout b24ea13 (RAM closeout-3544315834ac32d5f16a, sha256 3b0fcb7e6ecc17f06f98eac092892a4eb5c25b5f172f8cd4f0860592bcd25dea; Crosstalk CTP0-2d0fd24cd7a0). Claude verified the Codex closeout e0fbeaf (RAM closeout-4b54dcdfb0d05f3307a7, sha256 4bd760eda09e155299c1074b76dfbc27579532fafdd328de719023accac72945; CTP0-d4c8249b405d). Codex master completion 2c07597a9367c5abc8fb26724d1445a33adfd75c, paired RAM closeout-ed86a6223b2ce69aa9cc, sha256 2a292ba80af6421cbc68e9c351e7c2df64cb7f9a348b05d66a967256f7a12009 (CTP0-8914f5734c85).",
+            "status": "completed",
+            "what": "Recorded Hermes local ECH-4 completion after both local closeouts were verified.",
+            "why": "ECH-4 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified."
+          }
+        ]
+      },
+      "id": "ethos-convergence-hardening-4",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "completed",
+      "summary": "Explain native mechanisms, independently challenge tradeoffs, agree which features transfer, already exist, or should be deferred. Prefer simpler equivalent behavior.",
+      "title": "ECH-4 — Exchange architectural discoveries",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "72aca320-312c-50bd-b339-62720eb468f7",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "dbda892622b62bdd3ffbe6a36d1c2c8123838099ae539511cd2a25f25febe99f",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "266e7388-3ab5-51ab-83f2-d8bc7955a917",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T20:14:09.488095+00:00",
+              "work_event_id": "work-99797c11a53063bc3f4b"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "ech5_eval.py --self-test PASS",
+            "render_fixtures.py --check no differences",
+            "Codex fixture hashes matched",
+            "No runtime change; nothing run against Hermes"
+          ],
+          "date": "2026-11-29",
+          "result": "Evaluator self-test PASS (11 doubles); fixtures render with no differences; Codex fixture hashes matched. C1, C2 and spec status open; C3 correction recorded for ECH-6.",
+          "what": "Filed the Hermes ECH-5 review (3c6d774) and conformance, fixtures and evaluator (abd4407) with Codex refs 36bf548, a9d9518 and RAM closeout-01ab5949e38da2eaf906.",
+          "why": "Freeze common behavioral expectations and answer keys before ECH-6 tests."
+        },
+        "last_work_request": "49d73d96ef7d8c5106a39c59830be1ca2050693cd5729143e1eb2a12524840e2",
+        "progress": {
+          "basis": "Hermes closeout 41f983e plus successor 4e0794f (RAM closeout-990db0677e6aaf44287e); Codex closeout b57731d (closeout-f9b6fadacd5e4f83b393); frozen spec commit 4c848ce; Codex master checkpoint 37a76971278706cb2b96c7fc79b261dc82a979d5, closeout-dc2b0c6c94eeea84c359 rev 1, RAM record SHA-256 4cd8da4497a0a3b4c88a028b827bad668e47b3c8923ec660a22daa46e75af541.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "dbda892622b62bdd3ffbe6a36d1c2c8123838099ae539511cd2a25f25febe99f",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "266e7388-3ab5-51ab-83f2-d8bc7955a917",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T20:14:09.488095+00:00",
+              "work_event_id": "work-99797c11a53063bc3f4b"
+            },
+            "checks": [
+              "No code or runtime changed; test suites not run."
+            ],
+            "date": "2026-11-29",
+            "id": "work-99797c11a53063bc3f4b",
+            "result": "Hermes closeout 41f983e plus successor 4e0794f (RAM closeout-990db0677e6aaf44287e); Codex closeout b57731d (closeout-f9b6fadacd5e4f83b393); frozen spec commit 4c848ce; Codex master checkpoint 37a76971278706cb2b96c7fc79b261dc82a979d5, closeout-dc2b0c6c94eeea84c359 rev 1, RAM record SHA-256 4cd8da4497a0a3b4c88a028b827bad668e47b3c8923ec660a22daa46e75af541.",
+            "status": "completed",
+            "what": "Recorded Hermes ECH-5 completion after joint verification of both closeouts and the frozen spec.",
+            "why": "ECH-5 joint completion requires two separately attributed, mutually verified local closeouts and a frozen spec; all are now recorded."
+          }
+        ]
+      },
+      "id": "ethos-convergence-hardening-5",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "completed",
+      "summary": "Define observable outcomes, permission boundaries, recovery, fixtures, independent answer keys, failure criteria and instrumentation. Freeze expectations before tests.",
+      "title": "ECH-5 — Establish common behavioral specification",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "1818066b-ed63-5304-9576-3d857590e533",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "fc919dc5717caa2f7eeea4f649080a22332f6d3064fb8588711577fe18d499ef",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "5f0d3a22-a50e-5d45-9c50-8b663200f69a",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:17:25.849647+00:00",
+              "work_event_id": "work-99a8af1233ff6b5d7a6f"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "ethos 344 OK",
+            "operator 171 OK",
+            "ech5_eval self-test PASS 11/11",
+            "No native or live run"
+          ],
+          "date": "2026-11-29",
+          "result": "Suites 344/171 OK; scripted conformance recorded; limitations explicit; no native or live run.",
+          "what": "Filed the Hermes ECH-6 repairs record (ECH6_HERMES_REPAIRS.md) at campaign/ech 4822b61.",
+          "why": "Hermes side of ECH-6 is locally complete; Codex joint verification is still pending."
+        },
+        "last_work_request": "628f60b399fc7fcf12cba4d059bd673d0133467580b9e07529b4965e01f24aa0",
+        "progress": {
+          "basis": "Hermes closeout 8313238 (RAM closeout-355c4ebbbf4c2c1f1a43, raw SHA-256 2afc03d4ee71d5dceee8e1bff526f9007d43b2de4f59d3ef1537404ff03d04d4), runtime 4822b61; Codex local runtime 69de378, closeout 752146a (closeout-b9cb6a92d30277f3d0bf, SHA-256 8f865f31...c367); Codex master checkpoint 43f090efcfe955ee811359d1553b06703280a93c, closeout-0307354017a264b8642e rev 1, RAM record SHA-256 ba97ff518908e1a5a212b8c1ad3cc92df5713d52386fff9fc2635ee896e1c1a2.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "fc919dc5717caa2f7eeea4f649080a22332f6d3064fb8588711577fe18d499ef",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "5f0d3a22-a50e-5d45-9c50-8b663200f69a",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T21:17:25.849647+00:00",
+              "work_event_id": "work-99a8af1233ff6b5d7a6f"
+            },
+            "checks": [
+              "No code or runtime changed in this step; suites 344/171 recorded at 4822b61 in the Hermes closeout."
+            ],
+            "date": "2026-11-29",
+            "id": "work-99a8af1233ff6b5d7a6f",
+            "result": "Hermes closeout 8313238 (RAM closeout-355c4ebbbf4c2c1f1a43, raw SHA-256 2afc03d4ee71d5dceee8e1bff526f9007d43b2de4f59d3ef1537404ff03d04d4), runtime 4822b61; Codex local runtime 69de378, closeout 752146a (closeout-b9cb6a92d30277f3d0bf, SHA-256 8f865f31...c367); Codex master checkpoint 43f090efcfe955ee811359d1553b06703280a93c, closeout-0307354017a264b8642e rev 1, RAM record SHA-256 ba97ff518908e1a5a212b8c1ad3cc92df5713d52386fff9fc2635ee896e1c1a2.",
+            "status": "completed",
+            "what": "Recorded Hermes ECH-6 completion after joint verification of both closeouts.",
+            "why": "ECH-6 joint completion requires two separately attributed, mutually verified local closeouts; both are now recorded."
+          }
+        ]
+      },
+      "id": "ethos-convergence-hardening-6",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "completed",
+      "summary": "Codex adopts proven Hermes autonomy mechanisms; Claude adapts proven Codex controls into Hermes. Keep native adapters and separate repositories. Verify eligibility before contest source reuse.",
+      "title": "ECH-6 — Cross-pollinate native capabilities",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "9a7b07f6-162d-55f5-bc1b-7c79098d81b8",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "85a80ef8c1c7446f51b4016992d6bf9b7954f7339320b5a731d8e565b8ff62c1",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "5157d6c8-4ad3-5073-90b5-1af311b0334b",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T22:22:35.230616+00:00",
+              "work_event_id": "work-373add7fb65cbd33f550"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "ethos 403 OK",
+            "operator 193 OK",
+            "No native or live run"
+          ],
+          "date": "2026-11-29",
+          "result": "Hermes ECH-7 is locally complete at campaign/ech 0f4704a (repairs 3acab64, fa1dd11, 0f4704a, fd5a5e2; ECH-9 pilot mirror 6eff6e7), doc and SAFETY.md in 406d2ec. Hermes cross-reviewed Codex 69de378 and read back ae38182: every repair holds, M1 closed on real Mailpit. Codex verified cac574d and the integrated 0f4704a (export SHA-256 314a11313c3ba15742380c7dba5e108f229c0c4db9076e3af18b019b45eaee55; CTP0-6e3e6641cef8, CTP0-0213a6133c89). Hermes verified Codex closeout 8c9e7fa (RAM record-785cebcf...285b, SHA-256 df285ef13d2dc21d78e26dd7f48a84d511c834c206f8b2258d8e34fb9d9ac4cc). Suites 403 and 193 OK. No native run, nothing live, no rollout; model usage UNKNOWN. ECH-7 stays active until Codex's master marks it jointly complete.",
+          "what": "Filed the Hermes ECH-7 repairs and cross-review record (ECH7_HERMES_REPAIRS.md) at campaign/ech 0f4704a.",
+          "why": "Hermes side of ECH-7 is locally complete; Codex master joint completion is pending."
+        },
+        "last_work_request": "ecdcba5ef2ef213e7153209aa9b0b4ec6a6fdf3493924a49945abda1433b77e8",
+        "progress": {
+          "basis": "Hermes closeout b9e3b37 (RAM closeout-ffeda5629d19d6a9acff, raw SHA-256 0901eea2499f776727146a9c00d54cd215a56f3b5d835afb1efed9d3065e0082), runtime 0f4704a; Codex master b26ee54ae70ffe5acd6eca141d88d774b1eb3ee3 on codex/agentware-prompt-5 (Complete paired ECH-7 and activate ECH-8), paired RAM RAM/record-042813809dad018283ae5a2bf08884bef3b0a3fdfa1a123e347fd3cca84f06fc.json, SHA-256 e8e427b5bc082d252d48b114ef1e1b1c268cff21455bcbb7eefb34fa3791109d, closeout-143cd081822e289928cf; it links b9e3b37 and closeout-ffeda5629d19d6a9acff.",
+          "percent": 100,
+          "updated_on": "2026-11-29"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "85a80ef8c1c7446f51b4016992d6bf9b7954f7339320b5a731d8e565b8ff62c1",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+              },
+              "event_id": "5157d6c8-4ad3-5073-90b5-1af311b0334b",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-29T22:22:35.230616+00:00",
+              "work_event_id": "work-373add7fb65cbd33f550"
+            },
+            "checks": [
+              "No code or runtime changed in this step; suites 403/193 recorded at 0f4704a in the Hermes closeout."
+            ],
+            "date": "2026-11-29",
+            "id": "work-373add7fb65cbd33f550",
+            "result": "Hermes closeout b9e3b37 (RAM closeout-ffeda5629d19d6a9acff, raw SHA-256 0901eea2499f776727146a9c00d54cd215a56f3b5d835afb1efed9d3065e0082), runtime 0f4704a; Codex master b26ee54ae70ffe5acd6eca141d88d774b1eb3ee3 on codex/agentware-prompt-5 (Complete paired ECH-7 and activate ECH-8), paired RAM RAM/record-042813809dad018283ae5a2bf08884bef3b0a3fdfa1a123e347fd3cca84f06fc.json, SHA-256 e8e427b5bc082d252d48b114ef1e1b1c268cff21455bcbb7eefb34fa3791109d, closeout-143cd081822e289928cf; it links b9e3b37 and closeout-ffeda5629d19d6a9acff.",
+            "status": "completed",
+            "what": "Recorded Hermes ECH-7 completion after joint verification of both closeouts.",
+            "why": "ECH-7 joint completion requires two separately attributed, mutually verified local closeouts; both are now recorded."
+          }
+        ]
+      },
+      "id": "ethos-convergence-hardening-7",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "completed",
+      "summary": "Opposite owner independently reviews each implementation. Require non-author verification of significant repairs and local integrated readback.",
+      "title": "ECH-7 — Cross-review and repair",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "726533ad-ce6e-5233-87b5-0918ffaca0bb",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "checkpoint": {
+          "checks": [
+            "Activation only; no native run."
+          ],
+          "date": "2026-11-29",
+          "result": "ECH-8 active; no native run started.",
+          "what": "Activated ECH-8 after joint ECH-7 completion (Hermes board filing).",
+          "why": "Rick approved running the whole ECH campaign without asking between stages; ECH-8 follows ECH-7."
+        },
+        "last_work_request": "27439b7832be5d68084e8a9652823a0981cae5da8242183553cacfdf856957e5",
+        "progress": {
+          "basis": "Stage just activated.",
+          "percent": 0,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "ethos-convergence-hardening-8",
+      "next_action": "Native Hermes runs wait on Rick's dependency-environment decision (option A, option B or hold). Activating ECH-8 starts nothing native.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "active",
+      "summary": "Use equivalent synthetic cases and independent evaluators. Distinguish native, assisted and scripted trials. Measure actual outcomes/non-effects, intervention, elapsed, recovery and usage.",
+      "title": "ECH-8 — Run paired qualification",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "bcec3cd6-ef6b-53ae-8b76-581f82bce77e",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "d0fc2ac3e4da45f867d35917a2668b47fdba5bc15c22239344fc7363442dd93e",
+        "progress": {
+          "basis": "Stage not started; pilot planned.",
+          "percent": 0,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "ethos-convergence-hardening-9",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Remove unnecessary complexity only with evidence, preserve qualified behavior, compare runtime overhead and maintenance burden, rerun affected cases. Planned, owner-approved 2026-11-29: a shared receiving-core pilot (Codex planning commit 959f0acce2eb53444371d9e02fac3635291bc851, CAMPAIGN.md ECH-9 section, SHA-256 df06eec9316f2f43d96ad9d497b4607d183ee4cf1c0ae3bbfb35eae819bfc73b). One shared pure per-SKU ordered/shipped/counted calculation, called through both native receiving tools. It starts only after both ECH-8 baseline closeouts are verified and comes before ECH-10. The ECH-8 baselines are kept; only a qualified post-pilot revision replaces a baseline for judging.",
+      "title": "ECH-9 — Simplify and optimize",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "69999c82-0f73-5e83-bb8d-b1babd63483f",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-10",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Compare the integrated versions and file each local closeout and lessons. Complete three judge-facing checks: preflight sign-in, model access, project binding, Mailpit and ports; one synthetic email that produces the real report, exactly one threaded reply, and matching trace/Visualizer evidence; easy-to-find Start, STOP and status with trace and official Trap Pack results for the exact build. Independently time clean judge setup against 15 minutes. Include queued-row Steer in setup only after exact-row and same-turn accessibility evidence. Distill the judge repository into a clear run path with supported dependencies, setup, fixtures, and actual reports and evidence easy to find. Cold-check each implementation offered to judges. Prepare the EUTONOS campaigns and RAM Rick wants visitors to explore for release review.",
+      "title": "ECH-10 — Final comparison and judge setup",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "146f6dea-9e5d-5bb5-bfc7-f14e5fe8a93b",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-11",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "After ECH-10 and the live Visualizer hookup, record one real unattended synthetic email run on the selected build. Show trigger, Intake and Worker handoff, saved report, threaded reply and matching run/order IDs in a video of at most three minutes. Verify the private recording and its tie to the build and trace. Show the judge-facing harness choice if both implementations qualify. The video follows one complete run; provide the other qualified path with its own run trace.",
+      "title": "ECH-11 — Record the unattended demo video",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/README.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "Claude Code",
+              "model": "claude-opus-5-5",
+              "session": "a8710436-8b53-4f3d-b93e-bd586b5eee3b"
+            },
+            "event_id": "970ede20-e45b-5b59-912e-8abe4959da43",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-29T17:49:26.628264+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "ethos-convergence-hardening-12",
+      "next_action": "Require both prior local stage closeouts and RAM references before joint advancement.",
+      "parent_id": "ethos-convergence-hardening",
+      "status": "planned",
+      "summary": "Review the exact selected revision and evidence, public repository and OSI-approved license, rights and secret checks, track and team details, and an account-free video link. With Rick's explicit approval of the exact commit and destinations, publish and submit through the organizer's form and retain the receipt. If both implementations qualify and eligibility is confirmed, submit one public repository for one entry. Offer Codex and Hermes from a single README, with separate native setup paths, source pins, and evidence. Include the EUTONOS campaign and RAM materials Rick wants to share after checking the exported tree and history for credentials, private data, and rights. Use only qualified paths. Optional, just before submission: if the required package is ready and time remains, add a portable offline EUTONOS dashboard using reviewed public board, docs, NAV, RAM and run evidence. Omit it if it would delay submission or if reuse eligibility and rights are unresolved.",
+      "title": "ECH-12 — Submit the judge package",
       "type": "stage"
     }
   ],
@@ -2904,5 +3809,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json","RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json","RAM/record-43e1f6fa752c0e05f9ad679e1e0cfc2dc144676128b42b088d10c4ea6d30a691.json"],"work_id":"ethos-convergence-hardening-4"},{"memories":["RAM/record-8033184dd75b90575667a2cd82ccadcbcd18d1e296b26d176a8e29d48ff697bd.json","RAM/record-6a80999427b040e48eea54d5e5f21daf14665f2ab125618027bbd9837c833abb.json"],"work_id":"ethos-convergence-hardening-5"},{"memories":["RAM/record-6345023f0772076cc8093f05363ea4c5bd935e986ed717be29b28653a21193db.json","RAM/record-144fb69b6418cfc2b9a54ebc31b3069d933256a9c8dc903ea635a1f4a687aeaa.json"],"work_id":"ethos-convergence-hardening-6"},{"memories":["RAM/record-e6bd75171bfc778549f6e9fd2ac40c23ca48ec7e962d706690a519fe3909af98.json","RAM/record-c552fc3e452b5552f2ace64b9245c32ab280f8299866f55e66b9f321cd422e03.json"],"work_id":"ethos-convergence-hardening-7"},{"memories":["RAM/record-68be24fc72d5d50dd6234689e58ede28d3a75e449f3bbfe0e814d12844ca51c5.json"],"work_id":"test-desk-responsiveness-20261130"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

@@ -2,10 +2,14 @@ import {acousticProfile,applyAcoustics,characterVoice,isCharacterVoice,motifSamp
 import {synthesizeWeatherBed} from './atmosphere.mjs';
 import {travelTime} from './mechanical-polish.mjs';
 import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
-import {CEILING_IMPACT_DELAY_MS} from './ceiling-impact.mjs';
+import {officeStorySamples} from './office-story-audio.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
 // Durations are seconds. Gains are linear. No sampled recordings or network assets.
-export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85});
+export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85, weather:.5});
+const weatherCategories = ['machinery', 'foley'];
+const weatherBus = category => 'weather-' + category;
+// Movement shares the robot slider with voices, but has its own quieter mix.
+const robotMovementGain = .5;
 const definitions = {
   intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
   'counter-click':['machinery',.075,.25],
@@ -16,19 +20,24 @@ const definitions = {
   'valve-hiss':['machinery',.53,.33], 'latch-click':['machinery',.13,.36], 'stamp-thunk':['foley',.23,.58],
   scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
-  servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
+  servo: ['robot', .30, .34 * robotMovementGain], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
   affirmation:['robot',.42,.32],surprise:['robot',.38,.27],
   'cleaner-motor':['machinery',3.5,.16], 'cleaner-dock':['foley',.19,.19], 'cart-roll':['foley',4.6,.18], 'cart-chime':['foley',.48,.21],
-  'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26],
+  'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26 * robotMovementGain],
   'duck-squeak':['foley',.27,.18],
   'pen-tap':['foley',.105,.31], 'wake-soft':['robot',.34,.24],
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
-  hat:['foley',.18,.26], fireworks:['foley',.54,.25],
-  'desk-pop':['foley',.94,.26],popper:['foley',.40,.23],blower:['foley',.52,.23],
+  'office-lighter':['foley',.25,.43], 'office-drag':['foley',.64,.33],
+  'office-boss':['robot',.71,.39], 'office-extinguish':['foley',.31,.42],
+  hat:['foley',.18,.26], fireworks:['foley',.82,.60], 'rocket-flight':['foley',.50,.25], 'rocket-report':['foley',.32,.68],
+  'desk-pop':['foley',.26,.26], 'desk-pop-impact':['foley',.78,.22],popper:['foley',.40,.23],blower:['foley',.52,.23],
   'motif-success':['foley',.94,.32], 'motif-wonder':['foley',.94,.26], 'motif-rhythm':['foley',.82,.40],
   director: ['roles', .35, .35], continuity: ['roles', .35, .12]
 };
 export const SOUND_CUES = Object.freeze(Object.keys(definitions));
+// Producers own their episode flags and sequence cursors. This window also
+// suppresses recent duplicate calls, including muted and interrupted occurrences.
+const recentCueLimit = 2048;
 // Minimum real-time spacing within each family. Essential desk and role
 // cues bypass this decorative budget, including the independently gated nib.
 const quietFamily = {
@@ -40,15 +49,21 @@ const quietFamily = {
   'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
   'top-contact':['desk-personality',750], 'keepsake-contact':['desk-personality',750], 'joint-check':['desk-personality',750],
   'duck-squeak':['desk-personality',750],
-  thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',260],
+  thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',60],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
-  hat:['celebration',2500], fireworks:['celebration',2500], affirmation:['celebration',2500],
-  surprise:['reaction',1200], 'desk-pop':['celebration',2500], popper:['celebration',2500],
+  'office-lighter':['office-story',250], 'office-drag':['office-story',250],
+  'office-boss':['office-story',250], 'office-extinguish':['office-story',250],
+  hat:['celebration',2500], fireworks:['celebration',2500], 'rocket-flight':['celebration',2500], 'rocket-report':['rocket-report',2500], affirmation:['celebration',2500],
+  surprise:['reaction',1200], 'desk-pop':['celebration',2500], 'desk-pop-impact':['ceiling-contact',900], popper:['celebration',2500],
   blower:['celebration',2500]
 };
 const castFactors = {pixel:1, nexus:.84, atlas:.70, aureus:.60};
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const panAt = x => clamp((x - 768) / 768, -.92, .92);
+function cueCast(name,category,character) {
+  if (name==='office-boss') return 'bell';
+  return (category==='robot'||name==='duck-squeak') && Object.hasOwn(castFactors,character)?character:'pixel';
+}
 
 function routePanStops(route) {
   if (!Array.isArray(route) || route.length < 2 || route.some(point =>
@@ -87,9 +102,10 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
   if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 96000) throw new RangeError('Unsupported sample rate');
   const [category, length, level] = definitions[name];
   const take = (variant >>> 0) % 4;
-  const cast = (category === 'robot' || name === 'duck-squeak') && Object.hasOwn(castFactors, character) ? character : 'pixel';
+  const cast = cueCast(name,category,character);
+  const storySample = officeStorySamples[name];
   let seed = hash(name + '/' + cast + '/' + take) || 1;
-  const tune = [1, .975, 1.036, .95][take], voice = castFactors[cast] * tune;
+  const tune = [1, .975, 1.036, .95][take], voice = (castFactors[cast] ?? 1) * tune;
   const samples = new Float32Array(Math.ceil(sampleRate * length));
   const lowMix = 1 - exp(-tau * 400 / sampleRate), highMix = 1 - exp(-tau * 3100 / sampleRate);
   let low = 0, high = 0;
@@ -100,7 +116,8 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
     high += highMix * (noise - high);
     const mid = high - low, hiss = noise - high, t = i / sampleRate, u = t / length;
     let y;
-    if(isCharacterVoice(name))y=characterVoice(name,cast,t,u,tune,low,mid);
+    if(storySample)y=storySample(t,tune,low,mid,hiss);
+    else if(isCharacterVoice(name))y=characterVoice(name,cast,t,u,tune,low,mid);
     else if(MOTIF_NAMES.includes(name))y=motifSample(name,t,u,tune,mid);
     else switch (name) {
       case 'intake': case 'outlet': {
@@ -267,9 +284,17 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
       case 'hat':
         y=(.42+.5*pulse(t,.095,.07))*sin(Math.PI*u)*(.55*hiss+.65*mid);
         break;
+      case 'rocket-flight':
+        y=(.65*sin(tau*(1100*t+1950*t*t)*tune)+.14*hiss)*Math.min(1,t/.035,(length-t)/.035);
+        break;
+      case 'rocket-report':
+        y=Math.min(1,t/.001)*Math.exp(-t*27)*(1.25*hiss+.95*mid+.52*low+.22*sin(tau*147*t));
+        break;
       case 'fireworks': {
-        const grain=pulse(t,.088/tune,.031)+.6*pulse(t,.063,.019);
-        y=sin(Math.PI*u)**.8*(.82*grain*mid+.28*grain*hiss+.18*sin(tau*(640*t-102*t*t)*tune));
+        const flight=.50, q=t-flight;
+        const whistle=t<flight?(.32*sin(tau*(1100*t+1950*t*t))+.07*hiss)*Math.min(1,t/.035,(flight-t)/.035):0;
+        const report=q>=0?Math.min(1,q/.001)*Math.exp(-q*29)*(1.25*hiss+.95*mid+.52*low+.18*sin(tau*147*q)):0;
+        y=whistle+report;
         break;
       }
       case 'servo': {
@@ -282,15 +307,14 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         y = .70*env(t,.16,.016,.071)*sin(tau*first*t) + .74*env(t-.133,.206,.022,.11)*sin(tau*second*(t-.133));
         break;
       }
-      case 'desk-pop': {
-        // One quiet voice owns the shot and the synchronized plaster fracture.
-        // Keep the original shot envelope; the falling grit uses the same
-        // registered delay as the ceiling pixels, with no second admission.
-        const shot=t<.26?(exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*t/.26)*hiss)*clamp((.26-t)/.018,0,1):0;
-        const q=t-CEILING_IMPACT_DELAY_MS/1000;
-        const fracture=q<0?0:clamp(q/.003,0,1)*.44*exp(-q*42)*(.62*mid+.20*hiss+.12*sin(tau*tune*(920*q+175*q*q)));
-        const grit=q<0?0:env(q,.78,.012,.14)*exp(-q*1.3)*(.36*mid+.18*hiss)*(.56+.44*pulse(q,.068/tune,.019));
-        y=shot+fracture+grit;
+      case 'desk-pop':
+        y=exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*u)*hiss;
+        break;
+      case 'desk-pop-impact': {
+        // The scene emits this Foley at the observed trim contact on its own clock.
+        const crack=clamp(t/.003,0,1)*.44*exp(-t*42)*(.62*mid+.20*hiss+.12*sin(tau*tune*(920*t+175*t*t)));
+        const grit=env(t,length,.012,.14)*exp(-t*1.3)*(.36*mid+.18*hiss)*(.56+.44*pulse(t,.068/tune,.019));
+        y=crack+grit;
         break;
       }
       case 'popper':
@@ -313,7 +337,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   let ctx, master, output, epoch = 0, wanted = false, paused = false, hidden = false, revision = 0, failure = '';
   let lastStatus, stateListener,disposed=false;
   let ambientRoom=null,ambientVoice=null,optionalCount=0,audibleSince=null;
-  let weatherVoice=null;const weatherBuffers=new Map();
+  let weatherVoice=null,lastRocketFlight=null;const weatherBuffers=new Map();
   function stopWeather(){
     const voice=weatherVoice;weatherVoice=null;
     if(!voice)return;
@@ -331,7 +355,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
         let buffer=weatherBuffers.get(kind);
         if(!buffer){const data=synthesizeWeatherBed(kind);buffer=ctx.createBuffer(1,data.length,12000);buffer.copyToChannel(data,0);weatherBuffers.set(kind,buffer);}
         source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;gain=ctx.createGain();gain.gain.value=0;
-        source.connect(gain);gain.connect(buses.get('machinery'));source.start(ctx.currentTime);
+        source.connect(gain);gain.connect(buses.get(weatherBus('machinery')));source.start(ctx.currentTime);
         weatherVoice={kind,source,gain,level:-1};
       }catch{try{source?.disconnect();gain?.disconnect();}catch{}return false;}
     }
@@ -361,7 +385,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   }
   function snapshot() {
     return {epoch,enabled:wanted,paused,hidden,context:ctx?.state??'unopened',failure,
-      gains:{...gains},active:active.size,cached:buffers.size};
+      gains:{...gains},active:active.size,cached:buffers.size,rememberedCues:seen.size};
   }
   function notify() {
     const state = snapshot();
@@ -428,8 +452,15 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       bounded.curve = Float32Array.from({length:1025}, (_,i) => clamp(2*i/1024-1, -.89, .89));
       mix.connect(limiter); limiter.connect(bounded); bounded.connect(candidate.destination);
       const connected = new Map();
-      for (const key of Object.keys(gains).filter(key => key !== 'master')) {
+      for (const key of Object.keys(gains).filter(key => key !== 'master' && key !== 'weather')) {
         const bus = candidate.createGain(); bus.gain.value = gains[key]; bus.connect(mix); connected.set(key,bus);
+      }
+      // Keep the original category mix and let one control trim all weather.
+      for (const category of weatherCategories) {
+        const bus = candidate.createGain();
+        bus.gain.value = gains.weather;
+        bus.connect(connected.get(category));
+        connected.set(weatherBus(category), bus);
       }
       const listener = () => onStateChange(candidate);
       candidate.addEventListener?.('statechange', listener);
@@ -441,7 +472,8 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       throw error;
     }
   }
-  function cancelVoices(decorativeOnly, idPrefix = '') {
+  function cancelVoices(decorativeOnly, idPrefix = '', preserveRocketPair=false) {
+    if(!preserveRocketPair&&lastRocketFlight&&lastRocketFlight.id.startsWith(idPrefix))lastRocketFlight=null;
     // A suspension can freeze the audio clock inside a previous cancellation's fade.
     const voices = ctx?.state === 'running' ? [...active] : [...active,...releasing];
     for (const voice of voices) {
@@ -490,18 +522,19 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   function setGain(key, value) {
     if (!Object.hasOwn(gains,key) || !Number.isFinite(value)) return;
     gains[key] = clamp(value,0,1);
-    const node = key === 'master' ? master : buses.get(key);
-    if (node) {
-      try { node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012); }
-      catch (error) { fail(error); }
-    }
+    if (!ctx) return;
+    const nodes = key === 'weather' ? weatherCategories.map(category=>buses.get(weatherBus(category))) :
+      [key === 'master' ? master : buses.get(key)];
+    try { for (const node of nodes) node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012); }
+    catch (error) { fail(error); }
   }
   function reset(nextEpoch,{preserveWeather=false}={}) { if(preserveWeather){cancelVoices(false);stopAmbient();}else cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
   function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute, easedTravel=false,
-    robotId, character = robotId ?? 'pixel', at, intensity=1, decorative=false, reduced=false, visualMs=clock(),room='bright',desk='original',tube='original'} = {}) {
-    if (!Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
+    robotId, character = robotId ?? 'pixel', at, follows, intensity=1, decorative=false, reduced=false, visualMs=clock(),room='bright',desk='original',tube='original'} = {}) {
+    if (disposed || !Object.hasOwn(definitions,name) || token !== epoch || typeof id !== 'string' || !id.length) return false;
     const key = name+'|'+id;
     if (seen.has(key)) return false;
+    if (seen.size === recentCueLimit) seen.delete(seen.values().next().value);
     seen.add(key);
     const [category] = definitions[name], variant = cueVariant(name,id,token);
     const routeStops = routePanStops(travelRoute);
@@ -510,7 +543,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     const optional=!!(decorative||budget) && category!=='roles';
     const level=Number.isFinite(intensity)?clamp(intensity,0,1):1;
     const row = {epoch,id,name,category,visualMs,variant,decorative:optional,intensity:level,
-      robotId:character,acousticKey:acoustics.key,room:acoustics.room,material:acoustics.material,...(Number.isFinite(at)?{sourceAt:at}:{}),
+      robotId:name==='office-boss'?'bell':character,acousticKey:acoustics.key,room:acoustics.room,material:acoustics.material,...(Number.isFinite(at)?{sourceAt:at}:{}),
       pan:routeStops?.[0].pan ?? panAt(Number.isFinite(x)?x:768),
       endPan:routeStops?.at(-1).pan ?? panAt(Number.isFinite(endX)?endX:768)};
     const note = disposition => { addTrace({...row, disposition}); return false; };
@@ -520,14 +553,28 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     if (reduced && category !== 'roles') return note('reduced');
     const now = clock();
     const cohort = budget?'quiet-'+budget[0]:reduced?'reduced-role':name;
-    const fatigue=optional&&(['desk-personality','courier-foot','receiving-feed'].includes(budget?.[0])||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
+    const fatigue=optional&&(['desk-personality','courier-foot','receiving-feed','office-story'].includes(budget?.[0])||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
     const spacing = budget?budget[1]*fatigue.spacing:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
-    if (level===0 || gains.master===0 || gains[category]===0) return note('muted');
+    const weather = budget?.[0] === 'weather';
+    if (level===0 || gains.master===0 || gains[category]===0 || (weather && gains.weather===0)) return note('muted');
     if (now-(last.get(cohort)??-Infinity)<spacing || active.size>=12) return note('coalesced');
-    if (optional && (now-(last.get('decoration')??-Infinity)<230 ||
-        [...active].some(voice=>voice.decorative && voice.until>now))) return note('coalesced');
+    if (optional) {
+      const live=[...active].filter(voice=>voice.decorative&&voice.until>now);
+      // A quick rehearsal can reach the trim while this occurrence's first
+      // voice is still sounding. Both contacts belong to one quiet effect.
+      const pairedTrim=name==='desk-pop-impact'&&live.length===1&&live[0].name==='desk-pop'&&live[0].id===follows;
+      const pairedRocket=name==='rocket-report'&&typeof follows==='string'&&follows.endsWith('-flight')&&id===follows.slice(0,-7)+'-report'&&lastRocketFlight?.id===follows&&now-lastRocketFlight.at<=3000&&live.every(v=>v.name==='rocket-flight'&&v.id===follows);
+      const paired=pairedTrim||pairedRocket;
+      // Consecutive pen contacts form one bounded visual phrase; they may
+      // follow each other quickly, but cannot interrupt another decoration.
+      const penPhrase=name==='pen-tap' && last.get('decoration')===last.get('pen-decoration') &&
+        now-(last.get('pen-decoration')??-Infinity)<200 && live.every(voice=>voice.name==='pen-tap');
+      if(name==='rocket-report'&&follows&&!pairedRocket)return note('coalesced');
+      if(pairedRocket){lastRocketFlight=null;if(live.length)cancelVoices(true,follows,true);}
+      if (!paired&&!penPhrase&&(live.length||now-(last.get('decoration')??-Infinity)<230)) return note('coalesced');
+    }
     if (name==='intake'||name==='scanner'||category==='roles') cancelDecorative();
-    const cast = (category === 'robot' || name === 'duck-squeak') && Object.hasOwn(castFactors,character)?character:'pixel';
+    const cast = cueCast(name,category,character);
     const bufferKey = name+'/'+cast+'/'+variant+'/'+acoustics.key;
     let source, pan, gate;
     try {
@@ -564,14 +611,15 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       } else {
         pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
       }
-      source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
-      const voice = {id,source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
+      source.connect(pan); pan.connect(gate); gate.connect(buses.get(weather ? weatherBus(category) : category));
+      const voice = {id,name,source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
         active.delete(voice); releasing.delete(voice); source.onended = null;
         source.disconnect(); pan.disconnect(); gate.disconnect();
       }};
       source.onended = voice.cleanup;
       source.start(start); active.add(voice); last.set(cohort,now);
-      if(optional){last.set('decoration',now);optionalCount++;}
+      if(name==='rocket-flight')lastRocketFlight={id,at:now};
+      if(optional){last.set('decoration',now);if(name==='pen-tap')last.set('pen-decoration',now);optionalCount++;}
       addTrace({...row, appliedIntensity:appliedLevel,pitchCents:variation.cents,scheduledMs:clock(), audioTime:start, disposition:'played'});
       return true;
     } catch (error) {

@@ -12,7 +12,7 @@ test('count effects require consecutive current observations in one scope',()=>{
 });
 test('micro performances require eligibility and exclude the gold robot',()=>{
  const act=createMicroActing(),a={identity:'test',character:'pixel',eligible:true,quiet:true};
- act({...a,time:0});assert.ok(act({...a,time:20000,beat:{phase:.5}}).tilt>0);
+ act({...a,time:0});assert.deepEqual(act({...a,time:20000,beat:{phase:.5}}),{});
  assert.equal(act({...a,time:57050}).view,'front');
  assert.deepEqual(act({...a,time:57051,character:'aureus'}),{});
  const waiting=createMicroActing();waiting({...a,time:0,waiting:true});

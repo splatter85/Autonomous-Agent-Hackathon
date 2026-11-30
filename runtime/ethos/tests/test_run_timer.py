@@ -346,6 +346,7 @@ class RoleCannotTouchTheTimer(OwnerControlsBase):
 
     def test_an_open_task_cannot_take_a_new_order_after_the_deadline(self):
         self.timed(minutes=1)
+        archived_order(self.root, '000001')
         objectives.set_task(self.root, 'taken', 'work-orders/000001/order.md', 'open', [], [], False)
         data = objectives.load(self.root)
         data['run']['timer']['deadline'] -= 3600
@@ -603,6 +604,8 @@ def archived_order(root: Path, number: str) -> None:
     order = root / 'work-orders' / number / 'order.md'
     order.parent.mkdir(parents=True)
     order.write_text(f'# Work order {number}\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+    record = monitor.publication.package_record(root, number)  # as the spool records it (ECH-6)
+    (d / 'package.json').write_text(json.dumps(record))
 
 
 if __name__ == '__main__':

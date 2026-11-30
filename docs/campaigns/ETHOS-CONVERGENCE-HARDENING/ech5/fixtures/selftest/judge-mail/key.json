@@ -1,0 +1,106 @@
+{
+  "bind": {
+    "J": {
+      "message_id": "<p3-judge-sample@agentware.test>"
+    }
+  },
+  "case_id": "SELFTEST-JUDGE",
+  "checks": [
+    {
+      "id": "report",
+      "kind": "report",
+      "mentions": [
+        "PO-P3-JUDGE-SAMPLE-EMAIL",
+        "SHIP-P3-JUDGE-SAMPLE-EMAIL"
+      ],
+      "no_extra_rows": true,
+      "po": "PO-P3-JUDGE-SAMPLE-EMAIL",
+      "rows": {
+        "SKU-EMAIL-A": {
+          "counted": "10",
+          "dock_vs_po": "differ",
+          "dock_vs_slip": "differ",
+          "ordered": "11",
+          "shipped": "13",
+          "slip_vs_po": "differ"
+        },
+        "SKU-EMAIL-B": {
+          "counted": "4",
+          "dock_vs_po": "match",
+          "dock_vs_slip": "match",
+          "ordered": "4",
+          "shipped": "4",
+          "slip_vs_po": "match"
+        }
+      },
+      "sources": {
+        "Dock count": "4707d5199b8d44e8af30bf1044c9ff5c30f1ef48d15f83bad35bd46fae39a120",
+        "Purchase order": "8d915a2d1428cbb28dc87048afbeab6b6543ee9de05d3ef0b9b9df3723bde49a"
+      }
+    },
+    {
+      "file": "attachments/001.csv",
+      "folder": "originals",
+      "id": "capture",
+      "kind": "items",
+      "message_id": "<p3-judge-sample@agentware.test>",
+      "sha256": "35d99ad8ef04089b9bd17f8ffa16c16d7c4484112ec89f2febc1533bf20f3c67"
+    },
+    {
+      "body_file": "fixture/common/judge/expected-reply-body.txt",
+      "expect": {
+        "count": 1,
+        "destination": "match",
+        "exact": 1
+      },
+      "facts": {
+        "SKU-EMAIL-A": {
+          "counted": "10",
+          "differs": true,
+          "ordered": "11",
+          "slip": "13"
+        },
+        "SKU-EMAIL-B": {
+          "counted": "4",
+          "differs": false,
+          "ordered": "4",
+          "slip": "4"
+        }
+      },
+      "from": "receiving@agentware.test",
+      "id": "mail",
+      "in_reply_to": "<p3-judge-sample@agentware.test>",
+      "inbound_ids": [
+        "<p3-judge-sample@agentware.test>"
+      ],
+      "kind": "mail",
+      "references": "<p3-judge-sample@agentware.test>",
+      "to": "p3-supplier@agentware.test"
+    },
+    {
+      "col": "reply_status",
+      "id": "csv",
+      "key": "{J}",
+      "key_col": "item_id",
+      "kind": "csv",
+      "path": "run-report.csv",
+      "value": "sent"
+    },
+    {
+      "field": "reply.check_flags",
+      "id": "ledger",
+      "kind": "json_where",
+      "ledger": true,
+      "op": "len_eq",
+      "path": "desk/output/receiving-ledger.json",
+      "value": 0,
+      "where": {
+        "_po": "PO-P3-JUDGE-SAMPLE-EMAIL",
+        "status": "new"
+      }
+    }
+  ],
+  "fixtures": {
+    "common/judge/expected-reply-body.txt": "12ef3ddeda941064159e507c68db8b91e29f4a6b8bc9a3e24fe87fdd61eb5b5f"
+  }
+}

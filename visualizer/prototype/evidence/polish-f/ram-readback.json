@@ -1,0 +1,226 @@
+{
+  "authorization": "none; consult native Current Task",
+  "complete": true,
+  "continuation": null,
+  "items": [
+    {
+      "controls": {
+        "expires_at": null,
+        "reason": "Owner assigned Package F campaign and F1/F2 here, with three original supporting colleagues and remaining stages reserved for a new instance.",
+        "state": "active",
+        "updated_at": "2026-11-29T19:56:56.495261+00:00",
+        "visibility": "public"
+      },
+      "current_task_changed": false,
+      "experience": {
+        "actors": [
+          {
+            "attribution": "self-reported",
+            "id": "chatgpt-visualizer-f-lead"
+          }
+        ],
+        "applicability": {
+          "assessed_at": null,
+          "reason": "No explicit semantic assessment is recorded.",
+          "state": "unassessed"
+        },
+        "children": [],
+        "creator": {
+          "attribution": "host-supplied",
+          "id": "chatgpt-visualizer-f-lead",
+          "model": null
+        },
+        "kind": "summary",
+        "occurred_at": null,
+        "reason": "Owner assigned Package F campaign and F1/F2 here, with three original supporting colleagues and remaining stages reserved for a new instance.",
+        "recorded_at": "2026-11-29T19:56:56.495261+00:00",
+        "revision": 1,
+        "selection": {
+          "path": "WORK.md",
+          "work_content_sha256": "2deed956cf845960103b4f042840e891e17781b4aee6846f0d00b0d10d1ad5c6"
+        },
+        "skill": null,
+        "sources": [
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "23d7f87a6e5bbab3d6ac0a8cd70d720459f57be2",
+            "path": "visualizer/prototype/app.js",
+            "sha256": "48374e451a22c6eb2fb64060ebcf33377a845fd092037d2199a9abc8bc496203"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "8ce4f91a394fa4c32f2cabf1f00facd0c689321d",
+            "path": "visualizer/prototype/living-workshop.mjs",
+            "sha256": "87be103424412e00f267c235930d40560d3230ba61d8bccad46e4bdc9b69f5cd"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "c7e324091ac5eb292540ac9f5ea0989e552f15ab",
+            "path": "visualizer/prototype/test-studio.html",
+            "sha256": "f2890e9ab8f3677921cd173ad8ede572c30e7809758c7fc9d69276ceedb72655"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "7b8876335f7a273725a52fb112fa09ec5180b342",
+            "path": "visualizer/prototype/test-studio.css",
+            "sha256": "113bf2073ee33a6f56d2b982dde0c15f41a12e627b963b5f994fafae0d3f3fe9"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "c8f9f688705a3de68b82e7edb3c318b374659af1",
+            "path": "visualizer/prototype/test-studio.mjs",
+            "sha256": "1b4f3c7a018b1fb0ce6663addffc71895617606f04b58eb2e22504dc638ef27c"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "c8ad3cfe8b804b744b36e7cbd0b626063496dae4",
+            "path": "visualizer/prototype/test-studio-catalog.mjs",
+            "sha256": "f534d783bff65403821d5d9f6776a7602ae0cc1124cfdfe01ef1f6200bf62c72"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "5ca0954124679df878707cec1ec2a2d8b212d59f",
+            "path": "visualizer/prototype/test-studio-performers.mjs",
+            "sha256": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "61fa7c64fe00dbcc9ed4a55acd1a4f1b41a4c60b",
+            "path": "visualizer/prototype/test-studio-runtime.mjs",
+            "sha256": "f1f60518681cf5a6a3f8ffa05f605e47292103ce867412bd6a8221dbe54ea5d3"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "7b2556f443d3092c6f45b5645b612d3dad0f3272",
+            "path": "visualizer/prototype/qa/polish-f-studio-check.mjs",
+            "sha256": "5c313ccad12871d9f6d8271c032fb2cc8d40c103b133a912640b20dc2131b9e9"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "35ef595beca18b6253ec633aa7ec06c3fb634574",
+            "path": "visualizer/release-files.txt",
+            "sha256": "17658d9880e928673829c28592cb4cce39c80829dbb49e0eeb21c976d7ca6aab"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "881ec9ba1ef8e41bb93ef1672e3840087d39320c",
+            "path": "docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md",
+            "sha256": "787fd02802424e279aeab8e03a114ff87fc87dd1f1fa053bbba14c51b3d7fad0"
+          },
+          {
+            "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+            "evidence": "supplied",
+            "git_blob": "60b6ab9444caf509f7bd2e3f73121b8b3bc0bcbd",
+            "path": "visualizer/prototype/work-notes/polish-f-handoff.md",
+            "sha256": "68515ea2d6ff886715e92acc0ef2a22750f6afbb934bb80ad7f13bd610550d5d"
+          }
+        ],
+        "summary": "User request: Work item: Package F - Animation Test Studio and Supporting Cast\nAgent actions: Recorded checkpoint closeout: F1 and F2 are complete and independently qualified on Windows Splatter. Published isolated stage target 8f259f35824f0f731833ac27002af7388cae19ca contains frozen; Reported by ChatGPT Desktop Commander (no native session id; minted for this closeout)\nOutcome: F1 and F2 are complete and independently qualified on Windows Splatter. Published isolated stage target 8f259f35824f0f731833ac27002af7388cae19ca contains frozen runtime ed7107de5d7f3f5db958f51934bb4f55f0b716b4, 227 catalog entries, 200 direct controls, 27 references and verified 85-file standalone studio. Parent campaign active; F3-F6 planned. Main remains eefcaa2; no main promotion or live entry deployment.\nCapture detail: summary\nWhy files changed: Owner assigned Package F campaign and F1/F2 here, with three original supporting colleagues and remaining stages reserved for a new instance.\nChecks: 265 Node tests; 200 direct UI dispatches plus 27 reference rows; 12 deferred assertions; actual desktop/mobile and independent cold export renders; real-time transport, source/storage isolation, hidden cleanup and zero residual sound loops; 12 export/refresh boundary checks; eight NAV routes current; all original 30 work records and AV0-AV20 order preserved; non-force published stage target independently read back.\nUnresolved: F3 inspection/capture, F4 colleague art, F5 supporting refinements and F6 art/motion/performance qualification remain planned. AV16 and owner visual/listening/fatigue remain separate.\nDecisions: F1/F2 integration target is origin/work/agent-visualizer-polish-f-20261129 under AGENTS isolated-polish policy. F4 targets three original colleagues with simpler hands than Worker and convincing materials, prop ownership and foot/wheel support.\nSource pins are committed context, not proof of uncommitted changes. Working-tree states below are reported observations; exact current-byte hashes are retained in the local frozen closeout artifact, not as portable committed source pins.\nChanged paths observed against committed baseline 8f259f35824f0f731833ac27002af7388cae19ca: visualizer/prototype/app.js (committed-clean); visualizer/prototype/living-workshop.mjs (committed-clean); visualizer/prototype/test-studio.html (committed-clean); visualizer/prototype/test-studio.css (committed-clean); visualizer/prototype/test-studio.mjs (committed-clean); visualizer/prototype/test-studio-catalog.mjs (committed-clean); visualizer/prototype/test-studio-performers.mjs (committed-clean); visualizer/prototype/test-studio-runtime.mjs (committed-clean); visualizer/prototype/qa/polish-f-studio-check.mjs (committed-clean); visualizer/release-files.txt (committed-clean); docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md (committed-clean); visualizer/prototype/work-notes/polish-f-handoff.md (committed-clean)",
+        "unfinished": true,
+        "work": {
+          "commit": "8f259f35824f0f731833ac27002af7388cae19ca",
+          "path": "docs/WORK_ITEMS.md",
+          "sha256": "caf691faf89f8333fb3557041e142f89e54456bd1eeb44cd650d17696c604f6b",
+          "source_state": "committed",
+          "work_id": "agent-visualizer-polish-f"
+        }
+      },
+      "historical": false,
+      "identity": {
+        "issuer_id": "chatgpt-visualizer-f-lead",
+        "memory_id": "closeout-f2c3c0edab408aa49a9e",
+        "session_id": "minted-cd945c19201841cf9b0566b56fb8e32f",
+        "work_id": "agent-visualizer-polish-f"
+      },
+      "path": "RAM/record-f729d9f27b944f22c11feb60f0fef7cb7f0818fe31267ca6424f002b8612a1ec.json",
+      "record_revision": 1,
+      "record_sha256": "639d83339cc0ca28191e73045e727def4ac63e52c99c870e23d76774c50704aa",
+      "semantic_applicability": {
+        "assessed_at": null,
+        "reason": "No explicit semantic assessment is recorded.",
+        "state": "unassessed"
+      },
+      "source_freshness": "matching",
+      "source_states": [
+        {
+          "path": "visualizer/prototype/app.js",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/living-workshop.mjs",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/test-studio.html",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/test-studio.css",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/test-studio.mjs",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/test-studio-catalog.mjs",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/test-studio-performers.mjs",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/test-studio-runtime.mjs",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/qa/polish-f-studio-check.mjs",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/release-files.txt",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        },
+        {
+          "path": "visualizer/prototype/work-notes/polish-f-handoff.md",
+          "source_freshness": "matching",
+          "state": "unchanged-bytes"
+        }
+      ]
+    }
+  ],
+  "namespace": "autonomous-agent-hackathon.native",
+  "outcome": "ok",
+  "profile": "eutonos.tokenslang.ram-read.v1",
+  "repository_id": "autonomous-agent-hackathon.repo",
+  "scope_id": "autonomous-agent-hackathon.local",
+  "verification": "retrieval; evidence labels remain attributed assertions",
+  "view": "observed-local-files; publication-unverified"
+}

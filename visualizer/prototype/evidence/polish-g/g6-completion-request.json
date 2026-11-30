@@ -1,0 +1,55 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-g-g6-complete-g7-qualify-20261129",
+  "operations": [
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g6",
+        "expected_revision": "7201113e363645a89ce31a14d8ce913f781367628cefed0189d1fcf05deb79b8",
+        "operation": "complete",
+        "what": "Implemented witnessed desk-pop event ownership, three firing poses, real arm/prop recoil, visible muzzle flash and side casing, exact rendered-ray ceiling fallout and digital board suspended by two chains.",
+        "why": "Fulfill the later owner request after the qualified G5 checkpoint.",
+        "result": "Published frozen b12ea00f2a3fdb1818b907c01d720296ae5fb097 on the isolated branch; 322 Node checks pass. Independent actual-render/motion, audio and temporal reviews pass all four casts/rooms and32 bare/Country board combinations.",
+        "checks": [
+          "48 cast/room/variant actual rig shots commit once; material residual<=0.000176 scene units; real sampled arm kick17.37-17.46; clear pupils.",
+          "32 public forward marks, visible flash739-746pixels/casing>=86pixels; both physical chain contacts0 error; 807 continuous frames observed816.5ms descent,9999.6ms hold and750.1ms retract.",
+          "Nine ordinary lifecycle/source takeover checks retain witnessed tab count and clear every transient owner; pre-shot cancel leaves countunchanged. Sound 0.5x/2x contacts and atomic readout pass.",
+          "evidence/polish-g/art/desk-pop, g6-studio and music/g6-desk-pop-*.json; final extended regression/performance/export/native closeout remainG7."
+        ],
+        "progress": {
+          "percent": 100,
+          "basis": "Owner-requested enhancement implemented, independently reviewed and published; final combined G7 qualification underway."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g-g7",
+        "expected_revision": "261da46f227bcc18285082a463da3bd729ad709a98f049a5313485406d6f7745",
+        "operation": "update",
+        "changes": {
+          "status": "active"
+        },
+        "progress": {
+          "percent": 20,
+          "basis": "Final frozen b12ea00;322Node tests and source-pinned feature reviews pass. Native matchedABBA, fullcatalog/standalone, preservation and finalNAV/RAM/Git readback in progress."
+        }
+      }
+    },
+    {
+      "kind": "work",
+      "request": {
+        "item_id": "agent-visualizer-polish-g",
+        "expected_revision": "bd3beb2e3afbae9332cc3d38cf7a15f1fd2f8f63e3ac45166cd37057c904cc7c",
+        "operation": "update",
+        "changes": {},
+        "progress": {
+          "percent": 90,
+          "basis": "G1-G6 complete and independently reviewed on published isolated target. Final G7 qualification and native handoff remain."
+        }
+      }
+    }
+  ]
+}

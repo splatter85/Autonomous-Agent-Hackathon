@@ -1,4 +1,5 @@
 import {eyeFrameAt,installEyePatches,createViewBlend} from './awareness.js';
+import {mountHeadAttachment} from './worker-attachments.mjs';
 
 /* Pixel's five registered head views. Geometry is in the original raster pixels. */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -79,13 +80,15 @@ export function createPixelHead(parent, {
     type: 'matrix', values: '1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   -8 0 8 0 -0.055'
   });
   const frontScale = headWidth / FRONT_WIDTH;
-  const front = svg(host, 'g', {
+  const front = svg(host, 'g');
+  const frontPaint = svg(front, 'g', {
+    id: id + '-visor-front',
     transform: 'scale(' + frontScale + ') translate(' + (-FRONT_NECK[0]) + ' ' + (-FRONT_NECK[1]) + ')'
   });
-  const frontImage = svg(front, 'image', {
+  const frontImage = svg(frontPaint, 'image', {
     href: source(FRONT_FILE), width: 1774, height: 887, 'clip-path': ref('shell')
   });
-  const eyeAperture = svg(front, 'g', { 'clip-path': ref('visor') });
+  const eyeAperture = svg(frontPaint, 'g', { 'clip-path': ref('visor') });
   const eyeMotion = svg(eyeAperture, 'g');
   const eyeEmission = svg(eyeMotion, 'g', { filter: ref('emission') });
   const window = svg(eyeEmission, 'svg', { x: -104, y: -58, width: 208, height: 116, overflow: 'hidden' });
@@ -94,10 +97,16 @@ export function createPixelHead(parent, {
   // Use viewport crops for the angular images so the faint disconnected alpha
   // samples in their transparent canvas margins never enter the composition.
   const layers={front}, trackers={};
+  const eyeCenters={front:{x:0,y:(EYE_TARGET[1]-FRONT_NECK[1])*frontScale}};
   for (const [key,a] of Object.entries(ANGLES)) {
-    const layer=svg(host,'g',{display:'none',transform:'scale('+headWidth/a.width+') translate('+(-a.neck[0])+' '+(-a.neck[1])+')'});
+    const layer=svg(host,'g',{display:'none'});
+    const paint=svg(layer,'g',{id:id+'-visor-'+key,transform:'scale('+headWidth/a.width+') translate('+(-a.neck[0])+' '+(-a.neck[1])+')'});
     const [x,y,width,height]=a.crop;
-    const window=svg(layer,'svg',{x,y,width,height,viewBox:a.crop.join(' '),overflow:'hidden'});
+    const [leftEye,rightEye]=a.leds;
+    const scale=headWidth/a.width;
+    eyeCenters[key]={x:((leftEye[0]+rightEye[0])/2-a.neck[0])*scale,
+      y:((leftEye[1]+rightEye[1])/2-a.neck[1])*scale};
+    const window=svg(paint,'svg',{x,y,width,height,viewBox:a.crop.join(' '),overflow:'hidden'});
     const imageId=id+'-'+key+'-image';
     svg(window,'image',{id:imageId,width:a.size[0],height:a.size[1],href:source(a.file)});
     trackers[key]=installEyePatches({defs,parent:window,id:id+'-'+key+'-leds',imageId,ellipses:a.leds,travel:[13,7]});
@@ -105,7 +114,21 @@ export function createPixelHead(parent, {
   }
   const paintViews=createViewBlend({defs,parent:host,layers,id:id+'-blend',
     bounds:{x:-headWidth*.6,y:-headWidth,width:headWidth*1.2,height:headWidth*1.2}});
+  // The silhouette may blend two registered heads. Within the visor keep
+  // one authored eye pair so two raster emitters cannot occupy one socket.
+  const visorFeather=svg(defs,'filter',{id:id+'-visor-feather',x:'-6%',y:'-12%',width:'112%',height:'124%'});
+  svg(visorFeather,'feGaussianBlur',{stdDeviation:headWidth*.009});
+  const sharedVisor=svg(defs,'mask',{id:id+'-shared-visor',maskUnits:'userSpaceOnUse',
+    x:-headWidth*.38,y:-headWidth*.49,width:headWidth*.76,height:headWidth*.4});
+  svg(sharedVisor,'rect',{x:-headWidth*.337,y:-headWidth*.447,width:headWidth*.674,height:headWidth*.313,
+    rx:headWidth*.045,fill:'#fff',filter:ref('visor-feather')});
+  const visorOwner=svg(host,'g',{'mask':ref('shared-visor'),display:'none','pointer-events':'none'});
+  const visorPaint=svg(visorOwner,'use');
+  let lastVisorOwner,lastVisorOffset;
   const state = { view: 'front', expression: 'neutral', tilt: 0, gazeX: 0, gazeY: 0, blink: false };
+  const attachment=mountHeadAttachment(host,.48);
+  let headMatrix=new DOMMatrix(),crown={x:0,y:-227/.48},mouthY=-56;
+  const crownViews={front:{x:0,y:-227/.48},...Object.fromEntries(Object.entries(ANGLES).map(([key,a])=>[key,{x:0,y:(a.crop[1]-a.neck[1])*headWidth/a.width+10}]))};
   let lastCell;
   function setPose(pose = {}) {
     if (pose.view === 'front' || Object.hasOwn(ANGLES, pose.view)) state.view = pose.view;
@@ -114,9 +137,37 @@ export function createPixelHead(parent, {
     if ('gazeX' in pose) state.gazeX = clamp(pose.gazeX, -1, 1);
     if ('gazeY' in pose) state.gazeY = clamp(pose.gazeY, -1, 1);
     if ('blink' in pose) state.blink = Boolean(pose.blink);
-    host.setAttribute('transform', 'translate(' + neck.x + ' ' + neck.y + ') rotate(' + state.tilt + ')');
+    const bob = clamp(pose.headBob, 0, 1);
+    const headY=neck.y+bob*9+clamp(pose.idleHeadY,-4,4);
+    headMatrix=new DOMMatrix().translate(neck.x,headY).rotate(state.tilt-bob*.8);
+    host.setAttribute('transform', 'translate(' + neck.x + ' ' + headY + ') rotate(' + (state.tilt - bob * .8) + ')');
     host.setAttribute('data-view', state.view);
     const weights=pose.viewWeights || {[state.view]:1};
+    let total=0,crownX=0,crownY=0,mouthSum=0,eyeX=0,eyeY=0,dominant=state.view,maxWeight=0,activeViews=0;
+    for(const [key,value] of Object.entries(weights)){
+      const p=crownViews[key],w=clamp(value,0,1);
+      if(!p||!w)continue;
+      total+=w;crownX+=p.x*w;crownY+=p.y*w;mouthSum+=(key==='working'||key==='thinking'?-44:-56)*w;
+      eyeX+=eyeCenters[key].x*w;eyeY+=eyeCenters[key].y*w;
+      activeViews++;
+      if(w>maxWeight){maxWeight=w;dominant=key;}
+    }
+    const visibleOwner=activeViews>1?dominant:null;
+    if(lastVisorOwner!==visibleOwner){
+      lastVisorOwner=visibleOwner;
+      visorOwner.setAttribute('display',visibleOwner?'inline':'none');
+      if(visibleOwner)visorPaint.setAttribute('href','#'+id+'-visor-'+visibleOwner);
+    }
+    if(visibleOwner){
+      const center=eyeCenters[visibleOwner],x=eyeX/total-center.x,y=eyeY/total-center.y;
+      const offset='translate('+x.toFixed(3)+' '+y.toFixed(3)+')';
+      if(offset!==lastVisorOffset){
+        lastVisorOffset=offset;
+        visorPaint.setAttribute('transform',offset);
+      }
+    }
+    crown=total?{x:crownX/total,y:crownY/total}:crownViews.front;
+    mouthY=total?mouthSum/total:-56;
     paintViews(weights,state.view);
     for(const [key,track] of Object.entries(trackers)) {
       if(weights[key]) track(state.gazeX,state.gazeY);
@@ -145,5 +196,7 @@ export function createPixelHead(parent, {
     // The authored eye midpoint sits 127 source pixels above the neck.
     return eyeFrameAt(viewport.inverse().multiply(body),neck.x,neck.y-127*frontScale);
   }
-  return {setPose,getGazeFrame,destroy() { host.remove(); }};
+  return {setPose,getGazeFrame,
+    getAttachments(parentFrame){return attachment.update(parentFrame.multiply(headMatrix),{crown,mouth:{x:0,y:mouthY}});},
+    destroy() { host.remove(); }};
 }

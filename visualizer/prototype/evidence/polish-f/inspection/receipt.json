@@ -1,0 +1,527 @@
+{
+  "host": "splatter",
+  "versions": {
+    "browser": "147.0.7727.15"
+  },
+  "frozen": true,
+  "pixels": [
+    {
+      "name": "bright-bolt-contact",
+      "metadata": {
+        "version": 1,
+        "source": "synthetic-only",
+        "eventId": "receiving.bolt-normal",
+        "phase": "contact",
+        "bookmark": "Feeder contact",
+        "targetMs": 4920,
+        "elapsedMs": 4920,
+        "generation": 1,
+        "character": "pixel",
+        "room": "bright",
+        "styles": {
+          "machine": "retro",
+          "inbound": "classic",
+          "outlet": "classic"
+        },
+        "sound": false,
+        "reducedMotion": false,
+        "speed": 2,
+        "inspection": {
+          "view": "scene",
+          "solo": false
+        },
+        "viewBox": "0 0 1536 865",
+        "width": 1536,
+        "height": 865,
+        "ownership": {
+          "held": [],
+          "idlePen": false,
+          "receivingPaper": "courier"
+        }
+      },
+      "stats": {
+        "meanMaxChannel": 0.044493617533718686,
+        "largeDifferenceFraction": 0.000025590077071290943,
+        "nonblankFraction": 0.8823774686897881,
+        "pngBytes": 2451901
+      },
+      "canonicalScreenshotSha256": "cd1cbd25c708d16a72dfd2611edac055a79dcd8001941cb5e83dcfa0c1efd3f2"
+    },
+    {
+      "name": "bolt-solo-contact",
+      "metadata": {
+        "version": 1,
+        "source": "synthetic-only",
+        "eventId": "receiving.bolt-normal",
+        "phase": "contact",
+        "bookmark": "Feeder contact",
+        "targetMs": 4920,
+        "elapsedMs": 4920,
+        "generation": 1,
+        "character": "pixel",
+        "room": "bright",
+        "styles": {
+          "machine": "retro",
+          "inbound": "classic",
+          "outlet": "classic"
+        },
+        "sound": false,
+        "reducedMotion": false,
+        "speed": 2,
+        "inspection": {
+          "view": "receiving",
+          "solo": true
+        },
+        "viewBox": "0 345 490 275.95",
+        "width": 1536,
+        "height": 865,
+        "ownership": {
+          "held": [],
+          "idlePen": false,
+          "receivingPaper": "courier"
+        }
+      },
+      "stats": {
+        "meanMaxChannel": 0.28036337909441233,
+        "largeDifferenceFraction": 0.0001580563583815029,
+        "nonblankFraction": 0.3944710380539499,
+        "pngBytes": 702444
+      },
+      "canonicalScreenshotSha256": "210780c372be9edc078345684055c4e18a934acef3eb82483930821ebc8e7339"
+    },
+    {
+      "name": "study-copier-sip",
+      "metadata": {
+        "version": 1,
+        "source": "synthetic-only",
+        "eventId": "office.coffee",
+        "phase": "coffee",
+        "bookmark": "First sip",
+        "targetMs": 7700,
+        "elapsedMs": 7700,
+        "generation": 3,
+        "character": "pixel",
+        "room": "study",
+        "styles": {
+          "machine": "retro",
+          "inbound": "classic",
+          "outlet": "classic"
+        },
+        "sound": false,
+        "reducedMotion": false,
+        "speed": 2,
+        "inspection": {
+          "view": "scene",
+          "solo": false
+        },
+        "viewBox": "0 0 1536 865",
+        "width": 1536,
+        "height": 865,
+        "ownership": {
+          "held": [],
+          "idlePen": false,
+          "receivingPaper": null
+        }
+      },
+      "stats": {
+        "meanMaxChannel": 0.05159787451830443,
+        "largeDifferenceFraction": 0.000034621868978805396,
+        "nonblankFraction": 0.6699474650770713,
+        "pngBytes": 2731735
+      },
+      "canonicalScreenshotSha256": "3dbd6118cb62c01bfbaf58b5a0c5ea26d9c55011834474f0d4ee41afff526cb9"
+    },
+    {
+      "name": "office-solo-sip",
+      "metadata": {
+        "version": 1,
+        "source": "synthetic-only",
+        "eventId": "office.coffee",
+        "phase": "coffee",
+        "bookmark": "First sip",
+        "targetMs": 7700,
+        "elapsedMs": 7700,
+        "generation": 3,
+        "character": "pixel",
+        "room": "study",
+        "styles": {
+          "machine": "retro",
+          "inbound": "classic",
+          "outlet": "classic"
+        },
+        "sound": false,
+        "reducedMotion": false,
+        "speed": 2,
+        "inspection": {
+          "view": "office",
+          "solo": true
+        },
+        "viewBox": "222 362 545 306.92",
+        "width": 1536,
+        "height": 865,
+        "ownership": {
+          "held": [],
+          "idlePen": false,
+          "receivingPaper": null
+        }
+      },
+      "stats": {
+        "meanMaxChannel": 0.007572404865125241,
+        "largeDifferenceFraction": 0.0000015052986512524085,
+        "nonblankFraction": 0.08160223988439307,
+        "pngBytes": 91646
+      },
+      "canonicalScreenshotSha256": "0f3e0a91571630cbf9a9cea9a5583227ab6d61eb456db657394fd45d38135d54"
+    }
+  ],
+  "ui": {
+    "mobileOverflow": false,
+    "names": [
+      "01-worker.idle-pen-1400ms-bright-scene.png",
+      "02-worker.idle-pen-3200ms-bright-scene.png",
+      "03-worker.idle-pen-6100ms-bright-scene.png"
+    ],
+    "frames": [
+      {
+        "name": "01-worker.idle-pen-1400ms-bright-scene.png",
+        "version": 1,
+        "source": "synthetic-only",
+        "eventId": "worker.idle-pen",
+        "phase": "Idle pen taps · Tapping the pen",
+        "bookmark": "Reach and grip",
+        "targetMs": 1400,
+        "elapsedMs": 1400,
+        "generation": 2,
+        "character": "pixel",
+        "room": "bright",
+        "styles": {
+          "machine": "retro",
+          "inbound": "classic",
+          "outlet": "classic"
+        },
+        "sound": false,
+        "reducedMotion": false,
+        "speed": 2,
+        "inspection": {
+          "view": "scene",
+          "solo": false
+        },
+        "viewBox": "0 0 1536 865",
+        "width": 1536,
+        "height": 865,
+        "ownership": {
+          "held": [],
+          "idlePen": true,
+          "receivingPaper": null
+        }
+      },
+      {
+        "name": "02-worker.idle-pen-3200ms-bright-scene.png",
+        "version": 1,
+        "source": "synthetic-only",
+        "eventId": "worker.idle-pen",
+        "phase": "Idle pen taps · Tapping the pen",
+        "bookmark": "Pen taps",
+        "targetMs": 3200,
+        "elapsedMs": 3200,
+        "generation": 2,
+        "character": "pixel",
+        "room": "bright",
+        "styles": {
+          "machine": "retro",
+          "inbound": "classic",
+          "outlet": "classic"
+        },
+        "sound": false,
+        "reducedMotion": false,
+        "speed": 2,
+        "inspection": {
+          "view": "scene",
+          "solo": false
+        },
+        "viewBox": "0 0 1536 865",
+        "width": 1536,
+        "height": 865,
+        "ownership": {
+          "held": [],
+          "idlePen": true,
+          "receivingPaper": null
+        }
+      },
+      {
+        "name": "03-worker.idle-pen-6100ms-bright-scene.png",
+        "version": 1,
+        "source": "synthetic-only",
+        "eventId": "worker.idle-pen",
+        "phase": "Idle pen taps · Tapping the pen",
+        "bookmark": "Lower pen",
+        "targetMs": 6100,
+        "elapsedMs": 6100,
+        "generation": 2,
+        "character": "pixel",
+        "room": "bright",
+        "styles": {
+          "machine": "retro",
+          "inbound": "classic",
+          "outlet": "classic"
+        },
+        "sound": false,
+        "reducedMotion": false,
+        "speed": 2,
+        "inspection": {
+          "view": "scene",
+          "solo": false
+        },
+        "viewBox": "0 0 1536 865",
+        "width": 1536,
+        "height": 865,
+        "ownership": {
+          "held": [],
+          "idlePen": true,
+          "receivingPaper": null
+        }
+      }
+    ],
+    "cancel": true,
+    "sheet": "studio-contact-sheet.png"
+  },
+  "sources": {
+    "app.js": "0ee782c0101c36d7926ca931288388bc821f04d1167f6e19500697d6a5c63f64",
+    "test-studio-runtime.mjs": "a78bf97a5f8e728818a48da3162c55d4eec3cc0eee35bfde3a894dd703f1887d",
+    "test-studio-inspector.mjs": "51a5abb5f3e09008390ea3b6888ea37f727d54d3c81cd1badcb70a86d1c437a8",
+    "test-studio.html": "3a3bfca1eba5de0f5f580bd80d4942c7cae2c9e8afbdc7aec01815ae8f434294",
+    "test-studio.css": "b5c3cddfe6f73f0eba33a79bcbb86878ffa69cac825b6bf7fbf52d1fb0b56f23",
+    "test-studio.mjs": "e49eb8c66c46b8bf59e42d2044f895d370d23595c80cf5387bc70e5da3772f03",
+    "qa/polish-f-inspection-check.mjs": "657da8c6378aeef94cf50cbba9c8708bc2785db17be99757bd417695aa2051b9"
+  },
+  "errors": [],
+  "sameRun": {
+    "contact": {
+      "receiver": {
+        "id": "studio-1",
+        "item": "studio-1",
+        "mode": "demo",
+        "route": "desk-drop",
+        "courier": "bolt",
+        "variant": "normal",
+        "progress": 0.6,
+        "phase": "contact",
+        "allowCamera": true,
+        "preview": true,
+        "frame": {
+          "courier": "bolt",
+          "variant": "normal",
+          "phase": "contact",
+          "beat": "steady",
+          "progress": 0.6,
+          "body": {
+            "hip": {
+              "x": 87,
+              "y": 507
+            },
+            "shoulders": [
+              {
+                "x": 77,
+                "y": 478
+              },
+              {
+                "x": 97,
+                "y": 479.8
+              }
+            ],
+            "head": {
+              "x": 87,
+              "y": 457
+            },
+            "lean": 0,
+            "headAngle": 0,
+            "facing": 1,
+            "turn": 0,
+            "look": 1,
+            "hips": [
+              {
+                "x": 82,
+                "y": 507
+              },
+              {
+                "x": 92,
+                "y": 508
+              }
+            ]
+          },
+          "feet": [
+            {
+              "x": 82,
+              "y": 538,
+              "planted": true,
+              "angle": 0
+            },
+            {
+              "x": 92,
+              "y": 541,
+              "planted": true,
+              "angle": 0
+            }
+          ],
+          "hands": [
+            {
+              "x": 120.075,
+              "y": 487.525,
+              "pinch": true,
+              "delicate": 0
+            },
+            {
+              "x": 125.925,
+              "y": 502.475,
+              "pinch": true,
+              "delicate": 0
+            }
+          ],
+          "paper": {
+            "owner": "courier",
+            "tip": {
+              "x": 167,
+              "y": 495
+            },
+            "angle": 0,
+            "visible": true,
+            "feed": 0,
+            "nearGrip": {
+              "x": 125.925,
+              "y": 502.475
+            },
+            "farGrip": {
+              "x": 120.075,
+              "y": 487.525
+            }
+          },
+          "cloth": false,
+          "clothProgress": 0,
+          "contact": true,
+          "gripped": true,
+          "released": false,
+          "stepIndex": 8,
+          "reaction": true,
+          "visible": true
+        }
+      },
+      "pen": false,
+      "motion": "At rest",
+      "generation": 1
+    },
+    "release": {
+      "receiver": {
+        "id": "studio-1",
+        "item": "studio-1",
+        "mode": "demo",
+        "route": "desk-drop",
+        "courier": "bolt",
+        "variant": "normal",
+        "progress": 0.6707317073170732,
+        "phase": "release",
+        "allowCamera": true,
+        "preview": true,
+        "frame": {
+          "courier": "bolt",
+          "variant": "normal",
+          "phase": "release",
+          "beat": "steady",
+          "progress": 0.6707317073170732,
+          "body": {
+            "hip": {
+              "x": 87,
+              "y": 507
+            },
+            "shoulders": [
+              {
+                "x": 77,
+                "y": 478
+              },
+              {
+                "x": 97,
+                "y": 479.8
+              }
+            ],
+            "head": {
+              "x": 87,
+              "y": 457
+            },
+            "lean": 0,
+            "headAngle": 0,
+            "facing": 1,
+            "turn": 0,
+            "look": 1,
+            "hips": [
+              {
+                "x": 82,
+                "y": 507
+              },
+              {
+                "x": 92,
+                "y": 508
+              }
+            ]
+          },
+          "feet": [
+            {
+              "x": 82,
+              "y": 538,
+              "planted": true,
+              "angle": 0
+            },
+            {
+              "x": 92,
+              "y": 541,
+              "planted": true,
+              "angle": 0
+            }
+          ],
+          "hands": [
+            {
+              "x": 85.35049183214055,
+              "y": 499.1877621030412,
+              "pinch": false,
+              "delicate": 0
+            },
+            {
+              "x": 106.38657625064012,
+              "y": 504.2272405098269,
+              "pinch": false,
+              "delicate": 0
+            }
+          ],
+          "paper": {
+            "owner": "rollers",
+            "tip": {
+              "x": 205.08075873195634,
+              "y": 495
+            },
+            "angle": 0,
+            "visible": true,
+            "feed": 0.5950118551868177,
+            "nearGrip": {
+              "x": 164.00575873195635,
+              "y": 502.475
+            },
+            "farGrip": {
+              "x": 158.15575873195633,
+              "y": 487.525
+            }
+          },
+          "cloth": false,
+          "clothProgress": 0,
+          "contact": false,
+          "gripped": true,
+          "released": true,
+          "stepIndex": 8,
+          "reaction": false,
+          "visible": true
+        }
+      },
+      "pen": false,
+      "motion": "At rest",
+      "generation": 1
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,26 @@
+FF
+======================================================================
+FAIL: test_a_late_refusal_never_undoes_a_proven_send (runtime.operator.test_receiving.ReplyTest.test_a_late_refusal_never_undoes_a_proven_send)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 1035, in test_a_late_refusal_never_undoes_a_proven_send
+    self.assertEqual(stored['state'], 'sent')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not-sent' != 'sent'
+- not-sent
++ sent
+
+
+======================================================================
+FAIL: test_a_dry_run_never_overwrites_the_copy_of_a_reservation_made_meanwhile (runtime.operator.test_receiving.ReplyTest.test_a_dry_run_never_overwrites_the_copy_of_a_reservation_made_meanwhile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 1050, in test_a_dry_run_never_overwrites_the_copy_of_a_reservation_made_meanwhile
+    with self.assertRaises(reply.Uncertain):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: Uncertain not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.481s
+
+FAILED (failures=2)

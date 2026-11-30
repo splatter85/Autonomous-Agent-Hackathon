@@ -25,6 +25,8 @@ from email.utils import formatdate
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / 'tools'))
+from shown_path import command_path, shown_path  # noqa: E402
 CASE = REPO / 'checks' / 'operator' / 's3-mail-761-case'
 PO, SHIPMENT = 'PO-OP3-761', 'SH-OP3-761'
 SLIP = 'mail/packing-slip-SH-OP3-761.csv'
@@ -66,11 +68,11 @@ def read_json(path: Path, what: str) -> dict:
     try:
         data = json.loads(path.read_text(encoding='utf-8-sig'))
     except FileNotFoundError:
-        raise SampleError(f'{path.as_posix()} is missing: {what}') from None
+        raise SampleError(f'{shown_path(path)} is missing: {what}') from None
     except (OSError, ValueError) as exc:
-        raise SampleError(f'{path.as_posix()} cannot be read: {exc}') from None
+        raise SampleError(f'{shown_path(path)} cannot be read: {exc}') from None
     if not isinstance(data, dict):
-        raise SampleError(f'{path.as_posix()} is not a JSON object')
+        raise SampleError(f'{shown_path(path)} is not a JSON object')
     return data
 
 
@@ -103,10 +105,10 @@ def place_records(desk: Path, files: dict, dry_run: bool) -> list[str]:
         target = folder / Path(name).name
         if target.exists():
             if target.read_bytes() != files[name]:
-                raise SampleError(f'{target.as_posix()} exists with other content; use a fresh desk')
-            done.append(f'kept {target.as_posix()} (same bytes)')
+                raise SampleError(f'{shown_path(target, desk)} exists with other content; use a fresh desk')
+            done.append(f'kept {shown_path(target, desk)} (same bytes)')
             continue
-        done.append(f'{"would copy" if dry_run else "copied"} {name} -> {target.as_posix()}')
+        done.append(f'{"would copy" if dry_run else "copied"} {name} -> {shown_path(target, desk)}')
         if not dry_run:
             folder.mkdir(parents=True, exist_ok=True)
             with open(target, 'xb') as handle:
@@ -183,7 +185,7 @@ def main(argv=None) -> int:
     desk = args.desk.resolve()
     try:
         if not (desk / 'role-bindings.json').is_file():
-            raise SampleError(f'{desk.as_posix()} is not an enrolled desk (no role-bindings.json); '
+            raise SampleError(f'{shown_path(desk)} is not an enrolled desk (no role-bindings.json); '
                               'run Setup.cmd and setup/enroll.py first')
         if args.check:
             return check(desk)
@@ -206,16 +208,17 @@ def main(argv=None) -> int:
         print(f'{"would send" if args.dry_run else "sending"}: {message["Subject"]!r} from {SENDER} to {mailbox} '
               f'via {host}:{port}, Message-ID {message["Message-ID"]}')
         if not args.dry_run:
-            with smtplib.SMTP(host, port, timeout=30) as smtp:
+            with smtplib.SMTP(host, port, timeout=30, local_hostname='localhost') as smtp:
                 smtp.send_message(message)
-        py = f'"{Path(sys.executable).as_posix()}" -B'
+        py = f'"{command_path(sys.executable)}" -B'
+        d = command_path(desk)
         print(f"""
 {'DRY RUN: nothing was copied or sent.' if args.dry_run else 'SENT.'} What happens next (a few minutes with the default model):
   the watcher captures the email as inbox/NNNNNN; the monitor wakes Intake, which writes
   work-orders/NNNNNN/order.md; the monitor wakes the Worker, which writes {REPORT},
   replies in the same thread (copy in output/replies/NNNNNN.eml) and closes its task.
-Check progress : {py} "{Path(__file__).resolve().as_posix()}" --desk "{desk.as_posix()}" --check
-Monitor status : {py} "{(REPO / 'runtime/ethos/monitor.py').as_posix()}" --root "{desk.as_posix()}" --status
+Check progress : {py} "{command_path(__file__)}" --desk "{d}" --check
+Monitor status : {py} "{command_path(REPO / 'runtime/ethos/monitor.py')}" --root "{d}" --status
 Mailpit web UI : {http or '(see DESK/mail.json)'}  (the email and the Worker's reply, threaded)
 Expected data  : the purchase order, dock count and slip disagree on several items; the report should
                  list each difference without deciding what to do about it.""")

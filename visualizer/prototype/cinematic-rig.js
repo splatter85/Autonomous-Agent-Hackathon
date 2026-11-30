@@ -33,6 +33,9 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
   const articulated=add(curl,'g',{'data-articulated-digits':side,display:'none'});
   const {rows,roots}=hands[character][side];
   const [,,width,,sx,sy]=spec.atlas.sprites[key];
+  const sonnyWritingHand=character==='nexus'&&side==='right';
+  const sonnyHinges=[[27,33],[48,36],[71,36],[94,35]];
+  const sonnyCurl=[[-55,.54],[-17,.32],[12,.33],[30,.34]];
   const segments=roots.map(([x,y],i)=>{
     const left=rows.map(([v,...cuts])=>[sx+(i===0?-1:cuts[i-1]),sy+v]);
     const right=rows.map(([v,...cuts])=>[sx+(i===roots.length-1?width+1:cuts[i]),sy+v]);
@@ -41,12 +44,13 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
     const digitId=uid+'-'+side+'-digit-'+i;
     const straight=sprite(clipped(pivot,defs,digitId,band),key);
     let folded=null;
-    if(character==='aureus'){
+    if(character==='aureus'||sonnyWritingHand){
       // The brass fingers have a visible middle bearing. Keep both original
       // plates and bend at that bearing as the rear thumb supports the page.
       const hinges=side==='left'?[[15,59],[34,62],[50,61],[68,59]]:[[13,60],[30,65],[46,69],[65,75]];
-      const hx=sx+hinges[i][0],hy=sy+hinges[i][1];
-      const group=add(pivot,'g',{display:'none','data-sheet-finger':i+1});
+      const [px,py]=(sonnyWritingHand?sonnyHinges:hinges)[i];
+      const hx=sx+px,hy=sy+py;
+      const group=add(pivot,'g',{display:'none',[sonnyWritingHand?'data-pen-finger':'data-sheet-finger']:i+1});
       const distal=add(group,'g',{});
       function plate(parent,id,top,bottom){
         const strip=add(parent,'g',{'clip-path':'url(#'+digitId+')'});
@@ -65,7 +69,7 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
     const stamp=mode+'/'+value;
     if(stamp===previous)return;
     previous=stamp;
-    const active=value>0&&['sheet','pen','capsule','thumbs-up'].includes(mode);
+    const active=value>0&&['sheet','pen','capsule','pistol','thumbs-up'].includes(mode);
     open.setAttribute('display',active?'none':'inline');
     articulated.setAttribute('display',active?'inline':'none');
     if(!active)return;
@@ -74,10 +78,16 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
       // Narrow pen grips stagger more deeply than a broad cylindrical carrier.
       const outside=(side==='left'?segments.length-i-1:i)/(segments.length-1);
       if(folded){
-        const sheet=mode==='sheet';
-        straight.setAttribute('display',sheet?'none':'inline');
-        folded.group.setAttribute('display',sheet?'inline':'none');
-        if(sheet){
+        const bent=mode===(sonnyWritingHand?'pen':'sheet');
+        straight.setAttribute('display',bent?'none':'inline');
+        folded.group.setAttribute('display',bent?'inline':'none');
+        if(bent&&sonnyWritingHand){
+          const [angle,length]=sonnyCurl[i],{distal,hx,hy}=folded;
+          pivot.removeAttribute('transform');
+          distal.setAttribute('transform',`translate(${hx} ${hy}) rotate(${angle*value}) scale(1 ${1+(length-1)*value}) translate(${-hx} ${-hy})`);
+          continue;
+        }
+        if(bent){
           const towardPalm=side==='left'?1:-1;
           const angle=towardPalm*(18+6*outside)*value;
           const length=1-(.37+.22*outside)*value;
@@ -91,6 +101,13 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
       }
       // Oppose the innermost digit while the remaining digits fold into
       // their registered knuckles. Atlas uses its three-finger gripper.
+      if(mode==='pistol'){
+        const sign=side==='right'?-1:1;
+        const turn=sign*(8+outside*15)*value;
+        const length=1-(.42+.19*outside)*value;
+        pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${turn}) scale(1 ${length}) translate(${-x} ${-y})`);
+        continue;
+      }
       if(mode==='thumbs-up'){
         const opposed=character!=='aureus'&&outside===0,sign=side==='right'?-1:1;
         const turn=sign*(opposed?176:-(22+16*outside))*value;
@@ -108,12 +125,12 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
   };
 }
 
-export function installSeatedSupport({character,trunk,defs,sprite,uid}) {
+export function installSeatedSupport({character,trunk,lapParent=trunk,defs,sprite,uid}) {
   if(character!=='aureus'){sprite(trunk,'torso');return;}
   // Use the existing hip shell and short inner-thigh panels. Bring the thighs
   // forward about the two hip bearings and foreshorten them in the desk view.
   // The desk itself continues to occlude the lap; its edge/seat are untouched.
-  const lap=add(trunk,'g',{'data-cast-part':'seated-lap'});
+  const lap=add(lapParent,'g',{'data-cast-part':'seated-lap'});
   for(const [key,pivot,path,angle] of [
     ['left',193,'M148 603 Q170 601 205 614 L235 648 225 720 147 720Z',33],
     ['right',350,'M318 623 Q345 592 377 603 L377 720 313 720Z',-33]

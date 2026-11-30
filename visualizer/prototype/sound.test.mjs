@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorkshopSound, SOUND_CUES, SOUND_GAINS, synthesizeCue} from './sound.js';
+import {createIdlePerformance} from './c18-idle.mjs';
+import {pixelContact} from './motion.js';
 
 function rms(samples) { return Math.sqrt(samples.reduce((sum,x)=>sum+x*x,0)/samples.length); }
 function mockAudio({initialState = 'running', resume} = {}) {
   let clock = 10, contexts = 0;
   const sources=[], panners=[];
   const parameter=()=>({value:1,setValueAtTime(value){this.value=value;},ramps:[],linearRampToValueAtTime(value,at){this.value=value;this.ramps.push({value,at});},cancelScheduledValues(){},setTargetAtTime(value){this.value=value;}});
-  const node=()=>({connect(){},disconnect(){}});
+  const node=()=>({connect(destination){this.connectedTo=destination;},disconnect(){}});
   const ctx={state:initialState,currentTime:1,destination:node(),createWaveShaper:node,
     createGain:()=>({...node(),gain:parameter()}),
     createStereoPanner(){const panner={...node(),pan:parameter()};panners.push(panner);return panner;},
@@ -30,6 +32,25 @@ test('every published recipe has repeatable finite PCM, edge fades, and distinct
     assert.equal(Math.abs(samples[0]),0,name);assert.ok(Math.abs(samples.at(-1))<.003,name);
   }
 });
+test('robot movement is half its previous signal while voice recipes retain their levels',()=>{
+  for(const [name,previous,factor] of [
+    ['servo',.08556459384308182,.5], ['joint-check',.02567864734714782,.5],
+    ['thought',.12086248928245569,1], ['hum',.09983009296161566,1]
+  ]) assert.ok(Math.abs(rms(synthesizeCue(name).samples)-previous*factor)<1e-8,name);
+});
+test('the painted trim can overlap only its own active report in a fast rehearsal',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  assert.equal(event('desk-pop','one-flash',{decorative:true}),true);advance(65);
+  assert.equal(event('desk-pop-impact','wrong-trim',{follows:'other-flash'}),false);
+  assert.equal(event('desk-pop-impact','one-trim',{follows:'one-flash',reduced:true}),false);
+  assert.equal(event('desk-pop-impact','one-trim',{follows:'one-flash'}),false,'a suppressed contact is consumed');
+  assert.equal(event('desk-pop-impact','one-painted-trim',{follows:'one-flash'}),true);
+  assert.equal(event('popper','foreign',{follows:'one-flash'}),false);
+  assert.equal(sound.snapshot().active,2);sound.cancelByPrefix('one-');
+  assert.equal(sound.snapshot().active,0);assert.ok(sources.every(s=>s.stopTime>1));
+  assert.equal(event('desk-pop-impact','after-cut',{follows:'one-flash'}),false);
+});
+
 test('voice recipes differentiate the cast and Continuity stays over 8 dB below Director',()=>{
   const spectra=new Set(['pixel','nexus','atlas','aureus'].map(character=>synthesizeCue('thought',{character}).samples[1677]));
   assert.equal(spectra.size,4);
@@ -48,6 +69,39 @@ test('silent on load and consumed muted/hidden/paused/old cues cannot replay',as
   sound.reset(1);assert.equal(event('intake','b'),false);assert.equal(event('intake','b',{epoch:1}),true);
   await sound.setEnabled(false);assert.equal(sound.snapshot().active,0);await sound.setEnabled(true);assert.equal(contexts(),1);
 });
+test('a visible idle gesture stays consumed after the recent-cue window advances',async()=>{
+  const {sound,event}=mockAudio();
+  const sent=[];
+  const idle=createIdlePerformance({scene:{},onCue:cue=>{
+    sent.push(cue);
+    sound.cue(cue.cue,{...cue,epoch:0});
+  }});
+  const sample=time=>idle.sample({time,character:'pixel',scope:'one',eligible:true,quiet:true});
+  sample(0);
+  sample(22000);
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].cue,'hum');
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+  for(let i=0;i<2049;i++)event('paper','during-recline-'+i);
+  assert.equal(sound.snapshot().rememberedCues,2048);
+  await sound.setEnabled(true);
+  sample(22010);
+  sample(22100);
+  sample(22240);
+  assert.equal(sent.length,1,'per-episode producer flag survives audio-cache eviction');
+  assert.equal(sound.snapshot().active,0);
+  assert.equal(event('paper','during-recline-2048'),false,'recent suppressed cue remains consumed');
+  assert.equal(event('hum',sent[0].id),true,'the old entry really left the consumer window');
+  sound.reset(1);
+  assert.equal(sound.snapshot().rememberedCues,0);
+  assert.equal(event('hum',sent[0].id),false,'old epochs always lose even after eviction');
+  sound.dispose();
+  const trace=sound.trace();
+  assert.equal(sound.cue('pen',{id:'late',epoch:1}),false);
+  assert.deepEqual(sound.trace(),trace);
+  assert.equal(sound.snapshot().rememberedCues,0);
+});
+
 test('role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles',async()=>{
   const {sound,event,advance}=mockAudio();await sound.setEnabled(true);
   assert.equal(event('director','a'),true);assert.equal(event('director','b'),false);assert.equal(event('continuity','a'),true);
@@ -67,6 +121,36 @@ test('scene panning clamps, gains are bounded, voices detach and repeat takes re
   event('outlet','route',{x:1300,endX:1700});const [row]=sound.trace();assert.ok(row.endPan>row.pan&&row.endPan<1);assert.equal(row.disposition,'played');
   sources[0].onended();assert.equal(sound.snapshot().active,0);const sink=sound.createCaptureStream();sink.release();sink.release();
   for(let i=0;i<20;i++){event('paper','p'+i);sources.at(-1).onended();}assert.ok(sound.snapshot().cached<=5);
+});
+
+test('weather gain starts at half its previous mix and trims beds and cues without affecting other sounds',async()=>{
+  const {sound,event,sources,advance}=mockAudio();
+  await sound.setEnabled(true);
+  assert.equal(sound.snapshot().gains.weather,.5);
+  assert.equal(sound.setWeather('rain',.8),true);
+  const rain=sources.at(-1);
+  const weatherMachinery=rain.connectedTo.connectedTo;
+  assert.equal(weatherMachinery.gain.value,.5);
+  assert.equal(weatherMachinery.connectedTo.gain.value,SOUND_GAINS.machinery);
+  assert.equal(event('weather-thunder','storm'),true);
+  assert.equal(sources.at(-1).connectedTo.connectedTo.connectedTo,weatherMachinery);
+  sources.at(-1).onended();
+  advance(8200);
+  assert.equal(event('weather-birds','flock'),true);
+  const weatherFoley=sources.at(-1).connectedTo.connectedTo.connectedTo;
+  assert.equal(weatherFoley.gain.value,.5);
+  assert.equal(weatherFoley.connectedTo.gain.value,SOUND_GAINS.foley);
+  assert.equal(event('paper','page'),true);
+  assert.equal(sources.at(-1).connectedTo.connectedTo.connectedTo,weatherFoley.connectedTo);
+  sound.setGain('weather',0);
+  assert.deepEqual([weatherMachinery.gain.value,weatherFoley.gain.value],[0,0]);
+  assert.equal(event('weather-thunder','later-storm'),false);
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+  assert.equal(event('printer','printed-page'),true);
+  assert.equal(sources.at(-1).connectedTo.connectedTo.connectedTo,weatherMachinery.connectedTo);
+  sound.setGain('weather',1);
+  assert.deepEqual([weatherMachinery.gain.value,weatherFoley.gain.value],[1,1]);
+  assert.equal(rain.stopTime,undefined,'volume changes keep the existing bed');
 });
 
 test('desk contacts share the quiet budget, retain surface acoustics and yield to work',async()=>{
@@ -111,6 +195,44 @@ test('quiet squeeze has cast-specific PCM, one occurrence, room response and wor
  advance(900);sound.setHidden(true);assert.equal(event('duck-squeak','hidden'),false);
  sound.setHidden(false);assert.equal(event('duck-squeak','hidden'),false);
  assert.equal(event('duck-squeak','reduced',{reduced:true}),false);
+});
+
+test('story contacts use effects gain, position and cancelable occurrence identity; Bell keeps its own voice',async()=>{
+  const {sound,event,advance,sources}=mockAudio();
+  const names=['office-lighter','office-drag','office-boss','office-extinguish'];
+  const categories=['foley','foley','robot','foley'];
+  for (const character of ['nexus','atlas','aureus']) {
+    assert.deepEqual(synthesizeCue('office-boss',{character}).samples,synthesizeCue('office-boss',{character:'pixel'}).samples);
+  }
+  await sound.setEnabled(true);
+  for (const [i,name] of names.entries()){
+    advance(1600);
+    const id='office-story-one-'+i;
+    const x=i===2?1050:650;
+    assert.equal(event(name,id,{x,character:'atlas'}),true);
+    const row=sound.trace().at(-1);
+    assert.deepEqual([row.category,row.robotId,row.decorative],[categories[i],i===2?'bell':'atlas',true]);
+    assert.equal(row.pan,(x-768)/768);
+    assert.equal(event(name,id),false);
+    const voice=sources.at(-1);
+    sound.cancelByPrefix('office-story-one-');
+    assert.ok(voice.stopTime>0);
+    assert.equal(sound.snapshot().active,0);
+    voice.onended();
+  }
+  sound.setGain('robot',0);
+  assert.equal(event('office-boss','quiet-boss'),false);
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+  sound.setGain('robot',1);sound.setHidden(true);
+  assert.equal(event('office-drag','hidden-draw'),false);sound.setHidden(false);
+  assert.equal(event('office-drag','hidden-draw'),false);
+  assert.equal(event('office-lighter','reduced-strike',{reduced:true}),false);
+  assert.equal(sound.trace().at(-1).disposition,'reduced');
+  advance(1800);
+  assert.equal(event('office-drag','later-draw'),true);
+  const interrupted=sources.at(-1);
+  assert.equal(event('intake','new-work'),true);
+  assert.ok(interrupted.stopTime>0);
 });
 
 test('travel panning follows registered waypoints by cumulative distance',async()=>{
@@ -182,6 +304,72 @@ test('temporary interruptions, restored output and terminal closure update subsc
   assert.equal(sound.cue('paper',{id:'fresh',epoch:0}),true);
 });
 
+test('quick pen contacts play as one quiet phrase and stop for other activity',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  for(let i=0;i<15;i++) {
+    assert.equal(event('pen-tap','burst-'+i),true,`contact ${i}`);
+    advance(130);
+    sources.at(-1).onended();
+  }
+  assert.equal(event('hum','other-decoration'),false);
+  assert.equal(event('intake','work'),true);
+  assert.equal(sound.snapshot().active,1);
+  sound.setPaused(true);
+  assert.equal(event('pen-tap','paused'),false);
+  sound.setPaused(false);
+  assert.equal(event('pen-tap','reduced',{reduced:true}),false);
+  assert.equal(sound.trace().filter(row=>row.name==='pen-tap'&&row.disposition==='played').length,15);
+});
+
+test('sampled pen contacts remain audible on slow irregular frames',async()=>{
+  for(const increments of [[1000/30],[40],[50],[60],[40,60,45,55],[60,41,59,44,56]]) {
+    const {sound,advance,sources}=mockAudio();await sound.setEnabled(true);
+    const started=new Map();
+    const scene={deskPropsLayer:{},placeProp(){}};
+    const idle=createIdlePerformance({scene,restingPen:{x:816,y:634,rotation:131},putPen(){},
+      onCue:cue=>sound.cue(cue.cue,{...cue,epoch:0})});
+    let time=0,i=0;
+    while(time<=39000) {
+      const sample=idle.sample({time,character:'pixel',scope:'test',eligible:true,quiet:true});
+      if(sample) idle.updateContact(pixelContact(sample.pose,'right'),{});
+      for(const source of sources) if(!started.has(source)) started.set(source,time);
+      const step=increments[i++%increments.length];time+=step;advance(step);
+      for(const [source,at] of started) if(source.onended && time-at>=source.buffer.duration*1000) source.onended();
+    }
+    const taps=sound.trace().filter(row=>row.name==='pen-tap');
+    assert.equal(taps.length,15,`${increments}`);
+    assert.ok(taps.every(row=>row.disposition==='played'),`${increments}: ${taps.map(row=>row.disposition)}`);
+  }
+});
+
+test('interrupted sampled pen phrase yields to work and keeps unrelated foley quiet',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  const started=new Map(),scene={deskPropsLayer:{},placeProp(){}};
+  const idle=createIdlePerformance({scene,restingPen:{x:816,y:634,rotation:131},putPen(){},
+    onCue:cue=>sound.cue(cue.cue,{...cue,epoch:0})});
+  let time=0,i=0;const increments=[40,60,45,55];
+  while(time<35000) {
+    const sample=idle.sample({time,character:'pixel',scope:'test',eligible:true,quiet:true});
+    if(sample) idle.updateContact(pixelContact(sample.pose,'right'),{});
+    for(const source of sources) if(!started.has(source)) started.set(source,time);
+    const step=increments[i++%increments.length];time+=step;advance(step);
+    for(const [source,at] of started) if(source.onended && time-at>=source.buffer.duration*1000) source.onended();
+  }
+  const before=sound.trace().filter(row=>row.name==='pen-tap').length;
+  assert.ok(before>0 && before<15);
+  assert.equal(event('hum','unrelated'),false);
+  idle.sample({time,character:'pixel',scope:'test',eligible:false,quiet:false});
+  sound.cancelDecorative();
+  assert.equal(event('intake','work'),true);
+  for(let n=0;n<60;n++) {
+    time+=50;advance(50);
+    const sample=idle.sample({time,character:'pixel',scope:'test',eligible:false,quiet:false});
+    if(sample) idle.updateContact(pixelContact(sample.pose,'right'),{});
+  }
+  assert.equal(sound.trace().filter(row=>row.name==='pen-tap').length,before);
+  assert.equal(idle.ownsPen,false);
+});
+
 test('a replacement graph with the same panner failure stays unavailable on the retry gesture',async()=>{
   const first=mockAudio().ctx, second=mockAudio().ctx;
   const failPanner=()=>{throw new DOMException('Stereo output unavailable','NotSupportedError');};
@@ -214,4 +402,18 @@ test('decorative contact cues use actual source position, occurrence identity an
   assert.equal(event('fireworks','spark'),true);
   assert.equal(event('director','signal'),true);
   assert.equal(sources.at(-2).stopTime,1.013);
+});
+
+
+test('rocket report may replace only its own played whistle, and cannot revive a cancelled episode',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  assert.ok(event('rocket-flight','r-flight',{decorative:true}));advance(140);
+  assert.equal(event('rocket-report','foreign-report',{decorative:true,follows:'r-flight'}),false);
+  assert.ok(event('rocket-report','r-report',{decorative:true,follows:'r-flight'}));
+  assert.ok(sources[0].stopTime>1);assert.equal(sound.snapshot().active,1);
+  sound.cancelByPrefix('r-');advance(3100);
+  assert.ok(event('rocket-flight','cut-flight',{decorative:true}));advance(140);sound.cancelByPrefix('cut-');
+  assert.equal(event('rocket-report','cut-report',{decorative:true,follows:'cut-flight'}),false);
+  advance(3100);assert.ok(event('rocket-flight','slow-flight',{decorative:true}));advance(1000);
+  assert.ok(event('rocket-report','slow-report',{decorative:true,follows:'slow-flight'}));
 });

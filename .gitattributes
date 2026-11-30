@@ -6,6 +6,8 @@
 /eutonos.*.json text eol=lf
 /tools/eutonos_project.py text eol=lf
 /setup/** text eol=lf
+# Double-click entry points for Windows judges: checked out with CRLF, which cmd.exe expects.
+/*.cmd text eol=crlf
 /NAV/** text eol=lf
 /RAM/** text eol=lf
 
@@ -14,3 +16,4 @@
 
 # Canonical bytes let native NAV and committed-source reads share one digest.
 /README.md text eol=lf
+runtime/operator/receiving/receiving_core.py -text

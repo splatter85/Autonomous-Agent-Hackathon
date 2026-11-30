@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'inbox.py'
+os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '0'  # these suites archive right after writing; settle tests set their own
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'senders'
 
 
@@ -422,6 +423,510 @@ class InboxTest(unittest.TestCase):
         self.ticket('next.ready', 300)
         self.assertEqual(self.run_inbox('scan')['saved'], ['000003'])
         self.assertTrue((filed / 'ticket.md').exists(), 'no-work is never emptied')
+
+    # ECH-6 H-04: the archive records the published package where Intake cannot write.
+
+    def test_archive_records_a_package_manifest_of_the_order_and_every_attachment(self):
+        import hashlib
+        self.ticket('wanted.ready', 100)
+        self.ticket('unwanted.ready', 200)
+        self.run_inbox('scan')
+        files = {'000001': {'order.md': '# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n',
+                            'counts.txt': 'count=10\n', 'notes/detail.txt': 'nested\n'},
+                 '000002': {'order.md': '# Work order 000002\n\nWork requested: No.\n\nEND OF ORDER\n'}}
+        for number, named in files.items():
+            for name, text in named.items():
+                path = self.root / 'work-orders' / number / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(text.encode())
+        result = self.run_inbox('scan')
+        self.assertEqual((result['archived'], result['no_work']), (['000001'], ['000002']))
+        for folder, number in (('originals', '000001'), ('no-work', '000002')):
+            manifest = json.loads((self.root / folder / number / 'package.json').read_text())
+            self.assertEqual(manifest['schema'], 'ethos.work-order-package.v1')
+            self.assertEqual(manifest['number'], number)
+            expected = sorted(({'path': f'work-orders/{number}/{name}',
+                                'sha256': hashlib.sha256(text.encode()).hexdigest()}
+                               for name, text in files[number].items()), key=lambda row: row['path'])
+            self.assertEqual(manifest['files'], expected)
+        self.assertFalse((self.root / 'inbox' / '000001').exists())
+
+    def test_a_package_with_a_linked_attachment_is_held_not_archived(self):
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        os.link(self.root / 'inbox/000001/ticket.md', folder / 'borrowed.md')
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertIn('package', result['held'][0]['reason'])
+        self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+
+    def test_an_order_beside_a_write_in_progress_waits_and_then_archives_whole(self):
+        # 2026-11-30 gauntlet: the order landed while the slip was still a Hermes temp file; sealing the temp
+        # file held 3 of 80 shipments for good. The archive waits for the rename, then seals the real slip.
+        import hashlib
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        (folder / '.hermes-tmp.iLKumU').write_bytes(b'sku,qty\nA,1\n')
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertIn('still in progress', result['held'][0]['reason'])
+        self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+        (folder / '.hermes-tmp.iLKumU').rename(folder / 'packing-slip.csv')
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']],
+                         ['work-orders/000001/order.md', 'work-orders/000001/packing-slip.csv'])
+        self.assertEqual(manifest['files'][1]['sha256'], hashlib.sha256(b'sku,qty\nA,1\n').hexdigest())
+
+    def test_a_just_written_work_order_folder_waits_to_settle_then_archives(self):
+        # 2026-11-30: order 000030 landed 0.32 s before its slip's temp file existed, so a temp-file
+        # check alone sealed order.md by itself. The archive also waits until the folder is quiet.
+        import time
+        from unittest import mock
+        inbox = load_inbox()
+        with mock.patch.dict(os.environ):
+            os.environ.pop('ETHOS_ARCHIVE_SETTLE_SECONDS', None)
+            self.assertEqual(inbox.archive_settle_seconds(), 4.0)  # the live default
+            os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '-1'
+            self.assertEqual(inbox.archive_settle_seconds(), 4.0)  # a bad value never shortens it
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '1.5'}):
+            result = self.run_inbox('scan')
+            self.assertEqual(result['archived'], [])
+            self.assertIn('archived once it settles', result['held'][0]['reason'])
+            self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+            (folder / 'packing-slip.csv').write_bytes(b'sku,qty\nA,1\n')  # the slip lands late
+            time.sleep(1.6)
+            result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']],
+                         ['work-orders/000001/order.md', 'work-orders/000001/packing-slip.csv'])
+
+    def test_a_temp_file_waits_even_in_a_settled_folder(self):
+        import time
+        from unittest import mock
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        (folder / '.hermes-tmp.AbCdEf').write_bytes(b'partial')
+        time.sleep(1.1)
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '1'}):
+            result = self.run_inbox('scan')
+            self.assertEqual(result['archived'], [])
+            self.assertIn('still in progress', result['held'][0]['reason'])
+            (folder / '.hermes-tmp.AbCdEf').rename(folder / 'packing-slip.csv')  # a rename keeps its mtime
+            result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+
+    def age_observations(self, seconds):
+        """Move every recorded first sight of a temp file SECONDS into the past (the watcher's clock, not the file's)."""
+        path = self.root / '.inbox-temps-seen.json'
+        record = json.loads(path.read_text())
+        for mark in record['seen'].values():
+            mark['first'] -= seconds
+        path.write_text(json.dumps(record))
+
+    def test_a_crash_orphaned_temp_file_is_moved_aside_and_the_item_archives_without_it(self):
+        import time
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        temp = folder / '.hermes-tmp.Orphan'
+        temp.write_bytes(b'partial')
+        old = time.time() - 3600  # an old date proves nothing: it is first seen now, so it waits
+        os.utime(temp, (old, old))
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertIn('still in progress', result['held'][0]['reason'])
+        self.assertNotIn('quarantined', result)
+        self.age_observations(59)  # seen unchanged for 59 s: a write may still be in progress
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertNotIn('quarantined', result)
+        self.age_observations(2)  # now over a minute unchanged across scans: left by a crash
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        (aside,) = result['quarantined']
+        self.assertEqual((aside['number'], aside['kind']), ('000001', 'stale-temp'))
+        self.assertTrue(aside['moved_to'].startswith('.inbox-quarantine/000001/.hermes-tmp.Orphan.'))
+        self.assertEqual((self.root / aside['moved_to']).read_bytes(), b'partial')  # moved, never deleted
+        self.assertFalse(temp.exists())
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']], ['work-orders/000001/order.md'])
+        self.assertEqual(manifest['set_aside'], [aside['moved_to']])  # durable: the archive says what was moved
+        self.assertEqual(json.loads((self.root / '.inbox-temps-seen.json').read_text())['seen'], {})
+        self.assertEqual(self.run_inbox('scan')['saved'], [])  # the aside folder spends no number
+
+    def test_a_temp_file_that_changes_starts_its_minute_again(self):
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        temp = folder / '.hermes-tmp.Slow'
+        temp.write_bytes(b'part')
+        self.run_inbox('scan')
+        self.age_observations(120)
+        temp.write_bytes(b'part two')  # still being written: a new size, so a new first sight
+        result = self.run_inbox('scan')
+        self.assertNotIn('quarantined', result)
+        self.assertTrue(temp.exists())
+        self.age_observations(61)
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        self.assertEqual(len(result['quarantined']), 1)
+
+    def test_a_future_dated_temp_file_waits_the_same_observed_minute(self):
+        import time
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        temp = folder / '.hermes-tmp.Ahead'
+        temp.write_bytes(b'partial')
+        ahead = time.time() + 7200  # a skewed clock: neither "fresh" for hours nor stale at once
+        os.utime(temp, (ahead, ahead))
+        self.assertNotIn('quarantined', self.run_inbox('scan'))
+        self.age_observations(61)
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        self.assertEqual(result['quarantined'][0]['number'], '000001')
+
+    def test_the_watcher_keeps_set_aside_rows_in_the_held_record(self):
+        inbox = load_inbox()
+        row = {'number': '000004', 'kind': 'stale-temp', 'at': 1000.0, 'reason': 'r',
+               'moved_to': '.inbox-quarantine/000004/.hermes-tmp.X.stamp'}
+        inbox.write_held(self.root, [], now=1000.0, set_aside=[row])
+        inbox.write_held(self.root, [{'number': '000005', 'reason': 'settling'}], now=1002.0)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['set_aside'], [{'number': '000004', 'moved_to': row['moved_to'], 'reason': 'r',
+                                                'at': 1000.0}])
+        self.assertEqual(record['held'][0]['number'], '000005')
+
+    def test_the_watcher_keeps_items_without_a_page_in_the_held_record(self):
+        inbox = load_inbox()
+        inbox.write_held(self.root, [], now=1000.0, no_page=[{'number': '000003', 'reason': 'Refused: too large'}])
+        inbox.write_held(self.root, [], now=1002.0)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['no_intake_page'], [{'number': '000003', 'reason': 'Refused: too large', 'at': 1000.0}])
+
+    def test_an_item_too_slow_for_its_page_is_captured_without_one(self):
+        from unittest import mock
+        import sys as system
+        import time as clock
+        inbox = load_inbox()
+        import intake_step
+        self.ticket('wanted.ready', 100)
+        stuck = [system.executable, '-I', '-B', '-c', 'import time; time.sleep(60)']
+        start = clock.monotonic()
+        with mock.patch.object(intake_step, '_capture_command', lambda *_args: stuck), \
+                mock.patch.object(intake_step, 'HARD_SECONDS', 1):
+            result = inbox.scan(self.root, None)
+        self.assertLess(clock.monotonic() - start, 4)  # the child is killed; the scan lock is not held for it
+        self.assertEqual((result['saved'], result['no_intake_page']), (['000001'], ['000001']))
+        self.assertIn('not built within', result['no_intake_page_reasons'][0]['reason'])
+        self.assertFalse((self.root / 'inbox' / '000001' / 'intake-page.md').exists())
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['no_intake_page'][0]['number'], '000001')
+        self.assertNotIn('updated', record)  # the watcher's freshness stamp is not faked by a capture
+
+    def test_no_page_is_kept_even_when_a_later_item_fails_the_scan(self):
+        from unittest import mock
+        inbox = load_inbox()
+        import intake_step
+        self.ticket('first.ready', 100)
+        self.ticket('second.ready', 200)
+        real, calls = inbox.save_desk_drop, []
+
+        def second_breaks(*args, **kwargs):
+            calls.append(1)
+            if len(calls) == 2:
+                raise RuntimeError('unexpected fault')
+            return real(*args, **kwargs)
+        with mock.patch.object(intake_step, 'build_in_time', side_effect=intake_step.Refused('too large')), \
+                mock.patch.object(inbox, 'save_desk_drop', second_breaks):
+            with self.assertRaises(RuntimeError):
+                inbox.scan(self.root, None)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual([(row['number'], row['reason']) for row in record['no_intake_page']],
+                         [('000001', 'Refused: too large')])
+
+    def test_an_item_that_is_not_published_is_not_listed_without_a_page(self):
+        from unittest import mock
+        inbox = load_inbox()
+        import intake_step
+        self.ticket('wanted.ready', 100)
+        real = Path.rename
+
+        def refuse(path, target):
+            if path.name.startswith('capture-'):
+                raise PermissionError('held')
+            return real(path, target)
+        with mock.patch.object(intake_step, 'build_in_time', side_effect=intake_step.Refused('too large')), \
+                mock.patch.object(Path, 'rename', refuse):
+            result = inbox.scan(self.root, None)
+        self.assertEqual(result['saved'], [])
+        self.assertNotIn('no_intake_page', result)
+        self.assertFalse((self.root / inbox.HELD_RECORD).exists())
+
+    # --- third review: one scan's capture is bounded; the no-page note is safe ---------------------------
+
+    def test_capture_stops_at_the_scan_budget_and_later_items_keep_their_order(self):
+        from unittest import mock
+        import time as clock
+        inbox = load_inbox()
+        names = [f'drop-{n}.ready' for n in range(6)]
+        for n, name in enumerate(names):
+            self.ticket(name, 100 + n)
+
+        def slow(*_args):
+            clock.sleep(0.25)
+            return 'Refused: slow'
+        passes = []
+        with mock.patch.object(inbox, 'write_intake_page', slow), mock.patch.object(inbox, 'SCAN_CAPTURE_SECONDS', 0.5):
+            start = clock.monotonic()
+            first = inbox.scan(self.root, None)
+            passes.append(clock.monotonic() - start)
+            while len(numbered := sorted(p.name for p in (self.root / 'inbox').iterdir())) < len(names):
+                passes.append(len(inbox.scan(self.root, None)['saved']))
+                self.assertLess(len(passes), 10)
+        self.assertLess(passes[0], 1.5)  # returns near the budget, not after all six slow items
+        self.assertTrue(0 < len(first['saved']) < len(names), first)
+        self.assertEqual(first['capture_deferred']['items'], len(names) - len(first['saved']))
+        self.assertIn('captured next pass in the same order', first['capture_deferred']['reason'])
+        captured = [json.loads((self.root / 'inbox' / n / 'source.json').read_text())['source_id'] for n in numbered]
+        self.assertEqual(captured, names)  # numbers follow arrival order across passes
+
+    def test_slow_steps_before_capture_never_starve_it(self):
+        """The capture clock starts at the first capture: a slow archive pass still captures one item a scan."""
+        from unittest import mock
+        import time as clock
+        inbox = load_inbox()
+        for n in range(3):
+            self.ticket(f'drop-{n}.ready', 100 + n)
+        real = inbox.complete_orders
+
+        def slow_orders(*args):
+            clock.sleep(0.6)
+            return real(*args)
+        with mock.patch.object(inbox, 'complete_orders', slow_orders), \
+                mock.patch.object(inbox, 'SCAN_CAPTURE_SECONDS', 0.5):
+            result = inbox.scan(self.root, None)
+        self.assertGreaterEqual(len(result['saved']), 1, result)
+
+    def test_a_stop_request_ends_capture_after_the_current_item(self):
+        from unittest import mock
+        inbox = load_inbox()
+        for n in range(3):
+            self.ticket(f'drop-{n}.ready', 100 + n)
+
+        def stop_now(root, *_args):
+            (root / inbox.STOP_MARKER).write_text('stop requested\n', encoding='utf-8')
+            return None
+        with mock.patch.object(inbox, 'write_intake_page', stop_now):
+            result = inbox.scan(self.root, None)
+        self.assertEqual(result['saved'], ['000001'])
+        self.assertEqual(result['capture_deferred'], {'items': 2, 'reason': 'stop requested'})
+
+    def test_note_no_page_never_raises_and_never_replaces_an_unreadable_record(self):
+        from unittest import mock
+        inbox = load_inbox()
+        import intake_step
+        held = self.root / inbox.HELD_RECORD
+        held.write_text(json.dumps({'schema': 'ethos.inbox-held.v1', 'updated': 5.0, 'held': [],
+                                    'set_aside': [{'number': '000009'}], 'no_intake_page': 5}))
+        self.ticket('wanted.ready', 100)
+        with mock.patch.object(intake_step, 'build_in_time', side_effect=intake_step.Refused('too large')):
+            result = inbox.scan(self.root, None)
+        self.assertEqual((result['saved'], result['failed']), (['000001'], []))  # published, never "could not publish"
+        record = json.loads(held.read_text())
+        self.assertEqual((record['updated'], record['set_aside']), (5.0, [{'number': '000009'}]))
+        self.assertEqual([row['number'] for row in record['no_intake_page']], ['000001'])
+        held.write_text('{broken')
+        self.assertFalse(inbox.note_no_page(self.root, '000002', 'r'))
+        self.assertEqual(held.read_text(), '{broken')
+        held.write_text(json.dumps({'held': [], 'set_aside': [{'number': '000009'}]}))
+        before = held.read_text()
+        real = Path.read_bytes
+
+        def locked(path):
+            if path.name == inbox.HELD_RECORD:
+                raise PermissionError('being replaced')
+            return real(path)
+        with mock.patch.object(Path, 'read_bytes', locked), mock.patch.object(inbox.time, 'sleep'):
+            self.assertFalse(inbox.note_no_page(self.root, '000002', 'r'))
+        self.assertEqual(held.read_text(), before)
+        with mock.patch.object(inbox, 'write_json', side_effect=TypeError('odd')):
+            self.assertFalse(inbox.note_no_page(self.root, '000002', 'r'))  # never raises
+
+    def test_write_held_adds_a_no_page_row_the_note_missed_once(self):
+        inbox = load_inbox()
+        row = {'number': '000004', 'reason': 'Refused: slow'}
+        inbox.write_held(self.root, [], now=1000.0, no_page=[row])  # the note's write had failed
+        self.assertTrue(inbox.note_no_page(self.root, '000005', 'Refused: big', now=1001.0))
+        inbox.write_held(self.root, [], now=1002.0, no_page=[row, {'number': '000005', 'reason': 'Refused: big'}])
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual([(r['number'], r['at']) for r in record['no_intake_page']], [('000004', 1000.0),
+                                                                                    ('000005', 1001.0)])
+
+    def test_a_reason_is_one_clean_capped_line(self):
+        inbox = load_inbox()
+        reason = inbox.clean_reason('Refused: exited 1:\r\nTraceback\x1b[31m\u202eevil\u2028## heading' + 'x' * 400)
+        self.assertTrue(reason.startswith('Refused: exited 1: Traceback [31m evil ## heading'), reason)
+        self.assertEqual(len(reason), inbox.REASON_LIMIT)
+        self.assertIsNone(inbox.REASON_NOISE.search(reason))
+
+    def test_capture_writes_the_intake_page_into_the_item_before_it_is_visible(self):
+        self.ticket('wanted.ready', 100)
+        result = self.run_inbox('scan')
+        self.assertEqual(result['saved'], ['000001'])
+        self.assertNotIn('no_intake_page', result)
+        page = (self.root / 'inbox' / '000001' / 'intake-page.md').read_text(encoding='utf-8')
+        self.assertTrue(page.startswith('# Intake page for item 000001'))
+        self.assertIn('not on this page (it was written when the item was captured)', page)
+        self.assertIn('### ticket.md (desk drop)', page)
+        self.assertEqual(list((self.root / 'inbox' / '000001').glob('.intake-page-*')), [])
+
+    def test_a_page_that_cannot_be_built_never_stops_the_capture(self):
+        from unittest import mock
+        inbox = load_inbox()
+        import intake_step
+        self.ticket('wanted.ready', 100)
+        with mock.patch.object(intake_step, 'build_in_time', side_effect=RuntimeError('broken page')):
+            result = inbox.scan(self.root, None)
+        self.assertEqual((result['saved'], result['no_intake_page']), (['000001'], ['000001']))
+        self.assertIn('broken page', result['no_intake_page_reasons'][0]['reason'])
+        item = self.root / 'inbox' / '000001'
+        self.assertTrue((item / 'source.json').is_file())
+        self.assertFalse((item / 'intake-page.md').exists())
+
+    def test_a_future_dated_file_does_not_hold_the_archive_until_the_clock_catches_up(self):
+        import time
+        from unittest import mock
+        inbox = load_inbox()
+        folder = self.root / 'work-orders' / '000009'
+        folder.mkdir(parents=True)
+        path = folder / 'order.md'
+        path.write_text('x')
+        ahead = time.time() + 3600  # copied with its time, or a skewed clock: settled-unknown
+        os.utime(path, (ahead, ahead))
+        self.assertEqual(inbox.newest_write_age(folder), float('inf'))
+        (folder / 'slip.csv').write_text('y')  # a real recent write still counts
+        self.assertLess(inbox.newest_write_age(folder), 4)
+        (folder / 'slip.csv').unlink()
+        near = time.time() + 0.5  # just ahead: counts as written now, never a negative age
+        os.utime(path, (near, near))
+        self.assertEqual(inbox.newest_write_age(folder), 0.0)
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        os.utime(order, (ahead, ahead))
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '4'}):
+            self.assertEqual(self.run_inbox('scan')['archived'], ['000001'])
+
+    def test_the_watcher_survives_an_unexpected_fault_and_records_its_held_list(self):
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest import mock
+        inbox = load_inbox()
+        calls = []
+
+        def fake_scan(root, mail):
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError('surprise')  # not in SCAN_ERRORS: it used to end the watcher
+            if len(calls) == 3:
+                (root / inbox.STOP_MARKER).write_text('stop\n')
+            return {'saved': [], 'archived': [], 'failed': [], 'waiting': ['000001'],
+                    'held': [{'number': '000001', 'reason': 'settling'}]}
+        err = io.StringIO()
+        with mock.patch.object(inbox, 'scan', fake_scan), mock.patch.object(inbox.time, 'sleep'), \
+                redirect_stderr(err), redirect_stdout(io.StringIO()):
+            inbox.run_loop(self.root, None, 'watch')
+        self.assertEqual(len(calls), 3)
+        self.assertIn('RuntimeError: surprise', err.getvalue())
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual([(row['number'], row['reason']) for row in record['held']], [('000001', 'settling')])
+        first = record['held'][0]['since']
+        inbox.write_held(self.root, [{'number': '000001', 'reason': 'still settling'}], now=first + 400)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['held'][0]['since'], first)  # held since it was first seen
+        self.assertEqual(record['updated'], first + 400)
+        inbox.write_held(self.root, [], now=first + 500)
+        self.assertEqual(json.loads((self.root / inbox.HELD_RECORD).read_text())['held'], [])
+        with mock.patch.object(inbox, 'scan', side_effect=RuntimeError('surprise')):
+            with self.assertRaises(RuntimeError):  # a one-shot scan still fails loudly
+                inbox.run_loop(self.root, None, 'scan')
+
+    def rebind_fails(self, number, text):
+        p = subprocess.run([sys.executable, '-B', str(SCRIPT), '--root', str(self.root), 'rebind', number],
+                           capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn(text, p.stderr)
+
+    def test_rebind_reseals_only_a_package_held_as_changed_and_keeps_the_old_manifest(self):
+        import hashlib
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        self.run_inbox('scan')
+        archive = self.root / 'originals' / '000001'
+        old = (archive / 'package.json').read_bytes()
+        self.rebind_fails('000001', 'not held for a changed package (bound)')  # a matching package stays
+        (folder / '.hermes-tmp.Late').write_bytes(b'sku,qty\nA,1\n')  # the slip lands after the seal
+        self.rebind_fails('000001', 'still in progress')
+        (folder / '.hermes-tmp.Late').rename(folder / 'packing-slip.csv')
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n')
+        self.rebind_fails('000001', 'not complete')
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        result = self.run_inbox('rebind', '000001')
+        self.assertEqual(result['rebound'], '000001')
+        self.assertEqual(result['previous_sha256'], hashlib.sha256(old).hexdigest())
+        self.assertEqual(result['manifest_sha256'],
+                         hashlib.sha256((archive / 'package.json').read_bytes()).hexdigest())
+        self.assertIn('packing-slip.csv', result['changed'])
+        self.assertEqual((self.root / result['previous_manifest']).read_bytes(), old)  # kept, not deleted
+        self.assertEqual(result['files'], 2)
+        self.rebind_fails('000001', 'not held for a changed package (bound)')  # once only
+        self.rebind_fails('000002', '000002')  # no such archive
+
+    def test_the_owner_binds_a_legacy_archive_once(self):
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        self.run_inbox('scan')
+        manifest = self.root / 'originals' / '000001' / 'package.json'
+        manifest.unlink()  # a pre-ECH-6 archive
+        bound = self.run_inbox('bind', '000001')
+        self.assertEqual(bound['bound'], '000001')
+        self.assertEqual(json.loads(manifest.read_text())['files'][0]['path'], 'work-orders/000001/order.md')
+        again = subprocess.run([sys.executable, '-B', str(SCRIPT), '--root', str(self.root), 'bind', '000001'],
+                               capture_output=True, text=True)
+        self.assertNotEqual(again.returncode, 0)
+        self.assertIn('already has a manifest', again.stderr)
 
     # 3J: each captured email's sender gets a model-free sender_kind.
 

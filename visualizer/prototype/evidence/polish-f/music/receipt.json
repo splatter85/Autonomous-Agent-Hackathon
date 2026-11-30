@@ -1,0 +1,473 @@
+{
+  "complete": true,
+  "platform": "win32",
+  "browser": "147.0.7727.15",
+  "speakerOutput": "muted at Chromium launch",
+  "studioMusicAndSourceRequests": 0,
+  "graph": "real-time Web Audio, untagged in-memory PCM, pose and SVG head samples on native animation frames",
+  "onsets": [
+    0.32,
+    0.74,
+    1.3599999999999999,
+    1.8399999999999999,
+    2.4,
+    2.83,
+    3.5100000000000002,
+    4.0200000000000005,
+    4.44,
+    5.0600000000000005,
+    5.540000000000001,
+    6.100000000000001,
+    6.530000000000001,
+    7.210000000000001,
+    7.720000000000001,
+    8.14,
+    8.76,
+    9.24,
+    9.8,
+    10.23,
+    10.91,
+    11.42,
+    11.84,
+    12.459999999999999,
+    12.94,
+    13.5,
+    13.93,
+    14.61,
+    15.12,
+    15.54,
+    16.16,
+    16.64,
+    17.2,
+    17.63,
+    18.31,
+    18.82,
+    19.240000000000002,
+    19.860000000000003,
+    20.340000000000003,
+    20.900000000000002,
+    21.330000000000002,
+    22.01,
+    22.520000000000003,
+    22.940000000000005,
+    23.560000000000006,
+    24.040000000000006,
+    24.600000000000005,
+    25.030000000000005,
+    25.710000000000004,
+    26.220000000000006,
+    26.640000000000008,
+    27.26000000000001,
+    27.74000000000001,
+    28.300000000000008,
+    28.730000000000008,
+    29.410000000000007,
+    29.92000000000001,
+    30.34000000000001,
+    30.96000000000001,
+    31.440000000000012,
+    32.000000000000014,
+    32.430000000000014,
+    33.110000000000014,
+    33.62000000000001,
+    34.04000000000001,
+    34.66000000000001,
+    35.14000000000001,
+    35.70000000000001,
+    36.13000000000001,
+    36.81000000000001,
+    37.32000000000001,
+    37.74000000000001,
+    38.36000000000001,
+    38.84,
+    39.400000000000006,
+    39.830000000000005,
+    40.510000000000005,
+    41.02,
+    41.440000000000005,
+    42.06,
+    42.54,
+    43.1,
+    43.53,
+    44.21,
+    44.72,
+    45.14,
+    45.76,
+    46.239999999999995,
+    46.8,
+    47.23
+  ],
+  "receipts": [
+    {
+      "character": "pixel",
+      "phase": "working",
+      "kind": "bass",
+      "frames": 199,
+      "fixtureSha256": "ce6e5f9e568f2311872ecf39cfe446b273a14f441b0a005355b09028293961eb",
+      "peaks": [
+        {
+          "time": 0.8300907029478458,
+          "bob": 0.6498875674230388,
+          "lagMs": 90,
+          "transform": "translate(543 540.8489881068074) rotate(-0.519910053938431)"
+        },
+        {
+          "time": 1.430907029478458,
+          "bob": 0.6498875674230388,
+          "lagMs": 71,
+          "transform": "translate(543 540.8489881068074) rotate(-0.519910053938431)"
+        },
+        {
+          "time": 1.9301360544217687,
+          "bob": 0.6498875674230388,
+          "lagMs": 90,
+          "transform": "translate(543 540.8489881068074) rotate(-0.519910053938431)"
+        },
+        {
+          "time": 2.481609977324263,
+          "bob": 0.6498875674230388,
+          "lagMs": 82,
+          "transform": "translate(543 540.8489881068074) rotate(-0.519910053938431)"
+        },
+        {
+          "time": 2.911179138321996,
+          "bob": 0.6498875674230389,
+          "lagMs": 81,
+          "transform": "translate(543 540.8489881068074) rotate(-0.5199100539384311)"
+        }
+      ],
+      "registeredTransforms": 51,
+      "quietTransform": "translate(543 535) rotate(0)",
+      "sourcePhase": "working",
+      "untagged": true,
+      "captures": [
+        {
+          "file": "pixel-working-down.jpg",
+          "sha256": "264ad4a17611b84353dd6cddf32074486630a3fc4f9d61374d7914ea86646bb8"
+        },
+        {
+          "file": "pixel-working-rest.jpg",
+          "sha256": "3b25564a16c52abee7d329186daad0eb7e9c08060f3cee8796567b1a4888bb86"
+        }
+      ],
+      "hiddenEventFrames": 40,
+      "reducedFrames": 55,
+      "mutedFrames": 43
+    },
+    {
+      "character": "nexus",
+      "phase": "working",
+      "kind": "bass",
+      "frames": 199,
+      "fixtureSha256": "ce6e5f9e568f2311872ecf39cfe446b273a14f441b0a005355b09028293961eb",
+      "peaks": [
+        {
+          "time": 0.8300907029478458,
+          "bob": 0.6498875674230388,
+          "lagMs": 90,
+          "transform": "translate(0 4.549212971961271) rotate(0.4549212971961271 504 302)"
+        },
+        {
+          "time": 1.430907029478458,
+          "bob": 0.6498875674230388,
+          "lagMs": 71,
+          "transform": "translate(0 4.549212971961271) rotate(0.4549212971961271 504 302)"
+        },
+        {
+          "time": 1.9301360544217685,
+          "bob": 0.6498875674230388,
+          "lagMs": 90,
+          "transform": "translate(0 4.549212971961271) rotate(0.4549212971961271 504 302)"
+        },
+        {
+          "time": 2.481609977324263,
+          "bob": 0.6334305773954717,
+          "lagMs": 82,
+          "transform": "translate(0 4.434014041768302) rotate(0.44340140417683016 504 302)"
+        },
+        {
+          "time": 2.9111791383219954,
+          "bob": 0.6498875674230388,
+          "lagMs": 81,
+          "transform": "translate(0 4.549212971961271) rotate(0.4549212971961271 504 302)"
+        }
+      ],
+      "registeredTransforms": 48,
+      "quietTransform": "rotate(0 504 302)",
+      "sourcePhase": "working",
+      "untagged": true
+    },
+    {
+      "character": "atlas",
+      "phase": "working",
+      "kind": "bass",
+      "frames": 199,
+      "fixtureSha256": "ce6e5f9e568f2311872ecf39cfe446b273a14f441b0a005355b09028293961eb",
+      "peaks": [
+        {
+          "time": 0.8097732426303854,
+          "bob": 0.6108717252585085,
+          "lagMs": 70,
+          "transform": "translate(0.000 7.545) translate(572 361) scale(0.94) translate(-572 -361)"
+        },
+        {
+          "time": 1.430907029478458,
+          "bob": 0.6498875674230388,
+          "lagMs": 71,
+          "transform": "translate(0.000 7.746) translate(572 361) scale(0.94) translate(-572 -361)"
+        },
+        {
+          "time": 1.9301360544217687,
+          "bob": 0.6271967750062986,
+          "lagMs": 90,
+          "transform": "translate(0.000 7.629) translate(572 361) scale(0.94) translate(-572 -361)"
+        },
+        {
+          "time": 2.481609977324263,
+          "bob": 0.633430577395475,
+          "lagMs": 82,
+          "transform": "translate(0.000 7.661) translate(572 361) scale(0.94) translate(-572 -361)"
+        },
+        {
+          "time": 2.911179138321996,
+          "bob": 0.6498875674230389,
+          "lagMs": 81,
+          "transform": "translate(0.000 7.746) translate(572 361) scale(0.94) translate(-572 -361)"
+        }
+      ],
+      "registeredTransforms": 39,
+      "quietTransform": "translate(0.000 4.400) translate(572 361) scale(0.94) translate(-572 -361)",
+      "sourcePhase": "working",
+      "untagged": true
+    },
+    {
+      "character": "aureus",
+      "phase": "working",
+      "kind": "bass",
+      "frames": 199,
+      "fixtureSha256": "ce6e5f9e568f2311872ecf39cfe446b273a14f441b0a005355b09028293961eb",
+      "peaks": [
+        {
+          "time": 0.8213832199546485,
+          "bob": 0.6498875674230388,
+          "lagMs": 81,
+          "transform": "matrix(0.9999768419481628 -0.006805554156639858 0.006805554156639858 0.9999768419481628 -1.4403070843827095 8.385369200468006)"
+        },
+        {
+          "time": 1.4396145124716553,
+          "bob": 0.6498875674230388,
+          "lagMs": 80,
+          "transform": "matrix(0.9999768419481628 -0.006805554156639858 0.006805554156639858 0.9999768419481628 -1.4403070843827095 8.385369200468006)"
+        },
+        {
+          "time": 1.9214285714285715,
+          "bob": 0.6498875674230388,
+          "lagMs": 81,
+          "transform": "matrix(0.9999768419481628 -0.006805554156639858 0.006805554156639858 0.9999768419481628 -1.4403070843827095 8.385369200468006)"
+        },
+        {
+          "time": 2.4903174603174607,
+          "bob": 0.6498875674230389,
+          "lagMs": 90,
+          "transform": "matrix(0.9999768419481628 -0.006805554156639858 0.006805554156639858 0.9999768419481628 -1.4403070843827095 8.385369200468006)"
+        },
+        {
+          "time": 2.8995691609977325,
+          "bob": 0.6108717252585092,
+          "lagMs": 70,
+          "transform": "matrix(0.9999795390493899 -0.006396990118002796 0.006396990118002796 0.9999795390493899 -1.3542096494546172 8.085792046860007)"
+        }
+      ],
+      "registeredTransforms": 36,
+      "quietTransform": "matrix(1 0 0 1 0 3.399993896484375)",
+      "sourcePhase": "working",
+      "untagged": true
+    },
+    {
+      "character": "pixel",
+      "phase": "idle",
+      "kind": "bass",
+      "frames": 187,
+      "fixtureSha256": "ce6e5f9e568f2311872ecf39cfe446b273a14f441b0a005355b09028293961eb",
+      "peaks": [
+        {
+          "time": 0.8300907029478458,
+          "bob": 0.9998270268046751,
+          "lagMs": 90,
+          "transform": "translate(543 543.9984432412421) rotate(-0.7998616214437401)"
+        },
+        {
+          "time": 1.430907029478458,
+          "bob": 0.9998270268046751,
+          "lagMs": 71,
+          "transform": "translate(543 543.9984432412421) rotate(-0.7998616214437401)"
+        },
+        {
+          "time": 1.9301360544217687,
+          "bob": 0.999827026804675,
+          "lagMs": 90,
+          "transform": "translate(543 543.9984432412421) rotate(-0.79986162144374)"
+        },
+        {
+          "time": 2.481609977324263,
+          "bob": 0.974508580608423,
+          "lagMs": 82,
+          "transform": "translate(543 543.7705772254758) rotate(-0.7796068644867384)"
+        },
+        {
+          "time": 2.911179138321996,
+          "bob": 0.9998270268046752,
+          "lagMs": 81,
+          "transform": "translate(543 543.9984432412421) rotate(-0.8125682345164138)"
+        }
+      ],
+      "registeredTransforms": 58,
+      "quietTransform": "translate(543 535) rotate(0)",
+      "sourcePhase": "idle",
+      "untagged": true
+    },
+    {
+      "character": "pixel",
+      "phase": "working",
+      "kind": "treble",
+      "frames": 199,
+      "fixtureSha256": "6cb3e28f7e9c13e9606276dfc8b23e5e49303d041ef0a4b2d117729c77a86b08",
+      "peaks": [],
+      "registeredTransforms": 1,
+      "quietTransform": "translate(543 535) rotate(0)",
+      "sourcePhase": "working",
+      "untagged": true
+    },
+    {
+      "character": "pixel",
+      "phase": "working",
+      "kind": "steady",
+      "frames": 199,
+      "fixtureSha256": "6cc042a3f233568b9463e769d62c74ebee323c6f56642416c67b9057257a644b",
+      "peaks": [],
+      "registeredTransforms": 1,
+      "quietTransform": "translate(543 535) rotate(0)",
+      "sourcePhase": "working",
+      "untagged": true
+    },
+    {
+      "phase": "unknown-source",
+      "frames": 103,
+      "bob": 0
+    },
+    {
+      "phase": "demo-writing",
+      "frames": 151,
+      "peaks": [
+        {
+          "time": 19.310272108843538,
+          "bob": 0.6498875674230384,
+          "lagMs": 70,
+          "transform": "translate(543 540.8489881068074) rotate(-0.5199100539384308)"
+        },
+        {
+          "time": 19.948820861678005,
+          "bob": 0.6498875674230384,
+          "lagMs": 89,
+          "transform": "translate(543 540.8489881068074) rotate(-0.5199100539384308)"
+        },
+        {
+          "time": 20.430634920634922,
+          "bob": 0.6334305773954685,
+          "lagMs": 91,
+          "transform": "translate(543 540.7008751965592) rotate(-0.5067444619163748)"
+        },
+        {
+          "time": 20.97920634920635,
+          "bob": 0.6498875674230397,
+          "lagMs": 79,
+          "transform": "translate(543 540.8489881068074) rotate(-0.5199100539384317)"
+        }
+      ],
+      "maxPenGripError": 0,
+      "stoppedFrames": 49,
+      "resetBob": 0
+    }
+  ],
+  "errors": [],
+  "served": {
+    "visualizer/prototype/index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a",
+    "visualizer/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/prototype/app.js": "d203f821eab807b42d1ae205ab26eedd076e200e7021d76a9a9a4d0a6058f48c",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "visualizer/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "visualizer/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "visualizer/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-head.js": "aafdaff56afac89684c1081bea25673cc11dddaea5af20871241c04aaf9fc513",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/sound.js": "7f1acf300c9b5c338a06c24cbede43b3a6ba81391e3611921e3c396093f6a42c",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "f64b8d3df09342d3841abdd613b841d0405fecd9f3472c669a2aa8a48abaa98b",
+    "visualizer/prototype/automatic-dj.mjs": "a96f3e02664c23dbcb285accd60390e4dca2a6023b4b342ddce10f7dc032fef7",
+    "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "visualizer/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/background-colleagues.mjs": "f2ab9916807c30966b4a2b5de0c6fbbfdf162e978b32cf8a61322e30c95d44a6",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/cast-rig.js": "38d47abaaed3f0078d1c9a9b60b655a1f8fd4498788d97e6fa52d23b13b68597",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+    "visualizer/prototype/test-studio-runtime.mjs": "b31a56ca73bfe0088d224dec3541b500258c2b33942797c6d0769f116f8439f1",
+    "visualizer/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+    "visualizer/prototype/test-studio-catalog.mjs": "f534d783bff65403821d5d9f6776a7602ae0cc1124cfdfe01ef1f6200bf62c72",
+    "visualizer/prototype/test-studio-inspector.mjs": "51a5abb5f3e09008390ea3b6888ea37f727d54d3c81cd1badcb70a86d1c437a8"
+  },
+  "driverSha256": "097e056564dfd28aa9cc93d4f423c49eac88531dbf39e4db7f8aa54b88c1d0b8"
+}

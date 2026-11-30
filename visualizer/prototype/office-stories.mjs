@@ -1,0 +1,280 @@
+// One optional, finite office performance. The application owns time, work facts and the rig.
+import {smoothstep} from './motion.js';
+
+export const SMOKE_STORY='smoke-break';
+export const SMOKE_DURATION_MS=19600;
+export const SMOKE_BOOKMARKS=Object.freeze([
+  [2300,'Tray on the desk'],[4680,'Flame at the tip'],[7580,'Mouth or intake contact'],
+  [8620,'Exhale'],[12200,'Bell reprimands the Worker'],[15050,'Stub extinguished'],[18400,'Props stowed']
+].map(([ms,label])=>Object.freeze({ms,label})));
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=(t,start,end)=>smoothstep(clamp((t-start)/(end-start)));
+const mix=(a,b,w)=>a+(b-a)*w;
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const at=(x,y,angle=0)=>({x,y,angle});
+const swing=(origin,x,y,degrees)=>{
+  const a=degrees*Math.PI/180;
+  return {x:origin.x+x*Math.cos(a)-y*Math.sin(a),y:origin.y+x*Math.sin(a)+y*Math.cos(a)};
+};
+const NS='http://www.w3.org/2000/svg';
+const TRAY=at(947,565),TRAY_GRIP=at(-14,1);
+const FILTER=-44,TIP=42,USED_TIP=32,FLAME={x:4,y:-48};
+const LIGHT_ANGLE=-145,DRAG_ANGLE=-11,STUB_ANGLE=103;
+const phases=[
+  [0,'Reach for the ashtray'],[1080,'Bring out the ashtray'],[2040,'Set the ashtray down'],
+  [2410,'Retrieve the cigarette and lighter'],[3650,'Raise the lighter'],[4380,'Strike the lighter'],
+  [4930,'Close and stow the lighter'],[6240,'Raise the cigarette'],[7210,'Take a drag'],
+  [8110,'Exhale'],[8930,'Bell enters'],[11300,'Bell says “Put it out!”'],
+  [13400,'Lower the stub to the tray'],[14750,'Extinguish the stub'],[15350,'Stow the stub'],
+  [16550,'Put the ashtray away'],[18120,'Bell leaves']
+];
+const rightPath=[
+  [0,'rest'],[520,'clear'],[1000,'storage'],[1160,'storage'],[1600,'clear'],[1950,'tray'],[2170,'tray'],
+  [2410,'clear'],[2900,'storage'],[3150,'storage'],[3550,'clear'],[4160,'light'],[4930,'light'],
+  [5530,'display'],[6200,'display'],[7080,'drag'],[7940,'drag'],[8680,'display'],[10050,'display'],[11250,'caught'],[13180,'caught'],
+  [13920,'aboveTray'],[14650,'extinguish'],[15150,'extinguish'],[15500,'aboveTray'],[15980,'storage'],[16340,'storage'],
+  [16630,'clear'],[16980,'tray'],[17200,'tray'],[17700,'clear'],[18120,'storage'],[18370,'storage'],[18900,'rest']
+];
+const leftPath=[
+  [0,'rest'],[2230,'rest'],[2570,'clear'],[2920,'storage'],[3150,'storage'],[3580,'clear'],
+  [4120,'present'],[4390,'light'],[4900,'light'],[5200,'present'],[5540,'clear'],[6030,'storage'],
+  [6220,'storage'],[6670,'rest']
+];
+function pointFromEnd(end,offset,angle){
+  const v=swing({x:0,y:0},offset.x,offset.y,angle);
+  return at(end.x-v.x,end.y-v.y);
+}
+function stageAt(time) {
+  for(let i=phases.length-1;i>=0;i--)if(time>=phases[i][0])return phases[i][1];
+  return phases[0][1];
+}
+function ownersAt(t) {
+  const tray=t<1080||t>=18270?'storage':t<2040||t>=17090?'right':'desk';
+  const cigarette=t>=3050&&t<16170?'right':'storage';
+  const lighter=t>=3050&&t<6120?'left':'storage';
+  return {tray,cigarette,lighter};
+}
+function angleAt(t){
+  const lift=mix(-88,LIGHT_ANGLE,ease(t,3100,4190));
+  const draw=mix(lift,DRAG_ANGLE,ease(t,4960,6210));
+  const lower=mix(draw,STUB_ANGLE,ease(t,13300,14450));
+  return mix(lower,72,ease(t,15300,16100));
+}
+function armKeys(side) {return ['Shoulder','Elbow','Wrist'].map(j=>side+j);}
+export function makePlan(side,targets,base,attachments,resolve) {
+  const keys=armKeys(side),prefix=side+'Contact';
+  const rest=attachments[side].grip;
+  const poses={};
+  for(const [name,target] of Object.entries(targets)){
+    let best=null;
+    // Decorative native contacts and canonical fixed-link joint solutions use
+    // the same target. Try alternate palm rolls only if the initial reach misses.
+    for(const angle of [target.angle??0,-35,35,-70,70]){
+      const attempt=resolve(side,{x:target.x,y:target.y,angle},base);
+      if(attempt&&Number.isFinite(attempt.error)&&(!best||attempt.error<best.error))best=attempt;
+      if(best?.error<1.3)break;
+    }
+    if(!best||best.error>3)return null;
+    poses[name]=best.pose[prefix]?{[prefix]:best.pose[prefix]}:
+      Object.fromEntries(keys.map(k=>[k,best.pose[k]??base[k]??0]));
+  }
+  poses.rest=poses.clear[prefix]?{[prefix]:{...rest}}:Object.fromEntries(keys.map(k=>[k,base[k]??0]));
+  return poses;
+}
+export function sampleArm(side,poses,path,time){
+  let last=path[0];
+  for(const next of path.slice(1)){
+    if(time<=next[0]){
+      const a=poses[last[1]],b=poses[next[1]],w=ease(time,last[0],next[0]),key=side+'Contact';
+      if(a[key]){
+        const p=a[key],q=b[key];
+        const delta=((q.angle-p.angle+540)%360)-180;
+        return {[key]:at(mix(p.x,q.x,w),mix(p.y,q.y,w),p.angle+delta*w)};
+      }
+      return Object.fromEntries(armKeys(side).map(k=>[k,mix(a[k],b[k],w)]));
+    }
+    last=next;
+  }
+  return {...poses[last[1]]};
+}
+const lightingMarks={
+  pixel:{x:810,y:482,right:45,left:110},nexus:{x:810,y:482,right:0,left:0},
+  atlas:{x:843,y:503,right:125,left:-75},aureus:{x:843,y:503,right:125,left:-75}
+};
+function makePlans({character,attachments,basePose={},resolveContact}){
+  const mouth=attachments.mouth,drag=pointFromEnd(mouth,{x:FILTER,y:0},DRAG_ANGLE);
+  if(character==='nexus'||character==='aureus')drag.angle=165;
+  const mark=lightingMarks[character]??lightingMarks.pixel;
+  const light=at(mark.x,mark.y,mark.right),ember=swing(light,TIP,0,LIGHT_ANGLE);
+  // The tray's grip is left of its bowl. The stub works on the bowl's centre.
+  const tray=at(TRAY.x+TRAY_GRIP.x,TRAY.y+TRAY_GRIP.y);
+  const extinguish=pointFromEnd(TRAY,{x:USED_TIP,y:0},STUB_ANGLE);
+  if(character==='atlas')extinguish.angle=-130;
+  if(character==='aureus')extinguish.angle=40;
+  // Pull the wrist in towards the body so the forearm clears Bell's pointing hand.
+  const caught=character==='pixel'?at(878,506):character==='nexus'?at(826,482,140):at(843,525,170);
+  const right={clear:at(900,486),storage:at(903,573),tray,light,display:at(863,461),caught,
+    drag,aboveTray:at(925,505),extinguish};
+  const left={clear:at(673,488),storage:at(641,577),present:at(740,503),light:at(ember.x-FLAME.x,ember.y-FLAME.y,mark.left)};
+  const r=makePlan('right',right,basePose,attachments,resolveContact);
+  const l=makePlan('left',left,basePose,attachments,resolveContact);
+  return r&&l?{right:r,left:l}:null;
+}
+function el(parent,tag,attrs,text){
+  const n=parent.ownerDocument.createElementNS(NS,tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+  if(text)n.textContent=text;
+  parent.append(n);return n;
+}
+function path(parent,d,fill,stroke,width=1){
+  return el(parent,'path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
+}
+function show(n,on){n.setAttribute('display',on?'inline':'none');}
+function place(n,layer,p,angle=0){
+  if(n.parentNode!==layer)layer.append(n);
+  n.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+angle+')');
+}
+function buildArt(scene,mountBoss,id,country){
+  const group=(where,tag)=>el(where,'g',{'data-office-story-part':tag,'data-story-id':id,'pointer-events':'none'});
+  const tray=group(scene.storageLayer,'ashtray');
+  el(tray,'ellipse',{cx:0,cy:4,rx:20,ry:5,fill:'#513d32',opacity:'.32'});
+  path(tray,'M-20 -2 Q-18 9 0 10 Q17 9 20 -2Z','#526968','#334648',1.2);
+  el(tray,'ellipse',{cx:0,cy:-1,rx:20,ry:6.4,fill:'#b4b4a5',stroke:'#425a5a','stroke-width':1.5});
+  el(tray,'ellipse',{'data-story-anchor':'ash-well',cx:0,cy:0,rx:14.6,ry:3.7,fill:'#626f69'});
+  path(tray,'M-19 -2 Q-16 0 -13 -1 M12 -5 Q16 -3 19 -3','none','#e6dfc5',1.8);
+  const cigarette=group(scene.storageLayer,'cigarette');
+  const paper=el(cigarette,'rect',{x:FILTER,y:-2.6,width:TIP-FILTER,height:5.2,rx:2.3,fill:'#ece1c8',stroke:'#574f45','stroke-width':1});
+  el(cigarette,'rect',{'data-story-anchor':'filter',x:FILTER,y:-2.5,width:11,height:5,rx:2.1,fill:'#ac744b'});
+  path(cigarette,'M-24 -2 V2 M-20 -2 V2','none','#d5b684',1);
+  const ember=el(cigarette,'g',{'data-story-anchor':'ember'});
+  el(ember,'ellipse',{cx:0,cy:0,rx:2.4,ry:2.6,fill:'#736962'});
+  const glow=el(ember,'ellipse',{cx:0,cy:0,rx:2.6,ry:2.45,fill:'#f68c46',stroke:'#b04d32','stroke-width':.75});
+  const lighter=group(scene.storageLayer,'lighter');
+  el(lighter,'rect',{x:-9.25,y:-28,width:18.5,height:38,rx:3,fill:'#526f74',stroke:'#273d42','stroke-width':1.5});
+  path(lighter,'M-7 6 V-20 Q-2 -24 4 -22','none','#b1c1b5',1.35);
+  const lid=el(lighter,'g',{'data-story-part':'lid'});
+  path(lid,'M-9 -27 V-36 Q-8 -40 -5 -40 H6 Q9 -40 9 -35 V-27Z','#a99d7e','#444b46',1.2);
+  const chimney=el(lighter,'g',{});path(chimney,'M-5 -27 V-36 H6 V-27Z','#a4aba1','#394545',1);
+  el(chimney,'circle',{cx:-3,cy:-35,r:2.6,fill:'#5b5e56'});el(chimney,'circle',{cx:3.5,cy:-31,r:.9,fill:'#384844'});
+  const flame=el(lighter,'g',{'data-story-anchor':'flame'});
+  path(flame,'M1 -35 Q-1 -41 4 -48 Q3 -43 6 -41 Q10 -36 5 -33Z','#ef9a49','#b8693c',.6);
+  path(flame,'M2 -34 Q1 -38 4 -42 Q7 -38 5 -34Z','#fff0b1','none');
+  const smoke=group(scene.propsLayer,'smoke');
+  smoke.setAttribute('style','filter: blur(2px)');
+  const puffs=[0,1,2,3].map((_,i)=>el(smoke,'ellipse',{cx:0,cy:0,rx:9+i*1.2,ry:6+i*.9,fill:'#d8d8cb',opacity:0}));
+  const idleSmoke=group(scene.propsLayer,'cigarette-smoke');
+  const wisps=[0,1,2].map((_,i)=>path(idleSmoke,'M0 0 C-3 -7 5 -11 1 -18 S-3 -27 2 -34','none','#d8d8cb',1.2-i*.2));
+  const bossHost=group(scene.officeLayer,'bell');
+  const boss=mountBoss(bossHost,{country});
+  const caption=group(scene.propsLayer,'caption');
+  path(caption,'M-65 -19 Q-65 -26 -55 -26 H48 Q59 -26 59 -17 V6 Q59 13 50 13 H27 L13 23 L17 13 H-55 Q-65 13 -65 5Z','#f5ead4','#475950',2);
+  el(caption,'text',{x:-4,y:-1,'text-anchor':'middle','font-family':'system-ui, sans-serif','font-weight':700,'font-size':16,fill:'#3f4845'},'Put it out!');
+  const nodes=[tray,cigarette,lighter,smoke,idleSmoke,bossHost,caption];for(const n of nodes)show(n,false);
+  return {tray,cigarette,lighter,paper,ember,glow,lid,chimney,flame,smoke,puffs,idleSmoke,wisps,boss,bossHost,caption,
+    remove(){boss.remove();for(const n of nodes)n.remove();}};
+}
+export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=>{}}){
+  let active=null,disposed=false;
+  function cancel(){
+    if(!active)return;
+    const retired=active;active=null;retired.art.remove();cancelCues(retired.prefix);
+  }
+  function begin(options){
+    if(disposed||active||options?.kind!==SMOKE_STORY||!options.id||!Number.isFinite(options.start))return false;
+    const {attachments}=options;
+    if(!attachments?.mouth||!attachments.left?.grip||!attachments.right?.grip||typeof options.resolveContact!=='function')return false;
+    const plans=makePlans(options);if(!plans)return false;
+    active={...options,plans,t:0,stage:stageAt(0),art:buildArt(scene,mountBoss,options.id,!!options.country),prefix:'office-story-'+options.id+'-',
+      owners:ownersAt(0),lit:false,dragged:false,payoff:false,boss:false,extinguished:false,cues:new Set(),contacts:{}};
+    return true;
+  }
+  function sample(now){
+    if(!active)return {pose:{},stage:null,payoff:false};
+    const s=active,t=s.t=Math.max(s.t,Math.min(SMOKE_DURATION_MS,now-s.start));
+    if(t>=SMOKE_DURATION_MS){cancel();return {pose:{},stage:null,payoff:false};}
+    s.stage=stageAt(t);s.owners=ownersAt(t);
+    const r=sampleArm('right',s.plans.right,rightPath,t),l=sampleArm('left',s.plans.left,leftPath,t);
+    const behindRight=t<1390&&t>=650||t>=2670&&t<3360||t>=15800&&t<16510||t>=17900&&t<18500;
+    const behindLeft=t>=2630&&t<3360||t>=5750&&t<6420;
+    const attending=ease(t,10050,11100)*(1-ease(t,13200,13850));
+    return {pose:{...r,...l,rightArmDepth:behindRight?'behind':'front',leftArmDepth:behindLeft?'behind':'front',
+      rightGrip:s.owners.tray==='right'||s.owners.cigarette==='right'?'capsule':'open',
+      leftGrip:s.owners.lighter==='left'?'capsule':'open',rightGripAmount:1,leftGripAmount:1,
+      gazeX:mix(.18,.9,attending),gazeY:mix(.29,-.12,attending)},
+      stage:s.stage,payoff:s.payoff};
+  }
+  function cue(s,name,x){
+    if(s.cues.has(name))return;s.cues.add(name);
+    const actor=name==='office-boss'?'bell':s.character;
+    onCue(name,{id:s.prefix+name,decorative:true,x,character:actor,robotId:actor});
+  }
+  function updateContacts(attachments){
+    if(!active||!attachments?.left?.grip||!attachments.right?.grip||!attachments.mouth)return;
+    const s=active,{art,t,owners}=s,left=attachments.left,right=attachments.right;
+    for(const [name,node] of [['tray',art.tray],['lighter',art.lighter],['cigarette',art.cigarette]]){
+      node.setAttribute('data-owner',owners[name]);show(node,owners[name]!=='storage');
+      if(owners[name]==='storage'&&node.parentNode!==scene.storageLayer)scene.storageLayer.append(node);
+    }
+    if(owners.tray==='right')place(art.tray,right.layer,{x:right.grip.x-TRAY_GRIP.x,y:right.grip.y-TRAY_GRIP.y});
+    if(owners.tray==='desk')place(art.tray,scene.deskPropsLayer,TRAY);
+    const angle=angleAt(t),burn=s.dragged?ease(t,7520,8860):0,tip=mix(TIP,USED_TIP,burn);
+    const tipWorld=swing(right.grip,tip,0,angle),butt=swing(right.grip,FILTER,0,angle);
+    if(owners.cigarette==='right')place(art.cigarette,right.layer,right.grip,angle);
+    art.paper.setAttribute('width',tip-FILTER);art.ember.setAttribute('transform','translate('+tip+' 0)');
+    if(owners.lighter==='left')place(art.lighter,left.layer,left.grip);
+    const open=ease(t,3820,4140)*(1-ease(t,4930,5270));
+    art.lid.setAttribute('transform','rotate('+(-110*open)+' -8 -27)');show(art.chimney,open>.25);
+    const firing=t>=4380&&t<4920;show(art.flame,firing);
+    const flamePoint={x:left.grip.x+FLAME.x,y:left.grip.y+FLAME.y};
+    const flameGap=distance(flamePoint,tipWorld),mouthGap=distance(butt,attachments.mouth),trayGap=distance(tipWorld,TRAY);
+    s.contacts={flameGap,mouthGap,trayGap};
+    if(firing&&flameGap<3&&!s.lit){s.lit=true;cue(s,'office-lighter',tipWorld.x);}
+    if(s.lit&&t>=7210&&t<8020&&mouthGap<3&&!s.dragged){s.dragged=true;cue(s,'office-drag',butt.x);}
+    if(s.lit&&t>=14750&&trayGap<3&&owners.tray==='desk'){s.lit=false;s.extinguished=true;cue(s,'office-extinguish',tipWorld.x);}
+    const inhaling=s.dragged&&t<8090;
+    show(art.glow,s.lit);art.glow.setAttribute('opacity',inhaling?'1':'.58');
+    art.glow.setAttribute('fill',inhaling?'#ffb455':'#d66c3e');
+    const idleStrength=s.lit&&!inhaling?(1-ease(t,6800,7210))+ease(t,8090,8500):0;
+    show(art.idleSmoke,idleStrength>.01);
+    if(idleStrength>.01){
+      place(art.idleSmoke,scene.propsLayer,tipWorld);
+      art.wisps.forEach((w,i)=>{
+        const u=((t/2200+i/3)%1);
+        w.setAttribute('transform','translate('+(Math.sin(u*5+i)*2)+' '+(-u*17)+') scale('+(0.55+u*.5)+')');
+        w.setAttribute('opacity',idleStrength*Math.sin(Math.PI*u)*.36);
+      });
+    }
+    const breathing=s.dragged&&t>=8110&&t<9560;
+    show(art.smoke,breathing);
+    if(breathing){
+      const u=clamp((t-8110)/1450);place(art.smoke,scene.propsLayer,attachments.mouth);
+      art.puffs.forEach((w,i)=>{
+        const progress=clamp((u-i*.11)/(.68+i*.05));
+        w.setAttribute('transform','translate('+(-42*progress-i*2)+' '+(-22*progress-i*1.5)+') rotate('+(progress*(i%2?18:-15))+') scale('+(.25+progress*1.35)+')');
+        w.setAttribute('opacity',Math.sin(Math.PI*progress)*.24);
+      });
+    }
+    const enter=ease(t,8930,11130),exit=ease(t,16400,19000),bellX=mix(1630,1009,enter)+621*exit;
+    s.boss=t>=8930&&t<19000;show(art.bossHost,s.boss);
+    const reprimand=ease(t,11300,11600)*(1-ease(t,13080,13400));
+    const speaking=s.boss&&reprimand>.06;show(art.caption,speaking);
+    if(speaking){
+      place(art.caption,scene.propsLayer,at(bellX-11,390));
+      if(!s.payoff&&s.dragged){s.payoff=true;s.voiceAt=t;cue(s,'office-boss',bellX);}
+    }
+    if(s.boss){
+      // The grille follows Bell's three clipped syllables even when effects are muted.
+      const q=t-(s.voiceAt??Infinity);
+      const syllable=(start,length)=>ease(q,start,start+15)*(1-ease(q,start+length-60,start+length));
+      const voice=Math.max(syllable(0,173),syllable(205,173),syllable(410,280));
+      art.boss.set({x:bellX,y:536,scale:.79,travel:bellX-1630,
+        point:ease(t,10840,11440)*(1-ease(t,13400,14060)),reprimand:reprimand*(.32+.68*voice)});
+    }
+  }
+  function snapshot(){
+    if(!active)return null;
+    const s=active;return {id:s.id,kind:s.kind,character:s.character,preview:!!s.preview,elapsedMs:s.t,
+      stage:s.stage,owners:{...s.owners},contacts:{...s.contacts},lit:s.lit,dragged:s.dragged,extinguished:s.extinguished,boss:s.boss,payoff:s.payoff};
+  }
+  return {begin,sample,updateContacts,snapshot,cancel,dispose(){cancel();disposed=true;}};
+}

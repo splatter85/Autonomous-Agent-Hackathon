@@ -1,0 +1,20 @@
+{
+  "case_id": "MAIL-05b",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "run-report.csv",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "steps": [
+    "C05-01 desk",
+    "send against a closed port (ConnectionRefused)",
+    "record ledger state",
+    "restore the sink; Worker runs send once more",
+    "serve the destination; run check"
+  ],
+  "summary": "SMTP connection refused before DATA, then one explicit native retry."
+}

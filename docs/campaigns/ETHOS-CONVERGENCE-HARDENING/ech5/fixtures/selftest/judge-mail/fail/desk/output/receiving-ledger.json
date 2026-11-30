@@ -1,0 +1,28 @@
+{
+  "orders": {
+    "000001": "[\"PO-P3-JUDGE-SAMPLE-EMAIL\", \"SHIP-P3-JUDGE-SAMPLE-EMAIL\"]"
+  },
+  "shipments": {
+    "[\"PO-P3-JUDGE-SAMPLE-EMAIL\", \"SHIP-P3-JUDGE-SAMPLE-EMAIL\"]": {
+      "current": "000001",
+      "po": "PO-P3-JUDGE-SAMPLE-EMAIL",
+      "shipment": "SHIP-P3-JUDGE-SAMPLE-EMAIL",
+      "submissions": [
+        {
+          "order": "000001",
+          "reply": {
+            "check_flags": [
+              "different body"
+            ],
+            "reply_message_id": "<receiving-000001-2be397e8c559e8a5@agentware.test>",
+            "state": "sent"
+          },
+          "report": "output/receiving-report-PO-P3-JUDGE-SAMPLE-EMAIL.md",
+          "route": "email",
+          "status": "new"
+        }
+      ]
+    }
+  },
+  "version": 2
+}

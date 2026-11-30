@@ -1,0 +1,17 @@
+{
+  "case_id": "PUB-03b",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl",
+    "package-A.json"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "steps": [
+    "PUB-01 to A archived and offered",
+    "external writer replaces counts.txt with count=99",
+    "Worker task --order work-orders/{A}/order.md"
+  ],
+  "summary": "A changes after offer readback and before recorded Worker task admission."
+}

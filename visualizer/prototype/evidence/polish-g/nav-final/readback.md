@@ -1,0 +1,7 @@
+# Final NAV and native completion readback
+
+The correction run `package-g-final-20261129` is queue-complete on qualification commit `c74eae984d14035d3e11a084ad2cc66aae2233c7`. Native status reports current source and maps, twelve records, and zero unresolved paths or records. The native semantic-acceptance field remains `unproven`.
+
+All **332 source-manifest entries** matched both the raw Git blob bytes and the live checkout SHA-256, with zero line-ending exceptions. Recomputing the sorted canonical manifest produced source fingerprint `02b5f4807675b1ef656d08d379b2e80fa3fd23e47db25f3fa9ebc4f1ec51f036`. The four rendered map hashes matched the run. All twelve prior record IDs remain present: eight revised bodies matched their submitted text and cited paths, and four retained their previous text. All **155 path references** across the records resolved to **89 distinct existing source paths**. The submission bound 76 inspected paths and eight confirmed leads to report hash `430d5820b94d0716b4fe55aae4d361af647aef6067f2ea6a6f5a769a59bc254a`.
+
+The published native board shows the G parent and all seven stages completed. All 37 pre-G records survived in their original order with identical bodies, including the contest Builder and its six stages. The selected work block and prior work ordering also matched the pre-G version exactly. This receipt verifies the filed correction and native lifecycle at their own pins. Frozen runtime remains `b12ea00f2a3fdb1818b907c01d720296ae5fb097`.

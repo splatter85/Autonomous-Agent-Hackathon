@@ -1,0 +1,7 @@
+tmp name used by write_text: path.name + ".tmp" (fixed, per target)
+{"tag": "A", "ok": 30, "errors": {"PermissionError": 170}}
+{"tag": "B", "ok": 26, "errors": {"PermissionError": 174}}
+{"tag": "C", "ok": 96, "errors": {"PermissionError": 104}}
+{"tag": "D", "ok": 22, "errors": {"PermissionError": 178}}
+final ledger parses; last writer = C
+leftover tmp: []

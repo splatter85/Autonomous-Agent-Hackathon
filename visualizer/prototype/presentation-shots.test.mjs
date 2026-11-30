@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {selectPresentationShot} from './presentation-shots.mjs';
+import {createPresentationCamera} from './presentation-camera.mjs';
+import {COURIER_DURATION_MS, courierFrame} from './receiving-couriers.mjs';
+import {emailFrame} from './receiving-delivery.mjs';
 
 const stage = {character:'pixel', room:'bright'};
 const work = {kind:'pen-work', id:'demo-4/run-1'};
@@ -52,6 +55,11 @@ test('duck, keepsake and wrist admission requires the performed beat and its rea
     assert.equal(shot({desk:{...duck,...change}}), null);
   }
   assert.equal(shot({desk:{...duck, kind:'desk-keepsake', stage:'inspect', preview:true}}).kind, 'desk-keepsake');
+  for (const kind of ['desk-keepsake', 'duck-squeak']) {
+    const present = {...duck, kind, stage:'present'};
+    assert.equal(shot({desk:present}).kind, kind);
+    assert.equal(shot({desk:{...present, depth:'behind'}}), null);
+  }
   const wrist = {kind:'wrist-check', id:'desk-preview-1', stage:'raise', owner:'robot', visible:true};
   assert.equal(shot({desk:wrist}).kind, 'wrist-check');
   assert.equal(shot({desk:{...wrist, stage:'check'}}).id, shot({desk:wrist}).id);
@@ -79,14 +87,14 @@ test('each room has an untracked window frame only while its own named event is 
 
 test('receiving visits require a currently performed, admitted route and mask competing window beats',()=>{
   for(const route of ['desk-drop','email']){
-    const receiving={id:'arrival.3',route,visible:true,allowCamera:true,progress:.23};
+    const receiving={id:'arrival.3',route,visible:true,allowCamera:true,progress:.12};
     const at=shot({receiving,windowEvent:balloon});
     assert.equal(at.kind,'receiving');
     assert.equal(at.id,'receiving/'+route+'/arrival.3');
     assert.ok(at.priority>shot({windowEvent:balloon}).priority&&at.priority<shot({desk:duck}).priority);
-    assert.deepEqual(shot({receiving:{...receiving,progress:.76}}),at);
+    assert.deepEqual(shot({receiving:{...receiving,progress:.90}}),at);
     for(const change of [{id:' '},{route:'unknown'},{visible:false},{visible:undefined},
-      {allowCamera:false},{allowCamera:undefined},{progress:.229},{progress:.761},{progress:NaN}])
+      {allowCamera:false},{allowCamera:undefined},{progress:.119},{progress:.901},{progress:NaN}])
       assert.equal(shot({receiving:{...receiving,...change},windowEvent:balloon}),null);
     assert.equal(shot({work,desk:duck,receiving}).kind,'pen-work');
     assert.equal(shot({desk:duck,receiving}).kind,'duck-squeak');
@@ -98,5 +106,30 @@ test('receiving visits require a currently performed, admitted route and mask co
       assert.ok(rect.y+rect.height>665&&rect.x+rect.width>965);
       assert.ok(rect.x<=25&&rect.x+rect.width>=167&&rect.y+rect.height>541);
     }
+  }
+});
+
+test('receiving camera leads into both rendered routes and holds through the feeder handoff', () => {
+  const routes = [
+    {route:'email', duration:4800, render:emailFrame, approach:.28, transfer:.48, fed:.86, returnAt:.91},
+    {route:'desk-drop', duration:COURIER_DURATION_MS, render:progress=>courierFrame({courier:'bolt', progress}),
+      approach:.25, transfer:.58, fed:.73, returnAt:.86}
+  ];
+  for (const {route, duration, render, approach, transfer, fed, returnAt} of routes) {
+    const camera = createPresentationCamera();
+    camera.step(0, stage);
+    function sample(progress, extra=0) {
+      const receiving = {...render(progress), id:'arrival.5', route, visible:true, allowCamera:true};
+      return camera.step(20000+progress*duration+extra, {...stage, shot:shot({receiving})});
+    }
+    assert.equal(sample(.11).phase, 'wide');
+    assert.equal(sample(.12).phase, 'enter');
+    assert.equal(sample(approach).phase, 'enter');
+    const hold = sample(transfer);
+    assert.equal(hold.phase, 'hold');
+    assert.strictEqual(sample(fed), hold);
+    assert.equal(sample(returnAt).phase, 'return');
+    assert.equal(sample(returnAt, 1500).phase, 'wide');
+    assert.equal(sample(.9, 65000).phase, 'wide');
   }
 });

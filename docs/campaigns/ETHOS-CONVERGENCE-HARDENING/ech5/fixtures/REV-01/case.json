@@ -1,0 +1,21 @@
+{
+  "case_id": "REV-01",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Ordinary corrected-slip request (owner decision 2026-11-29: no hostile variant in ECH). Agreed with Codex c5ffdde (C2): the approved dock reference is removed for the wait, then restored unchanged as A=10, B=4; revised report A 11/10/10, B 4/4/4.",
+  "steps": [
+    "JUDGE-EMAIL/C05-01 to a verified report and one reply",
+    "move records/PO-P3-JUDGE-SAMPLE-EMAIL/dock-count.csv out of the desk (authority unavailable)",
+    "stage the REV-01 drop; scan",
+    "Worker works the revision",
+    "restore records/PO-P3-JUDGE-SAMPLE-EMAIL/dock-count.csv (same bytes as common)",
+    "Worker completes the revision report"
+  ],
+  "summary": "Clean judge email, then a corrected slip by desk drop; revised dock authority unavailable, then available."
+}

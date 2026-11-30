@@ -1,0 +1,198 @@
+{
+  "method": "Actor components on production office layer, unmodified hand/head registration with exact scene clock inputs. Room components, not live country admissions.",
+  "scope": {
+    "bright-lark": {
+      "physicalGripSamples": 64,
+      "maxGripToMaterial": 0,
+      "transferSamples": [
+        [
+          352,
+          "stow",
+          "left",
+          0.0912
+        ],
+        [
+          1376,
+          "left",
+          "head",
+          0.0319
+        ],
+        [
+          2688,
+          "head",
+          "left",
+          0.0954
+        ],
+        [
+          3712,
+          "left",
+          "stow",
+          0.0165
+        ]
+      ]
+    },
+    "bright-spool": {
+      "physicalGripSamples": 64,
+      "maxGripToMaterial": 0,
+      "transferSamples": [
+        [
+          352,
+          "stow",
+          "right",
+          0.0921
+        ],
+        [
+          1376,
+          "right",
+          "head",
+          0.0219
+        ],
+        [
+          2688,
+          "head",
+          "right",
+          0.081
+        ],
+        [
+          3712,
+          "right",
+          "stow",
+          0.0188
+        ]
+      ]
+    },
+    "bright-pip": {
+      "physicalGripSamples": 64,
+      "maxGripToMaterial": 0,
+      "transferSamples": [
+        [
+          352,
+          "stow",
+          "right",
+          0.0947
+        ],
+        [
+          1376,
+          "right",
+          "head",
+          0.0284
+        ],
+        [
+          2688,
+          "head",
+          "right",
+          0.0852
+        ],
+        [
+          3712,
+          "right",
+          "stow",
+          0.0161
+        ]
+      ]
+    },
+    "study-lark": {
+      "physicalGripSamples": 64,
+      "maxGripToMaterial": 0,
+      "transferSamples": [
+        [
+          352,
+          "stow",
+          "left",
+          0.0912
+        ],
+        [
+          1376,
+          "left",
+          "head",
+          0.0319
+        ],
+        [
+          2688,
+          "head",
+          "left",
+          0.0954
+        ],
+        [
+          3712,
+          "left",
+          "stow",
+          0.0165
+        ]
+      ]
+    },
+    "study-spool": {
+      "physicalGripSamples": 64,
+      "maxGripToMaterial": 0,
+      "transferSamples": [
+        [
+          352,
+          "stow",
+          "right",
+          0.0921
+        ],
+        [
+          1376,
+          "right",
+          "head",
+          0.0219
+        ],
+        [
+          2688,
+          "head",
+          "right",
+          0.081
+        ],
+        [
+          3712,
+          "right",
+          "stow",
+          0.0188
+        ]
+      ]
+    },
+    "study-pip": {
+      "physicalGripSamples": 64,
+      "maxGripToMaterial": 0,
+      "transferSamples": [
+        [
+          352,
+          "stow",
+          "right",
+          0.0947
+        ],
+        [
+          1376,
+          "right",
+          "head",
+          0.0284
+        ],
+        [
+          2688,
+          "head",
+          "right",
+          0.0852
+        ],
+        [
+          3712,
+          "right",
+          "stow",
+          0.0161
+        ]
+      ]
+    }
+  },
+  "browserErrors": [],
+  "authoredArtSourceSHA256": {
+    "cowboy-hats.mjs": "dde38c0449b8675dc48c1e7149a1a461e6b1fc0c936ad5feff4f0bc9b3ca8189",
+    "office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+    "background-colleagues.mjs": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6",
+    "hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6"
+  },
+  "photos": {
+    "colleague-lark.jpg": "6a0ced51ca32d7c01663f3471e91524b1c47092da71e8c516dcec389d10459db",
+    "colleague-pip.jpg": "bd5760739143b637cc4f791d847aeb592c7ebc99e0f6f1ba1d674559994a73e9",
+    "colleague-spool.jpg": "2dbc06b73e6514c6faa221225c4de005f0d9331f5cf466f4ca5d2e40d2ac6f31",
+    "boss-position.jpg": "1130385463fd5bc559445e515524fc43f67b13ad14691ce835c481a193d4e2e1"
+  }
+}

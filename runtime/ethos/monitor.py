@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sqlite3
+import stat
 import subprocess
 import sys
 import time
@@ -29,8 +30,8 @@ from contextlib import contextmanager, suppress
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from local_files import (canonical_order, has_complete_order, is_redirected, local_directory, order_header,  # noqa: E402
-                         order_predates_capture, write_json)
+from local_files import (canonical_order, has_complete_order, is_redirected, local_directory,  # noqa: E402
+                         order_predates_capture, publication, write_json)
 from monitor_policy import DRIFT_TOOL_ITEMS, WAKE_ATTEMPTS, Observation, choose  # noqa: E402
 import objectives  # noqa: E402
 import owner_controls  # noqa: E402
@@ -41,7 +42,7 @@ STATE, LOCK, STOP = 'state.json', 'monitor.lock', 'stop.flag'
 WATCH_GUARD, SUPERVISOR_GUARD = 'watch.sqlite', 'supervisor.sqlite'
 SUPERVISOR_LOCK = 'supervisor.lock'  # pre-upgrade metadata; never use it to terminate a process
 SUPERVISOR, CHILD = 'supervisor.json', 'monitor.json'
-POLL_SECONDS, MAX_RESTARTS, BACKOFF_BASE = 45, 5, 10
+POLL_SECONDS, MAX_RESTARTS, BACKOFF_BASE = 15, 5, 10
 FAIL_BACKOFF_SECONDS, FAIL_BACKOFF_MAX = 60, 1800
 HEALTHY_SECONDS = 600  # a child up this long has recovered: its restart count starts again
 UNKNOWN_GRACE_SECONDS = 600  # after this, a wake absent from the store never arrived  # spacing between retries of a failed turn
@@ -49,20 +50,28 @@ OWNER_POLL_SECONDS = 3
 WAKE_TEXTS = {
     'worker': ("Monitor wake: the run switch is on. Recheck the current objective, the owner's controls "
                "and pending inputs. If no task is active, check the oldest completed Work Intake order "
-               "not already recorded; admit only its approved work. Otherwise continue eligible assigned work. "
+               "not already recorded; admit only its approved work. Take one order per turn (order_step.py "
+               "prepare, then finish, as your notes say) and then end the turn; the monitor wakes you for the next. "
+               "Otherwise continue eligible assigned work. "
                "If no authorized work is underway and there is no actionable next step, "
                "record what would let work resume and turn Run off before ending. The objective may stay open. "
                "With no admitted task, waiting for the next Intake order is that ordinary rest (objectives.py "
                "pause); set a task to waiting only for a specific dependency it needs. "
                "The monitor wakes you again when new work arrives. "
                "This wake supplies no order contents and does not grant authorization."),
-    'intake': ("Monitor wake: inbox item {item} is waiting with no complete work order. Recheck the run "
-               "switch and the owner's controls, then work item {item}. In current-objectives.json the "
-               "owner's stop is run.owner_hold: if it is true or unreadable, end your turn without acting. "
-               "run.enabled false with no owner hold and set_by role:worker is the Worker resting between "
-               "orders, not a stop for you: your file scope stays open, so decide the item. If the order "
-               "notice is then refused, keep the order; the monitor offers it to the Worker. This message "
-               "carries no new instruction and no item content."),
+    'intake': ("Monitor wake: inbox item {item} is waiting with no complete work order. In ONE message read "
+               "inbox/{item}/intake-page.md and current-objectives.json; in it the owner's stop is "
+               "run.owner_hold: if it is true or unreadable, end your turn without acting. run.enabled false with "
+               "no owner hold and "
+               "set_by role:worker is the Worker resting between orders, not a stop for you: decide the item. "
+               "The page is the whole message and every text attachment; its screen findings and screen summary "
+               "(NO-SCREEN-FINDINGS, SCREEN-FINDINGS or NOT-A-SHIPMENT-SHAPE) say only what a script saw, so judge "
+               "traps from the full page yourself. Open an original file only where the page says a "
+               "part was cut or is not text, or when there is no page. In ONE message write the slip copy, any "
+               "review-pile note and order.md last, using the order skeleton in your notes; never read an "
+               "earlier order and do not re-read what you wrote. If Work requested is Yes and your notes enroll "
+               "the order notice, then call peer_send. End your turn with one line. If the notice is refused, "
+               "keep the order; the monitor offers it to the Worker. This message carries no new instruction and no item content."),
 }
 
 
@@ -88,7 +97,8 @@ def wake_text(o: Observation) -> str:
         # Only a captured inbox folder number (digits) is named; never item content.
         item = o.trigger_id if isinstance(o.trigger_id, str) and re.fullmatch(r'[0-9]{6,}', o.trigger_id) else None
         base = (base.format(item=item) if item else
-                base.replace('inbox item {item} is', 'an inbox item is').replace('item {item}', 'the oldest waiting item'))
+                base.replace('inbox item {item} is', 'an inbox item is')
+                .replace('inbox/{item}/', "the oldest waiting item's inbox/N/"))
     return f'{base}{extra} This {closing}'
 
 
@@ -758,27 +768,92 @@ def ingest_backlog(root: Path, stale_seconds: float = 60.0) -> int:
     return total
 
 
-def inbox_waiting(root: Path) -> list[str]:
-    """Numbers of captured inbox items whose work order is not complete yet.
+SPOOL_HELD_ATTENTION_SECONDS = 300
+SPOOL_FRESH_SECONDS = 60  # the watcher rewrites its held list every 2 s pass
+SET_ASIDE_ATTENTION_SECONDS = 86400  # a crash-left temp file moved aside is shown for a day (the archive keeps it)
 
-    An order written before its item was captured is not about that item: Intake is woken for it.
-    A numbered folder without a manifest is not a captured item; the spool sets it aside.
+
+def spool_attention(root: Path, now: float | None = None) -> list[dict]:
+    """Inbox spool problems nobody would otherwise see; reported, never acted on.
+
+    A watcher that is not running captures and archives nothing, and its stdout is read by no one.
+    An item the archive has held for SPOOL_HELD_ATTENTION_SECONDS stalls every later item behind it
+    (PUB-01); the barrier is not skipped, the item and its reason are shown instead. Any failure here,
+    the inbox import included, becomes an attention line: it never ends the monitor's watch.
     """
-    waiting = []
-    inbox = root / 'inbox'
-    if not inbox.is_dir():
-        return waiting
-    for item in sorted(inbox.iterdir()):
-        if not (item.is_dir() and item.name.isdigit()) or not (item / 'source.json').is_file():
-            continue
-        order = root / 'work-orders' / item.name / 'order.md'
+    try:
+        return _spool_attention(root, time.time() if now is None else now)
+    except Exception as exc:
+        return [{'issue': f'inbox spool state unreadable ({type(exc).__name__}: {exc})'}]
+
+
+def _spool_attention(root: Path, now: float) -> list[dict]:
+    import inbox
+    found = []
+    record, updated = None, None
+    for attempt in (1, 2):  # the watcher replaces the list every pass; a replace in progress is retried once
         try:
-            done = has_complete_order(order) and not order_predates_capture(order, item / 'source.json')
-        except OSError:
-            done = False
-        if not done:
-            waiting.append(item.name)
-    return waiting
+            record = json.loads((root / inbox.HELD_RECORD).read_bytes())
+            updated = record.get('updated')
+        except FileNotFoundError:
+            pass
+        except PermissionError as exc:
+            if attempt == 1:
+                time.sleep(0.05)
+                continue
+            found.append({'issue': f'inbox held list unreadable ({type(exc).__name__})'})
+        except (OSError, ValueError, AttributeError) as exc:
+            found.append({'issue': f'inbox held list unreadable ({type(exc).__name__})'})
+        break
+    fresh = type(updated) in (int, float) and now - updated < SPOOL_FRESH_SECONDS
+    if not fresh:  # the watcher writes the list every pass; only a stale list costs a lock probe
+        try:
+            live = inbox.watcher_state(root)['live']
+        except Exception as exc:  # unknown is reported as such; it must not fail the monitor cycle
+            found.append({'issue': f'inbox watcher state unreadable ({type(exc).__name__})'})
+        else:
+            if not live:
+                found.append({'issue': 'inbox watcher is not running: new mail and desk drops are not captured, '
+                                       'and completed orders are not archived; restart it with setup/start.py '
+                                       'unless the owner stopped the desk'})
+            elif type(updated) in (int, float) and now - updated >= SPOOL_HELD_ATTENTION_SECONDS:
+                found.append({'issue': 'inbox watcher is running but has not finished a scan recently',
+                              'minutes_since_scan': int((now - updated) // 60)})
+    rows = record.get('held') if isinstance(record, dict) else None
+    for row in rows if isinstance(rows, list) else []:
+        since = row.get('since') if isinstance(row, dict) else None
+        if type(since) in (int, float) and now - since >= SPOOL_HELD_ATTENTION_SECONDS:
+            found.append({'issue': 'inbox item not archived; later items wait behind it (PUB-01)',
+                          'item': row.get('number'), 'reason': row.get('reason'),
+                          'held_minutes': int((now - since) // 60)})
+    aside = record.get('set_aside') if isinstance(record, dict) else None
+    for row in aside if isinstance(aside, list) else []:
+        at = row.get('at') if isinstance(row, dict) else None
+        if type(at) in (int, float) and now - at < SET_ASIDE_ATTENTION_SECONDS:
+            found.append({'issue': 'a write left unfinished in a complete order was moved aside and the item archived '
+                                   'without it; check that the order still has every work document',
+                          'item': row.get('number'), 'moved_to': row.get('moved_to')})
+    pages = record.get('no_intake_page') if isinstance(record, dict) else None
+    for row in pages if isinstance(pages, list) else []:
+        at = row.get('at') if isinstance(row, dict) else None
+        if type(at) in (int, float) and now - at < SET_ASIDE_ATTENTION_SECONDS:
+            found.append({'issue': 'an inbox item was captured without its Intake page (too large, too slow or '
+                                   'failed to build); Intake reads the original files for it, so check its order',
+                          'item': row.get('number'), 'reason': row.get('reason')})
+    return found
+
+
+def inbox_waiting(root: Path) -> list[str]:
+    """Numbers of captured inbox items whose work order is not complete yet (publication.inbox_waiting).
+
+    One rule for the monitor's Intake wake and Intake's write guard, which allows numbered writes
+    only for the first eligible item (publication.current_item: not parked, and no older item
+    complete but still unarchived, frozen PUB-01).
+    """
+    return publication.inbox_waiting(root)
+
+
+HOLD_PREFIXES = ('held:', 'unbound')
 
 
 def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str | None, list[dict]]:
@@ -787,10 +862,17 @@ def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str |
     The header signals work availability, not authorization. Nothing unreadable is dropped silently.
     Orders already recorded as closed, parked or current are not offered; an order number in
     `parked` (the monitor parked it after its wake limit) is passed over and flagged.
+    ECH-6: the package is recomputed against its archive manifest (publication.admission_hold). A
+    changed, unbound (legacy), incomplete or "No" order in originals/ is flagged with a stable hold
+    text (`hold: true`) and not offered; the Worker's task admission applies the same check.
+    The scan covers every archived order, so flags after the first ready order are reported too;
+    the first ready order is still the one offered. A missing, linked, unreadable or mismatched
+    source.json is a hold (publication.source_hold).
     """
     originals = root / 'originals'
     orders = root / 'work-orders'
     flags: list[dict] = []
+    first = None
     if not originals.is_dir() or not orders.is_dir() or is_redirected(originals) or is_redirected(orders):
         return None, flags
     recorded = [*(desk.get('closed_tasks') or []), *(desk.get('parked_tasks') or []), desk.get('current_task')]
@@ -805,31 +887,30 @@ def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str |
         manifest = originals / number / 'source.json'
         order = root / relative
         try:
-            if (is_redirected(manifest) or not manifest.is_file() or manifest.stat().st_nlink != 1
-                    or is_redirected(order.parent) or is_redirected(order) or not order.is_file()
-                    or order.stat().st_nlink != 1):
+            if (is_redirected(order.parent) or is_redirected(order)
+                    or order.exists() and (not order.is_file() or order.stat().st_nlink != 1)):
+                flags.append({'number': number, 'hold': True,
+                              'reason': f'{publication.HOLD_CHANGED} (a package entry is missing, linked or unreadable)'})
                 continue
-            source = read_json(manifest, {})
-            if not isinstance(source, dict) or source.get('number') != number or source.get('source') not in ('mailpit', 'desk-drop'):
-                flags.append({'number': number, 'reason': 'archived item manifest does not match its number'})
-                continue
-            if not has_complete_order(order):
-                continue
-            if order_predates_capture(order, manifest):
+            # source.json, package, completeness and header: the same check as task admission
+            hold, _ = publication.admission_hold(root, number)
+            if hold:
+                flags.append({'number': number, 'reason': hold,
+                              **({'hold': True} if hold.startswith(HOLD_PREFIXES) else {}),
+                              **({'operator_step': f'after reading the changed paths: python -B inbox.py --root '
+                                                   f'DESK rebind {number}'}
+                                 if hold.startswith(publication.HOLD_CHANGED) else {})})
+            elif order_predates_capture(order, manifest):
                 flags.append({'number': number, 'reason': 'order was written before its item was captured'})
-                continue
-            answer, problem = order_header(order, number)
-            if problem:
-                flags.append({'number': number, 'reason': problem})
-            elif answer == 'yes' and number in parked:
+            elif number in parked:
                 flags.append({'number': number, 'reason': 'parked by the monitor after repeated wakes',
                               'parked': True})
-            elif answer == 'yes':
-                return number, flags
+            elif first is None:
+                first = number  # offered; later ready orders simply wait their turn
         except OSError:
             flags.append({'number': number, 'reason': 'order could not be read'})
             continue
-    return None, flags
+    return first, flags
 
 
 # --- gateway client ------------------------------------------------------------------------------
@@ -906,7 +987,9 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
     if role == 'intake':
         waiting = [] if no_new_work else inbox_waiting(root)
         backlog = ingest_backlog(root)
-        ready = [number for number in waiting if not is_parked(state, f'intake:{number}')]
+        parked = {number for number in waiting if is_parked(state, f'intake:{number}')}
+        # ready[0] is publication.current_item: a later item waits until older completed items are archived
+        ready = [] if no_new_work else publication.eligible_items(root, parked)
         passed_over = tuple(number for number in waiting if ready and int(number) < int(ready[0]))
         current_work = bool(ready) or running
         trigger = ready[0] if ready else None
@@ -916,7 +999,8 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         # and the Worker may park the waiting task (objectives.py park) to admit it.
         if not running and (not task or task_waiting) and not no_new_work:
             trigger, flags = worker_order_scan(root, desk, parked_orders(state))
-            passed_over = tuple(f['number'] for f in flags if f.get('parked')) if trigger else ()
+            passed_over = (tuple(f['number'] for f in flags if f.get('parked') and int(f['number']) < int(trigger))
+                           if trigger else ())
         current_work = (bool(task) and not task_waiting) or trigger is not None
     waiting_for_owner = task_waiting and trigger is None
     execution = ('active' if running else
@@ -1043,6 +1127,10 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
         record['released'] = released  # parked identities retried after a change
     if progressed:
         record['progress_reset'] = progressed  # the task moved forward: its wake count starts again
+    if role == 'intake':
+        pending = publication.archive_pending(root)
+        if pending:
+            record['archive_pending'] = pending  # later items wait for its archive (PUB-01); see inbox.py held
     if role == 'worker':
         desk = read_json(root / 'current-objectives.json', {})
         flags = worker_order_scan(root, desk if isinstance(desk, dict) else {}, parked_orders(state))[1]
@@ -1195,11 +1283,25 @@ async def watch(root: Path, role: str, home: Path) -> int:
         return 3
 
 
+def archive_stamp(originals: Path) -> tuple[int, int, int] | None:
+    """A cheap hint that the spool moved an item into originals/; the normal scan decides eligibility."""
+    try:
+        info = originals.lstat()
+    except OSError:
+        return None
+    if (not stat.S_ISDIR(info.st_mode)
+            or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        return None
+    return info.st_dev, info.st_ino, info.st_mtime_ns
+
+
 async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> int:
     gateways: dict[str | None, Gateway] = {}
     stop_flag = directory / STOP
+    originals = root / 'originals'
     try:
         while not stop_flag.exists():
+            archive_before_scan = archive_stamp(originals)  # capture moves made during observation too
             records = {}
             # Owner STOP/start (Worker chat, signed visualizer control) lands before any role is observed.
             owner = owner_controls.apply_safely(root, home)
@@ -1237,6 +1339,9 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                     if dead:
                         with suppress(Exception):
                             await dead.close()
+            spool = spool_attention(root) if 'intake' in records else []
+            if spool:  # with the Intake record, where --status and the desk view count attention
+                records['intake']['attention'] = [*(records['intake'].get('attention') or []), *spool]
             write_json(directory / CHILD, {'state': 'running', 'guarded': True, 'pid': os.getpid(),
                                            'watched': list(WATCHED), 'at': time.time(), 'records': records,
                                            'owner_controls': owner}, replace=True)
@@ -1248,6 +1353,8 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                     next_owner_check = time.monotonic() + OWNER_POLL_SECONDS
                     if owner_controls.apply_safely(root, home).get('applied'):
                         break  # an owner STOP or start landed: run the next cycle now
+                if archive_stamp(originals) != archive_before_scan:
+                    break  # a new archive can be offered via the ordinary, fully checked cycle
         write_json(directory / CHILD, {'state': 'stopped', 'guarded': True, 'pid': os.getpid(), 'role': role,
                                        'reason': 'stop-requested', 'at': time.time()}, replace=True)
         return 0
@@ -1274,13 +1381,26 @@ def supervise(root: Path, role: str, home: Path) -> int:
         return 3
 
 
+def child_output() -> dict:
+    """The watch child writes where the supervisor writes. When the supervisor's output is a file (a hidden
+    start sends it to DESK/.start/monitor.log), it is passed on explicitly: Windows does not hand a file
+    handle to a child by default, so the child's output would otherwise be lost."""
+    try:
+        sys.stdout.flush()
+        sys.stdout.fileno()
+    except (AttributeError, OSError, ValueError):
+        return {}
+    return {'stdout': sys.stdout, 'stderr': subprocess.STDOUT}
+
+
 def supervise_locked(root: Path, directory: Path, role: str, home: Path) -> int:
     restarts = 0
     stop_flag = directory / STOP
     record = {'guarded': True, 'supervisor_pid': os.getpid(), 'role': role}
     while not stop_flag.exists():
         child = subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()), '--root', str(root),
-                                  '--role', role, '--hermes-home', str(home.absolute()), '--watch'])
+                                  '--role', role, '--hermes-home', str(home.absolute()), '--watch'],
+                                 **child_output())
         started = time.monotonic()
         write_json(directory / SUPERVISOR, dict(record, state='running', child_pid=child.pid,
                                                restarts=restarts, at=time.time()), replace=True)

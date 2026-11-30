@@ -1,0 +1,2 @@
+received_utc,item_id,sender_kind,intake_decision,order_id,output_paths,reply_status,reply_receipt,reply_copy_path,original_path
+2026-11-29T17:59:00+00:00,000001,unknown,work,000001,output/receiving-report-PO-P3-JUDGE-SAMPLE-EMAIL.md,sent,<receiving-000001-2be397e8c559e8a5@agentware.test>,output/replies/000001.eml,originals/000001

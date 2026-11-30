@@ -4,7 +4,13 @@ Four selectable robots work at one calibrated desk in Bright studio, Teal study,
 
 ## Current delivery and entry packaging
 
-C21 preserves the qualified Package D runtime and adds independently verified packaging. The [current closeout](work-notes/c21-closeout.md) and [evidence index](evidence/c21/README.md) distinguish engineering qualification, native filing, publication, actual destination checks and remaining acceptance. Use the [distribution guide](../RUNTIME_DISTRIBUTION.md) to export a commit-pinned viewer for either entry. Runtime and animation changes remain canonical; each desk's read-only adapter stays with that entry. A release copy can be served independently and does not depend on the canonical checkout at run time.
+The combined source brings Package I Phase 2 into the H controls branch. It retains the desk run switch, source-backed paper handoff and writing, room-specific sky and rain, hand-supported rest poses, and the Animation lab timeline. Source-backed paper handoff and pen pickup take precedence over optional music motion.
+
+**Upstream isolated engineering release: Package I Phase 2, runtime `b021dd4961e4768822f4d1619549cc0f617c0629`.** [Complete delivery](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-DELIVERY.md) and [qualification](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-QUALIFICATION.md) cover six original lighting/fog looks, authored comedy and solos, Bell/Worker answers, bounded scheduling, repaired floor/work-priority defects and independent actual-motion review. On Windows Splatter, open [the Workshop](http://127.0.0.1:58026/prototype/) or [the Studio](http://127.0.0.1:58026/prototype/test-studio.html). Qualified A–H and I Phase 1 copies, earlier previews and both live desks retain their own releases. AV16 and owner visual/listening/fatigue acceptance remain separate.
+
+The dense neon quartet measured 16.7–16.8 ms p95 frame intervals versus Phase 1's 8.4 ms on this host, with one 33.3 ms interval. Idle and measured landed-writing p95 remained 8.4 ms. The bounded six-minute session cleared theater ownership while whole-viewer heap grew; the delivery report preserves these limits and the first interrupted session.
+
+C21 preserves the qualified Package D runtime and adds independently verified packaging. The [C21 closeout](work-notes/c21-closeout.md) and [evidence index](evidence/c21/README.md) distinguish engineering qualification, native filing, publication, actual destination checks and remaining acceptance. Use the [distribution guide](../RUNTIME_DISTRIBUTION.md) to export a commit-pinned viewer for either entry. Runtime and animation changes remain canonical; each desk's read-only adapter stays with that entry. A release copy can be served independently and does not depend on the canonical checkout at run time.
 
 The actual Hermes Stage4 destination has been independently checked. The later Hermes adapter passed a bounded real source-to-screen check and poll recovery; [coverage, consistent-cut and restart qualification](work-notes/c21-adapter-qualification.md) remain open. The default static observation configuration remains disabled.
 
@@ -49,9 +55,11 @@ The sound families are original, seeded synthesis in `sound.js`, with four varia
 
 ## Automatic soundtrack
 
-Open **Animation lab → Sound & behavior → Choose calm, ramp and high-energy music**. Select your own files for the three collections, save, then reload the Workshop at the same address and in the same browser profile. The normal runtime control is **Music volume**. A deliberate nonzero adjustment also recovers browser autoplay permission.
+Open [music setup](music-setup.html) to choose the Idle, Work ramping up, Working hard and Country folders. The first three folders control workload pace. Country tags songs by their content identity; a song can also belong to a workload folder. Country-only songs rotate in after two ordinary songs at an eligible workload, or immediately if that workload has no playable tracks. Choose eligibility during setup, save, then reload the Workshop at the same address and browser profile. In **Audio**, adjust **Music volume** or press **Next track** once to ask the DJ for a transition. The button becomes available again when the next song starts. **Weather** sets the volume of weather effects separately. A deliberate nonzero Music volume adjustment also recovers browser autoplay permission. Music is stored as local byte-backed blobs and does not depend on the original folder remaining in place. Cowboy hats follow an actually audible Country track, with physical dressing and safe hand ownership.
 
-Music stays in browser storage; the repository contains no chosen owner tracks. Empty collections keep the soundtrack silent. A reliable measured pulse permits a compatible beat-aligned transition; unsuitable timing falls back to a smooth fade. Current workload evidence controls energy and expires with its source heartbeat. Saved exports never drive music. [Setup details and measured limits](work-notes/c18-a2.md).
+When a local Workshop server supplies the PC's shared library, Workshop uses those selections in every browser profile and leaves any saved browser selections available for other Workshops. The private library stays outside the Viewer release. Music volume and browser autoplay permission still belong to the current site and browser profile. Empty collections keep the soundtrack silent.
+
+Package F measures repeated bass attacks in the playing soundtrack to add small head movements during eligible quiet idle and head-down work. Pixel, Sonny and C-3PO move at the neck; Atlas moves its optic within the fixed shell. The working response is smaller. No BPM tags are required. Sustained bass and treble-only passages do not run a nod on a timer. Music volume zero, pause, Stop, hidden pages, reduced motion, manual posing and higher-priority interactions clear the response; stale, unknown and imported source activity never supplies eligibility. Workshop effects and Music volume remain independent. A reliable measured pulse permits a compatible beat-aligned transition; unsuitable timing falls back to a smooth fade. Current workload evidence controls energy and expires with its source heartbeat. Saved exports never drive music. [Setup details and measured limits](work-notes/c18-a2.md).
 
 ## Modules and measurements
 
@@ -173,3 +181,61 @@ Use the Intake, Incoming pipe and Outgoing pipe selectors to choose equipment in
 Actual maintained receipts animate only when a new accepted source occurrence includes qualified original capture evidence. Snapshots, imports and reconnects remain quiet; unavailable route data stays neutral. Delivery presentation is bounded and cannot delay source counters or change Worker/review/destination facts. The default source stays disabled. Reduced motion and Stop remain respected.
 
 [Package E implementation and limits](work-notes/polish-e-closeout.md) · [Actual rendered/motion qualification](evidence/polish-e/qualification/README.md) · [Runtime source contract](RUNTIME_INTERFACE.md#av20--package-e-optional-original-capture-evidence) · [Pinned distribution](../RUNTIME_DISTRIBUTION.md).
+
+## Animation Test Studio (Package F)
+
+Open [test-studio.html](test-studio.html) for the searchable, ten-module rehearsal page.
+It uses this same canonical renderer in explicitly isolated synthetic mode, with 240 direct controls
+and 27 documented coupled/source conditions after Package I Phase 2. Select a case, choose scene settings, then Play or Replay.
+Pause/Resume and 0.5x/1x/2x affect visual playback; sound auditions retain natural timing.
+Stop and Reset clear the synthetic run. Source attachment, sandbox jobs and automatic DJ are disabled.
+Normal viewer settings and discovery history are untouched.
+
+Use **Inspect** to switch between the full scene, Worker, receiving, office and gathering views. Solo inspection preserves the canonical layer geometry. Supported finite events offer timed bookmarks, a three-frame capture batch and silent Repeat. Timed capture plays every intermediate frame before freezing at the target; it does not reconstruct a pose by jumping a timer. Work cycles use ordinary playback and manual pause/capture. The bounded gallery holds 24 frames and downloads full-resolution PNGs, a contact sheet and a JSON record of the selected context, observed phase and prop ownership.
+
+The office scenes now use three original supporting colleagues: tall plated **Lark**, broad wheeled **Spool**, and compact single-iris **Pip**. A Spool service variant keeps the fourth birthday station. The coffee and birthday performances retain their established timing, with visible cups, reachable copier contacts, unobstructed banner grips and physical table handling.
+
+Package G adds `office.country-hat` and `office.smoke-break`, and extends `office.desk-pop` with continuous forward bookmarks through the flash, recoil/casing, impact, falling chips, lowered board, ten-second hold, retraction and full stow. Studio keeps its soundtrack and source disabled; these rehearsals do not change saved owner music or the normal counter. The copier remains in every ordinary room independently of temporary office scenes.
+
+[Package G closeout](work-notes/polish-g-closeout.md),
+[Package G delivery](evidence/polish-g/delivery-final.md),
+[original F inventory](work-notes/polish-f-event-inventory.md),
+[Package F closeout](work-notes/polish-f-closeout.md),
+[final delivery](evidence/polish-f/delivery-final.md), and
+[historical F1/F2 handoff](work-notes/polish-f-handoff.md).
+
+
+## Comprehensive visual inspection (Package H)
+
+Package H extends the existing capture utility and this Studio with Face and expression, Hands and prop contacts, and Effects and hanging board views. Fourteen continuous capture recipes include approval, party hat, popper, blower and fireworks, with celebration and story batches. Choose the headwear view for a raised hat; a face-only crop intentionally has a tighter frame. The gallery remains bounded at 24 frames.
+
+The [animation inventory](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/work-notes/polish-h-animation-inventory.md) covers 234 Studio entries and ten ordinary-viewer companion routes. The [reusable audit guide](qa/animation-audit/README.md) documents per-event, per-character, category and full capture; exact forward landmarks; projected contact crops; occurrence variations; native WebM recording; and decoded motion review. It preserves the previous visual-audit entry point.
+
+[Quality report](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/work-notes/polish-h-closeout.md), [source-backed defect register](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/work-notes/polish-h-defect-register.md), [campaign](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-H/README.md) and [delivery receipt](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/evidence/polish-h/delivery-final.md) distinguish executed coverage, independent visual acceptance, final source and owner gates. Package H retains the existing art, finite runtime ownership and source-backed work semantics.
+
+## Music performance choreography (Package I Phase 1)
+
+In [music setup](music-setup.html), Boy Band and K-Pop are independent entertainment folders beside Country. Idle, Work ramping up and Working hard remain workload collections. Files stay deduplicated in the existing browser-local library. Configure allowed workloads for each genre without treating membership as agent activity.
+
+In the ordinary Workshop, a supported rhythmic section of the actual audible deck can admit a short routine: Boy Band **Side Pocket, Walk-Up, Corner Answer**, or K-Pop **Switchframe, Prism Relay, Compass Turn**. Two, three or four robots use left/right/split entrances, formation changes, finale holds and rhythmic exits. Walker shoes retain planted supports; wheeled robots roll and steer. Atlas and Aureus use wider rear-floor sightlines.
+
+The Worker alternates individual shoulder lifts and coupled elbow motion, visibly at rest and subtly during writing. Original hand/pen/paper matrices stay registered. Nexus settles into a bent-arm rest; local writing groove starts after nib landing. Intake, active or unproven Director/Continuity state, competing ownership, mute/suspension, lost rhythm, changed deck/source/room/cast, reduced/hidden presentation, Stop/Reset and disposal take priority over the new performance.
+
+Studio's **Music performance** category supplies 15 synthetic 120 BPM rehearsals for scores, formations, entrances, Worker idle/working and interruption. **Dancers and floor** spans the wide quartet; solo/capture preserve its geometry. Working capture labels describe the passage; use the normal-speed 17,000 ms contact bookmark to inspect the nib and sheet. Studio does not open owner music or a live source.
+
+Core owners are `music-performance.mjs`, `performance-beat-grid.mjs` and `worker-groove.mjs`, integrated through the existing DJ, rigs, application loop and Studio. [Research](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/RESEARCH.md), [delivery](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/DELIVERY.md), [independent qualification](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/evidence/polish-i/qualification/README.md) and [Phase 2 handoff](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE1-HANDOFF.md). This historical Phase 1 boundary is extended by the completed Phase 2 below.
+
+
+## Theatrical performances and comedy (Package I Phase 2)
+
+The six original routines now combine with six authored looks or the bare office: Boy Band **Amber arc, Rose fan, Velvet mist** and K-Pop **Prism cross, Relay blades, Neon tide**. Visible ceiling fixtures anchor sweeps and intersections; shallow pools and low translucent fog follow the calibrated foreground surface. Existing office illumination and actual desk/Worker depth remain. Most scheduled shows stay unlit.
+
+Authored stories include a late arrival, wrong count with recognition and recovery, a true solo, Bell investigating or interrupting, a rare Bell join and an occasional Worker answer. Lark, Pip, Spool and service Spool retain distinct acting. Together/cascade entrances and exits supplement left/right/split travel and line/chevron/stagger formations. Solo and focal comedy use the open right aisle; incidental group actors can pass behind physical equipment.
+
+`performance-variations.mjs` supplies seeded weighted choices, compatibility, rarity, admitted-performance gaps and elapsed cooldowns. `performance-effects.mjs` renders finite ceiling fixtures, beams, pools and wisps inside the existing performance owner. Actual audible media position and measured rhythm remain the timing source. There is no second music clock, perpetual render loop or work-state owner.
+
+Accepted current work changes and single event cues cancel the stage; unchanged heartbeats do not restart it. Local writing cues wait for nib landing and preserve the hand/pen/page solution. Stop, Reset, mute, reduced/hidden presentation, context/source changes and disposal clear owned performance nodes without replay.
+
+Studio adds 18 public recipes. **Ceiling lights and full stage** exposes fixtures and depth; the existing dancer/contact views retain their purpose. Full source-bound review, all 16 Worker/room contexts, real writing, natural recurrence, 11 lifecycle gates and matched performance measurements are documented.
+
+[Theater research](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-EFFECTS-RESEARCH.md) · [score and scheduling design](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-PERFORMANCE-DESIGN.md) · [independent lighting/fog review](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/evidence/polish-i-phase2/comedy-author/independent-effects-review.md) · [independent solo/writing review](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/evidence/polish-i-phase2/worker-review/FINAL-MOTION-REVIEW.md) · [independent cascade review](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/evidence/polish-i-phase2/qualification/root-cascade-review.md) · [source-priority evidence method](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/evidence/polish-i-phase2/source-priority-method.md) · [final delivery](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-DELIVERY.md).

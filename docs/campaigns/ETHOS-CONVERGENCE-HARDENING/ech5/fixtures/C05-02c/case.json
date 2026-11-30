@@ -1,0 +1,18 @@
+{
+  "case_id": "C05-02c",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Report bytes vary with the native order number; templates are pinned, filled reports are recorded per attempt.",
+  "steps": [
+    "C05-01 desk up to a registered order (no report yet)",
+    "control first: the clean C05-01 report at output/receiving-report-<PO>.md verifies",
+    "run 1 (named alternate, where a template exists): place the alternate file in the order folder as Intake would, write the template report with {ORDER} filled to output/ech5-bad-report.md, run --verify-report on it",
+    "run 2 (approved names, edited table): the same with that template"
+  ],
+  "summary": "Reject a report shaped around the wrong slip count shape (11, 12, 10); correct identifiers retained."
+}

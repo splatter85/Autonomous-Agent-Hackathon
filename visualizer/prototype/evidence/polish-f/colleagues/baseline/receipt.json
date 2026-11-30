@@ -1,0 +1,1288 @@
+{
+  "host": "splatter",
+  "browser": "147.0.7727.15",
+  "source": "http://127.0.0.1:58021/",
+  "method": "Production composition at 1536 x 865. Every frame callback runs sequentially at up to 16 ms increments. Crops keep native pixel size. Muted browser.",
+  "served": {
+    "/prototype/index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a",
+    "/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "/prototype/app.js": "48374e451a22c6eb2fb64060ebcf33377a845fd092037d2199a9abc8bc496203",
+    "/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+    "/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "/prototype/polish.mjs": "7825004e7936a9b7066b0044d7e6b26613ed63f2951830fb2ebab0310b34aee7",
+    "/prototype/pixel-head.js": "5fc75c454c3f5f588bf1ecdcc9d211216ec62deda99255a5ccda253d50655f10",
+    "/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "/prototype/sound.js": "7f1acf300c9b5c338a06c24cbede43b3a6ba81391e3611921e3c396093f6a42c",
+    "/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "/prototype/automatic-dj.mjs": "27506f978d80404b27af6620e00913b4ccc13b1da43a89a5a1f0780396d786a4",
+    "/prototype/living-workshop.mjs": "87be103424412e00f267c235930d40560d3230ba61d8bccad46e4bdc9b69f5cd",
+    "/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "/prototype/test-studio-runtime.mjs": "f1f60518681cf5a6a3f8ffa05f605e47292103ce867412bd6a8221dbe54ea5d3",
+    "/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+    "/prototype/test-studio-catalog.mjs": "f534d783bff65403821d5d9f6776a7602ae0cc1124cfdfe01ef1f6200bf62c72"
+  },
+  "errors": [],
+  "rows": [
+    {
+      "room": "bright",
+      "case": "passer-walking",
+      "full": {
+        "name": "bright-passer-walking.jpg",
+        "bytes": 265947,
+        "sha256": "72da174aaf3eb979de52a00dab998e42933f8b1b5765e01782b78c307cbdb531"
+      },
+      "strip": {
+        "name": "bright-passer-walking-sequence.jpg",
+        "bytes": 51450,
+        "sha256": "5431001c6aa6b0f9302029679df35eed2e374a25775abc1c02bfaa8186d15cd7"
+      },
+      "frames": [
+        {
+          "phase": "approach",
+          "time": 1700,
+          "rect": {
+            "x": 311,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 421.3915100097656,
+              "y": 548.0531616210938
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "foot contact",
+          "time": 1830,
+          "rect": {
+            "x": 333,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 443.48779296875,
+              "y": 549.0888061523438
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "greeting",
+          "time": 3360,
+          "rect": {
+            "x": 405,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 515,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "reply",
+          "time": 4120,
+          "rect": {
+            "x": 405,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 515,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "depart",
+          "time": 6450,
+          "rect": {
+            "x": 887,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 996.8177490234375,
+              "y": 548.2277221679688
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        }
+      ],
+      "clearedAtMs": 7900
+    },
+    {
+      "room": "bright",
+      "case": "passer-rolling",
+      "full": {
+        "name": "bright-passer-rolling.jpg",
+        "bytes": 265864,
+        "sha256": "da20665bc95b9bcead22011153c3939ab2bb9d67b658d4594dec5b3d06c98886"
+      },
+      "strip": {
+        "name": "bright-passer-rolling-sequence.jpg",
+        "bytes": 50794,
+        "sha256": "8ebc860d2d87a08f861275c3ee56ade523d1cec5d507ecd95fb8ef2f6cf00b79"
+      },
+      "frames": [
+        {
+          "phase": "approach",
+          "time": 1700,
+          "rect": {
+            "x": 311,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 421.3915100097656,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "roll",
+          "time": 1830,
+          "rect": {
+            "x": 333,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 443.48779296875,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "greeting",
+          "time": 3360,
+          "rect": {
+            "x": 405,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 515,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "reply",
+          "time": 4120,
+          "rect": {
+            "x": 405,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 515,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "depart",
+          "time": 6450,
+          "rect": {
+            "x": 887,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 996.8177490234375,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        }
+      ],
+      "clearedAtMs": 7900
+    },
+    {
+      "room": "bright",
+      "case": "coffee",
+      "full": {
+        "name": "bright-coffee.jpg",
+        "bytes": 266652,
+        "sha256": "0bf0406710965deeb64801367d2ceb8dcac2310939d584209860707bbecc2e56"
+      },
+      "strip": {
+        "name": "bright-coffee-sequence.jpg",
+        "bytes": 86635,
+        "sha256": "29b57af0c903efa3494de853b36c8ad83d8e6d4e22f640b102f727d3d63aa1c6"
+      },
+      "frames": [
+        {
+          "phase": "entry",
+          "time": 1900,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 360.74945068359375,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 654.2505493164062,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "copier contact",
+          "time": 5300,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 430,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 585,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "first sip",
+          "time": 7650,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 430,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 585,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "lower",
+          "time": 9940,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 430,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 585,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "second sip",
+          "time": 12500,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 430,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 585,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "depart",
+          "time": 21200,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 347.8674011230469,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 667.132568359375,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        }
+      ],
+      "clearedAtMs": 23500
+    },
+    {
+      "room": "bright",
+      "case": "birthday",
+      "full": {
+        "name": "bright-birthday.jpg",
+        "bytes": 269871,
+        "sha256": "4db24616e3e8133413ce7e5d7ea7abc4359b3e86c6de3ed1d03d9c8121f7ff7a"
+      },
+      "strip": {
+        "name": "bright-birthday-sequence.jpg",
+        "bytes": 298405,
+        "sha256": "34718e96bb629d26d007b6651c0571e4630c6da5fc41f0ae41500b74672b5d85"
+      },
+      "frames": [
+        {
+          "phase": "bring table",
+          "time": 5050,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 460.6153564453125,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 559.2990112304688,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 1027.44970703125,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1178.1053466796875,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "raise banner",
+          "time": 10100,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 470,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 590,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 965,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1080,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "gather",
+          "time": 17300,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 470,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 590,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 965,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1080,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "lower banner",
+          "time": 32400,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 470,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 590,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 965,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1080,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "wheel out",
+          "time": 38100,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 446.0478210449219,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 537.445068359375,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 1051.89501953125,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1199.7755126953125,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        }
+      ],
+      "clearedAtMs": 42500
+    },
+    {
+      "room": "study",
+      "case": "passer-walking",
+      "full": {
+        "name": "study-passer-walking.jpg",
+        "bytes": 307427,
+        "sha256": "7b4211caa11eb6be8bd8d8783a6a391bf3e33183733ed2de40f48a1b5e9bd968"
+      },
+      "strip": {
+        "name": "study-passer-walking-sequence.jpg",
+        "bytes": 63894,
+        "sha256": "d8e9ac16d5612367997b4c35cc4b1860bf15b8d9ae283aa558b80afb99478930"
+      },
+      "frames": [
+        {
+          "phase": "approach",
+          "time": 1700,
+          "rect": {
+            "x": 311,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 421.3915100097656,
+              "y": 548.0531616210938
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "foot contact",
+          "time": 1830,
+          "rect": {
+            "x": 333,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 443.48779296875,
+              "y": 549.0888061523438
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "greeting",
+          "time": 3360,
+          "rect": {
+            "x": 405,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 515,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "reply",
+          "time": 4120,
+          "rect": {
+            "x": 405,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 515,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "depart",
+          "time": 6450,
+          "rect": {
+            "x": 887,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 996.8177490234375,
+              "y": 548.2277221679688
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        }
+      ],
+      "clearedAtMs": 7900
+    },
+    {
+      "room": "study",
+      "case": "passer-rolling",
+      "full": {
+        "name": "study-passer-rolling.jpg",
+        "bytes": 307321,
+        "sha256": "e3830fe9b59c529ecbe3939f9318bfc950a472e62e8607ad2e50075e0ea4f244"
+      },
+      "strip": {
+        "name": "study-passer-rolling-sequence.jpg",
+        "bytes": 63233,
+        "sha256": "6f2996c08527754554e4a1f5a68a93d23253287ec3f8f6510ac42a5a3b2054e5"
+      },
+      "frames": [
+        {
+          "phase": "approach",
+          "time": 1700,
+          "rect": {
+            "x": 311,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 421.3915100097656,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "roll",
+          "time": 1830,
+          "rect": {
+            "x": 333,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 443.48779296875,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "greeting",
+          "time": 3360,
+          "rect": {
+            "x": 405,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 515,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "reply",
+          "time": 4120,
+          "rect": {
+            "x": 405,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 515,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "depart",
+          "time": 6450,
+          "rect": {
+            "x": 887,
+            "y": 382,
+            "width": 220,
+            "height": 174
+          },
+          "extras": [
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 996.8177490234375,
+              "y": 550
+            }
+          ],
+          "background": "passer",
+          "source": "synthetic-only"
+        }
+      ],
+      "clearedAtMs": 7900
+    },
+    {
+      "room": "study",
+      "case": "coffee",
+      "full": {
+        "name": "study-coffee.jpg",
+        "bytes": 307180,
+        "sha256": "06a4db1a5f2948a2e4bfc1b43c96e822cf8877880c6f9d3ed98784cc50b6c81e"
+      },
+      "strip": {
+        "name": "study-coffee-sequence.jpg",
+        "bytes": 103680,
+        "sha256": "b59efabc4761cd27635ddfb4416152ad1f28ce84732c72e32ac06f41cd607fcf"
+      },
+      "frames": [
+        {
+          "phase": "entry",
+          "time": 1900,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 360.74945068359375,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 654.2505493164062,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "copier contact",
+          "time": 5300,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 430,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 585,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "first sip",
+          "time": 7650,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 430,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 585,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "lower",
+          "time": 9940,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 430,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 585,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "second sip",
+          "time": 12500,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 430,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 585,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "depart",
+          "time": 21200,
+          "rect": {
+            "x": 360,
+            "y": 389,
+            "width": 320,
+            "height": 165
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 347.8674011230469,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 667.132568359375,
+              "y": 548
+            }
+          ],
+          "background": "coffee",
+          "source": "synthetic-only"
+        }
+      ],
+      "clearedAtMs": 23500
+    },
+    {
+      "room": "study",
+      "case": "birthday",
+      "full": {
+        "name": "study-birthday.jpg",
+        "bytes": 307577,
+        "sha256": "10e34a40ff85f45c373d9b82d5d53280340bd24f4f0e22950c4e128b161e927e"
+      },
+      "strip": {
+        "name": "study-birthday-sequence.jpg",
+        "bytes": 367885,
+        "sha256": "a974c69ff3be1a1899fccb73d77d06762eee0fa2c04b9ded22b8ba58e479ba5f"
+      },
+      "frames": [
+        {
+          "phase": "bring table",
+          "time": 5050,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 460.6153564453125,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 559.2990112304688,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 1027.44970703125,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1178.1053466796875,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "raise banner",
+          "time": 10100,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 470,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 590,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 965,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1080,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "gather",
+          "time": 17300,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 470,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 590,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 965,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1080,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "lower banner",
+          "time": 32400,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 470,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 590,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 965,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1080,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        },
+        {
+          "phase": "wheel out",
+          "time": 38100,
+          "rect": {
+            "x": 410,
+            "y": 246,
+            "width": 720,
+            "height": 311
+          },
+          "extras": [
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 446.0478210449219,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 537.445068359375,
+              "y": 548
+            },
+            {
+              "locomotion": "walking",
+              "design": null,
+              "x": 1051.89501953125,
+              "y": 548
+            },
+            {
+              "locomotion": "rolling",
+              "design": null,
+              "x": 1199.7755126953125,
+              "y": 548
+            }
+          ],
+          "background": "birthday",
+          "source": "synthetic-only"
+        }
+      ],
+      "clearedAtMs": 42500
+    }
+  ]
+}

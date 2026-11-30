@@ -92,10 +92,41 @@ function utcMillis(value) {
   return time;
 }
 
+function workTime(value) {
+  if (value === null) return null;
+  if (typeof value !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|\+00:00)$/.test(value) ||
+      !Number.isFinite(Date.parse(value)) || new Date(value).toISOString().slice(0, 19) !== value.slice(0, 19)) {
+    throw new TypeError('Invalid work record UTC timestamp');
+  }
+  return value;
+}
+
+function decodeWorkRecords(records, source) {
+  if (source.provenance !== 'producer' || source.version !== 2 || !Array.isArray(records) || records.length > 128) {
+    throw new TypeError('Invalid work records');
+  }
+  const seen = new Set();
+  return records.map(record => {
+    exactFields(record, ['item', 'receivedAt', 'complete', 'completedAt', 'input', 'output'], 'work record');
+    const {item, complete, input, output} = record;
+    if (typeof item !== 'string' || !/^[0-9]{1,128}$/.test(item) || seen.has(item) ||
+        ![complete, input, output].every(value => typeof value === 'boolean') ||
+        (!complete && (record.completedAt !== null || output))) {
+      throw new TypeError('Invalid work record identity or artifact availability');
+    }
+    seen.add(item);
+    return {item, receivedAt: workTime(record.receivedAt), complete,
+      completedAt: workTime(record.completedAt), input, output};
+  });
+}
+
 function decodePublication(text, source, now) {
   const publication = JSON.parse(text);
-  exactFields(publication, ['profile', 'provenance', 'producer', 'generatedAt', 'expiresAt',
-    'recheckpoint', 'version', 'scope', 'packets'], 'observation publication');
+  const fields = ['profile', 'provenance', 'producer', 'generatedAt', 'expiresAt',
+    'recheckpoint', 'version', 'scope', 'packets'];
+  if (publication && Object.hasOwn(publication, 'workRecords')) fields.push('workRecords');
+  exactFields(publication, fields, 'observation publication');
   exactFields(publication.scope, scopeKeys, 'publication scope');
   if (publication.profile !== sourceProfile || publication.provenance !== source.provenance ||
       publication.producer !== source.producer || publication.version !== source.version ||
@@ -113,7 +144,8 @@ function decodePublication(text, source, now) {
       (publication.recheckpoint && publication.packets[0]?.kind !== 'snapshot')) {
     throw new TypeError('Observation publication requires an evidence batch');
   }
-  return {...publication, generated, expires};
+  const workRecords = fields.includes('workRecords') ? decodeWorkRecords(publication.workRecords, source) : null;
+  return {...publication, generated, expires, workRecords};
 }
 
 export function createObservationFeed(settings, {
@@ -128,6 +160,7 @@ export function createObservationFeed(settings, {
   let observation = createObservationState(source.scope, source.version);
   let accepted = null;
   let status = 'unavailable';
+  let workRecordsCurrent = false;
   let running = false;
   let generation = 0;
   let pending = null;
@@ -135,22 +168,27 @@ export function createObservationFeed(settings, {
   let expiryTimer = null;
 
   function getState() {
-    return {view: accepted && observationView(observation), provenance: source.provenance, status,
+    const view = accepted && observationView(observation);
+    if (accepted?.workRecords) {
+      view.workRecords = accepted.workRecords.map(record => ({...record}));
+      view.workRecordsQuality = workRecordsCurrent ? 'current' : 'stale';
+    }
+    return {view, provenance: source.provenance, status,
       generatedAt: accepted?.generatedAt ?? null, expiresAt: accepted?.expiresAt ?? null};
   }
 
-  function publish(next, cue = null) {
+  function publish(next, cue = null, cues = [], continuedFrom = null) {
     status = next;
     // Occurrences are a one-update notification, never returned by a settled read.
-    onUpdate({...getState(), cue});
+    onUpdate({...getState(), cue, cues, continuedFrom});
   }
 
   function markStale() {
     observation = applyObservation(observation, {kind: 'disconnect'});
-    if (status !== 'stale' || !accepted) {
-      const next = accepted ? 'stale' : 'unavailable';
-      if (status !== next) publish(next);
-    }
+    const next = accepted ? 'stale' : 'unavailable';
+    const hadCurrentWorkRecords = workRecordsCurrent;
+    workRecordsCurrent = false;
+    if (status !== next || hadCurrentWorkRecords) publish(next);
   }
 
   function scheduleExpiry(id) {
@@ -184,11 +222,29 @@ export function createObservationFeed(settings, {
       if (!accepted && data.packets[0]?.kind !== 'snapshot') {
         throw new TypeError('Observation publication requires a baseline snapshot');
       }
-      let next = observation;
-      if (data.recheckpoint && data.packets[0].seq > (observation.cursor ?? -1)) {
-        next = recheckpointObservation(observation, data.packets[0]);
+      let packets = data.packets;
+      // A retained producer tail can begin before our deliberately compacted
+      // checkpoint. Skip that prefix only with the same boundary snapshot;
+      // the reducer still validates it against the retained facts.
+      if (data.recheckpoint && packets[0].seq < observation.replayFloor) {
+        const boundary = packets.findIndex(packet =>
+          packet.kind === 'snapshot' && packet.seq === observation.replayFloor);
+        if (boundary < 0) throw new RangeError('Retained publication omits the reader checkpoint');
+        packets = packets.slice(boundary);
       }
-      next = applyObservationBatch(next, data.packets);
+      let next = observation;
+      let collectCues = !!accepted && status === 'current' && observation.synchronized;
+      if (data.recheckpoint && packets[0].seq > (observation.cursor ?? -1)) {
+        next = recheckpointObservation(observation, packets[0]);
+        collectCues = false; // A covering jump is catch-up, not a current arrival.
+      }
+      next = applyObservationBatch(next, packets, {collectCues});
+      const cues = collectCues ? next.cues : [];
+      const continuedFrom = next.continuedFrom;
+      const lastPacket = packets.at(-1);
+      if (data.recheckpoint && lastPacket.kind === 'snapshot' && lastPacket.seq === next.cursor) {
+        next = recheckpointObservation(next, lastPacket, {allowCurrent: true});
+      }
       const watermark = data.packets.reduce((last, packet) =>
         packet.kind === 'disconnect' ? last : Math.max(last, packet.seq), -1);
       if (next.cursor === null || watermark < observation.floor) {
@@ -196,11 +252,13 @@ export function createObservationFeed(settings, {
       }
       observation = next;
       accepted = {text, generated: data.generated, expires: data.expires,
-        generatedAt: data.generatedAt, expiresAt: data.expiresAt};
+        generatedAt: data.generatedAt, expiresAt: data.expiresAt, workRecords: data.workRecords};
+      workRecordsCurrent = next.synchronized && data.workRecords !== null;
       scheduleExpiry(id);
       const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&
         !Object.values(next.quality).includes('current') ? 'stale' : 'current';
-      publish(nextStatus, nextStatus === 'current' ? next.cue : null);
+      publish(nextStatus, nextStatus === 'current' ? (cues[0] ?? next.cue) : null,
+        nextStatus === 'current' ? cues : [], nextStatus === 'current' ? continuedFrom : null);
     } catch {
       if (running && generation === id) markStale();
     } finally {
@@ -232,6 +290,7 @@ export function createObservationFeed(settings, {
       pending.controller.abort();
     }
     observation = applyObservation(observation, {kind: 'disconnect'});
+    workRecordsCurrent = false;
     status = accepted ? 'stale' : 'unavailable';
   }
 

@@ -1,0 +1,9 @@
+{
+  "case_id": "SHIFT-01",
+  "evidence_bundle": [],
+  "evidence_class": [
+    "none"
+  ],
+  "steps": [],
+  "summary": "Weekly shifts: unsupported on Hermes."
+}

@@ -1,5 +1,5 @@
 // Original fixed-camera artwork for the receiving desk. Dimensions are in plate pixels.
-import {SCENE_ANCHORS} from './scene.js';
+import {SCENE_ANCHORS,INTAKE_TRAY} from './scene.js';
 
 const point = (x, y) => Object.freeze({x, y});
 export const RECEIVING_GEOMETRY = Object.freeze({
@@ -25,6 +25,13 @@ export const MACHINE_CHOICES = catalog([
 export const PIPE_CHOICES = catalog([
   ['legacy','Original pipe'], ['classic','Classic pneumatic'],
   ['industrial','Industrial conduit'], ['transit','Futuristic transit']
+]);
+export const DEFAULT_RECEIVING_STYLE_PRESET = 'retro';
+export const RECEIVING_STYLE_PRESETS = Object.freeze([
+  Object.freeze({id:'legacy',label:'Original',machine:'legacy',inbound:'legacy',outlet:'legacy'}),
+  Object.freeze({id:'retro',label:'Retro Mechanical',machine:'retro',inbound:'classic',outlet:'classic'}),
+  Object.freeze({id:'industrial',label:'Industrial',machine:'industrial',inbound:'industrial',outlet:'industrial'}),
+  Object.freeze({id:'smart',label:'Futuristic',machine:'smart',inbound:'transit',outlet:'transit'})
 ]);
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -62,7 +69,7 @@ function gradients(defs,prefix) {
   return colors;
 }
 // Preserve the registered tray, its internal working surface and both support lips.
-const outputTray = 'M270 541 L423 523 L426 545 L494 579 Q501 583 500 599 L343 633 L327 632 L269 588Z';
+const outputTray = INTAKE_TRAY.outlinePath;
 function machineMask(defs, prefix) {
   const mask = add(defs,'mask',{id:prefix+'-tray-keep',maskUnits:'userSpaceOnUse',x:0,y:390,width:520,height:270});
   rect(mask,0,390,520,270,0,'white');
@@ -78,7 +85,7 @@ function feederClipPath(defs,prefix) {
   return 'url(#'+prefix+'-feed-plane)';
 }
 function label(parent,x,y,text,fill,size=13) {
-  return add(parent,'text',{x,y,fill,'font-family':'Arial, sans-serif','font-size':size,'font-weight':700,'letter-spacing':1.4},text);
+  return add(parent,'text',{x,y,fill,transform:'translate('+x+' '+y+') skewY(-6) translate('+(-x)+' '+(-y)+')','font-family':'Arial, sans-serif','font-size':size,'font-weight':700,'letter-spacing':1.4},text);
 }
 function retroMachine(body,c) {
   // Moulded sides, a cream crown and a deep green removable front fascia.
@@ -278,28 +285,18 @@ function outletSupport(back,style,c) {
 function trayTrim(front,style,c) {
   if(style==='legacy'||style==='retro')return;
   const color=style==='smart'?c.graphite:c.deepSteel;
-  path(front,'M271 565 L335 603 L340 611 L490 580 L498 583 L499 597 L343 632 L328 630 L270 587Z',color,{stroke:'#566465','stroke-width':1});
+  path(front,INTAKE_TRAY.lipPath,color,{stroke:'#566465','stroke-width':1});
   line(front,'M273 568 L336 608 L341 612 L493 583',style==='smart'?'#a9e4db':'#bdc7bf',2.4);
   line(front,'M344 626 L494 594',style==='smart'?'#759b9d':'#899d9e',1.4);
   if(style==='industrial')for(const [x,y] of [[337,621],[491,589]])screw(front,x,y);
 }
-function drawPipe(front,defs,prefix,side,style,c) {
+function drawPipe(front,side,style,c) {
   const g = group(front,{'data-pipe-shell':side,'data-pipe-style':style});
   if(style==='legacy') return [];
   const p = PIPE[side];
   if(style==='classic') {
-    const maskID = prefix+'-window-'+side;
-    const mask = add(defs,'mask',{id:maskID,maskUnits:'userSpaceOnUse',x:0,y:-80,width:1536,height:600});
-    rect(mask,0,-80,1536,600,0,'white');
-    const windows = side==='inbound'
-      ? ['M100 -55 V127','M102 204 Q113 265 159 300 Q191 324 223 341','M251 371 Q267 394 272 415']
-      : ['M1434 -55 V127','M1428 204 Q1409 265 1348 303','M1326 315 Q1260 349 1211 374'];
-    windows.forEach(d=>line(mask,d,'black',70,{'stroke-linecap':'round'}));
-    const metal = group(g,{mask:'url(#'+maskID+')'});
-    path(metal,p.shell,c.brass,{stroke:'#75573e','stroke-width':2.6});
-    line(metal,p.ledge,'#ead29f',4);
-    line(metal,p.rail,'#765b43',4.6);
-    for(const d of windows)line(g,d,'#b1eadc',70,{opacity:.075,'stroke-linecap':'round'});
+    // The plate already contains polished transparent tubes. Preserve their
+    // silhouette and glass; the classic identity comes from its fittings.
     const [x,y] = side==='inbound'?[171,164]:[1501,164];
     const valve=group(g,{transform:'translate('+x+' '+y+')'});
     rect(valve,-7,-2,15,5,1,c.brass);
@@ -373,12 +370,16 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
   const support=makeLayer('outlet-support',machineIndicators);
   const pipeFront=makeLayer('pipe-faces',arms);
   const trayFront=makeLayer('tray-lip',arms);
+  const pendingLabel=tree.querySelector('[data-indicator="pending-label"]');
+  const pendingLabelParent=pendingLabel?.parentNode??null;
+  const pendingLabelNext=pendingLabel?.nextSibling??null;
+  const pendingLabelLayer=pendingLabel?makeLayer('pending-label',arms):null;
+  if(pendingLabel)pendingLabelLayer.append(pendingLabel);
   const paperLayer=makeLayer('paper',arms);
   const feederFront=makeLayer('roller-lip',arms);
-  const mounts={}, styleDefs={}, shutters={};
+  const mounts={}, shutters={};
   for(const side of ['inbound','outlet']){
     mounts[side]=group(pipeFront);
-    styleDefs[side]=add(defs,'defs');
   }
   let styles={}, activity={}, received=null, parts, disposed=false;
   function paintCount(){
@@ -422,9 +423,9 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
       parts=drawMachine(body,feederFront,next.machine,colors,keepTray);
     }
     for(const side of ['inbound','outlet'])if(styles[side]!==next[side]){
-      mounts[side].replaceChildren();styleDefs[side].replaceChildren();
+      mounts[side].replaceChildren();
       if(side==='outlet'){support.replaceChildren();outletSupport(support,next[side],colors);}
-      shutters[side]=drawPipe(mounts[side],styleDefs[side],idPrefix,side,next[side],colors);
+      shutters[side]=drawPipe(mounts[side],side,next[side],colors);
     }
     styles=next;
     if(machineChanged)paintCount();
@@ -439,6 +440,11 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
     dispose(){
       if(disposed)return;
       disposed=true;
+      if(pendingLabel&&pendingLabelParent){
+        if(pendingLabelNext?.parentNode===pendingLabelParent)pendingLabelParent.insertBefore(pendingLabel,pendingLabelNext);
+        else pendingLabelParent.append(pendingLabel);
+      }
+      if(pendingLabelLayer)pendingLabelLayer.remove();
       for(const node of [body,support,pipeFront,trayFront,paperLayer,feederFront,defs])node.remove();
     }
   };

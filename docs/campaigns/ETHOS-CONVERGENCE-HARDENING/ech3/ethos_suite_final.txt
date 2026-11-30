@@ -1,0 +1,51 @@
+..........................C:\Program Files\Python314\Lib\unittest\case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='cp1252'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\Python314\Lib\unittest\case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='cp1252'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Program Files\Python314\Lib\unittest\case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='cp1252'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\Python314\Lib\unittest\case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='cp1252'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..............................................................................................................................................................................................................................usage: monitor.py [-h] --root ROOT [--role {worker,intake}]
+                  [--hermes-home HERMES_HOME] (--once | --watch |
+                  --supervise | --status | --stop) [--dry-run]
+monitor.py: error: --dry-run requires --once
+.....................ethos-role-scope: CONFIGURATION ERROR: roles with no guarded session: director, continuity
+..................................................
+----------------------------------------------------------------------
+Ran 320 tests in 74.248s
+
+OK
+{
+ "state": "never-started",
+ "running": false,
+ "run_timer": {
+  "state": "none"
+ },
+ "supervisor": {},
+ "child": {},
+ "supervisor_lock_live": false,
+ "monitor_lock_live": false,
+ "stop_flag": false,
+ "records": {},
+ "attention": []
+}
+{
+ "state": "never-started",
+ "running": false,
+ "run_timer": {
+  "state": "none"
+ },
+ "supervisor": {},
+ "child": {},
+ "supervisor_lock_live": false,
+ "monitor_lock_live": false,
+ "stop_flag": false,
+ "records": {},
+ "attention": []
+}
+{"stopped": false, "stop_flag": true, "supervisor_lock_live": true, "monitor_lock_live": true}

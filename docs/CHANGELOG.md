@@ -9,9 +9,32 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
-  "id": "work-09e7ba852fdb273664de",
-  "title": "Receiving & Delivery Expansion (Package E)",
-  "summary": "AV20 E1-E6 implemented, independently qualified on Windows Splatter and integrated to GitHub main at 1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46. Frozen runtime a85f798; 252 tests, 27 equipment combinations, 12 courier routines, four native films, 7940 native intervals and 79-file export/refresh passed. Entry copies staged, no live deployment.",
+  "id": "work-881e455dc2f07152bf46",
+  "title": "Repair test desk responsiveness and live Viewer arrivals",
+  "summary": "Locally integrated test-desk repairs on current Workshop design 8bfd518; tested runtime 30b4707. One real managed SMTP job, 000132, arrived once, animated in 2.452 seconds, closed with report/reply evidence, and left zero actionable backlog. No campaign stage changed.",
+  "status": "completed",
+  "date": "2026-11-30",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "test-desk-responsiveness-20261130",
+    "why": "Reduce poll latency, restore source-backed live arrival cues and tray alignment, preserve current design, and keep managed feeding responsive without weakening STOP or Intake guards.",
+    "checks": [
+      "337 integrated Python tests PASS; 51 follow-up controls/feed tests PASS independently; 52 launcher tests PASS; 419 Node tests PASS; independent review APPROVED; both arrival routes in headed fixtures PASS; one real SMTP item 000132 source-to-screen and closed task/report/reply VERIFIED; actual observer teardown incomplete after successful item outcome."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-99a8af1233ff6b5d7a6f",
+  "title": "ECH-6 — Cross-pollinate native capabilities",
+  "summary": "Hermes closeout 8313238 (RAM closeout-355c4ebbbf4c2c1f1a43, raw SHA-256 2afc03d4ee71d5dceee8e1bff526f9007d43b2de4f59d3ef1537404ff03d04d4), runtime 4822b61; Codex local runtime 69de378, closeout 752146a (closeout-b9cb6a92d30277f3d0bf, SHA-256 8f865f31...c367); Codex master checkpoint 43f090efcfe955ee811359d1553b06703280a93c, closeout-0307354017a264b8642e rev 1, RAM record SHA-256 ba97ff518908e1a5a212b8c1ad3cc92df5713d52386fff9fc2635ee896e1c1a2.",
   "status": "completed",
   "date": "2026-11-29",
   "evidence_refs": [
@@ -20,10 +43,156 @@ Derived from closeout results; agents write each result once.
     }
   ],
   "extensions": {
-    "work_id": "agent-visualizer-receiving-delivery",
-    "why": "Owner-approved evidence-based receiving expansion with one canonical viewer and preserved A-D/C21 functionality.",
+    "work_id": "ethos-convergence-hardening-6",
+    "why": "ECH-6 joint completion requires two separately attributed, mutually verified local closeouts; both are now recorded.",
     "checks": [
-      "252/252 unit tests; final rendered matrix and four native films; source/lifecycle/UI/audio non-author review; matched Windows ABBA; 12 standalone export/refresh checks; current main ancestry and runtime blobs."
+      "No code or runtime changed in this step; suites 344/171 recorded at 4822b61 in the Hermes closeout."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-99797c11a53063bc3f4b",
+  "title": "ECH-5 — Establish common behavioral specification",
+  "summary": "Hermes closeout 41f983e plus successor 4e0794f (RAM closeout-990db0677e6aaf44287e); Codex closeout b57731d (closeout-f9b6fadacd5e4f83b393); frozen spec commit 4c848ce; Codex master checkpoint 37a76971278706cb2b96c7fc79b261dc82a979d5, closeout-dc2b0c6c94eeea84c359 rev 1, RAM record SHA-256 4cd8da4497a0a3b4c88a028b827bad668e47b3c8923ec660a22daa46e75af541.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-5",
+    "why": "ECH-5 joint completion requires two separately attributed, mutually verified local closeouts and a frozen spec; all are now recorded.",
+    "checks": [
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-9489b8797c077191cb59",
+  "title": "ECH-4 — Exchange architectural discoveries",
+  "summary": "Codex verified the Hermes closeout b24ea13 (RAM closeout-3544315834ac32d5f16a, sha256 3b0fcb7e6ecc17f06f98eac092892a4eb5c25b5f172f8cd4f0860592bcd25dea; Crosstalk CTP0-2d0fd24cd7a0). Claude verified the Codex closeout e0fbeaf (RAM closeout-4b54dcdfb0d05f3307a7, sha256 4bd760eda09e155299c1074b76dfbc27579532fafdd328de719023accac72945; CTP0-d4c8249b405d). Codex master completion 2c07597a9367c5abc8fb26724d1445a33adfd75c, paired RAM closeout-ed86a6223b2ce69aa9cc, sha256 2a292ba80af6421cbc68e9c351e7c2df64cb7f9a348b05d66a967256f7a12009 (CTP0-8914f5734c85).",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-4",
+    "why": "ECH-4 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified.",
+    "checks": [
+      "Codex independently verified the Hermes ECH-4 closeout (CTP0-2d0fd24cd7a0, as relayed by the coordinator).",
+      "Claude verified the Codex ECH-4 closeout (CTP0-d4c8249b405d, as relayed by the coordinator).",
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-93e85027f4968f5c61be",
+  "title": "ECH-1 — Mirror campaigns and establish coordination",
+  "summary": "Hermes ECH-1 closeout 46cb19fbea6593d4dba954cdfc14a05a5f0ef0dc (RAM closeout-5825e213c082464bb4e8, sha256 32d5b717778961b86037f95edceaabff530190675edc8e50e711084eb3023729) verified by Codex (letter CTP0-d656d5143cc6). Codex refs read back by Claude: Codex closeout d66a912 (RAM closeout-da31b28c2dcfe46d9697, sha256 ed6b8c9a...); Codex master completion b2baa7b103bc7850c859dc92fd44cce87b3dcd04 with joint RAM closeout-9f4cbeb50c6100a72c67 revision 1, path RAM/record-31c911fe2b2efbd190a4385302dfef54598d9e5c2f9a78245454922d00234702.json, sha256 36e7050a1a8bf0cab99b99e6602d69055acee83d4affc8415724b1ff2edbee19 (Codex repository).",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-1",
+    "why": "ECH-1 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified.",
+    "checks": [
+      "Claude read back the Codex joint RAM with git show and sha256sum (as reported by the coordinator).",
+      "Codex independently verified the Hermes closeout and RAM (Codex letter CTP0-d656d5143cc6, as relayed by the coordinator).",
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-5c05228c8bc0aa645293",
+  "title": "ECH-3 — Repair serious defects",
+  "summary": "Codex verified Hermes integration d29bbb7 and closeout 42f185d (RAM closeout-5471673013b49f20d894, sha256 4f0ab155b922c7c57ade59a811c867a5d9a14454cb4c67ff07df68d55e4a2eef; Codex evidence 97ceba5, 405c40b and ccb8712; Crosstalk CTP0-1979cbdf3dc9). Claude verified the Codex closeout (planning commit d1936f6, RAM closeout-57c8375f36fa00323b90, sha256 d29e4adf9d22f6beec3600b3e142ec9055c1fc7892da031d4e3d94031c9823be; handback CTP0-d4550664898c). Codex master completion 5956a9df80a176e7518baafb0d7c10b7bffa637d, paired RAM closeout-5e1a60f21ed9ee9ccf8e, sha256 e05bea33615a1b34c66734f645976d0083ac74a9f31e7809b9fcd751e198d564 (CTP0-35b0a2e9ab4e).",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-3",
+    "why": "ECH-3 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified.",
+    "checks": [
+      "Codex independently verified the Hermes ECH-3 integration and closeout (CTP0-1979cbdf3dc9, as relayed by the coordinator).",
+      "Claude verified the Codex ECH-3 closeout (CTP0-d4550664898c, as relayed by the coordinator).",
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-54582671bcc5658bddbd",
+  "title": "ECH-2 — Refresh baselines and reproduce findings",
+  "summary": "Codex independently verified Hermes evidence d5adea2 and closeout 292ac18 (RAM closeout-064adce8fb3ce56d1a4a, sha256 27b9e8b1df3572cf8c032c2c46d65902bb94ddb999841b1f7ac9cb7357e84d74; Crosstalk CTP0-1add75ed8656). Claude verified the Codex closeout 8749ec1769a44805ebeb64b8389d4ee23ad53172 (RAM closeout-e90ac1276555258a9498, sha256 c74f849783c59c8fb97f6d00cccdbf3c961316e65a588b22b9c037b2a050add6; handback CTP0-fa2bc682054a).",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-2",
+    "why": "ECH-2 joint completion requires two separately attributed, mutually verified local closeouts; both are now verified.",
+    "checks": [
+      "Codex independently verified the Hermes ECH-2 evidence and closeout (CTP0-1add75ed8656, as relayed by the coordinator).",
+      "Claude verified the Codex ECH-2 closeout (CTP0-fa2bc682054a, as relayed by the coordinator).",
+      "No code or runtime changed; test suites not run."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-373add7fb65cbd33f550",
+  "title": "ECH-7 — Cross-review and repair",
+  "summary": "Hermes closeout b9e3b37 (RAM closeout-ffeda5629d19d6a9acff, raw SHA-256 0901eea2499f776727146a9c00d54cd215a56f3b5d835afb1efed9d3065e0082), runtime 0f4704a; Codex master b26ee54ae70ffe5acd6eca141d88d774b1eb3ee3 on codex/agentware-prompt-5 (Complete paired ECH-7 and activate ECH-8), paired RAM RAM/record-042813809dad018283ae5a2bf08884bef3b0a3fdfa1a123e347fd3cca84f06fc.json, SHA-256 e8e427b5bc082d252d48b114ef1e1b1c268cff21455bcbb7eefb34fa3791109d, closeout-143cd081822e289928cf; it links b9e3b37 and closeout-ffeda5629d19d6a9acff.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "ethos-convergence-hardening-7",
+    "why": "ECH-7 joint completion requires two separately attributed, mutually verified local closeouts; both are now recorded.",
+    "checks": [
+      "No code or runtime changed in this step; suites 403/193 recorded at 0f4704a in the Hermes closeout."
     ]
   }
 }

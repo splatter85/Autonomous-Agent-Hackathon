@@ -1,0 +1,24 @@
+From: receiving@agentware.test
+To: p3-supplier@agentware.test
+Subject: Re: Synthetic receiving SHIP-P3-JUDGE-SAMPLE-EMAIL
+Date: Sun, 29 Nov 2026 12:00:00 -0600
+Message-ID: <receiving-000001-2be397e8c559e8a5@agentware.test>
+In-Reply-To: <p3-judge-sample@agentware.test>
+References: <other-thread@agentware.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+Receiving result for purchase order PO-P3-JUDGE-SAMPLE-EMAIL, shipment (shipm=
+ent ID not shown).
+
+Per item: the quantity on the packing slip, the quantity counted at our dock =
+and the quantity on the purchase order, each in the unit its source gives.
+
+- SKU-EMAIL-A: slip 13, counted 10, ordered 11 (differs)
+- SKU-EMAIL-B: slip 4, counted 4, ordered 4
+
+Regards,
+Receiving desk

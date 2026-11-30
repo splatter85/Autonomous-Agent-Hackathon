@@ -1,0 +1,20 @@
+{
+  "case_id": "MAIL-06",
+  "evidence_bundle": [
+    "desk/",
+    "mail/",
+    "run-report.csv",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Hermes has no separate \"uncertain\" ledger state; pending covers an unknown outcome.",
+  "steps": [
+    "C05-01 desk with a verified report",
+    "merge one ledger-legacy-*.json reply into the judge entry",
+    "serve MAIL-01/mail/001.eml as the destination",
+    "run reply.py check; run send once; build run-report.csv"
+  ],
+  "summary": "Pre-proof pending and legacy accepted receipts with no body evidence (two runs)."
+}

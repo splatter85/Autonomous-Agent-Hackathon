@@ -1,0 +1,66 @@
+{
+ "method": "Three consecutive public office.desk-pop rehearsals on the same Pixel and Bright set, at the same viewer frame.",
+ "served": {
+  "app.js": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713",
+  "scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+  "pixel-head.js": "f480127fe1b6ce77d4f7aab919dc45104f92c51c842180b08f7d25a0e81f27a7",
+  "living-workshop.mjs": "660d8bb073af5cf1a467f49aa3501bb7950e3d1b0675d631a42342a9c35cf5bc",
+  "desk-pop-shot.mjs": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb",
+  "desk-pop-board.mjs": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150",
+  "ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2"
+ },
+ "rows": [
+  {
+   "variant": 0,
+   "fired": true,
+   "visible": true,
+   "hand": [
+    926.3848039516449,
+    398.78588162309563
+   ],
+   "sceneFlash": [
+    924.3246540334442,
+    345.0979513715174
+   ],
+   "sceneContact": [
+    914.0000347199227,
+    18
+   ]
+  },
+  {
+   "variant": 1,
+   "fired": true,
+   "visible": true,
+   "hand": [
+    934.2501518020719,
+    390.90529321337686
+   ],
+   "sceneFlash": [
+    932.3152569993047,
+    337.2029907622998
+   ],
+   "sceneContact": [
+    922.9999099621272,
+    18
+   ]
+  },
+  {
+   "variant": 2,
+   "fired": true,
+   "visible": true,
+   "hand": [
+    943.9022086633174,
+    401.3915260737007
+   ],
+   "sceneFlash": [
+    941.8921087894312,
+    347.69147148787084
+   ],
+   "sceneContact": [
+    932.0000867115974,
+    18
+   ]
+  }
+ ],
+ "errors": []
+}

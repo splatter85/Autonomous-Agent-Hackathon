@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Put the result where the order says. Email gets one same-thread reply to the original sender through the local sandbox SMTP. A desk drop gets the report in the desk's output folder and no reply.
+Put the result where the order says. Email gets one same-thread reply to the original sender through the local sandbox SMTP when the order's WHERE THE RESULT GOES says "Email: a reply to ..."; when it says no reply (or is missing or unclear), the report stays in the output folder and nothing is sent. A desk drop gets the report in the desk's output folder and no reply.
 
 ## When to use
 
@@ -51,6 +51,7 @@ The script refuses:
 - a non-loopback SMTP host;
 - a Mailpit address that is not `http://` on a numeric loopback address with a port (it follows no redirect);
 - a desk drop;
+- an email whose order does not say the result goes by reply;
 - a duplicate, stale or superseded order;
 - an order with no recorded report, or one that no longer verifies (verify it again first);
 - an email whose sender record is missing or disagrees with the order;

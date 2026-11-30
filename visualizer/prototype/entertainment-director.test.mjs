@@ -53,14 +53,14 @@ test('journal counts distinct rendered occurrences only, survives reload, reject
  const data=new Map();let writes=0,time=123;
  const storage={getItem:k=>data.get(k),setItem(k,v){writes++;data.set(k,v);}};
  const j=createDiscoveryJournal({storage,clock:()=>time});
- assert.equal(j.snapshot().total,25);
+ assert.equal(j.snapshot().total,28);
  const row={id:'coffee',occurrence:'a',progress:.8};
  for(const b of [{preview:true},{visible:false},{progress:.1},{id:'fake'}])assert.equal(j.observe({...row,...b}),false);
  assert.equal(j.observe(row),true);assert.equal(j.observe(row),false);assert.equal(writes,1);time++;
  assert.equal(j.observe({...row,occurrence:'b'}),true);assert.equal(writes,2);
  assert.equal(createDiscoveryJournal({storage}).snapshot().entries.coffee.count,2);
  assert.deepEqual(decodeDiscovery('{"version":1,"entries":{"coffee":{"count":-1,"first":0,"last":0},"unknown":{"count":1,"first":0,"last":0}}}'),{});
- assert.equal(DISCOVERIES.length,25);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,25);
+ assert.equal(DISCOVERIES.length,28);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,28);
  assert.ok(data.get(DISCOVERY_KEY).length<24000);
 });
 test('desk moments require explicit desk eligibility and share one interruptible reservation',()=>{
@@ -124,7 +124,7 @@ test('comedy shares the existing reservation and requires affirmative work-safe 
  const director=createEntertainmentDirector({...opts,random:()=>.999,rareAfter:0});
  director.step(0,context);
  const selected=director.step(1000,context);
- assert.equal(selected.id,'cart-double-take');
+ assert.ok(DISCOVERIES.find(item=>item.id===selected.id)?.story,'chosen comedy has a rendered-payoff gate');
  assert.equal(selected.channel,'office');
  assert.equal(director.step(1001,{...context,busy:true}),null);
  assert.equal(director.snapshot().reserved,null);
@@ -138,7 +138,7 @@ test('story recurrence advances only after a visible natural rendered payoff and
  const data=new Map(),storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
  const journal=createDiscoveryJournal({storage,clock:()=>123});
  const tracker=createEncounterTracker({director:{note(){}},journal});
- for(const id of ['duck-squeak','cart-double-take']){
+ for(const id of ['duck-squeak','cart-double-take','smoke-break']){
   const task={id:'natural-'+id,progress:.8,visible:true,payoff:false};
   tracker.sample('comedy',id,task,0);
   assert.equal(journal.snapshot().entries[id],undefined,'elapsed time alone is not a rendered payoff');
@@ -150,4 +150,14 @@ test('story recurrence advances only after a visible natural rendered payoff and
   assert.equal(journal.snapshot().entries[id].count,1);
   assert.equal(createDiscoveryJournal({storage}).snapshot().entries[id].count,1);
  }
+});
+
+test('sky traffic stays in daylight bright studio and airplane uses rare policy',()=>{
+ const plane=DISCOVERIES.find(e=>e.id==='airplane'),solo=DISCOVERIES.find(e=>e.id==='solo-bird');
+ assert.equal(plane.rare,true);assert.ok(plane.weight<solo.weight);
+ for(const id of ['solo-bird','airplane']){
+  const e=DISCOVERIES.find(e=>e.id===id);assert.equal(e.group,'Bright studio');
+ }
+ const a=createAtmosphereDirector({random:()=>.8});a.step({room:'observatory',eventEligible:true});
+ assert.equal(a.requestEvent('airplane'),false);assert.equal(a.requestEvent('solo-bird'),false);
 });

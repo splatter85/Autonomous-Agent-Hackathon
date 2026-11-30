@@ -21,7 +21,7 @@ test('idle is explicit and interruptions immediately release a sleeping overlay'
 });
 
 test('four deterministic performances use supported anatomy and contain only cosmetic pose fields', () => {
-  const allowed=new Set(['blink','recline','lean','tilt','gazeX','gazeY','expression']);
+  const allowed=new Set(['blink','recline','lean','tilt','gazeX','gazeY','expression','idleHeadY']);
   const traces=[];
   for(const id of characters){
     const labels=new Set(), signature=[];
@@ -54,14 +54,46 @@ test('four deterministic performances use supported anatomy and contain only cos
 });
 
 test('crossing glance and cycle boundaries preserves continuous numeric posture', () => {
-  const cases={pixel:[11.3,22.6,74,85,112],nexus:[14.1,28.2,88,100,130],
-    atlas:[7.8,15.6,23.4,67,85,108],aureus:[17.3,34.6,99,109,146]};
+  const cases={pixel:[9.5,19,74,85,112],nexus:[12,24,88,100,130],
+    atlas:[6.8,13.6,20.4,67,85,108],aureus:[14.7,29.4,99,109,146]};
   for(const [id,boundaries] of Object.entries(cases)){
     for(const t of boundaries){
       const before=sample(id,t-.0001)?.pose??{}, after=sample(id,t+.0001)?.pose??{};
-      for(const field of ['tilt','lean','gazeX','gazeY','recline'])
+      for(const field of ['tilt','lean','gazeX','gazeY','recline','idleHeadY'])
         assert.ok(Math.abs((before[field]??0)-(after[field]??0))<.003,id+' '+t+' '+field);
     }
+  }
+});
+
+test('idle glances recur at the character cadence and reverse direction',()=>{
+  for(const [character,period,peak] of [['pixel',9.5,4.5],['nexus',12,4.5],['atlas',6.8,2.5],['aureus',14.7,4.5]]){
+    const value=t=>{
+      const pose=sample(character,t).pose;
+      return character==='aureus'?pose.tilt:pose.gazeX;
+    };
+    assert.ok(value(peak)<-.1,character);
+    assert.ok(value(period+peak)>.1,character);
+    assert.equal(sample(character,period+peak,{eligible:false}),null);
+    assert.equal(sample(character,period+peak,{reducedMotion:true}),null);
+  }
+});
+
+test('Pixel makes small alternating eye and head movements between larger idle glances',()=>{
+  const resting=sample('pixel',10).pose,first=sample('pixel',10.3).pose,second=sample('pixel',11.3).pose;
+  assert.equal(resting.gazeX,0);
+  assert.ok(first.gazeX>.2&&second.gazeX<-.15);
+  assert.ok(first.gazeY>0&&second.gazeY<0);
+  assert.ok(first.tilt>0&&second.tilt<0);
+  assert.equal(resting.idleHeadY,undefined);
+  assert.ok(second.idleHeadY < -1 && sample('pixel',40.1).pose.idleHeadY > 1);
+  assert.equal(sample('pixel',78).pose.idleHeadY,undefined);
+  for(const id of characters.slice(1))assert.equal(sample(id,11.3).pose.idleHeadY,undefined);
+  assert.deepEqual(sample('pixel',10.3),sample('pixel',10.3));
+  assert.equal(sample('pixel',10.3,{eligible:false}),null);
+  assert.equal(sample('pixel',10.3,{reducedMotion:true}),null);
+  for(const t of [10.05,10.17,10.57,10.82,11.05,11.17,11.59,11.84]){
+    const before=sample('pixel',t-.0001).pose,after=sample('pixel',t+.0001).pose;
+    for(const key of ['gazeX','gazeY','tilt'])assert.ok(Math.abs(before[key]-after[key])<.003);
   }
 });
 

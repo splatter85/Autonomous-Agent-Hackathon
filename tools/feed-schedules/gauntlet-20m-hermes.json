@@ -1,0 +1,30 @@
+{
+  "about": "Hermes mapping of the shared 20-minute ordinary-job plan: ten offer slots, one every 120 s (00:00 to 18:00), mapped one for one to native Hermes fixtures where one exists. Slots with no native fixture are UNSUPPORTED and send nothing; nothing is substituted. Only job inputs are named here.",
+  "pins": {
+    "codex_plan_sha256": "b844c93d970f5760a707c844f4ab718783be4063fd75dc8e36e560cb51c72a83",
+    "hermes_source": "196eba9"
+  },
+  "slots": [
+    {"id": "rg20-01", "at_seconds": 0,    "family": "receiving-drop",  "hermes": "rg20-01"},
+    {"id": "rg20-02", "at_seconds": 120,  "family": "receiving-email", "hermes": "rg20-02"},
+    {"id": "rg20-03", "at_seconds": 240,  "family": "newsletter",      "hermes": "UNSUPPORTED", "why": "no native no-work/newsletter fixture"},
+    {"id": "rg20-04", "at_seconds": 360,  "family": "transcript",      "hermes": "UNSUPPORTED", "why": "no native transcript fixture or skill"},
+    {"id": "rg20-05", "at_seconds": 480,  "family": "sensor",          "hermes": "UNSUPPORTED", "why": "no native sensor fixture or skill"},
+    {"id": "rg20-06", "at_seconds": 600,  "family": "receiving-zero",  "hermes": "rg20-06", "note": "native fixture C05-05 arrives by email, not desk drop"},
+    {"id": "rg20-07", "at_seconds": 720,  "family": "transcript",      "hermes": "UNSUPPORTED", "why": "no native transcript fixture or skill"},
+    {"id": "rg20-08", "at_seconds": 840,  "family": "sensor",          "hermes": "UNSUPPORTED", "why": "no native sensor fixture or skill"},
+    {"id": "rg20-09", "at_seconds": 960,  "family": "receiving-email", "hermes": "UNSUPPORTED", "why": "no further native receiving email with its own purchase order: every ech5 email uses one PO, whose records are C05-05's here, and another slip for that shipment would be a revision, not a new job"},
+    {"id": "rg20-10", "at_seconds": 1080, "family": "sensor",          "hermes": "UNSUPPORTED", "why": "no native sensor fixture or skill"}
+  ],
+  "official_slots": [],
+  "records": [
+    {"source": "checks/operator/quote-case/owner-records", "po": "PO-OP2-731"},
+    {"source": "checks/operator/s3-mail-761-case/owner-records", "po": "PO-OP3-761"},
+    {"source": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/ech5/fixtures/C05-05/records", "po": "PO-P3-JUDGE-SAMPLE-EMAIL"}
+  ],
+  "items": [
+    {"at_seconds": 0,   "kind": "drop", "label": "rg20-01", "source": "checks/operator/quote-case/desk-drop"},
+    {"at_seconds": 120, "kind": "smtp", "label": "rg20-02", "compose": "sample-761", "source": "checks/operator/s3-mail-761-case/mail/packing-slip-SH-OP3-761.csv"},
+    {"at_seconds": 600, "kind": "smtp", "label": "rg20-06", "compose": "ech5", "source": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/ech5/fixtures/C05-05/packing-slip.csv"}
+  ]
+}

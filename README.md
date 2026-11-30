@@ -1,6 +1,19 @@
-# ETHOS receiving desk on Hermes Agent
+# Agent Desk
 
 A receiving desk run by four Hermes Agent chats. Supplier email (through a local Mailpit sandbox) and desk drops land in one inbox. **Intake**, which can only read and write files, turns each item into a work order. The **Worker** reconciles the packing slip, purchase order and dock count, writes a receiving report and replies in the same email thread. The **Director** advises and **Continuity** watches for stalls. A model-free monitor wakes the roles. An owner STOP halts the desk.
+
+## Judge quick start (Windows, double click)
+
+Status: run on the builder's prepared Windows PC with a real model on 2026-11-30: READY in about 3.5 minutes, and a second launch reused everything in 73 s ([measured times](docs/JUDGE_SETUP_TIMING.md#measured-results)). Not yet run on a clean machine.
+
+Double-click **`Start Agent Desk (Hermes).cmd`** in the repository folder. It uses the same setup pieces as `Setup.cmd --start` below, in one console page, and the window stays open at the end:
+
+1. **Hermes (you).** The page asks you to start Hermes and choose your model provider in Hermes yourself: `hermes model` (choose OpenRouter, the tested route, and enter your own key there), then `hermes gateway ensure`, or the same in Hermes Desktop. The page never asks for, reads or stores a key. Press Enter when done.
+2. **Checks.** 64-bit Python 3.12+, the pinned packages (installed if missing), Docker running and the pinned Mailpit image (pulled if missing), Hermes v0.23.4, the provider Hermes names (`hermes config get model.provider`, a name only), and a gateway that answers. Every gap is listed with its fix, and nothing is set up until all pass.
+3. **Setup.** The desk at `%USERPROFILE%\AgentDesk\judge-desk` (outside the repository; `--desk PATH` for another), Mailpit on loopback only (Compose project `agentware-judge`), the four role sessions, the per-desk owner key, one inbox watcher and one monitor, and one enrollment message per role. Midway it asks you once to enter your key for the new Intake profile: `hermes -p agentware-v15-work-intake model`.
+4. **READY** appears only after the Viewer answers and a final check has seen the sessions read back, every enrollment turn completed, the watcher and monitor running and Mailpit answering on loopback. The page then gives the three commands to run the sample (sign start, send, check) and one bounded, read-only agent prompt with where to paste it. If anything is missing it prints `NOT READY` with one `NEXT STEP` and starts nothing more.
+
+Double-clicking it again is safe: it reuses the desk, the sessions, the processes and the Viewer, and sends no enrollment message twice. Step times are in `<desk>\.launch\judge-timing.json`; see [judge setup timing](docs/JUDGE_SETUP_TIMING.md). Options: `--provider NAME --model MODEL` for another provider, `--allow-other-hermes` to try an untested Hermes version.
 
 ## Quick start (Windows)
 
@@ -22,7 +35,7 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 
 **One command (primary path):**
 
-1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.
+1. Clone this repository (`git clone --depth 1` followed by the repository URL you were given) and `cd` into it. If the clone fails on long paths, run `git config --global core.longpaths true` first, or clone into a short folder such as `C:\aw`.
 2. `hermes model`: choose **OpenRouter** and enter your OpenRouter key (or another provider; then add `--provider NAME --model MODEL` below).
 3. `Setup.cmd --start` (options: `--desk PATH`, default `..\agentware-desk`; `--smtp-port N` to pin Mailpit's SMTP port when Setup starts Mailpit; `--permissions full|standard`; `--timeout SECONDS`, default 900). One Mailpit sandbox (Compose project `agentware-v15-ethos`) and its desk mailbox serve one desk: Setup reuses a running one as it is and refuses `--smtp-port` that differs from it rather than recreate it; run a second desk on another machine, or stop the first desk and its Mailpit first. `Setup.cmd --start --dry-run` shows the plan and changes nothing. After Setup's own checks and Mailpit it:
    - enrolls the four roles (`setup\enroll.py --qualified-notes`), creates the per-desk owner key in `%USERPROFILE%\.ethos-owner` (outside the repository and the desk; it is never printed), and holds the fresh desk so Run stays **off**;
@@ -37,9 +50,11 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 4. Sign Run: the `owner_controls.py ... sign-control --action start` line READY prints. The monitor applies it within a few seconds.
 5. Send the sample and watch it finish: `python -B setup\sample.py --desk ..\agentware-desk`, then the same with `--check` (what to look at: step 10 below).
 
+**One double click:** Setup also makes a **Launch Desk** shortcut in the desk folder (`--desktop-shortcut` also puts one on the Desktop; never by default). It starts Mailpit, the Hermes gateways, the watcher and monitor (reusing whatever already runs) and opens the Viewer in its own Edge window; problems go to `<desk>\.launch\launch.log` and a message box. Closing that window stops nothing: the **Stop Desk** shortcut beside it asks, then signs the owner STOP.
+
 **The same by hand** (what `--start` does, step by step):
 
-1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.
+1. Clone this repository (`git clone --depth 1` followed by the repository URL you were given) and `cd` into it (long paths: as above).
 2. `Setup.cmd`. Run `Setup.cmd --dry-run` first to see what it would do. It checks Python, installs [requirements.txt](requirements.txt) into that Python, and checks Hermes and Docker. It then prepares a desk at `..\agentware-desk` (`--desk PATH` to choose another), starts Mailpit on loopback only, and writes `<desk>\mail.json`. On failure it names the step and the next action.
 3. `hermes model`: choose **OpenRouter** and enter your OpenRouter key; enroll uses OpenRouter by default. If you choose another provider here, pass that same provider and one of its models to enroll in step 4 (`--provider NAME --model MODEL`). Enroll warns when the provider `hermes model` names differs from the one it will use.
 4. `python -B setup\enroll.py --desk ..\agentware-desk --qualified-notes`. Run it with `--dry-run` first to see every command; the dry run also makes enroll's read-only checks. Enroll creates the Intake profile `agentware-v15-work-intake` and the four role sessions, writes `<desk>\role-routes.json` and `<desk>\role-bindings.json` from what Hermes reports back, installs and enables the Intake guard plugin (`ethos-intake-scope`), and only then publishes the role notes. It makes no model call and leaves the desk off.
@@ -69,7 +84,7 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 
 After a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-intake gateway ensure` (or open Hermes Desktop) before starting the monitor. If Docker gives Mailpit new ports, `Setup.cmd` warns, and you must correct `<desk>\mail.json` yourself.
 
-`Setup.cmd --verify` changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites.
+`Setup.cmd --verify` (full developer checkout only: its suites import the ECH campaign runner and evaluator fixtures and the Visualizer assets, which a minimal judge package does not carry; see the [judge package notes](docs/campaigns/ETHOS-CONVERGENCE-HARDENING/ech10/JUDGE_PACKAGE_NOTES.md)) changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites. `ResourceWarning` and `ProactorEventLoop` lines on stderr during the suites are expected noise when the run ends OK.
 
 **More:**
 - [AGENT.md](AGENT.md): roles, tools and permission scope.
@@ -81,6 +96,24 @@ After a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-in
 Track: to be confirmed by the owner. Observed run cost: unknown.
 
 Trap Pack credit: the official test cases are the "Agentware 2026 Trap Pack, Hackathon Raptors", licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added our own cases.
+
+## Judge route (combined repository)
+
+Use this route when Hermes sits in a `hermes\` folder inside a larger combined Git checkout. The default desk `..\agentware-desk` would then land inside that checkout. Choose one desk path outside the whole combined checkout, here `C:\aw-desk`, and use it in every command. Everything below is run from the `hermes\` folder in a Command Prompt. The prerequisites above are unchanged: your own Hermes profile and model key (`hermes model`), Hermes Agent v0.23.4, and Docker Desktop for Mailpit.
+
+Every command must use the same desk path (`C:\aw-desk`); a different path reads or writes a different desk.
+
+1. `Setup.cmd --start --dry-run --desk C:\aw-desk` (shows the plan, changes nothing), then `Setup.cmd --start --desk C:\aw-desk`.
+2. Sign Run with the `owner_controls.py --root C:\aw-desk ... sign-control --action start` line READY prints.
+3. `python -B setup\sample.py --desk C:\aw-desk`, then `python -B setup\sample.py --desk C:\aw-desk --check`.
+4. `python -B runtime\ethos\monitor.py --root C:\aw-desk --status`
+5. `python -B tools\run_report.py --root C:\aw-desk --out C:\aw-report\run-report.csv` (the CSV must be named `run-report.csv` and sit outside the desk).
+6. `python -B tools\desk_view.py --root C:\aw-desk --mailpit http://127.0.0.1:PORT` (PORT is `mailpit_http` in `C:\aw-desk\mail.json`; `--serve` adds the live viewer).
+7. Stop: `python -B runtime\ethos\objectives.py --root C:\aw-desk stop --reason "owner stop"`, then `python -B runtime\ethos\monitor.py --root C:\aw-desk --stop` and `python -B runtime\ethos\inbox.py --root C:\aw-desk stop`. To run again, sign `start` as in step 2.
+
+After the run (or after any failure): `python -B setup\diagnose.py --desk C:\aw-desk --out C:\aw-diag`, then copy `C:\aw-diag` back.
+
+The standalone routes above are unchanged and keep their `..\agentware-desk` default.
 
 ## How this was built
 
@@ -108,6 +141,8 @@ This repository also holds the prompts and rule books the desk was built from wi
 1. `setup/sample.py` sends a sample shipment notice with a packing slip to the desk mailbox (`receiving-desk@agentware.local`) through Mailpit's SMTP server.
 2. The inbox watcher picks up the message through the Mailpit API. Intake reviews it and gives the Worker a work order.
 3. Check the receiving report against the purchase order and dock count. Open Mailpit to verify the Worker's reply in the same thread.
+
+**Demo desk.** On an isolated test desk whose Mailpit is on loopback, `python -B tools/desk_control.py demo-desk --desk DESK` turns on two Viewer controls: **Send test job**, which sends exactly one fresh synthetic fixture through that desk's Mailpit to Intake, and an input rate of 1 to 4 jobs a minute for **Send more work** (bounded, with a backlog cap, and stopped by Stop work). The Viewer shows the measured latency and backlog. A desk without the marker shows neither control.
 
 Prompt 1 connects the sandbox inbox. Prompt 3 builds the receiving and reply workflow. Prompt 4 tests the full path from email to report and reply.
 

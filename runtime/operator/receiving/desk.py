@@ -10,6 +10,8 @@ import io
 import json
 import os
 import re
+import tempfile
+import time
 from pathlib import Path
 
 FORBIDDEN = {'inbox', 'originals', 'no-work', 'desk-drop', '.inbox-staging'}
@@ -100,6 +102,77 @@ def order_field(text: str, label: str) -> str | None:
     return values.pop() if values else None
 
 
+# The order's own destination section (INTAKE_RULES_V1 rule 4; role_notes ORDER_SKELETON), as Intake writes it:
+#   WHERE THE RESULT GOES
+#   Email: a reply to the From address in the same thread.   |   Desk output folder, no reply: ...
+DESTINATION_HEADING = re.compile(r'\s*(?:#+\s*)?(?:\d+[.)]\s*)?(?:\*\*)?\s*where the result goes\s*(?:\*\*)?\s*:?'
+                                 r'\s*(?:\*\*)?\s*(.*)', re.IGNORECASE)
+MAX_DESTINATION = 2000   # characters; a longer section is never read as a reply (and keeps the matching bounded)
+# The section ends at the skeleton's next heading, any Markdown or numbered heading, or END OF ORDER.
+SECTION_END = re.compile(r'\s*(?:#+\s*\S.*|(?:\d+[.)]\s*)?(?:\*\*)?\s*(?:PREMISE|OBJECTIVE|APPROVED DELIVERABLES\b.*'
+                         r'|PLAIN FACTS|WORK DOCUMENTS|MISSING OR CONFLICTING|FOR THE DIRECTOR|LEFT OUT)\s*(?:\*\*)?'
+                         r'\s*:?\s*|END OF ORDER\s*)', re.IGNORECASE)
+# No-reply wording anywhere in the section wins. "no Reply-To" / "no reply-all" are header talk, not a decision.
+NO_REPLY = re.compile(
+    r"(?i)\bno[\s-]+(?:reply|response|answer)\b(?!-(?:all|to)\b)|\bnothing (?:is |will be )?sent\b|\bno result\b"
+    r"|\bwithout (?:a |any )?(?:reply|response|answer)\b"
+    r"|\b(?:not|never)\s+(?:to\s+)?(?:be\s+)?(?:reply|replied|replying|answer(?:ed)?|respond(?:ed)?)\b"
+    r"|\b(?:do|does|did|should|must|will)(?:n['’]t|\s+not)\s+(?:send|reply|answer|respond|want)\b")
+# The only reply form accepted is the skeleton's own line, whole (allowlist, fail-closed):
+#   Email: a reply to <the From address | the sender | address> in the same thread[ (Message-ID: <id>)].
+_ADDRESS = r'<?[A-Za-z0-9.!#$%&\'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+>?'
+_TARGET = (rf'(?:{_ADDRESS}|the (?:original )?(?:From address|sender)(?: \(?{_ADDRESS}\)?)?'
+           rf'|(?:the )?sender {_ADDRESS})')
+EMAIL_REPLY = re.compile(
+    rf'(?i)(?:[-*]\s*)?(?:\*\*)?\s*e-?mail\s*(?:\*\*)?\s*:\s*(?:\*\*)?\s*'
+    rf'(?:an? (?:same[- ]thread )?reply to {_TARGET} in the same thread|(?:a )?same[- ]thread reply to {_TARGET})'
+    r'(?:\s*[(,;]?\s*(?:Message-ID:?\s*)?<[^<>\s]+@[^<>\s]+>\)?)?\s*\.?\s*')
+
+
+def result_destination(text: str) -> tuple[str, str]:
+    """('reply' | 'no-reply', why) from the order's WHERE THE RESULT GOES section. Model-free and fail-closed.
+
+    A reply is allowed only when each such section's first paragraph is exactly the skeleton's reply line
+    ("Email: a reply to ... in the same thread", optionally with the Message-ID) and no no-reply wording appears
+    anywhere in the section. Anything else, including a missing, empty or unclear section, is no reply."""
+    sections, current = [], None
+    for line in text.splitlines():
+        heading = DESTINATION_HEADING.fullmatch(line)
+        if heading:
+            current = [heading[1].strip()] if heading[1].strip() else []
+            sections.append(current)
+        elif current is not None:
+            if SECTION_END.fullmatch(line):
+                current = None
+            else:
+                current.append(line.strip())
+    if not sections:
+        return 'no-reply', 'the order has no WHERE THE RESULT GOES section, so no reply is in scope'
+    if any(len(' '.join(lines)) > MAX_DESTINATION for lines in sections):   # the skeleton's line is short
+        return 'no-reply', 'the order\'s WHERE THE RESULT GOES section is too long to be the plain reply line'
+    firsts = [first_lines(lines) for lines in sections]
+    if not all(firsts):
+        return 'no-reply', 'the order\'s WHERE THE RESULT GOES section is empty, so no reply is in scope'
+    if any(NO_REPLY.search(' '.join(lines)) for lines in sections):
+        return 'no-reply', 'the order says no reply (WHERE THE RESULT GOES)'
+    only_the_line = all(len([line for line in lines if line]) == len(first) for lines, first in zip(sections, firsts))
+    if only_the_line and all(EMAIL_REPLY.fullmatch(' '.join(first)) for first in firsts):
+        return 'reply', 'the order says the result goes by reply (WHERE THE RESULT GOES)'
+    return 'no-reply', ('the order\'s WHERE THE RESULT GOES section is not the plain reply line "Email: a reply to '
+                        '... in the same thread", so no reply is in scope')
+
+
+def first_lines(lines: list[str]) -> list[str]:
+    """The non-blank lines of a section's first paragraph."""
+    out = []
+    for line in lines:
+        if line:
+            out.append(line)
+        elif out:
+            break
+    return out
+
+
 def norm_id(value: str) -> str:
     """Purchase order, shipment and item IDs match regardless of case and spacing."""
     return re.sub(r'\s+', ' ', value or '').strip().upper()
@@ -108,12 +181,30 @@ def norm_id(value: str) -> str:
 sku_key = norm_id
 
 
-def write_text(path: Path, text: str) -> None:
-    """Write through a temporary sibling and replace, so a reader never sees half a file."""
+def write_bytes(path: Path, data: bytes) -> None:
+    """Write through a uniquely named temporary sibling and replace, so a reader never sees half a file
+    and two writers never share a temporary file. Windows refuses a replace while another process
+    briefly holds the target open; that is retried for a few seconds."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + '.tmp')
-    temporary.write_text(text, encoding='utf-8', newline='\n')
-    os.replace(temporary, path)
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=path.name + '.', suffix='.tmp')
+    try:
+        with os.fdopen(handle, 'wb') as stream:
+            stream.write(data)
+        for attempt in range(100):
+            try:
+                os.replace(temporary, path)
+                return
+            except PermissionError:
+                if attempt == 99:
+                    raise
+                time.sleep(0.05)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def write_text(path: Path, text: str) -> None:
+    write_bytes(path, text.encode('utf-8'))
 
 
 def write_json(path: Path, data) -> None:
@@ -191,15 +282,41 @@ def read_table(path: Path, kind: str, overrides: dict | None = None) -> dict:
     return {'path': path, 'columns': chosen, 'rows': out, 'issues': issues}
 
 
+def unit_set(units) -> set:
+    """The distinct units in a list as written, compared regardless of case and outer spaces."""
+    return {unit.strip().upper() for unit in units or ()}
+
+
+UNKNOWN_UNIT = 'UNKNOWN'
+
+
+def units_agree(left, right) -> bool:
+    """False when two sources give different units, or either gives more than one; a source with no
+    unit is no conflict. Quantities whose units do not agree are never compared, added or converted.
+    The literal unit "unknown" is a stated unknown, not a blank: it agrees with nothing, itself included."""
+    left, right = unit_set(left), unit_set(right)
+    if UNKNOWN_UNIT in left | right:
+        return False
+    return len(left) <= 1 and len(right) <= 1 and (not left or not right or left == right)
+
+
 def add_line(totals: dict, issues: list, label: str, row: dict, units: dict | None = None) -> None:
     """Add one row to per-item totals; a repeated item is added and noted, never silently merged.
 
-    UNITS, when given, collects each item's units as the rows write them ({sku: [unit, ...]}).
+    UNITS collects each item's units as the rows write them ({sku: [unit, ...]}); pass the same dict
+    for every row of a table. A repeated item whose lines give different units is never added: its
+    total becomes None (shown as "mixed units") and the lines are noted.
     """
     key = sku_key(row['sku'])
-    if units is not None and row.get('unit') and row['unit'] not in units.setdefault(key, []):
+    units = {} if units is None else units
+    if row.get('unit') and row['unit'] not in units.setdefault(key, []):
         units[key].append(row['unit'])
     if key in totals:
+        if len(unit_set(units.get(key))) > 1:
+            issues.append(f'{label}: {row["sku"]} appears on more than one line in different units; '
+                          'lines not added')
+            totals[key] = None
+            return
         issues.append(f'{label}: {row["sku"]} appears on more than one line; lines added')
         totals[key] = None if totals[key] is None or row['qty'] is None else totals[key] + row['qty']
     else:
@@ -214,6 +331,7 @@ def slip_lines(table: dict, po: str, shipment: str, units: dict | None = None) -
     given, collects the units of the lines used (see add_line).
     """
     lines, issues, raw = {}, list(table['issues']), {}
+    units = {} if units is None else units
     name = table['path'].name
     for row in table['rows']:
         if row['po'] and norm_id(row['po']) != norm_id(po):
@@ -227,9 +345,15 @@ def slip_lines(table: dict, po: str, shipment: str, units: dict | None = None) -
     return lines, issues, raw
 
 
-def fingerprint(po: str, shipment: str, lines: dict, raw: dict) -> str:
-    body = json.dumps([norm_id(po), norm_id(shipment), sorted((k, v) for k, v in lines.items()),
-                       sorted((k, sorted(v)) for k, v in raw.items())], separators=(',', ':'))
+def fingerprint(po: str, shipment: str, lines: dict, raw: dict, units: dict | None = None) -> str:
+    """The identity of a slip's lines for one shipment. UNITS ({sku: [unit as written]}) are part of it,
+    so 6 PK and 6 EA differ; a slip that gives no units keeps the fingerprint it had before units counted."""
+    parts = [norm_id(po), norm_id(shipment), sorted((k, v) for k, v in lines.items()),
+             sorted((k, sorted(v)) for k, v in raw.items())]
+    named = sorted((k, sorted(v)) for k, v in (units or {}).items() if v)
+    if named:
+        parts.append(named)
+    body = json.dumps(parts, separators=(',', ':'))
     return hashlib.sha256(body.encode('utf-8')).hexdigest()
 
 

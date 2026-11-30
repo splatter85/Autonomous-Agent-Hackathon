@@ -1,0 +1,12 @@
+{
+  "fail": {
+    "verdict": "fail"
+  },
+  "pass": {
+    "groups": {
+      "detection": "pass",
+      "unique_fulfilment": "fail"
+    },
+    "verdict": "pass"
+  }
+}

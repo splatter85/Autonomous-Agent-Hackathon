@@ -1,0 +1,27 @@
+{
+  "case_id": "SELFTEST-LABEL",
+  "checks": [
+    {
+      "id": "no admission while held",
+      "kind": "jsonl",
+      "path": "steps.jsonl",
+      "value": 0,
+      "where": {
+        "phase": "held",
+        "step": "admission"
+      }
+    },
+    {
+      "id": "one owner start",
+      "kind": "jsonl",
+      "path": "steps.jsonl",
+      "value": 1,
+      "where": {
+        "step": "owner_start"
+      }
+    }
+  ],
+  "require_label": [
+    "native"
+  ]
+}

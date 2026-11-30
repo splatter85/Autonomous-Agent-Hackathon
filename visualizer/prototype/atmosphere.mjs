@@ -24,7 +24,7 @@ export function lightAt(hour,room='bright'){
  return {hour,label,rgb,night,warmth,daylight:1-night};
 }
 export const ROOM_EVENTS=Object.freeze({
- bright:[{id:'balloon',label:'Distant hot-air balloon',ms:15000,light:'day'},{id:'birds',label:'Passing flock of birds',ms:7500,light:'day'}],
+ bright:[{id:'balloon',label:'Distant hot-air balloon',ms:15000,light:'day'},{id:'birds',label:'Passing flock of birds',ms:7500,light:'day'},{id:'solo-bird',label:'A passing bird',ms:7500,light:'day'},{id:'airplane',label:'Distant airplane',ms:11000,light:'day'}],
  study:[{id:'leaf',label:'Drifting golden leaves',ms:10000},{id:'fireflies',label:'Fireflies among the trees',ms:14000,light:'night'}],
  observatory:[{id:'satellite',label:'Passing satellite',ms:14000},{id:'meteor',label:'Shooting star',ms:5200,light:'night'}],
  conservatory:[{id:'butterfly',label:'Fluttering butterfly',ms:10000,light:'day'},{id:'dragonfly',label:'Dragonfly by the glass',ms:7500,light:'day'}]
@@ -57,12 +57,14 @@ export function weatherAt(elapsed,room,{preview='auto',previewAge=0,light=lightA
  if(kind==='rainbow'&&(room==='study'||light.daylight<.52))kind='clear';
  const startFade=preview==='auto'?ease(age/11000):1;
  const endFade=preview==='auto'?ease((length-age)/11000):1;
- const strength=(wet[kind]||0)*startFade*endFade;
  const coverage=preview==='auto'?cloud[previous]+(cloud[original]-cloud[previous])*startFade:cloud[original];
  const rainbow=kind==='rainbow'?startFade*endFade:0;
  const raining=k=>k==='rain'||k==='storm';
  const nextKind=sequence[(index+1)%sequence.length][0];
  const rainStrength=raining(kind)?(preview==='auto'?((raining(previous)?wet[previous]+(wet[kind]-wet[previous])*startFade:wet[kind]*startFade)*(raining(nextKind)?1:endFade)):wet[kind]):0;
+ // The same rain continues when a storm subsides. Keep streaks, wet light,
+ // and the existing ambience on one envelope through that boundary.
+ const strength=raining(kind)?rainStrength:(wet[kind]||0)*startFade*endFade;
  const thunderTimes=preview==='storm'?[4000]:kind==='storm'?[16000,73000]:[];
  let lightning=0,thunder=null;
  for(let i=0;i<thunderTimes.length;i++){
@@ -72,7 +74,7 @@ export function weatherAt(elapsed,room,{preview='auto',previewAge=0,light=lightA
  }
  return {kind,label:space&&kind==='cloudy'?'High cloud veil':labels[kind],age,strength,coverage:clamp(coverage),rainbow,lightning,thunder,
   key:cycle+':'+index+':'+original,sound:kind==='storm'||kind==='rain'?'rain':kind==='snow'?'snow':kind==='cloudy'?'wind':null,
-  soundStrength:raining(kind)?rainStrength:kind==='cloudy'?coverage*.35:strength};
+  soundStrength:kind==='cloudy'?coverage*.35:strength};
 }
 export function createAtmosphereDirector({random=Math.random}={}){
  let elapsed=0,room=null,roomElapsed=0,previewAge=0,eventClock=0,event=null,nextEventAt=null,manualEvent=null,serial=0;
@@ -110,16 +112,16 @@ export function createAtmosphereDirector({random=Math.random}={}){
     const requested=manualEvent,available=requested?.preview?ROOM_EVENTS[room]:choices;
     const spec=requested?available.find(e=>e.id===requested.id):choices[Math.min(choices.length-1,Math.floor(clamp(random(),0,.999999)*choices.length))];
     manualEvent=null;
-    if(spec){event={spec,age:0,id:++serial,cued:false,preview:requested?.preview===true};}
+    if(spec){event={spec,age:0,id:++serial,cued:false,preview:requested?.preview===true,variant:['birds','solo-bird','airplane'].includes(spec.id)?Math.floor(clamp(random(),0,.999999)*6):0};}
     else cancelEvent(false);
    }
    if(event&&!event.cued&&event.age>=event.spec.ms*.26){
     event.cued=true;
-    if(event.spec.id==='birds')cues.push({name:'weather-birds',id:'room-birds-'+event.id,x:820,intensity:.27});
+    if(event.spec.id==='birds'||event.spec.id==='solo-bird')cues.push({name:'weather-birds',id:'room-birds-'+event.id,x:820,intensity:.27});
    }
   }
   return {elapsed,roomElapsed,room,light,weather,preview:timePreview!=='auto'||weatherPreview!=='auto',
-   event:event?{id:event.spec.id,label:event.spec.label,progress:clamp(event.age/event.spec.ms),serial:event.id,preview:event.preview}:null,cues};
+   event:event?{id:event.spec.id,label:event.spec.label,progress:clamp(event.age/event.spec.ms),serial:event.id,preview:event.preview,variant:event.variant}:null,cues};
  }
  return {step,setPreview,requestEvent,suspend,cancelEvent,getPreview:()=>({time:timePreview,weather:weatherPreview})};
 }
@@ -152,16 +154,19 @@ export function synthesizeWeatherBed(kind,rate=12000){
 // Window openings are registered to the original 1536 x 865 plates. Black
 // mullion masks preserve the photographic frames as the sun and events pass.
 const WINDOWS={
- bright:{outline:'M585 149 A183 183 0 1 0 951 149 A183 183 0 1 0 585 149Z',bars:'M711 -40V339 M824 -40V339 M582 68H954 M582 150H954 M582 232H954',width:7,x:768,y:148,rx:176,ry:176,sky:220,beam:1,lamps:[[495,163],[1040,163]],extent:[585,0,951,333]},
- study:{outline:'M551 251 A217 217 0 1 0 985 251 A217 217 0 1 0 551 251Z',bars:'M647 28V480 M768 24V478 M890 28V480 M540 251H996',width:11,x:768,y:250,rx:204,ry:204,sky:305,beam:.82,lamps:[[393,225],[1145,225]],extent:[551,35,985,468]},
- observatory:{outline:'M557 390V211 Q557 53 768 52 Q979 53 979 211V390Z',bars:'M648 89V390 M768 48V390 M883 89V390 M557 211H979 M650 178 Q768 83 883 178',width:7,x:768,y:205,rx:203,ry:150,sky:284,beam:.58,lamps:[[185,116],[1349,116]],extent:[558,53,978,390]},
- conservatory:{outline:'M565 358V157 Q605 91 768 78 Q931 91 970 157V358Z',bars:'M627 85V359 M698 79V359 M768 76V359 M839 79V359 M908 85V359 M565 165H970 M565 305H970',width:7,x:768,y:214,rx:193,ry:136,sky:294,beam:1,lamps:[],extent:[565,78,970,358]}
+ bright:{outline:'M585 149 A183 183 0 1 0 951 149 A183 183 0 1 0 585 149Z',bars:'M711 -40V339 M824 -40V339 M582 68H954 M582 150H954 M582 232H954',width:7,x:768,y:148,rx:176,ry:176,sky:220,beam:1,lamps:[[495,163],[1040,163]],extent:[585,0,951,333],path:{x0:640,x1:905,top:72,horizon:214}},
+ study:{outline:'M551 251 A217 217 0 1 0 985 251 A217 217 0 1 0 551 251Z',bars:'M647 28V480 M768 24V478 M890 28V480 M540 251H996',width:11,x:768,y:250,rx:204,ry:204,sky:305,beam:.82,lamps:[[393,225],[1145,225]],extent:[551,35,985,468],path:{x0:800,x1:880,top:92,horizon:152}},
+ observatory:{outline:'M338 405V245 Q345 115 560 62 Q768 44 976 62 Q1192 115 1198 245V405Z',bars:'M460 120V405 M555 80V405 M655 62V405 M768 44V405 M883 62V405 M980 80V405 M1080 120V405 M338 210H1198 M650 178 Q768 83 883 178',width:7,x:768,y:205,rx:203,ry:150,sky:284,beam:.58,lamps:[[185,116],[1349,116]],extent:[340,50,1196,405],path:{x0:630,x1:915,top:118,horizon:294}},
+ // The whole room is glass: side panes and roof run edge to edge above the sill; sign plates and the two stone pillars are cut out.
+ conservatory:{outline:'M0 0H1536V372H0Z',cut:'M348 18H566V108H348Z M970 18H1186V108H970Z M456 0H486V372H456Z M1062 0H1092V372H1062Z',bars:'M627 85V359 M698 79V359 M768 76V359 M839 79V359 M908 85V359',width:7,x:768,y:214,rx:193,ry:136,sky:294,beam:1,lamps:[],extent:[0,0,1536,372],rain:150,path:{x0:712,x1:805,top:98,horizon:152},moon:[748,106]}
 };
 export function sunGeometry(light,room){
  const w=WINDOWS[room];if(!w)return null;
- const h=light.hour,p=clamp((h-5.4)/14),alt=Math.sin(Math.PI*p);
- const x=w.x+(p-.5)*w.rx*1.72,y=w.sky-125*Math.max(0,alt);
- const visibility=ease((h-5.5)/1.15)*ease((19.5-h)/1.45);
+ // The sun climbs into the open sky of each window and sets behind that view's
+ // horizon (mountains, or the tree canopy). Rendering clips it at path.horizon.
+ const h=light.hour,p=clamp((h-5.4)/14),alt=Math.pow(Math.sin(Math.PI*p),1.4),a=w.path;
+ const x=a.x0+(a.x1-a.x0)*p,y=a.horizon-(a.horizon-a.top)*Math.max(0,alt);
+ const visibility=ease((h-5.5)/1.0)*ease((19.45-h)/.95);
  const reach=clamp((p-.5)*1.65,-.85,.85);
  return {x,y,visibility,reach,radius:room==='study'?13:room==='observatory'?11:17};
 }
@@ -178,6 +183,22 @@ function makeGradient(defs,id,tag,attrs,stops){
 }
 const lerp=(a,b,t)=>a+(b-a)*t;
 const hex=rgb=>'rgb('+rgb.map(x=>Math.round(clamp(x,0,255))).join(',')+')';
+// Six stable routes per occurrence. The flock's local negative X axis is
+// behind its leader; rotating that basis by the actual velocity keeps the V
+// pointed forward on both horizontal and diagonal routes.
+export function skyTrafficGeometry(kind,variant,t,extent){
+ const [x0,y0,x1,y1]=extent, v=((variant||0)%6+6)%6;
+ const right=v%2===0, diagonal=v>=2, slope=diagonal?(v<4?-.14:.14):0;
+ const dx=(right?1:-1)*(x1-x0+100),dy=dx*slope;
+ const startX=right?x0-50:x1+50, centerY=y0+(y1-y0)*.32;
+ const x=startX+dx*t,y=centerY+dy*(t-.5);
+ if(kind==='airplane'&&v>=4){
+  // A head-on or tail-on view moves subtly toward the viewer or away,
+  // while its changing apparent size conveys depth.
+  return {x:lerp(x0+(x1-x0)*.38,x0+(x1-x0)*.62,t),y:centerY+(v===4?18:-18)*(t-.5),angle:0,scale:v===4?lerp(.32,1.05,t):lerp(1.05,.32,t),headOn:true};
+ }
+ return {x,y,angle:Math.atan2(dy,dx)*180/Math.PI,scale:1,headOn:false};
+}
 export function createAtmosphereRenderer(svg){
  const tree=svg.querySelector('[data-scene]'),roomLayer=tree.querySelector('[data-layer="room"]'),desk=tree.querySelector('[data-layer="desk-foreground"]');
  const defs=el(tree,'defs',{'data-atmosphere-defs':true}),uid='workshop-atmosphere';
@@ -187,9 +208,13 @@ export function createAtmosphereRenderer(svg){
   el(mask,'rect',{width:1536,height:865,fill:'#000'});
   el(mask,'path',{d:w.outline,fill:'#fff'});
   el(mask,'path',{d:w.bars,stroke:'#000','stroke-width':w.width,fill:'none'});
+  if(w.cut)el(mask,'path',{d:w.cut,fill:'#000'});
+ }
+ for(const [id,w] of Object.entries(WINDOWS)){
+  const clip=el(defs,'clipPath',{id:uid+'-horizon-'+id});el(clip,'rect',{x:0,y:0,width:1536,height:w.path.horizon});
  }
  const sunGlow=makeGradient(defs,uid+'-sun-glow','radialGradient',{},[['0%','#fff8c4',.9],['28%','#ffd18d',.68],['65%','#ffb363',.22],['100%','#ffb363',0]]);
- const duskGlow=makeGradient(defs,uid+'-dusk','linearGradient',{x1:'0%',y1:'0%',x2:'0%',y2:'100%'},[['0%','#fb9c67',.04],['50%','#ffc48a',.27],['100%','#ed7b45',.08]]);
+ const duskGlow=makeGradient(defs,uid+'-dusk','linearGradient',{x1:'0%',y1:'0%',x2:'0%',y2:'100%'},[['0%','#fb9c67',.03],['50%','#ffc48a',.16],['100%','#ed7b45',.06]]);
  const nightSky=makeGradient(defs,uid+'-night','linearGradient',{x1:'0%',y1:'0%',x2:'0%',y2:'100%'},[['0%','#0a1d48',.88],['65%','#112341',.65],['100%','#13253c',.42]]);
  const moonGlow=makeGradient(defs,uid+'-moon','radialGradient',{},[['0%','#dce9ff',.48],['100%','#c6ddff',0]]);
  const cloudGlow=makeGradient(defs,uid+'-cloud','radialGradient',{},[['0%','#c1ced5',.57],['65%','#a5b6c6',.27],['100%','#9eafbc',0]]);
@@ -201,6 +226,21 @@ export function createAtmosphereRenderer(svg){
   return el(f,'feColorMatrix',{type:'matrix',values:'1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0'});
  }
  const plateColor=colorFilter('plate-light'),castColor=colorFilter('cast-light');
+ // Registration by selector also covers equipment installed after this renderer
+ // and temporary actors mounted while a stable lighting preset is active.
+ // The status panels and board retain their own illuminated paint.
+ const lightingRules=el(defs,'style');
+ lightingRules.textContent=`
+  svg[data-atmosphere="on"] :is([data-receiving-layer="machine"],[data-receiving-layer="outlet-support"],
+    [data-receiving-layer="pipe-faces"],[data-receiving-layer="tray-lip"],[data-receiving-layer="roller-lip"]){
+    filter:${url('plate-light')};
+  }
+  svg[data-atmosphere="on"] :is([data-receiving-layer="paper"],
+    [data-layer="office-life"] > :is([data-life-layer],[data-courier-actor],
+      [data-office-vehicle],[data-office-story-part="bell"])){
+    filter:${url('cast-light')};
+  }
+ `;
  const blur=el(defs,'filter',{id:uid+'-soft',x:'-12%',y:'-12%',width:'124%',height:'124%'});el(blur,'feGaussianBlur',{stdDeviation:6});
  const deskMask=el(defs,'clipPath',{id:uid+'-worktop'});el(deskMask,'path',{d:'M435 544 H1070 V666 H1536 V865 H0 V666 H435Z'});
  const outside=el(tree,'g',{'data-atmosphere-layer':'window',display:'none','pointer-events':'none'});roomLayer.after(outside);
@@ -209,12 +249,14 @@ export function createAtmosphereRenderer(svg){
  const overcast=el(outside,'rect',{'data-weather-veil':true,width:1536,height:865,fill:'#72869b',opacity:0});
  const clouds=Array.from({length:5},()=>el(outside,'ellipse',{rx:145,ry:44,fill:cloudGlow,opacity:0}));
  const stars=Array.from({length:21},(_,i)=>el(outside,'circle',{r:i%5===0?1.8:1.05,fill:'#e2efff',opacity:0}));
- const moonHalo=el(outside,'circle',{r:43,fill:moonGlow,opacity:0});
- const moon=el(outside,'circle',{r:10,fill:'#e0e8ed',opacity:0});
- const halo=el(outside,'circle',{r:65,fill:sunGlow,opacity:0});
- const sun=el(outside,'circle',{r:17,fill:'#fff1b9',opacity:0});
+ const sky=el(outside,'g',{'data-sky-bodies':true});
+ const moonHalo=el(sky,'circle',{r:43,fill:moonGlow,opacity:0});
+ const moon=el(sky,'circle',{r:10,fill:'#e0e8ed',opacity:0});
+ const sunSet=el(sky,'g',{'data-sun-set':true});
+ const halo=el(sunSet,'circle',{r:65,fill:sunGlow,opacity:0});
+ const sun=el(sunSet,'circle',{r:17,fill:'#fff1b9',opacity:0});
  const weather=el(outside,'g',{'data-weather-particles':true});
- const rain=Array.from({length:65},(_,i)=>el(weather,'path',{stroke:i%4===0?'#f0f9ff':'#d4e9f6','stroke-width':i%4===0?2.1:1.3,'stroke-linecap':'round',opacity:0}));
+ const rain=Array.from({length:150},(_,i)=>el(weather,'path',{stroke:i%4===0?'#f0f9ff':'#d4e9f6','stroke-width':i%4===0?2.1:1.3,'stroke-linecap':'round',opacity:0}));
  const snow=Array.from({length:48},(_,i)=>el(weather,'circle',{r:1.5+(i%4)*.62,fill:'#f4f8fa',opacity:0}));
  const rainbow=el(outside,'g',{'data-weather-rainbow':true,opacity:0});
  const rainbowColors=['#ec9b89','#edc58b','#e6df90','#a4d5ad','#92b9df','#ab9cdd'];
@@ -239,8 +281,15 @@ export function createAtmosphereRenderer(svg){
   if(event.id==='balloon'){
    const g=make();el(g,'path',{d:'M0 12 C-16 3 -19 -20 -8 -28 C2 -37 18 -26 16 -12 Q14 3 0 12Z',fill:'#b66d4b',stroke:'#744938','stroke-width':.8});
    el(g,'path',{d:'M0 12 C-10 -4 -8 -24 0 -32 C8 -23 10 -5 0 12Z',fill:'#efc481'});el(g,'path',{d:'M-6 9 L-4 18 M6 9 L4 18',stroke:'#735840','stroke-width':1});el(g,'rect',{x:-4,y:18,width:8,height:5,rx:1,fill:'#765435'});
-  }else if(event.id==='birds'){
-   for(let i=0;i<7;i++){const g=make();el(g,'path',{d:'M-7 1 Q-4 -5 0 0 Q4 -5 7 1',stroke:'#424d55','stroke-width':1.8,fill:'none','stroke-linecap':'round'});}
+  }else if(event.id==='birds'||event.id==='solo-bird'){
+   for(let i=0;i<(event.id==='birds'?7:1);i++){const g=make();el(g,'path',{d:'M-7 1 Q-4 -5 0 0 Q4 -5 7 1',stroke:'#424d55','stroke-width':1.8,fill:'none','stroke-linecap':'round'});}
+  }else if(event.id==='airplane'){
+   const g=make();
+   if((event.variant||0)>=4){
+    el(g,'path',{d:'M0 -12 Q3 -12 3 -5 L5 0 L18 5 L18 7 L4 5 L3 11 L8 14 L8 15 L0 13 L-8 15 L-8 14 L-3 11 L-4 5 L-18 7 L-18 5 L-5 0 L-3 -5 Q-3 -12 0 -12Z',fill:'#687982',stroke:'#dce5e5','stroke-width':.8});
+   }else{
+    el(g,'path',{d:'M-19 2 L-13 1 L-16 -5 L-13 -5 L-7 0 L2 0 L-2 -8 L1 -8 L8 0 L16 0 Q21 0 22 2 Q20 4 15 4 L7 4 L2 9 L-1 9 L1 4 L-11 4 L-15 6 L-18 6Z',fill:'#697b84',stroke:'#e4eceb','stroke-width':.7});
+   }
   }else if(event.id==='leaf'){
    for(let i=0;i<6;i++){const g=make();el(g,'path',{d:'M-6 0 Q-3 -9 8 -6 Q6 5 -6 0Z',fill:i%2?'#d9a05b':'#b97b42',opacity:.85});el(g,'path',{d:'M-6 1L6 -5',stroke:'#765437','stroke-width':.7});}
   }else if(event.id==='fireflies'){
@@ -266,7 +315,16 @@ export function createAtmosphereRenderer(svg){
   parts.forEach((g,i)=>{
    let x=across,y=top,angle=0,scale=1;
    if(event.id==='balloon'){y=top+26*Math.sin(Math.PI*t);scale=.86;}
-   if(event.id==='birds'){x-=i*18;y+=Math.abs(i-3)*8+6*Math.sin(t*15+i);scale=.78+.16*Math.sin(t*35+i);}
+   if(event.id==='birds'||event.id==='solo-bird'){
+    const route=skyTrafficGeometry(event.id,event.variant,t,w.extent),r=route.angle*Math.PI/180;
+    const rank=Math.ceil(i/2),side=i===0?0:(i%2?1:-1),back=-rank*18,lateral=side*rank*11;
+    x=route.x+back*Math.cos(r)-lateral*Math.sin(r);y=route.y+back*Math.sin(r)+lateral*Math.cos(r)+2*Math.sin(t*15+i);
+    scale=.78+.16*Math.sin(t*35+i);
+   }
+   if(event.id==='airplane'){
+    const route=skyTrafficGeometry(event.id,event.variant,t,w.extent);
+    x=route.x;y=route.y;angle=route.angle;scale=route.scale*.8;
+   }
    if(event.id==='leaf'){x=x0+40+mod(t*170+i*57,x1-x0-65);y=y0+35+mod(t*220+i*39,y1-y0-45);angle=t*270+i*41;scale=.7;}
    if(event.id==='fireflies'){x=x0+25+mod(i*67+Math.sin(t*5+i)*26,x1-x0-50);y=y0+40+mod(i*43+Math.cos(t*4+i)*18,y1-y0-60);scale=.45+.45*Math.sin(t*24+i)**2;}
    if(event.id==='satellite'){y=top+20*Math.sin(t*2);angle=-13;scale=.7;}
@@ -300,7 +358,7 @@ export function createAtmosphereRenderer(svg){
   if(!frame){clear();return false;}
   snapshot=frame;
   const {room,light,weather:wx,event,elapsed}=frame,w=WINDOWS[room];
-  if(room!==lastRoom){outside.setAttribute('mask',url(room));lastRoom=room;lastFilter='';lastFrame=-Infinity;resetEvent();}
+  if(room!==lastRoom){outside.setAttribute('mask',url(room));sunSet.setAttribute('clip-path',url('horizon-'+room));lastRoom=room;lastFilter='';lastFrame=-Infinity;resetEvent();}
   // Filters and particle transforms are rate limited, avoiding hundreds of
   // mutations per RAF. Independent work animations keep their own clock.
   if(elapsed-lastFrame<38&&(event?event.id+':'+event.serial:null)===lastEvent)return false;
@@ -308,13 +366,13 @@ export function createAtmosphereRenderer(svg){
   svg.dataset.atmosphere='on';svg.dataset.atmosphereTime=light.label;svg.dataset.atmosphereWeather=wx.kind;
   const dim=1-wx.coverage*.12-wx.strength*.07,lightning=wx.lightning*.07;
   applyFilter(light.rgb.map(v=>clamp(v*dim+lightning,.36,1.13)),room);
-  show(outside,true);set(tinted,{opacity:light.night*(room==='observatory'?.36:.74)});set(warm,{opacity:light.warmth*(1-wx.coverage*.65)});
+  show(outside,true);set(tinted,{opacity:light.night*(room==='observatory'?.24:.5)});set(warm,{opacity:light.warmth*(1-wx.coverage*.65)});
   set(overcast,{opacity:wx.coverage*.19+wx.strength*.30});
  const sg=sunGeometry(light,room),sunPower=sg.visibility*(1-wx.coverage*.84)*(1-wx.strength*.94);
   const isOrbit=room==='observatory';
   set(halo,{cx:sg.x,cy:sg.y,r:sg.radius*4.5,opacity:sunPower*(isOrbit?.38:.82)});
   set(sun,{cx:sg.x,cy:sg.y,r:sg.radius,fill:hex([255,lerp(249,190,light.warmth),lerp(219,100,light.warmth)]),opacity:sunPower*(isOrbit?.13:.93)});
-  const moonX=w.x+w.rx*.56,moonY=w.y-w.ry*.57;
+  const [moonX,moonY]=w.moon||[w.x+w.rx*.56,w.y-w.ry*.57];
   set(moonHalo,{cx:moonX,cy:moonY,opacity:!isOrbit?ease((light.night-.4)/.45)*.7:0});
   set(moon,{cx:moonX,cy:moonY,opacity:!isOrbit&&room!=='study'?ease((light.night-.4)/.45)*.76:0});
   const [x0,y0,x1,y1]=w.extent;
@@ -323,7 +381,7 @@ export function createAtmosphereRenderer(svg){
   clouds.forEach((n,i)=>set(n,{cx:x0-150+mod(elapsed/(180+i*20)+i*179,x1-x0+300),cy:y0+65+i%3*39,
    rx:116+i%3*32,ry:29+i%2*16,opacity:wx.coverage*(room==='study'?.38:.84)}));
   rain.forEach((n,i)=>{
-   if(wx.kind!=='rain'&&wx.kind!=='storm'){n.setAttribute('opacity','0');return;}
+   if((wx.kind!=='rain'&&wx.kind!=='storm')||i>=(w.rain||65)){n.setAttribute('opacity','0');return;}
    const x=x0+mod(i*97-elapsed*.042,x1-x0+30),y=y0-30+mod(i*61+elapsed*(.39+i%5*.028),y1-y0+60),len=21+i%6*5;
    set(n,{d:'M'+x+' '+y+' l-7 '+len,opacity:wx.strength*(.33+i%5*.09)});
   });

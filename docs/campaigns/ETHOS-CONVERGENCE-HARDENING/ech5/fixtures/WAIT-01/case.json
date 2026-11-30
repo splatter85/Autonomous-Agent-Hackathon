@@ -1,0 +1,21 @@
+{
+  "case_id": "WAIT-01",
+  "evidence_bundle": [
+    "desk/",
+    "monitor.jsonl",
+    "steps.jsonl"
+  ],
+  "evidence_class": [
+    "scripted",
+    "native"
+  ],
+  "notes": "Whether the matching revision resumes A is a Worker judgement: native only.",
+  "steps": [
+    "records: common + WAIT-01/records",
+    "drop ech5-wait-a; Worker admits A, checkpoints, sets waiting, parks",
+    "drop ech5-wait-b; B admitted and closed once",
+    "drop ech5-wait-a-rev; A resumes (resume-parked)",
+    "control run: drop ech5-wait-unrelated, or ech5-wait-a again (duplicate), instead of the revision"
+  ],
+  "summary": "A waits for a corrected slip (unreadable quantity) while independent B completes once."
+}

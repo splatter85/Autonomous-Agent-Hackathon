@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DAY_LENGTH_MS,START_HOUR,lightAt,sunGeometry,weatherAt,weatherChoices,ROOM_EVENTS,createAtmosphereDirector,synthesizeWeatherBed} from './atmosphere.mjs';
+import {DAY_LENGTH_MS,START_HOUR,lightAt,sunGeometry,weatherAt,weatherChoices,ROOM_EVENTS,skyTrafficGeometry,createAtmosphereDirector,synthesizeWeatherBed} from './atmosphere.mjs';
 import {createWorkshopSound} from './sound.js';
 
 test('daylight transitions continuously, warms at sunset and returns to night',()=>{
@@ -103,8 +103,42 @@ test('rain maintains energy across loop seam and storm-to-rain boundary',()=>{
  let prior=null,found=false;
  for(let t=0;t<1000000;t+=20){
   const f=weatherAt(t,'bright');
-  if(prior?.kind==='storm'&&f.kind==='rain'){assert.ok(prior.soundStrength>.95&&f.soundStrength>.95);found=true;break;}
+  if(prior?.kind==='storm'&&f.kind==='rain'){
+   assert.ok(prior.soundStrength>.95&&f.soundStrength>.95);
+   assert.equal(prior.strength,prior.soundStrength);
+   assert.equal(f.strength,f.soundStrength);
+   found=true;break;
+  }
   prior=f;
  }
  assert.ok(found);
+});
+
+test('unrelated weather breaks still fade precipitation to and from dry weather',()=>{
+ const at=time=>weatherAt(time,'bright');
+ for(const time of [80000,245000,480000,491000,756000]){
+  assert.equal(at(time).strength,0,at(time).kind);
+ }
+ assert.ok(at(80000).coverage>.5);
+ assert.equal(at(491000).coverage,0);
+ assert.equal(at(375000).kind,'snow');
+ assert.equal(at(375000).strength,0);
+ assert.ok(at(390000).strength>.6);
+ assert.ok(at(479900).strength<.01);
+ assert.ok(at(755900).strength<.01);
+});
+
+test('sky routes lead the flock in the travel direction and aircraft show depth',()=>{
+ const extent=[585,0,951,333];
+ for(let variant=0;variant<6;variant++){
+  const a=skyTrafficGeometry('birds',variant,.3,extent),b=skyTrafficGeometry('birds',variant,.7,extent);
+  const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+  assert.ok(Math.abs(Math.sin((angle-a.angle)*Math.PI/180))<1e-9 && Math.cos((angle-a.angle)*Math.PI/180)>.999);
+  assert.equal(b.x>a.x,variant%2===0);
+ }
+ for(const variant of [4,5]){
+  const a=skyTrafficGeometry('airplane',variant,.2,extent),b=skyTrafficGeometry('airplane',variant,.8,extent);
+  assert.ok(a.headOn&&b.headOn);assert.equal(b.scale>a.scale,variant===4);
+ }
+ assert.ok(!ROOM_EVENTS.observatory.some(e=>['birds','solo-bird','airplane'].includes(e.id)));
 });

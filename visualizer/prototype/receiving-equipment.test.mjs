@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {RECEIVING_GEOMETRY as G,MACHINE_CHOICES,PIPE_CHOICES,installReceivingEquipment} from './receiving-equipment.mjs';
+import {RECEIVING_GEOMETRY as G,MACHINE_CHOICES,PIPE_CHOICES,DEFAULT_RECEIVING_STYLE_PRESET,RECEIVING_STYLE_PRESETS,installReceivingEquipment} from './receiving-equipment.mjs';
 
 // A minimal SVG tree exercises the production installer, mounts, and removals.
 class Element {
@@ -14,6 +14,11 @@ class Element {
   insertBefore(node,at){
     node.remove();node.parent=this;
     const index=this.children.indexOf(at);assert.notEqual(index,-1);this.children.splice(index,0,node);
+  }
+  get parentNode(){return this.parent??null;}
+  get nextSibling(){
+    if(!this.parent)return null;
+    return this.parent.children[this.parent.children.indexOf(this)+1]??null;
   }
   replaceChildren(){for(const child of [...this.children])child.remove();}
   querySelector(query){
@@ -32,6 +37,9 @@ function workstation(){
   for(const name of ['machine-indicators','props','near-tray-lips','foreground-arms','indicators']){
     const layer=doc.createElementNS(null,'g');layer.setAttribute('data-layer',name);tree.append(layer);
   }
+  const rims=tree.querySelector('[data-layer="near-tray-lips"]');
+  const pending=doc.createElementNS(null,'g');pending.setAttribute('data-indicator','pending-label');rims.append(pending);
+  const dispatch=doc.createElementNS(null,'g');dispatch.setAttribute('data-status-engraving','dispatch');rims.append(dispatch);
   return {svg,tree};
 }
 test('receiving geometry registers the existing routes/pickup and oblique new feeder once',()=>{
@@ -44,8 +52,28 @@ test('receiving geometry registers the existing routes/pickup and oblique new fe
   assert.deepEqual(G.feedDirection,{x:1,y:0});
   assert.ok(Object.isFrozen(G.feeder)&&Object.isFrozen(G.intakeRoute[0]));
 });
+test('combined intake and pipe presets expose the four supported style families',()=>{
+  assert.deepEqual(RECEIVING_STYLE_PRESETS,[
+    {id:'legacy',label:'Original',machine:'legacy',inbound:'legacy',outlet:'legacy'},
+    {id:'retro',label:'Retro Mechanical',machine:'retro',inbound:'classic',outlet:'classic'},
+    {id:'industrial',label:'Industrial',machine:'industrial',inbound:'industrial',outlet:'industrial'},
+    {id:'smart',label:'Futuristic',machine:'smart',inbound:'transit',outlet:'transit'}
+  ]);
+  assert.equal(DEFAULT_RECEIVING_STYLE_PRESET,'retro');
+  assert.ok(Object.isFrozen(RECEIVING_STYLE_PRESETS));
+  for(const preset of RECEIVING_STYLE_PRESETS){
+    assert.ok(Object.isFrozen(preset));
+    assert.ok(MACHINE_CHOICES.some(choice=>choice.id===preset.machine));
+    assert.ok(PIPE_CHOICES.some(choice=>choice.id===preset.inbound));
+    assert.ok(PIPE_CHOICES.some(choice=>choice.id===preset.outlet));
+  }
+});
 test('27 registered style combinations preserve each active paper mount and paint the intended family',()=>{
   const {svg,tree}=workstation(),ui=installReceivingEquipment(svg);
+  const pending=svg.querySelector('[data-indicator="pending-label"]');
+  const tray=svg.querySelector('[data-receiving-layer="tray-lip"]');
+  const pendingLayer=svg.querySelector('[data-receiving-layer="pending-label"]');
+  const roller=svg.querySelector('[data-receiving-layer="roller-lip"]');
   const paper=svg.ownerDocument.createElementNS(null,'g');
   ui.paperLayer.append(paper);
   const mounted=[...tree.children];
@@ -57,6 +85,10 @@ test('27 registered style combinations preserve each active paper mount and pain
     assert.equal(svg.querySelector('[data-pipe-shell="inbound"]').attrs['data-pipe-style'],inbound.id);
     assert.equal(svg.querySelector('[data-pipe-shell="outlet"]').attrs['data-pipe-style'],outlet.id);
     assert.equal(paper.parent,ui.paperLayer);
+    assert.equal(pending.parent,pendingLayer);
+    assert.ok(tree.children.indexOf(tray)<tree.children.indexOf(pendingLayer));
+    assert.ok(tree.children.indexOf(pendingLayer)<tree.children.indexOf(ui.paperLayer));
+    assert.ok(tree.children.indexOf(ui.paperLayer)<tree.children.indexOf(roller));
     assert.deepEqual(tree.children,mounted);
     assert.notEqual(svg.querySelector('[data-equipment-motion="scan"]').attrs.opacity,'0.00');
     checked++;
@@ -67,7 +99,11 @@ test('27 registered style combinations preserve each active paper mount and pain
   assert.ok(tree.children.indexOf(front)<tree.children.indexOf(svg.querySelector('[data-layer="foreground-arms"]')));
 });
 test('selection validation is atomic, lifecycle is idempotent, and style switches keep source count',()=>{
-  const {svg,tree}=workstation(),original=[...tree.children],ui=installReceivingEquipment(svg);
+  const {svg,tree}=workstation(),original=[...tree.children];
+  const pending=svg.querySelector('[data-indicator="pending-label"]');
+  const pendingParent=pending.parent;
+  const pendingNext=pending.nextSibling;
+  const ui=installReceivingEquipment(svg);
   assert.match(ui.feederClip,/feed-plane\)$/);
   assert.throws(()=>ui.setStyles({machine:'retro',inbound:'invalid'}),RangeError);
   assert.ok(svg.querySelector('[data-machine-shell="legacy"]'));
@@ -82,4 +118,6 @@ test('selection validation is atomic, lifecycle is idempotent, and style switche
   ui.reset();assert.equal(svg.querySelector('[data-equipment-motion="scan"]').attrs.opacity,'0.00');
   ui.dispose();ui.dispose();
   assert.deepEqual(tree.children,original);
+  assert.equal(pending.parent,pendingParent);
+  assert.equal(pending.nextSibling,pendingNext);
 });

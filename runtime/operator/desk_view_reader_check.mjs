@@ -33,7 +33,7 @@ const feed = createObservationFeed(source, {
   onUpdate: state => {
     if (state.status === 'connecting') return;
     const view = state.view;
-    states.push({call: calls, status: state.status, view: view && {
+    states.push({call: calls, status: state.status, cues: state.cues ?? [], view: view && {
       received: view.received, completed: view.completed, reviewCount: view.reviewCount,
       dispatched: view.dispatched, delivered: view.delivered, director: view.director,
       continuity: view.continuity, activity: view.activity, phase: view.phase, activeItem: view.activeItem,

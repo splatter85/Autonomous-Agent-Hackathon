@@ -1,0 +1,81 @@
+source: 292ac18 + new tests only
+test_check_marks_sent_only_when_the_body_is_the_one_sent (test_receiving.ReplyTest.test_check_marks_sent_only_when_the_body_is_the_one_sent) ... FAIL
+test_check_stays_pending_when_the_body_cannot_be_read (test_receiving.ReplyTest.test_check_stays_pending_when_the_body_cannot_be_read) ... 
+  test_check_stays_pending_when_the_body_cannot_be_read (test_receiving.ReplyTest.test_check_stays_pending_when_the_body_cannot_be_read) [404] ... FAIL
+  test_check_stays_pending_when_the_body_cannot_be_read (test_receiving.ReplyTest.test_check_stays_pending_when_the_body_cannot_be_read) [dropped] ... FAIL
+test_check_stays_pending_when_the_body_cannot_be_read (test_receiving.ReplyTest.test_check_stays_pending_when_the_body_cannot_be_read) ... FAIL
+test_check_flags_two_deliveries_for_the_owner (test_receiving.ReplyTest.test_check_flags_two_deliveries_for_the_owner) ... ERROR
+
+======================================================================
+ERROR: test_check_flags_two_deliveries_for_the_owner (test_receiving.ReplyTest.test_check_flags_two_deliveries_for_the_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 977, in test_check_flags_two_deliveries_for_the_owner
+    self.assertTrue(any('delivered 2 times' in flag for flag in result['flags']), result)
+                                                                ~~~~~~^^^^^^^^^
+KeyError: 'flags'
+
+======================================================================
+FAIL: test_check_marks_sent_only_when_the_body_is_the_one_sent (test_receiving.ReplyTest.test_check_marks_sent_only_when_the_body_is_the_one_sent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 956, in test_check_marks_sent_only_when_the_body_is_the_one_sent
+    self.assertEqual((changed['found'], changed['state']), (1, 'pending'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'sent') != (1, 'pending')
+
+First differing element 1:
+'sent'
+'pending'
+
+- (1, 'sent')
++ (1, 'pending')
+
+======================================================================
+FAIL: test_check_stays_pending_when_the_body_cannot_be_read (test_receiving.ReplyTest.test_check_stays_pending_when_the_body_cannot_be_read) [404]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 967, in test_check_stays_pending_when_the_body_cannot_be_read
+    self.assertEqual((result['found'], result['state']), (1, 'pending'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'sent') != (1, 'pending')
+
+First differing element 1:
+'sent'
+'pending'
+
+- (1, 'sent')
++ (1, 'pending')
+
+======================================================================
+FAIL: test_check_stays_pending_when_the_body_cannot_be_read (test_receiving.ReplyTest.test_check_stays_pending_when_the_body_cannot_be_read) [dropped]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 967, in test_check_stays_pending_when_the_body_cannot_be_read
+    self.assertEqual((result['found'], result['state']), (1, 'pending'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'sent') != (1, 'pending')
+
+First differing element 1:
+'sent'
+'pending'
+
+- (1, 'sent')
++ (1, 'pending')
+
+======================================================================
+FAIL: test_check_stays_pending_when_the_body_cannot_be_read (test_receiving.ReplyTest.test_check_stays_pending_when_the_body_cannot_be_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\source\workspaces\agentware-v15-ech3\runtime\operator\test_receiving.py", line 970, in test_check_stays_pending_when_the_body_cannot_be_read
+    self.assertEqual(bad_id['state'], 'pending')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sent' != 'pending'
+- sent
++ pending
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.705s
+
+FAILED (failures=4, errors=1)

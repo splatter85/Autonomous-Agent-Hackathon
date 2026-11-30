@@ -1,0 +1,23 @@
+{
+  "platform": "Windows Splatter",
+  "deviceId": "22b597b4-084b-4704-942c-300126c7ac06",
+  "sourceCommit": "f388f7965dcf217788f050db7e75ed5bad653961",
+  "releaseDirectory": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-f388f79",
+  "bind": "127.0.0.1",
+  "port": 58022,
+  "processId": 15964,
+  "studio": "http://127.0.0.1:58022/prototype/test-studio.html",
+  "viewer": "http://127.0.0.1:58022/prototype/",
+  "httpReadback": {
+    "studio": 200,
+    "viewer": 200
+  },
+  "preservedPreviousPreview": {
+    "port": 58021,
+    "processId": 7316,
+    "releaseDirectory": "C:\\Users\\splat\\agent-visualizer-releases\\package-f-ed7107d"
+  },
+  "sourceDisabled": true,
+  "shippedMusicTracks": 0,
+  "liveDeskDeployment": false
+}

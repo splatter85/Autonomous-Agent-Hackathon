@@ -56,3 +56,41 @@ Runtime a85f798ef000934022b64dcfaba782e4e99552e2 exports 79 payload files totali
 The final Windows standalone check verified every exported Git object, byte count and SHA-256, loaded the actual courier-to-feeder sequence from a cold copy, and passed twelve boundary tests including pickup-to-final refresh and exact entry configuration preservation. [Qualification](prototype/evidence/polish-e/qualification/README.md#standalone-release-and-reproduction) · [Original art/sound provenance](prototype/work-notes/polish-e-provenance.md) · [Entry handoff and publication](prototype/evidence/polish-e/delivery.md).
 
 Each entry receives a separate copy pinned to that same canonical runtime. Neither adapter nor live desk is changed by staging the copy. Old snapshot-only publications remain valid and visually neutral. The optional captured receipt occurrence requires the separately coordinated [Package E source contract](prototype/RUNTIME_INTERFACE.md#av20--package-e-optional-original-capture-evidence); full AV16 remains open.
+
+
+## Package H isolated distribution
+
+Package H uses the same explicit runtime export allowlist and immutable standalone procedure. [H delivery](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/evidence/polish-h/delivery-final.md) records the final exact Git source, new release directory, manifest, resolved dependency closure and new Splatter preview. [H quality report](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/visualizer/prototype/work-notes/polish-h-closeout.md) distinguishes the broad first-candidate capture and performance receipts from the final affected reruns. Earlier A-G release roots and preview listeners are preserved. No live contest desk is refreshed by this isolated package.
+
+## Package I Phase 1 isolated distribution
+
+Runtime `948195764233bf4d30d7c94d2b80d145c1bb07e8` adds exactly three allowlisted modules: `worker-groove.mjs`, `music-performance.mjs` and `performance-beat-grid.mjs`. The export has 101 files / 13,640,772 bytes, 133 closed static dependency edges and unchanged disabled-source defaults. Its standalone root is `C:\Users\splat\agent-visualizer-releases\package-i-9481957`, served on numeric loopback 58025. Earlier candidate, H and other immutable release roots remain unchanged.
+
+[Phase 1 delivery](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/DELIVERY.md) links exact Git/manifest/HTTP byte verification, cold starts, quartet and real nib-contact captures, native records and publication. Studio uses a labelled synthetic clock. Actual playback uses user-selected browser-local Boy Band or K-Pop music with measured rhythmic support; no commercial tracks are bundled. This separate release does not refresh a live contest entry.
+
+
+## Package I Phase 2 isolated distribution
+
+Qualified runtime `b021dd4961e4768822f4d1619549cc0f617c0629` adds `performance-variations.mjs` and `performance-effects.mjs` to the explicit allowlist. The fresh canonical export contains **103 files / 13,676,259 bytes**, with **137 closed static dependency edges**. Its manifest SHA-256 is `7054aab2c576890b1e229e52ef87fd12c45635cb087f24910569ddedf987cfc3`.
+
+The separate immutable root is `C:\Users\splat\agent-visualizer-releases\package-i-phase2-b021dd4`, served on [numeric loopback 58026](http://127.0.0.1:58026/prototype/); [Studio](http://127.0.0.1:58026/prototype/test-studio.html) uses the same export. All 103 payloads match raw Git blobs, manifest lengths/digests, disk and actual HTTP responses. Independent cold probes check 89 distinct fetched resources and public Bell/solo/Stop behavior. The ordinary default is Demonstration with source disabled and no owner music bundled.
+
+[Phase 2 delivery](https://github.com/splatter85/Autonomous-Agent-Hackathon/blob/139b3531375fac29289482472dc4f83323268a5b/docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-DELIVERY.md) links exact preservation, cold readbacks and source pins. Twelve prior immutable copies / 1,117 payloads and previous numeric-loopback preview roots are unchanged, including the separate Phase 1 port 58025. Native records and later evidence/NAV/RAM commits retain the qualified runtime pin. Neither live contest desk is refreshed.
+
+## Combined H controls and Package I Phase 2 source
+
+The combined source uses the H controls branch and the Package I Phase 2 runtime. Its export allowlist includes the H animation scrubber, timeline and observed-paper module alongside the five Package I performance modules. The upstream Package I Phase 2 hashes, payload count and port above identify the separate release. Export and verify the combined source from its own commit.
+
+## Normal local viewer entrypoints
+
+Export each qualified candidate to a fresh direct child of the shared release directory. Promote a verified export in one operation. The previous release stays available for rollback and for any page still using it.
+
+```powershell
+python -B tools/viewer_current.py --releases $releaseRoot promote --release $releaseName --commit $releaseCommit
+python -B tools/viewer_current.py --releases $releaseRoot show
+python -B tools/viewer_current.py --releases $releaseRoot serve --port $previewPort
+```
+
+Standalone previews, the normal Hermes launcher and the normal Codex observation bridge can use that same release root. Pass `--viewer-current` to the native desk adapter or launcher, with its existing desk settings and port. Keep fixed `--viewer` bindings for archived and judged runs. Desk servers still supply their own observation settings and any already-authorized controls. Standalone previews open in Demonstration mode. The installed shared-library helper can supply one private music library to these origins without placing any audio in the release.
+
+The normal `/prototype/` and Studio addresses stay stable. A page opened or refreshed after promotion uses the new release. Its relative modules and assets retain the selected release for the life of the page, so a promotion during load cannot split the module graph. Refresh existing pages to pick up the new runtime. Leave older exports in their original folders so already-open pages can finish loading.

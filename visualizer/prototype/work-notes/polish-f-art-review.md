@@ -1,0 +1,42 @@
+# Package F supporting-cast render review
+
+## Preserved starting point
+
+The [baseline receipt](../evidence/polish-f/colleagues/baseline/receipt.json) records the immutable F1/F2 standalone on Windows Splatter at port 58021. Chromium 147.0.7727.15 served app.js SHA-256 `48374e451a22c6eb2fb64060ebcf33377a845fd092037d2199a9abc8bc496203`, matching the qualified source `ed7107de5d7f3f5db958f51934bb4f55f0b716b4`. Both the bright studio and teal study ran walking, rolling, coffee and birthday. The [capture harness](../qa/polish-f-colleague-review.mjs) advances each ordinary animation callback in sequence, at most 16 ms at a time. It preserves the production camera and every foreground occluder. Eight 1536 × 865 keyframes and eight compact strips show 42 phases in native-size crops. No browser errors or unexpected source requests occurred. All eight scenes cleared the rear layer at the end.
+
+| Baseline observation | Evidence and decision |
+| --- | --- |
+| The first coffee drinker and raised cup disappear behind the intake. Only a sliver of the left eye survives, while the second drinker is visible. | [Bright coffee sequence](../evidence/polish-f/colleagues/baseline/bright-coffee-sequence.jpg) and [study coffee sequence](../evidence/polish-f/colleagues/baseline/study-coffee-sequence.jpg). Place drinkers near x480 and x600, with the copier around x540. Move its hand contacts with the physical lid. Direct the drink toward the mouth and leave clearance beside the eye. |
+| The left birthday pole bisects the holder's face. The outlet hides the fourth holder at the gather. | [Birthday sequence](../evidence/polish-f/colleagues/baseline/bright-birthday-sequence.jpg) and [study full stage](../evidence/polish-f/colleagues/baseline/study-birthday.jpg). Keep the birthday text on the sides and the cake near x1000. Place the left pole outside the eye line and the right holder in the visible gap between cake and outlet. Keep the same entry, setup, gather, teardown and exit cues. |
+| The walking and rolling extras share the same mask, shoulder width and long smooth outline. At their greeting their arm ends in an undifferentiated rounded stroke. | [Walking greeting](../evidence/polish-f/colleagues/baseline/bright-passer-walking-sequence.jpg) and [rolling greeting](../evidence/polish-f/colleagues/baseline/study-passer-rolling-sequence.jpg). Distinguish head, optic, proportions and support. Use a dark wrist cuff and split gripper. Preserve the existing exchange and Worker priority. |
+| The photographed desk naturally hides much of the lower legs and wheels in production. | Review the production stage for plausibility, then use an explicitly identified inspector solo to evaluate planted feet, tread rotation and continuous support that the full shot conceals. |
+
+The copier presently uses a single pale lid face, flat side and horizontal slot. The cups have angular outlines and lack a visible grasp. Target these demonstrated issues when checking contacts and material highlights. The baseline leaves the cake visible and the banner text legible. The capture harness uses muted audio and controlled frame time; owner listening and fatigue acceptance remain open.
+
+## Independent F3 inspection
+
+A fresh headless Chromium on Splatter ran six first-to-last bookmark sequences through the public studio API. The browser executed each pending animation callback in order. At each of the 18 bookmarks the capture clock reached the exact target, held scene time and ownership across another 960 ms, and rejected a duplicate target. Stop returned to the 1536 × 865 production view and removed the actors. Bolt owned the paper at 3000 and 4920 ms and the rollers owned it at 5500 ms. Pixel owned the idle pen throughout the sampled manipulation. Bright and study office frames included walking, rolling, both sips and birthday setup.
+
+The [first comparison](../evidence/polish-f/colleagues/f3-inspector/visible-vs-export.jpg) exposed a tan live solo background and dark saved background. Capturing after Stop could also attribute an empty scene to the prior event. The inspector author repaired both. On a fresh browser and server, the [recheck receipt](../evidence/polish-f/colleagues/f3-inspector/recheck/review.json) confirms the matching RGB (24,36,33) background and rejection of a stopped frame. All 18 saved PNGs matched their visible solo views within a mean absolute difference of 0.3 per color channel on the 0–255 scale. The full production coffee comparison stayed within 0.03 per channel. The [corrected comparison](../evidence/polish-f/colleagues/f3-inspector/recheck/visible-vs-export.jpg) includes copier contact, banner gathering, feeder sheet insertion and a held pen. No browser errors occurred.
+
+## F4 original colleagues
+
+| Design | Construction and motion |
+| --- | --- |
+| Lark | Tall tapered instrument chassis, angled eye housing, unequal optical barrels, long shins and two planted toe plates. The existing passer exchange raises an open two-prong hand. |
+| Spool | Broad drum-shaped body, inset scan bar, collar, low suspension and driven wheel hubs. A second service build at the birthday has a short lamp mast and different chest badge. |
+| Pip | Compact biped with a pitched copper hood, concentric round iris, armored chest boss and short heels. The outside gripper carries the cup at its handle throughout both sips. |
+
+The [cast and contact sheet](../evidence/polish-f/colleagues/f4/cast-production-and-solo.jpg) and [capture pins](../evidence/polish-f/colleagues/f4/capture.json) show the three designs at the same greeting, sip and birthday marks. An initial solo revealed a narrow gap under the tapered shells. The final design adds a visible hip carrier and thigh bearings. Each shoulder, elbow, wrist, shoe and hub belongs to its actor. Cup rear handles and front pads share the final hand transform.
+
+Fifteen focused Node tests passed across the cast, office-life policy and greeting coordinator. New tests cover duplicate-safe material IDs, wheel/biped and birthday identities, cup parentage, wave cleanup, thousands of forward/reverse planted stances and both feet settling on their mark. The older optional C16 DOM-emulation fixture needs an unavailable `@napi-rs/canvas` dependency. Qualification used actual Chromium for the visual and motion checks. The independent native-frame review confirmed 315 grounded passage frames, 280 planted contacts with at most 0.019 px slip and both wheel hubs rotating through all 315 sampled rolling frames.
+
+F4 preserves the original coffee and banner locations for before-and-after comparison. The first cup and fourth birthday face each contribute zero production pixels in both bright and study at the examined marks. The actual isolated sips also show the cup rim rising to the eye line. These specific contact and placement findings carry into F5.
+
+## F5 supporting-scene corrections
+
+At the [first sip in the bright studio](../evidence/polish-f/colleagues/f5/bright-coffee.jpg), Pip and Spool now stand at x478 and x600. Their grippers rest on the two finished pads on the copier at x540. Each raised cup tips toward the mouth seam, eight local pixels below its previous aiming point. The new copier has a glazed platen, raised rim, recessed output with a paper edge and a small control strip. The [paired room and solo views](../evidence/polish-f/colleagues/f5/cast-production-and-solo.jpg) show both drinks, both wrist contacts and the new materials.
+
+At the [birthday gathering in the teal study](../evidence/polish-f/colleagues/f5/study-birthday.jpg), the left pole at x498 clears Lark's eyes. The fourth holder stands one pace behind the cake at x1009 and grips the outer pole at x1035. The poles paint behind the hands. The two banner words remain readable beside the Worker. Cake, table, candles, handle and vehicle geometry retain their qualified locations.
+
+The [F5 capture receipt](../evidence/polish-f/colleagues/f5/capture.json) identifies the source artwork and room. In the independent 1536 × 865 comparison, Pip's first cup contributes 182 bright-room and 181 study pixels. Spool's second cup contributes 185 and 183 respectively. The fourth actor's head contributes 967 and 889 pixels. Both first cups and both fourth heads had zero visible production pixels in F4. The copier contacts meet their physical lid pads within 0.01 stage pixels. Both banner grippers meet the poles during raising, gathering and lowering. All 15 focused cast/office tests still pass.

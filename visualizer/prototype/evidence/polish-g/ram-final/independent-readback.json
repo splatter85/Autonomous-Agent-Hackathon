@@ -1,0 +1,148 @@
+{
+  "checkedAtUtc": "2026-11-29T23:56:08.790290+00:00",
+  "passed": true,
+  "sourceCommit": "c87828096a3c27cc706d4e934f77c2f7df15a589",
+  "runtimeCommit": "b12ea00f2a3fdb1818b907c01d720296ae5fb097",
+  "actualReceipt": {
+    "path": "closeout.json",
+    "sha256": "347e51cb8a237620e357f35196674efa3293effacd77870c1d1bf8c1998299e5",
+    "operation": "closeout-cli-ddf5534501261116432bea26",
+    "state": "landed",
+    "attempt": "workflow-closeout-08e24dc01b0836243b2ae0b4",
+    "verifiedCurrent": true,
+    "unfinishedEffects": []
+  },
+  "nativeRecord": {
+    "identity": {
+      "issuer_id": "chatgpt-visualizer-f36-lead",
+      "memory_id": "closeout-08e24dc01b0836243b2a",
+      "session_id": "minted-fb805661e6274d80baf53fbed2217666",
+      "work_id": "agent-visualizer-polish-g"
+    },
+    "path": "RAM/record-b9fc1a10961bd93e89f694446f0dda094d96a98f39348e98fa36999f9ecc202d.json",
+    "sha256": "7fad800063d3d8fff19db52d4c858769ed88fb8c5990acee8219a86cd29b19c3",
+    "revision": 1,
+    "unfinished": false,
+    "kind": "summary",
+    "historical": false,
+    "nativeShow": "ok",
+    "sourceFreshness": "matching",
+    "currentTaskChanged": false
+  },
+  "work": {
+    "commit": "c87828096a3c27cc706d4e934f77c2f7df15a589",
+    "path": "docs/WORK_ITEMS.md",
+    "sha256": "d7a9793706afbf788253b74b34077ac586e2041b15ae34595f5d08dca380138c",
+    "source_state": "committed",
+    "work_id": "agent-visualizer-polish-g"
+  },
+  "selectedTask": {
+    "path": "WORK.md",
+    "id": "agentware-contest-build",
+    "storedWorkContentSha256": "96f94dcbf1a02501986fd975c5d9ea0a6b051cb6aab887d21bb557cd71931876",
+    "workMdGitSha256": "fc4a863751c72a90ac85593a0d5d9b7bf74865903abf777ce23b3d22db1c6737",
+    "sameAsPrior": true
+  },
+  "preservation": {
+    "prePackageGCommit": "549cf6dfe5836e69bce1c2f53b00c274fa135f1d",
+    "previousRamFiles": 16,
+    "previousRamGitBlobsUnchanged": 16,
+    "previousRamCheckoutExactRaw": 16,
+    "previousRamCheckoutEqualAfterLfNormalization": 16,
+    "currentRamFiles": 17,
+    "workIndexOnlyChange": "One RAM pointer added for agent-visualizer-polish-g. All lifecycle and prior pointer lines preserved."
+  },
+  "verifiedSourcePaths": 15,
+  "sources": [
+    {
+      "path": "visualizer/prototype/work-notes/polish-g-closeout.md",
+      "gitBlob": "d9f125cbe5bdf9a22a13fe148e3365220338fcd4",
+      "sha256": "334a33a71ae9446fe5d0d80ba58e679ebb537eeee2ec955e5a271268c75c8831",
+      "bytes": 7918
+    },
+    {
+      "path": "visualizer/prototype/app.js",
+      "gitBlob": "54a0ca96663b62337db76f978073e739899acce0",
+      "sha256": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713",
+      "bytes": 130031
+    },
+    {
+      "path": "visualizer/prototype/worker-attachments.mjs",
+      "gitBlob": "14c0b82b84f5eb65e9b1756acd5a1443a1f76aa5",
+      "sha256": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+      "bytes": 2553
+    },
+    {
+      "path": "visualizer/prototype/country-wardrobe.mjs",
+      "gitBlob": "2501f8fb0dea84671ca87357a9cbd72b585d4402",
+      "sha256": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e",
+      "bytes": 7579
+    },
+    {
+      "path": "visualizer/prototype/office-stories.mjs",
+      "gitBlob": "1f43314844d16cb4c68d1f1af14bbae0d237ab76",
+      "sha256": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9",
+      "bytes": 15722
+    },
+    {
+      "path": "visualizer/prototype/desk-pop-shot.mjs",
+      "gitBlob": "9156785cf848f68ab386a892cc02a5d1f086ff97",
+      "sha256": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb",
+      "bytes": 9982
+    },
+    {
+      "path": "visualizer/prototype/desk-pop-board.mjs",
+      "gitBlob": "4fabfd44eb2fc69ed42f35a0929624e08b43d11a",
+      "sha256": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150",
+      "bytes": 9432
+    },
+    {
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "gitBlob": "d8dc7e56deb5f45254ca048d8c6cd27cc6705f73",
+      "sha256": "660d8bb073af5cf1a467f49aa3501bb7950e3d1b0675d631a42342a9c35cf5bc",
+      "bytes": 35916
+    },
+    {
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "gitBlob": "ef96a7876f14f17aeeb0919e503f6ab63d5d3ebc",
+      "sha256": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6",
+      "bytes": 29570
+    },
+    {
+      "path": "visualizer/prototype/c18-dj-prepare.mjs",
+      "gitBlob": "d9053ec1acaeaec1d5af29b040cf4411ffa9c716",
+      "sha256": "a1c227141ac02b8c77c49b3d975d2206bdfb82aab75f41792c2bcbdf40e33609",
+      "bytes": 4790
+    },
+    {
+      "path": "visualizer/prototype/sound.js",
+      "gitBlob": "92cdfcb8b0ca39a4d05680d441691d72d646c02a",
+      "sha256": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7",
+      "bytes": 32527
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-g/g7-performance/receipt.json",
+      "gitBlob": "15a2421b422d63d584514f0108aa1e1fb28ce49b",
+      "sha256": "9f3b1d09a0ffa5c373f41acee8732a998123708d5d1d74e8d03e3a0d20526a36",
+      "bytes": 130510
+    },
+    {
+      "path": "visualizer/prototype/evidence/polish-g/g7-studio-full/receipt.json",
+      "gitBlob": "3e1703868b1db27f3ee83e488b6f7d4979b485df",
+      "sha256": "9797bc99b1ca11efa8ccf37e464a173f577487df1d4de0dd4fddc8e11e68287b",
+      "bytes": 272773
+    },
+    {
+      "path": "NAV/SOURCE_FAMILIES.md",
+      "gitBlob": "6253ae2925b9603356a0d8658505b6ebb5d74f5f",
+      "sha256": "b862e61df65c35c8f27f146ae0accefa1152b17d0a9a92678f39e92e6c8b2ffa",
+      "bytes": 14053
+    },
+    {
+      "path": "docs/campaigns/AGENT-VISUALIZER-POLISH-G/README.md",
+      "gitBlob": "caad85cd41f4a6ad906ee25c54412e5c75548d9c",
+      "sha256": "6b01e700025ff51b42b260b117dc5e71e8f875f6c269c7e5c6be8c23d946a7e4",
+      "bytes": 2950
+    }
+  ]
+}

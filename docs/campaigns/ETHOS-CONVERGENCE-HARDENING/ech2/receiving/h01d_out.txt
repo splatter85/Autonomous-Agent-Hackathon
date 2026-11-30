@@ -1,0 +1,3 @@
+=== H-01d: report says matches while reply says units differ (6 PK slip vs 6 EA PO/dock) ===
+table: ['| WIDGET | 6 | 6 | 6 | matches | matches | matches |']
+reply body line: ['- WIDGET: slip 6 PK, counted 6 EA, ordered 6 EA (units differ)']

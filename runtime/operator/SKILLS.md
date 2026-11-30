@@ -13,11 +13,12 @@ Use the Worker's existing native discovery for additional installed skills. This
 
 | Skill | Open when | Procedure |
 | --- | --- | --- |
+| One order per turn | Every approved receiving order: prepare, the prose only if asked, finish. It runs the three skills below for you and names the one to open when it needs judgment. | [One order per turn](receiving/ORDER_STEP.md) |
 | Match the shipment | An approved order carries a packing slip. Run first, so duplicates and revisions are caught by purchase order and shipment ID. | [Match the shipment](receiving/MATCH_SHIPMENT.md) |
 | Reconcile and report | The match says there is receiving work: compare the slip with the PO and dock count, and write the report. | [Reconcile and report](receiving/RECONCILE_AND_REPORT.md) |
 | Deliver the result | The report is verified: reply in the same thread to the original email sender, or leave a desk drop's report in the output folder. | [Deliver the result](receiving/DELIVER_RESULT.md) |
 
-A shipment order usually uses all three, in this order. Each script works only on desk paths outside `inbox/`, `originals/` and `desk-drop/`, and makes no model call.
+A shipment order usually uses all three, in this order; One order per turn runs them for you. Each script works only on desk paths outside `inbox/`, `originals/` and `desk-drop/`, and makes no model call.
 
 ## Calendar
 

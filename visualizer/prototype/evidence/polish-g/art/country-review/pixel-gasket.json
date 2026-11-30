@@ -1,0 +1,80 @@
+{
+ "source": {
+  "app.js": "124029407246641ec526f4e350f50a883a5dbe798f11acffc7a9bcd608c8cb28",
+  "pixel-head.js": "f480127fe1b6ce77d4f7aab919dc45104f92c51c842180b08f7d25a0e81f27a7",
+  "living-workshop.mjs": "b72cd15056f76e5ef938049dcee637192df41bbcd530560fe0fe2ba1793bf565",
+  "worker-attachments.mjs": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+  "country-wardrobe.mjs": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e",
+  "hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+  "cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+  "test-studio-runtime.mjs": "9f1b557f5b55595b6ec72b711105b29e8149ecf90dad77d6cfd9cc72d1f9df91",
+  "test-studio-catalog.mjs": "5445617879f4e22300603afa29f68bd451c0c6ec27fec18d277890032ce0cfa7"
+ },
+ "visorDifferences": {
+  "over12": 0,
+  "over2": 0,
+  "peak": 0
+ },
+ "localReceiver": {
+  "front": {
+   "view": "front",
+   "local": {
+    "x": -3.371387583683827e-05,
+    "y": -56.000029740233
+   },
+   "scene": {
+    "x": 768.0000100433826,
+    "y": 406.9199948608875,
+    "angle": 0
+   }
+  },
+  "working": {
+   "view": "working",
+   "local": {
+    "x": -3.371387583683827e-05,
+    "y": -44.00003048529095
+   },
+   "scene": {
+    "x": 768.0000100433826,
+    "y": 412.6799947321415,
+    "angle": 0
+   }
+  },
+  "thinking": {
+   "view": "thinking",
+   "local": {
+    "x": -3.371387583683827e-05,
+    "y": -44.00003048529095
+   },
+   "scene": {
+    "x": 768.0000100433826,
+    "y": 412.6799947321415,
+    "angle": 0
+   }
+  },
+  "left": {
+   "view": "left",
+   "local": {
+    "x": -3.371387583683827e-05,
+    "y": -56.000029740233
+   },
+   "scene": {
+    "x": 768.0000100433826,
+    "y": 406.9199948608875,
+    "angle": 0
+   }
+  },
+  "right": {
+   "view": "right",
+   "local": {
+    "x": -3.371387583683827e-05,
+    "y": -56.000029740233
+   },
+   "scene": {
+    "x": 768.0000100433826,
+    "y": 406.9199948608875,
+    "angle": 0
+   }
+  }
+ }
+}

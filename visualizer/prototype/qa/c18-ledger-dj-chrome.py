@@ -6,6 +6,7 @@ import json
 import math
 import os
 import threading
+from tempfile import TemporaryDirectory
 import wave
 from array import array
 from functools import partial
@@ -41,10 +42,14 @@ def select_music(page, url):
     page.goto(url + 'music-setup.html')
     calm = tone(120, 134)
     ramp = tone(122, 172)
-    for name, data in [('calm',calm),('ramp',ramp),('high',ramp)]:
-        page.get_by_label('Choose '+name+' tracks').set_input_files(data)
-    page.get_by_role('button',name='Save music').click()
-    page.wait_for_function("document.querySelector('#message').textContent.startsWith('Saved.')")
+    with TemporaryDirectory() as tmp:
+        for title, data in [('Idle',calm),('Work ramping up',ramp),('Working hard',ramp)]:
+            folder = Path(tmp) / title
+            folder.mkdir()
+            (folder / data['name']).write_bytes(data['buffer'])
+            page.get_by_label('Choose '+title+' folder').set_input_files(folder)
+        page.get_by_role('button',name='Save music').click()
+        page.wait_for_function("document.querySelector('#message').textContent.startsWith('Saved.')")
     read = "() => import('./c18-dj-library.mjs').then(m=>m.readLocalDjManifest())"
     config = page.evaluate(read)
     assert len(config['tracks']) == 2 and all(len(g)==1 for g in config['groups'].values()), config
@@ -52,9 +57,11 @@ def select_music(page, url):
     assert 'authored-' not in json.dumps(config)
     assert all(t['timing']['phraseBeats']==1 for t in config['tracks']), config
     # A rejected replacement must preserve every previously accepted group.
-    page.get_by_label('Choose ramp tracks').set_input_files({'name':'invalid.wav','mimeType':'audio/wav','buffer':b'not audio'})
-    page.get_by_role('button',name='Save music').click()
-    page.wait_for_function("document.querySelector('#message').textContent.includes('Previous selections are intact')")
+    with TemporaryDirectory() as tmp:
+        (Path(tmp) / 'invalid.wav').write_bytes(b'not audio')
+        page.get_by_label('Choose Work ramping up folder').set_input_files(tmp)
+        page.get_by_role('button',name='Save music').click()
+        page.wait_for_function("document.querySelector('#message').textContent.includes('Previous selections are intact')")
     assert page.evaluate(read) == config
     return config
 

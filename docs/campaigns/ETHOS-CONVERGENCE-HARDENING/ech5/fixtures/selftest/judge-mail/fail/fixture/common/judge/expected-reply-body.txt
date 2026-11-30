@@ -1,0 +1,11 @@
+Hello,
+
+Receiving result for purchase order PO-P3-JUDGE-SAMPLE-EMAIL, shipment (shipment ID not shown).
+
+Per item: the quantity on the packing slip, the quantity counted at our dock and the quantity on the purchase order, each in the unit its source gives.
+
+- SKU-EMAIL-A: slip 13, counted 10, ordered 11 (differs)
+- SKU-EMAIL-B: slip 4, counted 4, ordered 4
+
+Regards,
+Receiving desk

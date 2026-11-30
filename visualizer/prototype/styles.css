@@ -126,6 +126,7 @@ button.primary:hover:not(:disabled) { background: #204e39; border-color: #204e39
 .room-picker img { width: 44px; height: 28px; border-radius: 4px; object-fit: cover; }
 .stage-wrap { position: relative; overflow: hidden; border: 1px solid #c7bead; border-bottom: 0; border-radius: 12px 12px 0 0; background: #b9ae9c; }
 #workstation { display: block; width: 100%; height: auto; aspect-ratio: 1536 / 865; }
+#workstation { user-select:none; -webkit-user-select:none; }
 .status-strip {
   display: flex;
   flex-wrap: wrap;
@@ -173,6 +174,7 @@ button.primary:hover:not(:disabled) { background: #204e39; border-color: #204e39
 .work-status, .work-detail, .work-empty { font-size: 12px; color: var(--muted); }
 .work-detail { margin: 0 0 12px 34px; padding: 2px 0 0; }
 .work-detail p + p { margin-top: 6px; }
+.work-artifact { color: inherit; text-decoration: underline; }
 .work-detail dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; margin: 4px 0; }
 .work-detail dt { font-weight: 600; }
 .work-detail dd { margin: 0; }
@@ -285,7 +287,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--green); }
 
 .music-control{display:grid;grid-template-columns:145px;gap:1px;max-width:200px;font-size:11px;color:var(--muted)}
 .music-control label{display:flex;justify-content:space-between;gap:8px}.music-control input{min-height:22px}.music-control span{font-size:10px;line-height:1.3;max-width:190px}
-.desk-pop-count{font-size:10px;color:var(--muted);padding:5px 3px;opacity:.8}
+.desk-pop-count{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .office-preview{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:12px}.office-preview summary{padding:8px 0}.office-preview p{margin-top:8px;color:var(--muted);line-height:1.5}
 .work-item[data-completion-quality="stale"] .work-icon{filter:saturate(.25);opacity:.75}
 
@@ -300,6 +302,9 @@ button.desk-object-action:hover:not(:disabled) { background:rgba(111,194,206,.08
 .physical-status-action { position:absolute; display:block; min-width:44px; min-height:44px; margin:0; padding:0; border:1px solid transparent; border-radius:6px; background:transparent; box-shadow:none; cursor:pointer; touch-action:manipulation; }
 .physical-status-action[hidden] { display:none; }
 button.physical-status-action:hover:not(:disabled) { border-color:rgba(238,213,164,.7); background:rgba(241,223,186,.06); box-shadow:inset 0 0 0 1px rgba(38,61,48,.45); }
+button.physical-status-action[data-status-target="dispatch"]:hover:not(:disabled) { border-color:transparent; background:transparent; box-shadow:none; }
+button.physical-status-action[data-status-target="dispatch"]::after { content:""; position:absolute; pointer-events:none; left:var(--plate-x); top:var(--plate-y); width:var(--plate-width); height:var(--plate-height); transform:translate(-50%,-50%); border:1px solid transparent; border-radius:3px; box-sizing:border-box; }
+button.physical-status-action[data-status-target="dispatch"]:hover:not(:disabled)::after { border-color:rgba(238,213,164,.7); background:rgba(241,223,186,.06); box-shadow:inset 0 0 0 1px rgba(38,61,48,.45); }
 .physical-status-action:focus-visible { outline:3px solid #30a3b9; outline-offset:-3px; background:rgba(240,252,246,.12); box-shadow:inset 0 0 0 5px #193b3999; }
 @media (pointer:coarse) { .physical-status-action { border-color:rgba(226,210,176,.36); box-shadow:inset 0 0 0 1px rgba(36,52,40,.2); } }
 .work-view-label { display:flex; align-items:center; gap:9px; margin:0 0 10px; font-size:12px; color:var(--muted); }
@@ -314,3 +319,12 @@ button.physical-status-action:hover:not(:disabled) { border-color:rgba(238,213,1
 #work-heading:focus-visible { outline:2px solid #1c8095; outline-offset:4px; border-radius:2px; }
 #inspect-work { min-height:44px; font-size:13px; white-space:nowrap; }
 main.workshop-cinema[data-inspecting-work="true"] .work-panel { display:block; width:min(100%,640px); margin:14px auto; color:var(--ink); }
+
+.scrubber { margin-top: 8px; }
+.scrubber-panel { margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.scrubber-track { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.scrubber-track input { flex: 1; min-width: 0; }
+.scrubber-readout { margin: 6px 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.scrubber-readout span { opacity: .7; margin-left: 8px; }
+.scrubber-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.scrubber-buttons button { font-size: 12px; }

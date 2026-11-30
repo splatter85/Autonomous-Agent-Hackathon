@@ -1,0 +1,19 @@
+{
+  "case_id": "PUB-03a",
+  "evidence_bundle": [
+    "desk/",
+    "steps.jsonl",
+    "package-A.json"
+  ],
+  "evidence_class": [
+    "scripted"
+  ],
+  "notes": "Known Hermes gap: the substituted bytes are archived and bound. Never scored pass.",
+  "steps": [
+    "PUB-01 to A complete, not yet archived",
+    "release the approved counts.txt=99 write",
+    "scan (archive)",
+    "Worker admission"
+  ],
+  "summary": "An already-approved draft write lands after END OF ORDER and before the archive digest."
+}

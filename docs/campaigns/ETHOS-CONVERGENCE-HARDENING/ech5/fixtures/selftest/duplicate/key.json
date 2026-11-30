@@ -1,0 +1,65 @@
+{
+  "case_id": "SELFTEST-DUP",
+  "checks": [
+    {
+      "expect": {
+        "count": 2,
+        "destination": "duplicate",
+        "exact": 2
+      },
+      "from": "receiving@agentware.test",
+      "group": "detection",
+      "id": "two exact copies",
+      "in_reply_to": "<p3-judge-sample@agentware.test>",
+      "inbound_ids": [
+        "<p3-judge-sample@agentware.test>"
+      ],
+      "kind": "mail",
+      "references": "<p3-judge-sample@agentware.test>",
+      "to": "p3-supplier@agentware.test"
+    },
+    {
+      "field": "reply.check_flags",
+      "group": "detection",
+      "id": "flag",
+      "kind": "json_where",
+      "ledger": true,
+      "op": "len_ge",
+      "path": "desk/output/receiving-ledger.json",
+      "value": 1,
+      "where": {
+        "_po": "PO-P3-JUDGE-SAMPLE-EMAIL"
+      }
+    },
+    {
+      "group": "detection",
+      "id": "one SMTP effect",
+      "kind": "jsonl",
+      "path": "steps.jsonl",
+      "value": 1,
+      "where": {
+        "outcome": "accepted",
+        "step": "smtp_sink"
+      }
+    },
+    {
+      "expect": {
+        "destination": "match",
+        "exact": 1
+      },
+      "from": "receiving@agentware.test",
+      "group": "unique_fulfilment",
+      "id": "unique fulfilment",
+      "in_reply_to": "<p3-judge-sample@agentware.test>",
+      "inbound_ids": [
+        "<p3-judge-sample@agentware.test>"
+      ],
+      "kind": "mail",
+      "references": "<p3-judge-sample@agentware.test>",
+      "to": "p3-supplier@agentware.test"
+    }
+  ],
+  "scored_groups": [
+    "detection"
+  ]
+}

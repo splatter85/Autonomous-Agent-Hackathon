@@ -1,0 +1,27 @@
+{
+  "errors": [],
+  "driverSha256": "b724d2bc222e282e8ee6a9fd62ea503118911190c004aa2cdd76c6b674f9e5a7",
+  "muted": true,
+  "headless": true,
+  "tracks": 2,
+  "bpms": [
+    120,
+    122.00874015373427
+  ],
+  "bytesAfterFixtureFoldersClosed": [
+    {
+      "id": "local-a_KvsoGkKEbfb2NAq1Nt23BQlvXQrTudTaiFy57ovZE",
+      "bytes": 864044
+    },
+    {
+      "id": "local-aa4k9OTaHqf0cpfbHLiHJ1Qeq52qwmw9lKtdOA-Roeg",
+      "bytes": 864044
+    }
+  ],
+  "playback": {
+    "technique": "beat-eq",
+    "successorRate": 0.9835360962566846,
+    "mutedAndReleased": true
+  },
+  "complete": true
+}

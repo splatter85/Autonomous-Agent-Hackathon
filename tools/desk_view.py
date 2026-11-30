@@ -12,10 +12,20 @@ most once a second, and overlays /prototype/observation-source.json so the page 
 
 What is published: item numbers (NNNNNN), opaque review and transfer IDs, counts and fixed state
 words. Never published: email bodies, subjects or addresses, sender records, review-note names or
-text, order text, PO or shipment numbers, reply text, session IDs or anything from originals/.
-originals/, no-work/ and inbox/ are listed by folder name only; sender-records/ is only counted.
+text, order text, PO or shipment numbers, reply text, session IDs or payloads from originals/.
+originals/, no-work/ and inbox/ are listed by folder name. Their bounded source.json capture
+manifests supply only the fixed source kind and original UTC receipt timestamp; payload files are
+never opened. sender-records/ is only counted.
 Mailpit (loopback only) is read with list GETs; only Message-IDs are compared, then discarded.
 A missing or unreadable source leaves its fact out, which the viewer shows as unavailable.
+
+--serve also answers /work-list.json: per item number, source-backed UTC stamps only (capture receipt,
+monitor wake and settle receipts, proven reply delivery or ledger report registration) and fixed words;
+an unprovable stamp is left out, never estimated. GET /desk-file/<number>/<kind> shows one desk file to
+the owner's own loopback browser: <kind> is a fixed word (message, ticket, attachment-K, order, slip,
+report, reply) and the server alone maps it to a path from the item folders and the ledger, then checks
+it against a strict pattern, desk containment, no symlink or junction, one hard link and a size cap.
+owner/, .monitor/, mail.json, sender-records/, roles/ and everything else are never served.
 
 STOP and start are not available from the page. They are signed owner commands
 (runtime/ethos/owner_controls.py sign-control, or the Worker chat), never a browser button.
@@ -23,13 +33,16 @@ STOP and start are not available from the page. They are signed owner commands
 from __future__ import annotations
 
 import argparse
+import hashlib
 import http.server
 import ipaddress
 import json
 import math
 import os
 import re
+import secrets
 import socket
+import stat
 import sys
 import tempfile
 import threading
@@ -41,8 +54,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime' / 'ethos'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shown_path import shown_path  # noqa: E402
 from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
 from objectives import timer_state as run_timer_state  # noqa: E402  (stdlib-only; read only)
+from viewer_current import CurrentViewer, music_overlay  # noqa: E402
 
 PROFILE = 'agent-visualizer.observation-publication.v1'
 SUMMARY_PROFILE = 'hermes-desk-view.summary.v1'
@@ -51,9 +67,16 @@ VERSION = 2
 SOURCE, WORKER, QUEUE = 'hermes-desk', 'worker', 'receiving'
 DEFAULT_RUN = 'desk-view'
 ENDPOINT, SUMMARY_ENDPOINT = '/observations.json', '/desk-summary.json'
+WORK_LIST_ENDPOINT, WORK_LIST_PROFILE = '/work-list.json', 'hermes-desk-view.work-list.v1'
+DESK_FILE_ROUTE = re.compile(r'/desk-file/([0-9]{6,9})/(message|ticket|order|slip|report|reply|attachment-[1-9])')
+MAX_DESK_FILE_BYTES = 2_000_000
+MAX_WORK_ROWS = 100
+ATTACHMENT_NAME = r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.(?:csv|txt|pdf)'
+DESK_FILE_TYPES = {'.pdf': 'application/pdf'}  # everything else is shown as plain text
 SETUP_PATH = '/prototype/observation-source.json'
 LIFETIME_S = 60
 CACHE_S = 1.0
+WORK_LIST_S = 2.5
 CONTROLS_NOTE = ('STOP and start are signed owner commands (owner_controls.py sign-control or the '
                  'Worker chat). This page cannot send them.')
 LOOPBACK = ('127.0.0.1', '::1')
@@ -64,6 +87,10 @@ SERVED_SUFFIXES = {'.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jp
                    '.ico', '.wav', '.mp3', '.ogg', '.woff', '.woff2'}
 TIMER_WORDS = ('none', 'running', 'draining', 'expired')
 CUMULATIVE = ('received', 'completed', 'dispatched', 'delivered')
+MAX_PUBLICATION_PACKETS = 128  # bounded reconnect window, independent of arrival presentation capacity
+MAX_PUBLICATION_MEMBERS = 8192  # leave headroom below the reader's 16,384 snapshot-witness budget
+MAX_PUBLICATION_BYTES = 1_500_000  # leave envelope headroom below the reader's 2 MB response limit
+CAPTURE_STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|\+00:00)')
 IDENT = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}')
 NUMBER = re.compile(r'[0-9]{6,9}')  # the desk's item-number width
 STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z')
@@ -100,11 +127,11 @@ def _contained(desk: Path, path: Path) -> bool:
     return True
 
 
-def _json(desk: Path, relative: str):
+def _json(desk: Path, relative: str, max_bytes: int = MAX_JSON_BYTES):
     """Parsed JSON from a regular, unredirected desk file of bounded size; None otherwise."""
     path = desk / relative
     try:
-        if not _contained(desk, path) or not regular_file(path) or path.stat().st_size > MAX_JSON_BYTES:
+        if not _contained(desk, path) or not regular_file(path) or path.stat().st_size > max_bytes:
             return None
         return json.loads(path.read_text(encoding='utf-8-sig'), parse_constant=lambda _: None)
     except (OSError, ValueError, RecursionError):
@@ -217,6 +244,23 @@ def mailpit_ids(base: str, budget: float = MAILPIT_BUDGET_S) -> dict | None:
     return {'total': total, 'unread': unread, 'ids': ids}
 
 
+def _capture(desk: Path, number: str) -> dict | None:
+    """Allowlist two original capture fields; never publish the rest of a manifest."""
+    for folder in ITEM_FOLDERS:
+        manifest = _json(desk, f'{folder}/{number}/source.json', max_bytes=16_384)
+        if not isinstance(manifest, dict) or manifest.get('number') != number:
+            continue
+        source, stamp = manifest.get('source'), manifest.get('received_utc')
+        if source not in ('mailpit', 'desk-drop') or not isinstance(stamp, str) or not CAPTURE_STAMP.fullmatch(stamp):
+            continue
+        try:
+            datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        return {'source': source, 'receivedAt': stamp}
+    return None
+
+
 def _items(desk, facts, counts, state):
     folders = {name: _names(desk, name, dirs=True) for name in ITEM_FOLDERS}
     if any(v is not None for v in folders.values()):
@@ -301,6 +345,19 @@ def _reviews(desk, facts, counts, state):
     counts['reviews'] = len(reviews)
 
 
+def _unique_proof(desk, number, destination) -> bool:
+    """As run_report: a reply counts as sent only with a current unique destination record whose raw
+    destination copy (saved by reply.py check) is still the file it recorded."""
+    destination = _dict(destination)
+    path = f'output/replies/{number}-destination.eml'
+    if destination.get('unique') is not True or destination.get('copy') != path:
+        return False
+    try:
+        return hashlib.sha256((desk / path).read_bytes()).hexdigest() == destination.get('sha256')
+    except OSError:
+        return False
+
+
 def _ledger(desk, facts, counts, state):
     ledger = _json(desk, 'output/receiving-ledger.json')
     if not isinstance(ledger, dict):
@@ -318,11 +375,12 @@ def _ledger(desk, facts, counts, state):
         reply = _dict(entry.get('reply'))
         receipt = reply.get('reply_message_id')
         receipt = receipt.strip().strip('<>').strip() if isinstance(receipt, str) else ''
-        if reply.get('state') == 'sent' and receipt:
+        if reply.get('state') == 'sent' and receipt and _unique_proof(desk, number, reply.get('destination')):
             replies[number] = receipt
             states['sent'] += 1
-        elif reply.get('state') == 'sent':
-            states['uncertain'] += 1
+        elif reply.get('state') in ('sent', 'accepted', 'duplicate') or (
+                reply.get('state') == 'not-sent' and reply.get('release_contested')):
+            states['uncertain'] += 1   # not proven unique at the destination now, or a release check contested
         elif reply.get('state') in ('pending', 'not-sent'):
             states[reply['state']] += 1
         else:
@@ -368,7 +426,8 @@ def _monitor(desk, state):
         out['parked'] = sum(1 for r in receipts.values() if isinstance(r, dict) and r.get('parked'))
 
 
-def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
+def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None = None,
+              capture_seen: set | None = None) -> tuple[dict, dict]:
     """(facts, summary). Facts use only the viewer's v2 vocabulary. Each source is read on its own:
     a missing, redirected or malformed source leaves only its own facts out (a failing step is named
     in summary['unreadable']); nothing is guessed."""
@@ -407,7 +466,219 @@ def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
         'counts': counts, 'roles': state['roles'], 'monitor': state['monitor'], 'mailpit': state['mail'],
         'unreadable': unreadable,
     }
+    if captures is not None:
+        for number in facts.get('received', []):
+            if number in (capture_seen or set()):
+                continue
+            capture = _capture(desk, number)
+            if capture is not None:
+                captures[number] = capture
     return facts, summary
+
+
+# ---------------------------------------------------------------- work list and desk files (read only)
+
+EARLIEST_STAMP_S = 1_577_836_800  # 2020-01-01T00:00:00Z: an earlier desk stamp is a unit or clock error
+
+
+def _iso(value) -> str | None:
+    """A source stamp (epoch seconds, or ISO text in UTC) as YYYY-MM-DDTHH:MM:SS.mmmZ; None otherwise."""
+    if type(value) in (int, float) and math.isfinite(value) and EARLIEST_STAMP_S <= value < 10**11:
+        return utc_stamp(int(round(value * 1000)))
+    if isinstance(value, str) and CAPTURE_STAMP.fullmatch(value):
+        try:
+            moment = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        except ValueError:
+            return None
+        return utc_stamp(int(round(moment.timestamp() * 1000))) if moment.timestamp() >= EARLIEST_STAMP_S else None
+    return None
+
+
+def desk_file_pattern(kind: str, number: str) -> re.Pattern | None:
+    """The only shape a desk file of this kind and item may have (desk-relative, forward slashes)."""
+    n = re.escape(number)
+    if re.fullmatch(r'attachment-[1-9]', kind):
+        return re.compile(rf'originals/{n}/attachments/{ATTACHMENT_NAME}')
+    shape = {'message': rf'(?:originals|no-work|inbox)/{n}/message\.eml',
+             'ticket': rf'(?:originals|no-work)/{n}/ticket\.md',
+             'order': rf'work-orders/{n}/order\.md',
+             'slip': rf'work-orders/{n}/packing-slip(?:-[A-Za-z0-9_-]{{1,64}})?\.csv',
+             'report': r'output/receiving-report-PO-[A-Za-z0-9_-]{1,64}\.md',
+             'reply': rf'output/replies/{n}\.eml'}.get(kind)
+    return re.compile(shape) if shape else None
+
+
+def desk_file(desk: Path, kind: str, number: str, relative) -> Path | None:
+    """The desk file, only when it has its kind's exact shape, lies in the desk with no symlink or
+    junction on the way, and is a single-link regular file within the size cap."""
+    pattern = desk_file_pattern(kind, number) if NUMBER.fullmatch(number or '') else None
+    if pattern is None or not isinstance(relative, str) or not pattern.fullmatch(relative):
+        return None
+    path = desk / relative
+    try:
+        if not _contained(desk, path) or not regular_file(path) or not inside(path.resolve(), desk.resolve()):
+            return None
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_DESK_FILE_BYTES:
+            return None
+    except (OSError, ValueError, RuntimeError):
+        return None
+    return path
+
+
+def read_desk_file(desk: Path, kind: str, number: str, relative) -> bytes | None:
+    """The bytes of desk_file's path, read through one handle that is checked to be the same single-link
+    regular file the path check saw (no swap between the check and the read), at most the size cap."""
+    path = desk_file(desk, kind, number, relative)
+    if path is None:
+        return None
+    try:
+        seen = path.lstat()
+        fd = os.open(path, os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0))
+    except OSError:
+        return None
+    try:
+        info = os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_DESK_FILE_BYTES
+                or (info.st_ino, info.st_dev) != (seen.st_ino, seen.st_dev)):
+            return None
+        chunks, left = [], MAX_DESK_FILE_BYTES + 1
+        while left > 0:
+            chunk = os.read(fd, min(left, 1 << 16))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            left -= len(chunk)
+        body = b''.join(chunks)
+        return body if len(body) <= MAX_DESK_FILE_BYTES else None
+    except OSError:
+        return None
+    finally:
+        os.close(fd)
+
+
+def _receipt(receipt) -> dict:
+    """A monitor wake receipt's own times: dispatched (woken) and settled, plus fixed words."""
+    receipt = _dict(receipt)
+    out = {}
+    woken, settled = _iso(receipt.get('at')), _iso(receipt.get('settled_at'))
+    if woken:
+        out['wokenAt'] = woken
+    if receipt.get('settled') is True and settled:
+        out['settledAt'] = settled
+    if receipt.get('parked'):
+        out['state'] = 'parked'
+    elif receipt.get('settled') is True and settled:  # settled is claimed only with its own valid time
+        out['state'] = 'settled'
+    elif receipt.get('started') is True:
+        out['state'] = 'working'
+    elif woken:
+        out['state'] = 'woken'
+    if type(receipt.get('attempts')) is int and receipt['attempts'] >= 0:
+        out['attempts'] = min(receipt['attempts'], 10**6)
+    return out
+
+
+def _ledger_entries(desk: Path) -> dict:
+    ledger = _json(desk, 'output/receiving-ledger.json')
+    entries = {}
+    if not isinstance(ledger, dict):
+        return entries
+    for shipment in _dict(ledger.get('shipments')).values():
+        for entry in _list(_dict(shipment).get('submissions')):
+            if isinstance(entry, dict) and isinstance(entry.get('order'), str) and NUMBER.fullmatch(entry['order']):
+                entries.setdefault(entry['order'], entry)
+    return entries
+
+
+def _files(desk: Path, number: str, folder: str | None, entry: dict) -> dict:
+    """{kind: desk-relative path} for the files of this item that exist and pass desk_file."""
+    files = {}
+
+    def offer(kind, relative):
+        # A cheap listing check; desk_file checks the whole path again when the file is served.
+        pattern = desk_file_pattern(kind, number)
+        if kind in files or not isinstance(relative, str) or not pattern.fullmatch(relative):
+            return
+        try:
+            info = os.lstat(desk / relative)
+        except OSError:
+            return
+        if stat.S_ISREG(info.st_mode) and not getattr(info, 'st_file_attributes', 0) & 0x400                 and info.st_size <= MAX_DESK_FILE_BYTES:
+            files[kind] = relative
+
+    if folder:
+        offer('message', f'{folder}/{number}/message.eml')
+        offer('ticket', f'{folder}/{number}/ticket.md')
+    attachments = [n for n in (_names(desk, f'originals/{number}/attachments', dirs=False) or [])
+                   if re.fullmatch(ATTACHMENT_NAME, n)]
+    for index, name in enumerate(attachments[:9], 1):
+        offer(f'attachment-{index}', f'originals/{number}/attachments/{name}')
+    offer('order', f'work-orders/{number}/order.md')
+    offer('slip', entry.get('slip'))
+    if 'slip' not in files:  # no ledger entry yet: the one slip Intake wrote beside the order
+        slips = [n for n in (_names(desk, f'work-orders/{number}', dirs=False) or []) if n.startswith('packing-slip')]
+        if len(slips) == 1:
+            offer('slip', f'work-orders/{number}/{slips[0]}')
+    offer('report', entry.get('report'))
+    offer('reply', _dict(entry.get('reply')).get('copy'))
+    return files
+
+
+def read_work_list(desk: Path, captures: dict | None = None) -> tuple[list, dict]:
+    """(rows, files). One row per item number (newest first): only source-backed stamps and fixed words.
+    files maps number -> {kind: desk-relative path} for the /desk-file route; it is never published."""
+    captures = {} if captures is None else captures
+    folders = {name: _names(desk, name, dirs=True) or [] for name in ITEM_FOLDERS}
+    orders = set(n for n in (_names(desk, 'work-orders', dirs=True) or []) if NUMBER.fullmatch(n))
+    numbers = {n for names in folders.values() for n in names if NUMBER.fullmatch(n)} | orders
+    entries = _ledger_entries(desk)
+    receipts = _dict(_dict(_json(desk, '.monitor/state.json')).get('receipts'))
+    objectives = _json(desk, 'current-objectives.json')
+    objectives = objectives if isinstance(objectives, dict) else {}
+    closed = {order_number(_dict(t).get('order')) for t in _list(objectives.get('closed_tasks'))}
+    parked = {order_number(_dict(t).get('order')) for t in _list(objectives.get('parked_tasks'))}
+    current = order_number(_dict(objectives.get('current_task')).get('order'))
+    rows, files = [], {}
+    for number in sorted(numbers, reverse=True)[:MAX_WORK_ROWS]:
+        folder = next((name for name in ('originals', 'no-work', 'inbox') if number in folders[name]), None)
+        row = {'number': number}
+        if number not in captures:
+            capture = _capture(desk, number)
+            if capture is not None:
+                captures[number] = capture
+        capture = captures.get(number)
+        if capture and _iso(capture['receivedAt']):
+            row['inAt'] = _iso(capture['receivedAt'])
+            row['source'] = 'email' if capture['source'] == 'mailpit' else 'desk-drop'
+        for role, key in (('intake', f'intake:{number}'), ('worker', f'worker:order:{number}')):
+            if key in receipts:
+                row[role] = _receipt(receipts[key])
+        entry = entries.get(number, {})
+        reply = _dict(entry.get('reply'))
+        delivered = _dict(reply.get('proven_delivery'))
+        item_files = _files(desk, number, folder, entry)
+        if (reply.get('state') == 'sent' and _unique_proof(desk, number, reply.get('destination'))
+                and type(delivered.get('proven')) is int and delivered['proven'] >= 1 and _iso(delivered.get('at'))):
+            row['outAt'], row['outBasis'] = _iso(delivered['at']), 'reply-delivered'
+        elif reply.get('state') in (None, 'not-possible', 'not-requested') and 'report' in item_files and _iso(entry.get('registered_at')):
+            row['outAt'], row['outBasis'] = _iso(entry['registered_at']), 'report-registered'
+        if folder == 'no-work':
+            row['state'] = 'no-work'
+        elif number in closed:
+            row['state'] = 'done'
+        elif number == current:
+            row['state'] = 'working'
+        elif number in parked:
+            row['state'] = 'held'
+        elif number in orders:
+            row['state'] = 'ordered'
+        else:
+            row['state'] = 'received'
+        row['files'] = sorted(item_files)
+        files[number] = item_files
+        rows.append(row)
+    return rows, files
 
 
 # ---------------------------------------------------------------- publication
@@ -429,14 +700,18 @@ def assert_clean(value, path='$') -> None:
     elif isinstance(value, str):
         if value in FIXED_TEXT:
             return
-        if any(bad in value for bad in FORBIDDEN) or not (IDENT.fullmatch(value) or STAMP.fullmatch(value)):
+        if any(bad in value for bad in FORBIDDEN) or not (IDENT.fullmatch(value) or STAMP.fullmatch(value) or CAPTURE_STAMP.fullmatch(value)):
             raise ValueError(f'refusing non-vocabulary text at {path}')
     elif not (value is None or isinstance(value, (bool, int, float))):
         raise ValueError(f'unexpected value at {path}')
 
 
 class Publisher:
-    """Snapshot-only publisher. seq rises only when the facts change; a regression starts a new run."""
+    """Covering snapshots and a bounded tail of newly observed receipt occurrences.
+
+    Heartbeats retain the same packets, so a second reader or summary request cannot
+    consume an arrival before the Viewer polls. Cold readers reconstruct quietly.
+    """
 
     def __init__(self, run: str = DEFAULT_RUN, seq: int = 0, facts: dict | None = None, last_ms: int = 0):
         self.run, self.seq, self.facts, self.last_ms = run, seq, facts, last_ms
@@ -445,18 +720,28 @@ class Publisher:
         self.queue_seen = {e['submission'] for e in (facts or {}).get('workerQueue', {}).get('pending', [])}
         self.queue_now = set(self.queue_seen)
         self.restarted = False
+        self.packets = ([{'kind': 'snapshot', 'seq': seq, 'facts': json.loads(json.dumps(facts))}]
+                        if facts is not None else [])
 
     @classmethod
     def resume(cls, previous, run: str):
         """Continue a prior --out file's run and sequence when it is ours and well formed."""
         try:
-            packet = previous['packets'][0]
+            packet = previous['packets'][-1]
             if (previous['profile'] == PROFILE and previous['producer'] == PRODUCER and
                     previous['scope'] == scope_for(previous['scope']['run']) and
                     re.fullmatch(re.escape(run) + r'(-r[0-9]+)?', previous['scope']['run']) and
                     packet['kind'] == 'snapshot' and isinstance(packet['facts'], dict)):
                 last = int(datetime.fromisoformat(previous['generatedAt'].replace('Z', '+00:00')).timestamp() * 1000)
-                return cls(previous['scope']['run'], int(packet['seq']), packet['facts'], last)
+                publisher = cls(previous['scope']['run'], int(packet['seq']), packet['facts'], last)
+                packets = previous['packets']
+                if (1 <= len(packets) <= MAX_PUBLICATION_PACKETS and packets[0]['kind'] == 'snapshot'
+                        and all(type(row.get('seq')) is int for row in packets)
+                        and all(a['seq'] < b['seq'] for a, b in zip(packets, packets[1:]))):
+                    assert_clean(packets)
+                    publisher.packets = json.loads(json.dumps(packets))
+                    publisher._trim_tail()
+                return publisher
         except (KeyError, IndexError, TypeError, ValueError, AttributeError):
             pass
         return cls(run)
@@ -475,13 +760,41 @@ class Publisher:
         exited = self.queue_seen - self.queue_now
         return 'workerQueue' in facts and bool(pending & exited)
 
-    def publish(self, facts: dict, now_ms: int | None = None) -> dict:
+    def _trim_tail(self) -> None:
+        # A packet-count limit alone can exceed the reader's history budget
+        # when each full snapshot contains many completed items. Retain whole
+        # checkpoint intervals and bound their aggregate evidence and bytes.
+        def members(packet):
+            values = packet.get('facts', {})
+            return (sum(len(value) for value in values.values() if isinstance(value, list))
+                    + len(values.get('workerQueue', {}).get('pending', [])))
+        while len(self.packets) > 1 and (
+                len(self.packets) > MAX_PUBLICATION_PACKETS or
+                sum(members(packet) for packet in self.packets) > MAX_PUBLICATION_MEMBERS or
+                len(json.dumps(self.packets).encode()) > MAX_PUBLICATION_BYTES):
+            start = next(i for i, packet in enumerate(self.packets[1:], 1)
+                         if packet['kind'] == 'snapshot')
+            self.packets = self.packets[start:]
+
+    def publish(self, facts: dict, now_ms: int | None = None, *, captures: dict | None = None) -> dict:
         if facts != self.facts:
+            additions = (set(facts.get('received', [])) - self.high.get('received', set())
+                         if self.facts is not None and 'received' in self.high else set())
             if self.facts is not None and self._regressed(facts):
                 self.run, self.seq, self.high, self.queue_seen = self._next_run(), 0, {}, set()
                 self.restarted = True
+                self.packets, additions = [], set()
+            for number in sorted(additions):
+                self.seq += 1
+                event = {'kind': 'event', 'seq': self.seq, 'type': 'received', 'item': number}
+                capture = (captures or {}).get(number)
+                if capture is not None:
+                    event['capture'] = capture
+                self.packets.append(event)
             self.seq += 1
             self.facts = json.loads(json.dumps(facts))
+            self.packets.append({'kind': 'snapshot', 'seq': self.seq, 'facts': self.facts})
+            self._trim_tail()
             for key in CUMULATIVE:
                 if key in facts:
                     self.high[key] = self.high.get(key, set()) | set(facts[key])
@@ -493,7 +806,7 @@ class Publisher:
         publication = {'profile': PROFILE, 'provenance': 'producer', 'producer': PRODUCER,
                        'generatedAt': utc_stamp(now_ms), 'expiresAt': utc_stamp(now_ms + LIFETIME_S * 1000),
                        'recheckpoint': True, 'version': VERSION, 'scope': scope_for(self.run),
-                       'packets': [{'kind': 'snapshot', 'seq': self.seq, 'facts': self.facts}]}
+                       'packets': json.loads(json.dumps(self.packets))}
         assert_clean(publication)
         return publication
 
@@ -565,12 +878,40 @@ class DeskView:
         self.publisher = Publisher(run)
         self.lock = threading.Lock()
         self.built_at, self.texts = 0.0, None
+        self.files, self.work_captures, self.work_at, self.work_text = {}, {}, 0.0, None
+
+    def _work_list(self, generated_at: str) -> bytes:
+        """The work list, or an empty one marked unreadable; it never takes the other routes down."""
+        try:
+            rows, self.files = read_work_list(self.desk, self.work_captures)
+            work = {'profile': WORK_LIST_PROFILE, 'generatedAt': generated_at, 'rows': rows, 'unreadable': False}
+            assert_clean(work)
+        except Exception:  # noqa: BLE001  an unreadable desk is never served as invented rows
+            self.files = {}
+            work = {'profile': WORK_LIST_PROFILE, 'generatedAt': generated_at, 'rows': [], 'unreadable': True}
+        return json.dumps(work).encode()
+
+    def desk_file(self, number: str, kind: str) -> tuple[bytes, str] | None:
+        """(bytes, suffix) of a file the current work list published, checked again and read through one
+        handle when served. A listing younger than WORK_LIST_S is reused, so file requests do not rebuild
+        the desk under the lock."""
+        with self.lock:
+            fresh = self.work_text is not None and time.monotonic() - self.work_at <= WORK_LIST_S
+        if not fresh:
+            self.current()
+        with self.lock:
+            relative = self.files.get(number, {}).get(kind)
+        body = read_desk_file(self.desk, kind, number, relative) if relative else None
+        return None if body is None else (body, Path(relative).suffix.lower())
 
     def current(self) -> dict:
         with self.lock:
             if self.texts is None or time.monotonic() - self.built_at > CACHE_S:
-                facts, summary = read_desk(self.desk, self.mailpit)
-                publication = self.publisher.publish(facts)
+                captures = {}
+                facts, summary = read_desk(self.desk, self.mailpit,
+                                           captures=captures if self.publisher.facts is not None else None,
+                                           capture_seen=self.publisher.high.get('received'))
+                publication = self.publisher.publish(facts, captures=captures)
                 summary['generatedAt'] = publication['generatedAt']
                 summary['viewerRun'] = self.publisher.run
                 assert_clean(summary)
@@ -578,10 +919,15 @@ class DeskView:
                               SUMMARY_ENDPOINT: json.dumps(summary).encode(),
                               SETUP_PATH: json.dumps(source_settings(self.publisher.run)).encode()}
                 self.built_at = time.monotonic()
+                if self.work_text is None or self.built_at - self.work_at > WORK_LIST_S:  # the slower listing
+                    self.work_text, self.work_at = self._work_list(publication['generatedAt']), self.built_at
+                self.texts[WORK_LIST_ENDPOINT] = self.work_text
             return self.texts
 
 
-def make_handler(view: DeskView, viewer: Path, port_ref: list):
+def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, latest=None):
+    control_error = getattr(control, 'Error', Exception)
+
     class Handler(http.server.BaseHTTPRequestHandler):
         server_version = 'desk-view'
         timeout = 10  # seconds per connection; a stalled client cannot hold a thread
@@ -609,12 +955,45 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list):
             path = urllib.parse.urlsplit(self.path).path
             if path == '/':
                 return self._send(302, extra=[('Location', '/prototype/')])
-            if path in (ENDPOINT, SUMMARY_ENDPOINT, SETUP_PATH):
+            if path == '/favicon.ico':  # the desk icon, so the Viewer window is not shown with a globe
+                icon = Path(__file__).resolve().parent / 'desk.ico'
+                return self._send(200, icon.read_bytes(), 'image/x-icon') if icon.is_file() else self._send(404, b'not found')
+            if path == '/sandbox/state':  # the Viewer's desk controls; absent unless served with --control
+                if control is None:
+                    return self._send(404, b'not found')
+                state = dict(control.state(), token=control.token)
+                return self._send(200, json.dumps(state).encode(), 'application/json')
+            if path in (ENDPOINT, SUMMARY_ENDPOINT, SETUP_PATH, WORK_LIST_ENDPOINT):
                 try:
                     body = view.current()[path]
                 except Exception:  # an unreadable desk is never served as invented state
                     return self._send(503, b'desk view unavailable')
                 return self._send(200, body, 'application/json')
+            if path.startswith('/desk-file/'):  # matched on the raw path: no decoding, no client path segments
+                match = DESK_FILE_ROUTE.fullmatch(path)
+                try:
+                    found = view.desk_file(*match.groups()) if match else None
+                except Exception:  # noqa: BLE001  unreadable is simply not found
+                    found = None
+                if found is None or len(found[0]) > MAX_DESK_FILE_BYTES:
+                    return self._send(404, b'not found')
+                body, suffix = found
+                ctype = DESK_FILE_TYPES.get(suffix, 'text/plain; charset=utf-8')
+                # A PDF is handed to the browser as a download, never rendered in the desk's origin.
+                disposition = 'attachment; filename="attachment.pdf"' if ctype == 'application/pdf' else 'inline'
+                headers = [('Content-Disposition', disposition), ('Cross-Origin-Resource-Policy', 'same-origin')]
+                if ctype.startswith('text/'):
+                    headers.append(('Content-Security-Policy', "default-src 'none'; sandbox"))
+                return self._send(200, body, ctype, extra=headers)
+            if latest is not None:
+                try:
+                    body, kind, headers = latest.response(path, source_config=lambda: view.current()[SETUP_PATH],
+                                                          shared_music=music_overlay)
+                except FileNotFoundError:
+                    return self._send(404, b'not found')
+                except (OSError, ValueError):
+                    return self._send(503, b'viewer release unavailable')
+                return self._send(200, body, kind, headers)
             relative = urllib.parse.unquote(path).lstrip('/')
             if path.endswith('/'):
                 relative += 'index.html'
@@ -634,7 +1013,51 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list):
         def _refuse(self):
             self._send(405, b'read-only', extra=[('Allow', 'GET, HEAD')])
 
-        do_POST = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _refuse
+        def _answer(self, status: int, ok: bool, message: str):
+            return self._send(status, json.dumps({'ok': ok, 'message': message}).encode(), 'application/json')
+
+        def do_POST(self):
+            """Start, Stop and Send more work, only with --control. The page must send the token from
+            /sandbox/state in X-Desk-Control (a custom header: another site cannot send it without a CORS
+            preflight, which is refused) and, when the browser names one, this server's own Origin."""
+            path = urllib.parse.urlsplit(self.path).path
+            if control is None or path not in ('/sandbox/run', '/sandbox/work'):
+                return self._refuse()
+            host = (self.headers.get('Host') or '').lower()
+            origin = self.headers.get('Origin')
+            if host not in (f'127.0.0.1:{port_ref[0]}', f'[::1]:{port_ref[0]}') or (origin and origin.lower() != f'http://{host}'):
+                return self._send(421, b'loopback host only')
+            if not secrets.compare_digest(self.headers.get('X-Desk-Control') or '', control.token):
+                return self._send(403, b'missing or wrong control token')
+            try:
+                length = int(self.headers.get('Content-Length') or 0)
+                if not 0 < length <= 1024:
+                    raise ValueError('body')
+                body = json.loads(self.rfile.read(length))
+                if not isinstance(body, dict):
+                    raise ValueError('body')
+            except ValueError:
+                return self._send(400, b'expected a small JSON object')
+            try:
+                if path == '/sandbox/run':
+                    action = body.get('action')
+                    if action not in ('start', 'stop'):
+                        return self._send(400, b'action must be start or stop')
+                    message = control.start() if action == 'start' else control.stop()
+                else:
+                    count = body.get('count')
+                    if type(count) is not int:
+                        return self._send(400, b'count must be a whole number')
+                    # demo desks only (desk_control checks): {"rate": 1-4} input-rate mode, {"test": true} test job
+                    message = control.send_work(count, **{k: body[k] for k in ('rate', 'test') if k in body})
+            except control_error as error:
+                status = getattr(error, 'status', 409)
+                return self._answer(status if status in (403, 409) else 409, False, str(error))
+            except Exception as error:  # reported to the page, never hidden
+                return self._answer(500, False, f'{type(error).__name__}: {error}')
+            return self._answer(200, True, message)
+
+        do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _refuse
 
     return Handler
 
@@ -643,17 +1066,17 @@ class _Server6(http.server.ThreadingHTTPServer):
     address_family = socket.AF_INET6
 
 
-def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None):
+def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None, control=None, *, latest=None):
     host = check_bind(host)
     viewer = viewer.resolve()
-    if not (viewer / 'prototype' / 'index.html').is_file():
+    if latest is None and not (viewer / 'prototype' / 'index.html').is_file():
         raise ValueError(f'viewer folder has no prototype/index.html: {viewer}')
     if inside(viewer, desk) or inside(desk, viewer):
         raise ValueError('refusing to serve a viewer folder that contains, or lies inside, the desk')
     view = DeskView(desk, mailpit, f'view-{int(time.time())}')
     port_ref = [port]
     cls = _Server6 if ':' in host else http.server.ThreadingHTTPServer
-    server = cls((host, port), make_handler(view, viewer, port_ref))
+    server = cls((host, port), make_handler(view, viewer, port_ref, control, latest=latest))
     server.daemon_threads = True
     port_ref[0] = server.server_address[1]
     return server, view
@@ -669,9 +1092,13 @@ def main(argv=None) -> int:
     parser.add_argument('--summary-out', help='write the fixed-vocabulary desk summary here (outside the desk)')
     parser.add_argument('--run', default=DEFAULT_RUN, help='scope run ID for --out (default desk-view)')
     parser.add_argument('--serve', action='store_true', help='serve the viewer plus live JSON on loopback')
-    parser.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    viewers = parser.add_mutually_exclusive_group()
+    viewers.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    viewers.add_argument('--viewer-current', type=Path, help='shared release root and current.json for normal viewing')
     parser.add_argument('--host', default='127.0.0.1', help='127.0.0.1 (default) or ::1; nothing else')
     parser.add_argument('--port', type=int, default=8765, help='0 picks a free port')
+    parser.add_argument('--control', action='store_true',
+                        help='with --serve: the Viewer Start, Stop and Send more work buttons (tools/desk_control.py)')
     args = parser.parse_args(argv)
 
     desk = Path(args.root).resolve()
@@ -685,7 +1112,7 @@ def main(argv=None) -> int:
         outs = [Path(p).resolve() for p in (args.out, args.summary_out) if p]
         for out in outs:
             if inside(out, desk):
-                raise ValueError(f'refusing to write inside the desk: {out}')
+                raise ValueError(f'refusing to write inside the desk: {shown_path(out, desk)}')
         if args.serve:
             check_bind(args.host)
     except ValueError as error:
@@ -693,15 +1120,21 @@ def main(argv=None) -> int:
         return 2
 
     if args.serve:
-        viewer = Path(args.viewer) if args.viewer else Path(__file__).resolve().parents[1] / 'visualizer'
         try:
-            server, _ = make_server(desk, viewer, args.host, args.port, mailpit)
+            latest = CurrentViewer(args.viewer_current) if args.viewer_current else None
+            viewer = (latest.root if latest is not None else Path(args.viewer) if args.viewer else
+                      Path(__file__).resolve().parents[1] / 'visualizer')
+            control = None
+            if args.control:
+                import desk_control
+                control = desk_control.Control(desk)
+            server, _ = make_server(desk, viewer, args.host, args.port, mailpit, control, latest=latest)
         except (ValueError, OSError) as error:
             print(error, file=sys.stderr)
             return 2
         host, port = server.server_address[:2]
         shown = f'[{host}]' if ':' in host else host
-        print(f'desk view (read only) on http://{shown}:{port}/  ->  /prototype/ , {ENDPOINT} , {SUMMARY_ENDPOINT}')
+        print(f'desk view ({"with Start, Stop and Send more work" if control else "read only"}) on http://{shown}:{port}/  ->  /prototype/ , {ENDPOINT} , {SUMMARY_ENDPOINT}')
         print(CONTROLS_NOTE)
         try:
             server.serve_forever(poll_interval=0.5)
@@ -711,7 +1144,8 @@ def main(argv=None) -> int:
             server.server_close()
         return 0
 
-    facts, summary = read_desk(desk, mailpit)
+    captures = {}
+    facts, summary = read_desk(desk, mailpit, captures=captures)
     previous = None
     if args.out and Path(args.out).resolve().is_file():
         try:
@@ -719,7 +1153,7 @@ def main(argv=None) -> int:
         except (OSError, ValueError):
             previous = None
     publisher = Publisher.resume(previous, args.run) if args.out else Publisher(args.run)
-    publication = publisher.publish(facts)
+    publication = publisher.publish(facts, captures=captures)
     summary['generatedAt'] = publication['generatedAt']
     summary['viewerRun'] = publisher.run
     assert_clean(summary)
@@ -728,10 +1162,10 @@ def main(argv=None) -> int:
               'observation-source.json scope (or use --serve, which does this itself).', file=sys.stderr)
     if args.out:
         write_atomic(Path(args.out).resolve(), publication)
-        print(f'wrote {Path(args.out).resolve()} (seq {publisher.seq}, run {publisher.run})')
+        print(f'wrote {shown_path(Path(args.out).resolve(), desk)} (seq {publisher.seq}, run {publisher.run})')
     if args.summary_out:
         write_atomic(Path(args.summary_out).resolve(), summary)
-        print(f'wrote {Path(args.summary_out).resolve()}')
+        print(f'wrote {shown_path(Path(args.summary_out).resolve(), desk)}')
     if not args.out and not args.summary_out:
         print(json.dumps(publication, indent=1))
     return 0

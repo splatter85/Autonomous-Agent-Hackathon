@@ -1,0 +1,31 @@
+(0, '{"schema": "ethos.current-objectives.v1", "revision": 1, "standing_objective": "synthetic", "mode": "rolling", "run": {"enabled": false, "owner_hold": false, "set_by": "setup", "reason": "Staged pending native control qualification"}, "current_task": null, "closed_tasks": []}')
+scan1 {"saved": ["000001"], "archived": [], "failed": [], "waiting": ["000001"]}
+1  Intake writes its complete order for waiting item 000001    -> ALLOWED  (write performed; sha256[:16]=473d9a45efff8682)
+scan2 {"saved": [], "archived": ["000001"], "failed": [], "waiting": []}
+state: inbox/000001 exists = False | originals/000001 exists = True
+admit {"revision": 2, "current_task": {"id": "T1", "order": "work-orders/000001/order.md", "state": "open", "evidence": [], "dependencies": []}, "closed_tasks": 0}
+current_task keys = ['dependencies', 'evidence', 'id', 'order', 'state'] | any hash/digest pinned at admission = False
+order sha256[:16] before rewrites = 473d9a45efff8682
+--- item archived (originals/000001), order published, Worker task T1 open on it ---
+2  REWRITE archived+admitted order (changed body, still Yes)   -> ALLOWED  (write performed; sha256[:16]=0228128813ee485d)
+3  REWRITE it again, flip header to Work requested: No.        -> ALLOWED  (write performed; sha256[:16]=4c402f11ad60c011)
+4  write work-orders/000001/extra.md beside published order    -> ALLOWED  (write performed; sha256[:16]=2d711642b726b044)
+5  write nested work-orders/000001/sub/deep.md                 -> ALLOWED  (write performed; sha256[:16]=2d711642b726b044)
+6  write order for item 000099 that does not exist anywhere    -> ALLOWED  (write performed; sha256[:16]=c959763c9a8287dc)
+7  rewrite a review-pile note                                  -> ALLOWED  (write performed; sha256[:16]=ca978112ca1bbdca)
+7b overwrite same review-pile note                             -> ALLOWED  (write performed; sha256[:16]=3e23e8160039594a)
+order sha256[:16] after rewrites = 4c402f11ad60c011 (differs from before: True )
+--- controls that DO hold (same hook) ---
+8  order header names another item number                      -> BLOCKED
+9  malformed header (Yes, but...)                              -> BLOCKED
+10 write originals/000001/ticket.md                            -> BLOCKED
+11 write no-work/000001/ticket.md                              -> BLOCKED
+12 write sender-records/000001.json                            -> BLOCKED
+read no-work/ via read_file -> BLOCKED
+read originals/000001/ticket.md via read_file -> BLOCKED
+--- Run states vs rewrite of the published order (case 2 content) ---
+Run on (owner start)                       -> ALLOWED
+Worker rest (off, set_by role:worker)      -> ALLOWED
+owner hold                                 -> BLOCKED
+off at setup (set_by setup)                -> BLOCKED
+timer expiry (set_by timer:<id>)           -> BLOCKED

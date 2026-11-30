@@ -1,6 +1,7 @@
 """tools/run_report.py on a synthetic desk: no model, no network. Runs in the operator suite."""
 import base64
 import csv
+import hashlib
 import io
 import json
 import os
@@ -56,10 +57,12 @@ class RunReport(unittest.TestCase):
         return {r['item_id']: r for r in run_report.build_rows(self.desk)}
 
     def test_rows(self):
+        self.verified()   # ECH-6: sent needs unique destination evidence
         r = self.rows()
         self.assertEqual(sorted(r), ['000001', '000002', '000003', '000004', '000005'])
         self.assertEqual((r['000001']['reply_status'], r['000001']['reply_receipt']), ('sent', '<r1@x.test>'))
-        self.assertEqual(r['000001']['reply_copy_path'], 'output/replies/000001.eml')
+        self.assertEqual(r['000001']['reply_copy_path'], 'output/replies/000001-destination.eml')
+        self.assertEqual(r['000002']['reply_copy_path'], '')   # the pre-SMTP draft stays private
         self.assertEqual(r['000001']['received_utc'], '2026-11-28T23:00:00Z')
         self.assertEqual(r['000001']['sender_kind'], 'known_external')
         self.assertEqual(r['000001']['output_paths'], 'output/report-000001.md')
@@ -78,6 +81,49 @@ class RunReport(unittest.TestCase):
         data['shipments']['k1']['submissions'][0]['reply']['reply_message_id'] = ''
         path.write_text(json.dumps(data))
         self.assertEqual(self.rows()['000001']['reply_status'], 'uncertain')
+
+    # ECH-6 C1: reply_status sent and reply_copy_path need unique verified destination evidence; the copy path
+    # points at the raw destination copy. The pre-SMTP draft (output/replies/N.eml) is never listed.
+
+    def set_reply(self, number, **reply):
+        path = self.desk / 'output' / 'receiving-ledger.json'
+        data = json.loads(path.read_text())
+        key = data['orders'][number]
+        data['shipments'][key]['submissions'][0]['reply'] = reply
+        path.write_text(json.dumps(data))
+
+    def verified(self, number='000001', **extra):
+        copy = self.desk / 'output' / 'replies' / f'{number}-destination.eml'
+        put(copy, 'From: desk\n\nas delivered\n')
+        destination = {'unique': True, 'count': 1, 'copy': f'output/replies/{number}-destination.eml',
+                       'sha256': hashlib.sha256(copy.read_bytes()).hexdigest(), **extra}
+        self.set_reply(number, state='sent', reply_message_id='<r1@x.test>', destination=destination)
+
+    def test_sent_needs_unique_destination_evidence_and_lists_the_destination_copy(self):
+        self.verified()
+        row = self.rows()['000001']
+        self.assertEqual((row['reply_status'], row['reply_receipt'], row['reply_copy_path']),
+                         ('sent', '<r1@x.test>', 'output/replies/000001-destination.eml'))
+
+    def test_a_changed_destination_copy_is_not_listed(self):
+        self.verified(sha256='0' * 64)
+        row = self.rows()['000001']
+        self.assertEqual((row['reply_status'], row['reply_copy_path']), ('uncertain', ''))
+
+    def test_legacy_sent_without_destination_evidence_is_uncertain(self):
+        """MAIL-06: an SMTP-accepted (legacy "sent") receipt alone is not a verified reply."""
+        row = self.rows()['000001']   # setUp's ledger: state sent, a Message-ID, no destination evidence
+        self.assertEqual((row['reply_status'], row['reply_receipt'], row['reply_copy_path']), ('uncertain', '', ''))
+
+    def test_unverified_states_are_reported_separately_with_no_copy(self):
+        for state, status in (('accepted', 'accepted'), ('pending', 'pending'), ('not-sent', 'not-sent'),
+                              ('duplicate', 'duplicate')):
+            with self.subTest(state):
+                self.set_reply('000002', state=state, reply_message_id='<r2@x.test>',
+                               destination={'unique': False, 'count': 2})
+                row = self.rows()['000002']
+                self.assertEqual((row['reply_status'], row['reply_copy_path']), (status, ''))
+                self.assertEqual(row['reply_receipt'], '<r2@x.test>' if state == 'duplicate' else '')
 
     def run_main(self, *args):
         out, err = io.StringIO(), io.StringIO()
