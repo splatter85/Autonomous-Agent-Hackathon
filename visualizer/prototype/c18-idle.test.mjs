@@ -58,6 +58,21 @@ test('rendered grip controls pen ownership and each contact fires once per rig',
   }
 });
 
+test('pen taps pivot at a steady pinch with the nib landing on the desk',()=>{
+  for(const character of Object.keys(necks)) {
+    const s=stage();s.frame(0,character);
+    const up=s.frame(34500,character).pose,upGrip=pixelContact(up,'right'),upPen=s.moves.at(-1);
+    const down=s.frame(34640,character).pose,downGrip=pixelContact(down,'right'),downPen=s.moves.at(-1);
+    assert.ok(Math.hypot(upGrip.x-downGrip.x,upGrip.y-downGrip.y)<1,character);
+    assert.ok(Math.abs(up.rightShoulder-down.rightShoulder)<3,character);
+    assert.ok(Math.abs(up.rightWrist-down.rightWrist)>8,character);
+    assert.ok(upPen.y<downPen.y-2,character);
+    assert.ok(Math.abs(downPen.rotation-140)<.1,character);
+    assert.ok(Math.hypot(downPen.x-775,downPen.y-607)<2,character);
+    assert.equal(s.events.filter(e=>e.cue==='pen-tap').length,1);
+  }
+});
+
 test('all pen contacts survive slow and irregular frame intervals',()=>{
   for(const increments of [[1000/30],[40],[50],[60],[40,60,45,55],[60,41,59,44,56]]) {
     for(const character of Object.keys(necks)) {
