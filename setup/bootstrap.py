@@ -4,12 +4,14 @@ What it does: checks Python, installs the pinned Python packages (requirements.t
 interpreter if they are missing, checks Hermes and Docker, creates the desk folders if missing,
 copies the Operator guide and skills into the desk if missing, starts the loopback-only Mailpit
 sandbox, writes its SMTP and HTTP endpoints to DESK/mail.json if missing (reply.py and invite.py
-read it), and prints the next steps with this interpreter and absolute paths.
+read it), makes the "Start Desk" and "Stop Desk" shortcuts (setup/launch.py) in the desk folder, and
+prints the next steps with this interpreter and absolute paths. --desktop-shortcut also puts them on the
+Desktop; nothing goes there without it.
 What it never does without --start: create Hermes profiles or sessions (setup/enroll.py does that), store
 keys, or start the inbox watcher or monitor. Existing files are never overwritten.
 
   python -B setup/bootstrap.py [--desk PATH] [--dry-run] [--no-mailpit] [--smtp-port N] [--http-port N]
-                               [--compose-project NAME]
+                               [--compose-project NAME] [--desktop-shortcut]
   python -B setup/bootstrap.py --verify [--desk PATH]
   python -B setup/bootstrap.py --start [--desk PATH] [--smtp-port N] [--permissions full|standard] [...]
 
@@ -458,6 +460,23 @@ def start_plan(desk: Path, args) -> str:
     {rerun_command(desk, args)}"""
 
 
+def make_shortcuts(desk: Path, args) -> str:
+    """The launcher shortcuts (setup/launch.py) in the desk folder; on the Desktop only with --desktop-shortcut.
+    A failure is a warning: the desk works without them."""
+    sys.path.insert(0, str(REPO / 'setup'))
+    import launch
+    named = args.compose_project != PROJECT or args.explicit_project
+    try:
+        made = launch.make_shortcuts(desk, desktop=args.desktop_shortcut,
+                                     compose_project=args.compose_project if named else None,
+                                     permissions=args.permissions, no_mailpit=args.no_mailpit,
+                                     provider=args.provider, model=args.model, reasoning=args.reasoning,
+                                     timeout=args.timeout)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return f'WARNING: the {launch.DISPLAY_NAME} shortcuts were not made ({exc}); the desk works without them'
+    return 'made ' + ', '.join(shown_path(Path(p), desk) for p in made)
+
+
 def check_repo_pieces() -> int:
     missing = [rel for rel in REPO_PIECES if not (REPO / rel).is_file()]
     if missing:
@@ -525,6 +544,8 @@ def main(argv=None):
     ap.add_argument('--compose-project', default=None,
                     help=f'Mailpit Compose project (default {PROJECT}, or AGENTWARE_COMPOSE_PROJECT); a second desk '
                          'on this machine needs its own name and ports')
+    ap.add_argument('--desktop-shortcut', action='store_true',
+                    help='also put the Start Desk and Stop Desk shortcuts on the Desktop (default: desk folder only)')
     start = ap.add_argument_group('one-command start (--start)')
     start.add_argument('--start', action='store_true',
                        help='after the checks: enroll, owner key, one watcher and one monitor, enrollment messages, '
@@ -597,6 +618,11 @@ def main(argv=None):
             print(f'[6/6] Mailpit (Compose project {args.compose_project}) up on loopback: '
                   f'http {ports["http"]}, smtp {ports["smtp"]}')
             print(f'      Mail endpoints: {write_mail_config(desk, ports)}')
+        if args.dry_run:
+            print('      Shortcuts: would make Start Desk and Stop Desk in the desk folder'
+                  + (' and on the Desktop' if args.desktop_shortcut else ''))
+        else:
+            print(f'      Shortcuts: {make_shortcuts(desk, args)}')
         if args.start and not args.dry_run:
             print('SETUP OK: prerequisites passed and the desk is prepared. Starting the desk (--start).', flush=True)
             return start_desk(desk, args)

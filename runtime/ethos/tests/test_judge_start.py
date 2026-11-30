@@ -676,6 +676,7 @@ class BootstrapComposeProjectTest(unittest.TestCase):
                 mock.patch.object(bootstrap, 'check_packages', return_value='ok'), \
                 mock.patch.object(bootstrap, 'start_mailpit', return_value={'http': '127.0.0.1:1', 'smtp': '127.0.0.1:2'}) as mp, \
                 mock.patch.object(bootstrap, 'write_mail_config', return_value='ok'), \
+                mock.patch.object(bootstrap, 'make_shortcuts', return_value='made'), \
                 contextlib.redirect_stdout(io.StringIO()):
             bootstrap.main(['--desk', str(self.desk)])
         self.assertEqual(mp.call_args.args[2], bootstrap.PROJECT)
@@ -693,6 +694,7 @@ class BootstrapComposeProjectTest(unittest.TestCase):
                 mock.patch.object(bootstrap, 'check_packages', return_value='ok'), \
                 mock.patch.object(bootstrap, 'start_mailpit', return_value={'http': '127.0.0.1:1', 'smtp': '127.0.0.1:2'}) as mp, \
                 mock.patch.object(bootstrap, 'write_mail_config', return_value='ok'), \
+                mock.patch.object(bootstrap, 'make_shortcuts', return_value='made'), \
                 contextlib.redirect_stdout(io.StringIO()):
             bootstrap.main(['--desk', str(self.desk), '--compose-project', bootstrap.PROJECT])
         self.assertTrue(mp.call_args.kwargs.get('explicit_project'))
