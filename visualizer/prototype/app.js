@@ -27,6 +27,7 @@ import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep,
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,ambientEvidence as idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
+import {projectDeskOrders,WORK_LIST_PATH} from './desk-orders.mjs';
 import {createWorkshopSound} from './sound.js';
 import {createAwareness} from './awareness.js';
 import {stageCharacter,preloadArtwork,CHARACTER_DISPLAY_NAMES as names} from './appearance.js';
@@ -220,6 +221,8 @@ let penPerformer=null;
 const activeRoleOccurrences=new Map();
 const stampedReviewIds=new Set();
 let presentationClock=0,workPage=0,workFacet='all',workInspectOpen=false,workReturnTarget=null;
+let deskOrders=null,deskOrdersTimer=null,deskOrdersRequest=0;
+const DESK_ORDERS_POLL_MS=2000;
 const expandedWork=new Set();
 let disposed=false,lifeOverlay={},workshopPressure=0,demoGeneration=0,demoProjectionSequence=0,lastDemoHeartbeat=0,demoTransport='idle';
 const life=createLivingWorkshop({scene,svg,onCue:(name,options)=>cue(name,options),onCancelCue:()=>sound.cancelDecorative(),onCancelStory:prefix=>sound.cancelByPrefix(prefix)});
@@ -646,10 +649,11 @@ function openWorkInspection(facet='all',origin=null,{focusHeading=true}={}){
  interruptPresentation('status-inspection',{force:true});
  physicalStatus.project({force:true});
  if(focusHeading){$('#work-heading').focus();$('#work-heading').scrollIntoView({block:'nearest'});}
+ void pollDeskOrders();
 }
 function returnToWorkstation(origin){
  const target=origin?.nodeType===1?origin:workReturnTarget;
- workInspectOpen=false;workFacet='all';workPage=0;workReturnTarget=null;
+ workInspectOpen=false;workFacet='all';workPage=0;workReturnTarget=null;clearTimeout(deskOrdersTimer);deskOrdersTimer=null;
  $('#work-panel').hidden=true;
  delete workshop.dataset.inspectingWork;
  $('#inspect-work').setAttribute('aria-expanded','false');
@@ -674,8 +678,63 @@ listen(document,'keydown',event=>{
   event.preventDefault();event.stopImmediatePropagation();returnToWorkstation();
  }
 },{capture:true});
+// The desk's own work list (served by tools/desk_view.py only): polled while the work panel is open.
+async function pollDeskOrders(){
+ clearTimeout(deskOrdersTimer);deskOrdersTimer=null;
+ if(disposed||STUDIO_MODE)return;
+ const request=++deskOrdersRequest;
+ let next=null,missing=false;
+ try{
+  const response=await fetch(WORK_LIST_PATH,{cache:'no-store',signal:uiLifetime.signal});
+  if(response.status===404)missing=true;
+  else if(response.ok)next=await response.json();
+ }catch{}
+ if(disposed||request!==deskOrdersRequest)return;
+ if(missing){deskOrders=null;renderWorkList();return;} // not served by the desk view: nothing to poll
+ if(next)deskOrders=next;
+ renderWorkList();
+ if(workInspectOpen)deskOrdersTimer=setTimeout(()=>void pollDeskOrders(),DESK_ORDERS_POLL_MS);
+}
+function deskTime(text,iso){const node=document.createElement(iso?'time':'span');node.textContent=text;if(iso){node.dateTime=iso;node.title=iso;}return node;}
+function renderDeskOrders(){
+ const box=$('#desk-orders');if(!box)return false;
+ const view=projectDeskOrders(deskOrders);
+ const shown=view.available&&workFacet==='all';
+ box.hidden=!shown;
+ if(shown)workshop.dataset.deskOrders='true';else delete workshop.dataset.deskOrders;
+ if(!shown){box.replaceChildren();return false;}
+ const items=[];
+ const note=text=>{const p=document.createElement('p');p.className='work-empty';p.textContent=text;items.push(p);};
+ if(view.unreadable)note('The desk work list could not be read just now.');
+ else if(!view.rows.length)note('No work orders on this desk yet.');
+ for(const row of view.rows){
+  const card=document.createElement('article');card.className='desk-order';card.dataset.state=row.state;card.dataset.waiting=String(row.waiting);card.dataset.number=row.number;
+  const head=document.createElement('header'),number=document.createElement('strong'),state=document.createElement('span');
+  number.className='desk-order-number';number.textContent=row.number;state.className='desk-order-state';state.textContent=row.stateText;
+  head.append(number,state);card.append(head);
+  if(row.times.length){const p=document.createElement('p');p.className='desk-order-times';row.times.forEach((time,i)=>{if(i)p.append(' · ');p.append(deskTime(time.text,time.iso));});card.append(p);}
+  for(const line of row.wake){
+   const p=document.createElement('p');p.className='desk-order-wake';p.dataset.role=line.role;p.dataset.waiting=String(line.waiting);
+   line.parts.forEach((part,i)=>{if(i)p.append(' · ');p.append(deskTime(part.text,part.iso));});
+   if(line.waiting)p.setAttribute('role','status');
+   card.append(p);
+  }
+  if(row.links.length){
+   const p=document.createElement('p');p.className='desk-order-links';
+   for(const group of row.links){
+    const label=document.createElement('span');label.className='desk-order-group';label.textContent=group.title;p.append(label);
+    for(const file of group.files){const a=document.createElement('a');a.href=file.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=file.label;a.dataset.kind=file.kind;a.title=row.number+' '+file.label;p.append(a);}
+   }
+   card.append(p);
+  }
+  items.push(card);
+ }
+ box.replaceChildren(...items);
+ return true;
+}
 function renderWorkList(){
  const list=$('#work-list');
+ const deskShown=renderDeskOrders();list.hidden=deskShown;
  const scope=observation?.scope;
  const nextScope=scope?JSON.stringify([scope.source,scope.run,scope.worker,scope.queue]):null;
  if(nextScope!==workScope){
@@ -698,6 +757,7 @@ function renderWorkList(){
  const source=$('#work-source-status');source.hidden=false;source.textContent=statusSourceText();
  $('#work-paging').hidden=page.pageCount<2;$('#work-page').textContent=`${workPage+1} / ${page.pageCount} · ${page.total} entries`;
  $('#work-previous').disabled=workPage===0;$('#work-next').disabled=workPage+1>=page.pageCount;
+ if(deskShown)$('#work-paging').hidden=true;
  const ids=new Set(entries.map(row=>row.id));
  for(const [id,row]of workRows){if(!ids.has(id)){row.el.remove();workRows.delete(id);}}
  const empty=$('#work-empty');if(empty)empty.remove();
@@ -1913,6 +1973,8 @@ listen(globalThis.window,'pageshow',()=>{
  void settleCharacterChoice(false);
 });
 showPose(presets.rest);deskReset();renderState();phase('At rest');requestAnimationFrame(idleFrame);if(!STUDIO_MODE)dj.start();updateWorkload();if(!STUDIO_MODE)void connectObservationSource();
+// ?work=open opens the work list on load (for a recording of the desk's work-order proof).
+if(!STUDIO_MODE&&new URLSearchParams(globalThis.location?.search??'').get('work')==='open')openWorkInspection('all',null,{focusHeading:false});
 async function restoreAppearance(){
  if(savedAppearance.autoRotate!==undefined)$('#auto-rotate').checked=savedAppearance.autoRotate;
  if(savedAppearance.character&&savedAppearance.character!==character){
