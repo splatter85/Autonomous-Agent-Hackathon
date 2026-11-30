@@ -12,6 +12,8 @@ import unittest
 from email import message_from_bytes, policy
 from pathlib import Path
 
+os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '0'   # fixtures archive right after writing, as in test_inbox
+
 from runtime.operator.test_receiving import (CASE, DESK_ADDRESS, ORIGINAL_ID, RECEIVING, ROOT, SENDER, DeskCase,
                                              FakeSMTP)
 
@@ -47,6 +49,9 @@ class OrderStepCase(DeskCase):
                                                          'mailpit_http': 'http://127.0.0.1:8025'}), encoding='utf-8')
 
     # --- fixtures ---------------------------------------------------------------------------------------
+    def admit(self, number):
+        """These desks run the real objectives.py: order_step admits the task itself, so no stand-in record."""
+
     def arrive(self, number: str, *, archive: bool = True, text: str | None = None, **order):
         """Capture an item, let Intake write the order (DeskCase.order) and archive it through the real spool."""
         item = self.root / 'inbox' / number
