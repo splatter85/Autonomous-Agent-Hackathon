@@ -848,7 +848,7 @@ function travelCapsule(kind,time){
  const reduced=$('#reduced-motion').checked,route=kind==='intake'?A.intakeRoute:A.outboundRoute;
  const {progress,...carrier}=capsulePose(route,time,{reduced});
  polish.travel(kind,progress,reduced);mechanical.travel(kind,progress,reduced);scene.setCapsuleGlint(kind,reduced?0:progress);
- put(kind==='intake'?'incoming':'capsule',{visible:time<1,...carrier,scale:1});
+ put(kind==='intake'?'incoming':'capsule',{visible:time<1,...carrier,scale:kind==='outlet'&&time>0?1.4:1});
  if(kind==='outlet')receiving.setOutlet(time<1?1:0);
 }
 function vent(kind,id){
@@ -1061,7 +1061,7 @@ async function playCycle(){
     record('dispatch',{item,label:'One outbound dispatch observed at the tube release'});vent('outlet','vent-outlet-'+item);phase('Capsule travelling inside the outbound tube');
     const departurePose={...pose};let outletSound=false;
     const retreatPose=atlas||aureus?contactPose({right:approach},{...approachBody,view:'right'}):null;
-    await tween(1800,t=>{
+    await tween(3200,t=>{
       travelCapsule('outlet',t);
       if(!outletSound){
        outletSound=true;cue('outlet',{id:`outlet-${item}`,x:A.outlet.x,endX:A.outboundRoute.at(-1)[0],travelRoute:A.outboundRoute,easedTravel:true});
