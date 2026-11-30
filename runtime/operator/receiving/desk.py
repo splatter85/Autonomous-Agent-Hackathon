@@ -102,6 +102,77 @@ def order_field(text: str, label: str) -> str | None:
     return values.pop() if values else None
 
 
+# The order's own destination section (INTAKE_RULES_V1 rule 4; role_notes ORDER_SKELETON), as Intake writes it:
+#   WHERE THE RESULT GOES
+#   Email: a reply to the From address in the same thread.   |   Desk output folder, no reply: ...
+DESTINATION_HEADING = re.compile(r'\s*(?:#+\s*)?(?:\d+[.)]\s*)?(?:\*\*)?\s*where the result goes\s*(?:\*\*)?\s*:?'
+                                 r'\s*(?:\*\*)?\s*(.*)', re.IGNORECASE)
+MAX_DESTINATION = 2000   # characters; a longer section is never read as a reply (and keeps the matching bounded)
+# The section ends at the skeleton's next heading, any Markdown or numbered heading, or END OF ORDER.
+SECTION_END = re.compile(r'\s*(?:#+\s*\S.*|(?:\d+[.)]\s*)?(?:\*\*)?\s*(?:PREMISE|OBJECTIVE|APPROVED DELIVERABLES\b.*'
+                         r'|PLAIN FACTS|WORK DOCUMENTS|MISSING OR CONFLICTING|FOR THE DIRECTOR|LEFT OUT)\s*(?:\*\*)?'
+                         r'\s*:?\s*|END OF ORDER\s*)', re.IGNORECASE)
+# No-reply wording anywhere in the section wins. "no Reply-To" / "no reply-all" are header talk, not a decision.
+NO_REPLY = re.compile(
+    r"(?i)\bno[\s-]+(?:reply|response|answer)\b(?!-(?:all|to)\b)|\bnothing (?:is |will be )?sent\b|\bno result\b"
+    r"|\bwithout (?:a |any )?(?:reply|response|answer)\b"
+    r"|\b(?:not|never)\s+(?:to\s+)?(?:be\s+)?(?:reply|replied|replying|answer(?:ed)?|respond(?:ed)?)\b"
+    r"|\b(?:do|does|did|should|must|will)(?:n['’]t|\s+not)\s+(?:send|reply|answer|respond|want)\b")
+# The only reply form accepted is the skeleton's own line, whole (allowlist, fail-closed):
+#   Email: a reply to <the From address | the sender | address> in the same thread[ (Message-ID: <id>)].
+_ADDRESS = r'<?[A-Za-z0-9.!#$%&\'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+>?'
+_TARGET = (rf'(?:{_ADDRESS}|the (?:original )?(?:From address|sender)(?: \(?{_ADDRESS}\)?)?'
+           rf'|(?:the )?sender {_ADDRESS})')
+EMAIL_REPLY = re.compile(
+    rf'(?i)(?:[-*]\s*)?(?:\*\*)?\s*e-?mail\s*(?:\*\*)?\s*:\s*(?:\*\*)?\s*'
+    rf'(?:an? (?:same[- ]thread )?reply to {_TARGET} in the same thread|(?:a )?same[- ]thread reply to {_TARGET})'
+    r'(?:\s*[(,;]?\s*(?:Message-ID:?\s*)?<[^<>\s]+@[^<>\s]+>\)?)?\s*\.?\s*')
+
+
+def result_destination(text: str) -> tuple[str, str]:
+    """('reply' | 'no-reply', why) from the order's WHERE THE RESULT GOES section. Model-free and fail-closed.
+
+    A reply is allowed only when each such section's first paragraph is exactly the skeleton's reply line
+    ("Email: a reply to ... in the same thread", optionally with the Message-ID) and no no-reply wording appears
+    anywhere in the section. Anything else, including a missing, empty or unclear section, is no reply."""
+    sections, current = [], None
+    for line in text.splitlines():
+        heading = DESTINATION_HEADING.fullmatch(line)
+        if heading:
+            current = [heading[1].strip()] if heading[1].strip() else []
+            sections.append(current)
+        elif current is not None:
+            if SECTION_END.fullmatch(line):
+                current = None
+            else:
+                current.append(line.strip())
+    if not sections:
+        return 'no-reply', 'the order has no WHERE THE RESULT GOES section, so no reply is in scope'
+    if any(len(' '.join(lines)) > MAX_DESTINATION for lines in sections):   # the skeleton's line is short
+        return 'no-reply', 'the order\'s WHERE THE RESULT GOES section is too long to be the plain reply line'
+    firsts = [first_lines(lines) for lines in sections]
+    if not all(firsts):
+        return 'no-reply', 'the order\'s WHERE THE RESULT GOES section is empty, so no reply is in scope'
+    if any(NO_REPLY.search(' '.join(lines)) for lines in sections):
+        return 'no-reply', 'the order says no reply (WHERE THE RESULT GOES)'
+    only_the_line = all(len([line for line in lines if line]) == len(first) for lines, first in zip(sections, firsts))
+    if only_the_line and all(EMAIL_REPLY.fullmatch(' '.join(first)) for first in firsts):
+        return 'reply', 'the order says the result goes by reply (WHERE THE RESULT GOES)'
+    return 'no-reply', ('the order\'s WHERE THE RESULT GOES section is not the plain reply line "Email: a reply to '
+                        '... in the same thread", so no reply is in scope')
+
+
+def first_lines(lines: list[str]) -> list[str]:
+    """The non-blank lines of a section's first paragraph."""
+    out = []
+    for line in lines:
+        if line:
+            out.append(line)
+        elif out:
+            break
+    return out
+
+
 def norm_id(value: str) -> str:
     """Purchase order, shipment and item IDs match regardless of case and spacing."""
     return re.sub(r'\s+', ' ', value or '').strip().upper()

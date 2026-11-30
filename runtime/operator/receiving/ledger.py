@@ -21,7 +21,10 @@ an unreadable quantity is never a duplicate. A duplicate needs no work only when
 still verifies; otherwise "work" is true and the current order's work is finished first. "reply" is
 "send" only for new or revised information that arrived by email. An email whose capture record holds no
 single From address or no single Message-ID is still registered and worked; its reply state is
-"not-possible" ("reply_not_possible" says why) and it is never answered. Re-running register for the same
+"not-possible" ("reply_not_possible" says why) and it is never answered. Intake decides the destination: an
+email order whose WHERE THE RESULT GOES section does not say the result goes by reply ("no reply", missing or
+unclear) is registered with reply state "not-requested" ("reply_not_requested" says why) and is never answered
+(desk.result_destination; reply.py checks it again before any send). Re-running register for the same
 order is a no-op. Purchase order and shipment IDs match regardless of case and spacing.
 """
 import argparse
@@ -36,13 +39,15 @@ from email.utils import parseaddr
 from pathlib import Path
 
 from desk import (LEDGER, DeskError, complete_order_text, desk_root, fingerprint, inside, norm_id, order_field,
-                  parse_columns, read_table, slip_lines, write_json)
+                  parse_columns, read_table, result_destination, slip_lines, write_json)
 
 LOCK = LEDGER.with_name(LEDGER.name + '.lock')
 ROUTES = ('email', 'desk-drop')
 SENDER_RECORDS = Path('sender-records')
 SENDER_SCHEMA = 'ethos.sender-record.v1'
 NOT_POSSIBLE = 'not-possible'   # reply state: the email had no single From or Message-ID; worked, never answered
+NOT_REQUESTED = 'not-requested'  # reply state: the order's WHERE THE RESULT GOES says no reply; worked, never answered
+NO_REPLY_STATES = (NOT_POSSIBLE, NOT_REQUESTED)
 
 
 @contextlib.contextmanager
@@ -200,14 +205,17 @@ def _report_done(root: Path, record: dict, entry: dict) -> bool:
 
 def _result(record: dict, entry: dict, status: str | None = None) -> dict:
     work = entry.get('work', entry['status'] in ('new', 'revision'))
-    possible = (entry.get('reply') or {}).get('state') != NOT_POSSIBLE
+    state = (entry.get('reply') or {}).get('state')
+    possible = state not in NO_REPLY_STATES
     reply = 'send' if entry['status'] in ('new', 'revision') and entry['route'] == 'email' and possible else 'none'
     result = {'status': status or entry['status'], 'order': entry['order'], 'route': entry['route'],
               'po': record['po'], 'shipment': record['shipment'], 'current': record['current'],
               'supersedes': entry.get('supersedes'), 'duplicate_of': entry.get('duplicate_of'),
               'work': work, 'reply': reply, 'issues': entry['issues']}
-    if not possible:
+    if state == NOT_POSSIBLE:
         result['reply_not_possible'] = entry['reply']['reason']
+    elif state == NOT_REQUESTED:
+        result['reply_not_requested'] = entry['reply']['reason']
     return result
 
 
@@ -221,6 +229,10 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
     if route == 'email':
         try:
             reply = dict(reply_target(root, text, order), state='none')
+            destination, why = result_destination(text)
+            if destination != 'reply':
+                # Intake decided no reply (or did not say one is due): worked, closed, never answered.
+                reply.update(state=NOT_REQUESTED, reason=why)
         except NoReplyTarget as error:
             # Register and work the order; record that no reply is possible. Never guess an address.
             if sender is not None or message_id is not None:
@@ -278,6 +290,19 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
         ledger['orders'][order] = shipment_key(po, shipment)
         save(root, ledger)
     return _result(record, entry)
+
+
+def mark_not_requested(root: Path, order: str, reason: str) -> dict:
+    """Record that ORDER gets no reply because its order says so. Only a reply never attempted (state none, no
+    Message-ID, no earlier attempt or proof) changes; anything else is returned as it is."""
+    with locked(root):
+        ledger = load(root)
+        reply = find(ledger, order)[1].get('reply')
+        if (isinstance(reply, dict) and reply.get('state') == 'none' and not reply.get('reply_message_id')
+                and not reply.get('previous_attempts') and not reply.get('proven_delivery')):
+            reply.update(state=NOT_REQUESTED, reason=reason)
+            save(root, ledger)
+        return dict(reply or {})
 
 
 def record_report(root: Path, po: str, report: str) -> None:

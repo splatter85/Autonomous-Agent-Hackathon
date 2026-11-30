@@ -14,8 +14,8 @@ from pathlib import Path
 
 os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '0'   # fixtures archive right after writing, as in test_inbox
 
-from runtime.operator.test_receiving import (CASE, DESK_ADDRESS, ORIGINAL_ID, RECEIVING, ROOT, SENDER, DeskCase,
-                                             FakeSMTP)
+from runtime.operator.test_receiving import (CASE, DESK_ADDRESS, EMAIL_DESTINATION, NO_REPLY_DESTINATION,
+                                             ORIGINAL_ID, RECEIVING, ROOT, SENDER, DeskCase, FakeSMTP)
 
 import desk  # noqa: E402  (test_receiving put the receiving folder on sys.path)
 import ledger  # noqa: E402
@@ -456,6 +456,83 @@ class FinishTest(OrderStepCase):
         self.arrive('000002', slip=(CASE / 'desk-drop' / 'packing-slip.csv').read_bytes())
         code, out = self.finish('000002')
         self.assertEqual((code, out['class']), (2, 'not-current'))
+        self.assertEqual(self.smtp.connections, 0)
+
+
+class ReplyDecisionTest(OrderStepCase):
+    """Intake's no-reply decision holds end to end (prepare + finish, isolated synthetic desk, loopback fake SMTP);
+    an order that asks for a reply is still answered exactly once."""
+
+    def run_order(self, destination):
+        self.arrive('000001', email=True, destination=destination)
+        code, out = self.prepare()
+        self.assertEqual((code, out['class'], out['route']), (0, 'ready', 'email'), out)
+        return out
+
+    def test_a_no_reply_order_is_worked_and_closed_with_nothing_sent(self):
+        out = self.run_order(NO_REPLY_DESTINATION)
+        self.assertEqual(out['register']['reply'], 'none')
+        self.assertIn('no reply', out['register']['reply_not_requested'])
+        self.assertTrue((self.root / REPORT).is_file())
+        self.add_prose()
+        code, done = self.finish()
+        self.assertEqual((code, done['class'], done['reply_state']), (0, 'done', 'not-requested'), done)
+        self.assertEqual(done['evidence'], [REPORT, 'output/receiving-ledger.json'])
+        self.assertEqual((self.smtp.connections, self.smtp.messages), (0, []))
+        self.assertFalse((self.root / 'output' / 'replies').exists())
+        self.assertIsNone(self.status()['current_task'])
+
+    def test_a_no_reply_order_closes_under_stop_and_sends_nothing(self):
+        self.run_order(NO_REPLY_DESTINATION)
+        self.add_prose()
+        self.owner_stop()
+        code, done = self.finish()
+        self.assertEqual((code, done['class'], done['reply_state']), (0, 'done', 'not-requested'), done)
+        self.assertEqual(self.smtp.connections, 0)
+
+    def test_a_normal_reply_order_is_answered_once_on_loopback(self):
+        out = self.run_order(EMAIL_DESTINATION)
+        self.assertEqual(out['register']['reply'], 'send')
+        self.assertNotIn('reply_not_requested', out['register'])
+        self.add_prose()
+        code, done = self.finish()
+        self.assertEqual((code, done['class'], done['reply_state']), (0, 'done', 'sent'), done)
+        (message,) = self.smtp.messages
+        parsed = message_from_bytes(message['data'], policy=policy.default)
+        self.assertEqual((parsed['To'], parsed['In-Reply-To']), (SENDER, ORIGINAL_ID))
+        self.assertEqual(self.finish()[0], 2)          # never a second send
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_a_ledger_from_before_the_check_closes_a_no_reply_order_without_sending(self):
+        """Registered as 'none' (as before the destination check), but the order says no reply: finish closes."""
+        self.run_order(EMAIL_DESTINATION)
+        self.add_prose()
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.write_text(order.read_text(encoding='utf-8').replace(EMAIL_DESTINATION, NO_REPLY_DESTINATION),
+                         encoding='utf-8')
+        self.assertEqual(self.reply_state()['state'], 'none')
+        code, done = self.finish()
+        self.assertEqual((code, done['class'], done['reply_state']), (0, 'done', 'not-requested'), done)
+        self.assertEqual(self.smtp.connections, 0)
+        self.assertEqual(self.reply_state()['state'], ledger.NOT_REQUESTED)
+
+    def test_a_normal_reply_order_under_stop_sends_nothing_and_stays_open(self):
+        self.run_order(EMAIL_DESTINATION)
+        self.add_prose()
+        self.owner_stop()
+        code, out = self.finish()
+        self.assertEqual((code, out['class']), (2, 'stopped'), out)
+        self.assertEqual(self.smtp.connections, 0)
+        self.assertEqual(self.status()['current_task']['state'], 'open')
+
+    def test_the_reply_never_leaves_loopback(self):
+        self.run_order(EMAIL_DESTINATION)
+        self.add_prose()
+        (self.root / 'mail.json').write_text(json.dumps({'smtp_host': '192.0.2.10', 'smtp_port': self.smtp.port,
+                                                         'mailpit_http': 'http://127.0.0.1:8025'}), encoding='utf-8')
+        code, out = self.finish()
+        self.assertEqual((code, out['class']), (2, 'send-refused'), out)
+        self.assertIn('loopback', out['reason'])
         self.assertEqual(self.smtp.connections, 0)
 
 

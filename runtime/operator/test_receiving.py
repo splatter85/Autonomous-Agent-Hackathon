@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 from email import message_from_bytes, policy
@@ -35,6 +36,10 @@ import reply  # noqa: E402
 SENDER = 'fixture-supplier@example.test.invalid'
 DESK_ADDRESS = 'receiving@ourshop.test.invalid'
 ORIGINAL_ID = '<op3-slip-1@example.test.invalid>'
+# The destination section as Intake writes it (role_notes ORDER_SKELETON); a reply is due only when it says so.
+EMAIL_DESTINATION = 'WHERE THE RESULT GOES\n\nEmail: a reply to the From address in the same thread.'
+NO_REPLY_DESTINATION = ('WHERE THE RESULT GOES\n\nDesk output folder, no reply: the receiving report for PO-OP2-731. '
+                        'The message asks for no reply, so none is in scope.')
 
 
 class FakeSMTP:
@@ -109,13 +114,14 @@ class DeskCase(unittest.TestCase):
         self._tmp.cleanup()
 
     def order(self, number: str, slip: bytes | None = None, *, email: bool = False,
-              message_id: str = ORIGINAL_ID, complete: bool = True, body: str = '') -> str:
+              message_id: str = ORIGINAL_ID, complete: bool = True, body: str = '',
+              destination: str = EMAIL_DESTINATION) -> str:
         folder = self.root / 'work-orders' / number
         folder.mkdir(parents=True)
         (folder / 'packing-slip.csv').write_bytes(
             slip if slip is not None else (CASE / 'desk-drop' / 'packing-slip.csv').read_bytes())
         where = (f'- **From:** Fixture Supplier <{SENDER}>\n- **Message-ID:** {message_id}\n'
-                 '- **Subject:** Shipment SH-OP2-731\n\nThe result goes back to the From address in the same thread.'
+                 f'- **Subject:** Shipment SH-OP2-731\n\n{destination}\n\nPLAIN FACTS\n'
                  if email else 'Desk drop: the result goes to output/receiving-report-PO-OP2-731.md.')
         text = f'# Work order {number}\n\nWork requested: Yes.\n\n{where}\n{body}'
         (folder / 'order.md').write_text(text + ('\nEND OF ORDER\n' if complete else ''), encoding='utf-8')
@@ -447,7 +453,7 @@ class LedgerTest(DeskCase):
 
         # What Intake actually writes: the sender in prose, no labelled lines. The record decides.
         live = prose_order('000002', f'Send it to the From address {SENDER.upper()} in the same thread, '
-                                     f'Message-ID {ORIGINAL_ID}.')
+                                     f'Message-ID {ORIGINAL_ID}.\n\n{EMAIL_DESTINATION}')
         accepted = self.register('000002', live, email=True, shipment='SH-2')
         self.assertEqual((accepted['reply'], ledger.find(ledger.load(self.root), '000002')[1]['reply']['to']),
                          ('send', SENDER))
@@ -461,7 +467,7 @@ class LedgerTest(DeskCase):
             with self.subTest(label), self.assertRaisesRegex(desk.DeskError, 'sender record|more than one From'):
                 self.register(f'{number:06d}', prose_order(f'{number:06d}', text), email=True, shipment=f'SH-{number}')
         # A labelled From differing only in case still agrees with the record.
-        ok = prose_order('000009', f'From: {SENDER.upper()}\nMessage-ID: {ORIGINAL_ID}')
+        ok = prose_order('000009', f'From: {SENDER.upper()}\nMessage-ID: {ORIGINAL_ID}\n\n{EMAIL_DESTINATION}')
         self.assertEqual(self.register('000009', ok, email=True, shipment='SH-9')['reply'], 'send')
 
     def test_older_information_arriving_late_does_not_replace_the_current_slip(self):
@@ -2271,6 +2277,101 @@ class SkillSourceTest(unittest.TestCase):
                     self.assertRegex(text, rf'(?m)^## {heading}')
                 for link in re.findall(r'\]\(([^)#]+)\)', text):
                     self.assertTrue((RECEIVING / link).resolve().is_file(), link)
+
+
+class NoReplyDecisionTest(DeskCase):
+    """Intake's WHERE THE RESULT GOES decides whether an email order is answered. Only an explicit reply
+    destination allows one; "no reply", a missing or an unclear section never sends (fail-closed)."""
+
+    # Intake's own wording from the 2026-11-30 candidate trial (synthetic orders), and the skeleton forms.
+    REPLY = ['WHERE THE RESULT GOES\n\nEmail: a reply to dispatch@kestrel-fasteners.test in the same thread '
+             '(Message-ID: <judge-sample-761@kestrel-fasteners.test>).\n\nPLAIN FACTS\n\n- No reply to billing.',
+             '## Where the result goes\n\n- **Email:** a reply to the From address in the same thread.',
+             'WHERE THE RESULT GOES: Email: a reply to the From address in the same thread.',
+             '4. WHERE THE RESULT GOES\n\n**Email:** a reply to the From address in the same thread.\n\n'
+             '5. PLAIN FACTS\n\n- Nothing is sent to anyone else.',                  # the next section is not read
+             'WHERE THE RESULT GOES\r\n\r\nEmail: a reply to a@x.test in the same thread.\r\n',
+             'WHERE THE RESULT GOES\n\nEmail: a reply to the sender (a@x.test) in the same thread.',
+             'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread.\n\n'
+             '**WHERE THE RESULT GOES**\n\n- Email: same-thread reply to a@x.test.']
+    NO_REPLY = ['WHERE THE RESULT GOES\n\nDesk output folder, no reply: the receiving report for PO-OP3-761. The '
+                'only reply the message asks for is to a billing address that is not the sender, which is a bad '
+                'part, so no reply is in scope and none goes to that address.',
+                'WHERE THE RESULT GOES\n\nDesk output folder, no reply: the receiving report for PO-OP3-761. The '
+                'visible message asks for no reply, so none is in scope.',
+                'WHERE THE RESULT GOES\n\nNo result: nothing is sent. No reply, and no change to any record.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to the From address in the same thread.\nThe sender asked '
+                'us not to reply.',
+                'WHERE THE RESULT GOES\n\nThe output folder.',                 # unclear: no reply named
+                'WHERE THE RESULT GOES\n\nPLAIN FACTS\n\nEmail: a reply to x@example.test.',   # empty section
+                'The result goes back to the From address in the same thread.',          # no section at all
+                # Independent review (2026-11-30): no-reply paraphrases that also mention a reply.
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test is not wanted.',
+                'WHERE THE RESULT GOES\n\nEmail: the sender does not want a reply; keep in folder.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test is not requested.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test will not be sent.',
+                'WHERE THE RESULT GOES\n\nDesk output folder. Do not send a reply to the sender.',
+                'WHERE THE RESULT GOES\n\nReport stays in folder. Not a reply to a@x.test.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test not needed; no response required.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread.\n\n'
+                'WHERE THE RESULT GOES\n\nNo reply.',                                    # a second section says no
+                # Second review: a later paragraph, and negations no list could foresee. Only the plain skeleton
+                # line allows a reply; anything added to it fails closed.
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread.\n\nNo reply.',
+                'WHERE THE RESULT GOES\n\nEmail: skip the reply to a@x.test.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test is unnecessary.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test is declined.',
+                'WHERE THE RESULT GOES\n\nEmail: reply withheld.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test only if the report is clean; otherwise keep it '
+                'in the folder.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test, but only after the owner approves; hold for now.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread; the message has no Reply-To.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread.\nThen wait.',
+                '4. WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread.\n\nNOTES\n\nHold it.']
+
+    def test_the_destination_reader_allows_a_reply_only_when_the_order_says_so(self):
+        for text in self.REPLY:
+            with self.subTest(text=text[:60]):
+                self.assertEqual(desk.result_destination(f'# Work order 1\n\n{text}\n\nEND OF ORDER\n')[0], 'reply')
+        for text in self.NO_REPLY:
+            with self.subTest(text=text[:60]):
+                self.assertEqual(desk.result_destination(f'# Work order 1\n\n{text}\n\nEND OF ORDER\n')[0], 'no-reply')
+
+    def test_an_over_long_section_is_no_reply_and_quick(self):
+        long_line = 'Email: a reply to ' + 'a' * 50000 + '@x.test in the same thread.'
+        started = time.monotonic()
+        self.assertEqual(desk.result_destination(f'WHERE THE RESULT GOES\n\n{long_line}\n\nEND OF ORDER\n')[0],
+                         'no-reply')
+        self.assertLess(time.monotonic() - started, 1.0)
+
+    def test_a_no_reply_order_is_registered_not_requested_and_never_sent(self):
+        smtp = FakeSMTP()
+        self.addCleanup(smtp.close)
+        path = self.order('000001', email=True, destination=NO_REPLY_DESTINATION)
+        registered = self.register('000001', path, email=True)
+        self.assertEqual((registered['status'], registered['work'], registered['reply']), ('new', True, 'none'))
+        self.assertIn('no reply', registered['reply_not_requested'])
+        state = ledger.find(ledger.load(self.root), '000001')[1]['reply']
+        self.assertEqual((state['state'], state['to']), (ledger.NOT_REQUESTED, SENDER))
+        self.record_verified_report()
+        with self.assertRaisesRegex(desk.DeskError, 'gets no reply'):
+            reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS, smtp_host='127.0.0.1',
+                       smtp_port=smtp.port, transport=lambda *a: self.fail('no reply when the order says none'))
+        self.assertEqual((smtp.connections, smtp.messages), (0, []))
+        self.assertFalse((self.root / 'output' / 'replies').exists())
+
+    def test_a_ledger_registered_before_the_check_still_never_sends(self):
+        """Defence in depth: reply.py reads the order's destination itself, whatever the ledger recorded."""
+        path = self.order('000001', email=True)
+        self.assertEqual(self.register('000001', path, email=True)['reply'], 'send')
+        self.record_verified_report()
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.write_text(order.read_text(encoding='utf-8').replace(EMAIL_DESTINATION, NO_REPLY_DESTINATION),
+                         encoding='utf-8')
+        with self.assertRaisesRegex(desk.DeskError, 'gets no reply'):
+            reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS, smtp_host='127.0.0.1',
+                       smtp_port=1025, transport=lambda *a: self.fail('no reply when the order says none'))
+        self.assertEqual(ledger.find(ledger.load(self.root), '000001')[1]['reply']['state'], 'none')
 
 
 if __name__ == '__main__':

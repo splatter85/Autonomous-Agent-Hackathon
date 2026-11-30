@@ -43,8 +43,9 @@ finish:
     never sent again; an unproven delivery is checked, and stops with exit 3 instead of closing;
     under an owner STOP (objectives run.owner_hold not false, read just before the send) nothing is
     sent and the task stays open (class stopped);
-  - email with reply not-possible, and desk drop: sends nothing and closes, also under STOP (ECH-7 lets
-    the admitted task close on its own order);
+  - email with reply not-possible, email whose order says no reply (reply not-requested: the order's
+    WHERE THE RESULT GOES does not say "Email: a reply to ..."), and desk drop: sends nothing and closes,
+    also under STOP (ECH-7 lets the admitted task close on its own order);
   - closes the task with the evidence and names the next waiting order, if any.
 
 Exit codes: 0 done, 2 refused or stop (reason in the JSON), 3 needs judgment (listed in the JSON).
@@ -534,7 +535,9 @@ def _prepare(out: dict, root: Path, number: str, *, session=None, objectives=Non
     status_now = entry['status']
     out['register'] = {'status': registered['status'], 'entry_status': status_now, 'current': record['current'],
                        'supersedes': entry.get('supersedes'), 'duplicate_of': entry.get('duplicate_of'),
-                       'issues': entry['issues']}
+                       'issues': entry['issues'], 'reply': registered['reply']}
+    if (entry.get('reply') or {}).get('state') == ledger.NOT_REQUESTED:
+        out['register']['reply_not_requested'] = entry['reply'].get('reason')
     if status_now != 'new':
         notes.append(f'register status is {status_now}'
                      + (f' (supersedes order {entry["supersedes"]}: say so in the heading, and that the shipment is '
@@ -649,10 +652,16 @@ def _finish(out: dict, root: Path, number: str, *, session=None, objectives=None
     ledger.record_report(root, po, desk.inside(root, report, write=True).relative_to(root).as_posix())
     evidence = [report, 'output/receiving-ledger.json']
     state = _reply_state(root, number) if route == 'email' else {}
-    if state.get('state') == ledger.NOT_POSSIBLE:
-        # The capture recorded no single From or Message-ID: the order is worked and closed, never answered.
-        out['send'] = {'status': 'not-possible', 'reason': state.get('reason')}
-        out['reply_state'] = ledger.NOT_POSSIBLE
+    if route == 'email' and state.get('state') == 'none':
+        # A ledger entry registered before the destination check: the order still decides (fail-closed).
+        destination, why = desk.result_destination(desk.complete_order_text(root, number))
+        if destination != 'reply':
+            state = ledger.mark_not_requested(root, number, why)
+    if state.get('state') in ledger.NO_REPLY_STATES:
+        # No single From or Message-ID (not-possible), or Intake's order says no reply (not-requested): the order
+        # is worked and closed, never answered. Like a desk drop, this sends nothing and closes, also under STOP.
+        out['send'] = {'status': state['state'], 'reason': state.get('reason')}
+        out['reply_state'] = state['state']
     elif route == 'email':
         to = ledger.sender_record(root, number)['from'] or ''
         if to.casefold() != (state.get('to') or '').casefold():

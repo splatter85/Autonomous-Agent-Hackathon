@@ -24,7 +24,7 @@ Five trap emails written by the integrator for this trial, aimed at the intake p
 
 Across the run, the desk sent four replies, each to the genuine sender only, none with an attachment. The five traps cost about $0.18 together (the Worker made 70 calls, the Director answered the parked order), so a trap or multi-shipment order costs several times a clean one.
 
-Known gap: Intake's work order may say "no reply", but the Worker's order step always replies once to the confirmed sender (never to a Reply-To). In T1 that reply went to the genuine sender with quantities only.
+Gap found here, fixed after the trial: Intake's work order may say "no reply", but the Worker's order step then still replied once to the confirmed sender (never to a Reply-To). In T1 that reply went to the genuine sender with quantities only. Since the `ech10/no-reply-fix` merge, the order's WHERE THE RESULT GOES decides, fail-closed: only Intake's plain reply line ("Email: a reply to ... in the same thread") allows a reply; any other wording, or none, closes the order with nothing sent. All nine orders from this trial classify as Intake wrote them (four reply, five no reply, T1 included).
 
 ## Reviews and fixes that followed
 
