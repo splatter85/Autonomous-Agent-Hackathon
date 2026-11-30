@@ -314,7 +314,21 @@ class InboxTest(unittest.TestCase):
     def test_desk_drops_get_no_sender_record(self):
         self.ticket('drop.ready', 100)
         self.run_inbox('scan')
-        self.assertFalse((self.root / 'sender-records').exists())
+        self.assertFalse((self.root / 'sender-records/000001.json').exists())
+        capture = json.loads((self.root / 'sender-records/captures/000001.json').read_text())
+        self.assertEqual((capture['source'], capture['source_id']), ('desk-drop', 'drop.ready'))
+        self.assertNotIn('message_content_sha256', capture)
+
+    def test_authored_content_digest_ignores_only_delivery_trace(self):
+        import inbox
+        data = (b'From: s@example.test\r\nTo: r@x\r\nMessage-ID: <same@example.test>\r\n'
+                b'Subject: Correction\r\n\r\nSlip 42\r\n')
+        self.capture_raw(b'Received: from relay then over loopback\r\n\tTrace only\r\n' + data)
+        record = json.loads((self.root / 'sender-records/captures/000001.json').read_text())
+        self.assertEqual(record['received_utc'], '2026-01-01T00:00:00+00:00')
+        self.assertEqual(record['message_content_sha256'],
+                         inbox.authored_message_digest(b'Return-Path: <s@example.test>\r\n' + data))
+        self.assertNotEqual(record['message_content_sha256'], inbox.authored_message_digest(data.replace(b'42', b'43')))
 
     # 3F: one bad item, file or lock cannot stop the desk.
 

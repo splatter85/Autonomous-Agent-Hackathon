@@ -1,5 +1,6 @@
 """Model-free spool. It captures payload bytes, not instructions or decisions."""
 import argparse
+import hashlib
 import http.client
 import ipaddress
 import json
@@ -209,6 +210,33 @@ def save_desk_drop(entry: Submission, target: Path) -> list[dict]:
 SENDER_RECORDS = 'sender-records'
 
 
+def authored_message_digest(raw: bytes) -> str | None:
+    """Identify the same stored input across SMTP deliveries without trusting its authorship.
+
+    Only transport trace headers may differ. All other headers and the exact body/attachments count,
+    so reusing a Message-ID for changed content never qualifies as an exact replay.
+    """
+    header, separator, body = raw.replace(b'\r\n', b'\n').partition(b'\n\n')
+    if not separator or len(header) > 262144:
+        return None
+    kept = []
+    omit = None
+    for line in header.split(b'\n'):
+        if line.startswith((b' ', b'\t')):
+            if omit is None:
+                return None
+        else:
+            name, colon, _ = line.partition(b':')
+            if not colon or not re.fullmatch(rb'[!-9;-~]+', name):
+                return None
+            omit = name.lower() in (b'received', b'return-path', b'delivered-to', b'x-original-to')
+        if not omit:
+            kept.append(line)
+    if not kept:
+        return None
+    return hashlib.sha256(b'\n'.join(kept) + separator + body).hexdigest()
+
+
 def _single_address(message, name: str):
     """The bare addr-spec, as written, when the header appears once with exactly one address."""
     try:
@@ -360,16 +388,19 @@ def sender_record(raw: bytes, number: str, source_id: str, sender_policy: dict |
 ARCHIVES = ('originals', 'no-work')
 
 
-def publish_sender_record(root: Path, record: dict) -> Path:
+def publish_sender_record(root: Path, record: dict, *, capture: bool = False) -> Path:
     """Create-only. A leftover from an interrupted capture of the same number is set aside first."""
     folder = local_directory(root / SENDER_RECORDS, create=True)
+    if capture:
+        folder = local_directory(folder / 'captures', create=True)
     path = folder / f"{record['number']}.json"
     if path.exists() or is_redirected(path):
         published = any((root / parent / record['number']).exists() for parent in ('inbox', *ARCHIVES))
         if published or is_redirected(path):
             raise ValueError(f"sender record already exists for item {record['number']}")
         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-        aside = local_directory(root / QUARANTINE, create=True) / f"sender-{record['number']}-{stamp}.json"
+        label = 'capture' if capture else 'sender'
+        aside = local_directory(root / QUARANTINE, create=True) / f"{label}-{record['number']}-{stamp}.json"
         path.rename(aside)
     write_json(path, record)
     return path
@@ -710,9 +741,11 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                     continue
                 manifest = {'number': number, 'source': entry.kind, 'source_id': entry.source_id,
                             'received_utc': entry.received.isoformat(), 'attachments': attachments}
-                record = None
+                record, digest = None, None
                 if entry.kind == 'mailpit':
-                    record = sender_record((scratch / 'message.eml').read_bytes(), number, entry.source_id, policy)
+                    raw = (scratch / 'message.eml').read_bytes()
+                    digest = authored_message_digest(raw)
+                    record = sender_record(raw, number, entry.source_id, policy)
                     manifest['sender_kind'] = record['sender_kind']
                     if record['domain_mismatch']:
                         manifest['domain_mismatch'] = record['domain_mismatch']
@@ -722,9 +755,15 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 write_json(scratch / 'source.json', manifest)
                 write_json(root / HIGH_WATER, {'last': number}, replace=True)  # before the number is visible
                 counter = int(number)  # spent even if publishing fails below
-                published = publish_sender_record(root, record) if record else None  # just before the item
+                captured = {'schema': 'ethos.capture-record.v1', 'number': number, 'source': entry.kind,
+                            'source_id': entry.source_id, 'received_utc': manifest['received_utc']}
+                if entry.kind == 'mailpit':
+                    captured['message_content_sha256'] = digest
+                published, capture_record = None, None
                 capture_facts = {}
                 try:
+                    published = publish_sender_record(root, record) if record else None
+                    capture_record = publish_sender_record(root, captured, capture=True)
                     page_problem = write_intake_page(root, number, scratch, capture_facts)
                     if published is not None and (capture_facts or page_problem):
                         # The sender record starts with the headers needed to build the page. Complete its
@@ -732,9 +771,11 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                         record['source_reply_veto'] = capture_facts.get('source_reply_veto', 'unverified-body')
                         write_json(published, record, replace=True)
                     scratch.rename(inbox / number)
-                except OSError:
+                except (OSError, ValueError):
                     if published is not None:
                         published.unlink(missing_ok=True)
+                    if capture_record is not None:
+                        capture_record.unlink(missing_ok=True)
                     raise
                 if page_problem:  # only for an item that is now visible; kept at once, so no later fault loses it
                     no_page.append(number)

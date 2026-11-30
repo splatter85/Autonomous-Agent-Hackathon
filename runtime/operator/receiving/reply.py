@@ -59,6 +59,7 @@ import smtplib
 import sys
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email import message_from_bytes, policy
 from email.message import EmailMessage
@@ -528,6 +529,7 @@ def _record_state(root: Path, order: str, state: str, attempt: str) -> None:
 # What identifies one send attempt: its reservation, body, destination and thread. The Message-ID alone is
 # stable across an owner-released retry by design, so it cannot tell two attempts apart.
 ATTEMPT = ('attempt', 'reply_message_id', 'body_sha256', 'to', 'subject_sent', 'message_id', 'from_sent')
+RAW_READ_WORKERS = 6
 
 
 def _attempt(reply: dict) -> tuple:
@@ -556,6 +558,9 @@ def mailpit_getter(endpoint: str):
                 return response.read()
         finally:
             connection.close()
+    # Each call connects independently to this validated numeric loopback origin.
+    # A caller-injected getter is serial unless it explicitly supports overlap.
+    get.parallel_raw_reads = True
     return get
 
 
@@ -723,14 +728,27 @@ def raw_identity(raw: bytes | None, wanted: str) -> str | None:
     return 'other' if raw.count(token) == in_thread else None
 
 
+def _read_raw_rows(get, rows):
+    if not getattr(get, 'parallel_raw_reads', False) or len(rows) <= 1:
+        for row in rows:
+            yield row, mailpit_raw(get, row)
+        return
+    # Concurrency helps busy local inboxes, but there is intentionally no
+    # cross-check cache: the listing ID is not authenticated raw identity.
+    with ThreadPoolExecutor(max_workers=RAW_READ_WORKERS, thread_name_prefix='reply-proof') as pool:
+        for offset in range(0, len(rows), RAW_READ_WORKERS):
+            block = rows[offset:offset + RAW_READ_WORKERS]
+            for row, raw in zip(block, pool.map(lambda candidate: mailpit_raw(get, candidate), block)):
+                yield row, raw
+
+
 def destination_evidence(get, reply: dict, expected_from: str | None) -> dict:
     """What the destination shows for REPLY, classified by each message's raw Message-ID (the listing's
     summary ID is not trusted). 'held' names why the count is unknown: an incomplete listing, or a message
     whose identity, or one of whose facts, cannot be read. Proven copies carry their raw bytes."""
     rows, held = mailpit_listing(get)
     found, proven, mismatched, unclassified, unknown, body_verified = 0, [], [], 0, 0, 0
-    for row in rows:
-        raw = mailpit_raw(get, row)
+    for row, raw in _read_raw_rows(get, rows):
         identity = raw_identity(raw, reply['reply_message_id'])
         if identity is None:
             unclassified += 1
@@ -768,6 +786,27 @@ def destination_evidence(get, reply: dict, expected_from: str | None) -> dict:
 
 
 DESTINATION_COPY = 'output/replies/{order}-destination.eml'
+
+
+def verified_destination_copy(root: Path, order: str, reply: dict) -> str | None:
+    """The sealed unique raw copy still proves this exact attempt, or no proof."""
+    dest = reply.get('destination')
+    path = DESTINATION_COPY.format(order=order)
+    if (reply.get('state') != 'sent' or not reply.get('attempt') or not isinstance(dest, dict)
+            or dest.get('unique') is not True or dest.get('count') != 1
+            or dest.get('status') != 'unique' or dest.get('copy') != path):
+        return None
+    try:
+        with inside(root, path).open('rb') as stream:
+            raw = stream.read(1_048_577)
+        if not 0 < len(raw) <= 1_048_576 or hashlib.sha256(raw).hexdigest() != dest.get('sha256'):
+            return None
+        if raw_identity(raw, reply['reply_message_id']) != 'ours':
+            return None
+        checks = destination_checks(raw, reply, reply.get('from_sent'))
+    except (KeyError, OSError, ValueError, TypeError):
+        return None
+    return path if checks and all(checks.values()) else None
 # States check may settle from destination evidence. "sent" with no destination record is a reply recorded
 # sent before ECH-6 (SMTP acceptance only): check may add proof to it, never take it back to resendable.
 CHECKABLE = ('pending', 'accepted', 'sent')

@@ -45,6 +45,8 @@ LOCK = LEDGER.with_name(LEDGER.name + '.lock')
 ROUTES = ('email', 'desk-drop')
 SENDER_RECORDS = Path('sender-records')
 SENDER_SCHEMA = 'ethos.sender-record.v1'
+CAPTURE_RECORDS = SENDER_RECORDS / 'captures'
+CAPTURE_SCHEMA = 'ethos.capture-record.v1'
 NOT_POSSIBLE = 'not-possible'   # reply state: the email had no single From or Message-ID; worked, never answered
 NOT_REQUESTED = 'not-requested'  # reply state: the order's WHERE THE RESULT GOES says no reply; worked, never answered
 NO_REPLY_STATES = (NOT_POSSIBLE, NOT_REQUESTED)
@@ -149,6 +151,44 @@ def sender_record(root: Path, order: str) -> dict:
             'subject': _folded_subject(data.get('subject')), 'source_reply_veto': data.get('source_reply_veto')}
 
 
+def _received(value):
+    if not isinstance(value, str) or len(value) > 64:
+        return None
+    try:
+        stamp = datetime.fromisoformat(value)
+        if stamp.utcoffset() is not None and stamp.year >= 2020:
+            return stamp.astimezone(timezone.utc)
+    except (OverflowError, ValueError):
+        pass
+    return None
+
+
+def capture_record(root: Path, order: str, route: str) -> dict:
+    """Read only the spool-published sidecar, not Intake prose or raw originals."""
+    path = CAPTURE_RECORDS / f'{order}.json'
+    clean = inside(root, path)
+    if clean != root / path:
+        raise DeskError(f'capture receipt for order {order} uses an unexpected path')
+    try:
+        with clean.open('rb') as stream:
+            payload = stream.read(8193)
+    except FileNotFoundError:
+        return {}  # existing captures predate the sidecar
+    try:
+        data = json.loads(payload) if len(payload) <= 8192 else None
+    except (ValueError, UnicodeError):
+        data = None
+    if (not isinstance(data, dict) or data.get('schema') != CAPTURE_SCHEMA or data.get('number') != order
+            or data.get('source') != ('mailpit' if route == 'email' else 'desk-drop')
+            or not isinstance(data.get('source_id'), str) or not data['source_id'].strip()
+            or _received(data.get('received_utc')) is None):
+        raise DeskError(f'capture receipt for order {order} is malformed or conflicts with its route; review')
+    digest = data.get('message_content_sha256')
+    if digest is not None and (not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest)):
+        raise DeskError(f'capture receipt for order {order} has an invalid content digest; review')
+    return data
+
+
 def reply_destination(root: Path, order: str, text: str) -> tuple[str, str]:
     """An original sender may decline a reply, never grant one. Older capture records carry no veto."""
     veto = sender_record(root, order)['source_reply_veto']
@@ -222,6 +262,8 @@ def _result(record: dict, entry: dict, status: str | None = None) -> dict:
               'po': record['po'], 'shipment': record['shipment'], 'current': record['current'],
               'supersedes': entry.get('supersedes'), 'duplicate_of': entry.get('duplicate_of'),
               'work': work, 'reply': reply, 'issues': entry['issues']}
+    if entry.get('redelivery_of'):
+        result['redelivery_of'] = entry['redelivery_of']
     if state == NOT_POSSIBLE:
         result['reply_not_possible'] = entry['reply']['reason']
     elif state == NOT_REQUESTED:
@@ -277,11 +319,33 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
             return _result(record, entry, 'already-registered')
         record = ledger['shipments'].setdefault(shipment_key(po, shipment), {'po': po, 'shipment': shipment,
                                                                              'current': None, 'submissions': []})
+        capture = capture_record(root, order, route)
         entry = {'order': order, 'route': route, 'slip': slip_path.relative_to(root).as_posix(),
                  'fingerprint': digest, 'lines': lines, 'raw': raw, 'units': units, 'unreadable': unreadable,
                  'issues': issues, 'reply': reply, 'registered_at': now or datetime.now(timezone.utc).isoformat()}
+        if capture:
+            entry['capture'] = {key: capture.get(key) for key in ('received_utc', 'message_content_sha256')}
         current = next((e for e in record['submissions'] if e['order'] == record['current']), None)
-        if current is None:
+        redelivery = None
+        if capture and route == 'email' and reply.get('message_id') and reply.get('to'):
+            for prior in record['submissions']:
+                prior_reply = prior.get('reply') or {}
+                if (prior_reply.get('message_id') != reply['message_id']
+                        or (prior_reply.get('to') or '').casefold() != reply['to'].casefold()):
+                    continue
+                # A capture may be replayed after a newer correction. Only both the exact
+                # original content and the same business facts are an automatic no-op.
+                before = (prior.get('capture') or {}).get('message_content_sha256')
+                inbound = capture.get('message_content_sha256')
+                if (not before or not inbound or before != inbound
+                        or prior['fingerprint'] != (digest if 'units' in prior else legacy)
+                        or unreadable):
+                    raise DeskError('captured sender and Message-ID reused with changed or unverified content; '
+                                    'hold without replacing the current slip and ask the Director')
+                redelivery = prior.get('redelivery_of') or prior['order']
+        if redelivery:
+            entry.update(status='stale', redelivery_of=redelivery, work=False)
+        elif current is None:
             entry['status'] = 'new'
             record['current'] = order
         elif current['fingerprint'] == digest and not unreadable:
@@ -290,12 +354,22 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
             # Done only if the current order's report exists and verifies; a crash before the report
             # must not make this repeat look finished.
             entry['work'] = not _report_done(root, record, current)
-        elif int(order) < int(current['order']):
-            entry['status'] = 'stale'
         else:
-            entry['status'] = 'revision'
-            entry['supersedes'] = current['order']
-            record['current'] = order
+            incoming_at = _received(capture.get('received_utc'))
+            old_capture = current.get('capture') or capture_record(root, current['order'], current['route'])
+            previous_at = _received(old_capture.get('received_utc'))
+            if ((incoming_at and previous_at and incoming_at == previous_at)
+                    or current['route'] != route and (incoming_at is None or previous_at is None)):
+                raise DeskError('capture chronology is ambiguous across different slip content; keep the current '
+                                'slip and ask the Director')
+            older = (incoming_at < previous_at if incoming_at is not None and previous_at is not None
+                     else int(order) < int(current['order']))
+            if older:
+                entry['status'] = 'stale'
+            else:
+                entry['status'] = 'revision'
+                entry['supersedes'] = current['order']
+                record['current'] = order
         record['submissions'].append(entry)
         ledger['orders'][order] = shipment_key(po, shipment)
         save(root, ledger)

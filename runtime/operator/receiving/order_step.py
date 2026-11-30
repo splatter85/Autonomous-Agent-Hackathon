@@ -545,6 +545,15 @@ def _prepare(out: dict, root: Path, number: str, *, session=None, objectives=Non
     out['register'] = {'status': registered['status'], 'entry_status': status_now, 'current': record['current'],
                        'supersedes': entry.get('supersedes'), 'duplicate_of': entry.get('duplicate_of'),
                        'issues': entry['issues'], 'reply': registered['reply']}
+    if entry.get('redelivery_of'):
+        out['register']['redelivery_of'] = entry['redelivery_of']
+        evidence = 'output/receiving-ledger.json'
+        ok, closed = tasks.run('task', '--id', task['id'], '--order', order_path(number),
+                               '--close', '--evidence', evidence)
+        return (DONE if ok else REFUSED), dict(out, **{
+            'class': 'redelivery' if ok else 'close-refused', 'close': closed,
+            'reason': 'exact redelivery: the current slip was preserved, no report was replaced, and no reply was sent',
+            'evidence': [evidence] if ok else []})
     if (entry.get('reply') or {}).get('state') == ledger.NOT_REQUESTED:
         out['register']['reply_not_requested'] = entry['reply'].get('reason')
     if status_now != 'new':
@@ -612,6 +621,37 @@ def _reply_state(root: Path, number: str) -> dict:
     return ledger.find(ledger.load(root), number)[1].get('reply') or {}
 
 
+def _finish_superseded(out, root, number, task, tasks, record, entry, mailpit, get):
+    """Settle a previously reserved reply, without ever sending or rewriting a report."""
+    recorded = entry.get('reply') or {}
+    out = dict(out, superseded_by=record['current'], reply_state=recorded.get('state'))
+    proof = reply.verified_destination_copy(root, number, recorded)
+    if not proof and recorded.get('state') in reply.CHECKABLE and recorded.get('attempt'):
+        try:
+            out['check'] = reply.check(root, order=number, mailpit=mailpit, get=get)
+        except (DeskError, OSError, ValueError) as error:
+            out['check'] = {'error': str(error)}
+    record, entry = ledger.find(ledger.load(root), number)
+    recorded = entry.get('reply') or {}
+    out.update(superseded_by=record['current'], reply_state=recorded.get('state'))
+    proof = reply.verified_destination_copy(root, number, recorded)
+    source = ledger.sender_record(root, number)
+    if (not proof or record['current'] == number or not source['from']
+            or source['from'].casefold() != (recorded.get('to') or '').casefold()
+            or source['message_id'] != recorded.get('message_id')):
+        return JUDGMENT, dict(out, **{'class': 'superseded-reply-unverified',
+                                     'reason': 'earlier delivery is not uniquely proven; no reply resent, '
+                                               'no report replaced, and the task remains open'})
+    evidence = [proof, 'output/receiving-ledger.json']
+    args = ['task', '--id', task['id'], '--order', order_path(number), '--close']
+    for item in evidence:
+        args += ['--evidence', item]
+    ok, closed = tasks.run(*args)
+    return (DONE if ok else REFUSED), dict(out, **{
+        'class': 'superseded-delivered' if ok else 'close-refused', 'close': closed,
+        'evidence': evidence, 'reason': 'confirmed earlier delivery; no reply resent or report replaced'})
+
+
 def next_waiting(root: Path, status: dict) -> str | None:
     """The oldest complete Work-requested-Yes order with no current, parked or closed task."""
     taken = {task.get('order') for task in [status.get('current_task') or {}, *(status.get('parked_tasks') or []),
@@ -646,6 +686,9 @@ def _finish(out: dict, root: Path, number: str, *, session=None, objectives=None
         record, entry = ledger.find(ledger.load(root), number)
     except DeskError as error:
         return REFUSED, dict(out, **{'class': 'not-registered', 'reason': f'{error}; run prepare first'})
+    if (record['current'] != number and entry['status'] in ('new', 'revision') and entry['route'] == 'email'
+            and (entry.get('reply') or {}).get('attempt')):
+        return _finish_superseded(out, root, number, task, tasks, record, entry, mailpit, get)
     if entry['status'] not in ('new', 'revision') or record['current'] != number:
         return JUDGMENT, dict(out, **{'class': 'needs-judgment', 'reason': f'order {number} is {entry["status"]} and '
                                       f'the current order is {record["current"]}; follow MATCH_SHIPMENT.md',
@@ -711,6 +754,9 @@ def _finish(out: dict, root: Path, number: str, *, session=None, objectives=None
                                           'not proven sent: never resend. Set the task waiting with a dependency '
                                           'for the Director or the owner; the task was not closed',
                                           'needs_judgment': [f'reply state {state.get("state")}']})
+        latest, settled = ledger.find(ledger.load(root), number)
+        if latest['current'] != number:
+            return _finish_superseded(out, root, number, task, tasks, latest, settled, mailpit, get)
         evidence = [report, f'output/replies/{number}.eml', 'output/receiving-ledger.json']
     args = ['task', '--id', task['id'], '--order', order_path(number), '--close']
     for item in evidence:

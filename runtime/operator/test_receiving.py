@@ -423,6 +423,66 @@ class LedgerTest(DeskCase):
         self.assertEqual(by_sku(self.reconcile())['TAG-02']['shipped'], 10)
         self.assertEqual(self.register('000004', self.order('000004', slip(10)))['status'], 'duplicate')
 
+    def capture(self, order, route, hour, digest=None):
+        dest = self.root / ledger.CAPTURE_RECORDS / f'{order}.json'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps({'schema': ledger.CAPTURE_SCHEMA, 'number': order,
+                                    'source': 'mailpit' if route == 'email' else 'desk-drop',
+                                    'source_id': 'capture-' + order, 'message_content_sha256': digest,
+                                    'received_utc': f'2026-11-30T{hour:02d}:00:00+00:00'}), encoding='utf-8')
+
+    @staticmethod
+    def slip(qty):
+        return f'purchase_order,shipment,sku,shipped_units\nPO-OP2-731,SH-OP2-731,TAG-02,{qty}\n'.encode()
+
+    def test_exact_email_replay_preserves_newer_correction_and_never_sends(self):
+        orig = '<original@supplier.test>'
+        for item, qty, stamp, mid, body in (('000001', 10, 1, orig, 'a' * 64),
+                                           ('000002', 20, 2, '<corrected@supplier.test>', 'b' * 64),
+                                           ('000003', 10, 3, orig, 'a' * 64)):
+            path = self.order(item, self.slip(qty), email=True, message_id=mid)
+            self.capture(item, 'email', stamp, body)
+            result = self.register(item, path, email=True)
+        self.assertEqual((result['status'], result['current'], result['redelivery_of'],
+                          result['work'], result['reply']), ('stale', '000002', '000001', False, 'none'))
+        self.assertEqual(by_sku(self.reconcile())['TAG-02']['shipped'], 20)
+        with self.assertRaises(desk.DeskError):
+            reply.send(self.root, order='000003', to=SENDER, from_address=DESK_ADDRESS,
+                       smtp_host='127.0.0.1', smtp_port=1025,
+                       transport=lambda *args: self.fail('an exact replay may not send'))
+        path = self.order('000004', self.slip(10), email=True, message_id='<intentional-revert@supplier.test>')
+        self.capture('000004', 'email', 4, 'd' * 64)
+        self.assertEqual(self.register('000004', path, email=True)['status'], 'revision')
+
+    def test_same_message_id_changed_payload_holds_without_touching_ledger(self):
+        for order, qty, digest in (('000001', 20, 'a' * 64), ('000002', 10, 'b' * 64)):
+            path = self.order(order, self.slip(qty), email=True)
+            self.capture(order, 'email', int(order), digest)
+            if order == '000001':
+                self.register(order, path, email=True)
+        before = (self.root / desk.LEDGER).read_bytes()
+        with self.assertRaisesRegex(desk.DeskError, 'reused with changed or unverified content'):
+            self.register('000002', path, email=True)
+        self.assertEqual((self.root / desk.LEDGER).read_bytes(), before)
+
+    def test_cross_route_uses_capture_time_not_later_number(self):
+        self.capture('000001', 'desk-drop', 2)
+        self.register('000001', self.order('000001', self.slip(20)))
+        older = self.order('000002', self.slip(10), email=True)
+        self.capture('000002', 'email', 1, 'a' * 64)
+        result = self.register('000002', older, email=True)
+        self.assertEqual((result['status'], result['current'], result['work'], result['reply']),
+                         ('stale', '000001', False, 'none'))
+        self.assertEqual(by_sku(self.reconcile())['TAG-02']['shipped'], 20)
+
+    def test_cross_route_without_attested_precedence_asks_for_review(self):
+        self.register('000001', self.order('000001', self.slip(20)))
+        newer = self.order('000002', self.slip(10), email=True)
+        before = (self.root / desk.LEDGER).read_bytes()
+        with self.assertRaisesRegex(desk.DeskError, 'chronology is ambiguous'):
+            self.register('000002', newer, email=True)
+        self.assertEqual((self.root / desk.LEDGER).read_bytes(), before)
+
     def test_ids_match_regardless_of_case_and_spacing_and_keys_cannot_collide(self):
         self.register('000001', self.order('000001'))
         again = self.register('000002', self.order('000002'), po=' po-op2-731', shipment='sh-op2-731 ')
@@ -1225,6 +1285,41 @@ class ReplyTest(DeskCase):
         self.assertEqual([p.name for p in target.parent.iterdir()], ['shared.json'])  # no temporary file left
 
     # H-05: the destination check compares the body and flags duplicates.
+
+    def test_bounded_parallel_raw_checks_keep_missing_evidence_held(self):
+        wanted = '<original@supplier.test>'
+        # Four blocks, with one unrelated unreadable item and no trustworthy listing summaries.
+        rows = [{'ID': f'm{n}', 'MessageID': 'misleading-other@supplier.test'} for n in range(24)]
+        in_flight = 0
+        peak = 0
+        fetched = []
+        guard = threading.Lock()
+
+        def get(path):
+            nonlocal in_flight, peak
+            if path.startswith('/api/v1/messages?'):
+                return json.dumps({'messages': rows, 'total': len(rows)}).encode()
+            with guard:
+                in_flight += 1
+                peak = max(peak, in_flight)
+            try:
+                time.sleep(.025)
+                row = path.split('/')[-2]
+                fetched.append(row)
+                if row == 'm4':
+                    raise TimeoutError('fixture raw row unavailable')
+                return f'Message-ID: <actual-{row}@supplier.test>\r\n\r\nother\r\n'.encode()
+            finally:
+                with guard:
+                    in_flight -= 1
+
+        get.parallel_raw_reads = True
+        result = reply.destination_evidence(get, {'reply_message_id': wanted}, None)
+        self.assertEqual(result['status'], 'held')
+        self.assertEqual(result['unclassified'], 1)
+        self.assertEqual(len(fetched), len(rows))
+        self.assertGreater(peak, 1)
+        self.assertLessEqual(peak, reply.RAW_READ_WORKERS)
 
     def pending_reply(self) -> dict:
         with self.assertRaises(reply.Uncertain):

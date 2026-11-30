@@ -112,6 +112,31 @@ class OrderStepCase(DeskCase):
 
 
 class PrepareTest(OrderStepCase):
+    def test_prepare_closes_exact_redelivery_without_writing_or_sending(self):
+        orig = '<original@supplier.test>'
+        base = (CASE / 'desk-drop' / 'packing-slip.csv').read_bytes()
+        corrected = (b'purchase_order,shipment,sku,shipped_units\r\nPO-OP2-731,SH-OP2-731,TAG-02,25\r\n'
+                     b'PO-OP2-731,SH-OP2-731,TRAY-10,28\r\nPO-OP2-731,SH-OP2-731,STRAP-03,8\r\n')
+        captures = self.root / ledger.CAPTURE_RECORDS
+        captures.mkdir(parents=True)
+        for number, raw, message_id, digest in (('000001', base, orig, 'a' * 64),
+                                                ('000002', corrected, '<new@supplier.test>', 'b' * 64),
+                                                ('000003', base, orig, 'a' * 64)):
+            self.arrive(number, email=True, slip=raw, message_id=message_id)
+            (captures / f'{number}.json').write_text(json.dumps({
+                'schema': ledger.CAPTURE_SCHEMA, 'number': number, 'source': 'mailpit',
+                'source_id': number, 'received_utc': f'2026-11-30T0{int(number)}:00:00+00:00',
+                'message_content_sha256': digest,
+            }), encoding='utf-8')
+            if number != '000003':
+                self.register(number, f'work-orders/{number}/packing-slip.csv', email=True)
+        code, out = self.prepare('000003')
+        self.assertEqual((code, out['class'], out['register']['redelivery_of']), (0, 'redelivery', '000001'), out)
+        self.assertEqual(ledger.find(ledger.load(self.root), '000003')[0]['current'], '000002')
+        self.assertFalse((self.root / REPORT).exists())
+        self.assertEqual(self.smtp.connections, 0)
+        self.assertIsNone(self.status()['current_task'])
+
     def test_desk_drop_happy_path_through_the_command_line(self):
         self.arrive('000001')
         run = subprocess.run([sys.executable, '-B', str(RECEIVING / 'order_step.py'), 'prepare', '--root',
@@ -436,6 +461,30 @@ class FinishTest(OrderStepCase):
         self.assertEqual((code, out['send']['status']), (3, 'not-sent-again'))
         self.assertEqual(self.smtp.connections, 0)
         self.assertEqual(self.status()['current_task']['state'], 'open')
+
+    def test_superseded_accepted_reply_can_settle_without_resend_or_report_rollback(self):
+        empty = lambda path: b'{"messages": [], "total": 0}'
+        code, out = self.finish(get=empty)
+        self.assertEqual((code, out['class'], out['reply_state']), (3, 'reply-uncertain', 'accepted'), out)
+        self.assertEqual(len(self.smtp.messages), 1)
+        corrected = (b'purchase_order,shipment,sku,shipped_units\r\nPO-OP2-731,SH-OP2-731,TAG-02,25\r\n'
+                     b'PO-OP2-731,SH-OP2-731,TRAY-10,28\r\nPO-OP2-731,SH-OP2-731,STRAP-03,8\r\n')
+        new = self.order('000002', corrected, email=True, message_id='<corrected@fixture.test>')
+        # Use the normal ledger registration; the older admitted task is still present while
+        # the ledger's underlying submission has already been superseded.
+        saved = (self.root / 'current-objectives.json').read_bytes()
+        reg = self.register('000002', new, email=True)
+        self.assertEqual(reg['current'], '000002')
+        (self.root / 'current-objectives.json').write_bytes(saved)
+        before = (self.root / REPORT).read_bytes()
+        code, out = self.finish(get=empty)
+        self.assertEqual((code, out['class']), (3, 'superseded-reply-unverified'), out)
+        code, out = self.finish()
+        self.assertEqual((code, out['class'], out['superseded_by']), (0, 'superseded-delivered', '000002'), out)
+        self.assertEqual(len(self.smtp.messages), 1)
+        self.assertEqual((self.root / REPORT).read_bytes(), before)
+        self.assertEqual(ledger.find(ledger.load(self.root), '000001')[0]['current'], '000002')
+        self.assertTrue(any(path.endswith('-destination.eml') for path in out['evidence']))
 
     def test_a_refused_earlier_attempt_is_not_retried_here(self):
         stored = ledger.load(self.root)
