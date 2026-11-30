@@ -4,7 +4,7 @@ A receiving desk run by four Hermes Agent chats. Supplier email (through a local
 
 ## Judge quick start (Windows, double click)
 
-Status: new; tested with stand-ins for Hermes, Docker, the gateway and the Viewer only, not yet on a real machine.
+Status: run on the builder's prepared Windows PC with a real model on 2026-11-30: READY in about 3.5 minutes, and a second launch reused everything in 73 s ([measured times](docs/JUDGE_SETUP_TIMING.md#measured-results)). Not yet run on a clean machine.
 
 Double-click **`Start Agent Desk (Hermes).cmd`** in the repository folder. It uses the same setup pieces as `Setup.cmd --start` below, in one console page, and the window stays open at the end:
 
@@ -141,6 +141,8 @@ This repository also holds the prompts and rule books the desk was built from wi
 1. `setup/sample.py` sends a sample shipment notice with a packing slip to the desk mailbox (`receiving-desk@agentware.local`) through Mailpit's SMTP server.
 2. The inbox watcher picks up the message through the Mailpit API. Intake reviews it and gives the Worker a work order.
 3. Check the receiving report against the purchase order and dock count. Open Mailpit to verify the Worker's reply in the same thread.
+
+**Demo desk.** On an isolated test desk whose Mailpit is on loopback, `python -B tools/desk_control.py demo-desk --desk DESK` turns on two Viewer controls: **Send test job**, which sends exactly one fresh synthetic fixture through that desk's Mailpit to Intake, and an input rate of 1 to 4 jobs a minute for **Send more work** (bounded, with a backlog cap, and stopped by Stop work). The Viewer shows the measured latency and backlog. A desk without the marker shows neither control.
 
 Prompt 1 connects the sandbox inbox. Prompt 3 builds the receiving and reply workflow. Prompt 4 tests the full path from email to report and reply.
 

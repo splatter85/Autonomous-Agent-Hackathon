@@ -30,10 +30,10 @@ Each run appends one record to `<desk>\.launch\judge-timing.json` and writes `ti
 
 ### Measured results
 
-TODO (integrator): fill in from a real run on a prepared machine. Do not estimate here.
-
 | Run | Machine | First launch: prerequisites / setup / judge / wall | Second launch: wall | Mailpit image pulled? | Notes |
 | --- | --- | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO | TODO | TODO |
+| 2026-11-30, revision b78ad94 | The builder's Windows 11 PC, prepared: Docker running, Hermes 0.23.4, a test Hermes home that already held OpenRouter keys | 17 s / 87 s + 106 s enrollment / 0 s / 103 s + 106 s, about 3.5 min | 73 s (14 s checks, 59 s setup) | No (already present) | Real model (openrouter / deepseek-v4.1-flash): all four enrollment turns completed; READY. Before this, a first launch stopped NOT READY in 38 s because that Hermes home still held another test desk's Intake profile; enrollment was then finished with `setup/enroll.py --reuse-existing --resume`, timed separately (106 s), and the launch rerun. A fresh Hermes home does not have this step. Second launch: no enrollment message resent (`start-enrollment.json` unchanged), no second watcher, monitor or Viewer. |
+
+Not yet measured: a first launch on a clean machine (prerequisites above plus this flow) and the judge's own time in Hermes.
 
 Second launch: also record that no enrollment message was sent again (`<desk>\.monitor\start-enrollment.json` keeps the same `input_id` per role) and that no second watcher, monitor or Viewer started (`<desk>\.start\*.log`, `.launch\viewer.json`).
