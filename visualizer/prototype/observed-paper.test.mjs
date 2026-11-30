@@ -244,7 +244,18 @@ test('two completed orders in one cut traverse the physical output in original o
   if(s.stage==='dispatch'&&s.item!==seen.at(-1))seen.push(s.item);
  }
  assert.deepEqual(seen,['a','b']);
+ assert.deepEqual(model.takeFinished(),['a','b']);
+ assert.deepEqual(model.takeFinished(),[]);
  assert.deepEqual(model.sample(21000),{stage:'empty'});
+});
+
+test('STOP while the outlet is moving never yields a finished celebration',()=>{
+ const m=createObservedPaper(anchors);
+ accept(m,workCut(1,'idle',null,[],[]));
+ accept(m,workCut(2,'idle',null,[],['one']));
+ assert.equal(m.sample(10).stage,'dispatch');
+ accept(m,workCut(3,'stopped.owner',null,[],['one']));
+ m.sample(25000);assert.deepEqual(m.takeFinished(),[]);
 });
 
 test('a proven result with an inbound carrier displaces optional queue art at capacity',()=>{

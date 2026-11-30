@@ -51,10 +51,10 @@ function writingSample(anchors,workTime,character,penRotation){
  * None of these presentation times are work timestamps or publication facts. */
 export function createObservedPaper(anchors){
  let prior=null,front=null;
- const jobs=new Map(),receipts=new Map();
+ const jobs=new Map(),receipts=new Map(),finished=[];
 
  function reset(view=null){
-  prior=view;front=null;jobs.clear();receipts.clear();
+  prior=view;front=null;jobs.clear();receipts.clear();finished.length=0;
   if(isActive(view)){
    const job=admit(view.activeItem,view.phase==='working'?'writing':'settled');
    job.working=view.phase==='working';job.witnessed=false;
@@ -230,6 +230,9 @@ export function createObservedPaper(anchors){
    if(job.stage==='dispatch'){
     const progress=Math.min(1,Math.max(0,(time-job.at)/DISPATCH_MS));
     if(progress<1)return {stage:'dispatch',item,progress};
+    // This edge is reached ONLY by natural outlet travel. A STOP, stale
+    // snapshot or hidden/reduced-motion reset must never create a celebration.
+    finished.push(item);if(finished.length>MAX_PRESENTATIONS)finished.shift();
     jobs.delete(item);receipts.delete(item);front=null;
    }
   }
@@ -247,5 +250,6 @@ export function createObservedPaper(anchors){
   if(!job||(!job.witnessed&&!(job.complete&&key.startsWith('output-')))||job.cues.has(key))return false;
   job.cues.add(key);return true;
  }
- return {observe,sample,deliveryStarted,deliveryEnded,visiblePendingCount,takeCue};
+ return {observe,sample,deliveryStarted,deliveryEnded,visiblePendingCount,takeCue,
+  takeFinished:()=>finished.splice(0)};
 }
