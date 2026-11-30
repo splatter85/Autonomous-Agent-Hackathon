@@ -23,6 +23,16 @@ function weighted(entries,random){
   for(const e of entries){value-=e.weight;if(value<0)return e.id;}
   return entries.at(-1).id;
 }
+// The exposed rear lip is traced by scene.js DESK_PATH. Interpolate through
+// the intake and dispatch bodies, which already occlude this part of the aisle.
+export function performanceRearLip(x){
+  if(x<126)return 544-15*clamp(x/126);
+  if(x<451)return 529+clamp((x-126)/325);
+  if(x<1039)return 530;
+  if(x<1301)return 530+3*clamp((x-1039)/262);
+  if(x<1455)return 533-2*clamp((x-1301)/154);
+  return 531+11*clamp((x-1455)/81);
+}
 export function performanceSeed(value){
   if(Number.isFinite(value))return value>>>0;
   let hash=2166136261;
@@ -128,6 +138,20 @@ export function configureStory(plan,random){
   plan.leadSlot=pool[Math.min(pool.length-1,Math.floor(random()*pool.length))];
   const lead=plan.leadSlot;
   plan.partnerSlot=plan.count===1?null:lead===0?1:lead===plan.count-1?lead-1:lead+(random()<.5?-1:1);
+  if(plan.variation==='wrong-count'){
+    // Reserve the visible floor beyond the dispatch foot for the mistaken dancer
+    // and its witness. Keep the seeded character pair and the wing path for each slot.
+    const pair=plan.actors.filter(a=>a.slot===lead||a.slot===plan.partnerSlot);
+    const ensemble=plan.actors.filter(a=>!pair.includes(a));
+    const ordered=[...ensemble,...pair];
+    plan.leadSlot=ordered.indexOf(plan.actors[lead]);
+    plan.partnerSlot=ordered.indexOf(plan.actors[plan.partnerSlot]);
+    plan.actors=plan.actors.map((lane,index)=>{
+      const {design,service,walking,span}=ordered[index];
+      return {...lane,design,service,walking,span};
+    });
+    plan.stations.splice(-2,2,1380,1463);
+  }
   // The exposed far-right aisle clears the opaque dispatch mouth and both wide Worker arms.
   // Bell can point left toward the adjacent colleague without crossing their settled mark.
   plan.bellMark=1468;
@@ -196,7 +220,7 @@ export function sampleStoryBell(plan,b){
   const survey=window(b,8,9.7,13.8,15);
   const swing=join*Math.cos(Math.PI*(b-11));
   const x=start+(end-start)*approach+(start-end)*leave+7*swing;
-  return {visible:b>6.8&&b<18,x,y:537,scale:.70,travel:x-start,
+  return {visible:b>6.8&&b<18,x,y:performanceRearLip(x)-1.1,scale:.70,travel:x-start,
     point:.33*survey+.67*interrupt+.32*join*(1+swing)*.5,reprimand:.74*interrupt,
     look:-survey*(join?.34:1),tilt:-5*survey+6*swing,lean:5*swing,step:swing};
 }

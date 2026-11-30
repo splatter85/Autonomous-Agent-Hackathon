@@ -1,7 +1,7 @@
 import {mountColleague} from './background-colleagues.mjs';
 import {mountBoss} from './office-boss.mjs';
 import {PERFORMANCE_EFFECTS,mountPerformanceEffects,samplePerformanceEffects} from './performance-effects.mjs';
-import {PERFORMANCE_VARIATIONS,PERFORMANCE_STYLES,configureStory,createVariationPolicy,isBell,performanceSeed,
+import {PERFORMANCE_VARIATIONS,PERFORMANCE_STYLES,configureStory,createVariationPolicy,isBell,performanceRearLip,performanceSeed,
   routeBeat,sampleStoryBell,sampleWorkerCue,storyEvent,storyGaze,storyGestureKeys} from './performance-variations.mjs';
 
 export const PERFORMANCE_ROUTINES=Object.freeze({
@@ -129,11 +129,10 @@ function scoreFloorMark(plan,actor,beat){
 }
 function floorMark(plan,actor,beat){
   const mark=scoreFloorMark(plan,actor,beat);
-  if(!isBell(plan.variation)||actor.slot!==plan.count-1)return mark;
-  // The exposed right aisle has a distinct, lower skirting-to-floor seam.
-  // Approach it continuously, keeping wheel/shoe anchors on that visible plane.
-  const rightAisle=smooth((mark.x-1250)/102);
-  return {x:mark.x,y:mix(mark.y,538+(mark.y-505)*.14,rightAisle)};
+  // At the native 1536 x 1000 review viewport, the 865-unit scene is
+  // letterboxed by 67.5 px. Project stance, swing and tire contacts before
+  // compiling the path so the opaque desk lip can hide only their lower edge.
+  return {x:mark.x,y:performanceRearLip(mark.x)-1.1+(mark.y-505)*.05};
 }
 function gestureKeys(plan,actor){
   const keys=[];
@@ -225,7 +224,7 @@ export function makePerformanceScore(genre,options={},random=seeded(1),bpm=120){
   // of the rear aisle. The outer alcoves keep the entire cast readable.
   const broadWorker=options.character==='atlas'||options.character==='aureus';
   const lanes=broadWorker?[94,475,987,1412]:[475,600,925,997];
-  const stations=count===1?[choose(broadWorker?[475,987]:[475,972],random)]:count===4?lanes:count===2?(broadWorker?[475,987]:[475,972]):
+  const stations=count===1?[choose([1400,1430],random)]:count===4?lanes:count===2?(broadWorker?[475,987]:[475,972]):
     random()<.5?(broadWorker?lanes.slice(0,3):[475,600,972]):(broadWorker?lanes.slice(1):[475,925,997]);
   // Pair Bell with a right-wing colleague in the open aisle beyond the dispatch pipe.
   if(isBell(variation))stations[stations.length-1]=1380;

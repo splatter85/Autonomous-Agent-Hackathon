@@ -1,3 +1,5 @@
+import { performanceRearLip } from './performance-variations.mjs';
+
 // Stage coordinates use the same 1536 x 865 artwork and rear floor as the cast.
 // The score clock is the only input to motion. The caller owns both SVG groups.
 const recipes = {
@@ -50,7 +52,7 @@ function crossedPosition(recipe, beat, inner) {
 function actorMarks(actors) {
   // Ignore the wings. Pull focal marks toward visible bodies without snapping to
   // a new edge performer when an entrance or exit crosses the picture boundary.
-  const marks = [0, 1].map(side => ({ sum: 0, weight: 0, home: side ? 968 : 515 }));
+  const marks = [515, 1426].map(home => ({ sum: 0, weight: 0, home }));
   for (const actor of actors || []) {
     const mark = marks[actor.x < 768 ? 0 : 1];
     const distance = Math.abs(actor.x - mark.home);
@@ -67,12 +69,19 @@ function sampleLamp(recipe, spec, index, beat, end, marks) {
   const targetMark = marks[Number(right)];
   const formationWeight = ease((beat - 3) / 5) * ease((end - beat - 2) / 5);
   const travel = crossedPosition(recipe, beat, inner);
-  const lane = mix(targetMark - side * 104, targetMark + side * 106, travel);
+  // The right aisle has an unobstructed strip of floor between dispatch and
+  // the picture edge. Keep the beams and their reflections near the solo or
+  // the two comic partners there, while the left pair covers the ensemble.
+  const span = right ? 54 : 105;
+  const lane = targetMark + side * span * (2 * travel - 1);
   // The shared final hit resolves onto the visible pair. The exit opens the
   // fixtures toward their respective wings as the cast walks or rolls away.
   const gather = ease((beat - (end - 9)) / 1.15) * ease((end - 4 - beat) / 1.8);
-  const x = mix(mix(right ? 1165 : 371, lane, formationWeight), targetMark, gather * .83);
-  const y = (inner ? 500 : 514) + 3 * Math.sin(tau * beat / 16 + index * .48);
+  const aim = mix(mix(right ? 1485 : 371, lane, formationWeight), targetMark, gather * .83);
+  const x = right ? limit(aim, 1340, 1496) : aim;
+  // Rear floor and boots share the silhouette's physical depth. The actual
+  // opaque foreground desk may cover the lower rim of a projected pool.
+  const y = performanceRearLip(x) - (inner ? 2 : .95) + .25 * Math.sin(tau * beat / 16 + index * .48);
   const heading = Math.atan2(x - mounts[index], y - pivotY);
   const lensX = mounts[index] + lensOffset * Math.sin(heading);
   const lensY = pivotY + lensOffset * Math.cos(heading);
@@ -95,8 +104,9 @@ function sampleFog(spec, beat, end) {
     const front = i >= 2, right = i % 2 === 1, direction = right ? -1 : 1;
     const cycle = (beat / (front ? 17 : 22) + [0, .52, .3, .78][i]) % 1;
     const life = Math.sin(Math.PI * cycle) ** 2;
-    const x = (right ? 1190 : 350) + direction * (front ? 240 : 315) * cycle;
-    const floor = front ? 519 : 506;
+    const travel = right ? (front ? 161 : 205) : (front ? 240 : 315);
+    const x = (right ? 1514 : 350) + direction * travel * cycle;
+    const floor = performanceRearLip(x) - (front ? .75 : 2);
     const height = (front ? 8 : 11) + 7 * Math.sin(Math.PI * cycle);
     return { front, x, y: floor - 8 + 7 * cycle, radius: (front ? 91 : 116) + 73 * cycle,
       height, opacity: spec.fog * vent * life * (front ? .47 : .6), tilt: direction * (2 - 3 * cycle) };
@@ -162,7 +172,7 @@ export function mountPerformanceEffects(stageNode, recipe) {
   // Protect the authored Director/Continuity signs and the two counter windows.
   const clip = add(defs, 'clipPath', { id: prefix + 'rear' });
   add(clip, 'path', { 'clip-rule': 'evenodd',
-    d: 'M0 0H1536V535H0Z M344 14H569V113H344Z M967 14H1191V113H967Z M178 32H325V78H178Z M1206 32H1363V78H1206Z' });
+    d: 'M0 0H1536V565H0Z M344 14H569V113H344Z M967 14H1191V113H967Z M178 32H325V78H178Z M1206 32H1363V78H1206Z' });
   const air = add(back, 'g', { 'clip-path': 'url(#' + prefix + 'rear)' });
   const shade = gradient(defs, 'radialGradient', prefix + 'shade', [[0, '#192537', .88], [.68, '#243042', .65], [1, '#293344', 0]]);
   add(air, 'ellipse', { cx: 768, cy: 291, rx: 740, ry: 335, fill: shade, opacity: spec.shade });
@@ -193,7 +203,7 @@ export function mountPerformanceEffects(stageNode, recipe) {
         shaft.setAttribute('transform', 'matrix(' + n(radius) + ' 0 ' + n(x - lensX) + ' ' + n(y - lensY) + ' ' + n(lensX) + ' ' + n(lensY) + ')');
         shaft.setAttribute('opacity', n(lamp.level * .77));
         pool.setAttribute('cx', n(x)); pool.setAttribute('cy', n(y));
-        pool.setAttribute('rx', n(radius)); pool.setAttribute('ry', n(radius * .13));
+        pool.setAttribute('rx', n(radius)); pool.setAttribute('ry', n(Math.min(radius * .11, 2.8)));
         pool.setAttribute('opacity', n(lamp.level));
         head.setAttribute('transform', 'rotate(' + n(lamp.angle) + ')');
       }

@@ -44,7 +44,7 @@ test('every count, entrance and formation preserves slot order and floor contact
         const frame=samplePerformanceScore(plan,b),actors=frame.actors;
         actors.forEach((a,i)=>{
           if(i)assert.ok(a.x-actors[i-1].x>50,`${routineId} ${formation} ${entrance} count ${count} at ${b}: slot overlap`);
-          if(b>=8&&b<plan.totalBeats-8)assert.ok(a.y<=529,'standing mark crosses the desk edge');
+          if(b>=8&&b<plan.totalBeats-8)assert.ok(a.y>=527.5&&a.y<=530.25,'standing mark misses the painted rear floor');
           if(a.walking){
             assert.equal(a.wheels,null);
             assert.ok(a.feet.some(f=>f.planted));

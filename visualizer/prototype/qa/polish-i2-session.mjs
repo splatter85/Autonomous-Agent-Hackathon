@@ -30,6 +30,7 @@ report.audio=waves.map((b,i)=>({track:ids[i],genre:genres[i],bpm:[117,123][i],sh
 async function one(gate){
  const where=path.join(out,gate);await mkdir(where);
  const evidence={gate,samples:[],checkpoints:[],shows:[],decks:[],errors:[]};
+ const errorsAtStart=host.errors.length;
  const record=gate==='intake',size={width:1536,height:1000};
  const {page,context}=await host.pageFor('current',{controlled:false,seed:.17,viewport:size,...(record?{recordVideo:{dir:where,size}}:{})});
  const cdp=await context.newCDPSession(page);await cdp.send('Performance.enable');
@@ -88,7 +89,12 @@ async function one(gate){
     const s=await state(),elapsed=Date.now()-start;evidence.samples.push(s);
     if(s.deck&&!seenDecks.has(s.deck)){seenDecks.add(s.deck);evidence.decks.push({elapsed,...s});}
     if(s.active&&!seenShows.has(s.showDeck)){seenShows.add(s.showDeck);evidence.shows.push({elapsed,...s});}
-    if(elapsed-since>=30000){const gaps=await page.evaluate(()=>window.__i2Gaps.splice(0));periods.push({elapsed,intervals:describeIntervals(gaps),resources:await resourceSample(page,cdp)});since=elapsed;}
+    if(elapsed-since>=30000){
+     const gaps=await page.evaluate(()=>window.__i2Gaps.splice(0));
+     periods.push({elapsed,intervals:describeIntervals(gaps),resources:await resourceSample(page,cdp)});
+     since=elapsed;
+     await save(where,'progress.json',{elapsed,shows:evidence.shows.length,decks:evidence.decks.length,last:s,windows:periods});
+    }
     if(elapsed>=360000&&seenShows.size>=3)break;
     await page.waitForTimeout(650);
    }while(Date.now()-start<510000);
@@ -127,13 +133,19 @@ async function one(gate){
    await page.waitForTimeout(750);const settled=await state();assert.equal(settled.owned,0);
    evidence.checkpoints.push({label:'Settled',...settled});evidence.resources=await resourceSample(page,cdp,true);assert.equal(evidence.resources.detached.owned,0);
   }
-  assert.deepEqual(host.errors,[]);evidence.passed=true;
+  assert.deepEqual(host.errors.slice(errorsAtStart),[]);evidence.passed=true;
  }catch(e){evidence.errors.push(e.stack);throw e;}
  finally{const video=page.video();await context.close();if(video)evidence.video=await video.path();await save(where,'receipt.json',evidence);}
  return {gate,passed:true,shows:evidence.shows.length,decks:evidence.decks.length,wallMs:evidence.wallMs,video:evidence.video};
 }
 try{
- for(const gate of chosen){report.rows.push(await one(gate));await save(out,'session.json',report);}
- report.sources=checkSources(host.sources.current,pin);report.passed=true;
+ for(const gate of chosen){
+  try{report.rows.push(await one(gate));}
+  catch(error){report.rows.push({gate,passed:false,error:error.message});}
+  await save(out,'session.json',report);
+ }
+ report.sources=checkSources(host.sources.current,pin);
+ assert.ok(report.rows.every(row=>row.passed),'See the individual gate receipts for failures.');
+ report.passed=true;
 }catch(e){report.failure=e.stack;throw e;}
 finally{report.finished=new Date().toISOString();await save(out,'session.json',report);await host.close();}

@@ -68,7 +68,7 @@ async function nativeWriting() {
   const video=page.video();
   const record=report.native={ track, appSeed:61, sha256:sha(wav), durationSeconds:120, confidenceMinimum:.72,
     clock:'Actual dominant Web Audio source, 117 BPM authored pulse, 0.173 s onset. Headed Chromium, muted physical output.',
-    samples:[], peaks:{} };
+    samples:[], peaks:{}, landedRampSamples:{left:0,right:0} };
   try {
     await page.route('**/observation-source.json',r=>r.fulfill({json:{enabled:false}}));
     await page.route('**/automatic-dj.config.json',r=>r.fulfill({json:config}));
@@ -126,8 +126,12 @@ async function nativeWriting() {
         const side=row.cue.side;
         assert.equal(row.score.id,'worker-answer');assert.equal(row.score.synthetic,false);
         assert.equal(row.deck.trackId,track);assert.equal(row.deck.deckId,row.score.deckId);
-        assert.ok(row.deck.confidence>=.72 && row.worker[side+'ShoulderLift']>0);
-        if(!record.peaks[side] || record.peaks[side].cue.amount<row.cue.amount)record.peaks[side]=row;
+        assert.ok(row.deck.confidence>=.72);
+        // A newly landed nib enables the normal 350 ms work-groove ramp. Keep
+        // the zero-lift observation and wait for a genuinely rendered answer.
+        const lift=side+'ShoulderLift', previous=record.peaks[side];
+        if(row.worker[lift]<=0)record.landedRampSamples[side]++;
+        else if(!previous || previous.worker[lift]<row.worker[lift])record.peaks[side]=row;
       }
       if(row.score.beat>=16&&record.peaks.left&&record.peaks.right)break;
       await page.waitForTimeout(25);

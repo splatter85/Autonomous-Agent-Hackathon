@@ -62,6 +62,12 @@ def main():
         changes=git("diff","--name-status",BASELINE,"HEAD","--",prefix).decode().splitlines()
         assert all(line.startswith("A\t") for line in changes),("Prior immutable evidence or assets altered",prefix,changes)
     report["priorEvidenceAndRAM"]="No prior files deleted or modified in protected scopes"
+    phase1=Path(r"C:\Users\splat\source\repos\autonomous-agent-hackathon-visualizer-i-phase1-20261129")
+    recovered=phase1/"visualizer/prototype/evidence/polish-i/native/nav-maintenance-final.json"
+    assert sha(recovered.read_bytes())=="4ba87118395cd00fed6d34328c2e178e1a4d999e25d4aa2ec910bd6f1e76cfda", "Original uncommitted Phase 1 evidence changed"
+    report["phase1Development"]={"path":str(phase1),"originalUncommittedEvidenceSha256":sha(recovered.read_bytes()),
+        "observedHead":subprocess.check_output(["git","--no-optional-locks","-C",str(phase1),"rev-parse","HEAD"]).decode().strip(),
+        "observedStatus":subprocess.check_output(["git","--no-optional-locks","-C",str(phase1),"status","--porcelain"]).decode().splitlines()}
     manifest=(args.release/"viewer-release.json").read_bytes()
     report["newRelease"]=old["verify_release"](ROOT,args.release,args.runtime,sha(manifest))
     report["staticClosure"]=closure["verify"](ROOT,args.release,args.runtime)

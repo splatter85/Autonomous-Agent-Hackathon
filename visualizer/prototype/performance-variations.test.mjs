@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createMusicPerformance,makePerformanceScore,samplePerformanceScore} from './music-performance.mjs';
-import {createVariationPolicy,PERFORMANCE_VARIATIONS,routeBeat} from './performance-variations.mjs';
+import {createVariationPolicy,PERFORMANCE_VARIATIONS,performanceRearLip,routeBeat} from './performance-variations.mjs';
 
 function rng(seed){
   return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -76,6 +76,11 @@ test('every authored route keeps monotonically ordered floor lanes, walker suppo
         for(let i=0;i<actors.length;i++){
           const a=actors[i],prior=last?.[i];
           if(i)assert.ok(a.x-actors[i-1].x>45,`${variation} ${entrance} ${character} ${count} at ${beat}: lane gap ${a.x-actors[i-1].x}`);
+          const visible=a.x>=0&&a.x<=1536;
+          if(visible){
+            const lip=performanceRearLip(a.x);
+            assert.ok(a.y>=lip-3&&a.y<=lip+.55,`${variation}: off the rear-floor strip at ${a.x}, ${a.y}`);
+          }
           if(lastRoute)assert.ok(route[i]>=lastRoute[i],`${variation}: local travel reversed at ${beat}`);
           if(!a.walking){assert.ok(a.wheels.every(Number.isFinite));continue;}
           assert.ok(a.feet.some(f=>f.planted));
@@ -105,6 +110,11 @@ test('late performer waits offstage then reaches its mark; wrong count changes t
   assert.equal(routeBeat(late,late.actors[lead],10.8),8);
   assert.equal(sample(late,12).event.phase,'rejoin');
   const wrong=score('wrong-count'),slot=wrong.leadSlot,peer=wrong.partnerSlot;
+  for(let beat=8;beat<=16;beat+=.25){
+    const frame=sample(wrong,beat);
+    assert.ok([slot,peer].every(i=>frame.actors[i].x>1340&&frame.actors[i].x<1495),
+      'the mistake and responding performer must clear the dispatch foot');
+  }
   assert.equal(routeBeat(wrong,wrong.actors[slot],9),9.5);
   assert.equal(routeBeat(wrong,wrong.actors[peer],9),9);
   assert.deepEqual(support(sample(wrong,10).actors[slot]),support(sample(wrong,11.4).actors[slot]));
@@ -113,6 +123,13 @@ test('late performer waits offstage then reaches its mark; wrong count changes t
   assert.equal(sample(wrong,14).event.phase,'rejoin');
 });
 
+test('native far-aisle sole registration meets the painted rear edge and preserves the foreground',()=>{
+  // Decoded 1536 x 1000 UI frames place the 1536 x 865 SVG at y=67.5.
+  // Measured unoccupied frame edges, independent of the route projection.
+  for(const [x,edge] of [[475,597.5],[980,597.5],[1380,599.5],[1430,598.8],[1468,600.3],[1500,604.6]]){
+    assert.ok(Math.abs(67.5+performanceRearLip(x)-edge)<1.2);
+  }
+});
 test('true solos occupy a single readable flank for all Workers, independent of the prior Studio take',()=>{
   for(const character of ['pixel','nexus','atlas','aureus']){
     const kinds=new Set();
@@ -120,7 +137,11 @@ test('true solos occupy a single readable flank for all Workers, independent of 
       const plan=score('solo',{character},seed);
       assert.equal(plan.count,1);
       assert.equal(plan.actors.length,1);
-      assert.ok([475,972,987].includes(plan.stations[0]));
+      assert.ok([1400,1430].includes(plan.stations[0]));
+      for(let beat=8;beat<=16;beat+=.25){
+        const actor=sample(plan,beat).actors[0];
+        assert.ok(actor.x-42>1325&&actor.x+42<1515,'solo leaves the clear rear aisle');
+      }
       kinds.add(plan.actors[0].design+plan.actors[0].service);
       assert.ok(Number.isFinite(sample(plan,12.4).actors[0].x));
     }
@@ -136,7 +157,9 @@ test('true solos occupy a single readable flank for all Workers, independent of 
 test('Bell watches, stops the ensemble on planted supports, or joins with rolling accents; Worker cues are alternating and bounded',()=>{
   const peek=score('bell-investigate'),stop=score('bell-interrupt'),join=score('bell-join');
   assert.equal(sample(peek,5).bell.visible,false);
-  assert.ok(sample(peek,11).bell.y>=536&&sample(peek,11).actors.at(-1).y>=536,'right aisle meets the skirting-to-floor seam');
+  const stopFrame=sample(peek,11),bell=stopFrame.bell,companion=stopFrame.actors.at(-1);
+  assert.ok(Math.abs(bell.y-(performanceRearLip(bell.x)-1.1))<.001);
+  assert.ok(Math.abs(companion.y-performanceRearLip(companion.x))<2.5);
   assert.ok(sample(peek,10).bell.visible&&sample(peek,11).bell.look<0);
   assert.equal(sample(peek,11).bell.reprimand,0);
   assert.ok(sample(stop,11.7).bell.reprimand>.7);
