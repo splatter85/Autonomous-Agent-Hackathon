@@ -723,6 +723,17 @@ class MonitorTest(unittest.TestCase):
                          [('000007', '.inbox-quarantine/000007/.hermes-tmp.A.s')])
         self.assertIn('moved aside', found[0]['issue'])
 
+    def test_spool_attention_shows_an_item_captured_without_its_intake_page_for_a_day(self):
+        now = time.time()
+        (self.root / '.inbox-held.json').write_text(json.dumps(
+            {'schema': 'ethos.inbox-held.v1', 'updated': now - 1, 'held': [], 'no_intake_page': [
+                {'number': '000008', 'reason': 'Refused: message.eml is larger than 4000000 bytes', 'at': now - 60},
+                {'number': '000003', 'reason': 'old', 'at': now - 2 * 86400}]}), encoding='utf-8')
+        found = monitor.spool_attention(self.root, now)
+        self.assertEqual([(item['item'], item['reason']) for item in found],
+                         [('000008', 'Refused: message.eml is larger than 4000000 bytes')])
+        self.assertIn('without its Intake page', found[0]['issue'])
+
     def test_spool_attention_never_raises_and_retries_a_locked_held_list_once(self):
         with patch.dict(sys.modules, {'inbox': None}):  # `import inbox` fails
             (found,) = monitor.spool_attention(self.root)

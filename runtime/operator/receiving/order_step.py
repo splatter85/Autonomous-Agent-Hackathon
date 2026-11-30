@@ -341,6 +341,16 @@ def _superseded_by_new_shipment(root: Path, po: str, report: str, number: str | 
     return [] if entry['slip'] in named else sorted(owners)
 
 
+def _has_prose(root: Path, report: str, section: str) -> bool:
+    """Whether the report on disk has any non-blank line that the bare reconciler section does not."""
+    try:
+        text = desk.inside(root, report, write=True).read_text(encoding='utf-8-sig')
+    except (OSError, DeskError, ValueError):
+        return True  # unknown: keep what is there and say it was kept
+    bare = {line.strip() for line in section.splitlines()}
+    return any(line.strip() and line.strip() not in bare for line in text.splitlines())
+
+
 def write_report(root: Path, po: str, report: str, section: str, rebuild: bool, number: str | None = None) -> dict:
     """The overwrite guard. Returns {'state', ...}; raises Stop on a refusal."""
     path = desk.inside(root, report, write=True)
@@ -416,8 +426,7 @@ def _flag_text(line: dict, po: str) -> tuple[str, str] | None:
         return None
     if present == (True, False, False) and o is not None and ds is None:
         return (f'- {sku}: the purchase order ordered {o}{_unit(line)}, but the item is not on the packing slip and '
-                f"not in the dock count. On the desk's own evidence this is a short shipment against {po}. Cause of "
-                'the absence is not known.',
+                'not in the dock count; whether it is short or arrives in another shipment is not known.',
                 f'- Whether the {o}{_unit(line)} of {sku} missing from this shipment will still arrive: no owner '
                 'record says so.')
     return None
@@ -547,7 +556,12 @@ def _prepare(out: dict, root: Path, number: str, *, session=None, objectives=Non
                         route=info['route'], supersedes=entry.get('supersedes'))
     out['report_state'] = write_report(root, info['po'], info['report'], full or section, rebuild, number)
     state = out['report_state']['state']
-    out['prose'] = 'kept' if state == 'kept' else 'written' if full else 'needed'
+    if state == 'kept' and not _has_prose(root, info['report'], section):
+        out['report_state'] = dict(out['report_state'], note='the report differs from the bare section but '
+                                   'verifies; it has no prose of its own, so the prose is still needed')
+        out['prose'] = 'needed'
+    else:
+        out['prose'] = 'kept' if state == 'kept' else 'written' if full else 'needed'
     flagged = {line['sku']: {check: line[check]['text'] for check in reconcile.CHECK_NAMES if line[check]}
                for line in result['lines'] if line['flagged']}
     unreadable = [line['sku'] for line in result['lines']

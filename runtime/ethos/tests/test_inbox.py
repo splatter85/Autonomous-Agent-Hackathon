@@ -620,6 +620,30 @@ class InboxTest(unittest.TestCase):
                                                 'at': 1000.0}])
         self.assertEqual(record['held'][0]['number'], '000005')
 
+    def test_the_watcher_keeps_items_without_a_page_in_the_held_record(self):
+        inbox = load_inbox()
+        inbox.write_held(self.root, [], now=1000.0, no_page=[{'number': '000003', 'reason': 'Refused: too large'}])
+        inbox.write_held(self.root, [], now=1002.0)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['no_intake_page'], [{'number': '000003', 'reason': 'Refused: too large', 'at': 1000.0}])
+
+    def test_an_item_too_slow_for_its_page_is_captured_without_one(self):
+        from unittest import mock
+        import time as clock
+        inbox = load_inbox()
+        import intake_step
+        self.ticket('wanted.ready', 100)
+
+        def stuck(*_args, **_kwargs):
+            clock.sleep(3)
+        start = clock.monotonic()
+        with mock.patch.object(intake_step, 'build', stuck), mock.patch.object(intake_step, 'BUDGET_SECONDS', 0.2):
+            result = inbox.scan(self.root, None)
+        self.assertLess(clock.monotonic() - start, 2.5)  # the scan lock is not held for the stalled build
+        self.assertEqual((result['saved'], result['no_intake_page']), (['000001'], ['000001']))
+        self.assertIn('not built within', result['no_intake_page_reasons'][0]['reason'])
+        self.assertFalse((self.root / 'inbox' / '000001' / 'intake-page.md').exists())
+
     def test_capture_writes_the_intake_page_into_the_item_before_it_is_visible(self):
         self.ticket('wanted.ready', 100)
         result = self.run_inbox('scan')
@@ -639,6 +663,7 @@ class InboxTest(unittest.TestCase):
         with mock.patch.object(intake_step, 'build', side_effect=RuntimeError('broken page')):
             result = inbox.scan(self.root, None)
         self.assertEqual((result['saved'], result['no_intake_page']), (['000001'], ['000001']))
+        self.assertIn('broken page', result['no_intake_page_reasons'][0]['reason'])
         item = self.root / 'inbox' / '000001'
         self.assertTrue((item / 'source.json').is_file())
         self.assertFalse((item / 'intake-page.md').exists())

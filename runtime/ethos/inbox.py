@@ -606,23 +606,26 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path, a
     return moved, no_work_moved, held
 
 
-def write_intake_page(root: Path, number: str, folder: Path) -> bool:
-    """The model-free Intake page (intake_step.py) written into the item's staging folder.
+def write_intake_page(root: Path, number: str, folder: Path) -> str | None:
+    """The model-free Intake page (intake_step.py) written into the item's staging folder; None when written,
+    else the reason there is no page.
 
     Written at capture, before the item is visible, so Intake never sees an item without its page or a
     half-written one, and nothing else writes inbox/N afterwards: the page is part of the captured item,
     archived with it. The run switch is left off the page (it would be stale); Intake reads it itself.
-    Any failure leaves no page and never stops the capture: Intake then reads the item's files.
+    This runs under the scan lock, so the build is time-boxed (intake_step.build_in_time): an item too large
+    or too slow to gather gets no page. Any failure leaves no page and never stops the capture: Intake then
+    reads the item's files, and the watcher's held record names the item so the monitor shows it.
     """
     try:
         import intake_step
-        page, _ = intake_step.build(root, number, folder=folder, run_switch=False)
+        page, _ = intake_step.build_in_time(root, number, folder=folder, run_switch=False)
         intake_step.write_page(root, number, page, folder=folder)
-        return True
-    except Exception:  # noqa: BLE001 - a page is an aid; the item must still be captured
+        return None
+    except Exception as exc:  # noqa: BLE001 - a page is an aid; the item must still be captured
         for leftover in folder.glob('.intake-page-*'):
             leftover.unlink(missing_ok=True)
-        return False
+        return f'{type(exc).__name__}: {exc}'[:300]
 
 
 SCAN_LOCK_TIMEOUT = 15
@@ -661,7 +664,7 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 submissions += list(mail.list_messages(failed))
             except (OSError, ValueError, OverflowError, KeyError, TypeError, http.client.HTTPException) as exc:
                 mail_error = f'Mailpit list unavailable ({type(exc).__name__}); desk drops still scanned'
-        saved, no_page = [], []
+        saved, no_page, no_page_reasons = [], [], []
         mail_down = False
         for entry in sorted(submissions, key=lambda row: (row.received, row.kind, row.source_id)):
             identity = (entry.kind, entry.source_id)
@@ -697,8 +700,10 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 write_json(root / HIGH_WATER, {'last': number}, replace=True)  # before the number is visible
                 counter = int(number)  # spent even if publishing fails below
                 published = publish_sender_record(root, record) if record else None  # just before the item
-                if not write_intake_page(root, number, scratch):
+                page_problem = write_intake_page(root, number, scratch)
+                if page_problem:
                     no_page.append(number)
+                    no_page_reasons.append({'number': number, 'reason': page_problem})
                 try:
                     scratch.rename(inbox / number)
                 except OSError:
@@ -722,6 +727,8 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                            ('no_intake_page', no_page)):
             if value:
                 result[key] = value
+        if no_page_reasons:
+            result['no_intake_page_reasons'] = no_page_reasons
         return result
 
 
@@ -881,14 +888,16 @@ HELD_RECORD = '.inbox-held.json'  # the watcher's current held list; the monitor
 SET_ASIDE_KEPT = 50  # the newest set-aside rows the held record keeps (the archive manifests keep them all)
 
 
-def write_held(root: Path, held: list, now: float | None = None, set_aside: list | None = None) -> None:
+def write_held(root: Path, held: list, now: float | None = None, set_aside: list | None = None,
+               no_page: list | None = None) -> None:
     """Record what the archive is holding now, each with the time it was first seen held.
 
     The watcher's stdout is not watched by anyone; this file is what the monitor reads to show an
     item held long enough to stall every later item behind it (PUB-01). A number keeps its first
     `since` while it stays held, across watcher restarts too. Crash-left temp files moved aside
     (SET_ASIDE rows from set_aside_stale_temps) are added to a `set_aside` list kept across passes, so the
-    monitor can show them.
+    monitor can show them. Items captured without their Intake page (NO_PAGE rows: number and reason) are
+    kept the same way under `no_intake_page`, so a forced fallback to the raw files is visible.
     """
     now = time.time() if now is None else now
     try:
@@ -898,8 +907,9 @@ def write_held(root: Path, held: list, now: float | None = None, set_aside: list
                  if isinstance(row, dict) and isinstance(row.get('number'), str)
                  and type(row.get('since')) in (int, float)}
         kept = [row for row in previous_record.get('set_aside') or [] if isinstance(row, dict)]
+        kept_pages = [row for row in previous_record.get('no_intake_page') or [] if isinstance(row, dict)]
     except (OSError, ValueError, AttributeError, TypeError):
-        first, kept = {}, []
+        first, kept, kept_pages = {}, [], []
     rows = [{'number': row['number'], 'reason': row['reason'], 'since': first.get(row['number'], now)}
             for row in held]
     new = [{'number': row.get('number'), 'moved_to': row.get('moved_to'), 'reason': row.get('reason'),
@@ -907,6 +917,10 @@ def write_held(root: Path, held: list, now: float | None = None, set_aside: list
     record = {'schema': 'ethos.inbox-held.v1', 'updated': now, 'held': rows}
     if kept or new:
         record['set_aside'] = (kept + new)[-SET_ASIDE_KEPT:]
+    new_pages = [{'number': row.get('number'), 'reason': row.get('reason'), 'at': row.get('at', now)}
+                 for row in no_page or [] if isinstance(row, dict)]
+    if kept_pages or new_pages:
+        record['no_intake_page'] = (kept_pages + new_pages)[-SET_ASIDE_KEPT:]
     write_json(root / HELD_RECORD, record, replace=True)
 
 
@@ -927,7 +941,8 @@ def run_loop(root: Path, mail, action: str) -> None:
             reported = standing
             if action == 'watch':
                 write_held(root, result.get('held') or [], set_aside=[
-                    row for row in result.get('quarantined') or [] if row.get('kind') == 'stale-temp'])
+                    row for row in result.get('quarantined') or [] if row.get('kind') == 'stale-temp'],
+                    no_page=result.get('no_intake_page_reasons'))
             last_error = None
         except SCAN_ERRORS as exc:  # e.g. the scan lock is busy: report it, try again next pass
             if action == 'scan':
