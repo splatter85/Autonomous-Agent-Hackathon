@@ -1,4 +1,4 @@
-# ETHOS receiving desk on Hermes Agent
+# Agent Desk
 
 A receiving desk run by four Hermes Agent chats. Supplier email (through a local Mailpit sandbox) and desk drops land in one inbox. **Intake**, which can only read and write files, turns each item into a work order. The **Worker** reconciles the packing slip, purchase order and dock count, writes a receiving report and replies in the same email thread. The **Director** advises and **Continuity** watches for stalls. A model-free monitor wakes the roles. An owner STOP halts the desk.
 

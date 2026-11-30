@@ -1,5 +1,5 @@
 # DRAFT. The selected layout for this file is UNVERIFIED; keys may need renaming to match the organizer's format.
-name = "ETHOS receiving desk on Hermes Agent"
+name = "Agent Desk"
 track = "TODO-RICK"  # PROMPT_05 does not name the track; Rick confirms it before submission.
 pitch = "A Hermes receiving desk that reads supplier email and desk drops, reconciles packing slip, purchase order and dock count, writes the report and replies in the same sandbox thread, with a model-free monitor and owner STOP."
 hermes_version = "0.23.4"
