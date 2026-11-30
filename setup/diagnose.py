@@ -3,10 +3,19 @@
   python -B setup\\diagnose.py --desk C:\\aw-desk --out C:\\aw-diag [--setup-log FILE ...]
       [--route native|assisted|scripted] [--observed NOTE ...] [--assisted NOTE ...] [--watched-trigger-to-result]
 
-Writes OUT\\diagnostics.json and OUT\\diagnostics.md, plus the only three desk files it ever copies (redacted):
-monitor-status.json (the monitor's own state files, read directly), start-report.json and run-report.csv (made
-by tools/run_report.py). It is read only toward the desk and Hermes: no starts, no stops, no sends, no writes
+Writes OUT\\diagnostics.json and OUT\\diagnostics.md, plus three files derived from the desk, all redacted:
+monitor-status.json (an allowlisted subset of the monitor's state files), start-report.json (an allowlisted subset)
+and run-report.csv (made by tools/run_report.py). It is read only toward the desk and Hermes: no starts, no stops, no sends, no writes
 into the desk. Probes are `--version`-style reads and one loopback GET to the Mailpit API named in mail.json.
+
+Exit codes: 0 the bundle was written (it may be mostly UNKNOWN: that is an answer, not a failure); 2 bad
+arguments (for example --out inside the desk); 3 the privacy self-check removed a file (do not copy the folder);
+1 an unexpected Python error, with a traceback (no bundle can be trusted).
+
+run-report.csv is the tools/run_report.py output as it is, redacted; its fixed columns are received_utc, item_id,
+sender_kind, intake_decision, order_id, output_paths, reply_status, reply_receipt, reply_copy_path, original_path.
+start-report.json and monitor-status.json are allowlisted subsets, not copies. The only desk file read for content
+beyond records is each captured message.eml, scanned locally for the purchase order id; no body text is output.
 
 A value that cannot be derived is the string UNKNOWN; nothing is estimated. Everything written is redacted
 (home path, user name, key-like values, Bearer and sk- strings, long key/token runs), and a final self-check
@@ -44,9 +53,11 @@ ISO_PATTERN = re.compile(r'\b(\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+
 
 # --- redaction -----------------------------------------------------------------------------------------
 
+_SECRET_NAME = (r'(?:[A-Za-z][A-Za-z0-9_]*_(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIALS|PASSPHRASE|AUTH|AUTHORIZATION|APIKEY)'
+                r'|PASSWORD|PASSPHRASE|AUTHORIZATION|AUTH|SECRET|APIKEY|TOKEN|CREDENTIALS)')
 _KEY_VALUE = re.compile(
-    r'(?P<name>\b[A-Za-z][A-Za-z0-9_]*_(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIALS))(?P<q>["\']?)(?P<sep>\s*[=:]\s*)'
-    r'(?P<qq>["\']?)(?P<val>[^\s"\',;}\]]+)', re.I)
+    rf'(?P<name>\b{_SECRET_NAME}\b)(?P<q>["\']?)(?P<sep>\s*[=:]\s*)'
+    r'(?:(?P<qq>["\'])(?P<val>[^"\'\r\n]*)(?P=qq)?|(?P<val2>[^\s"\',;}\]]+))', re.I)
 _SK = re.compile(r'\bsk-[A-Za-z0-9_\-]{6,}')
 _BEARER = re.compile(r'\bBearer\s+[A-Za-z0-9._~+/=\-]+', re.I)
 _RUN = r'[A-Za-z0-9+/=_\-]{40,}'
@@ -55,7 +66,7 @@ _RUN_THEN_WORD = re.compile(rf'(?P<r>{_RUN})(?P<s>\W{{0,8}})(?P<w>\b(?:key|token
 
 
 def _key_value(match):
-    quote = match['qq']
+    quote = match['qq'] or ''
     if match['q'] and not quote:  # JSON: keep the value a string
         quote = '"'
     return f'{match["name"]}{match["q"]}{match["sep"]}{quote}<redacted>{quote}'
@@ -74,7 +85,8 @@ class Redactor:
             forms.add('/' + drive[1].lower() + '/' + drive[2].replace('\\', '/'))
         self.home_forms = sorted(forms, key=len, reverse=True)
         self._home = re.compile('|'.join(re.escape(f) for f in self.home_forms), re.I)
-        self._user = re.compile('|'.join(re.escape(u) for u in self.users), re.I) if self.users else None
+        self._user = re.compile(r'(?<![A-Za-z0-9])(?:' + '|'.join(re.escape(u) for u in self.users) + r')(?![A-Za-z0-9])',
+                                re.I) if self.users else None
 
     def text(self, text: str) -> str:
         text = _KEY_VALUE.sub(_key_value, text)
@@ -89,7 +101,8 @@ class Redactor:
 
     def leaks(self, text: str) -> list[str]:
         found = [f for f in self.home_forms if re.search(re.escape(f), text, re.I)]
-        found += [f'user name ({len(u)} chars)' for u in self.users if re.search(re.escape(u), text, re.I)]
+        if self._user and self._user.search(text):
+            found.append('user name')
         return found
 
 
@@ -101,6 +114,11 @@ def _login() -> str | None:
 
 
 # --- small readers -------------------------------------------------------------------------------------
+
+def read_dict(path: Path) -> dict:
+    data = read_json(path)
+    return data if isinstance(data, dict) else {}
+
 
 def read_json(path: Path):
     try:
@@ -258,7 +276,7 @@ def sample_item(desk: Path):
 
 
 def ledger_entry(desk: Path, number: str):
-    ledger = read_json(desk / 'output' / 'receiving-ledger.json') or {}
+    ledger = read_dict(desk / 'output' / 'receiving-ledger.json')
     try:
         key = (ledger.get('orders') or {}).get(number)
         return next((e for e in ((ledger.get('shipments') or {}).get(key) or {}).get('submissions', [])
@@ -285,7 +303,8 @@ def mailpit_counts(desk: Path) -> dict:
     base = base.rstrip('/')
 
     def get(path):
-        with urllib.request.urlopen(base + path, timeout=5) as reply:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # loopback only: never via a proxy
+        with opener.open(base + path, timeout=5) as reply:
             return json.loads(reply.read().decode('utf-8', 'replace'))
     try:
         out['total'] = get('/api/v1/messages?limit=1').get('total', UNKNOWN)
@@ -297,8 +316,7 @@ def mailpit_counts(desk: Path) -> dict:
 
 
 def stop_state(desk: Path) -> dict:
-    record = read_json(desk / 'current-objectives.json')
-    run = record.get('run') if isinstance(record, dict) else None
+    run = read_dict(desk / 'current-objectives.json').get('run')
     if not isinstance(run, dict):
         return {'state': UNKNOWN}
     held = run.get('owner_hold') is True
@@ -308,8 +326,9 @@ def stop_state(desk: Path) -> dict:
 
 
 def task_close_time(desk: Path, number: str):
-    record = read_json(desk / 'current-objectives.json') or {}
-    for task in record.get('closed_tasks') or []:
+    record = read_dict(desk / 'current-objectives.json')
+    tasks = record.get('closed_tasks')
+    for task in tasks if isinstance(tasks, list) else []:
         if isinstance(task, dict) and str(task.get('order') or '').replace('\\', '/').endswith(
                 f'work-orders/{number}/order.md'):
             for key in ('closed_at', 'closed_utc', 'at'):
@@ -341,7 +360,7 @@ def jsonl_span(path: Path):
 def timings(desk: Path, logs: list) -> dict:
     out = {'setup_seconds': UNKNOWN, 'check_seconds': UNKNOWN, 'start_to_ready_seconds': UNKNOWN,
            'trigger_utc': UNKNOWN, 'report_saved_utc': UNKNOWN, 'reply_destination_utc': UNKNOWN,
-           'task_closed_utc': UNKNOWN, 'trigger_to_report_seconds': UNKNOWN,
+           'task_closed_utc': UNKNOWN, 'report_file_mtime_utc_hint': UNKNOWN, 'trigger_to_report_seconds': UNKNOWN,
            'trigger_to_reply_seconds': UNKNOWN, 'trigger_to_task_close_seconds': UNKNOWN,
            'reply_state': UNKNOWN, 'stop': stop_state(desk)}
     for info in logs:
@@ -349,8 +368,8 @@ def timings(desk: Path, logs: list) -> dict:
         for field, word in (('setup_seconds', 'setup'), ('check_seconds', 'check')):
             if word in name and out[field] == UNKNOWN and info['span_seconds'] != UNKNOWN:
                 out[field] = info['span_seconds']
-    start = read_json(desk / '.start' / 'start-report.json')
-    if isinstance(start, dict):
+    start = read_dict(desk / '.start' / 'start-report.json')
+    if start:
         out['start_to_ready_seconds'] = seconds(parse_time(start.get('started_at')),
                                                 parse_time(start.get('finished_at')))
     for name in ('monitor.jsonl', '.start/monitor.jsonl'):
@@ -361,16 +380,20 @@ def timings(desk: Path, logs: list) -> dict:
     if not item:
         return out
     folder, number = item
-    trigger = parse_time((read_json(desk / folder / number / 'source.json') or {}).get('received_utc'))
+    trigger = parse_time(read_dict(desk / folder / number / 'source.json').get('received_utc'))
     out['trigger_utc'] = iso(trigger) if trigger is not None else UNKNOWN
     entry = ledger_entry(desk, number)
     report = inside(desk, (entry or {}).get('report') or REPORT_REL)
-    saved = None
+    saved = None  # a recorded timestamp only; a file time is kept apart, as a hint
+    for key in ('report_saved_at', 'report_at', 'reported_at', 'report_utc'):
+        saved = parse_time((entry or {}).get(key))
+        if saved is not None:
+            break
+    out['report_saved_utc'] = iso(saved) if saved is not None else UNKNOWN
     try:
-        saved = report.stat().st_mtime if report and report.is_file() else None
+        out['report_file_mtime_utc_hint'] = iso(report.stat().st_mtime) if report and report.is_file() else UNKNOWN
     except OSError:
         pass
-    out['report_saved_utc'] = iso(saved) if saved is not None else UNKNOWN
     reply = (entry or {}).get('reply') or {}
     out['reply_state'] = reply.get('state', UNKNOWN)
     dest = parse_time((reply.get('proven_delivery') or {}).get('at'))
@@ -441,12 +464,52 @@ def write_redacted(red: Redactor, out: Path, name: str, text: str) -> Path:
     return target
 
 
+START_FIELDS = ('schema', 'permissions', 'started_at', 'finished_at', 'steps', 'ready', 'ready_with_warnings')
+RUN_FIELDS = ('enabled', 'owner_hold', 'set_by', 'at')
+MONITOR_FIELDS = ('state', 'pid', 'started_at', 'updated_at', 'heartbeat', 'restarts', 'child_pid')
+
+
+def scalars(source, names) -> dict:
+    """Only the named fields, and only when they are plain short values."""
+    out = {}
+    for name in names:
+        if not isinstance(source, dict) or name not in source:
+            continue
+        value = source[name]
+        if isinstance(value, (bool, int, float)) or value is None:
+            out[name] = value
+        elif isinstance(value, str):
+            out[name] = value[:80]
+    return out
+
+
+def start_summary(desk: Path):
+    """An allowlisted subset of start-report.json; owner key path, readback, replies and the rest are never copied."""
+    start = read_dict(desk / '.start' / 'start-report.json')
+    if not start:
+        return None
+    out = scalars(start, START_FIELDS)
+    if isinstance(start.get('steps'), list):
+        out['steps'] = [str(x)[:80] for x in start['steps'][:20]]
+    for key in ('run_before', 'run_after', 'run_final'):
+        if isinstance(start.get(key), dict):
+            out[key] = scalars(start[key], RUN_FIELDS)
+    if isinstance(start.get('access_problems'), dict):
+        out['access_problem_roles'] = sorted(str(r)[:20] for r, text in start['access_problems'].items() if text)
+    out['note'] = 'allowlisted subset of start-report.json'
+    return out
+
+
 def monitor_status(desk: Path) -> dict:
-    """The monitor's own state files, read directly (monitor.py --status would create its folder)."""
+    """An allowlisted subset of the monitor's own state files, read directly (monitor.py --status would create
+    its folder in the desk); process locks are not probed."""
     base = desk / '.monitor'
-    return {'supervisor': read_json(base / 'supervisor.json') or UNKNOWN, 'monitor': read_json(base / 'monitor.json')
-            or UNKNOWN, 'stop_flag': (base / 'stop.flag').exists(),
-            'note': 'read from the state files; process locks are not probed'}
+    supervisor, child = read_dict(base / 'supervisor.json'), read_dict(base / 'monitor.json')
+    records = child.get('records')
+    return {'supervisor': scalars(supervisor, MONITOR_FIELDS) if supervisor else UNKNOWN,
+            'monitor': dict(scalars(child, MONITOR_FIELDS), record_count=len(records) if isinstance(records, dict) else UNKNOWN)
+            if child else UNKNOWN, 'stop_flag': (base / 'stop.flag').exists(),
+            'note': 'allowlisted subset of the state files; process locks are not probed'}
 
 
 def run_the_report(desk: Path, red: Redactor, out: Path):
@@ -493,12 +556,9 @@ def build(desk: Path, out: Path, setup_logs=(), assisted=(), red: Redactor | Non
     out.mkdir(parents=True, exist_ok=True)
     logs = [log_info(Path(p)) for p in setup_logs]
     copied = []
-    start = desk / '.start' / 'start-report.json'
-    if start.is_file():
-        try:
-            copied.append(write_redacted(red, out, 'start-report.json', start.read_text(encoding='utf-8-sig')))
-        except OSError:
-            pass
+    summary = start_summary(desk)
+    if summary is not None:
+        copied.append(write_redacted(red, out, 'start-report.json', json.dumps(summary, indent=1)))
     copied.append(write_redacted(red, out, 'monitor-status.json', json.dumps(monitor_status(desk), indent=1)))
     rows, note = run_the_report(desk, red, out) if desk.is_dir() else (UNKNOWN, 'no desk')
     if (out / 'run-report.csv').is_file():
@@ -508,7 +568,8 @@ def build(desk: Path, out: Path, setup_logs=(), assisted=(), red: Redactor | Non
             'timings': timings(desk, logs), 'outcome': dict(outcome(desk, rows), run_report_note=note),
             'route_observed': route,
             'observation': {'covered': list(observed), 'assistance': list(assisted)},
-            'unattended': (not assisted) if watched else UNKNOWN,
+            'unattended': ((not assisted) if watched else UNKNOWN) if route == 'native' else
+            (False if route in ('assisted', 'scripted') else UNKNOWN),
             'failures': {'setup_logs': [{k: v for k, v in i.items() if k != 'span_seconds'} for i in logs]},
             'evidence_hashes': {p.name: sha256(p) for p in copied}}
     (out / 'diagnostics.json').write_text(red.text(json.dumps(data, indent=2, ensure_ascii=False)),

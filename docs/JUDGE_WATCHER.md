@@ -16,7 +16,7 @@ Wall-clock time (local, with date and zone) when each step starts and ends:
 1. Setup (`Setup.cmd --start --desk C:\aw-desk`) to READY
 2. Sign Run
 3. `sample.py` send, then `sample.py --check` results
-4. `monitor.py --status`
+4. `monitor.py --status` (the human runs it; it creates `.monitor` in the desk if missing, so the watcher never does)
 5. `run_report.py`
 6. `desk_view.py`
 7. Stop commands
@@ -35,7 +35,9 @@ python -B setup\diagnose.py --desk C:\aw-desk --out C:\aw-diag --setup-log C:\aw
 - `--route` is `native`, `assisted` or `scripted`, as you saw it. Default is UNKNOWN.
 - `--observed` says what you covered. `--assisted` records any help given (repeat it per event).
 - Add `--watched-trigger-to-result` only if you positively watched the whole span from the trigger to the saved report, reply and close. Without it `unattended` is UNKNOWN; empty assisted notes never mean unattended.
-- diagnose.py reads the desk and never starts, stops or sends anything. It reports one threaded reply as true or false only when `run_report.py` and `sample.py --check` prove it, else UNKNOWN. Failures show a category, phase, exit code and the log's sha256, never log text. Its self-check fails if the user name or home path appears; if it fails, do not copy the folder, and say so.
+- diagnose.py reads the desk and never starts, stops, sends or writes into it. It copies no raw desk file: `start-report.json` and `monitor-status.json` are allowlisted subsets (no key path, readback or reply text), and `run-report.csv` is the run_report tool's fixed columns. It scans each captured `message.eml` locally for the purchase order id only and outputs no body text. It reports one threaded reply as true or false only when `run_report.py` and `sample.py --check` prove it, else UNKNOWN. Failures show a category, phase, exit code and the log's sha256, never log text. Its self-check fails if the user name or home path appears; if it fails, do not copy the folder, and say so.
+- Exit codes: **0** the bundle was written (it may be mostly UNKNOWN; that is an answer, not a failure); **2** bad arguments (for example `--out` inside the desk); **3** the privacy self-check removed a file, so do not copy the folder; **1** an unexpected Python error (report it, trust no bundle).
+- `unattended` is False for an assisted or scripted route, UNKNOWN for an unknown route, and for a native route true only with `--watched-trigger-to-result` and no assistance. `report_saved_utc` and the trigger-to-report time come from a recorded timestamp only; the report file time is a hint (`report_file_mtime_utc_hint`) and feeds no figure.
 
 ## Your report
 

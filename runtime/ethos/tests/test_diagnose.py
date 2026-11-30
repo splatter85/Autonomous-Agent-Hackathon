@@ -71,7 +71,9 @@ def make_desk(root: Path, reply_ok=True) -> Path:
     (desk / '.start').mkdir()
     (desk / '.start' / 'start-report.json').write_text(json.dumps({
         'started_at': 1795000000.0, 'finished_at': 1795000300.0,
-        'owner_key': HOME.replace('\\', '/') + '/.ethos-owner/key'}), encoding='utf-8')
+        'owner_key': HOME.replace('\\', '/') + '/.ethos-owner/key', 'replies': {'worker': 'private reply text'},
+        'readback': {'x': 'leaky'}, 'run_final': {'enabled': False, 'owner_hold': True, 'reason': 'private reason'},
+        'steps': ['Owner controls'], 'ready': True}), encoding='utf-8')
     return desk
 
 
@@ -157,6 +159,15 @@ class SyntheticDesk(unittest.TestCase):
             self.assertEqual(t['start_to_ready_seconds'], 300.0)
             self.assertEqual(t['trigger_utc'], '2026-11-29T10:00:00Z')
             self.assertEqual(t['trigger_to_reply_seconds'], 300.0)
+            # no recorded report time exists: the file time is only a hint and feeds no figure
+            self.assertEqual(t['report_saved_utc'], UNKNOWN)
+            self.assertEqual(t['trigger_to_report_seconds'], UNKNOWN)
+            self.assertNotEqual(t['report_file_mtime_utc_hint'], UNKNOWN)
+            self.assertNotIn(t['report_file_mtime_utc_hint'], (out / 'diagnostics.md').read_text(encoding='utf-8'))
+            start_copy = json.loads((out / 'start-report.json').read_text(encoding='utf-8'))
+            self.assertEqual(start_copy['run_final'], {'enabled': False, 'owner_hold': True})
+            for secret in ('private reply text', 'leaky', 'private reason', 'owner_key', '.ethos-owner'):
+                self.assertNotIn(secret, json.dumps(start_copy))
             self.assertEqual(t['trigger_to_task_close_seconds'], 360.0)
             self.assertEqual(t['stop']['state'], 'stopped (owner hold)')
             self.assertTrue(o['report_present'])
@@ -193,14 +204,87 @@ class SyntheticDesk(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             _, _, data = self.run_build(tmp, route='assisted', observed=['watched all steps'], assisted=[])
             self.assertEqual(data['route_observed'], 'assisted')
+            self.assertIs(data['unattended'], False)  # a non-native route is never unattended
+        with tempfile.TemporaryDirectory() as tmp:
+            _, _, data = self.run_build(tmp, route='native', observed=['x'], assisted=[])
             self.assertEqual(data['unattended'], UNKNOWN)  # empty assisted notes do not count as unattended
-            self.assertEqual(data['observation']['covered'], ['watched all steps'])
+            self.assertEqual(data['observation']['covered'], ['x'])
         with tempfile.TemporaryDirectory() as tmp:
             _, _, data = self.run_build(tmp, route='native', watched=True)
             self.assertIs(data['unattended'], True)
         with tempfile.TemporaryDirectory() as tmp:
             _, _, data = self.run_build(tmp, route='assisted', watched=True, assisted=['typed the key'])
             self.assertIs(data['unattended'], False)
+
+
+class Review(unittest.TestCase):
+    def test_recorded_report_time_feeds_the_figure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            desk = make_desk(Path(tmp))
+            path = desk / 'output' / 'receiving-ledger.json'
+            ledger = json.loads(path.read_text(encoding='utf-8'))
+            ledger['shipments']['SH-1']['submissions'][0]['report_at'] = '2026-11-29T10:03:00+00:00'
+            path.write_text(json.dumps(ledger), encoding='utf-8')
+            t = diagnose.timings(desk, [])
+            self.assertEqual((t['report_saved_utc'], t['trigger_to_report_seconds']), ('2026-11-29T10:03:00Z', 180.0))
+
+    def test_password_and_authorization_fields(self):
+        r = red()
+        out = r.text(json.dumps({'password': 'hunter2', 'Authorization': 'Bearer abc.def', 'apikey': 'k1',
+                                 'db_passphrase': 'pp', 'auth': 'a b c'}))
+        for secret in ('hunter2', 'abc.def', 'k1', '"pp"', 'a b c'):
+            self.assertNotIn(secret, out)
+        self.assertEqual(set(json.loads(out)), {'password', 'Authorization', 'apikey', 'db_passphrase', 'auth'})
+        self.assertNotIn('visible-secret', r.text('SOME_SECRET=visible-secret'))
+
+    def test_short_hex_like_user_name_not_matched_inside_digests(self):
+        r = diagnose.Redactor('C:\\Users\\cafe', ['cafe'])
+        digest = 'deadbeef' + 'cafe' + 'f00d' * 4
+        self.assertEqual(r.text('sha ' + digest), 'sha ' + digest)
+        self.assertEqual(r.leaks(digest), [])
+        self.assertEqual(r.text('login cafe ok'), 'login <user> ok')
+        self.assertEqual(r.text('C:\\Users\\cafe\\x'), '<home>\\x')
+        self.assertTrue(r.leaks('login cafe ok'))
+
+    def test_unattended_follows_the_route(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for route, watched, want in (('assisted', True, False), ('scripted', True, False), (UNKNOWN, True, UNKNOWN),
+                                         ('native', False, UNKNOWN), ('native', True, True)):
+                data, _ = diagnose.build(Path(tmp) / 'none', Path(tmp) / 'o', red=red(), route=route, watched=watched)
+                self.assertEqual(data['unattended'], want, (route, watched))
+
+    def test_non_object_json_does_not_crash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            desk = make_desk(Path(tmp))
+            for rel in ('current-objectives.json', 'inbox/000001/source.json', 'output/receiving-ledger.json',
+                        '.start/start-report.json'):
+                (desk / rel).write_text('[1, 2]', encoding='utf-8')
+            data, leaks = diagnose.build(desk, Path(tmp) / 'o', red=red())
+            self.assertEqual((leaks, data['timings']['trigger_utc']), ([], UNKNOWN))
+
+    def test_mailpit_get_bypasses_proxies(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            desk = make_desk(Path(tmp))
+            seen = []
+            real = diagnose.urllib.request.build_opener
+
+            def spy(*handlers):
+                seen.extend(handlers)
+                return real(*handlers)
+            with mock.patch.object(diagnose.urllib.request, 'build_opener', spy):
+                diagnose.mailpit_counts(desk)
+            self.assertTrue(any(isinstance(h, diagnose.urllib.request.ProxyHandler) and h.proxies == {} for h in seen))
+
+    def test_monitor_status_is_an_allowlist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            desk = Path(tmp)
+            (desk / '.monitor').mkdir()
+            (desk / '.monitor' / 'supervisor.json').write_text(json.dumps({'state': 'running', 'pid': 7, 'cmd': 'SECRET stuff'}))
+            (desk / '.monitor' / 'monitor.json').write_text(json.dumps({'state': 'running', 'records': {'a': 1}, 'x': 'y'}))
+            got = diagnose.monitor_status(desk)
+            self.assertEqual(got['supervisor'], {'state': 'running', 'pid': 7})
+            self.assertEqual(got['monitor'], {'state': 'running', 'record_count': 1})
 
 
 class Failures(unittest.TestCase):
@@ -255,6 +339,7 @@ class SelfCheck(unittest.TestCase):
                 return text
         with tempfile.TemporaryDirectory() as tmp:
             desk = make_desk(Path(tmp))
+            (desk / '.start' / 'start-report.json').write_text(json.dumps({'steps': ['at ' + HOME]}), encoding='utf-8')
             _, leaks = diagnose.build(desk, Path(tmp) / 'diag', red=Broken(HOME, [USER]))
             self.assertTrue(leaks)
             self.assertEqual(diagnose.main.__name__, 'main')
