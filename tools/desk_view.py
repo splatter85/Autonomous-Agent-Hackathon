@@ -30,6 +30,7 @@ import json
 import math
 import os
 import re
+import secrets
 import socket
 import sys
 import tempfile
@@ -598,7 +599,9 @@ class DeskView:
             return self.texts
 
 
-def make_handler(view: DeskView, viewer: Path, port_ref: list):
+def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None):
+    control_error = getattr(control, 'Error', Exception)
+
     class Handler(http.server.BaseHTTPRequestHandler):
         server_version = 'desk-view'
         timeout = 10  # seconds per connection; a stalled client cannot hold a thread
@@ -629,6 +632,11 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list):
             if path == '/favicon.ico':  # the desk icon, so the Viewer window is not shown with a globe
                 icon = Path(__file__).resolve().parent / 'desk.ico'
                 return self._send(200, icon.read_bytes(), 'image/x-icon') if icon.is_file() else self._send(404, b'not found')
+            if path == '/sandbox/state':  # the Viewer's desk controls; absent unless served with --control
+                if control is None:
+                    return self._send(404, b'not found')
+                state = dict(control.state(), token=control.token)
+                return self._send(200, json.dumps(state).encode(), 'application/json')
             if path in (ENDPOINT, SUMMARY_ENDPOINT, SETUP_PATH):
                 try:
                     body = view.current()[path]
@@ -654,7 +662,49 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list):
         def _refuse(self):
             self._send(405, b'read-only', extra=[('Allow', 'GET, HEAD')])
 
-        do_POST = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _refuse
+        def _answer(self, status: int, ok: bool, message: str):
+            return self._send(status, json.dumps({'ok': ok, 'message': message}).encode(), 'application/json')
+
+        def do_POST(self):
+            """Start, Stop and Send more work, only with --control. The page must send the token from
+            /sandbox/state in X-Desk-Control (a custom header: another site cannot send it without a CORS
+            preflight, which is refused) and, when the browser names one, this server's own Origin."""
+            path = urllib.parse.urlsplit(self.path).path
+            if control is None or path not in ('/sandbox/run', '/sandbox/work'):
+                return self._refuse()
+            host = (self.headers.get('Host') or '').lower()
+            origin = self.headers.get('Origin')
+            if host not in (f'127.0.0.1:{port_ref[0]}', f'[::1]:{port_ref[0]}') or (origin and origin.lower() != f'http://{host}'):
+                return self._send(421, b'loopback host only')
+            if not secrets.compare_digest(self.headers.get('X-Desk-Control') or '', control.token):
+                return self._send(403, b'missing or wrong control token')
+            try:
+                length = int(self.headers.get('Content-Length') or 0)
+                if not 0 < length <= 1024:
+                    raise ValueError('body')
+                body = json.loads(self.rfile.read(length))
+                if not isinstance(body, dict):
+                    raise ValueError('body')
+            except ValueError:
+                return self._send(400, b'expected a small JSON object')
+            try:
+                if path == '/sandbox/run':
+                    action = body.get('action')
+                    if action not in ('start', 'stop'):
+                        return self._send(400, b'action must be start or stop')
+                    message = control.start() if action == 'start' else control.stop()
+                else:
+                    count = body.get('count')
+                    if type(count) is not int:
+                        return self._send(400, b'count must be a whole number')
+                    message = control.send_work(count)
+            except control_error as error:
+                return self._answer(409, False, str(error))
+            except Exception as error:  # reported to the page, never hidden
+                return self._answer(500, False, f'{type(error).__name__}: {error}')
+            return self._answer(200, True, message)
+
+        do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _refuse
 
     return Handler
 
@@ -663,7 +713,7 @@ class _Server6(http.server.ThreadingHTTPServer):
     address_family = socket.AF_INET6
 
 
-def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None):
+def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None, control=None):
     host = check_bind(host)
     viewer = viewer.resolve()
     if not (viewer / 'prototype' / 'index.html').is_file():
@@ -673,7 +723,7 @@ def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | N
     view = DeskView(desk, mailpit, f'view-{int(time.time())}')
     port_ref = [port]
     cls = _Server6 if ':' in host else http.server.ThreadingHTTPServer
-    server = cls((host, port), make_handler(view, viewer, port_ref))
+    server = cls((host, port), make_handler(view, viewer, port_ref, control))
     server.daemon_threads = True
     port_ref[0] = server.server_address[1]
     return server, view
@@ -692,6 +742,8 @@ def main(argv=None) -> int:
     parser.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
     parser.add_argument('--host', default='127.0.0.1', help='127.0.0.1 (default) or ::1; nothing else')
     parser.add_argument('--port', type=int, default=8765, help='0 picks a free port')
+    parser.add_argument('--control', action='store_true',
+                        help='with --serve: the Viewer Start, Stop and Send more work buttons (tools/desk_control.py)')
     args = parser.parse_args(argv)
 
     desk = Path(args.root).resolve()
@@ -715,13 +767,17 @@ def main(argv=None) -> int:
     if args.serve:
         viewer = Path(args.viewer) if args.viewer else Path(__file__).resolve().parents[1] / 'visualizer'
         try:
-            server, _ = make_server(desk, viewer, args.host, args.port, mailpit)
+            control = None
+            if args.control:
+                import desk_control
+                control = desk_control.Control(desk)
+            server, _ = make_server(desk, viewer, args.host, args.port, mailpit, control)
         except (ValueError, OSError) as error:
             print(error, file=sys.stderr)
             return 2
         host, port = server.server_address[:2]
         shown = f'[{host}]' if ':' in host else host
-        print(f'desk view (read only) on http://{shown}:{port}/  ->  /prototype/ , {ENDPOINT} , {SUMMARY_ENDPOINT}')
+        print(f'desk view ({"with Start, Stop and Send more work" if control else "read only"}) on http://{shown}:{port}/  ->  /prototype/ , {ENDPOINT} , {SUMMARY_ENDPOINT}')
         print(CONTROLS_NOTE)
         try:
             server.serve_forever(poll_interval=0.5)
