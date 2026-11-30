@@ -1,0 +1,511 @@
+{
+  "browser": "147.0.7727.15",
+  "appSHA256": "0ee782c0101c36d7926ca931288388bc821f04d1167f6e19500697d6a5c63f64",
+  "inspectorSHA256": "51a5abb5f3e09008390ea3b6888ea37f727d54d3c81cd1badcb70a86d1c437a8",
+  "runtimeSHA256": "dfe5c0c9e4a80afb1a01bad605d1c485ceada9417bfa7addf88a2ecc97f7dff3",
+  "checks": {
+    "productionMAE": [
+      0.027479226878612716,
+      0.024163806599229287,
+      0.020015203516377648
+    ],
+    "restored": [
+      {
+        "view": "scene",
+        "solo": false
+      },
+      "0 0 1536 865",
+      0
+    ],
+    "stoppedCapture": "Rejected"
+  },
+  "rows": [
+    {
+      "event": "office.coffee",
+      "room": "study",
+      "target": 4800,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "0460de3d9c828ca676291c423cc2a33128b3253bdfdff73688ff43437c484906",
+      "mae": [
+        0.006826529383429672,
+        0.006363650048169557,
+        0.005905286608863199
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.coffee",
+      "room": "study",
+      "target": 7700,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "81d202922684ca6d90f0b84312a1aacef135499c35341fffd9a8e024ddfb61b9",
+      "mae": [
+        0.006712879335260115,
+        0.006244731454720617,
+        0.005788625963391137
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.coffee",
+      "room": "study",
+      "target": 12700,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "c7335132a41198d80a5d1313cd60607dc9eedb374165a34a10a5d3ee7585113e",
+      "mae": [
+        0.006691052504816956,
+        0.006265052986512524,
+        0.0058209898843930635
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.birthday",
+      "room": "bright",
+      "target": 7600,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "dfdd370ea61b21ae9f7122eeacbdb83ceefa942a4040184c8c817fdd7c5c83b8",
+      "mae": [
+        0.030476276493256262,
+        0.026880118015414258,
+        0.026178648843930636
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.birthday",
+      "room": "bright",
+      "target": 10800,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "352c7bb63dc8e4fafdf513667fba2542838c192771c6e8a628ac88ce4a75a0be",
+      "mae": [
+        0.04806870183044316,
+        0.031438914980732174,
+        0.04018620544315992
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.birthday",
+      "room": "bright",
+      "target": 15800,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "f7166f7804604ee0aa8d9e01a387ddd7d21731be06c3a67f6a41476626f87dbb",
+      "mae": [
+        0.06775273964354528,
+        0.03799750120423892,
+        0.05590603925818882
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.passer-walking",
+      "room": "study",
+      "target": 1500,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "5157e64426defaaaed61d5c86858227deb98fcf5fa1ea1ad579611685aecd458",
+      "mae": [
+        0.0034117593930635837,
+        0.003353805394990366,
+        0.0038264691714836223
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.passer-walking",
+      "room": "study",
+      "target": 3400,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "1b8e57849771dfa0212a4f0df46dcb16cf696e74cb97b6397fa51356005e11ac",
+      "mae": [
+        0.00265308887283237,
+        0.002616209055876686,
+        0.002755449181117534
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.passer-walking",
+      "room": "study",
+      "target": 4450,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "2559c0a20bc8d6eb8b0bf4a3354c410600b28239c45b41c6f465c71c6ec9aee5",
+      "mae": [
+        0.00265308887283237,
+        0.002616209055876686,
+        0.002755449181117534
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.passer-rolling",
+      "room": "bright",
+      "target": 1500,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "21c7970e40afccec324b99ec1ec3f415bd5402379cfe70d4776e0e54118ba1a7",
+      "mae": [
+        0.0037165823699421966,
+        0.0037090558766859345,
+        0.003614974710982659
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.passer-rolling",
+      "room": "bright",
+      "target": 3400,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "f34a8a6aee9709e4992c3a0cb3e92a987a66bf93f8e47d9af288e20428fe731e",
+      "mae": [
+        0.0034757345857418112,
+        0.003471218689788054,
+        0.003328215317919075
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "office.passer-rolling",
+      "room": "bright",
+      "target": 4450,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": null
+      },
+      "pngSHA256": "79f72bf79c57de6a7b99bb3c30cd1b60db18b1a347d7d25f2bb92e9e3ed2e279",
+      "mae": [
+        0.0034757345857418112,
+        0.003471218689788054,
+        0.003328215317919075
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "receiving.bolt-normal",
+      "room": "bright",
+      "target": 3000,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": "courier"
+      },
+      "pngSHA256": "64261be5abdc38d2789b1ac0bd7137b70918259670502bd6ef6fdc95a78b857b",
+      "mae": [
+        0.18796890052986512,
+        0.17651207249518305,
+        0.16458935452793835
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "receiving.bolt-normal",
+      "room": "bright",
+      "target": 4920,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": "courier"
+      },
+      "pngSHA256": "4dd17a03f81352428ed73b778b9544ea523729555b0e9f384dcf3fe5d7240c6f",
+      "mae": [
+        0.1874887102601156,
+        0.1762034862716763,
+        0.1643184007707129
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "receiving.bolt-normal",
+      "room": "bright",
+      "target": 5500,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": false,
+        "receivingPaper": "rollers"
+      },
+      "pngSHA256": "2d257ff92bd5a0c46fc02f773677dec969e835b4ab4df172faf44b26f611f445",
+      "mae": [
+        0.18764300337186898,
+        0.17634498434489404,
+        0.16439893424855492
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "worker.idle-pen",
+      "room": "bright",
+      "target": 1400,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": true,
+        "receivingPaper": null
+      },
+      "pngSHA256": "52022b32beb4a9b18be7400a000d2736bcbf45cfb8119c0a874c4cdcfa6a7e03",
+      "mae": [
+        0.002107418111753372,
+        0.0019990366088631986,
+        0.0019583935452793834
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "worker.idle-pen",
+      "room": "bright",
+      "target": 3200,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": true,
+        "receivingPaper": null
+      },
+      "pngSHA256": "b3b46d4f10c3304c309880136f7ffbe697a27828268fe2c9d87a067a6fb0ce82",
+      "mae": [
+        0.0018816233140655106,
+        0.0018387223025048169,
+        0.0018454961464354528
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    },
+    {
+      "event": "worker.idle-pen",
+      "room": "bright",
+      "target": 6100,
+      "freeze": true,
+      "ownership": {
+        "held": [],
+        "idlePen": true,
+        "receivingPaper": null
+      },
+      "pngSHA256": "e1c4793d178556e7ee4b1f9466597044cbb29ac1a4537854e29bd90b09249f4a",
+      "mae": [
+        0.0022714956647398843,
+        0.0021759092003853565,
+        0.002082580684007707
+      ],
+      "captureCorner": [
+        24,
+        36,
+        33
+      ],
+      "visibleCorner": [
+        24,
+        36,
+        33
+      ]
+    }
+  ],
+  "errors": []
+}

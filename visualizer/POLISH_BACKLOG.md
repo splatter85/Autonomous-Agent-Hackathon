@@ -151,3 +151,24 @@ P40 adds six physical entries into the existing source-specific Work reader: Int
 Combined qualification: 213 tests; 36 source/input/view routes plus supplemental keyboard/responsive/source/lifecycle checks; 45 controlled rendered positions; 16 physical affordance images; four native films and 52 independently inspected decoded samples. Same-machine ABBA against B/C and D1: 24 runs / 10,104 intervals, p95 16.7–16.8 ms, max 16.8 ms, none above 25 ms. Duck/camera task cost increased by 0.382 ms/interval over B/C and 0.184 over D1. These are bounded browser measurements.
 
 [Closeout](prototype/work-notes/polish-d-closeout.md) and [evidence](prototype/evidence/polish-d3/README.md) identify exact source, repaired defects, method limits and publication/native receipts. Next is owner acceptance and separately authorized actual ETHOS producer/destination qualification. No C21, main merge or new backlog item is authorized by this package closeout.
+
+## Package E / AV20 — Receiving & Delivery Expansion (engineering-qualified, 2026-11-29)
+
+Owner approved the detailed [E1–E6 plan](prototype/work-notes/polish-e-specification.md): email tube delivery, walking desk-drop couriers, common feeder and tray anchors, three machine and pipe families, twelve courier routines, and combined audiovisual/source qualification. This new native stage is implemented and consolidated-qualified at a85f798ef000934022b64dcfaba782e4e99552e2. It preserves A–D and C21. [Closeout](prototype/work-notes/polish-e-closeout.md), [actual render/motion/source/audio evidence](prototype/evidence/polish-e/qualification/README.md), and [delivery records](prototype/evidence/polish-e/delivery.md) cover 252 passing tests, 27 equipment combinations, twelve deliveries, four native films, 7,940 matched Windows frame intervals and the 79-file pinned export/refresh. AV16 and owner acceptance remain separate.
+
+## Package F - Animation Test Studio and Supporting Cast (2026-11-29)
+
+The owner assigned [Package F](../docs/campaigns/AGENT-VISUALIZER-POLISH-F/README.md), including the F3-F6 continuation and actual-music head motion. All six engineering stages are complete. The [inventory](prototype/work-notes/polish-f-event-inventory.md) retains 227 entries, 200 direct controls and 27 coupled references. The final runtime is `f388f7965dcf217788f050db7e75ed5bad653961`, published to the isolated F branch.
+
+| Stage | Outcome | State |
+| --- | --- | --- |
+| F1 | Complete registry with variants, phases and source references | Completed |
+| F2 | Isolated studio using the canonical viewer | Completed; 200 direct actions rechecked |
+| F3 | Five inspection views, solo layers, continuous timed captures and silent Repeat | Completed |
+| F4 | Original Lark, Spool and Pip with distinct forms and simpler grippers | Completed |
+| F5 | Coffee/birthday contact and visibility fixes, plus actual-bass head/optic response | Completed |
+| F6 | Independent art/motion/source review, matched Windows performance and canonical release | Completed |
+
+The consolidated gate passes 275 unit tests, 4,340 native timing intervals, twelve complete cleanup sequences, all 88 standalone payloads and twelve export/refresh boundaries. Cold exported normal/studio checks confirm disabled source defaults, isolated storage/DJ behavior and a decoded full-resolution capture. [Closeout](prototype/work-notes/polish-f-closeout.md) and [final delivery](prototype/evidence/polish-f/delivery-final.md) preserve exact scopes, remaining acceptance and native/Git records.
+
+The earlier F1/F2 handoff remains historical. The qualified E release, AV16 and owner visual/listening/fatigue gates remain separate; no main merge, live desk deployment or submission occurred.

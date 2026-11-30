@@ -1,0 +1,2374 @@
+{
+  "host": "splatter",
+  "hostOS": "10.0.26300",
+  "source": "synthetic-only",
+  "rows": [
+    {
+      "room": "bright",
+      "id": "passer-walking",
+      "samples": [
+        {
+          "label": "Approach",
+          "reached": true,
+          "time": 1500,
+          "generation": 5,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 387.5994567871094,
+                "y": 550
+              },
+              "head": {
+                "min": 365.8644549846649,
+                "max": 408.9894585609436
+              },
+              "supports": [
+                {
+                  "x": 386.5230567373276,
+                  "y": 544.9974995851517,
+                  "floor": 544.9974995851517,
+                  "hub": null
+                },
+                {
+                  "x": 392.3604572477341,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 368.969455242157,
+                  "y": 512.0499968528748
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 410.3694586753845,
+                  "y": 516.1899971961975
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "Greeting",
+          "reached": true,
+          "time": 3400,
+          "generation": 5,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 515,
+                "y": 550
+              },
+              "head": {
+                "min": 489.222514908918,
+                "max": 532.0260712480716
+              },
+              "supports": [
+                {
+                  "x": 506.02999925613403,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                },
+                {
+                  "x": 523.970000743866,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 496.3699984550476,
+                  "y": 512.0499968528748
+                },
+                {
+                  "side": "right",
+                  "mode": "wave",
+                  "x": 547.9406038898469,
+                  "y": 478.23999404907227
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "Worker reply",
+          "reached": true,
+          "time": 4450,
+          "generation": 5,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 515,
+                "y": 550
+              },
+              "head": {
+                "min": 489.222514908918,
+                "max": 532.0260712480716
+              },
+              "supports": [
+                {
+                  "x": 506.02999925613403,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                },
+                {
+                  "x": 523.970000743866,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 496.3699984550476,
+                  "y": 512.0499968528748
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 537.7700018882751,
+                  "y": 516.1899971961975
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        }
+      ]
+    },
+    {
+      "room": "bright",
+      "id": "passer-rolling",
+      "samples": [
+        {
+          "label": "Approach",
+          "reached": true,
+          "time": 1500,
+          "generation": 7,
+          "actors": [
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 387.5994567871094,
+                "y": 550
+              },
+              "head": {
+                "min": 364.13945484161377,
+                "max": 411.74945878982544
+              },
+              "supports": [
+                {
+                  "x": 372.4194555282593,
+                  "y": 542.409999370575,
+                  "floor": 550,
+                  "hub": "rotate(2925.93)"
+                },
+                {
+                  "x": 401.39945793151855,
+                  "y": 540.3399991989136,
+                  "floor": 550,
+                  "hub": "rotate(2298.95)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 362.75945472717285,
+                  "y": 521.7099976539612
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 410.3694586753845,
+                  "y": 516.1899971961975
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "Greeting",
+          "reached": true,
+          "time": 3400,
+          "generation": 7,
+          "actors": [
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 515,
+                "y": 550
+              },
+              "head": {
+                "min": 488.495424679974,
+                "max": 535.7505508783996
+              },
+              "supports": [
+                {
+                  "x": 499.8199987411499,
+                  "y": 542.409999370575,
+                  "floor": 550,
+                  "hub": "rotate(3887.66)"
+                },
+                {
+                  "x": 528.8000011444092,
+                  "y": 540.3399991989136,
+                  "floor": 550,
+                  "hub": "rotate(3054.59)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 490.1599979400635,
+                  "y": 521.7099976539612
+                },
+                {
+                  "side": "right",
+                  "mode": "wave",
+                  "x": 547.9406038898469,
+                  "y": 478.23999404907227
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "Worker reply",
+          "reached": true,
+          "time": 4450,
+          "generation": 7,
+          "actors": [
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 515,
+                "y": 550
+              },
+              "head": {
+                "min": 488.495424679974,
+                "max": 535.7505508783996
+              },
+              "supports": [
+                {
+                  "x": 499.8199987411499,
+                  "y": 542.409999370575,
+                  "floor": 550,
+                  "hub": "rotate(3887.66)"
+                },
+                {
+                  "x": 528.8000011444092,
+                  "y": 540.3399991989136,
+                  "floor": 550,
+                  "hub": "rotate(3054.59)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 490.1599979400635,
+                  "y": 521.7099976539612
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 537.7700018882751,
+                  "y": 516.1899971961975
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        }
+      ]
+    },
+    {
+      "room": "bright",
+      "id": "coffee",
+      "samples": [
+        {
+          "label": "Copier contact",
+          "reached": true,
+          "time": 4800,
+          "generation": 9,
+          "actors": [
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 430,
+                "y": 548
+              },
+              "head": {
+                "min": 417.80246066932693,
+                "max": 458.4132965231876
+              },
+              "supports": [
+                {
+                  "x": 418.2699990272522,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 441.7300009727478,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "cup",
+                  "x": 410.0289870317802,
+                  "y": 507.1774476107868
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 482.99771444153674,
+                  "y": 483.00089216897106
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 585,
+                "y": 548
+              },
+              "head": {
+                "min": 556.6506247337599,
+                "max": 604.1953808262258
+              },
+              "supports": [
+                {
+                  "x": 569.8199987411499,
+                  "y": 540.409999370575,
+                  "floor": 548,
+                  "hub": "rotate(4416.08)"
+                },
+                {
+                  "x": 598.8000011444092,
+                  "y": 538.3399991989136,
+                  "floor": 548,
+                  "hub": "rotate(3469.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 548.9979408478433,
+                  "y": 476.998792943602
+                },
+                {
+                  "side": "right",
+                  "mode": "cup",
+                  "x": 605.6804230623168,
+                  "y": 507.5322073185298
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "First sip",
+          "reached": true,
+          "time": 7700,
+          "generation": 9,
+          "actors": [
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 430,
+                "y": 548
+              },
+              "head": {
+                "min": 417.80246066932693,
+                "max": 458.4132965231876
+              },
+              "supports": [
+                {
+                  "x": 418.2699990272522,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 441.7300009727478,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "cup",
+                  "x": 419.1743821805061,
+                  "y": 475.30776248679973
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 482.99771444153674,
+                  "y": 483.00089216897106
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 585,
+                "y": 548
+              },
+              "head": {
+                "min": 556.6506247337599,
+                "max": 604.1953808262258
+              },
+              "supports": [
+                {
+                  "x": 569.8199987411499,
+                  "y": 540.409999370575,
+                  "floor": 548,
+                  "hub": "rotate(4416.08)"
+                },
+                {
+                  "x": 598.8000011444092,
+                  "y": 538.3399991989136,
+                  "floor": 548,
+                  "hub": "rotate(3469.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 548.9979408478433,
+                  "y": 476.998792943602
+                },
+                {
+                  "side": "right",
+                  "mode": "cup",
+                  "x": 605.6804230623168,
+                  "y": 507.5322073185298
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": {
+            "production": {
+              "changed": 0,
+              "total": 621
+            },
+            "isolated": {
+              "changed": 1333,
+              "total": 3618
+            },
+            "scale": 2.8183238699214637,
+            "normalizedVisible": 0
+          }
+        },
+        {
+          "label": "Second sip",
+          "reached": true,
+          "time": 12700,
+          "generation": 9,
+          "actors": [
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 430,
+                "y": 548
+              },
+              "head": {
+                "min": 417.80246066932693,
+                "max": 458.4132965231876
+              },
+              "supports": [
+                {
+                  "x": 418.2699990272522,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 441.7300009727478,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "cup",
+                  "x": 410.0289870317802,
+                  "y": 507.1774476107868
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 482.99771444153674,
+                  "y": 483.00089216897106
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 585,
+                "y": 548
+              },
+              "head": {
+                "min": 556.6506247337599,
+                "max": 604.1953808262258
+              },
+              "supports": [
+                {
+                  "x": 569.8199987411499,
+                  "y": 540.409999370575,
+                  "floor": 548,
+                  "hub": "rotate(4416.08)"
+                },
+                {
+                  "x": 598.8000011444092,
+                  "y": 538.3399991989136,
+                  "floor": 548,
+                  "hub": "rotate(3469.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 548.9979408478433,
+                  "y": 476.998792943602
+                },
+                {
+                  "side": "right",
+                  "mode": "cup",
+                  "x": 597.1287353121832,
+                  "y": 476.19682138490896
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": {
+            "production": {
+              "changed": 181,
+              "total": 621
+            },
+            "isolated": {
+              "changed": 1325,
+              "total": 3672
+            },
+            "scale": 2.8183238699214637,
+            "normalizedVisible": 1.0850368663201557
+          }
+        }
+      ]
+    },
+    {
+      "room": "bright",
+      "id": "birthday",
+      "samples": [
+        {
+          "label": "Cake arrival",
+          "reached": true,
+          "time": 7600,
+          "generation": 11,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 470,
+                "y": 548
+              },
+              "head": {
+                "min": 449.5249988734722,
+                "max": 490.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 461.54999953508377,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 478.45000046491623,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 452.44999903440475,
+                  "y": 512.2499980330467
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 473.99750028193,
+                  "y": 488.9994989358188
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 590,
+                "y": 548
+              },
+              "head": {
+                "min": 567.8999987840652,
+                "max": 612.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 575.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(4727.9)"
+                },
+                {
+                  "x": 603.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(3714.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 566.5999987125397,
+                  "y": 521.3499985337257
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 613.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            },
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 965.0579223632812,
+                "y": 548
+              },
+              "head": {
+                "min": 946.8579213619232,
+                "max": 985.2079234719276
+              },
+              "supports": [
+                {
+                  "x": 953.9494216529131,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 976.0494228688478,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 946.0584216154814,
+                  "y": 484.5014949194192
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 984.5579234361649,
+                  "y": 519.3999984264374
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "service",
+              "body": {
+                "x": 1084.5484619140625,
+                "y": 548
+              },
+              "head": {
+                "min": 1062.4484606981277,
+                "max": 1107.29846316576
+              },
+              "supports": [
+                {
+                  "x": 1070.2484611272812,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(8690.92)"
+                },
+                {
+                  "x": 1097.5484626293182,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(6828.58)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 1060.9989609159231,
+                  "y": 488.9994989358188
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 1107.9484632015228,
+                  "y": 521.3499985337257
+                }
+              ]
+            }
+          ],
+          "poles": [
+            474,
+            1061
+          ],
+          "visibility": null
+        },
+        {
+          "label": "Raising banner",
+          "reached": true,
+          "time": 10800,
+          "generation": 11,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 470,
+                "y": 548
+              },
+              "head": {
+                "min": 449.5249988734722,
+                "max": 490.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 461.54999953508377,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 478.45000046491623,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 452.44999903440475,
+                  "y": 512.2499980330467
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 473.99750028193,
+                  "y": 488.9994989358188
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 590,
+                "y": 548
+              },
+              "head": {
+                "min": 567.8999987840652,
+                "max": 612.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 575.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(4727.9)"
+                },
+                {
+                  "x": 603.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(3714.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 566.5999987125397,
+                  "y": 521.3499985337257
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 613.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            },
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 965,
+                "y": 548
+              },
+              "head": {
+                "min": 946.799998998642,
+                "max": 985.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 953.9499993920326,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 976.0500006079674,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 945.4999989271164,
+                  "y": 519.3999984264374
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 984.5000010728836,
+                  "y": 519.3999984264374
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "service",
+              "body": {
+                "x": 1080,
+                "y": 548
+              },
+              "head": {
+                "min": 1057.8999987840652,
+                "max": 1102.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 1065.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(8654.47)"
+                },
+                {
+                  "x": 1093.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(6799.94)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 1061.0004992522001,
+                  "y": 488.9994989358188
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 1103.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            }
+          ],
+          "poles": [
+            474,
+            1061
+          ],
+          "visibility": null
+        },
+        {
+          "label": "Gathering",
+          "reached": true,
+          "time": 15800,
+          "generation": 11,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 470,
+                "y": 548
+              },
+              "head": {
+                "min": 449.5249988734722,
+                "max": 490.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 461.54999953508377,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 478.45000046491623,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 452.44999903440475,
+                  "y": 512.2499980330467
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 473.99750028193,
+                  "y": 488.9994989358188
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 590,
+                "y": 548
+              },
+              "head": {
+                "min": 567.8999987840652,
+                "max": 612.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 575.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(4727.9)"
+                },
+                {
+                  "x": 603.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(3714.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 566.5999987125397,
+                  "y": 521.3499985337257
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 613.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            },
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 965,
+                "y": 548
+              },
+              "head": {
+                "min": 946.799998998642,
+                "max": 985.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 953.9499993920326,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 976.0500006079674,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 945.4999989271164,
+                  "y": 519.3999984264374
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 984.5000010728836,
+                  "y": 519.3999984264374
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "service",
+              "body": {
+                "x": 1080,
+                "y": 548
+              },
+              "head": {
+                "min": 1057.8999987840652,
+                "max": 1102.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 1065.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(8654.47)"
+                },
+                {
+                  "x": 1093.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(6799.94)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 1061.0004992522001,
+                  "y": 488.9994989358188
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 1103.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            }
+          ],
+          "poles": [
+            474,
+            1061
+          ],
+          "visibility": {
+            "production": {
+              "changed": 0,
+              "total": 2236
+            },
+            "isolated": {
+              "changed": 2724,
+              "total": 5865
+            },
+            "scale": 1.7066529994671888,
+            "normalizedVisible": 0
+          }
+        }
+      ]
+    },
+    {
+      "room": "study",
+      "id": "passer-walking",
+      "samples": [
+        {
+          "label": "Approach",
+          "reached": true,
+          "time": 1500,
+          "generation": 13,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 387.5994567871094,
+                "y": 550
+              },
+              "head": {
+                "min": 365.8644549846649,
+                "max": 408.9894585609436
+              },
+              "supports": [
+                {
+                  "x": 386.5230567373276,
+                  "y": 544.9974995851517,
+                  "floor": 544.9974995851517,
+                  "hub": null
+                },
+                {
+                  "x": 392.3604572477341,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 368.969455242157,
+                  "y": 512.0499968528748
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 410.3694586753845,
+                  "y": 516.1899971961975
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "Greeting",
+          "reached": true,
+          "time": 3400,
+          "generation": 13,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 515,
+                "y": 550
+              },
+              "head": {
+                "min": 489.222514908918,
+                "max": 532.0260712480716
+              },
+              "supports": [
+                {
+                  "x": 506.02999925613403,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                },
+                {
+                  "x": 523.970000743866,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 496.3699984550476,
+                  "y": 512.0499968528748
+                },
+                {
+                  "side": "right",
+                  "mode": "wave",
+                  "x": 547.9406038898469,
+                  "y": 478.23999404907227
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "Worker reply",
+          "reached": true,
+          "time": 4450,
+          "generation": 13,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 515,
+                "y": 550
+              },
+              "head": {
+                "min": 489.222514908918,
+                "max": 532.0260712480716
+              },
+              "supports": [
+                {
+                  "x": 506.02999925613403,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                },
+                {
+                  "x": 523.970000743866,
+                  "y": 550,
+                  "floor": 550,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 496.3699984550476,
+                  "y": 512.0499968528748
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 537.7700018882751,
+                  "y": 516.1899971961975
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        }
+      ]
+    },
+    {
+      "room": "study",
+      "id": "passer-rolling",
+      "samples": [
+        {
+          "label": "Approach",
+          "reached": true,
+          "time": 1500,
+          "generation": 15,
+          "actors": [
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 387.5994567871094,
+                "y": 550
+              },
+              "head": {
+                "min": 364.13945484161377,
+                "max": 411.74945878982544
+              },
+              "supports": [
+                {
+                  "x": 372.4194555282593,
+                  "y": 542.409999370575,
+                  "floor": 550,
+                  "hub": "rotate(2925.93)"
+                },
+                {
+                  "x": 401.39945793151855,
+                  "y": 540.3399991989136,
+                  "floor": 550,
+                  "hub": "rotate(2298.95)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 362.75945472717285,
+                  "y": 521.7099976539612
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 410.3694586753845,
+                  "y": 516.1899971961975
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "Greeting",
+          "reached": true,
+          "time": 3400,
+          "generation": 15,
+          "actors": [
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 515,
+                "y": 550
+              },
+              "head": {
+                "min": 488.495424679974,
+                "max": 535.7505508783996
+              },
+              "supports": [
+                {
+                  "x": 499.8199987411499,
+                  "y": 542.409999370575,
+                  "floor": 550,
+                  "hub": "rotate(3887.66)"
+                },
+                {
+                  "x": 528.8000011444092,
+                  "y": 540.3399991989136,
+                  "floor": 550,
+                  "hub": "rotate(3054.59)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 490.1599979400635,
+                  "y": 521.7099976539612
+                },
+                {
+                  "side": "right",
+                  "mode": "wave",
+                  "x": 547.9406038898469,
+                  "y": 478.23999404907227
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "Worker reply",
+          "reached": true,
+          "time": 4450,
+          "generation": 15,
+          "actors": [
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 515,
+                "y": 550
+              },
+              "head": {
+                "min": 488.495424679974,
+                "max": 535.7505508783996
+              },
+              "supports": [
+                {
+                  "x": 499.8199987411499,
+                  "y": 542.409999370575,
+                  "floor": 550,
+                  "hub": "rotate(3887.66)"
+                },
+                {
+                  "x": 528.8000011444092,
+                  "y": 540.3399991989136,
+                  "floor": 550,
+                  "hub": "rotate(3054.59)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 490.1599979400635,
+                  "y": 521.7099976539612
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 537.7700018882751,
+                  "y": 516.1899971961975
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        }
+      ]
+    },
+    {
+      "room": "study",
+      "id": "coffee",
+      "samples": [
+        {
+          "label": "Copier contact",
+          "reached": true,
+          "time": 4800,
+          "generation": 17,
+          "actors": [
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 430,
+                "y": 548
+              },
+              "head": {
+                "min": 417.80246066932693,
+                "max": 458.4132965231876
+              },
+              "supports": [
+                {
+                  "x": 418.2699990272522,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 441.7300009727478,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "cup",
+                  "x": 410.0289870317802,
+                  "y": 507.1774476107868
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 482.99771444153674,
+                  "y": 483.00089216897106
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 585,
+                "y": 548
+              },
+              "head": {
+                "min": 556.6506247337599,
+                "max": 604.1953808262258
+              },
+              "supports": [
+                {
+                  "x": 569.8199987411499,
+                  "y": 540.409999370575,
+                  "floor": 548,
+                  "hub": "rotate(4416.08)"
+                },
+                {
+                  "x": 598.8000011444092,
+                  "y": 538.3399991989136,
+                  "floor": 548,
+                  "hub": "rotate(3469.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 548.9979408478433,
+                  "y": 476.998792943602
+                },
+                {
+                  "side": "right",
+                  "mode": "cup",
+                  "x": 605.6804230623168,
+                  "y": 507.5322073185298
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": null
+        },
+        {
+          "label": "First sip",
+          "reached": true,
+          "time": 7700,
+          "generation": 17,
+          "actors": [
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 430,
+                "y": 548
+              },
+              "head": {
+                "min": 417.80246066932693,
+                "max": 458.4132965231876
+              },
+              "supports": [
+                {
+                  "x": 418.2699990272522,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 441.7300009727478,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "cup",
+                  "x": 419.1743821805061,
+                  "y": 475.30776248679973
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 482.99771444153674,
+                  "y": 483.00089216897106
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 585,
+                "y": 548
+              },
+              "head": {
+                "min": 556.6506247337599,
+                "max": 604.1953808262258
+              },
+              "supports": [
+                {
+                  "x": 569.8199987411499,
+                  "y": 540.409999370575,
+                  "floor": 548,
+                  "hub": "rotate(4416.08)"
+                },
+                {
+                  "x": 598.8000011444092,
+                  "y": 538.3399991989136,
+                  "floor": 548,
+                  "hub": "rotate(3469.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 548.9979408478433,
+                  "y": 476.998792943602
+                },
+                {
+                  "side": "right",
+                  "mode": "cup",
+                  "x": 605.6804230623168,
+                  "y": 507.5322073185298
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": {
+            "production": {
+              "changed": 0,
+              "total": 621
+            },
+            "isolated": {
+              "changed": 1333,
+              "total": 3618
+            },
+            "scale": 2.8183238699214637,
+            "normalizedVisible": 0
+          }
+        },
+        {
+          "label": "Second sip",
+          "reached": true,
+          "time": 12700,
+          "generation": 17,
+          "actors": [
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 430,
+                "y": 548
+              },
+              "head": {
+                "min": 417.80246066932693,
+                "max": 458.4132965231876
+              },
+              "supports": [
+                {
+                  "x": 418.2699990272522,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 441.7300009727478,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "cup",
+                  "x": 410.0289870317802,
+                  "y": 507.1774476107868
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 482.99771444153674,
+                  "y": 483.00089216897106
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 585,
+                "y": 548
+              },
+              "head": {
+                "min": 556.6506247337599,
+                "max": 604.1953808262258
+              },
+              "supports": [
+                {
+                  "x": 569.8199987411499,
+                  "y": 540.409999370575,
+                  "floor": 548,
+                  "hub": "rotate(4416.08)"
+                },
+                {
+                  "x": 598.8000011444092,
+                  "y": 538.3399991989136,
+                  "floor": 548,
+                  "hub": "rotate(3469.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 548.9979408478433,
+                  "y": 476.998792943602
+                },
+                {
+                  "side": "right",
+                  "mode": "cup",
+                  "x": 597.1287353121832,
+                  "y": 476.19682138490896
+                }
+              ]
+            }
+          ],
+          "poles": [],
+          "visibility": {
+            "production": {
+              "changed": 180,
+              "total": 621
+            },
+            "isolated": {
+              "changed": 1325,
+              "total": 3672
+            },
+            "scale": 2.8183238699214637,
+            "normalizedVisible": 1.0790421875007072
+          }
+        }
+      ]
+    },
+    {
+      "room": "study",
+      "id": "birthday",
+      "samples": [
+        {
+          "label": "Cake arrival",
+          "reached": true,
+          "time": 7600,
+          "generation": 19,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 470,
+                "y": 548
+              },
+              "head": {
+                "min": 449.5249988734722,
+                "max": 490.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 461.54999953508377,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 478.45000046491623,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 452.44999903440475,
+                  "y": 512.2499980330467
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 473.99750028193,
+                  "y": 488.9994989358188
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 590,
+                "y": 548
+              },
+              "head": {
+                "min": 567.8999987840652,
+                "max": 612.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 575.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(4727.9)"
+                },
+                {
+                  "x": 603.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(3714.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 566.5999987125397,
+                  "y": 521.3499985337257
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 613.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            },
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 965.0579223632812,
+                "y": 548
+              },
+              "head": {
+                "min": 946.8579213619232,
+                "max": 985.2079234719276
+              },
+              "supports": [
+                {
+                  "x": 953.9494216529131,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 976.0494228688478,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 946.0584216154814,
+                  "y": 484.5014949194192
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 984.5579234361649,
+                  "y": 519.3999984264374
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "service",
+              "body": {
+                "x": 1084.5484619140625,
+                "y": 548
+              },
+              "head": {
+                "min": 1062.4484606981277,
+                "max": 1107.29846316576
+              },
+              "supports": [
+                {
+                  "x": 1070.2484611272812,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(8690.92)"
+                },
+                {
+                  "x": 1097.5484626293182,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(6828.58)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 1060.9989609159231,
+                  "y": 488.9994989358188
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 1107.9484632015228,
+                  "y": 521.3499985337257
+                }
+              ]
+            }
+          ],
+          "poles": [
+            474,
+            1061
+          ],
+          "visibility": null
+        },
+        {
+          "label": "Raising banner",
+          "reached": true,
+          "time": 10800,
+          "generation": 19,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 470,
+                "y": 548
+              },
+              "head": {
+                "min": 449.5249988734722,
+                "max": 490.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 461.54999953508377,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 478.45000046491623,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 452.44999903440475,
+                  "y": 512.2499980330467
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 473.99750028193,
+                  "y": 488.9994989358188
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 590,
+                "y": 548
+              },
+              "head": {
+                "min": 567.8999987840652,
+                "max": 612.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 575.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(4727.9)"
+                },
+                {
+                  "x": 603.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(3714.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 566.5999987125397,
+                  "y": 521.3499985337257
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 613.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            },
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 965,
+                "y": 548
+              },
+              "head": {
+                "min": 946.799998998642,
+                "max": 985.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 953.9499993920326,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 976.0500006079674,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 945.4999989271164,
+                  "y": 519.3999984264374
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 984.5000010728836,
+                  "y": 519.3999984264374
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "service",
+              "body": {
+                "x": 1080,
+                "y": 548
+              },
+              "head": {
+                "min": 1057.8999987840652,
+                "max": 1102.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 1065.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(8654.47)"
+                },
+                {
+                  "x": 1093.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(6799.94)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 1061.0004992522001,
+                  "y": 488.9994989358188
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 1103.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            }
+          ],
+          "poles": [
+            474,
+            1061
+          ],
+          "visibility": null
+        },
+        {
+          "label": "Gathering",
+          "reached": true,
+          "time": 15800,
+          "generation": 19,
+          "actors": [
+            {
+              "design": "lark",
+              "build": "standard",
+              "body": {
+                "x": 470,
+                "y": 548
+              },
+              "head": {
+                "min": 449.5249988734722,
+                "max": 490.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 461.54999953508377,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 478.45000046491623,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 452.44999903440475,
+                  "y": 512.2499980330467
+                },
+                {
+                  "side": "right",
+                  "mode": "grip",
+                  "x": 473.99750028193,
+                  "y": 488.9994989358188
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "standard",
+              "body": {
+                "x": 590,
+                "y": 548
+              },
+              "head": {
+                "min": 567.8999987840652,
+                "max": 612.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 575.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(4727.9)"
+                },
+                {
+                  "x": 603.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(3714.78)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 566.5999987125397,
+                  "y": 521.3499985337257
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 613.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            },
+            {
+              "design": "pip",
+              "build": "standard",
+              "body": {
+                "x": 965,
+                "y": 548
+              },
+              "head": {
+                "min": 946.799998998642,
+                "max": 985.1500011086464
+              },
+              "supports": [
+                {
+                  "x": 953.9499993920326,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                },
+                {
+                  "x": 976.0500006079674,
+                  "y": 548,
+                  "floor": 548,
+                  "hub": null
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "relax",
+                  "x": 945.4999989271164,
+                  "y": 519.3999984264374
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 984.5000010728836,
+                  "y": 519.3999984264374
+                }
+              ]
+            },
+            {
+              "design": "spool",
+              "build": "service",
+              "body": {
+                "x": 1080,
+                "y": 548
+              },
+              "head": {
+                "min": 1057.8999987840652,
+                "max": 1102.7500012516975
+              },
+              "supports": [
+                {
+                  "x": 1065.6999992132187,
+                  "y": 540.8499996066093,
+                  "floor": 548,
+                  "hub": "rotate(8654.47)"
+                },
+                {
+                  "x": 1093.0000007152557,
+                  "y": 538.899999499321,
+                  "floor": 548,
+                  "hub": "rotate(6799.94)"
+                }
+              ],
+              "grips": [
+                {
+                  "side": "left",
+                  "mode": "grip",
+                  "x": 1061.0004992522001,
+                  "y": 488.9994989358188
+                },
+                {
+                  "side": "right",
+                  "mode": "relax",
+                  "x": 1103.4000012874603,
+                  "y": 521.3499985337257
+                }
+              ]
+            }
+          ],
+          "poles": [
+            474,
+            1061
+          ],
+          "visibility": {
+            "production": {
+              "changed": 0,
+              "total": 2236
+            },
+            "isolated": {
+              "changed": 2724,
+              "total": 5865
+            },
+            "scale": 1.7066529994671888,
+            "normalizedVisible": 0
+          }
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "walking": {
+      "frames": 470,
+      "travel": 315,
+      "grounded": 315,
+      "stable": 280,
+      "recordedStances": 280,
+      "peakSlip": 0.018104824638385253
+    },
+    "rolling": {
+      "frames": 470,
+      "travel": 315,
+      "grounded": 315,
+      "stable": 315,
+      "recordedStances": 0,
+      "peakSlip": 0
+    }
+  },
+  "errors": [],
+  "sources": {
+    "/prototype/index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a",
+    "/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "/prototype/app.js": "0ee782c0101c36d7926ca931288388bc821f04d1167f6e19500697d6a5c63f64",
+    "/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+    "/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "/prototype/pixel-head.js": "aafdaff56afac89684c1081bea25673cc11dddaea5af20871241c04aaf9fc513",
+    "/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "/prototype/sound.js": "7f1acf300c9b5c338a06c24cbede43b3a6ba81391e3611921e3c396093f6a42c",
+    "/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "/prototype/living-workshop.mjs": "f64b8d3df09342d3841abdd613b841d0405fecd9f3472c669a2aa8a48abaa98b",
+    "/prototype/automatic-dj.mjs": "a96f3e02664c23dbcb285accd60390e4dca2a6023b4b342ddce10f7dc032fef7",
+    "/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "/prototype/background-colleagues.mjs": "f2ab9916807c30966b4a2b5de0c6fbbfdf162e978b32cf8a61322e30c95d44a6",
+    "/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "/prototype/test-studio-runtime.mjs": "b31a56ca73bfe0088d224dec3541b500258c2b33942797c6d0769f116f8439f1",
+    "/prototype/test-studio-catalog.mjs": "f534d783bff65403821d5d9f6776a7602ae0cc1124cfdfe01ef1f6200bf62c72",
+    "/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+    "/prototype/test-studio-inspector.mjs": "51a5abb5f3e09008390ea3b6888ea37f727d54d3c81cd1badcb70a86d1c437a8"
+  },
+  "browser": "147.0.7727.15",
+  "passed": true
+}

@@ -1,0 +1,12 @@
+{
+  "operation": "update",
+  "item_id": "agent-visualizer-receiving-delivery",
+  "expected_revision": "27cfa0782ae1e884f769ac447bcbe14b08973b3bccd971de9d9e89bd5f2446ef",
+  "changes": {
+    "status": "active"
+  },
+  "progress": {
+    "percent": null,
+    "basis": "E1-E5 implemented and repaired at a85f798; 252 tests pass, 27 equipment/12 courier visual matrix and independent motion/audio/source reviews complete. E6 final pin-bound performance, standalone export/refresh, native closeout and target integration remain."
+  }
+}

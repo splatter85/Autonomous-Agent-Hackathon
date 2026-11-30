@@ -1,0 +1,486 @@
+{
+  "baseline": "209e63fbbed8e6f86a84b002697a8c5020e38887",
+  "candidate": "a85f798ef000934022b64dcfaba782e4e99552e2",
+  "started": "2026-11-29T18:19:37.004Z",
+  "finished": "2026-11-29T18:22:27.496Z",
+  "browser": "147.0.7727.15",
+  "osRelease": "10.0.26300",
+  "sizes": {
+    "base": {
+      "loadedFiles": 62,
+      "loadedBytes": 9636983
+    },
+    "current": {
+      "loadedFiles": 66,
+      "loadedBytes": 9718672
+    }
+  },
+  "groups": {
+    "idle": {
+      "base": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.800000000001,
+        "fps": 60.00241823348044,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 0.5827090680100756,
+          "ScriptDuration": 0.15769017632241814,
+          "LayoutDuration": 0.08558690176322417,
+          "RecalcStyleDuration": 0.014662468513853904
+        },
+        "meanBeforeHeap": 2432938,
+        "meanPostGcDelta": 112520,
+        "postGcHeapDelta": [
+          112380,
+          112660
+        ],
+        "domDelta": [
+          0,
+          0
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          -1,
+          0
+        ]
+      },
+      "current": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.7,
+        "fps": 60.002871673959206,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 0.6060831234256927,
+          "ScriptDuration": 0.15564105793450883,
+          "LayoutDuration": 0.08496221662468513,
+          "RecalcStyleDuration": 0.013892947103274558
+        },
+        "meanBeforeHeap": 2577986,
+        "meanPostGcDelta": 122818,
+        "postGcHeapDelta": [
+          122808,
+          122828
+        ],
+        "domDelta": [
+          0,
+          0
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          -1,
+          0
+        ]
+      },
+      "changeMsPerFrame": {
+        "TaskDuration": 0.0233740554156171,
+        "ScriptDuration": -0.0020491183879093045,
+        "LayoutDuration": -0.0006246851385390412,
+        "RecalcStyleDuration": -0.0007695214105793453
+      }
+    },
+    "settled-import": {
+      "base": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.9,
+        "fps": 60.00196479985491,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 0.5964244332493703,
+          "ScriptDuration": 0.15746221662468515,
+          "LayoutDuration": 0.0845831234256927,
+          "RecalcStyleDuration": 0.014540302267002519
+        },
+        "meanBeforeHeap": 2592352,
+        "meanPostGcDelta": 88978,
+        "postGcHeapDelta": [
+          79892,
+          98064
+        ],
+        "domDelta": [
+          0,
+          0
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          -1,
+          -1
+        ]
+      },
+      "current": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.7,
+        "fps": 60.002871673959206,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 0.6370692695214105,
+          "ScriptDuration": 0.1593287153652393,
+          "LayoutDuration": 0.08740302267002518,
+          "RecalcStyleDuration": 0.014231738035264483
+        },
+        "meanBeforeHeap": 2730698,
+        "meanPostGcDelta": 115088,
+        "postGcHeapDelta": [
+          115064,
+          115112
+        ],
+        "domDelta": [
+          0,
+          0
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          -1,
+          -1
+        ]
+      },
+      "changeMsPerFrame": {
+        "TaskDuration": 0.040644836272040186,
+        "ScriptDuration": 0.00186649874055414,
+        "LayoutDuration": 0.0028198992443324855,
+        "RecalcStyleDuration": -0.00030856423173803577
+      }
+    },
+    "duck": {
+      "base": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.9,
+        "fps": 60.00196479985491,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 1.1870403022670024,
+          "ScriptDuration": 0.3869168765743073,
+          "LayoutDuration": 0.12888287153652392,
+          "RecalcStyleDuration": 0.09847229219143576
+        },
+        "meanBeforeHeap": 2441022,
+        "meanPostGcDelta": 324722,
+        "postGcHeapDelta": [
+          319328,
+          330116
+        ],
+        "domDelta": [
+          9,
+          9
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          7,
+          9
+        ]
+      },
+      "current": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.8,
+        "fps": 60.00241823348045,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 1.2771410579345088,
+          "ScriptDuration": 0.38961083123425694,
+          "LayoutDuration": 0.13144458438287152,
+          "RecalcStyleDuration": 0.09790428211586905
+        },
+        "meanBeforeHeap": 2581496,
+        "meanPostGcDelta": 346674,
+        "postGcHeapDelta": [
+          353756,
+          339592
+        ],
+        "domDelta": [
+          9,
+          9
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          9,
+          7
+        ]
+      },
+      "changeMsPerFrame": {
+        "TaskDuration": 0.09010075566750642,
+        "ScriptDuration": 0.002693954659949649,
+        "LayoutDuration": 0.002561712846347597,
+        "RecalcStyleDuration": -0.0005680100755667133
+      }
+    },
+    "demo-email": {
+      "base": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.9,
+        "fps": 60.00196479985491,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 1.3745919395465993,
+          "ScriptDuration": 0.44010327455919396,
+          "LayoutDuration": 0.16032871536523932,
+          "RecalcStyleDuration": 0.10682493702770782
+        },
+        "meanBeforeHeap": 2432630,
+        "meanPostGcDelta": 499118,
+        "postGcHeapDelta": [
+          529484,
+          468752
+        ],
+        "domDelta": [
+          8,
+          8
+        ],
+        "afterGcListenerDelta": [
+          1,
+          1
+        ],
+        "afterGcNodeDelta": [
+          23,
+          21
+        ]
+      },
+      "current": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.8,
+        "fps": 60.00241823348045,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 1.3652229219143577,
+          "ScriptDuration": 0.44616498740554156,
+          "LayoutDuration": 0.15022040302267003,
+          "RecalcStyleDuration": 0.12180478589420654
+        },
+        "meanBeforeHeap": 2582228,
+        "meanPostGcDelta": 543642,
+        "postGcHeapDelta": [
+          543432,
+          543852
+        ],
+        "domDelta": [
+          8,
+          8
+        ],
+        "afterGcListenerDelta": [
+          1,
+          1
+        ],
+        "afterGcNodeDelta": [
+          22,
+          30
+        ]
+      },
+      "changeMsPerFrame": {
+        "TaskDuration": -0.009369017632241627,
+        "ScriptDuration": 0.0060617128463476,
+        "LayoutDuration": -0.010108312342569287,
+        "RecalcStyleDuration": 0.014979848866498724
+      }
+    },
+    "courier": {
+      "base": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13233,
+        "fps": 60.001511373082444,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 0.5814068010075567,
+          "ScriptDuration": 0.15800000000000003,
+          "LayoutDuration": 0.0852934508816121,
+          "RecalcStyleDuration": 0.01487153652392947
+        },
+        "meanBeforeHeap": 2435014,
+        "meanPostGcDelta": 114446,
+        "postGcHeapDelta": [
+          107828,
+          121064
+        ],
+        "domDelta": [
+          0,
+          0
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          -1,
+          0
+        ]
+      },
+      "current": {
+        "windows": 2,
+        "frames": 794,
+        "elapsedMs": 13232.7,
+        "fps": 60.002871673959206,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over25": 0,
+        "over50": 0,
+        "perFrameMs": {
+          "TaskDuration": 1.137021410579345,
+          "ScriptDuration": 0.2837997481108312,
+          "LayoutDuration": 0.12255667506297228,
+          "RecalcStyleDuration": 0.08101007556675063
+        },
+        "meanBeforeHeap": 2582098,
+        "meanPostGcDelta": 322444,
+        "postGcHeapDelta": [
+          322444,
+          322444
+        ],
+        "domDelta": [
+          157,
+          157
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          156,
+          156
+        ]
+      },
+      "changeMsPerFrame": {
+        "TaskDuration": 0.5556146095717883,
+        "ScriptDuration": 0.12579974811083117,
+        "LayoutDuration": 0.03726322418136019,
+        "RecalcStyleDuration": 0.06613853904282116
+      }
+    },
+    "12-delivery-residency": {
+      "base": {
+        "windows": 2,
+        "frames": 6360,
+        "elapsedMs": 203520,
+        "perFrameMs": {
+          "TaskDuration": 0.01790440251572327,
+          "ScriptDuration": 0.00017264150943396223,
+          "LayoutDuration": 0.0008998427672955975,
+          "RecalcStyleDuration": 0.00016132075471698114
+        },
+        "meanBeforeHeap": 2339984,
+        "meanPostGcDelta": 239436,
+        "postGcHeapDelta": [
+          239436,
+          239436
+        ],
+        "domDelta": [
+          0,
+          0
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          -1,
+          -7
+        ]
+      },
+      "current": {
+        "windows": 2,
+        "frames": 6360,
+        "elapsedMs": 203520,
+        "perFrameMs": {
+          "TaskDuration": 0.06343066037735849,
+          "ScriptDuration": 0.0007444968553459118,
+          "LayoutDuration": 0.0019322327044025156,
+          "RecalcStyleDuration": 0.0023411949685534597
+        },
+        "meanBeforeHeap": 2480684,
+        "meanPostGcDelta": 736266,
+        "postGcHeapDelta": [
+          736052,
+          736480
+        ],
+        "domDelta": [
+          0,
+          0
+        ],
+        "afterGcListenerDelta": [
+          0,
+          0
+        ],
+        "afterGcNodeDelta": [
+          0,
+          -5
+        ]
+      },
+      "changeMsPerFrame": {
+        "TaskDuration": 0.04552625786163522,
+        "ScriptDuration": 0.0005718553459119496,
+        "LayoutDuration": 0.001032389937106918,
+        "RecalcStyleDuration": 0.0021798742138364785
+      }
+    }
+  }
+}

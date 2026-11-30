@@ -1,6 +1,9 @@
-import {DJ_AUDIO, verifyBeatGrid} from './automatic-dj-core.mjs';
+import {DJ_AUDIO, isSupportedTrackDuration, verifyBeatGrid} from './automatic-dj-core.mjs';
 
 const extensions = new Set(['wav','mp3','m4a','aac','ogg','opus','flac']);
+export function isSupportedMusicFile(file) {
+  return typeof file?.name === 'string' && extensions.has(file.name.split('.').at(-1).toLowerCase());
+}
 const median = values => [...values].sort((a,b)=>a-b)[Math.floor(values.length / 2)];
 
 // Infer only the pulse, never a metrical downbeat or phrase. A variable or weak pulse uses ordinary fades.
@@ -68,20 +71,23 @@ async function durationOf(blob) {
 
 export async function prepareLocalTrack(file, context) {
   const ext = file.name.split('.').at(-1).toLowerCase();
-  if (!extensions.has(ext) || !file.size || file.size > DJ_AUDIO.maxBytes) {
+  if (!isSupportedMusicFile(file) || !file.size || file.size > DJ_AUDIO.maxBytes) {
     throw new Error('Choose a supported audio file of up to 20 MiB.');
   }
-  // Slicing the File retains audio bytes without persisting its filename or modification date.
-  const blob = file.slice(0,file.size,file.type);
-  const duration = await durationOf(blob);
-  if (!Number.isFinite(duration) || duration < 4 || duration > DJ_AUDIO.maxSeconds) {
-    throw new Error('Each selected track must run between 4 seconds and 4 minutes.');
+  const duration = await durationOf(file);
+  if (!isSupportedTrackDuration(duration)) {
+    throw new Error('Each selected track must run from 4 seconds to 6 minutes, with up to 0.25 seconds of encoder padding.');
   }
-  const bytes = await blob.arrayBuffer();
+  const bytes = await file.arrayBuffer();
+  // A sliced File can still read its original disk path after an IndexedDB
+  // commit. Snapshot the bytes before decodeAudioData detaches its input so a
+  // saved track remains playable if the owner moves or removes the source file.
+  const blob = new Blob([bytes],{type:file.type});
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const hash = btoa(String.fromCharCode(...digest)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   const buffer = await context.decodeAudioData(bytes);
-  if (buffer.numberOfChannels > DJ_AUDIO.maxChannels || Math.abs(buffer.duration-duration)>1) {
+  if (!isSupportedTrackDuration(buffer.duration) || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
+      Math.abs(buffer.duration-duration)>1) {
     throw new Error('Choose a mono or stereo track with a readable duration.');
   }
   const id = 'local-' + hash;

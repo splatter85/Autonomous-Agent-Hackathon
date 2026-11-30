@@ -1,0 +1,5181 @@
+{
+  "browser": "147.0.7727.15",
+  "scope": "Production cast and SVG, explicitly sampled scene timestamps",
+  "rows": [
+    {
+      "character": "pixel",
+      "room": "bright",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-bright-0",
+          "time": 1850,
+          "origin": {
+            "x": 924.3246540334442,
+            "y": 345.0979513715174
+          },
+          "forward": {
+            "x": 924.2931054372128,
+            "y": 344.0984490283748
+          },
+          "hit": {
+            "x": 914.0000347199227,
+            "y": 18
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "pixel",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-bright-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-bright-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-bright-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.9526400169262,
+            "y": 364.89870665698186,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 943.2603323246185,
+            "y": 354.6073720087241,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.79879386308,
+            "y": 353.3306593197038,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.0001463151656773408,
+      "worstCasing": 0.00002957804932731012,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000026315233526474913,
+      "armGrips": [
+        [
+          1850,
+          925.997,
+          398.072
+        ],
+        [
+          1937,
+          933.062,
+          413.97
+        ],
+        [
+          2250,
+          925.997,
+          398.072
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.397831833757,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "bright",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-bright-1",
+          "time": 1850,
+          "origin": {
+            "x": 932.3152569993047,
+            "y": 337.2029907622998
+          },
+          "forward": {
+            "x": 932.2860862711257,
+            "y": 336.203416227901
+          },
+          "hit": {
+            "x": 922.9999099621272,
+            "y": 18
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "pixel",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-bright-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-bright-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-bright-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 938.8961187692785,
+            "y": 357.0194570812018,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 952.6807341538938,
+            "y": 346.728122432944,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 971.2038110769707,
+            "y": 345.4514097439237,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00016611422991641393,
+      "worstCasing": 0.000030487053211223115,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000029002716587456234,
+      "armGrips": [
+        [
+          1850,
+          933.861,
+          390.181
+        ],
+        [
+          1937,
+          940.864,
+          406.098
+        ],
+        [
+          2250,
+          933.861,
+          390.181
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.389922818518887,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "bright",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-bright-2",
+          "time": 1850,
+          "origin": {
+            "x": 941.8921087894312,
+            "y": 347.69147148787084
+          },
+          "forward": {
+            "x": 941.8621184075145,
+            "y": 346.6919212374966
+          },
+          "hit": {
+            "x": 932.0000867115974,
+            "y": 18
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "pixel",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-bright-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-bright-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-bright-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 948.4892179300111,
+            "y": 367.50253420385496,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 964.0789615197547,
+            "y": 357.2111995555972,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 985.0276794684727,
+            "y": 355.9344868665769,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.00012680696340489815,
+      "worstCasing": 0.00003155171626797544,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000025676441168798192,
+      "armGrips": [
+        [
+          1850,
+          943.482,
+          400.668
+        ],
+        [
+          1937,
+          950.034,
+          416.764
+        ],
+        [
+          2250,
+          943.482,
+          400.668
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.378573544020867,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "study",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-study-0",
+          "time": 1850,
+          "origin": {
+            "x": 923.0655415787239,
+            "y": 345.1526907107368
+          },
+          "forward": {
+            "x": 923.010236556218,
+            "y": 344.154221080574
+          },
+          "hit": {
+            "x": 905.0000127381835,
+            "y": 19
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "pixel",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-study-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-study-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-study-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.1624598098181,
+            "y": 364.7902531789569,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 942.4701521175103,
+            "y": 354.49891853069914,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.0086136559719,
+            "y": 353.22220584167883,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00012478879887751552,
+      "worstCasing": 0.000027842069238984963,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000012738183500005107,
+      "armGrips": [
+        [
+          1850,
+          925.997,
+          398.072
+        ],
+        [
+          1937,
+          933.062,
+          413.97
+        ],
+        [
+          2250,
+          925.997,
+          398.072
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.397831833757,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "study",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-study-1",
+          "time": 1850,
+          "origin": {
+            "x": 931.0293864454998,
+            "y": 337.25615068854177
+          },
+          "forward": {
+            "x": 930.9759541503308,
+            "y": 336.2575791232376
+          },
+          "hit": {
+            "x": 913.9999043595183,
+            "y": 19
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "pixel",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-study-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-study-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-study-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 938.0894617407029,
+            "y": 356.9069882236125,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 951.8740771253182,
+            "y": 346.6156535753547,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 970.3971540483951,
+            "y": 345.3389408863344,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00017399473834050952,
+      "worstCasing": 0.000025529022163207615,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000026429830768393003,
+      "armGrips": [
+        [
+          1850,
+          933.861,
+          390.181
+        ],
+        [
+          1937,
+          940.864,
+          406.098
+        ],
+        [
+          2250,
+          933.861,
+          390.181
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.389922818518887,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "study",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-study-2",
+          "time": 1850,
+          "origin": {
+            "x": 940.6415396468291,
+            "y": 347.7437693112929
+          },
+          "forward": {
+            "x": 940.5879535275892,
+            "y": 346.745206016426
+          },
+          "hit": {
+            "x": 923.0000912657068,
+            "y": 19
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "pixel",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-study-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-study-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-study-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 947.7046418008287,
+            "y": 367.393518493192,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 963.2943853905722,
+            "y": 357.10218384493425,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 984.2431033392902,
+            "y": 355.82547115591393,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.00011773049848985015,
+      "worstCasing": 0.000026388178852841132,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000030230550578380644,
+      "armGrips": [
+        [
+          1850,
+          943.482,
+          400.668
+        ],
+        [
+          1937,
+          950.034,
+          416.764
+        ],
+        [
+          2250,
+          943.482,
+          400.668
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.378573544020867,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "observatory",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-observatory-0",
+          "time": 1850,
+          "origin": {
+            "x": 923.1825814541785,
+            "y": 345.14633227467493
+          },
+          "forward": {
+            "x": 923.1294838801748,
+            "y": 344.1477428217431
+          },
+          "hit": {
+            "x": 906.0000584046925,
+            "y": 22
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "pixel",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-observatory-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-observatory-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-observatory-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.2360696518429,
+            "y": 364.79953588928936,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 942.5437619595351,
+            "y": 354.5082012410316,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.0822234979967,
+            "y": 353.2314885520113,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.0001463563186323467,
+      "worstCasing": 0.00002716773689362666,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.0000026304637685825583,
+      "armGrips": [
+        [
+          1850,
+          925.997,
+          398.072
+        ],
+        [
+          1937,
+          933.062,
+          413.97
+        ],
+        [
+          2250,
+          925.997,
+          398.072
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.397831833757,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "observatory",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-observatory-1",
+          "time": 1850,
+          "origin": {
+            "x": 931.1497632651261,
+            "y": 337.2498286878706
+          },
+          "forward": {
+            "x": 931.0986016817053,
+            "y": 336.25113820850123
+          },
+          "hit": {
+            "x": 914.99993432213,
+            "y": 22
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "pixel",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-observatory-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-observatory-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-observatory-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 938.1651378097577,
+            "y": 356.91666877473295,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 951.949753194373,
+            "y": 346.6253341264752,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 970.4728301174499,
+            "y": 345.3486214374549,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.0001750716966964774,
+      "worstCasing": 0.000030253104736552205,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000004642713747671223,
+      "armGrips": [
+        [
+          1850,
+          933.861,
+          390.181
+        ],
+        [
+          1937,
+          940.864,
+          406.098
+        ],
+        [
+          2250,
+          933.861,
+          390.181
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.389922818518887,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "observatory",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-observatory-2",
+          "time": 1850,
+          "origin": {
+            "x": 940.758485398482,
+            "y": 347.73764730324547
+          },
+          "forward": {
+            "x": 940.7071058210381,
+            "y": 346.7389680428959
+          },
+          "hit": {
+            "x": 924.0000892442026,
+            "y": 22
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "pixel",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-observatory-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-observatory-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-observatory-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 947.7781525094576,
+            "y": 367.40295504557344,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 963.3678960992012,
+            "y": 357.1116203973157,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 984.3166140479192,
+            "y": 355.83490770829536,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.00011556582817888861,
+      "worstCasing": 0.000027092788929624822,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.0000282090463770146,
+      "armGrips": [
+        [
+          1850,
+          943.482,
+          400.668
+        ],
+        [
+          1937,
+          950.034,
+          416.764
+        ],
+        [
+          2250,
+          943.482,
+          400.668
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.378573544020867,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "conservatory",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-conservatory-0",
+          "time": 1850,
+          "origin": {
+            "x": 924.9160536245433,
+            "y": 345.08257852722295
+          },
+          "forward": {
+            "x": 924.8956635970635,
+            "y": 344.0827863014825
+          },
+          "hit": {
+            "x": 919.000032680081,
+            "y": 55
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "pixel",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-conservatory-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-conservatory-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-conservatory-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 931.3226075285829,
+            "y": 364.95608287715373,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 943.6302998362752,
+            "y": 354.664748228896,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 960.1687613747367,
+            "y": 353.38803553987566,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00013151678296579642,
+      "worstCasing": 0.000028808963138501464,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000028355075301078614,
+      "armGrips": [
+        [
+          1850,
+          925.997,
+          398.072
+        ],
+        [
+          1937,
+          933.062,
+          413.97
+        ],
+        [
+          2250,
+          925.997,
+          398.072
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.397831833757,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "conservatory",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-conservatory-1",
+          "time": 1850,
+          "origin": {
+            "x": 932.9346423290142,
+            "y": 337.1885267151026
+          },
+          "forward": {
+            "x": 932.9171577235386,
+            "y": 336.1886794918868
+          },
+          "hit": {
+            "x": 927.9999333606925,
+            "y": 55
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "pixel",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-conservatory-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-conservatory-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-conservatory-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 939.283417777822,
+            "y": 357.08056354656605,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 953.0680331624374,
+            "y": 346.7892288983083,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 971.5911100855143,
+            "y": 345.512516209288,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00016002831869116246,
+      "worstCasing": 0.000029626142452866642,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.0000056041512834781315,
+      "armGrips": [
+        [
+          1850,
+          933.861,
+          390.181
+        ],
+        [
+          1937,
+          940.864,
+          406.098
+        ],
+        [
+          2250,
+          933.861,
+          390.181
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.389922818518887,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "pixel",
+      "room": "conservatory",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "pixel-conservatory-2",
+          "time": 1850,
+          "origin": {
+            "x": 942.4879482590104,
+            "y": 347.6769468497474
+          },
+          "forward": {
+            "x": 942.4692008435777,
+            "y": 346.67712253495745
+          },
+          "hit": {
+            "x": 937.0000478059005,
+            "y": 55
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "pixel",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-pixel-conservatory-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-pixel-conservatory-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-pixel-conservatory-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 948.8618424564044,
+            "y": 367.5609486529511,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 964.4515860461479,
+            "y": 357.2696140046933,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 985.4003039948659,
+            "y": 355.992901315673,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.00011443304794033594,
+      "worstCasing": 0.00002823090101552148,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000013229255728219869,
+      "armGrips": [
+        [
+          1850,
+          943.482,
+          400.668
+        ],
+        [
+          1937,
+          950.034,
+          416.764
+        ],
+        [
+          2250,
+          943.482,
+          400.668
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.378573544020867,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "bright",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-bright-0",
+          "time": 1850,
+          "origin": {
+            "x": 924.3271728918635,
+            "y": 345.02640426474676
+          },
+          "forward": {
+            "x": 924.2956096787769,
+            "y": 344.0269025070796
+          },
+          "hit": {
+            "x": 914.0000233860679,
+            "y": 18
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "nexus",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-bright-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-bright-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-bright-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.9554476995978,
+            "y": 364.82706013956954,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 943.2631400072901,
+            "y": 354.5357254913118,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.8016015457516,
+            "y": 353.25901280229147,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00003234908792632491,
+      "worstCasing": 0.000031014135466791835,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00002338606793728104,
+      "armGrips": [
+        [
+          1850,
+          926,
+          398
+        ],
+        [
+          1937,
+          933,
+          414
+        ],
+        [
+          2250,
+          926,
+          398
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "bright",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-bright-1",
+          "time": 1850,
+          "origin": {
+            "x": 932.4335052766876,
+            "y": 337.0231410298357
+          },
+          "forward": {
+            "x": 932.4039483024337,
+            "y": 336.0235779326413
+          },
+          "hit": {
+            "x": 923.0000249968812,
+            "y": 18
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "nexus",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-bright-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-bright-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-bright-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 939.0220233449314,
+            "y": 356.8370611282015,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 952.8066387295468,
+            "y": 346.54572647994377,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 971.3297156526237,
+            "y": 345.26901379092345,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.000028986434518879065,
+      "worstCasing": 0.000022954031304200887,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00002499688116586185,
+      "armGrips": [
+        [
+          1850,
+          934,
+          390
+        ],
+        [
+          1937,
+          941,
+          406
+        ],
+        [
+          2250,
+          934,
+          390
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "bright",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-bright-2",
+          "time": 1850,
+          "origin": {
+            "x": 941.4784601137078,
+            "y": 348.021858112024
+          },
+          "forward": {
+            "x": 941.4497513248023,
+            "y": 347.0222702942513
+          },
+          "hit": {
+            "x": 932.0000254126315,
+            "y": 18
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "nexus",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-bright-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-bright-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-bright-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 948.0501627984537,
+            "y": 367.841361734045,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 963.6399063881972,
+            "y": 357.55002708578724,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 984.5886243369152,
+            "y": 356.2733143967669,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.00002876183905481594,
+      "worstCasing": 0.00002800514809258322,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000025412631543986208,
+      "armGrips": [
+        [
+          1850,
+          943,
+          401
+        ],
+        [
+          1937,
+          950,
+          417
+        ],
+        [
+          2250,
+          943,
+          401
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-study-0",
+          "time": 1850,
+          "origin": {
+            "x": 923.0677994155035,
+            "y": 345.08117936369524
+          },
+          "forward": {
+            "x": 923.0124753049164,
+            "y": 344.08271091512626
+          },
+          "hit": {
+            "x": 904.999976387803,
+            "y": 19
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "nexus",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-study-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-study-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-study-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.1650923186601,
+            "y": 364.71860367155205,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 942.4727846263523,
+            "y": 354.4272690232943,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.0112461648139,
+            "y": 353.150556334274,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.000029490309696841686,
+      "worstCasing": 0.00002395541540137957,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000023612196969224897,
+      "armGrips": [
+        [
+          1850,
+          926,
+          398
+        ],
+        [
+          1937,
+          933,
+          414
+        ],
+        [
+          2250,
+          926,
+          398
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-study-1",
+          "time": 1850,
+          "origin": {
+            "x": 931.1470083743014,
+            "y": 337.0768363690352
+          },
+          "forward": {
+            "x": 931.0931781809064,
+            "y": 336.07828626499486
+          },
+          "hit": {
+            "x": 914.0000093935396,
+            "y": 19
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "nexus",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-study-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-study-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-study-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 938.2149128664432,
+            "y": 356.724857289473,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 951.9995282510586,
+            "y": 346.43352264121523,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 970.5226051741355,
+            "y": 345.1568099521949,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00003068790006008608,
+      "worstCasing": 0.00003085900356708898,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000009393539585289545,
+      "armGrips": [
+        [
+          1850,
+          934,
+          390
+        ],
+        [
+          1937,
+          941,
+          406
+        ],
+        [
+          2250,
+          934,
+          390
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-study-2",
+          "time": 1850,
+          "origin": {
+            "x": 940.2289165042808,
+            "y": 348.0724903289191
+          },
+          "forward": {
+            "x": 940.1766320927613,
+            "y": 347.07385809415393
+          },
+          "hit": {
+            "x": 922.9999898732951,
+            "y": 19
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "nexus",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-study-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-study-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-study-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 947.2663981432613,
+            "y": 367.73142855510554,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 962.8561417330048,
+            "y": 357.4400939068478,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 983.8048596817229,
+            "y": 356.16338121782746,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.000031254876420972765,
+      "worstCasing": 0.000030263205649967092,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00001012670486488787,
+      "armGrips": [
+        [
+          1850,
+          943,
+          401
+        ],
+        [
+          1937,
+          950,
+          417
+        ],
+        [
+          2250,
+          943,
+          401
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "observatory",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-observatory-0",
+          "time": 1850,
+          "origin": {
+            "x": 923.1848510276683,
+            "y": 345.0748178660639
+          },
+          "forward": {
+            "x": 923.131734628958,
+            "y": 344.0762295383792
+          },
+          "hit": {
+            "x": 906.0000208396348,
+            "y": 22
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "nexus",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-observatory-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-observatory-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-observatory-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.2387089679818,
+            "y": 364.7278860274955,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 942.546401275674,
+            "y": 354.43655137923776,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.0848628141356,
+            "y": 353.15983869021744,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.000034351845716037474,
+      "worstCasing": 0.00003142647367967369,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000020839634771618876,
+      "armGrips": [
+        [
+          1850,
+          926,
+          398
+        ],
+        [
+          1937,
+          933,
+          414
+        ],
+        [
+          2250,
+          926,
+          398
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "observatory",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-observatory-1",
+          "time": 1850,
+          "origin": {
+            "x": 931.2672201932074,
+            "y": 337.0705138960329
+          },
+          "forward": {
+            "x": 931.2156584363594,
+            "y": 336.071844088123
+          },
+          "hit": {
+            "x": 914.9999924280058,
+            "y": 22
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "nexus",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-observatory-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-observatory-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-observatory-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 938.2904741776268,
+            "y": 356.73453951314235,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 952.0750895622422,
+            "y": 346.4432048648846,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 970.5981664853191,
+            "y": 345.1664921758643,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00003243544389331605,
+      "worstCasing": 0.000027598296337443187,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000007571994160571194,
+      "armGrips": [
+        [
+          1850,
+          934,
+          390
+        ],
+        [
+          1937,
+          941,
+          406
+        ],
+        [
+          2250,
+          934,
+          390
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "observatory",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-observatory-2",
+          "time": 1850,
+          "origin": {
+            "x": 940.3463251928001,
+            "y": 348.06646054431906
+          },
+          "forward": {
+            "x": 940.2962561457352,
+            "y": 347.06771478561666
+          },
+          "hit": {
+            "x": 923.9999859798221,
+            "y": 22
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "nexus",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-observatory-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-observatory-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-observatory-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 947.3401806863124,
+            "y": 367.7409614359775,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 962.9299242760559,
+            "y": 357.44962678771975,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 983.8786422247739,
+            "y": 356.17291409869944,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.000029792555018048866,
+      "worstCasing": 0.000029761433088837906,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000014020177900420094,
+      "armGrips": [
+        [
+          1850,
+          943,
+          401
+        ],
+        [
+          1937,
+          950,
+          417
+        ],
+        [
+          2250,
+          943,
+          401
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "conservatory",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-conservatory-0",
+          "time": 1850,
+          "origin": {
+            "x": 924.9186049979102,
+            "y": 345.0110219425837
+          },
+          "forward": {
+            "x": 924.8982010843276,
+            "y": 344.0112301240982
+          },
+          "hit": {
+            "x": 919.0000130267731,
+            "y": 55
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "nexus",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-conservatory-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-conservatory-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-conservatory-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 931.3254341804732,
+            "y": 364.88443483079845,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 943.6331264881654,
+            "y": 354.5931001825407,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 960.171588026627,
+            "y": 353.3163874935204,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00002960972944529083,
+      "worstCasing": 0.000025495176269596835,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000013026773103774758,
+      "armGrips": [
+        [
+          1850,
+          926,
+          398
+        ],
+        [
+          1937,
+          933,
+          414
+        ],
+        [
+          2250,
+          926,
+          398
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "conservatory",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-conservatory-1",
+          "time": 1850,
+          "origin": {
+            "x": 933.0509251166488,
+            "y": 337.0084851597992
+          },
+          "forward": {
+            "x": 933.0330175410304,
+            "y": 336.00864551328806
+          },
+          "hit": {
+            "x": 928.0000269144601,
+            "y": 55
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "nexus",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-conservatory-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-conservatory-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-conservatory-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 939.4081145080839,
+            "y": 356.89783263631097,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 953.1927298926993,
+            "y": 346.6064979880532,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 971.7158068157762,
+            "y": 345.3297852990329,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00002988550938404962,
+      "worstCasing": 0.00002812241506988621,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000026914460136140406,
+      "armGrips": [
+        [
+          1850,
+          934,
+          390
+        ],
+        [
+          1937,
+          941,
+          406
+        ],
+        [
+          2250,
+          934,
+          390
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "nexus",
+      "room": "conservatory",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "nexus-conservatory-2",
+          "time": 1850,
+          "origin": {
+            "x": 942.081033021259,
+            "y": 348.00796357274163
+          },
+          "forward": {
+            "x": 942.0636945871101,
+            "y": 347.00811389468936
+          },
+          "hit": {
+            "x": 936.9999699444566,
+            "y": 55
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "nexus",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-nexus-conservatory-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-nexus-conservatory-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-nexus-conservatory-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 948.4268997725501,
+            "y": 367.9009265288942,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 964.0166433622936,
+            "y": 357.60959188063646,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 984.9653613110116,
+            "y": 356.33287919161614,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.000030721935733205655,
+      "worstCasing": 0.000030003573561076862,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00003005554344781558,
+      "armGrips": [
+        [
+          1850,
+          943,
+          401
+        ],
+        [
+          1937,
+          950,
+          417
+        ],
+        [
+          2250,
+          943,
+          401
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "bright",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-bright-0",
+          "time": 1850,
+          "origin": {
+            "x": 928.2474754937788,
+            "y": 417.0113134961137
+          },
+          "forward": {
+            "x": 928.2117913155897,
+            "y": 416.01195037921025
+          },
+          "hit": {
+            "x": 914.0000107140465,
+            "y": 18
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "atlas",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-bright-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-bright-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-bright-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 934.9573377589809,
+            "y": 436.78447076504824,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 947.2650300666731,
+            "y": 426.4931361167905,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 963.8034916051347,
+            "y": 425.21642342777017,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00003348500094044824,
+      "worstCasing": 0.000030513163151559226,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000010714046538851107,
+      "armGrips": [
+        [
+          1850,
+          930.139,
+          469.978
+        ],
+        [
+          1937,
+          937.042,
+          485.989
+        ],
+        [
+          2250,
+          930.139,
+          469.978
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.436311862108123,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "bright",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-bright-1",
+          "time": 1850,
+          "origin": {
+            "x": 936.1018278679571,
+            "y": 409.00399405583556
+          },
+          "forward": {
+            "x": 936.0683385116361,
+            "y": 408.00455498164786
+          },
+          "hit": {
+            "x": 923.000006638344,
+            "y": 18
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "atlas",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-bright-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-bright-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-bright-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 942.7682494395051,
+            "y": 428.7918394016634,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 956.5528648241204,
+            "y": 418.50050475340566,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 975.0759417471974,
+            "y": 417.22379206438535,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.000033801160154774287,
+      "worstCasing": 0.000029885725375613355,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000006638343961640203,
+      "armGrips": [
+        [
+          1850,
+          937.877,
+          461.974
+        ],
+        [
+          1937,
+          944.823,
+          477.978
+        ],
+        [
+          2250,
+          937.877,
+          461.974
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.446137064021386,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "bright",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-bright-2",
+          "time": 1850,
+          "origin": {
+            "x": 945.1453831788967,
+            "y": 419.97640468133784
+          },
+          "forward": {
+            "x": 945.1126987859905,
+            "y": 418.9769389588339
+          },
+          "hit": {
+            "x": 932.0000051495814,
+            "y": 18
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "atlas",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-bright-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-bright-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-bright-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 951.7958653720463,
+            "y": 439.7696127739792,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 967.3856089617898,
+            "y": 429.47827812572143,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 988.3343269105078,
+            "y": 428.2015654367011,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.00003290419307324708,
+      "worstCasing": 0.00002971329985933925,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000005149581397745351,
+      "armGrips": [
+        [
+          1850,
+          946.878,
+          472.948
+        ],
+        [
+          1937,
+          953.772,
+          488.893
+        ],
+        [
+          2250,
+          946.878,
+          472.948
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.371933701394575,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "study",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-study-0",
+          "time": 1850,
+          "origin": {
+            "x": 927.1889334243533,
+            "y": 417.05972547665016
+          },
+          "forward": {
+            "x": 927.1332770852729,
+            "y": 416.0612754919638
+          },
+          "hit": {
+            "x": 904.999993171778,
+            "y": 19
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "atlas",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-study-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-study-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-study-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 934.2927601140793,
+            "y": 436.6947871358948,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 946.6004524217716,
+            "y": 426.403452487637,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 963.1389139602331,
+            "y": 425.1267397986167,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.000032880763045550156,
+      "worstCasing": 0.00002656145561010308,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00000682822201270028,
+      "armGrips": [
+        [
+          1850,
+          930.139,
+          469.978
+        ],
+        [
+          1937,
+          937.042,
+          485.989
+        ],
+        [
+          2250,
+          930.139,
+          469.978
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.436311862108123,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "study",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-study-1",
+          "time": 1850,
+          "origin": {
+            "x": 935.0241681020524,
+            "y": 409.0510776483401
+          },
+          "forward": {
+            "x": 934.9703452300436,
+            "y": 408.05252714964274
+          },
+          "hit": {
+            "x": 914.0000243491253,
+            "y": 19
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "atlas",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-study-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-study-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-study-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 942.0919285344128,
+            "y": 428.6991503902342,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 955.8765439190281,
+            "y": 418.40781574197644,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 974.399620842105,
+            "y": 417.1311030529561,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.000035375802957410054,
+      "worstCasing": 0.000028662731470550906,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000024349125283151807,
+      "armGrips": [
+        [
+          1850,
+          937.877,
+          461.974
+        ],
+        [
+          1937,
+          944.823,
+          477.978
+        ],
+        [
+          2250,
+          937.877,
+          461.974
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.446137064021386,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "study",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-study-2",
+          "time": 1850,
+          "origin": {
+            "x": 944.0936814032701,
+            "y": 420.0212427546136
+          },
+          "forward": {
+            "x": 944.0411540587506,
+            "y": 419.022623268484
+          },
+          "hit": {
+            "x": 922.9999802784837,
+            "y": 19
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "atlas",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-study-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-study-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-study-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 951.1359452104375,
+            "y": 439.6784684100885,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 966.725688800181,
+            "y": 429.38713376183074,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 987.6744067488991,
+            "y": 428.1104210728104,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.000031254876420972765,
+      "worstCasing": 0.000030508316457433487,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00001972151630980079,
+      "armGrips": [
+        [
+          1850,
+          946.878,
+          472.948
+        ],
+        [
+          1937,
+          953.772,
+          488.893
+        ],
+        [
+          2250,
+          946.878,
+          472.948
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.371933701394575,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-observatory-0",
+          "time": 1850,
+          "origin": {
+            "x": 927.2870227035673,
+            "y": 417.05432819862114
+          },
+          "forward": {
+            "x": 927.2332169757466,
+            "y": 416.0557767759825
+          },
+          "hit": {
+            "x": 906.000001148584,
+            "y": 22
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "atlas",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-observatory-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-observatory-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-observatory-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 934.3544457958155,
+            "y": 436.70252228446924,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 946.6621381035078,
+            "y": 426.4111876362115,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 963.2005996419693,
+            "y": 425.13447494719117,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00003984363802325625,
+      "worstCasing": 0.00003149581767352851,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.0000011485840332170483,
+      "armGrips": [
+        [
+          1850,
+          930.139,
+          469.978
+        ],
+        [
+          1937,
+          937.042,
+          485.989
+        ],
+        [
+          2250,
+          930.139,
+          469.978
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.436311862108123,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-observatory-1",
+          "time": 1850,
+          "origin": {
+            "x": 935.1247285687293,
+            "y": 409.0457529278777
+          },
+          "forward": {
+            "x": 935.0728030418239,
+            "y": 408.04710196800454
+          },
+          "hit": {
+            "x": 915.0000248786358,
+            "y": 22
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "atlas",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-observatory-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-observatory-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-observatory-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 942.1551448660764,
+            "y": 428.7072189639086,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 955.9397602506917,
+            "y": 418.4158843156508,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 974.4628371737687,
+            "y": 417.1391716266305,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.000032520081844145475,
+      "worstCasing": 0.000030127146063324265,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00002487863582700811,
+      "armGrips": [
+        [
+          1850,
+          937.877,
+          461.974
+        ],
+        [
+          1937,
+          944.823,
+          477.978
+        ],
+        [
+          2250,
+          937.877,
+          461.974
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.446137064021386,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-observatory-2",
+          "time": 1850,
+          "origin": {
+            "x": 944.1922725638365,
+            "y": 420.01615776761537
+          },
+          "forward": {
+            "x": 944.1416053902623,
+            "y": 419.01744217370384
+          },
+          "hit": {
+            "x": 923.9999837141507,
+            "y": 22
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "atlas",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-observatory-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-observatory-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-observatory-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 951.1979095987903,
+            "y": 439.6864666043999,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 966.7876531885338,
+            "y": 429.39513195614217,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 987.7363711372518,
+            "y": 428.11841926712185,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.00004053276031887927,
+      "worstCasing": 0.0000297905467761653,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000016285849255837093,
+      "armGrips": [
+        [
+          1850,
+          946.878,
+          472.948
+        ],
+        [
+          1937,
+          953.772,
+          488.893
+        ],
+        [
+          2250,
+          946.878,
+          472.948
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.371933701394575,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "conservatory",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-conservatory-0",
+          "time": 1850,
+          "origin": {
+            "x": 928.7166159421954,
+            "y": 416.9966545464002
+          },
+          "forward": {
+            "x": 928.6897838534804,
+            "y": 415.9970145917089
+          },
+          "hit": {
+            "x": 918.9999911677182,
+            "y": 55
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "atlas",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-conservatory-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-conservatory-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-conservatory-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 935.2510974446418,
+            "y": 436.8284611079363,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 947.5587897523341,
+            "y": 426.5371264596785,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 964.0972512907956,
+            "y": 425.2604137706582,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00003409945128174455,
+      "worstCasing": 0.000027807968286581076,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000008832281764625804,
+      "armGrips": [
+        [
+          1850,
+          930.139,
+          469.978
+        ],
+        [
+          1937,
+          937.042,
+          485.989
+        ],
+        [
+          2250,
+          930.139,
+          469.978
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.436311862108123,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "conservatory",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-conservatory-1",
+          "time": 1850,
+          "origin": {
+            "x": 936.5908842650258,
+            "y": 408.98986982510786
+          },
+          "forward": {
+            "x": 936.5666226579526,
+            "y": 407.9901641812195
+          },
+          "hit": {
+            "x": 927.9999923539026,
+            "y": 55
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "atlas",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-conservatory-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-conservatory-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-conservatory-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 943.0743502698188,
+            "y": 428.8384130604361,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 956.8589656544341,
+            "y": 418.54707841217834,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 975.382042577511,
+            "y": 417.270365723158,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00003507257410194684,
+      "worstCasing": 0.000031992247565495205,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00000764609740144806,
+      "armGrips": [
+        [
+          1850,
+          937.877,
+          461.974
+        ],
+        [
+          1937,
+          944.823,
+          477.978
+        ],
+        [
+          2250,
+          937.877,
+          461.974
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.446137064021386,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "atlas",
+      "room": "conservatory",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "atlas-conservatory-2",
+          "time": 1850,
+          "origin": {
+            "x": 945.6253889977645,
+            "y": 419.96289246316485
+          },
+          "forward": {
+            "x": 945.6017619169752,
+            "y": 418.9631716216029
+          },
+          "hit": {
+            "x": 936.9999733948896,
+            "y": 55
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "atlas",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-atlas-conservatory-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-atlas-conservatory-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-atlas-conservatory-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 952.096255662922,
+            "y": 439.8155468096686,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 967.6859992526655,
+            "y": 429.52421216141084,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 988.6347172013835,
+            "y": 428.24749947239053,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.000030116150064554978,
+      "worstCasing": 0.00002773085270821281,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000026605110406308086,
+      "armGrips": [
+        [
+          1850,
+          946.878,
+          472.948
+        ],
+        [
+          1937,
+          953.772,
+          488.893
+        ],
+        [
+          2250,
+          946.878,
+          472.948
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.371933701394575,
+      "leftKick": 12.781119321435146,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "bright",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-bright-0",
+          "time": 1850,
+          "origin": {
+            "x": 924.3271728918635,
+            "y": 345.02640426474676
+          },
+          "forward": {
+            "x": 924.2956096787769,
+            "y": 344.0269025070796
+          },
+          "hit": {
+            "x": 914.0000233860679,
+            "y": 18
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "aureus",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-bright-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-bright-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-bright-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.9554476995978,
+            "y": 364.82706013956954,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 943.2631400072901,
+            "y": 354.5357254913118,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.8016015457516,
+            "y": 353.25901280229147,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00003234908792632491,
+      "worstCasing": 0.000031014135466791835,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00002338606793728104,
+      "armGrips": [
+        [
+          1850,
+          926,
+          398
+        ],
+        [
+          1937,
+          933,
+          414
+        ],
+        [
+          2250,
+          926,
+          398
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "bright",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-bright-1",
+          "time": 1850,
+          "origin": {
+            "x": 932.4335052766876,
+            "y": 337.0231410298357
+          },
+          "forward": {
+            "x": 932.4039483024337,
+            "y": 336.0235779326413
+          },
+          "hit": {
+            "x": 923.0000249968812,
+            "y": 18
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "aureus",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-bright-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-bright-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-bright-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 939.0220233449314,
+            "y": 356.8370611282015,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 952.8066387295468,
+            "y": 346.54572647994377,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 971.3297156526237,
+            "y": 345.26901379092345,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.000028986434518879065,
+      "worstCasing": 0.000022954031304200887,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00002499688116586185,
+      "armGrips": [
+        [
+          1850,
+          934,
+          390
+        ],
+        [
+          1937,
+          941,
+          406
+        ],
+        [
+          2250,
+          934,
+          390
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "bright",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-bright-2",
+          "time": 1850,
+          "origin": {
+            "x": 941.4784601137078,
+            "y": 348.021858112024
+          },
+          "forward": {
+            "x": 941.4497513248023,
+            "y": 347.0222702942513
+          },
+          "hit": {
+            "x": 932.0000254126315,
+            "y": 18
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "aureus",
+          "room": "bright"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-bright-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-bright-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-bright-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 948.0501627984537,
+            "y": 367.841361734045,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 963.6399063881972,
+            "y": 357.55002708578724,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 984.5886243369152,
+            "y": 356.2733143967669,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.00002876183905481594,
+      "worstCasing": 0.00002800514809258322,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000025412631543986208,
+      "armGrips": [
+        [
+          1850,
+          943,
+          401
+        ],
+        [
+          1937,
+          950,
+          417
+        ],
+        [
+          2250,
+          943,
+          401
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "study",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-study-0",
+          "time": 1850,
+          "origin": {
+            "x": 923.0677994155035,
+            "y": 345.08117936369524
+          },
+          "forward": {
+            "x": 923.0124753049164,
+            "y": 344.08271091512626
+          },
+          "hit": {
+            "x": 904.999976387803,
+            "y": 19
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "aureus",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-study-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-study-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-study-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.1650923186601,
+            "y": 364.71860367155205,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 942.4727846263523,
+            "y": 354.4272690232943,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.0112461648139,
+            "y": 353.150556334274,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.000029490309696841686,
+      "worstCasing": 0.00002395541540137957,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000023612196969224897,
+      "armGrips": [
+        [
+          1850,
+          926,
+          398
+        ],
+        [
+          1937,
+          933,
+          414
+        ],
+        [
+          2250,
+          926,
+          398
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "study",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-study-1",
+          "time": 1850,
+          "origin": {
+            "x": 931.1470083743014,
+            "y": 337.0768363690352
+          },
+          "forward": {
+            "x": 931.0931781809064,
+            "y": 336.07828626499486
+          },
+          "hit": {
+            "x": 914.0000093935396,
+            "y": 19
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "aureus",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-study-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-study-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-study-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 938.2149128664432,
+            "y": 356.724857289473,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 951.9995282510586,
+            "y": 346.43352264121523,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 970.5226051741355,
+            "y": 345.1568099521949,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00003068790006008608,
+      "worstCasing": 0.00003085900356708898,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000009393539585289545,
+      "armGrips": [
+        [
+          1850,
+          934,
+          390
+        ],
+        [
+          1937,
+          941,
+          406
+        ],
+        [
+          2250,
+          934,
+          390
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "study",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-study-2",
+          "time": 1850,
+          "origin": {
+            "x": 940.2289165042808,
+            "y": 348.0724903289191
+          },
+          "forward": {
+            "x": 940.1766320927613,
+            "y": 347.07385809415393
+          },
+          "hit": {
+            "x": 922.9999898732951,
+            "y": 19
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "aureus",
+          "room": "study"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-study-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-study-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-study-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 947.2663981432613,
+            "y": 367.73142855510554,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 962.8561417330048,
+            "y": 357.4400939068478,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 983.8048596817229,
+            "y": 356.16338121782746,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.000031254876420972765,
+      "worstCasing": 0.000030263205649967092,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00001012670486488787,
+      "armGrips": [
+        [
+          1850,
+          943,
+          401
+        ],
+        [
+          1937,
+          950,
+          417
+        ],
+        [
+          2250,
+          943,
+          401
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "observatory",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-observatory-0",
+          "time": 1850,
+          "origin": {
+            "x": 923.1848510276683,
+            "y": 345.0748178660639
+          },
+          "forward": {
+            "x": 923.131734628958,
+            "y": 344.0762295383792
+          },
+          "hit": {
+            "x": 906.0000208396348,
+            "y": 22
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "aureus",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-observatory-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-observatory-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-observatory-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 930.2387089679818,
+            "y": 364.7278860274955,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 942.546401275674,
+            "y": 354.43655137923776,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 959.0848628141356,
+            "y": 353.15983869021744,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.000034351845716037474,
+      "worstCasing": 0.00003142647367967369,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000020839634771618876,
+      "armGrips": [
+        [
+          1850,
+          926,
+          398
+        ],
+        [
+          1937,
+          933,
+          414
+        ],
+        [
+          2250,
+          926,
+          398
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "observatory",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-observatory-1",
+          "time": 1850,
+          "origin": {
+            "x": 931.2672201932074,
+            "y": 337.0705138960329
+          },
+          "forward": {
+            "x": 931.2156584363594,
+            "y": 336.071844088123
+          },
+          "hit": {
+            "x": 914.9999924280058,
+            "y": 22
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "aureus",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-observatory-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-observatory-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-observatory-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 938.2904741776268,
+            "y": 356.73453951314235,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 952.0750895622422,
+            "y": 346.4432048648846,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 970.5981664853191,
+            "y": 345.1664921758643,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00003243544389331605,
+      "worstCasing": 0.000027598296337443187,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000007571994160571194,
+      "armGrips": [
+        [
+          1850,
+          934,
+          390
+        ],
+        [
+          1937,
+          941,
+          406
+        ],
+        [
+          2250,
+          934,
+          390
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "observatory",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-observatory-2",
+          "time": 1850,
+          "origin": {
+            "x": 940.3463251928001,
+            "y": 348.06646054431906
+          },
+          "forward": {
+            "x": 940.2962561457352,
+            "y": 347.06771478561666
+          },
+          "hit": {
+            "x": 923.9999859798221,
+            "y": 22
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "aureus",
+          "room": "observatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-observatory-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-observatory-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-observatory-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 947.3401806863124,
+            "y": 367.7409614359775,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 962.9299242760559,
+            "y": 357.44962678771975,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 983.8786422247739,
+            "y": 356.17291409869944,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.000029792555018048866,
+      "worstCasing": 0.000029761433088837906,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000014020177900420094,
+      "armGrips": [
+        [
+          1850,
+          943,
+          401
+        ],
+        [
+          1937,
+          950,
+          417
+        ],
+        [
+          2250,
+          943,
+          401
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "variant": 0,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-conservatory-0",
+          "time": 1850,
+          "origin": {
+            "x": 924.9186049979102,
+            "y": 345.0110219425837
+          },
+          "forward": {
+            "x": 924.8982010843276,
+            "y": 344.0112301240982
+          },
+          "hit": {
+            "x": 919.0000130267731,
+            "y": 55
+          },
+          "variant": 0,
+          "preview": true,
+          "character": "aureus",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-conservatory-0-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-conservatory-0-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-conservatory-0-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 931.3254341804732,
+            "y": 364.88443483079845,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 943.6331264881654,
+            "y": 354.5931001825407,
+            "angle": 77.07692307692308
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 960.171588026627,
+            "y": 353.3163874935204,
+            "angle": 156.46153846153848
+          }
+        }
+      ],
+      "worstGrip": 0.00002960972944529083,
+      "worstCasing": 0.000025495176269596835,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000013026773103774758,
+      "armGrips": [
+        [
+          1850,
+          926,
+          398
+        ],
+        [
+          1937,
+          933,
+          414
+        ],
+        [
+          2250,
+          926,
+          398
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "variant": 1,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-conservatory-1",
+          "time": 1850,
+          "origin": {
+            "x": 933.0509251166488,
+            "y": 337.0084851597992
+          },
+          "forward": {
+            "x": 933.0330175410304,
+            "y": 336.00864551328806
+          },
+          "hit": {
+            "x": 928.0000269144601,
+            "y": 55
+          },
+          "variant": 1,
+          "preview": true,
+          "character": "aureus",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-conservatory-1-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-conservatory-1-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-conservatory-1-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 939.4081145080839,
+            "y": 356.89783263631097,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 953.1927298926993,
+            "y": 346.6064979880532,
+            "angle": 82
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 971.7158068157762,
+            "y": 345.3297852990329,
+            "angle": 168
+          }
+        }
+      ],
+      "worstGrip": 0.00002988550938404962,
+      "worstCasing": 0.00002812241506988621,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.000026914460136140406,
+      "armGrips": [
+        [
+          1850,
+          934,
+          390
+        ],
+        [
+          1937,
+          941,
+          406
+        ],
+        [
+          2250,
+          934,
+          390
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "variant": 2,
+      "admitted": true,
+      "shots": [
+        {
+          "id": "aureus-conservatory-2",
+          "time": 1850,
+          "origin": {
+            "x": 942.081033021259,
+            "y": 348.00796357274163
+          },
+          "forward": {
+            "x": 942.0636945871101,
+            "y": 347.00811389468936
+          },
+          "hit": {
+            "x": 936.9999699444566,
+            "y": 55
+          },
+          "variant": 2,
+          "preview": true,
+          "character": "aureus",
+          "room": "conservatory"
+        }
+      ],
+      "cues": [
+        {
+          "name": "desk-pop",
+          "id": "desk-pop-aureus-conservatory-2-flash"
+        },
+        {
+          "name": "desk-pop-impact",
+          "id": "desk-pop-aureus-conservatory-2-trim"
+        }
+      ],
+      "retired": [
+        "desk-pop-aureus-conservatory-2-"
+      ],
+      "events": [
+        {
+          "t": 1850,
+          "fired": true,
+          "flash": 1,
+          "impact": false,
+          "casing": {
+            "visible": true,
+            "x": 948.4268997725501,
+            "y": 367.9009265288942,
+            "angle": 18
+          }
+        },
+        {
+          "t": 1978,
+          "fired": true,
+          "flash": 0.08571428571428574,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 964.0166433622936,
+            "y": 357.60959188063646,
+            "angle": 86.92307692307692
+          }
+        },
+        {
+          "t": 2150,
+          "fired": true,
+          "flash": 0,
+          "impact": true,
+          "casing": {
+            "visible": true,
+            "x": 984.9653613110116,
+            "y": 356.33287919161614,
+            "angle": 179.53846153846155
+          }
+        }
+      ],
+      "worstGrip": 0.000030721935733205655,
+      "worstCasing": 0.000030003573561076862,
+      "peakFlash": 1,
+      "originError": 0,
+      "hitError": 0.00003005554344781558,
+      "armGrips": [
+        [
+          1850,
+          943,
+          401
+        ],
+        [
+          1937,
+          950,
+          417
+        ],
+        [
+          2250,
+          943,
+          401
+        ]
+      ],
+      "visibleChip": true,
+      "rightKick": 17.46424919657298,
+      "leftKick": 13,
+      "recovery": 0,
+      "residual": 0
+    }
+  ],
+  "complete": true,
+  "errors": [],
+  "sources": {
+    "visualizer/prototype/index.html": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2",
+    "visualizer/prototype/styles.css": "d1d4f4d25ecaf2b14101a286d72cead5e48869ccd5efc996a44ad597deb7b1d0",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/prototype/app.js": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "visualizer/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "visualizer/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "visualizer/prototype/entertainment-director.mjs": "82e1a31b9a5e43175843063bab5f7dc1fab0f946e36761cb7c6d15d3094c55c1",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0",
+    "visualizer/prototype/pixel-head.js": "f480127fe1b6ce77d4f7aab919dc45104f92c51c842180b08f7d25a0e81f27a7",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/sound.js": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "7f3f96597fb947e16f9e835549ede6ff22522a46051ea2e8a86ee09cdf51307c",
+    "visualizer/prototype/country-wardrobe.mjs": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e",
+    "visualizer/prototype/worker-attachments.mjs": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+    "visualizer/prototype/automatic-dj.mjs": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6",
+    "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+    "visualizer/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "visualizer/prototype/music-tags.mjs": "9a7aca22c16f3476eb893f862393c0188a4d4550ac385eb78e0cf50063687f39",
+    "visualizer/prototype/office-story-audio.mjs": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e",
+    "visualizer/prototype/automatic-dj-core.mjs": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72",
+    "visualizer/prototype/c18-dj-library.mjs": "de3863427aa2df36e54566c4c715304d693f957c81596b71ce817571c8fcb4bf",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/background-colleagues.mjs": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6",
+    "visualizer/prototype/office-stories.mjs": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9",
+    "visualizer/prototype/desk-pop-shot.mjs": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb",
+    "visualizer/prototype/office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/desk-pop-board.mjs": "352c1eed2f740e35c8091d1acbfbd652ae29da0edca99bbb59e38e987a982c44",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/cast-rig.js": "bb7fe9cbb44b9577f4fd4660356d7030834aefd033fe8182c852bc763162a3b3",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "scope": "Initial mounted G1 author review. Coffee hand handoff was a subsequent independent fix; this receipt covers party-hat attachment and contextual room staging.",
+  "sourceBasenameSHA256": {
+    "app.js": "28ce19ab83be1c588721acd0c9be82963599459ce54b59902244b58eeaa79f4a",
+    "living-workshop.mjs": "04b14a00f706f41a685a22ab44f27a33288f5789d12e129cd29272d992166f67",
+    "hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+    "background-colleagues.mjs": "f80d49bb43c427ff11dfeff766b7881b939f78abdb597ef3171091395efa7414"
+  },
+  "roomResults": {
+    "brightHat": {
+      "supportedHandFrames": 148,
+      "wornFrames": 108,
+      "handleError": 0.0002,
+      "brimError": 0.0001,
+      "wornCrownError": 0,
+      "largest32msHatDisplacement": 31.0155,
+      "handoffs": [
+        [
+          2560,
+          "right",
+          "head",
+          0.0
+        ],
+        [
+          6016,
+          "head",
+          "right",
+          0.0
+        ]
+      ],
+      "post": false
+    },
+    "studyHat": {
+      "supportedHandFrames": 148,
+      "wornFrames": 108,
+      "handleError": 0.0002,
+      "brimError": 0.0001,
+      "wornCrownError": 0,
+      "largest32msHatDisplacement": 31.0155,
+      "handoffs": [
+        [
+          2560,
+          "right",
+          "head",
+          0.0
+        ],
+        [
+          6016,
+          "head",
+          "right",
+          0.0
+        ]
+      ],
+      "post": false
+    }
+  },
+  "browserErrors": [],
+  "chrome": "158.0.8127.37",
+  "camera": "1536 x 865, bright and study, public studio; monotonic 16ms render increments, observed every 32ms. Visual panel crops are rescaled for comparison."
+}

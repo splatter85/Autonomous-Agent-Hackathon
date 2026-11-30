@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAwareness,atlasTravel,eyeFrameAt,createViewBlend} from './awareness.js';
+import {createAwareness,atlasOpticPose,atlasTravel,eyeFrameAt,createViewBlend} from './awareness.js';
 
 const robots=['pixel','nexus','atlas','aureus'];
 const frame={x:800,y:330,xx:1,xy:0,yx:0,yy:1};
@@ -59,6 +59,24 @@ test('Atlas blue lens tracks in side and down views without traversing the stati
     }
     assert.ok(atlasTravel(weights,1,0).x-atlasTravel(weights,-1,0).x>=21);
     assert.ok(atlasTravel(weights,0,1).y-atlasTravel(weights,0,-1).y>=9);
+  }
+});
+
+test('Atlas expressions use distinct optic poses, keep the gaze readable, and give blink the lid',()=>{
+  const expressions=['neutral','focused','curious','happy','concerned','sleepy','surprised','delighted','determined','wake'];
+  const front=expressions.map(expression=>atlasOpticPose({expression}));
+  assert.equal(new Set(front.map(pose=>JSON.stringify(pose))).size,expressions.length);
+  assert.equal(atlasOpticPose({expression:'sleepy'}).lid,'drowsy');
+  assert.equal(atlasOpticPose({expression:'sleepy',blink:true}).lid,'closed');
+  assert.deepEqual(atlasOpticPose({expression:'unknown'}),front[0]);
+  for(const expression of expressions)for(const view of ['front','left','right','working','thinking']){
+    const weights={[view]:1};
+    assert.ok(atlasOpticPose({weights,expression,gazeX:1}).x-atlasOpticPose({weights,expression,gazeX:-1}).x>=16);
+    for(const gazeX of [-1,0,1])for(const gazeY of [-1,0,1])for(const headBob of [0,1]){
+      const {x,y,scale}=atlasOpticPose({weights,gazeX,gazeY,expression,headBob});
+      assert.ok(Math.abs(x)+28*scale<=69.5);
+      assert.ok(Math.abs(y)+28*scale<=39.5+1e-9);
+    }
   }
 });
 

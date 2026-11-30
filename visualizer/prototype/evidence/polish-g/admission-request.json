@@ -1,0 +1,63 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-g-admission-20261129",
+  "operations": [
+    {
+      "kind": "add",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "a1b21e1e256412ddada6b1481b0fa3422a20754830a039830d3fa971cf9ec426",
+        "index": 37,
+        "items": [
+          {
+            "id": "agent-visualizer-polish-g",
+            "type": "campaign",
+            "title": "Agent Visualizer Package G - defects, architecture and musical office stories",
+            "status": "active",
+            "summary": "Owner-authorized follow-up on November 29, 2026: fix confirmed defects, strengthen animation and actual-music ownership, add country hats for all cast and a finite cigarette/lighter/Bell interruption story. Preserve qualified E/F, live desks, isolated branch and separate AV16/owner gates."
+          },
+          {
+            "id": "agent-visualizer-polish-g-g1",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-g",
+            "title": "G1 - Confirmed defect closure",
+            "status": "active",
+            "summary": "Repair studio cancellation/preparation races and redundant capture image requests; Pixel party-hat placement, Nexus eye occlusion, copier entrance/exit and actual-playing music cue gating. Qualify actual native UI/render/motion before broader changes."
+          },
+          {
+            "id": "agent-visualizer-polish-g-g2",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-g",
+            "title": "G2 - Animation and music ownership foundations",
+            "status": "planned",
+            "summary": "Unify post-composition head/shell/mouth and both-grip attachments, exclusive headwear, cancellable multi-prop story ownership, audible-deck metadata and bounded audio deduplication without new perpetual loops or invented source facts."
+          },
+          {
+            "id": "agent-visualizer-polish-g-g3",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-g",
+            "title": "G3 - Country cowboy wardrobe",
+            "status": "planned",
+            "summary": "Create original cowboy hats for four Workers and Lark/Spool/Pip; explicit local Country tags drive physical don/remove choreography from the actually audible deck, with safe hand availability and continuous head attachment."
+          },
+          {
+            "id": "agent-visualizer-polish-g-g4",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-g",
+            "title": "G4 - Cigarette, lighter and Bell office gag",
+            "status": "planned",
+            "summary": "Create a rare finite main-Worker sequence: retrieve/light/drag, fictional boss Bell enters and reprimands, visible extinguish/stow. All four casts, honest contacts, original local cues, immediate work/source/lifecycle cleanup."
+          },
+          {
+            "id": "agent-visualizer-polish-g-g5",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-g",
+            "title": "G5 - Independent qualification and isolated delivery",
+            "status": "planned",
+            "summary": "Rotate all three Astra Ultra helpers into non-author actual-render/motion review; qualify regression, lifecycle, local metadata, performance and standalone export; publish isolated target and native closeout while preserving E/F and open AV16/owner acceptance."
+          }
+        ]
+      }
+    }
+  ]
+}

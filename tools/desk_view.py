@@ -30,6 +30,7 @@ import json
 import math
 import os
 import re
+import secrets
 import socket
 import sys
 import tempfile
@@ -46,6 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shown_path import shown_path  # noqa: E402
 from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
 from objectives import timer_state as run_timer_state  # noqa: E402  (stdlib-only; read only)
+from viewer_current import CurrentViewer, music_overlay  # noqa: E402
 
 PROFILE = 'agent-visualizer.observation-publication.v1'
 SUMMARY_PROFILE = 'hermes-desk-view.summary.v1'
@@ -598,7 +600,9 @@ class DeskView:
             return self.texts
 
 
-def make_handler(view: DeskView, viewer: Path, port_ref: list):
+def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, latest=None):
+    control_error = getattr(control, 'Error', Exception)
+
     class Handler(http.server.BaseHTTPRequestHandler):
         server_version = 'desk-view'
         timeout = 10  # seconds per connection; a stalled client cannot hold a thread
@@ -626,12 +630,29 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list):
             path = urllib.parse.urlsplit(self.path).path
             if path == '/':
                 return self._send(302, extra=[('Location', '/prototype/')])
+            if path == '/favicon.ico':  # the desk icon, so the Viewer window is not shown with a globe
+                icon = Path(__file__).resolve().parent / 'desk.ico'
+                return self._send(200, icon.read_bytes(), 'image/x-icon') if icon.is_file() else self._send(404, b'not found')
+            if path == '/sandbox/state':  # the Viewer's desk controls; absent unless served with --control
+                if control is None:
+                    return self._send(404, b'not found')
+                state = dict(control.state(), token=control.token)
+                return self._send(200, json.dumps(state).encode(), 'application/json')
             if path in (ENDPOINT, SUMMARY_ENDPOINT, SETUP_PATH):
                 try:
                     body = view.current()[path]
                 except Exception:  # an unreadable desk is never served as invented state
                     return self._send(503, b'desk view unavailable')
                 return self._send(200, body, 'application/json')
+            if latest is not None:
+                try:
+                    body, kind, headers = latest.response(path, source_config=lambda: view.current()[SETUP_PATH],
+                                                          shared_music=music_overlay)
+                except FileNotFoundError:
+                    return self._send(404, b'not found')
+                except (OSError, ValueError):
+                    return self._send(503, b'viewer release unavailable')
+                return self._send(200, body, kind, headers)
             relative = urllib.parse.unquote(path).lstrip('/')
             if path.endswith('/'):
                 relative += 'index.html'
@@ -651,7 +672,49 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list):
         def _refuse(self):
             self._send(405, b'read-only', extra=[('Allow', 'GET, HEAD')])
 
-        do_POST = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _refuse
+        def _answer(self, status: int, ok: bool, message: str):
+            return self._send(status, json.dumps({'ok': ok, 'message': message}).encode(), 'application/json')
+
+        def do_POST(self):
+            """Start, Stop and Send more work, only with --control. The page must send the token from
+            /sandbox/state in X-Desk-Control (a custom header: another site cannot send it without a CORS
+            preflight, which is refused) and, when the browser names one, this server's own Origin."""
+            path = urllib.parse.urlsplit(self.path).path
+            if control is None or path not in ('/sandbox/run', '/sandbox/work'):
+                return self._refuse()
+            host = (self.headers.get('Host') or '').lower()
+            origin = self.headers.get('Origin')
+            if host not in (f'127.0.0.1:{port_ref[0]}', f'[::1]:{port_ref[0]}') or (origin and origin.lower() != f'http://{host}'):
+                return self._send(421, b'loopback host only')
+            if not secrets.compare_digest(self.headers.get('X-Desk-Control') or '', control.token):
+                return self._send(403, b'missing or wrong control token')
+            try:
+                length = int(self.headers.get('Content-Length') or 0)
+                if not 0 < length <= 1024:
+                    raise ValueError('body')
+                body = json.loads(self.rfile.read(length))
+                if not isinstance(body, dict):
+                    raise ValueError('body')
+            except ValueError:
+                return self._send(400, b'expected a small JSON object')
+            try:
+                if path == '/sandbox/run':
+                    action = body.get('action')
+                    if action not in ('start', 'stop'):
+                        return self._send(400, b'action must be start or stop')
+                    message = control.start() if action == 'start' else control.stop()
+                else:
+                    count = body.get('count')
+                    if type(count) is not int:
+                        return self._send(400, b'count must be a whole number')
+                    message = control.send_work(count)
+            except control_error as error:
+                return self._answer(409, False, str(error))
+            except Exception as error:  # reported to the page, never hidden
+                return self._answer(500, False, f'{type(error).__name__}: {error}')
+            return self._answer(200, True, message)
+
+        do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _refuse
 
     return Handler
 
@@ -660,17 +723,17 @@ class _Server6(http.server.ThreadingHTTPServer):
     address_family = socket.AF_INET6
 
 
-def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None):
+def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | None, control=None, *, latest=None):
     host = check_bind(host)
     viewer = viewer.resolve()
-    if not (viewer / 'prototype' / 'index.html').is_file():
+    if latest is None and not (viewer / 'prototype' / 'index.html').is_file():
         raise ValueError(f'viewer folder has no prototype/index.html: {viewer}')
     if inside(viewer, desk) or inside(desk, viewer):
         raise ValueError('refusing to serve a viewer folder that contains, or lies inside, the desk')
     view = DeskView(desk, mailpit, f'view-{int(time.time())}')
     port_ref = [port]
     cls = _Server6 if ':' in host else http.server.ThreadingHTTPServer
-    server = cls((host, port), make_handler(view, viewer, port_ref))
+    server = cls((host, port), make_handler(view, viewer, port_ref, control, latest=latest))
     server.daemon_threads = True
     port_ref[0] = server.server_address[1]
     return server, view
@@ -686,9 +749,13 @@ def main(argv=None) -> int:
     parser.add_argument('--summary-out', help='write the fixed-vocabulary desk summary here (outside the desk)')
     parser.add_argument('--run', default=DEFAULT_RUN, help='scope run ID for --out (default desk-view)')
     parser.add_argument('--serve', action='store_true', help='serve the viewer plus live JSON on loopback')
-    parser.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    viewers = parser.add_mutually_exclusive_group()
+    viewers.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
+    viewers.add_argument('--viewer-current', type=Path, help='shared release root and current.json for normal viewing')
     parser.add_argument('--host', default='127.0.0.1', help='127.0.0.1 (default) or ::1; nothing else')
     parser.add_argument('--port', type=int, default=8765, help='0 picks a free port')
+    parser.add_argument('--control', action='store_true',
+                        help='with --serve: the Viewer Start, Stop and Send more work buttons (tools/desk_control.py)')
     args = parser.parse_args(argv)
 
     desk = Path(args.root).resolve()
@@ -710,15 +777,21 @@ def main(argv=None) -> int:
         return 2
 
     if args.serve:
-        viewer = Path(args.viewer) if args.viewer else Path(__file__).resolve().parents[1] / 'visualizer'
         try:
-            server, _ = make_server(desk, viewer, args.host, args.port, mailpit)
+            latest = CurrentViewer(args.viewer_current) if args.viewer_current else None
+            viewer = (latest.root if latest is not None else Path(args.viewer) if args.viewer else
+                      Path(__file__).resolve().parents[1] / 'visualizer')
+            control = None
+            if args.control:
+                import desk_control
+                control = desk_control.Control(desk)
+            server, _ = make_server(desk, viewer, args.host, args.port, mailpit, control, latest=latest)
         except (ValueError, OSError) as error:
             print(error, file=sys.stderr)
             return 2
         host, port = server.server_address[:2]
         shown = f'[{host}]' if ':' in host else host
-        print(f'desk view (read only) on http://{shown}:{port}/  ->  /prototype/ , {ENDPOINT} , {SUMMARY_ENDPOINT}')
+        print(f'desk view ({"with Start, Stop and Send more work" if control else "read only"}) on http://{shown}:{port}/  ->  /prototype/ , {ENDPOINT} , {SUMMARY_ENDPOINT}')
         print(CONTROLS_NOTE)
         try:
             server.serve_forever(poll_interval=0.5)

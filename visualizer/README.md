@@ -105,3 +105,7 @@ The historical APL sources document the earlier contest setup, GUI concept and r
 ## Sensory polish continuation (after C9)
 
 Owner-approved sequence: AV11 sound; AV12 awareness; AV13 personality and working glances; AV14 physical/cinematic polish; AV15 full-cast audiovisual qualification; AV16 actual ETHOS connection (former AV11, stable ID unchanged); AV17 repair and owner acceptance (former AV12). Earlier entries retain their historical labels. Read [research and acceptance](prototype/work-notes/SENSORY_POLISH_RESEARCH_20261127.md) and [handoff](prototype/work-notes/SENSORY_POLISH_HANDOFF_20261127.md) before implementing. No implementation or media acquisition occurred in this planning checkpoint.
+
+## Package E receiving expansion
+
+The canonical viewer now includes evidence-routed email and walking courier deliveries, a visible paper feeder, four original courier robots with twelve routines, and independent machine/incoming/outgoing pipe styles. Frozen engineering-qualified runtime: a85f798ef000934022b64dcfaba782e4e99552e2. [Closeout](prototype/work-notes/polish-e-closeout.md) · [Rendered qualification and performance](prototype/evidence/polish-e/qualification/README.md) · [Native and Git delivery](prototype/evidence/polish-e/delivery.md). AV16 producer semantics and owner visual/listening acceptance remain separate.

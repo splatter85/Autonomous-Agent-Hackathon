@@ -1,0 +1,71 @@
+{
+    "operation_id":  "package-f-admission-20261129",
+    "operations":  [
+                       {
+                           "kind":  "add",
+                           "request":  {
+                                           "owner_path":  "docs/WORK_ITEMS.md",
+                                           "expected_sha256":  "a21e2e72cd3e61233d2e4f26fb3ff97f3fad31fb6d1e0c352553839b5578cea4",
+                                           "index":  30,
+                                           "items":  [
+                                                         {
+                                                             "id":  "agent-visualizer-polish-f",
+                                                             "type":  "campaign",
+                                                             "title":  "Package F â€” Animation Test Studio and Supporting Cast",
+                                                             "status":  "active",
+                                                             "summary":  "Owner approved 2026-11-29. Related to agent-visualizer; F1/F2 implementation now, F3â€“F6 for a new instance with handoff. Windows Splatter only; one canonical viewer, synthetic test state, no live desk changes, qualified Aâ€“E/C21 baseline preserved."
+                                                         },
+                                                         {
+                                                             "id":  "agent-visualizer-polish-f-f1",
+                                                             "type":  "stage",
+                                                             "parent_id":  "agent-visualizer-polish-f",
+                                                             "title":  "F1 â€” Event inventory and registry",
+                                                             "status":  "active",
+                                                             "summary":  "Inventory every existing worker, receiving, office, environment, audio and camera event; source-bound canonical registry with variants, prerequisites and phase metadata."
+                                                         },
+                                                         {
+                                                             "id":  "agent-visualizer-polish-f-f2",
+                                                             "type":  "stage",
+                                                             "parent_id":  "agent-visualizer-polish-f",
+                                                             "title":  "F2 â€” Modular Animation Test Studio",
+                                                             "status":  "active",
+                                                             "summary":  "Build an isolated synthetic test page with module buttons using the canonical renderer, observed transport state, context selection and safe cleanup; verify focused browser/runtime regressions."
+                                                         },
+                                                         {
+                                                             "id":  "agent-visualizer-polish-f-f3",
+                                                             "type":  "stage",
+                                                             "parent_id":  "agent-visualizer-polish-f",
+                                                             "title":  "F3 â€” Inspection and capture tools",
+                                                             "status":  "planned",
+                                                             "summary":  "Add qualified close-up/solo inspection, deterministic phase capture and batch visual review tools; exact timing and stateful replay only where supported."
+                                                         },
+                                                         {
+                                                             "id":  "agent-visualizer-polish-f-f4",
+                                                             "type":  "stage",
+                                                             "parent_id":  "agent-visualizer-polish-f",
+                                                             "title":  "F4 â€” Original background colleagues",
+                                                             "status":  "planned",
+                                                             "summary":  "Design and implement a few distinct original supporting robots with above-average materials, silhouettes, gait and contact; simpler hands than the main Worker; preserve established office choreography."
+                                                         },
+                                                         {
+                                                             "id":  "agent-visualizer-polish-f-f5",
+                                                             "type":  "stage",
+                                                             "parent_id":  "agent-visualizer-polish-f",
+                                                             "title":  "F5 â€” Supporting scene visual polish",
+                                                             "status":  "planned",
+                                                             "summary":  "Refine confirmed background prop, vehicle, lighting and occlusion shortcomings after F4 review; retain common geometry and avoid unrelated optional expansion."
+                                                         },
+                                                         {
+                                                             "id":  "agent-visualizer-polish-f-f6",
+                                                             "type":  "stage",
+                                                             "parent_id":  "agent-visualizer-polish-f",
+                                                             "title":  "F6 â€” Consolidated qualification and release",
+                                                             "status":  "planned",
+                                                             "summary":  "Independently review actual rendered stills/motion, all new colleagues and interactions; qualify regression, Windows performance and canonical export/refresh; preserve AV16 and owner listening acceptance."
+                                                         }
+                                                     ]
+                                       }
+                       }
+                   ],
+    "profile":  "eutonos.tokenslang.write-batch.v1"
+}

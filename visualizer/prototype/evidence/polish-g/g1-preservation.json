@@ -1,0 +1,374 @@
+{
+  "passed": true,
+  "baseline": "549cf6dfe5836e69bce1c2f53b00c274fa135f1d",
+  "head": "549cf6dfe5836e69bce1c2f53b00c274fa135f1d",
+  "branch": "work/agent-visualizer-polish-f-20261129",
+  "protectedNativeRecords": 37,
+  "changedOldRecords": [],
+  "addedItems": [
+    "agent-visualizer-polish-g",
+    "agent-visualizer-polish-g-g1",
+    "agent-visualizer-polish-g-g2",
+    "agent-visualizer-polish-g-g3",
+    "agent-visualizer-polish-g-g4",
+    "agent-visualizer-polish-g-g5"
+  ],
+  "oldRecordOrderPreserved": true,
+  "oldSelectedTaskPreserved": true,
+  "workOrderPreserved": true,
+  "workOrderBefore": {
+    "current": [
+      "agentware-contest-build",
+      "agent-visualizer"
+    ],
+    "next": [],
+    "profile": "eutonos.work-order.v1"
+  },
+  "workOrderAfter": {
+    "current": [
+      "agentware-contest-build",
+      "agent-visualizer",
+      "agent-visualizer-polish-g"
+    ],
+    "next": [],
+    "profile": "eutonos.work-order.v1"
+  },
+  "priorRam": 16,
+  "priorArt": 59,
+  "changedProtectedFiles": [],
+  "changedHistoricalEF": [],
+  "files": {
+    "visualizer/prototype/observations.js": {
+      "sha256": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+      "matches": true
+    },
+    "visualizer/prototype/observation-feed.mjs": {
+      "sha256": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+      "matches": true
+    },
+    "visualizer/prototype/observation-source.json": {
+      "sha256": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+      "matches": true
+    },
+    "visualizer/prototype/receiving-arrivals.mjs": {
+      "sha256": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+      "matches": true
+    },
+    "visualizer/prototype/receiving-couriers.mjs": {
+      "sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+      "matches": true
+    },
+    "visualizer/prototype/receiving-delivery.mjs": {
+      "sha256": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+      "matches": true
+    },
+    "visualizer/prototype/receiving-equipment.mjs": {
+      "sha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+      "matches": true
+    },
+    "visualizer/prototype/sandbox-control.mjs": {
+      "sha256": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+      "matches": true
+    },
+    "RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json": {
+      "sha256": "e8ae65328b347a87b7551a2a9c35bfb172e102f46716f40657349826e152f206",
+      "matches": true
+    },
+    "RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json": {
+      "sha256": "43c3dd810d5430a091662e9f4cfd177eae74b027e849efb84a230c3f848bd485",
+      "matches": true
+    },
+    "RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json": {
+      "sha256": "6dc68ce0450166299800aa227cf769c70a0b8a0219374402867eb2a1c679aa40",
+      "matches": true
+    },
+    "RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json": {
+      "sha256": "e972a29c55cffac52364aec9bed4334841664e942bd7683f3ca40ba9e84d636f",
+      "matches": true
+    },
+    "RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json": {
+      "sha256": "1ba3f5ff36b8cdb571f06fe3e35258267f5427b156f61ae98504c827b188d555",
+      "matches": true
+    },
+    "RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json": {
+      "sha256": "e418274701230a6683c845e3d799bf05428eb8517a81f5fb9d07ce785823d485",
+      "matches": true
+    },
+    "RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json": {
+      "sha256": "58d6b288f49c93f3f1aa9f8637455fb75f28f92b1207eefd740331e1c36010d1",
+      "matches": true
+    },
+    "RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json": {
+      "sha256": "9608ba74a8703faf851b00415c12f5a3176a5bd41d2c8bac2bf4bbb112e0f424",
+      "matches": true
+    },
+    "RAM/record-700db23d9738649c8bdf42e88990589f0ffe88d0d7d2540c66567c28a07b5212.json": {
+      "sha256": "6c48f0ac0fa1edd299216ca16feee9f4bfb80d51534618630dbc5f77a4c56d48",
+      "matches": true
+    },
+    "RAM/record-7d04557850f1ceafe626d3b7385017b0552a3b70c3d4c8ff616c8f4a142e1323.json": {
+      "sha256": "4e7ae0b2331f017eea5975a47d4afd00e6543d40c37803c9643e89552fb3fda1",
+      "matches": true
+    },
+    "RAM/record-81b7413b3798b5b784d9ba0c178afa46c589c24c59a85236cebce0fc4c7b9ca3.json": {
+      "sha256": "370be47df286caf9561956f45efea507e6e20af1da50e4601d74341b328345b3",
+      "matches": true
+    },
+    "RAM/record-a5d8ab48935573813e1f1ddb95b06cdf2b3a858e44a8252b5b95982df66def7a.json": {
+      "sha256": "0041a39f0fe3673448828f9e879fca4829740fac068b6153395097460e3761c1",
+      "matches": true
+    },
+    "RAM/record-a678d9e8534a2ee56ccfc52b39df306e38171c21429162ab1cb0336da2b508b4.json": {
+      "sha256": "46d0232cf3ef6ce883af442f856c9656f2b028834bc92a5d22b411722f7b8bd9",
+      "matches": true
+    },
+    "RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json": {
+      "sha256": "d4776c470c4d15d69de7de3f9fb7ef90d4b520b8a675cebdd98e67f90060b253",
+      "matches": true
+    },
+    "RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json": {
+      "sha256": "22102a7b376e1c0ea8d6a33896e5cf97deca7378318036bc317a4ae60e714012",
+      "matches": true
+    },
+    "RAM/record-f729d9f27b944f22c11feb60f0fef7cb7f0818fe31267ca6424f002b8612a1ec.json": {
+      "sha256": "639d83339cc0ca28191e73045e727def4ac63e52c99c870e23d76774c50704aa",
+      "matches": true
+    },
+    "visualizer/assets/ASSET_MANIFEST_20261127.json": {
+      "sha256": "6cd9507846337516fbce0871cfc725448a556745c4f30d027dda4acce1b7ff62",
+      "matches": true
+    },
+    "visualizer/assets/README.md": {
+      "sha256": "c19c5b3f76c78ef44377e50a6077f869dec4d4632863762454a6ba69b6fc0f5e",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/build-plates.py": {
+      "sha256": "255d4f6c670d5b0335492e47a331bcd4471feaff8258039d7b51b3e793819f34",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/conservatory-wall.webp": {
+      "sha256": "0ca8431e76d6818c1c10691f058fba21d96fd921c41964d9c9428469c18d902f",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/conservatory.webp": {
+      "sha256": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/copper.webp": {
+      "sha256": "cf9f04be019321f80ed8aaa0497c59178b5d37bda0189fe353ca5c80bf4f5d59",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/maple.webp": {
+      "sha256": "bad47437fa17cd52288edbb2848fa8fc21e961a6f195075260544ec58e22439a",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/nickel.webp": {
+      "sha256": "78d0ecb548b576deaf9c27a30b1e46d46cd55fc3ea78ac233d61d3d3c439ae10",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/observatory-wall.webp": {
+      "sha256": "3a2353df828430eb74601cae34369d080758f621d6ca0014fb105aded0000a67",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/observatory.webp": {
+      "sha256": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/provenance.json": {
+      "sha256": "2b0e7be795b9196334f822ea743ee86176e58964c1edb989b4b4f61d3a8c2d21",
+      "matches": true
+    },
+    "visualizer/assets/c18-environments/slate.webp": {
+      "sha256": "5c80c9207bf5b500784fcf1a620d0c92f9b8c7bfa07842eb471732648d628a95",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": {
+      "sha256": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": {
+      "sha256": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": {
+      "sha256": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": {
+      "sha256": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-prompt.txt": {
+      "sha256": "aaf62eda80eaf5fe5a192ed69badb8326fffe7c955acf4c5908b37fe7b4e5a20",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/build-art.py": {
+      "sha256": "f3851b293fc4df48a04d404f091f3ea79b792b57519f80a62671673ef54751f3",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/cast-room-render.jpg": {
+      "sha256": "65c0547f34dc25c70d06659afd77735cb75aac6ac07c62716eb1db8e2b1d4469",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": {
+      "sha256": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": {
+      "sha256": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/render-measurements.json": {
+      "sha256": "de615e25d5b2d8b084c56a9637252f1ee3079d7cf08fac0602d5eb3e93305e3f",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/study-generated.png": {
+      "sha256": "b8136bca10554e3ae8436f4edf7f5a4e23b727361339bb700f07dd5fc1ab427f",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/study-prompt.txt": {
+      "sha256": "f70122b7a4c7fc3eae91be0d86b84d43d4ca02edf0dd58dd08e252c4951748d3",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": {
+      "sha256": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+      "matches": true
+    },
+    "visualizer/assets/continuation-20261127/pixel-grips/pixel-grip-contact-proof-v1.jpg": {
+      "sha256": "5a791dd829df0118bce80000fdc690260dbe25824986a459cad0150d724ad7e1",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/GENERATION_RECORDS_20261127.json": {
+      "sha256": "91a8dbdf69ffdae85aa82064dc841d5cf26d9a5fd0a780049c39b806d8038ae4",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/README.md": {
+      "sha256": "b5640bfd260898c357c455e8be8d690efda8f7efa70290676d586bbbeb36a099",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/nexus-front-expression-study-v1.png": {
+      "sha256": "4b7b5cef28bba36fadbfab0910505393aae038ae709de1c719f8f94c4444ed02",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/nexus-head-down-thinking-hard-v1.png": {
+      "sha256": "6932b3a46b76bc51e211b20dd9c522c3f13b20043f541037a652430413bbdd9f",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/nexus-head-down-working-v1.png": {
+      "sha256": "7696d79efd4dfd854f6b4f0bc6863e2f40dbf2735d02c5d8270e2c4be2c82a68",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/nexus-head-viewer-left-neutral-v1.png": {
+      "sha256": "37f384f34bbe7af8aba9d1efd8a91b02cb0abb07540f8d95a23f775430f1b40e",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/nexus-head-viewer-right-neutral-v2.png": {
+      "sha256": "3558a68ee4a9989f6408ffac7dec80f32f4cf830235fff9a2cfed69a8bc3d7e4",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/nexus-work-heads-record.json": {
+      "sha256": "84ab2d281077ae8b49e5b330b3a8853ff8e4c02682cb36fc9a81ed902b9c58a0",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/nexus-work-heads-record.md": {
+      "sha256": "4f2e78cc798b3b970ebc388105f220b368c03df1e6ba787b03d7e0a4c9173f0f",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": {
+      "sha256": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": {
+      "sha256": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": {
+      "sha256": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": {
+      "sha256": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": {
+      "sha256": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/pixel-work-heads-record.json": {
+      "sha256": "5453f756e8d934c61507318c2ca6f4991e4505191954c5f26e80e2cad32c6b00",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/pixel-work-heads-record.md": {
+      "sha256": "d84f4ec92656918890009821042704fc45854324b27d05d0aa9af5e7491fe754",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/studies/nexus-yaw-right-request-unaccepted-v1.png": {
+      "sha256": "9af8d3e0c66041b159f3e81f2f02eec9cc0c389dae8afc8bd48fdeb7289aa8f4",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-left-happy-attempt-v1.png": {
+      "sha256": "d9af2425f2c9ff5dc5eaa66f9e44df065837061e35fd4ef68dceb9fccd3c13bb",
+      "matches": true
+    },
+    "visualizer/assets/generated-20261127/studies/pixel-yaw-viewer-right-happy-attempt-v1.png": {
+      "sha256": "919a2078878ba366eb238c56d435aad79d75ecf62d098ade3abb39557e1b34cd",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/atlas-seated-candidate.jpeg": {
+      "sha256": "ee2510cda93602c628fe383d138ac8ce0afa3fec5c81a521511f50dc433fc413",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/bright-room-chair-free-pre-intake.jpeg": {
+      "sha256": "8be388d823780c29cff43cd18eb8a2d5de8328f3e7c6d86130ba55ced62a5d37",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": {
+      "sha256": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/nexus-seated-candidate.jpeg": {
+      "sha256": "294273c39cf4ecae775526d478eef3f4db6e4a0972e363686fffd0162e86e1b5",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": {
+      "sha256": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": {
+      "sha256": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": {
+      "sha256": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/pixel-eyes-happy-crisp.png": {
+      "sha256": "eaf8127521e5d21cb5910beff1b305f632fe977cd9e584a5a4e9be0d801cb75d",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/pixel-eyes-happy-glow.png": {
+      "sha256": "a11092fef394b5dbc7affc76d4db1e45114292b5dc2ccc4cfeb34287871baedb",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": {
+      "sha256": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/pixel-seated-candidate.jpeg": {
+      "sha256": "248163b32c572de262c809dffdd7df4f2b55ca45502475859670e97c48019ce1",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/recovered-assets-manifest-20261127.json": {
+      "sha256": "cf7e436da01f170dc55ac7436b3cd72525466050b10344df52be75d9454693ef",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/recovered-assets-manifest-20261127.md": {
+      "sha256": "e71846a23e7542de35de0805cf4146aec3562960cf533db3ada0cd0cde8db8c8",
+      "matches": true
+    },
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": {
+      "sha256": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+      "matches": true
+    }
+  }
+}

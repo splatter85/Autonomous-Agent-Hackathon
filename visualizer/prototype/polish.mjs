@@ -89,7 +89,7 @@ export function createScenePolish(svg,scene,anchors,routePoint){
 }
 export function createMicroActing(){
   let key='',start=0;
-  return ({time,identity,character,eligible,waiting=false,quiet,beat,base={}})=>{
+  return ({time,identity,character,eligible,waiting=false,quiet,base={}})=>{
     const next=eligible&&quiet&&character!=='aureus'?identity+'/'+character+'/'+waiting:'';
     if(next!==key){key=next;start=time;}
     if(!next)return {};
@@ -103,16 +103,11 @@ export function createMicroActing(){
       const local=cycle-56000;
       return {view:'front',gazeX:0,gazeY:0,expression:'neutral',blink:local>1050&&local<1180};
     }
-    if(beat&&cycle>18000&&cycle<22400){
-      const w=ease((cycle-18000)/350)*ease((22400-cycle)/350);
-      const nod=(1-Math.cos(beat.phase*2*Math.PI))*.5*w;
-      return character==='atlas'?{gazeY:(base.gazeY??0)+nod*.16}:{tilt:(base.tilt??0)+nod*2.1,gazeY:(base.gazeY??0)+nod*.10};
-    }
     return {};
   };
 }
 const preferenceKey='operator-workshop.appearance.v1';
-const allowed={character:['pixel','nexus','atlas','aureus'],room:['bright','study','observatory','conservatory'],desk:['original','slate','maple'],tube:['original','nickel','copper'],cinema:[true,false],autoRotate:[true,false],autoCinematics:[true,false]};
+const allowed={character:['pixel','nexus','atlas','aureus'],room:['bright','study','observatory','conservatory'],desk:['original','slate','maple'],tube:['original','nickel','copper'],cinema:[true,false],autoRotate:[true,false],autoCinematics:[true,false],intakeStyle:['legacy','retro','industrial','smart'],inboundStyle:['legacy','classic','industrial','transit'],outletStyle:['legacy','classic','industrial','transit']};
 export function validatedPreferences(value){
   const result={};
   for(const [key,choices] of Object.entries(allowed))if(choices.includes(value?.[key]))result[key]=value[key];

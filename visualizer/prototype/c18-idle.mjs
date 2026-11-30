@@ -3,10 +3,10 @@ import {pixelContact, solveContact, propAtGrip} from './motion.js';
 
 const cast = ['pixel', 'nexus', 'atlas', 'aureus'];
 const rhythm = {
-  pixel:  {cycle:112, wake:85, chin:[59,-17], fidget:1},
-  nexus:  {cycle:130, wake:100, chin:[16,-4], fidget:.62},
-  atlas:  {cycle:108, wake:85, chin:[118,20], fidget:.82},
-  aureus: {cycle:146, wake:109, chin:null, fidget:.3}
+  pixel:  {cycle:112, wake:85, fidget:1},
+  nexus:  {cycle:130, wake:100, fidget:.62},
+  atlas:  {cycle:108, wake:85, fidget:.82},
+  aureus: {cycle:146, wake:109, fidget:.3}
 };
 const clamp = x => Math.max(0, Math.min(1, x));
 const ease = x => { const t=clamp(x); return t*t*(3-2*t); };
@@ -16,6 +16,11 @@ const penPinch = {x:-26,y:0};
 const idlePenStart = 32;
 const taps = [2.85, 3.58, 4.55];
 const scenePoint = (x,y) => ({x,y});
+// The viewer-right elbow stays low while the forearm folds upward. The
+// tabletop and the lower corner of the visor define the two contact points.
+const pixelCheekRest = {rightShoulder:-15,rightElbow:154,rightWrist:-21,lean:8,recline:4,shiftX:0};
+const sonnyHandRest = {x:910,y:588,angle:-17};
+const atlasForearmRest = {x:820,y:590,angle:-20};
 
 export function idleEvidence({observation,feedCurrent=false,demoState}={}) {
   if (observation) {
@@ -27,6 +32,18 @@ export function idleEvidence({observation,feedCurrent=false,demoState}={}) {
   return demoState?.phase === 'idle' && demoState.activeItem === null &&
     demoState.queued?.length === 0 && demoState.history?.some(event=>event.type==='idle') === true;
 }
+
+// A desk whose Run is simply off ("Stopped", not an owner stop) has nothing in
+// flight. Quiet colleague life may continue there; it never invents work, jobs
+// or state, and an owner STOP ("stopped.owner") still keeps the room still.
+export function restingEvidence({observation,feedCurrent=false}={}) {
+  if (!observation) return false;
+  const {quality,workload} = observation;
+  return feedCurrent === true && quality?.activity === 'current' &&
+    observation.phase === 'stopped' && observation.activeItem === null &&
+    workload?.pendingQuality === 'current' && workload.pending === 0;
+}
+export const ambientEvidence = args => idleEvidence(args) || restingEvidence(args);
 
 // This multiplier only changes presentation intervals during actual work.
 export function workPace({observation,feedCurrent=false,demoState}={}) {
@@ -67,20 +84,13 @@ function mixPose(a,b,fraction) {
   return pose;
 }
 
-function sonnyCheekPath(resolve,base,neck) {
-  // The wrist rises across the chest before the fingers tuck under the
-  // jaw. A direct path folds the visible wrist too close to the shoulder.
-  const points=[
-    pixelContact(base,'right'),
-    {x:neck.x+20,y:neck.y+135,angle:100},
-    {x:neck.x-3,y:neck.y+48,angle:145},
-    {x:neck.x+30,y:neck.y-6,angle:145}
-  ];
+function sonnyHandPath(resolve,base) {
+  // Sonny's desk is too far below his jaw for a planted elbow to support
+  // his cheek. Let him settle the palm on the desktop and tip his head.
+  const from=pixelContact(base,'right'),to=sonnyHandRest;
   function at(progress) {
-    const index=Math.min(2,Math.floor(progress*3));
-    const from=points[index],to=points[index+1],weight=ease(progress*3-index);
-    return {x:from.x+(to.x-from.x)*weight,y:from.y+(to.y-from.y)*weight,
-      angle:from.angle+(to.angle-from.angle)*weight};
+    return {x:from.x+(to.x-from.x)*progress,y:from.y+(to.y-from.y)*progress,
+      angle:from.angle+(to.angle-from.angle)*progress};
   }
   const reachable=Array.from({length:19},(_,i)=>resolve('right',at(i/18))?.error)
     .every(error=>Number.isFinite(error)&&error<=2);
@@ -174,7 +184,7 @@ function wakeDrawing(scene,kind) {
  * contact placement. cancel() synchronously returns a decorative grip to rest. */
 export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
   let start=null,identity=null,serial=0,pass=-1,blocked=new Set(),sent=new Set();
-  let penPlan,chinPlan,pen=null,ownsPen=false,wake=null,frame=null;
+  let penPlan,deskRestPlan,pen=null,ownsPen=false,wake=null,frame=null;
   function returnPen() {
     if(ownsPen) {
       scene.placeProp('pen',scene.deskPropsLayer);
@@ -185,7 +195,7 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
   function clearWake() {wake?.group.remove(); wake=null;}
   function cancel() {
     returnPen(); clearWake(); start=null; identity=null; frame=null;
-    pass=-1; blocked.clear(); sent.clear(); penPlan=chinPlan=undefined;
+    pass=-1; blocked.clear(); sent.clear(); penPlan=deskRestPlan=undefined;
   }
   function emit(cue,tag,position,intensity) {
     if(sent.has(tag)||!frame) return;
@@ -200,13 +210,13 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
     const profile=rhythm[character],elapsed=(time-start)/1000;
     const cycle=Math.floor(elapsed/profile.cycle),t=elapsed%profile.cycle;
     if(cycle!==pass) {
-      pass=cycle; blocked.clear(); sent.clear(); chinPlan=penPlan=undefined;
+      pass=cycle; blocked.clear(); sent.clear(); deskRestPlan=penPlan=undefined;
     }
     frame={character,time};
     const resting=t>=8 && t<=17, playing=t>=idlePenStart && t<idlePenStart+7.8;
     const wakeTime=t-profile.wake, waking=wakeTime>=-1.2 && wakeTime<1.35;
     if(quiet!==true) {
-      if(resting) blocked.add('chin');
+      if(resting) blocked.add('rest');
       if(playing) blocked.add('pen');
       if(waking || (wakeTime>=-20 && wakeTime<0)) blocked.add('wake');
       returnPen(); clearWake(); return null;
@@ -223,19 +233,29 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
     pose.leftElbow=(basePose.leftElbow??0)-settle*6.6;
     pose.leftWrist=(basePose.leftWrist??0)+weight*Math.sin((t-4)*3.3)*4;
     if(character==='aureus') pose.gazeX=.13*Math.sin(t*.42)*windowWeight(t,4,1.5,18);
-    if(resting && profile.chin && !blocked.has('chin') && Number.isFinite(neck?.x) && Number.isFinite(neck?.y)) {
-      if(chinPlan===undefined) {
-        const path=character==='nexus'&&resolveContact?sonnyCheekPath(resolveContact,basePose,neck):null;
-        const target={x:neck.x+profile.chin[0],y:neck.y+profile.chin[1]};
-        const solved=path?null:solveContact('right',target,basePose,{preferElbowOut:true});
-        chinPlan=path?{path}:solved.error<=2.2?{pose:solved.pose}:null;
-      }
-      if(chinPlan) {
-        const w=windowWeight(t,8,1.55,17);
-        const support=chinPlan.path?{rightContact:chinPlan.path(w)}:mixPose(basePose,chinPlan.pose,w);
-        Object.assign(pose,support,{rightArmDepth:'front',rightGrip:'open'});
-        if(character!=='atlas') pose.tilt=3*w;
-        result.label=character==='atlas'?'Resting against one hand':'Chin in hand';
+    if(resting && !blocked.has('rest')) {
+      const arm=windowWeight(t,8,1.55,17);
+      const head=windowWeight(t,8.7,1.4,16.3);
+      const openHand={rightArmDepth:'front',rightGrip:'open'};
+      if(character==='pixel') {
+        Object.assign(pose,mixPose(basePose,pixelCheekRest,arm),openHand,{tilt:12*head});
+        result.label='Chin in hand';
+      } else if(character==='nexus' && resolveContact) {
+        if(deskRestPlan===undefined) deskRestPlan=sonnyHandPath(resolveContact,basePose);
+        if(deskRestPlan) {
+          Object.assign(pose,openHand,{rightContact:deskRestPlan(arm),lean:3*head,tilt:8*head,gazeY:.38*head});
+          result.label='Resting a hand on the desk';
+        }
+      } else if(character==='atlas') {
+        // Atlas has a fixed shell and optic. Rest the forearm on the tabletop.
+        if(deskRestPlan===undefined) {
+          const solved=solveContact('right',atlasForearmRest,basePose);
+          deskRestPlan=solved.error<=2?solved.pose:null;
+        }
+        if(deskRestPlan) {
+          Object.assign(pose,mixPose(basePose,deskRestPlan,arm),openHand);
+          result.label='Resting a forearm on the desk';
+        }
       }
     }
     if(playing && !blocked.has('pen')) {

@@ -7,7 +7,7 @@ export const SCENE_ANCHORS = Object.freeze({
   viewBox: [0, 0, 1536, 865],
   deskRear: { x: 768, y: 529 },
   lamp: { x: 390, y: 496 },
-  intake: { x: 364, y: 577, rotation: -12 },
+  intake: { x: 364, y: 577, rotation: 9 },
   reading: { x: 645, y: 475 },
   writing: { x: 716, y: 630 },
   review: { x: 1033, y: 655 },
@@ -309,19 +309,20 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   received.setAttribute("data-polish-count","received");
   const completed=counter(labels,1207,35,'COMPLETED',153,'#283731',url('brass'));
   completed.setAttribute("data-polish-count","completed");
-  const review=counter(labels,954,716,'NEEDS REVIEW',158,'#37403a',url('brass'));
+  const review=counter(labels,957,668,'NEEDS REVIEW',158,'#37403a',url('brass'));
   review.setAttribute("data-polish-count","reviewCount");
   const pendingLabel=node(labels,'g',{'data-indicator':'pending-label'});
-  node(pendingLabel,'rect',{x:286,y:649,width:166,height:29,rx:5,fill:'#253730',opacity:.94});
-  const pendingText=node(pendingLabel,'text',{x:369,y:668,'text-anchor':'middle','font-size':13,fill:'#fff4da'},'PENDING —');
+  node(pendingLabel,'rect',{x:303,y:620,width:166,height:29,rx:5,fill:'#253730',opacity:.94});
+  const pendingText=node(pendingLabel,'text',{x:386,y:639,'text-anchor':'middle','font-size':13,fill:'#fff4da'},'PENDING —');
   // Neutral engraved names identify the physical plates even while unlit.
   // Only the pre-existing source-controlled sign layers express active roles.
   for(const [x,name] of [[457,'DIRECTOR'],[1078,'CONTINUITY']]){
     node(labels,'text',{x,y:71,'text-anchor':'middle','font-family':'Georgia, serif','font-size':20,'letter-spacing':2,fill:'#b6aa8c',opacity:.9,'pointer-events':'none','data-status-engraving':name.toLowerCase()},name);
   }
-  const dispatchPlate=node(labels,'g',{'data-status-engraving':'dispatch','pointer-events':'none'});
-  node(dispatchPlate,'rect',{x:1061,y:490,width:112,height:23,rx:3,fill:'#283731',stroke:'#ab8956','stroke-width':1.1,opacity:.94});
-  node(dispatchPlate,'text',{x:1117,y:506,'text-anchor':'middle','font-size':11,'font-weight':650,'letter-spacing':1.1,fill:'#eadbbe'},'DISPATCH');
+  // The plate lives on the tube's stand, so it is drawn under hands that reach into the tube.
+  const dispatchPlate=node(rims,'g',{'data-status-engraving':'dispatch','pointer-events':'none'});
+  node(dispatchPlate,'rect',{x:1190,y:522,width:112,height:23,rx:3,fill:'#283731',stroke:'#ab8956','stroke-width':1.1,opacity:.94});
+  node(dispatchPlate,'text',{x:1246,y:538,'text-anchor':'middle','font-size':11,'font-weight':650,'letter-spacing':1.1,fill:'#eadbbe'},'DISPATCH');
   const director=sign(labels,457,64,'DIRECTOR');
   const continuity=sign(labels,1078,64,'CONTINUITY');
   const lamp=node(machineIndicators,'g',{'data-indicator':'intake-lamp',transform:'translate(390 496)'});

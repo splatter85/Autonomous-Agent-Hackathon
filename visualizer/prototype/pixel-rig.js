@@ -1,4 +1,5 @@
 import {createHandGrip} from "./grips.js";
+import {liftShoulderKeepingWrist,linkRotation} from "./worker-groove.mjs";
 
 // Fixed-view Pixel puppet. All joint and clip coordinates are measured in the
 // recovered 1086 × 1448 seated image. Positive rotation is clockwise on screen.
@@ -185,6 +186,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     for (const joint of Object.keys(rotationLimits)) pose[side + joint] = 0;
   }
   const scene = {};
+  let physicalHeadFrame=new DOMMatrix();
 
   function setPose(next = {}) {
     function setNumber(key, lo, hi) {
@@ -216,6 +218,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     setMatrix(movingSeat, pelvis);
     setMatrix(upperBody, trunk);
     const trunkScene = pelvis.multiply(trunk);
+    physicalHeadFrame=trunkScene;
     scene.seat = project(pelvis, [SEAT.x, SEAT.y]);
     scene.neck = project(trunkScene, [NECK.x, NECK.y]);
     for (const [side, spec] of Object.entries(ARMS)) {
@@ -223,14 +226,29 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
       const chain = armGroups[side];
       const depthGroup = pose[side + "ArmDepth"] === "behind" ? behind : front;
       if (chain.shoulder.parentNode !== depthGroup) depthGroup.append(chain.shoulder);
-      const shoulder = pivot(trunkScene, spec.shoulder, pose[side + "Shoulder"]);
-      const elbow = pivot(identity, spec.elbow, pose[side + "Elbow"]);
-      const wrist = pivot(identity, spec.wrist, pose[side + "Wrist"]);
+      let shoulder = pivot(trunkScene, spec.shoulder, pose[side + "Shoulder"]);
+      let elbow = pivot(identity, spec.elbow, pose[side + "Elbow"]);
+      let wrist = pivot(identity, spec.wrist, pose[side + "Wrist"]);
+      const lift=Number.isFinite(next[side+"ShoulderLift"])?next[side+"ShoulderLift"]:0;
+      if(lift>0){
+        const originalElbow=shoulder.multiply(elbow),originalHand=originalElbow.multiply(wrist);
+        const s=project(shoulder,spec.shoulder),e=project(originalElbow,spec.elbow),w=project(originalHand,spec.wrist);
+        const raised=liftShoulderKeepingWrist(s,e,w,lift);
+        const upperShift=identity.translate(raised.shoulder.x,raised.shoulder.y)
+          .rotate(linkRotation(s,e,raised.shoulder,raised.elbow)).translate(-s.x,-s.y);
+        const lowerShift=identity.translate(raised.elbow.x,raised.elbow.y)
+          .rotate(linkRotation(e,w,raised.elbow,w)).translate(-e.x,-e.y);
+        shoulder=upperShift.multiply(shoulder);
+        const raisedElbow=lowerShift.multiply(originalElbow);
+        elbow=shoulder.inverse().multiply(raisedElbow);
+        wrist=raisedElbow.inverse().multiply(originalHand);
+        chain.shoulder.setAttribute("data-shoulder-lift",raised.lift.toFixed(4));
+      }else chain.shoulder.setAttribute("data-shoulder-lift","0");
       setMatrix(chain.shoulder, shoulder);
       setMatrix(chain.elbow, elbow);
       setMatrix(chain.wrist, wrist);
-      const elbowBlend = Math.min(1, Math.abs(pose[side + "Elbow"]) / 14);
-      const wristBlend = Math.min(1, Math.abs(pose[side + "Wrist"]) / 11);
+      const elbowBlend = Math.min(1, Math.abs(Math.atan2(elbow.b,elbow.a)*180/Math.PI) / 14);
+      const wristBlend = Math.min(1, Math.abs(Math.atan2(wrist.b,wrist.a)*180/Math.PI) / 11);
       chain.elbowBearing.setAttribute("opacity", elbowBlend);
       chain.upperImage.setAttribute("opacity", 1 - elbowBlend);
       chain.roundedUpper.setAttribute("visibility", elbowBlend ? "visible" : "hidden");
@@ -252,6 +270,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
   setPose();
   return {
     headMount, setPose,
+    getHeadFrame(){return physicalHeadFrame;},
     getGripLayer(side) { return armGroups[side]?.hand.propLayer; },
     getGripPose(side) { return gripPoses[side] && {...gripPoses[side]}; },
     getAnchors() {

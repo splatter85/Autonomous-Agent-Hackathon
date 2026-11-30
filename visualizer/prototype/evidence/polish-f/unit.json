@@ -1,0 +1,8 @@
+{
+  "host": "Windows Splatter",
+  "command": "npm test",
+  "exit_code": 0,
+  "tests": 265,
+  "app_sha256": "48374e451a22c6eb2fb64060ebcf33377a845fd092037d2199a9abc8bc496203",
+  "log_sha256": "f935dc840a8e955e4dcff465c1023427dee12627238b8b70d5bbed527257499c"
+}

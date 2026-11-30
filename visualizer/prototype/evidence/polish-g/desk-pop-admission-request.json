@@ -1,0 +1,32 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-g-desk-pop-followup-admission-20261129",
+  "operations": [
+    {
+      "kind": "add",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "622e0cd0f0e795dd5d7ac78fcd45112aa1baa9c1befa11cabe77ebf7ccf82900",
+        "index": 43,
+        "items": [
+          {
+            "id": "agent-visualizer-polish-g-g6",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-g",
+            "status": "planned",
+            "title": "G6 - Chained digital desk-pop counter and physical firing polish",
+            "summary": "Owner-added later campaign stage: digital counter board lowers from the top of the window on two chains after an actual desk pop, updates witnessed count, holds about10s and retracts. Add/refine muzzle flash, side-ejected casing, visible recoil, bounded per-occurrence firing pose variation, and debris aligned to the gun's actual rendered ray."
+          },
+          {
+            "id": "agent-visualizer-polish-g-g7",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-g",
+            "status": "planned",
+            "title": "G7 - Extended qualification and final delivery",
+            "summary": "After G6, independently qualify actual shot/contact/recoil/casing/trajectory and counter10s lifecycle; regress prior G1-G5, compare performance, refresh canonical standalone export and final isolated/native delivery while preserving E/F/live desks and separate AV16/owner gates."
+          }
+        ]
+      }
+    }
+  ]
+}

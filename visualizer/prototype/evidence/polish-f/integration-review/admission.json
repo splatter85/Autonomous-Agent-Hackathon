@@ -1,0 +1,182 @@
+{
+  "host": "SPLATTER",
+  "node": "v26.13.0",
+  "method": "Read and evaluated the exact in-tree admission expression, using the canonical idleEvidence predicate and synthetic context/impulse values. This verifies eligibility independently of browser music playback.",
+  "sha256": {
+    "app.js": "3c256927ed0ff6bf3b8c86258dd0941f141a48a29aefe5a8b8e1f55fe48e58ff",
+    "automatic-dj.mjs": "a96f3e02664c23dbcb285accd60390e4dca2a6023b4b342ddce10f7dc032fef7",
+    "music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "pixel-head.js": "aafdaff56afac89684c1081bea25673cc11dddaea5af20871241c04aaf9fc513",
+    "cast-rig.js": "38d47abaaed3f0078d1c9a9b60b655a1f8fd4498788d97e6fa52d23b13b68597",
+    "pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8"
+  },
+  "cases": [
+    {
+      "label": "confirmed demo idle",
+      "bob": 1
+    },
+    {
+      "label": "unconfirmed empty startup",
+      "bob": 0
+    },
+    {
+      "label": "quiet live idle",
+      "bob": 1
+    },
+    {
+      "label": "patient sitting",
+      "bob": 1
+    },
+    {
+      "label": "queued live idle",
+      "bob": 0
+    },
+    {
+      "label": "unknown pending count",
+      "bob": 0
+    },
+    {
+      "label": "stale source",
+      "bob": 0
+    },
+    {
+      "label": "imported idle",
+      "bob": 0
+    },
+    {
+      "label": "unknown activity",
+      "bob": 0
+    },
+    {
+      "label": "settled working",
+      "bob": 0.65
+    },
+    {
+      "label": "attached fixture working",
+      "bob": 0.65
+    },
+    {
+      "label": "reviewing source",
+      "bob": 0
+    },
+    {
+      "label": "waiting source",
+      "bob": 0
+    },
+    {
+      "label": "working without active item",
+      "bob": 0
+    },
+    {
+      "label": "stale working cut",
+      "bob": 0
+    },
+    {
+      "label": "imported work",
+      "bob": 0
+    },
+    {
+      "label": "working in front pose",
+      "bob": 0
+    },
+    {
+      "label": "pen down",
+      "bob": 0.65
+    },
+    {
+      "label": "pen clear",
+      "bob": 0
+    },
+    {
+      "label": "no owned pen",
+      "bob": 0
+    },
+    {
+      "label": "stamp/transfer",
+      "bob": 0
+    },
+    {
+      "label": "working-personality preference off",
+      "bob": 0
+    },
+    {
+      "label": "idle preference off",
+      "bob": 0
+    },
+    {
+      "label": "idle gesture",
+      "bob": 0
+    },
+    {
+      "label": "idle pen occupied",
+      "bob": 0
+    },
+    {
+      "label": "hidden",
+      "bob": 0
+    },
+    {
+      "label": "pause",
+      "bob": 0
+    },
+    {
+      "label": "stopped",
+      "bob": 0
+    },
+    {
+      "label": "disposed",
+      "bob": 0
+    },
+    {
+      "label": "studio",
+      "bob": 0
+    },
+    {
+      "label": "manual pose",
+      "bob": 0
+    },
+    {
+      "label": "reduced motion",
+      "bob": 0
+    },
+    {
+      "label": "source inspector open",
+      "bob": 0
+    },
+    {
+      "label": "appearance changing",
+      "bob": 0
+    },
+    {
+      "label": "receiving priority",
+      "bob": 0
+    },
+    {
+      "label": "desk prop priority",
+      "bob": 0
+    },
+    {
+      "label": "office performance",
+      "bob": 0
+    },
+    {
+      "label": "silent deck",
+      "bob": 0
+    },
+    {
+      "label": "invalid signal",
+      "bob": 0
+    },
+    {
+      "label": "large impulse clamps",
+      "bob": 0.65
+    },
+    {
+      "label": "negative impulse clamps",
+      "bob": 0
+    }
+  ],
+  "passed": 41
+}

@@ -50,6 +50,11 @@
           </div>
         </div>
         <div class="material-bar"><label for="desk-style">Desk <select id="desk-style" aria-label="Desk finish"></select></label><label for="tube-style">Tubes <select id="tube-style" aria-label="Tube finish"></select></label></div>
+        <div class="material-bar equipment-bar" role="group" aria-label="Receiving equipment">
+          <label for="intake-style">Intake <select id="intake-style"></select></label>
+          <label for="inbound-style">Incoming pipe <select id="inbound-style"></select></label>
+          <label for="outlet-style">Outgoing pipe <select id="outlet-style"></select></label>
+        </div>
         <div class="stage-wrap">
           <svg id="workstation" viewBox="0 0 1536 865" role="img" tabindex="-1" aria-labelledby="scene-title scene-description">
             <title id="scene-title">Pixel seated in the bright studio</title>
@@ -70,7 +75,8 @@
           <div class="activity"><span id="activity-dot" class="activity-dot" aria-hidden="true"></span><span id="activity" role="status" aria-live="polite">At rest</span></div>
           <div class="count-summary" id="count-summary">Received 0 · Completed 0 · Needs review 0</div>
         </div>
-        <p id="desk-pop-count" class="desk-pop-count">Desk pops 0</p>
+        <p id="receiving-status" class="role-receipt" role="status" hidden></p>
+        <p id="desk-pop-count" class="desk-pop-count" aria-live="polite"></p>
         <p id="role-receipt" class="role-receipt" role="status" hidden></p>
       </section>
       <aside id="work-panel" class="work-panel" aria-labelledby="work-heading">
@@ -108,8 +114,16 @@
       <summary>Animation lab</summary>
       <div class="lab-grid">
         <div class="lab-samples">
+          <div class="cycle-panel receiving-preview">
+            <div class="section-intro"><h2>Receiving &amp; delivery</h2><p>Preview a delivery without changing work facts.</p></div>
+            <label for="receiving-route">Arrival <select id="receiving-route"><option value="desk-drop">Walking courier</option><option value="email">Email through tube</option><option value="unknown">Unknown source route</option></select></label>
+            <label for="courier-variant">Courier performance <select id="courier-variant"></select></label>
+            <button id="preview-receiving" type="button">Preview delivery</button>
+            <p id="receiving-preview-status" class="sample-note" role="status">Each courier has one ordinary delivery and two occasional playful variations.</p>
+          </div>
           <div class="cycle-panel">
             <div class="section-intro"><h2>Sample controls</h2><p>Run, pause or reset a demonstration.</p></div>
+            <label for="sample-arrival">Sample arrival <select id="sample-arrival"><option value="email">Email through tube</option><option value="desk-drop">Receiving desk courier</option></select></label>
             <div class="cycle-controls">
               <label class="select-label" for="outcome">Sample</label>
               <select id="outcome">
@@ -123,10 +137,25 @@
               <button id="stop-cycle" title="Stop this sample. Play starts a new paper." disabled>Stop cycle</button>
               <button id="reset-preview" class="quiet">Reset sample</button>
             </div>
+            <div id="animation-scrubber" class="scrubber">
+              <button type="button" class="secondary" data-scrub="toggle" aria-pressed="false">Scrub this sample</button>
+              <div data-scrub="panel" class="scrubber-panel" hidden>
+                <label class="scrubber-track">Timeline <input type="range" data-scrub="slider" min="0" max="1" step="1" value="0" aria-label="Animation timeline"></label>
+                <p class="scrubber-readout"><output data-scrub="time">0.00 s</output> <span data-scrub="status" role="status"></span></p>
+                <div class="scrubber-buttons">
+                  <button type="button" data-scrub-step="-500" data-unit="ms" title="Back half a second">-0.5 s</button>
+                  <button type="button" data-scrub-step="-1" data-unit="frame" title="Back one frame">&lt; Frame</button>
+                  <button type="button" data-scrub="play">Play</button>
+                  <button type="button" data-scrub-step="1" data-unit="frame" title="Forward one frame">Frame &gt;</button>
+                  <button type="button" data-scrub-step="500" data-unit="ms" title="Forward half a second">+0.5 s</button>
+                </div>
+                <p class="control-hint">Pick a sample above, then Scrub. The sample pauses at its start; drag to any moment and screenshot it. Going backward replays from the start.</p>
+              </div>
+            </div>
             <p class="motion-status" id="motion-phase" aria-live="off">At rest</p>
             <details class="sensory-settings">
               <summary>Sound &amp; behavior</summary>
-              <p><a href="./music-setup.html" target="_blank" rel="noopener">Choose calm, ramp and high-energy music</a> during setup. The soundtrack then runs automatically.</p>
+              <p><a href="./music-setup.html" target="_blank" rel="noopener">Choose Idle, Work ramping up, Working hard and Country folders</a> during setup. The soundtrack then runs automatically.</p>
               <p id="sound-status" role="status">Sound is off. Enable it when you want to hear the workshop.</p>
               <div class="sound-mixer">
                 <label for="sound-master">Overall volume <input id="sound-master" data-sound-gain="master" type="range" min="0" max="100" value="72"></label>
@@ -146,7 +175,7 @@
                 <button id="demo-continuity" disabled>Preview Continuity acknowledgment</button>
               </div>
             </details>
-            <details class="office-preview"><summary>Decorative previews</summary><label for="life-kind">Vignette</label><select id="life-kind"><option value="thumbs">Approval gesture</option><option value="hat">Party hat</option><option value="popper">Party popper</option><option value="blower">Paper blower</option><option value="fireworks">Fireworks</option><option value="desk-pop">Fictional desk pop</option><option value="passer">Passing colleague</option><option value="cleaner">Cleaning robot</option><option value="delivery-cart">Delivery cart</option><option value="coffee">Copier coffee</option><option value="birthday">Birthday gathering</option><option value="desk-top">Hidden spinning top</option><option value="desk-keepsake">Rubber duck keepsake</option><option value="wrist-check">Wrist maintenance</option><option value="duck-squeak">A confidential squeak</option><option value="cart-double-take">The cart has second thoughts</option></select><button id="preview-life">Preview decoration</button><p id="life-preview-status">These previews are office fiction and do not change work facts.</p></details>
+            <details class="office-preview"><summary>Decorative previews</summary><label for="life-kind">Vignette</label><select id="life-kind"><option value="thumbs">Approval gesture</option><option value="hat">Party hat</option><option value="popper">Party popper</option><option value="blower">Paper blower</option><option value="fireworks">Fireworks</option><option value="desk-pop">Fictional desk pop</option><option value="passer">Passing colleague</option><option value="cleaner">Cleaning robot</option><option value="delivery-cart">Delivery cart</option><option value="coffee">Copier coffee</option><option value="birthday">Birthday gathering</option><option value="smoke-break">Smoke break with Bell</option><option value="desk-top">Hidden spinning top</option><option value="desk-keepsake">Rubber duck keepsake</option><option value="wrist-check">Wrist maintenance</option><option value="duck-squeak">A confidential squeak</option><option value="cart-double-take">The cart has second thoughts</option></select><button id="preview-life">Preview decoration</button><p id="life-preview-status">These previews are office fiction and do not change work facts.</p></details>
             <details class="office-preview" id="atmosphere-settings">
               <summary>Window, time &amp; weather</summary>
               <label class="check-label"><input id="atmosphere-enabled" type="checkbox" checked> Animated sunlight and weather</label>

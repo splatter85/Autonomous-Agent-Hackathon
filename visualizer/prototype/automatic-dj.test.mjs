@@ -95,6 +95,39 @@ test('manifest bounds local sources and accepts low analysis confidence as plain
   assert.equal(validateDjConfig(invalidTiming).groups.calm[0].timing, null);
 });
 
+test('v1 music manifests allow 50 distinct tracks while keeping the 20-file folder cap', () => {
+  const library = (...counts) => {
+    const groups = {calm: [], ramp: [], high: []};
+    const tracks = Object.keys(groups).flatMap((group, index) =>
+      Array.from({length: counts[index]}, (_, offset) => {
+        const track = item(group + '-' + offset, 120);
+        groups[group].push(track.id);
+        return track;
+      }));
+    return {version:1, groups, tracks};
+  };
+  for (const counts of [[20,11,0], [20,20,10]]) {
+    const {groups} = validateDjConfig(library(...counts));
+    assert.deepEqual(Object.values(groups).map(group => group.length), counts);
+  }
+  assert.throws(() => validateDjConfig(library(20,20,11)), /Invalid music configuration/);
+  assert.throws(() => validateDjConfig(library(21,10,0)), /Invalid music group/);
+});
+
+test('track trims can reach the padded six-minute boundary', () => {
+  const withTrim = trim => {
+    const config = configured();
+    config.tracks[0].trim = trim;
+    return validateDjConfig(config).groups.calm[0];
+  };
+  const track = withTrim({in:350.25,out:360.25});
+  assert.equal(track.in, 350.25);
+  assert.equal(track.out, 360.25);
+  assert.throws(() => withTrim({in:350.251,out:360.25}), /Invalid music trim/);
+  assert.throws(() => withTrim({in:350,out:360.251}), /Invalid music trim/);
+  assert.throws(() => withTrim({in:350,out:353.999}), /Invalid music trim/);
+});
+
 test('selection avoids immediate repeat and unqualified musical metadata cannot force an effect', () => {
   const parsed = validateDjConfig(configured());
   const track = parsed.groups.calm[0];
@@ -234,25 +267,71 @@ async function until(check) {
   assert.fail('State did not settle');
 }
 
+test('a shared soundtrack takes precedence without reading or replacing saved browser music', async () => {
+  for (const shared of [true, false]) {
+    const context = new AudioContext();
+    context.allowed = true;
+    const config = configured();
+    const local = configured();
+    local.tracks[0] = item('local-calm', 110);
+    local.groups.calm = ['local-calm'];
+    const served = fetchFixture(config);
+    let localReads = 0;
+    let localAudioReads = 0;
+    const dj = createAutomaticDj({
+      contextFactory: () => context, locks: singleLock(), storage: {getItem: () => '.35'},
+      inspectDuration: async () => 40, tickInterval: 5,
+      readLocalManifest: async () => { localReads++; return local; },
+      readLocalBytes: async () => { localAudioReads++; return Uint8Array.of(110); },
+      fetchFile: async url => {
+        const response = await served(url);
+        if (shared && url.pathname.endsWith('.json')) {
+          response.headers.set('X-Workshop-Music-Library', 'shared-v1');
+        }
+        return response;
+      }
+    });
+    try {
+      dj.start();
+      await until(() => dj.getState().trackId === (shared ? 'calm-a' : 'local-calm'));
+      assert.equal(localReads, shared ? 0 : 1);
+      assert.equal(localAudioReads, shared ? 0 : 1);
+    } finally {
+      dj.dispose();
+    }
+  }
+});
+
 test('audio owner resumes only when allowed, schedules EQ/tempo on audio time and honors zero during overlap', async () => {
   const context = new AudioContext();
   const reports = [];
   const values = new Map([['operator-workshop.music-volume.v1', '.34']]);
   const storage = { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) };
   let now = 0;
+  const config=configured();
+  config.country={tracks:['ramp-a'],during:['calm']};
   const dj = createAutomaticDj({ now: () => now, storage, locks: singleLock(), contextFactory: () => context,
     onStatus: state => reports.push(state),
-    fetchFile: fetchFixture(configured()), tickInterval: 5, inspectDuration: async () => 40 });
+    fetchFile: fetchFixture(config), tickInterval: 5, inspectDuration: async () => 40 });
   try {
     dj.start();
     await until(() => dj.getState().status === 'permission');
     assert.equal(dj.getState().ownsPlayback, false);
+    assert.equal(dj.getAudibleTrack(), null, 'permission-blocked volume has no playing deck');
     assert.equal(context.resumeAttempts, 1);
     context.allowed = true;
     dj.unlock();
     await until(() => context.sources.length === 1);
+    assert.equal(dj.getState().trackId, 'calm-a');
+    assert.equal(dj.getAudibleTrack(), null, 'the selected deck waits for its scheduled start');
+    context.currentTime = context.sources[0].startedAt;
+    assert.equal(dj.getAudibleTrack(), null, 'the start sample has zero gain');
     context.currentTime = 1;
     await until(() => dj.getState().status === 'playing');
+    const outgoing = dj.getAudibleTrack();
+    assert.deepEqual(outgoing, {trackId:'calm-a',country:false});
+    assert.ok(Object.isFrozen(outgoing));
+    assert.equal(dj.getAudibleTrack(), outgoing);
     const master = context.gains[1].gain;
     assert.equal(master.events.at(-1).value, .34);
     dj.observe(observation(1, 1));
@@ -271,7 +350,14 @@ test('audio owner resumes only when allowed, schedules EQ/tempo on audio time an
     dj.observe(observation(2, 10, 'active', { scope: 'new/run/worker/queue' }));
     assert.deepEqual(dj.getState().planned, plan);
     context.currentTime = plan.startsAt + 1;
+    assert.equal(dj.getState().trackId, 'ramp-a', 'existing handoff presentation contract');
+    assert.equal(dj.getAudibleTrack(), outgoing, 'outgoing gain is still dominant');
+    context.currentTime = (plan.startsAt + plan.endsAt) / 2;
+    assert.deepEqual(dj.getAudibleTrack(), {trackId:'ramp-a',country:true});
+    context.currentTime = plan.endsAt + .01;
+    assert.deepEqual(dj.getAudibleTrack(), {trackId:'ramp-a',country:true});
     dj.setVolume(0);
+    assert.equal(dj.getAudibleTrack(), null, 'mute takes effect before the release heartbeat');
     assert.deepEqual(master.events.at(-1), { method: 'ramp', at: context.currentTime + .035, value: 0 });
     assert.equal(storage.getItem('operator-workshop.music-volume.v1'), '0');
     context.currentTime += .04;
@@ -307,6 +393,7 @@ test('two instances serialize ownership and missing assets leave another selecte
     }
     await until(() => djs[1].getState().status === 'other' && djs[0].getState().trackId === 'ramp-a');
     assert.equal(contexts[1].sources.length, 0);
+    assert.equal(djs[1].getAudibleTrack(), null, 'queued owner cannot report another tab’s deck');
     contexts[0].currentTime = 1;
     djs[0].dispose();
     await until(() => djs[1].getState().trackId === 'ramp-a');
@@ -317,12 +404,86 @@ test('two instances serialize ownership and missing assets leave another selecte
     assert.equal(contexts[1].sources.length, 2);
     assert.equal(contexts[1].sources[1].startedAt, end);
     assert.equal(contexts[1].sources[0].stops[0], end);
+    assert.deepEqual(djs[1].getAudibleTrack(), {trackId:'ramp-a',country:false});
+    contexts[1].currentTime = end;
+    assert.equal(djs[1].getAudibleTrack(), null, 'sequential handoff boundary has zero gain');
     contexts[1].currentTime = end + .05;
+    assert.deepEqual(djs[1].getAudibleTrack(), {trackId:'ramp-a',country:false});
     await until(() => djs[1].getState().planned === null);
     assert.equal(contexts[1].sources.length, 2);
   } finally {
     djs.forEach(dj => dj.dispose());
   }
+});
+
+test('Country folder membership stays independent of workload and validates content references',()=>{
+  const legacy=validateDjConfig(configured());
+  assert.equal(legacy.groups.ramp[0].country,false);
+  assert.deepEqual(legacy.countryOnly,[]);
+  const config=configured();
+  config.tracks.push(item('interlude',90));
+  config.country={tracks:['ramp-a','interlude'],during:['calm']};
+  const parsed=validateDjConfig(config);
+  assert.deepEqual(parsed.countryOnly.map(track=>track.id),['interlude']);
+  assert.equal(parsed.groups.ramp[0].country,true,'explicit workload placement retains Country identity');
+  for(const country of [{tracks:['missing'],during:[]},{tracks:['interlude','interlude'],during:[]},
+    {tracks:[],during:['cold']},{tracks:[],during:['calm','calm']},null]){
+    assert.throws(()=>validateDjConfig({...config,country}));
+  }
+  config.groups={calm:[],ramp:[],high:[]};
+  assert.equal(validateDjConfig(config).selected,true,'enabled Country-only library');
+  config.country.during=[];
+  assert.equal(validateDjConfig(config).selected,false,'no assigned or scheduled music');
+});
+
+test('normal songs take the first two turns, Country interludes yield to workload changes',async()=>{
+  const context=new AudioContext(true);
+  const config=configured();
+  config.tracks.push(item('interlude',90));
+  config.country={tracks:['interlude','high-a'],during:['calm']};
+  let now=0;
+  const dj=createAutomaticDj({contextFactory:()=>context,locks:singleLock(),now:()=>now,
+    storage:{getItem:()=>'.4'},fetchFile:fetchFixture(config),tickInterval:5,inspectDuration:async()=>40});
+  try{
+    dj.start();await until(()=>context.sources.length===1);
+    const firstEnd=context.sources[0].stops[0];
+    context.currentTime=firstEnd-5;
+    await until(()=>dj.getState().planned?.technique==='sequential-repeat');
+    assert.equal(dj.getState().planned.successorId,'calm-a');
+    context.currentTime=firstEnd+.01;
+    await until(()=>dj.getState().planned===null);
+    context.currentTime=context.sources[1].stops[0]-6;
+    await until(()=>dj.getState().planned?.successorId==='interlude');
+    const interlude=dj.getState().planned;
+    context.currentTime=interlude.startsAt+.05;
+    assert.deepEqual(dj.getAudibleTrack(),{trackId:'calm-a',country:false});
+    context.currentTime=interlude.endsAt+.01;
+    await until(()=>dj.getState().planned===null);
+    assert.deepEqual(dj.getAudibleTrack(),{trackId:'interlude',country:true});
+    dj.observe(observation(1,1));now=8100;
+    await until(()=>dj.getState().target==='ramp'&&dj.getState().planned?.successorId==='ramp-a');
+    const ramp=dj.getState().planned;
+    context.currentTime=ramp.endsAt+.01;
+    assert.deepEqual(dj.getAudibleTrack(),{trackId:'ramp-a',country:false});
+  }finally{dj.dispose();}
+});
+
+test('empty workload folder admits only an authorized Country pace',async()=>{
+  const context=new AudioContext(true);
+  const config=configured();
+  config.groups={calm:[],ramp:[],high:[]};
+  config.country={tracks:['high-a'],during:['ramp']};
+  let now=0;
+  const dj=createAutomaticDj({contextFactory:()=>context,locks:singleLock(),now:()=>now,
+    storage:{getItem:()=>'.4'},fetchFile:fetchFixture(config),tickInterval:5,inspectDuration:async()=>40});
+  try{
+    dj.start();await until(()=>dj.getState().status==='missing');
+    assert.equal(context.sources.length,0);assert.equal(dj.getAudibleTrack(),null);
+    dj.observe(observation(1,1));now=8100;
+    await until(()=>context.sources.length===1);
+    context.currentTime=1;
+    assert.deepEqual(dj.getAudibleTrack(),{trackId:'high-a',country:true});
+  }finally{dj.dispose();}
 });
 
 test('empty selections keep the slider at zero and avoid constructing a context', async () => {
@@ -341,21 +502,38 @@ test('empty selections keep the slider at zero and avoid constructing a context'
   }
 });
 
-test('duration preflight rejects excessive media before decoding', async () => {
-  const context = new AudioContext(true);
-  context.decodeAudioData = () => assert.fail('Oversized duration reached the decoder');
-  let inspected = 0;
-  const dj = createAutomaticDj({ storage: null, locks: singleLock(), fetchFile: fetchFixture(configured()),
-    contextFactory: () => context, tickInterval: 5, inspectDuration: async () => { inspected++; return 7200; } });
-  try {
-    dj.start();
-    dj.setVolume(.5);
-    dj.unlock();
-    await until(() => inspected === 1 && dj.getState().status === 'missing');
-    assert.equal(context.sources.length, 0);
-    assert.equal(dj.getState().volume, .5);
-  } finally {
-    dj.dispose();
+test('playback checks six-minute metadata and decoded duration independently', async t => {
+  for (const [metadata, decoded, expectedDecodes, plays] of [
+    [360, 360, 1, true],
+    [360.045708, 360, 1, true], // CBR MP3 without a Xing tag.
+    [360.25, 360.25, 1, true],
+    [360.251, 360, 0, false],
+    [360, 360.251, 1, false],
+    [7200, 360, 0, false]
+  ]) {
+    await t.test(`metadata ${metadata}, decoded ${decoded}`, async () => {
+      const context = new AudioContext(true);
+      let inspected = 0;
+      let decodes = 0;
+      context.decodeAudioData = async () => {
+        decodes++;
+        return {duration:decoded,numberOfChannels:2};
+      };
+      const dj = createAutomaticDj({ storage: null, locks: singleLock(), fetchFile: fetchFixture(configured()),
+        contextFactory: () => context, tickInterval: 5, inspectDuration: async () => { inspected++; return metadata; } });
+      try {
+        dj.start();
+        dj.setVolume(.5);
+        dj.unlock();
+        await until(() => inspected === 1 && (plays ? context.sources.length > 0 : dj.getState().status === 'missing'));
+        assert.equal(decodes, expectedDecodes);
+        assert.equal(context.sources.length, plays ? 1 : 0);
+        assert.equal(dj.getState().volume, .5);
+        if (!plays) assert.equal(dj.getAudibleTrack(), null);
+      } finally {
+        dj.dispose();
+      }
+    });
   }
 });
 
@@ -390,5 +568,139 @@ test('extended context interruption relinquishes ownership before the old page c
     assert.equal(djs[0].getState().ownsPlayback, false);
   } finally {
     djs.forEach(dj => dj.dispose());
+  }
+});
+
+test('only an eligible running music owner reads the bass analyser, releasing it on disposal',async()=>{
+  const context = new AudioContext(true), doc = new EventTarget();
+  doc.defaultView = new EventTarget();
+  let creates=0,reads=0,closed=false;
+  context.createAnalyser=()=>{
+    creates++;
+    return {frequencyBinCount:1024,getFloatFrequencyData(bins){reads++;bins.fill(-Infinity);},
+      disconnect(){closed=true;}};
+  };
+  const dj=createAutomaticDj({browserDocument:doc,contextFactory:()=>context,locks:singleLock(),
+    storage:{getItem:()=>'.35'},fetchFile:fetchFixture(configured()),tickInterval:5,inspectDuration:async()=>40});
+  try {
+    assert.equal(dj.sampleMusicPulse(true),0);
+    dj.start();await until(()=>context.sources.length>0);
+    assert.equal(dj.sampleMusicPulse(true),0);
+    assert.equal(creates,0,'scheduled deck is silent before its start time');
+    context.currentTime=.5;
+    assert.equal(dj.sampleMusicPulse(false),0);assert.equal(creates,0);
+    assert.equal(dj.sampleMusicPulse(true),0);assert.deepEqual([creates,reads],[1,1]);
+    doc.hidden=true;assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,1);
+    assert.equal(dj.getAudibleTrack(),null);
+    doc.hidden=false;context.setState('suspended');assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,1);
+    assert.equal(dj.getAudibleTrack(),null);
+    context.setState('running');context.currentTime=.6;dj.sampleMusicPulse(true);assert.equal(reads,2);
+    assert.equal(dj.getAudibleTrack().trackId,'calm-a');
+    context.currentTime=100;
+    assert.equal(dj.getAudibleTrack(),null,'expired before delayed heartbeat or onended delivery');
+    const hide = new Event('pagehide');
+    Object.defineProperty(hide,'persisted',{value:true});
+    doc.defaultView.dispatchEvent(hide);
+    assert.equal(dj.getAudibleTrack(),null);
+    dj.setVolume(0);assert.equal(dj.sampleMusicPulse(true),0);assert.equal(reads,2);
+  }finally{dj.dispose();}
+  assert.equal(dj.sampleMusicPulse(true),0);assert.ok(closed);assert.equal(reads,2);
+  assert.equal(dj.getAudibleTrack(),null,'disposed instance');
+});
+
+test('entertainment eligibility is explicit, deterministic across tag overlap and deduplicated by content',()=>{
+  const config=configured();
+  config.tracks.push(item('both',110),item('land',115));
+  config['boy-band']={tracks:['both','land','calm-a'],during:['high']};
+  config['k-pop']={tracks:['both','calm-a'],during:['ramp','high']};
+  config.country={tracks:['both','land','calm-a'],during:['high']};
+  const parsed=validateDjConfig(config);
+  assert.deepEqual(parsed.interludes.calm,[]);
+  assert.deepEqual(parsed.interludes.ramp.map(t=>t.id),['both']);
+  assert.deepEqual(parsed.interludes.high.map(t=>t.id),['both','land']);
+  assert.equal(parsed.interludes.ramp[0].performanceGenre.ramp,'k-pop');
+  assert.equal(parsed.interludes.high[0].performanceGenre.high,'boy-band');
+  assert.equal(parsed.groups.calm[0].performanceGenre.calm,'boy-band');
+  assert.equal(parsed.groups.calm[0].country,true);
+  for(const bad of [null,{tracks:['missing'],during:[]},{tracks:['both','both'],during:['calm']},
+    {tracks:['both'],during:['calm','calm']}]) {
+    assert.throws(()=>validateDjConfig({...config,'k-pop':bad}));
+  }
+});
+
+test('performance clock follows dominance, pitched media position and rate return on the actual deck',async()=>{
+  const context=new AudioContext(true),doc=new EventTarget(),config=configured();
+  doc.defaultView=new EventTarget();
+  config['boy-band']={tracks:['calm-a'],during:[]};
+  config['k-pop']={tracks:['ramp-a'],during:[]};
+  config.country={tracks:['ramp-a'],during:[]};
+  let now=0;
+  const dj=createAutomaticDj({contextFactory:()=>context,locks:singleLock(),browserDocument:doc,now:()=>now,
+    storage:{getItem:()=>'.3'},fetchFile:fetchFixture(config),inspectDuration:async()=>40,tickInterval:5});
+  try {
+    assert.equal(dj.getPerformancePlayback(),null);
+    dj.start();await until(()=>context.sources.length===1);
+    assert.equal(dj.getPerformancePlayback(),null,'scheduled, still silent');
+    context.currentTime=2.09;await until(()=>dj.getPerformancePlayback());
+    const first=dj.getPerformancePlayback();
+    assert.equal(first.trackId,'calm-a');assert.equal(first.genre,'boy-band');
+    assert.ok(Math.abs(first.position-2)<.001);assert.ok(Math.abs(first.beat-Math.round(first.beat))<.04);
+    assert.ok(first.playing && first.confidence>=.72);
+    dj.observe(observation(1,1));context.currentTime=12.11;now=8001;
+    await until(()=>dj.getState().planned?.technique==='beat-eq');
+    const plan=dj.getState().planned;
+    context.currentTime=plan.startsAt+1;
+    assert.equal(dj.getPerformancePlayback().deckId,first.deckId);
+    context.currentTime=(plan.startsAt+plan.endsAt)/2;
+    await until(()=>dj.getPerformancePlayback()?.genre==='k-pop');
+    const mid=dj.getPerformancePlayback();
+    assert.equal(mid.trackId,'ramp-a');assert.notEqual(mid.deckId,first.deckId);
+    assert.equal(dj.getAudibleTrack().country,true);
+    assert.ok(Math.abs(mid.position-(context.currentTime-plan.startsAt)*plan.rate)<.001);
+    assert.ok(Math.abs(mid.bpm-120)<.3);
+    const span=4*60/120;
+    context.currentTime=plan.endsAt+span/2;
+    const ramp=dj.getPerformancePlayback();
+    assert.equal(ramp.deckId,mid.deckId);
+    assert.ok(Math.abs(ramp.bpm-121.5)<.3);
+    const elapsed=context.currentTime-plan.endsAt;
+    const media=(plan.endsAt-plan.startsAt)*plan.rate + elapsed*(plan.rate+(1-plan.rate)*.25);
+    assert.ok(Math.abs(ramp.position-media)<.001);
+    assert.ok(Math.abs((ramp.beat-mid.beat)-(ramp.position-mid.position)*123/60)<.04);
+    doc.hidden=true;assert.equal(dj.getPerformancePlayback(),null);doc.hidden=false;
+    context.setState('suspended');assert.equal(dj.getPerformancePlayback(),null);
+    context.setState('running');assert.equal(dj.getPerformancePlayback().deckId,mid.deckId);
+    dj.setVolume(0);assert.equal(dj.getPerformancePlayback(),null);
+  } finally {dj.dispose();}
+  assert.equal(dj.getPerformancePlayback(),null);
+});
+
+test('a repeating tagged recording receives a new occurrence while forged timing over quiet audio yields no clock',async()=>{
+  for(const periodic of [true,false]) {
+    const config=configured(), context=new AudioContext(true);
+    config['k-pop']={tracks:['calm-a'],during:['calm']};
+    context.decodeAudioData=async()=>fixture(120,periodic);
+    const dj=createAutomaticDj({contextFactory:()=>context,locks:singleLock(),storage:{getItem:()=>'.4'},
+      fetchFile:fetchFixture(config),inspectDuration:async()=>40,tickInterval:5});
+    try{
+      dj.start();await until(()=>context.sources.length===1);
+      context.currentTime=2;
+      if (!periodic) {
+        assert.ok(dj.getBeatPhase(),'legacy manifest phase still available for its existing consumers');
+        await wait(40);
+        assert.equal(dj.getPerformancePlayback(),null);
+        continue;
+      }
+      await until(()=>dj.getPerformancePlayback());
+      const first=dj.getPerformancePlayback().deckId;
+      context.currentTime=35;
+      await until(()=>dj.getState().planned?.technique==='sequential-repeat');
+      const start=dj.getState().planned.startsAt;
+      context.currentTime=start;
+      assert.equal(dj.getPerformancePlayback(),null,'new source starts at zero gain');
+      context.currentTime=start+1;
+      assert.notEqual(dj.getPerformancePlayback().deckId,first);
+      assert.ok(Math.abs(dj.getPerformancePlayback().position-1)<.001);
+    }finally{dj.dispose();}
   }
 });

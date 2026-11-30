@@ -4,7 +4,7 @@ What it does: checks Python, installs the pinned Python packages (requirements.t
 interpreter if they are missing, checks Hermes and Docker, creates the desk folders if missing,
 copies the Operator guide and skills into the desk if missing, starts the loopback-only Mailpit
 sandbox, writes its SMTP and HTTP endpoints to DESK/mail.json if missing (reply.py and invite.py
-read it), makes the "Start Desk" and "Stop Desk" shortcuts (setup/launch.py) in the desk folder, and
+read it), makes the "Launch Desk" and "Stop Desk" shortcuts (setup/launch.py) in the desk folder, and
 prints the next steps with this interpreter and absolute paths. --desktop-shortcut also puts them on the
 Desktop; nothing goes there without it.
 What it never does without --start: create Hermes profiles or sessions (setup/enroll.py does that), store
@@ -467,6 +467,7 @@ def make_shortcuts(desk: Path, args) -> str:
     import launch
     named = args.compose_project != PROJECT or args.explicit_project
     try:
+        launch.record_env(desk)  # what this Setup ran with (HERMES_HOME and the like), for a double click
         made = launch.make_shortcuts(desk, desktop=args.desktop_shortcut,
                                      compose_project=args.compose_project if named else None,
                                      permissions=args.permissions, no_mailpit=args.no_mailpit,
@@ -545,7 +546,7 @@ def main(argv=None):
                     help=f'Mailpit Compose project (default {PROJECT}, or AGENTWARE_COMPOSE_PROJECT); a second desk '
                          'on this machine needs its own name and ports')
     ap.add_argument('--desktop-shortcut', action='store_true',
-                    help='also put the Start Desk and Stop Desk shortcuts on the Desktop (default: desk folder only)')
+                    help='also put the Launch Desk and Stop Desk shortcuts on the Desktop (default: desk folder only)')
     start = ap.add_argument_group('one-command start (--start)')
     start.add_argument('--start', action='store_true',
                        help='after the checks: enroll, owner key, one watcher and one monitor, enrollment messages, '
@@ -619,7 +620,7 @@ def main(argv=None):
                   f'http {ports["http"]}, smtp {ports["smtp"]}')
             print(f'      Mail endpoints: {write_mail_config(desk, ports)}')
         if args.dry_run:
-            print('      Shortcuts: would make Start Desk and Stop Desk in the desk folder'
+            print('      Shortcuts: would make Launch Desk and Stop Desk in the desk folder'
                   + (' and on the Desktop' if args.desktop_shortcut else ''))
         else:
             print(f'      Shortcuts: {make_shortcuts(desk, args)}')

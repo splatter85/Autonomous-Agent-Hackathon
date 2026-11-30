@@ -1,0 +1,12 @@
+{
+  "operation": "update",
+  "item_id": "agent-visualizer-receiving-delivery",
+  "expected_revision": "4c92df5c12113a6f2013f635aa0a03461396ed334dcbd0a117e7d9fa8b766b32",
+  "changes": {
+    "status": "active"
+  },
+  "progress": {
+    "percent": null,
+    "basis": "E1 geometry/source contract investigation underway on owner-approved Package E branch; three native GPT-6.2 Astra Ultra helpers own disjoint equipment, courier, and qualification scopes. Existing 213 tests pass. E2–E6 not yet qualified."
+  }
+}

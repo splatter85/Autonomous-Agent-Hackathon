@@ -1,3 +1,4 @@
+import {parseCapture} from './receiving-arrivals.mjs';
 // Reducer for a supplied, sanitized export. It has no clock, network, storage or DOM.
 const scopeFields = ['source', 'run', 'worker', 'queue'];
 const sets = ['received', 'completed', 'reviews', 'dispatched', 'delivered'];
@@ -351,13 +352,16 @@ function eventPayload(packet, version) {
   }
   if (typeof packet.type !== 'string' || !Object.hasOwn(eventFields, packet.type)) throw new TypeError('Unknown observation type');
   const keys = eventFields[packet.type];
-  record(packet, ['kind', 'seq', 'type', ...keys], 'event');
+  const hasCapture = version === 2 && packet.type === 'received' && Object.hasOwn(packet, 'capture');
+  record(packet, ['kind', 'seq', 'type', ...keys, ...(hasCapture ? ['capture'] : [])], 'event');
   if (packet.type === 'activity') return {type: packet.type, value: activity(packet.value)};
   if (packet.type === 'role') {
     if (!roles.includes(packet.role)) throw new TypeError('Unknown role');
     return {type: packet.type, role: packet.role, active: boolean(packet.active)};
   }
-  return Object.fromEntries([['type', packet.type], ...keys.map(key => [key, identifier(packet[key])])]);
+  const payload = Object.fromEntries([['type', packet.type], ...keys.map(key => [key, identifier(packet[key])])]);
+  if (hasCapture) payload.capture = parseCapture(packet.capture);
+  return payload;
 }
 
 function retainQueueEntry(state, entry) {
@@ -468,7 +472,12 @@ function applyEvent(state, event, previouslyObserved) {
     case 'completed':
       if (previouslyObserved) break;
       if (quality[event.type] === 'current') {
-        if (facts[event.type] instanceof Set) facts[event.type].add(event.item);
+        if (facts[event.type] instanceof Set) {
+          if (event.type === 'received' && !facts.received.has(event.item)) {
+            state.cue = {type:'receipt', item:event.item, capture:event.capture ?? null};
+          }
+          facts[event.type].add(event.item);
+        }
         else quality[event.type] = 'stale'; // An absolute total cannot identify a redelivered item.
       }
       break;

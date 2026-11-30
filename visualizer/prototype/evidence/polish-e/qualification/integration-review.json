@@ -1,0 +1,363 @@
+{
+  "profile": "av20.independent-integration-review.v1",
+  "observedUTC": "2026-11-29T18:52:11.447958+00:00",
+  "host": "Windows Splatter",
+  "verifiedTargetCommit": "e2482242d73f9716e49324a29bd4b1851794721f",
+  "remoteReadback": {
+    "refs/heads/main": "e2482242d73f9716e49324a29bd4b1851794721f",
+    "refs/heads/work/agent-visualizer-polish-e-20261129": "e2482242d73f9716e49324a29bd4b1851794721f"
+  },
+  "ancestorPins": {
+    "C21": "b824b596d0554ecd174e2c11f2f7fa280d14a3c1",
+    "priorBuilderMain": "e2e6111283b52a4a11ff9691445823747d830bde",
+    "pickup": "209e63fbbed8e6f86a84b002697a8c5020e38887",
+    "runtime": "a85f798ef000934022b64dcfaba782e4e99552e2",
+    "qualificationMain": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+    "nativeCloseout": "3e859711f2d8070a7459add7e92fb03009b3b13e"
+  },
+  "releaseIdentity": {
+    "allowlistedPaths": 79,
+    "canonicalPathToGitBlobSHA256": "1168eb2aad412aad0d4196f5c78359d56e51e1d8ca2e8560d6d636d05dce612d",
+    "matchingPins": [
+      "a85f798ef000934022b64dcfaba782e4e99552e2",
+      "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+      "3e859711f2d8070a7459add7e92fb03009b3b13e",
+      "e2482242d73f9716e49324a29bd4b1851794721f"
+    ]
+  },
+  "board": {
+    "beforeCommit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+    "afterCommit": "e2482242d73f9716e49324a29bd4b1851794721f",
+    "itemCount": 30,
+    "changed": [
+      "agent-visualizer",
+      "agent-visualizer-receiving-delivery"
+    ],
+    "otherRecordCount": 28,
+    "otherRecordsSHA256": "2485401a513f1f6264100f68696f2f07c5a38f0bad26d01f2cf7d31a7587229b",
+    "stageOrderSHA256": "42d4d17e12446b6007f77178640818b702288750cc06fd3113c3a0be8d588b98",
+    "allLabelledStages": {
+      "AV0": {
+        "id": "agent-visualizer-av0",
+        "status": "completed"
+      },
+      "AV1": {
+        "id": "agent-visualizer-av1",
+        "status": "completed"
+      },
+      "AV2": {
+        "id": "agent-visualizer-av2",
+        "status": "completed"
+      },
+      "AV3": {
+        "id": "agent-visualizer-av3",
+        "status": "completed"
+      },
+      "AV4": {
+        "id": "agent-visualizer-av4",
+        "status": "completed"
+      },
+      "AV5": {
+        "id": "agent-visualizer-av5",
+        "status": "completed"
+      },
+      "AV6": {
+        "id": "agent-visualizer-av6",
+        "status": "completed"
+      },
+      "AV7": {
+        "id": "agent-visualizer-av7",
+        "status": "completed"
+      },
+      "AV8": {
+        "id": "agent-visualizer-av8",
+        "status": "completed"
+      },
+      "AV9": {
+        "id": "agent-visualizer-av9",
+        "status": "completed"
+      },
+      "AV10": {
+        "id": "agent-visualizer-av10",
+        "status": "completed"
+      },
+      "AV11": {
+        "id": "agent-visualizer-sound",
+        "status": "active"
+      },
+      "AV12": {
+        "id": "agent-visualizer-awareness",
+        "status": "completed"
+      },
+      "AV13": {
+        "id": "agent-visualizer-acting",
+        "status": "completed"
+      },
+      "AV14": {
+        "id": "agent-visualizer-cinematic",
+        "status": "completed"
+      },
+      "AV15": {
+        "id": "agent-visualizer-av-qualification",
+        "status": "active"
+      },
+      "AV16": {
+        "id": "agent-visualizer-av11",
+        "status": "blocked"
+      },
+      "AV17": {
+        "id": "agent-visualizer-av12",
+        "status": "active"
+      },
+      "AV18": {
+        "id": "agent-visualizer-living-workshop",
+        "status": "active"
+      },
+      "AV19": {
+        "id": "agent-visualizer-adaptive-music",
+        "status": "active"
+      },
+      "AV20": {
+        "id": "agent-visualizer-receiving-delivery",
+        "status": "completed"
+      }
+    },
+    "parentStatus": "active",
+    "boardFileSHA256": "276afc3ecf9b9ec54214266ed0bc5cae7e76efbb16a01172c369493646fe1099"
+  },
+  "boardRAMLinks": {
+    "parentBefore": 6,
+    "parentAfter": 7,
+    "addedOnly": "RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json",
+    "untouchedLinkGroups": [
+      "agentware-contest-stage-1",
+      "agentware-contest-stage-2"
+    ],
+    "unchangedPriorRAMObjects": 13
+  },
+  "ram": {
+    "commit": "e2482242d73f9716e49324a29bd4b1851794721f",
+    "path": "RAM/record-caec7e0018dd26d5bd3cf93367977d500253b05dfac319740af9ccc12e94ab8e.json",
+    "recordSHA256": "d4776c470c4d15d69de7de3f9fb7ef90d4b520b8a675cebdd98e67f90060b253",
+    "revision": 1,
+    "ident": {
+      "work_id": "agent-visualizer",
+      "memory_id": "closeout-fb0e7184544b2643f124",
+      "issuer_id": "chatgpt-av20-root",
+      "session_id": "minted-c525597034b94bc49ef1418bf8566c7b"
+    },
+    "nativeOutcome": "ok",
+    "nativeReadProfile": "eutonos.tokenslang.ram-read.v1",
+    "nativeReadView": "observed-local-files; publication-unverified",
+    "work": {
+      "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+      "path": "docs/WORK_ITEMS.md",
+      "sha256": "88f929258d2097f667f68e6cd61a349c33a128d7de8d1e9dbdf97de3f5e57f03",
+      "source_state": "committed",
+      "work_id": "agent-visualizer"
+    },
+    "sourceCount": 11,
+    "verifiedSources": [
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "a5be993f8d1fbff1ad5380c836781c409eb0886c",
+        "path": "visualizer/prototype/app.js",
+        "sha256": "d7aec702e62a794a3a1c064c8fda7fbe8a6285dfe3056b0015c7ddc4f712f8d8"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "6cb0755db1429d0ca0be4a78f9acbb20c8ff6183",
+        "path": "visualizer/prototype/receiving-arrivals.mjs",
+        "sha256": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "22ca42c9402678220729b37d788abc7e22322bde",
+        "path": "visualizer/prototype/receiving-couriers.mjs",
+        "sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "54d38236860679d642173b46daa892943b8fb73b",
+        "path": "visualizer/prototype/receiving-delivery.mjs",
+        "sha256": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "44c72bf418a9c0901798f5bf5502000068db78d8",
+        "path": "visualizer/prototype/receiving-equipment.mjs",
+        "sha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "c62b38ccb2899d8f77b730ee5805976af0740321",
+        "path": "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "sha256": "f7f2c17b0a08f49de4246e668154ee9031565d9a68d9ac15bad4c77a130927bb"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "466698573d6b068db1336ab3ad0989679e54c81e",
+        "path": "visualizer/release-files.txt",
+        "sha256": "7fb0bf49781ad0bc37de588f44bffebf29f94099a072cdf3cc2d9b0bbe26a223"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "4f9013883713b00a8e94b938c6cc5de5763474a2",
+        "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "sha256": "b571775bf21c6212fb0406ce29155af355f0b279d1bbd37fb898b3bb40ae9c82"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "95882041d5f3d3e172944d1f869cbbeebe83b710",
+        "path": "visualizer/CHECKPOINTS.md",
+        "sha256": "5f255b757fb2f70881b1a1eb231245b92a3fa95fea4c861f74d242e9229c41bb"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "ac80cfa1d199b9a81dd1a5571480055a7942e75c",
+        "path": "visualizer/POLISH_BACKLOG.md",
+        "sha256": "f63d37fcf41c34b7eef126fcedea8b210df0dde13f5482b140787d5ddfc964ea"
+      },
+      {
+        "commit": "1776a1fc7a8f494cbc1a1cebed5294e1b6b3ca46",
+        "evidence": "supplied",
+        "git_blob": "0e6cc72c25c47b0134ec43078c71599d80eb2819",
+        "path": "visualizer/RUNTIME_DISTRIBUTION.md",
+        "sha256": "b1539a0491f3e53939e97851feb7447275bc7a519ebc8657c4763bea4c2f5e21"
+      }
+    ],
+    "sourceFreshness": "matching",
+    "sourceStatus": [
+      {
+        "path": "visualizer/prototype/app.js",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/prototype/receiving-arrivals.mjs",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/prototype/receiving-couriers.mjs",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/prototype/receiving-delivery.mjs",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/prototype/receiving-equipment.mjs",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/release-files.txt",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/CHECKPOINTS.md",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/POLISH_BACKLOG.md",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      },
+      {
+        "path": "visualizer/RUNTIME_DISTRIBUTION.md",
+        "source_freshness": "matching",
+        "state": "unchanged-bytes"
+      }
+    ]
+  },
+  "nav": {
+    "commit": "e2482242d73f9716e49324a29bd4b1851794721f",
+    "source": "3e859711f2d8070a7459add7e92fb03009b3b13e",
+    "sourceFingerprint": "720c878e87f4525e6070b74b31d0f6d6d5290f8d0b09a8e6966bcfc778fb0938",
+    "baselinePathsRehashed": 279,
+    "mapsRehashed": {
+      "JOURNEYS.md": "0bc4e172833a2f1fea3e99668401ed8991a9384e19c003706246a92012485011",
+      "NAVIGATION.md": "d482bbcc66cc4f78cdd8b52a41a3a46391381c32b312d27c8d69cb5c46b678f1",
+      "SOURCE_FAMILIES.md": "791e851604e08d45393e0b37a6ad0d450758541d45544c215f1ba86c68893219",
+      "SURFACES.md": "4c7814e4628929a7800e20055b6073526388ebb07f60ec7a896624d5bd404a1b"
+    },
+    "status": "queue-complete",
+    "openPacket": null,
+    "runID": "av20-receiving-20261129",
+    "correctedRecords": [
+      "GAP-bootstrap",
+      "JRN-visualizer-av-qualification",
+      "JRN-visualizer-observations",
+      "SRC-visualizer-awareness",
+      "SRC-visualizer-campaign",
+      "SRC-visualizer-rig",
+      "SRC-visualizer-sound",
+      "SURF-operators-workshop"
+    ],
+    "debtPaths": [],
+    "debtRecords": [],
+    "allRecordsBefore": 12,
+    "allRecordsAfter": 12,
+    "changedRecordIDs": [
+      "GAP-bootstrap",
+      "JRN-visualizer-av-qualification",
+      "JRN-visualizer-observations",
+      "SRC-visualizer-awareness",
+      "SRC-visualizer-campaign",
+      "SRC-visualizer-rig",
+      "SRC-visualizer-sound",
+      "SURF-operators-workshop"
+    ],
+    "unchangedRecordCount": 4,
+    "unselectedScopeVerified": true,
+    "boundReportCanonicalSHA256": "ccb863adf8ba44e1ef2e5be51b9100e38c3fc868b35c494caccf3aea5c73d353",
+    "boundProposalCount": 8,
+    "inspectedPaths": 68,
+    "proposedContentsMatchedToGitMaps": [
+      "GAP-bootstrap",
+      "JRN-visualizer-av-qualification",
+      "JRN-visualizer-observations",
+      "SRC-visualizer-awareness",
+      "SRC-visualizer-campaign",
+      "SRC-visualizer-rig",
+      "SRC-visualizer-sound",
+      "SURF-operators-workshop"
+    ],
+    "sourceFingerprintRecomputed": true,
+    "nativeStatus": {
+      "outcome": "queue-complete",
+      "runID": "av20-receiving-20261129",
+      "sourceCurrent": true,
+      "mapsCurrent": true,
+      "unresolvedRecords": [],
+      "unresolvedPaths": [],
+      "semanticAcceptance": "unproven"
+    }
+  },
+  "scope": "Observed remote tips at this read. A later evidence-only commit can publish this receipt."
+}

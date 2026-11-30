@@ -59,6 +59,32 @@ export function atlasTravel(weights, gazeX, gazeY) {
   return {x,y};
 }
 
+const atlasExpressions = Object.freeze({
+  neutral: {x:0, y:0, scale:1},
+  focused: {x:0, y:0, scale:.94},
+  curious: {x:5, y:-3, scale:1.02},
+  happy: {x:0, y:0, scale:1.05},
+  concerned: {x:0, y:4, scale:.9},
+  sleepy: {x:0, y:6, scale:.91},
+  surprised: {x:0, y:0, scale:1.12},
+  delighted: {x:0, y:-2, scale:1.08},
+  determined: {x:0, y:2, scale:.87},
+  wake: {x:0, y:-5, scale:1.1}
+});
+
+/** Expression offsets share the fixed aperture with deliberate gaze and music motion. */
+export function atlasOpticPose({weights,gazeX,gazeY,expression,headBob,blink}={}) {
+  const shape=Object.hasOwn(atlasExpressions,expression)?atlasExpressions[expression]:atlasExpressions.neutral;
+  const gaze=atlasTravel(weights,gazeX,gazeY);
+  const x=clamp(gaze.x+shape.x,-30,30);
+  const travelY=11-3*Math.abs(x)/30;
+  // Leave the central blue core clear at the narrow ends of the aperture.
+  const coreLimit=Math.min(travelY,39.5-28*shape.scale);
+  const bob=clamp(Number.isFinite(headBob)?headBob:0,0,1);
+  const y=clamp(gaze.y+shape.y+(travelY-gaze.y)*.78*bob,-coreLimit,coreLimit);
+  return {x,y,scale:shape.scale,lid:blink?'closed':expression==='sleepy'?'drowsy':'open'};
+}
+
 function setAttribute(node, name, value) {
   if (node.getAttribute(name)!==value) node.setAttribute(name,value);
 }

@@ -1,0 +1,273 @@
+{
+  "profile": "eutonos.tokenslang.nav-report.v1",
+  "packetID": "RNAVL-packet-57119575150f1214afa7026e",
+  "sourceFingerprint": "242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330",
+  "sweepID": "C1-record-correction",
+  "inspectedPaths": [
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/campaigns/AGENT-VISUALIZER/README.md",
+    "visualizer/CHECKPOINTS.md",
+    "visualizer/POLISH_BACKLOG.md",
+    "visualizer/RUNTIME_DISTRIBUTION.md",
+    "visualizer/export_viewer.py",
+    "visualizer/prototype/README.md",
+    "visualizer/prototype/RUNTIME_INTERFACE.md",
+    "visualizer/prototype/app.js",
+    "visualizer/prototype/automatic-dj.config.json",
+    "visualizer/prototype/automatic-dj.mjs",
+    "visualizer/prototype/automatic-dj.test.mjs",
+    "visualizer/prototype/awareness.js",
+    "visualizer/prototype/background-colleagues.mjs",
+    "visualizer/prototype/background-colleagues.test.mjs",
+    "visualizer/prototype/cast-rig.js",
+    "visualizer/prototype/colleague-exchange.mjs",
+    "visualizer/prototype/grips.js",
+    "visualizer/prototype/index.html",
+    "visualizer/prototype/living-workshop.mjs",
+    "visualizer/prototype/living-workshop.test.mjs",
+    "visualizer/prototype/music-motion.mjs",
+    "visualizer/prototype/music-motion.test.mjs",
+    "visualizer/prototype/observation-feed.mjs",
+    "visualizer/prototype/observation-source.json",
+    "visualizer/prototype/observations.js",
+    "visualizer/prototype/package.json",
+    "visualizer/prototype/physical-status.mjs",
+    "visualizer/prototype/pixel-head.js",
+    "visualizer/prototype/polish.mjs",
+    "visualizer/prototype/polish.test.mjs",
+    "visualizer/prototype/qa/c21-export-viewer-test.py",
+    "visualizer/prototype/qa/polish-f-cast-check.mjs",
+    "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+    "visualizer/prototype/qa/polish-f-export-check.mjs",
+    "visualizer/prototype/qa/polish-f-inspection-check.mjs",
+    "visualizer/prototype/qa/polish-f-music-check.mjs",
+    "visualizer/prototype/qa/polish-f-performance.mjs",
+    "visualizer/prototype/qa/polish-f-preservation.py",
+    "visualizer/prototype/qa/polish-f-studio-check.mjs",
+    "visualizer/prototype/receiving-arrivals.mjs",
+    "visualizer/prototype/receiving-couriers.mjs",
+    "visualizer/prototype/receiving-equipment.mjs",
+    "visualizer/prototype/sound.js",
+    "visualizer/prototype/test-studio-catalog.mjs",
+    "visualizer/prototype/test-studio-inspector.mjs",
+    "visualizer/prototype/test-studio-inspector.test.mjs",
+    "visualizer/prototype/test-studio-performers.mjs",
+    "visualizer/prototype/test-studio-runtime.mjs",
+    "visualizer/prototype/test-studio.css",
+    "visualizer/prototype/test-studio.html",
+    "visualizer/prototype/test-studio.mjs",
+    "visualizer/release-files.txt"
+  ],
+  "inspectedRecordIDs": [
+    "GAP-bootstrap",
+    "JRN-visualizer-av-qualification",
+    "JRN-visualizer-observations",
+    "SRC-visualizer-awareness",
+    "SRC-visualizer-campaign",
+    "SRC-visualizer-rig",
+    "SRC-visualizer-sound",
+    "SURF-operators-workshop"
+  ],
+  "leadDispositions": [
+    {
+      "leadID": "RNAVL-lead-6f703321cd76d323c6",
+      "disposition": "confirmed",
+      "reason": "Reviewed the existing GAP-bootstrap route against the published F1-F6 qualification, changed primary source and non-author checks. Revised only its Package F route and preserved historical qualification and separate source/owner gates."
+    },
+    {
+      "leadID": "RNAVL-lead-16a2c0f3e85cb47718",
+      "disposition": "confirmed",
+      "reason": "Reviewed the existing JRN-visualizer-av-qualification route against the published F1-F6 qualification, changed primary source and non-author checks. Revised only its Package F route and preserved historical qualification and separate source/owner gates."
+    },
+    {
+      "leadID": "RNAVL-lead-dbebbb0329079f061e",
+      "disposition": "confirmed",
+      "reason": "Reviewed the existing JRN-visualizer-observations route against the published F1-F6 qualification, changed primary source and non-author checks. Revised only its Package F route and preserved historical qualification and separate source/owner gates."
+    },
+    {
+      "leadID": "RNAVL-lead-5d3280f3ff09b4527a",
+      "disposition": "confirmed",
+      "reason": "Reviewed the existing SRC-visualizer-awareness route against the published F1-F6 qualification, changed primary source and non-author checks. Revised only its Package F route and preserved historical qualification and separate source/owner gates."
+    },
+    {
+      "leadID": "RNAVL-lead-64070c9e2c40250bc0",
+      "disposition": "confirmed",
+      "reason": "Reviewed the existing SRC-visualizer-campaign route against the published F1-F6 qualification, changed primary source and non-author checks. Revised only its Package F route and preserved historical qualification and separate source/owner gates."
+    },
+    {
+      "leadID": "RNAVL-lead-44efd8a2a17c062ee6",
+      "disposition": "confirmed",
+      "reason": "Reviewed the existing SRC-visualizer-rig route against the published F1-F6 qualification, changed primary source and non-author checks. Revised only its Package F route and preserved historical qualification and separate source/owner gates."
+    },
+    {
+      "leadID": "RNAVL-lead-7ed1cc47f3f78e8032",
+      "disposition": "confirmed",
+      "reason": "Reviewed the existing SRC-visualizer-sound route against the published F1-F6 qualification, changed primary source and non-author checks. Revised only its Package F route and preserved historical qualification and separate source/owner gates."
+    },
+    {
+      "leadID": "RNAVL-lead-dd8b0dc98969f22d87",
+      "disposition": "confirmed",
+      "reason": "Reviewed the existing SURF-operators-workshop route against the published F1-F6 qualification, changed primary source and non-author checks. Revised only its Package F route and preserved historical qualification and separate source/owner gates."
+    }
+  ],
+  "omissionSearch": "Compared the issued eight Visualizer records with changed source, final allowlist, new inspector/colleague/music modules and their focused drivers. New implementation and QA dependencies are routed through the scoped records; four setup/source records are retained. This correction does not discover or semantically accept the whole repository.",
+  "proposedRecords": [
+    {
+      "recordID": "GAP-bootstrap",
+      "action": "revise",
+      "mapFile": "NAVIGATION.md",
+      "evidencePaths": [
+        "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/prototype/receiving-arrivals.mjs",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/observation-source.json",
+        "docs/ARCHITECTURE.md"
+      ],
+      "text": "### `GAP-bootstrap` Qualify Hermes source coverage, receipt captures and restart history\n- Kind: gap\n- Aliases: AV16 adapter source coverage; snapshot-only Hermes publisher; incremental capture adoption; Stage 4 historical receiving; actual destination evidence; consistent source cut; cross-process resume; historical maintained publisher gap; runtime source; implementation routes; observed bench evidence; runtime verification gap; C14 Builder handoff; synthetic studio source boundary; Package F separate source gate; synthetic music eligibility\n- Summary: The Hermes loopback publisher reached the viewer on the stable C21 desk and recovered from one interrupted poll. C21 independently corroborated the historical Stage 4 reports and destinations within their recorded scope. AV20 defines optional original capture evidence, while the snapshot-only publisher supplies no incremental arrivals. AV16 still needs source-consistent scope and time, complete per-facet coverage, stable identities and durable restart history. Package F uses a synthetic studio and synthetic audio fixtures for engineering checks. Completing F1-F6, captures or bass-driven head motion supplies no additional qualification of an actual producer or operational receipt.\n- Evidence: visualizer/prototype/RUNTIME_INTERFACE.md; docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/prototype/receiving-arrivals.mjs; visualizer/prototype/app.js; visualizer/prototype/observation-source.json; docs/ARCHITECTURE.md\n- Related: SRC-shared-inbox; SRC-bench-evidence\n- Review: gap\n- Revision: 242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330\n- History: C14 and the first C21 readback predated the implemented Hermes transport. The late upstream adapter passed the bounded stable-desk screen and polling check. The original Stage 4 evidence remains scoped to its recorded orders, reports and destination receipts.\n- Trigger: Revisit when entry-owned evidence establishes per-facet coverage and meaning, a source-consistent watermark and original freshness, stable identities and restart history under change.\n"
+    },
+    {
+      "recordID": "JRN-visualizer-av-qualification",
+      "action": "revise",
+      "mapFile": "JOURNEYS.md",
+      "evidencePaths": [
+        "visualizer/CHECKPOINTS.md",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/package.json",
+        "visualizer/prototype/qa/polish-f-studio-check.mjs",
+        "visualizer/prototype/qa/polish-f-inspection-check.mjs",
+        "visualizer/prototype/qa/polish-f-cast-check.mjs",
+        "visualizer/prototype/qa/polish-f-colleague-review.mjs",
+        "visualizer/prototype/qa/polish-f-music-check.mjs",
+        "visualizer/prototype/qa/polish-f-performance.mjs",
+        "visualizer/prototype/qa/polish-f-export-check.mjs",
+        "visualizer/prototype/qa/polish-f-preservation.py",
+        "visualizer/prototype/qa/c21-export-viewer-test.py",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "docs/campaigns/AGENT-VISUALIZER/README.md"
+      ],
+      "text": "### `JRN-visualizer-av-qualification` Trace standalone visual, motion and audio qualification\n- Kind: journey\n- Aliases: Package E qualification; 27 equipment combinations; twelve delivery matrix; 21 email positions; same-PC performance; AV20 native films; C20 frozen qualification; Package D D3 regression; Cinema ResizeObserver; actual Hermes browser qualification; four-cast visual qualification; 64-case matrix; browser recording; audio sync; queued intake nib contact; sound fatigue; 80 ms; C14 qualification defects; archive preservation; C16 headed Chrome; qualified source run; mute-audio; contact displacement control; Package F studio qualification; F1 F2 camera and transport checks; F3 continuous capture; F4 Lark Spool Pip review; F5 bass motion; F6 standalone export; 4340 native frame intervals\n- Summary: The checkpoints retain C20/C21 and Package E engineering evidence at their original source pins. Package F is qualified on Windows Splatter at runtime f388f7965dcf217788f050db7e75ed5bad653961. Its scope includes 275 unit tests, all 200 direct studio actions, 18 continuous capture bookmarks, independent bright/study supporting-cast contact and motion review, and actual bass-driven head/optic measurements with synthetic untagged PCM. The matched A/B/B/A comparison to F1/F2 covers 4,340 native intervals and twelve complete controlled office lifecycles. An 88-file exact Git export, twelve refresh boundaries and cold exported browser capture pass. Physical listening, fatigue and owner visual acceptance remain separate. Each report retains its actual source and native-time versus controlled-clock scope.\n- Evidence: visualizer/CHECKPOINTS.md; visualizer/prototype/README.md; visualizer/prototype/package.json; visualizer/prototype/qa/polish-f-studio-check.mjs; visualizer/prototype/qa/polish-f-inspection-check.mjs; visualizer/prototype/qa/polish-f-cast-check.mjs; visualizer/prototype/qa/polish-f-colleague-review.mjs; visualizer/prototype/qa/polish-f-music-check.mjs; visualizer/prototype/qa/polish-f-performance.mjs; visualizer/prototype/qa/polish-f-export-check.mjs; visualizer/prototype/qa/polish-f-preservation.py; visualizer/prototype/qa/c21-export-viewer-test.py; visualizer/RUNTIME_DISTRIBUTION.md; docs/campaigns/AGENT-VISUALIZER/README.md\n- Related: SRC-visualizer-campaign; SRC-visualizer-sound; SRC-visualizer-awareness; SRC-visualizer-rig\n- Review: candidate\n- Revision: 242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330\n"
+    },
+    {
+      "recordID": "JRN-visualizer-observations",
+      "action": "revise",
+      "mapFile": "JOURNEYS.md",
+      "evidencePaths": [
+        "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "visualizer/prototype/receiving-arrivals.mjs",
+        "visualizer/prototype/observation-feed.mjs",
+        "visualizer/prototype/observations.js",
+        "visualizer/prototype/observation-source.json",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/test-studio-runtime.mjs",
+        "visualizer/prototype/test-studio-inspector.mjs",
+        "visualizer/prototype/qa/polish-f-studio-check.mjs",
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "docs/ARCHITECTURE.md"
+      ],
+      "text": "### `JRN-visualizer-observations` Follow source observations from original receipt to Work and destination evidence\n- Kind: journey\n- Aliases: original capture evidence; received occurrence; source identity and replay; neutral unknown receipt; source-bound arrival; Hermes maintained feed; Stage 4 destination readback; source-to-screen recovery; scoped producer watermark; AV16 source-to-screen qualification; six historical receiving orders; sanitized export; transfer history; stale counters; dispatch and delivery; AV16 actual producer; saved not live; ETHOS Builder handoff; producer-owned snapshot; C14 observation architecture; maintained observation reader; C16 observer; authored fixture; fixed loopback GET; heartbeat expiry; producer-owned cut; synthetic rehearsal isolation; F3 capture provenance; F5 current activity gate\n- Summary: Start at the maintained observation contract. Only a new contiguous version 2 received event carrying authoritative original capture evidence can nominate an arrival from the accepted poll callback. Missing routes stay neutral; snapshots, imports, duplicates, catch-up and reconnect baselines stay quiet. C21's actual transport and historical reports/destinations retain their original scope. Package F's synthetic child suppresses source and sandbox startup before construction, including inspection and capture. In the normal viewer, music head motion requires current explicit idle or working evidence; stale, unknown and imported facts cannot imply activity or queue emptiness. Decorative head motion never changes a source fact or creates a receipt.\n- Evidence: visualizer/prototype/RUNTIME_INTERFACE.md; visualizer/prototype/receiving-arrivals.mjs; visualizer/prototype/observation-feed.mjs; visualizer/prototype/observations.js; visualizer/prototype/observation-source.json; visualizer/prototype/app.js; visualizer/prototype/test-studio-runtime.mjs; visualizer/prototype/test-studio-inspector.mjs; visualizer/prototype/qa/polish-f-studio-check.mjs; docs/campaigns/AGENT-VISUALIZER/README.md; docs/ARCHITECTURE.md\n- Related: SRC-visualizer-campaign; SURF-operators-workshop\n- Review: candidate\n- Revision: 242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330\n\n"
+    },
+    {
+      "recordID": "SRC-visualizer-awareness",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/music-motion.mjs",
+        "visualizer/prototype/music-motion.test.mjs",
+        "visualizer/prototype/automatic-dj.mjs",
+        "visualizer/prototype/pixel-head.js",
+        "visualizer/prototype/cast-rig.js",
+        "visualizer/prototype/polish.mjs",
+        "visualizer/prototype/polish.test.mjs",
+        "visualizer/prototype/awareness.js",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/qa/polish-f-music-check.mjs",
+        "visualizer/POLISH_BACKLOG.md"
+      ],
+      "text": "### `SRC-visualizer-awareness` Trace environmental gaze, courier acknowledgement and optional idle events\n- Kind: source-family\n- Aliases: courier acknowledgement; busy Worker suppression; unknown-route gaze; idle hands-free glance; Entertainment Director; discovery journal; hands-free idle presentation; Atlas sideways eye; gaze while writing; working glances; pen adjustment; eye-first turn; C16 workshop gaze; held paper cues; reduced motion; F2 worker rehearsal; idle pen sleep wake; natural awareness sample; actual bass head motion; musicHeadBob; Atlas fixed shell lens dip; writing phase exit\n- Summary: Awareness blends tracked gaze and registered head turns while primary choreography owns hands and objects. Package F adds a separate small head/optic displacement from measured attacks on the actual music bus. Eligible quiet idle and head-down working use current evidence; working amplitude is 65 percent of idle. Pixel, Sonny and C-3PO move at the neck; Atlas moves the lens within its fixed shell. Higher-priority actions, manual posing, reduced motion, music mute, pause, Stop, hiding and the writing-to-thinking transition clear the response. No additional animation loop or source mutation is introduced. The studio's music reference is descriptive and starts no soundtrack.\n- Evidence: visualizer/prototype/app.js; visualizer/prototype/music-motion.mjs; visualizer/prototype/music-motion.test.mjs; visualizer/prototype/automatic-dj.mjs; visualizer/prototype/pixel-head.js; visualizer/prototype/cast-rig.js; visualizer/prototype/polish.mjs; visualizer/prototype/polish.test.mjs; visualizer/prototype/awareness.js; visualizer/prototype/test-studio-catalog.mjs; visualizer/prototype/qa/polish-f-music-check.mjs; visualizer/POLISH_BACKLOG.md\n- Related: SRC-visualizer-rig; SRC-visualizer-sound; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330\n\n"
+    },
+    {
+      "recordID": "SRC-visualizer-campaign",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "docs/campaigns/AGENT-VISUALIZER/README.md",
+        "visualizer/CHECKPOINTS.md",
+        "visualizer/POLISH_BACKLOG.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md",
+        "visualizer/release-files.txt",
+        "visualizer/export_viewer.py",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/test-studio.html",
+        "visualizer/prototype/test-studio-catalog.mjs"
+      ],
+      "text": "### `SRC-visualizer-campaign` Find completed Package F, standalone delivery and retained AV20/C21 gates\n- Kind: source-family\n- Aliases: AV20 Package E handoff; receiving expansion; Package E source pin; canonical viewer release; C21 integration; pinned viewer export; Hermes entry adapter; cumulative Packages A through D; C20 evidence reconciliation; visualizer work items; AV0-AV17; Operator's Workshop campaign; C14 independent review; C12/C13 findings; Builder coordination; AV0-AV19; C15 living workshop; AV18 living workshop; AV19 automatic DJ; automatic DJ implementation prompt; C16 recovery; C16 native closeout; AV16 maintained observer; completed implementation evidence; Package F F1 F2 campaign; F3 successor handoff; F4 background colleagues; Package F event inventory; modular test studio; Package F completed F1 F2 F3 F4 F5 F6; f388f796 standalone88; Splatter58022; final Package F closeout\n- Summary: All six Package F engineering stages are completed on work/agent-visualizer-polish-f-20261129. The frozen runtime is f388f7965dcf217788f050db7e75ed5bad653961; its canonical standalone release contains 88 files. Follow the parent campaign, checkpoints and prototype guide to the final closeout, native records and immutable Splatter port 58022 preview. F3 supplies continuous capture and inspection, F4 original Lark/Spool/Pip colleagues, F5 supporting scene refinements and measured-bass head motion, and F6 consolidated Windows qualification. The original F1/F2 handoff is historical. Qualified Package E a85f798ef000934022b64dcfaba782e4e99552e2 and A-D/C21 remain intact. AV16 producer and owner visual/listening/fatigue gates remain separate; main and live desk deployment were not part of this target.\n- Evidence: docs/campaigns/AGENT-VISUALIZER/README.md; visualizer/CHECKPOINTS.md; visualizer/POLISH_BACKLOG.md; visualizer/RUNTIME_DISTRIBUTION.md; visualizer/release-files.txt; visualizer/export_viewer.py; visualizer/prototype/README.md; visualizer/prototype/test-studio.html; visualizer/prototype/test-studio-catalog.mjs\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification; JRN-visualizer-observations\n- Review: candidate\n- Revision: 242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330\n\n"
+    },
+    {
+      "recordID": "SRC-visualizer-rig",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "visualizer/prototype/background-colleagues.mjs",
+        "visualizer/prototype/background-colleagues.test.mjs",
+        "visualizer/prototype/living-workshop.mjs",
+        "visualizer/prototype/living-workshop.test.mjs",
+        "visualizer/prototype/colleague-exchange.mjs",
+        "visualizer/prototype/cast-rig.js",
+        "visualizer/prototype/pixel-head.js",
+        "visualizer/prototype/grips.js",
+        "visualizer/prototype/receiving-couriers.mjs",
+        "visualizer/prototype/receiving-equipment.mjs",
+        "visualizer/prototype/test-studio-inspector.mjs",
+        "visualizer/prototype/qa/polish-f-cast-check.mjs",
+        "visualizer/prototype/qa/polish-f-colleague-review.mjs"
+      ],
+      "text": "### `SRC-visualizer-rig` Find original supporting colleagues, courier geometry and registered Worker motion\n- Kind: source-family\n- Aliases: courier choreography; Bolt Reginald Tank Zip; twelve courier routines; email feeder and gripper; shared equipment geometry; receiving camera priority; P34 camera closeups; cast-specific writing shot; desk and window shots; qualified runtime art; Pixel rig; paper curl; capsule; work choreography; room registration; Aureus seated; finger articulation; contact shadows; C14 contact review; reduced motion; Stop pen; C16 rendered contact; tracked paper and pen; quiet office life; F2 canonical rig rehearsal; walking rolling colleague variants; Lark; Spool; Pip; background-colleagues; copier mouth and banner contacts; simpler grippers\n- Summary: Package F's background-colleagues module defines original Lark, Spool and Pip with distinct plated silhouettes, optics and simpler grippers; a Spool service variant occupies the fourth birthday station. Living Workshop retains passer, coffee and birthday timing while controlling grounded gait, wheel travel, visible cups, mouth/copier contacts, banner grips and the moving table handle. The qualified E courier and equipment modules retain four couriers, twelve routines and shared receiving anchors. The Worker keeps its registered limbs and object ownership; music movement composes only into the head or optic. The studio inspector frames or isolates the same canonical SVG rather than a separately maintained rig.\n- Evidence: visualizer/prototype/background-colleagues.mjs; visualizer/prototype/background-colleagues.test.mjs; visualizer/prototype/living-workshop.mjs; visualizer/prototype/living-workshop.test.mjs; visualizer/prototype/colleague-exchange.mjs; visualizer/prototype/cast-rig.js; visualizer/prototype/pixel-head.js; visualizer/prototype/grips.js; visualizer/prototype/receiving-couriers.mjs; visualizer/prototype/receiving-equipment.mjs; visualizer/prototype/test-studio-inspector.mjs; visualizer/prototype/qa/polish-f-cast-check.mjs; visualizer/prototype/qa/polish-f-colleague-review.mjs\n- Related: SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330\n\n"
+    },
+    {
+      "recordID": "SRC-visualizer-sound",
+      "action": "revise",
+      "mapFile": "SOURCE_FAMILIES.md",
+      "evidencePaths": [
+        "visualizer/prototype/sound.js",
+        "visualizer/prototype/automatic-dj.mjs",
+        "visualizer/prototype/automatic-dj.test.mjs",
+        "visualizer/prototype/music-motion.mjs",
+        "visualizer/prototype/music-motion.test.mjs",
+        "visualizer/prototype/automatic-dj.config.json",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/test-studio-runtime.mjs",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/qa/polish-f-music-check.mjs",
+        "visualizer/prototype/README.md",
+        "visualizer/RUNTIME_DISTRIBUTION.md"
+      ],
+      "text": "### `SRC-visualizer-sound` Find original cues, independent soundtrack and actual-bass motion signal\n- Kind: source-family\n- Aliases: courier footsteps; original receiving foley; feeder motors; scoped receiving cancellation; email latch timing; cast audio; room and surface acoustics; owner listening and fatigue; Workshop sounds; cue timing; Director and Continuity volumes; original foley; printer sound; automatic DJ; independent music; owner track groups; volume slider; ducking; F2 Preview sound; 49 sound auditions; studio cue catalogue; createMusicMeter; real bass attacks; music-only analyser; independent SFX and soundtrack\n- Summary: Workshop sound remains locally synthesized with independent effects and music controls. The canonical soundtrack list is empty; owner tracks stay local to the browser origin. Package F lazily samples the existing running DJ mix for repeated 36-155 Hz attacks through music-motion.mjs, without BPM tags, microphone input or another soundtrack. Sustained bass and treble-only passages do not drive a timed nod. Music ownership, actual scheduled playback, context state and volume gate sampling; disposal disconnects the analyser. The studio can explicitly audition existing effects but never starts automatic music. Native PCM, graph and visible-motion measurements are engineering evidence; physical listening and fatigue await the owner.\n- Evidence: visualizer/prototype/sound.js; visualizer/prototype/automatic-dj.mjs; visualizer/prototype/automatic-dj.test.mjs; visualizer/prototype/music-motion.mjs; visualizer/prototype/music-motion.test.mjs; visualizer/prototype/automatic-dj.config.json; visualizer/prototype/app.js; visualizer/prototype/test-studio-runtime.mjs; visualizer/prototype/test-studio-catalog.mjs; visualizer/prototype/qa/polish-f-music-check.mjs; visualizer/prototype/README.md; visualizer/RUNTIME_DISTRIBUTION.md\n- Related: SURF-operators-workshop; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330\n"
+    },
+    {
+      "recordID": "SURF-operators-workshop",
+      "action": "revise",
+      "mapFile": "SURFACES.md",
+      "evidencePaths": [
+        "visualizer/prototype/test-studio.html",
+        "visualizer/prototype/test-studio.css",
+        "visualizer/prototype/test-studio.mjs",
+        "visualizer/prototype/test-studio-runtime.mjs",
+        "visualizer/prototype/test-studio-inspector.mjs",
+        "visualizer/prototype/test-studio-inspector.test.mjs",
+        "visualizer/prototype/test-studio-catalog.mjs",
+        "visualizer/prototype/test-studio-performers.mjs",
+        "visualizer/prototype/app.js",
+        "visualizer/prototype/index.html",
+        "visualizer/prototype/physical-status.mjs",
+        "visualizer/prototype/README.md",
+        "visualizer/prototype/qa/polish-f-export-check.mjs"
+      ],
+      "text": "### `SURF-operators-workshop` Use the completed studio inspector, continuous captures and Workshop controls\n- Kind: surface\n- Aliases: Intake Incoming pipe Outgoing pipe; receiving equipment selectors; Animation Lab delivery preview; unknown route preview; original intake; physical status; Dispatch and Needs review controls; Hermes source badge; Current and Last known; P40 physical indicators; Cinema inspection; workstation preview; robot and room pickers; completion check; review triangle; Animation lab; Sound on; extra intake while writing; pending assignments; fixture badge; maintained observations; music volume; Package F test studio; searchable event inventory; 227 studio events; 200 direct 27 references; replay pause speed; canonical synthetic child; Inspect Scene Worker Receiving Office Gathering; solo inspection; timed bookmark; capture batch; contact sheet; silent Repeat\n- Summary: Open test-studio.html for the isolated nine-module inventory with 200 direct controls and 27 coupled references. Choose case, cast and room, then use Play/Replay, Pause/Resume, Stop/Reset and visual speed. Inspect Scene, Worker, Receiving, Office or Gathering; supported solo views preserve canonical geometry. Six finite recipes offer three timed bookmarks, bounded batch capture and silent Repeat. PNG, contact-sheet and JSON downloads record the observed synthetic scene; stateful work uses manual pause/capture. The ordinary Workshop retains source-specific Work controls and independent receiving equipment. Its owner-local soundtrack can drive subtle head motion during current eligible idle or head-down work; the studio starts no soundtrack or source and leaves normal preferences/discoveries untouched.\n- Evidence: visualizer/prototype/test-studio.html; visualizer/prototype/test-studio.css; visualizer/prototype/test-studio.mjs; visualizer/prototype/test-studio-runtime.mjs; visualizer/prototype/test-studio-inspector.mjs; visualizer/prototype/test-studio-inspector.test.mjs; visualizer/prototype/test-studio-catalog.mjs; visualizer/prototype/test-studio-performers.mjs; visualizer/prototype/app.js; visualizer/prototype/index.html; visualizer/prototype/physical-status.mjs; visualizer/prototype/README.md; visualizer/prototype/qa/polish-f-export-check.mjs\n- Related: SRC-visualizer-sound; SRC-visualizer-awareness; JRN-visualizer-av-qualification\n- Review: candidate\n- Revision: 242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330\n"
+    }
+  ],
+  "summary": "Correct eight existing Visualizer routes for completed F1-F6 at immutable runtime f388f7965dcf217788f050db7e75ed5bad653961 and qualification eb645d72f70e099eb4bd0f894c693aa2729a6b29. Retain all stable IDs, historical evidence and AV16/owner acceptance boundaries; team source inspection and independent reviews are scoped to this continuation."
+}

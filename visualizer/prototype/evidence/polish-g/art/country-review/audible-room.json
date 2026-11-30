@@ -1,0 +1,1275 @@
+{
+ "method": "Native production room, synthetic tagged waveform through real AudioContext, audible deck and Web Lock, speaker output muted, demo mode without observation. Scene stepped continuously in <=16ms slices. Existing sample controls trigger room vignettes.",
+ "served": {
+  "app.js": "124029407246641ec526f4e350f50a883a5dbe798f11acffc7a9bcd608c8cb28",
+  "country-wardrobe.mjs": "9da8d5c428d9d0a9e6d2d3932545f0e48283ddb2661f3735543011f47a26d2ae",
+  "living-workshop.mjs": "b72cd15056f76e5ef938049dcee637192df41bbcd530560fe0fe2ba1793bf565",
+  "automatic-dj.mjs": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6",
+  "cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+  "background-colleagues.mjs": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6",
+  "automatic-dj-core.mjs": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72"
+ },
+ "visibility": {
+  "coffee": [
+   {
+    "actorIndex": 0,
+    "identity": "pip",
+    "visibleHatPixels": 394,
+    "eyeDiffs": [
+     0
+    ],
+    "eyes": [
+     [
+      344.97847251593146,
+      332.47893199522423
+     ]
+    ]
+   },
+   {
+    "actorIndex": 1,
+    "identity": "spool",
+    "visibleHatPixels": 483,
+    "eyeDiffs": [
+     0
+    ],
+    "eyes": [
+     [
+      426.338227048144,
+      333.75224581689065
+     ]
+    ]
+   }
+  ],
+  "birthday": [
+   {
+    "actorIndex": 0,
+    "identity": "lark",
+    "visibleHatPixels": 341,
+    "eyeDiffs": [
+     0,
+     0
+    ],
+    "eyes": [
+     [
+      330.5790676898393,
+      326.8692270018504
+     ],
+     [
+      340.7636853022167,
+      325.711884091353
+     ]
+    ]
+   },
+   {
+    "actorIndex": 1,
+    "identity": "spool",
+    "visibleHatPixels": 428,
+    "eyeDiffs": [
+     0
+    ],
+    "eyes": [
+     [
+      422.0625687435011,
+      337.05384461422784
+     ]
+    ]
+   },
+   {
+    "actorIndex": 2,
+    "identity": "pip",
+    "visibleHatPixels": 343,
+    "eyeDiffs": [
+     0
+    ],
+    "eyes": [
+     [
+      687.7528757480139,
+      335.6650331216309
+     ]
+    ]
+   },
+   {
+    "actorIndex": 3,
+    "identity": "spool",
+    "visibleHatPixels": 405,
+    "eyeDiffs": [
+     0
+    ],
+    "eyes": [
+     [
+      720.4219934835254,
+      328.0087684541338
+     ]
+    ]
+   }
+  ],
+  "passer": [
+   {
+    "actorIndex": 0,
+    "identity": "spool",
+    "visibleHatPixels": 483,
+    "eyeDiffs": [
+     0
+    ],
+    "eyes": [
+     [
+      367.7279216168659,
+      335.0248066365775
+     ]
+    ]
+   }
+  ]
+ },
+ "copierPadGaps": [
+  [
+   4800,
+   true,
+   [
+    0.00216,
+    0.00334
+   ]
+  ],
+  [
+   7700,
+   true,
+   [
+    0.00216,
+    0.00334
+   ]
+  ],
+  [
+   12700,
+   true,
+   [
+    0.00216,
+    0.00334
+   ]
+  ],
+  [
+   7700,
+   true,
+   [
+    0.00216,
+    0.00334
+   ]
+  ],
+  [
+   12700,
+   null,
+   [
+    0.00216,
+    0.00334
+   ]
+  ],
+  [
+   17920,
+   null,
+   [
+    0.00216,
+    0.00334
+   ]
+  ]
+ ],
+ "scenes": {
+  "coffee": [
+   [
+    0,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    []
+   ],
+   [
+    640,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "right",
+      [
+       "cup",
+       "hat"
+      ]
+     ],
+     [
+      "spool",
+      "left",
+      [
+       "hat",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    1100,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "right",
+      [
+       "cup",
+       "hat"
+      ]
+     ],
+     [
+      "spool",
+      "left",
+      [
+       "hat",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    1560,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    1920,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    2480,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    3680,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    4384,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "grip"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "grip",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    4800,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "grip"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "grip",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    7700,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "grip"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "grip",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    12700,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "grip"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "grip",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    18560,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    19456,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    20500,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "pip",
+      "head",
+      [
+       "cup",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "cup"
+      ]
+     ]
+    ]
+   ],
+   [
+    23500,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [
+     {
+      "design": "pixel",
+      "owner": "right",
+      "phase": "don"
+     }
+    ],
+    []
+   ]
+  ],
+  "birthday": [
+   [
+    0,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    []
+   ],
+   [
+    640,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "lark",
+      "left",
+      [
+       "hat",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "left",
+      [
+       "hat",
+       "relax"
+      ]
+     ],
+     [
+      "pip",
+      "right",
+      [
+       "grip",
+       "hat"
+      ]
+     ],
+     [
+      "spool",
+      "left",
+      [
+       "hat",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    1888,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "lark",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "pip",
+      "head",
+      [
+       "grip",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    4400,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "lark",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "pip",
+      "head",
+      [
+       "grip",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    7600,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "lark",
+      "head",
+      [
+       "relax",
+       "grip"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "pip",
+      "head",
+      [
+       "grip",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "grip"
+      ]
+     ]
+    ]
+   ],
+   [
+    10800,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "lark",
+      "head",
+      [
+       "relax",
+       "grip"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "pip",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "grip"
+      ]
+     ]
+    ]
+   ],
+   [
+    15800,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "lark",
+      "head",
+      [
+       "relax",
+       "grip"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "pip",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "grip"
+      ]
+     ]
+    ]
+   ],
+   [
+    28960,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "lark",
+      "head",
+      [
+       "relax",
+       "grip"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "pip",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "grip"
+      ]
+     ]
+    ]
+   ],
+   [
+    37888,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "lark",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ],
+     [
+      "pip",
+      "head",
+      [
+       "grip",
+       "relax"
+      ]
+     ],
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    42240,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [
+     {
+      "design": "pixel",
+      "owner": "right",
+      "phase": "don"
+     }
+    ],
+    []
+   ]
+  ],
+  "passer": [
+   [
+    0,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    []
+   ],
+   [
+    480,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "spool",
+      "left",
+      [
+       "hat",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    960,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "spool",
+      "left",
+      [
+       "hat",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    1440,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    1920,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    2720,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    3600,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "wave"
+      ]
+     ]
+    ]
+   ],
+   [
+    4800,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    5920,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [],
+    [
+     [
+      "spool",
+      "head",
+      [
+       "relax",
+       "relax"
+      ]
+     ]
+    ]
+   ],
+   [
+    7680,
+    {
+     "trackId": "proof-track",
+     "country": true
+    },
+    [
+     {
+      "design": "pixel",
+      "owner": "right",
+      "phase": "don"
+     }
+    ],
+    []
+   ]
+  ]
+ },
+ "mutedDuringCoffee": [
+  [
+   7700,
+   {
+    "trackId": "proof-track",
+    "country": true
+   },
+   [],
+   [
+    [
+     "pip",
+     "head",
+     [
+      "cup",
+      "grip"
+     ]
+    ],
+    [
+     "spool",
+     "head",
+     [
+      "grip",
+      "cup"
+     ]
+    ]
+   ]
+  ],
+  [
+   8640,
+   null,
+   [],
+   [
+    [
+     "pip",
+     "head",
+     [
+      "cup",
+      "grip"
+     ]
+    ],
+    [
+     "spool",
+     "head",
+     [
+      "grip",
+      "cup"
+     ]
+    ]
+   ]
+  ],
+  [
+   12700,
+   null,
+   [],
+   [
+    [
+     "pip",
+     "head",
+     [
+      "cup",
+      "grip"
+     ]
+    ],
+    [
+     "spool",
+     "head",
+     [
+      "grip",
+      "cup"
+     ]
+    ]
+   ]
+  ],
+  [
+   17920,
+   null,
+   [],
+   [
+    [
+     "pip",
+     "head",
+     [
+      "cup",
+      "grip"
+     ]
+    ],
+    [
+     "spool",
+     "head",
+     [
+      "grip",
+      "cup"
+     ]
+    ]
+   ]
+  ],
+  [
+   19200,
+   null,
+   [],
+   [
+    [
+     "pip",
+     "head",
+     [
+      "cup",
+      "relax"
+     ]
+    ],
+    [
+     "spool",
+     "head",
+     [
+      "relax",
+      "cup"
+     ]
+    ]
+   ]
+  ],
+  [
+   20160,
+   null,
+   [],
+   [
+    [
+     "pip",
+     "right",
+     [
+      "cup",
+      "hat"
+     ]
+    ],
+    [
+     "spool",
+     "left",
+     [
+      "hat",
+      "cup"
+     ]
+    ]
+   ]
+  ],
+  [
+   21120,
+   null,
+   [],
+   [
+    [
+     "pip",
+     null,
+     [
+      "cup",
+      "relax"
+     ]
+    ],
+    [
+     "spool",
+     null,
+     [
+      "relax",
+      "cup"
+     ]
+    ]
+   ]
+  ],
+  [
+   22720,
+   null,
+   [],
+   [
+    [
+     "pip",
+     null,
+     [
+      "cup",
+      "relax"
+     ]
+    ],
+    [
+     "spool",
+     null,
+     [
+      "relax",
+      "cup"
+     ]
+    ]
+   ]
+  ],
+  [
+   23200,
+   null,
+   [],
+   []
+  ],
+  [
+   27000,
+   null,
+   [],
+   []
+  ]
+ ],
+ "finalHat": [],
+ "finalAudible": null,
+ "errors": []
+}

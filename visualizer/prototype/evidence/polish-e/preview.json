@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:58020/prototype/",
+  "host": "Windows Splatter",
+  "status": 200,
+  "sourceEnabled": false,
+  "sourceCommit": "a85f798ef000934022b64dcfaba782e4e99552e2",
+  "serverSession": 68240,
+  "root": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\hermes",
+  "scope": "Local review of a pinned staged export; no actual adapter attached."
+}

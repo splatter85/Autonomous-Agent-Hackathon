@@ -1,0 +1,222 @@
+{
+  "host": "splatter",
+  "sources": {
+    "/prototype/index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a",
+    "/prototype/styles.css": "121bd00603557d1479dc177e7c271614fafdc91fddfaedb47859c5cc0139a9d2",
+    "/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "/prototype/app.js": "28ce19ab83be1c588721acd0c9be82963599459ce54b59902244b58eeaa79f4a",
+    "/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "/prototype/entertainment-director.mjs": "18c4be5a8ff7dcfd6d7d389dbeae61233674dc2037c7f569ebdea015e97e02a2",
+    "/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "/prototype/pixel-rig.js": "016e56647a1dc9f93b327c5368d2119051d9511e795546268e5a5ee81aeaa19f",
+    "/prototype/pixel-head.js": "aafdaff56afac89684c1081bea25673cc11dddaea5af20871241c04aaf9fc513",
+    "/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "/prototype/sound.js": "97834c2831926a93f7ee0b7ac8464fba1798f501b9323adf76dd984aa3b9c174",
+    "/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "/prototype/living-workshop.mjs": "1125207828f90fb210aae963e69569be9f7a13ef0690182a25011dddd86e323f",
+    "/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "/prototype/automatic-dj.mjs": "fbd728d096b37fd30e98be36b7f0b4249b08a776814de5d0f90d632eaaaf61fe",
+    "/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "/prototype/background-colleagues.mjs": "f80d49bb43c427ff11dfeff766b7881b939f78abdb597ef3171091395efa7414",
+    "/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "/prototype/automatic-dj-core.mjs": "5f07c933453217238c3184c759c7094c98e8df7a1c994173dee5a4815ffe06d0",
+    "/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "/prototype/c18-dj-library.mjs": "4af1a0e2daf7d8d9c5a30efcfab05f3444d0215bdef05448436fbd136ecf13d9",
+    "/prototype/test-studio-runtime.mjs": "a2b59ed6d7083f0e4031b8bdef8201425f5b4bd5b08f62b97f76a40e023d6866",
+    "/prototype/test-studio-catalog.mjs": "14ae62cae9e968d0864d87c41b1e1864588023bd3c55353d05e5984336d99bf1",
+    "/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+    "/prototype/test-studio-inspector.mjs": "86c6dd07dbd1b9c35cadb8c4aab0f4999f9715feaaab9e2399a36c50b4c8e46a",
+    "/prototype/test-studio.html": "3a3bfca1eba5de0f5f580bd80d4942c7cae2c9e8afbdc7aec01815ae8f434294",
+    "/prototype/test-studio.css": "b5c3cddfe6f73f0eba33a79bcbb86878ffa69cac825b6bf7fbf52d1fb0b56f23",
+    "/prototype/test-studio.mjs": "df84580bc90ba90965a399534031cafadab39e281e2b3d0b67bfa4c4c8b193a6"
+  },
+  "transport": [
+    {
+      "command": "stop",
+      "queued": false,
+      "result": {
+        "id": "office.passer-walking",
+        "running": false,
+        "phase": "Stopped - scene cleared",
+        "captureReady": false,
+        "generation": 2,
+        "room": "bright",
+        "office": false,
+        "actors": 0
+      }
+    },
+    {
+      "command": "reset",
+      "queued": false,
+      "result": {
+        "id": null,
+        "running": false,
+        "phase": "Ready",
+        "captureReady": false,
+        "generation": 4,
+        "room": "bright",
+        "office": false,
+        "actors": 0
+      }
+    },
+    {
+      "command": "stop",
+      "queued": true,
+      "result": {
+        "id": "office.passer-walking",
+        "running": false,
+        "phase": "Stopped - scene cleared",
+        "captureReady": false,
+        "generation": 6,
+        "room": "bright",
+        "office": false,
+        "actors": 0
+      }
+    },
+    {
+      "delayedAsset": "/observatory.webp",
+      "action": "stop",
+      "result": {
+        "id": "office.birthday",
+        "running": false,
+        "phase": "Stopped - scene cleared",
+        "captureReady": false,
+        "generation": 2,
+        "room": "bright",
+        "office": false,
+        "actors": 0
+      }
+    },
+    {
+      "delayedAsset": "/study-registered.png",
+      "action": "reset",
+      "result": {
+        "id": null,
+        "running": false,
+        "phase": "Ready",
+        "captureReady": false,
+        "generation": 4,
+        "room": "bright",
+        "office": false,
+        "actors": 0
+      }
+    }
+  ],
+  "requests": {
+    "cold": [
+      {
+        "type": "fetch",
+        "path": "/assets/continuation-20261127/cast-and-room/study-registered.png"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/recovered-20261127/pixel-arm-viewer-left.png"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/recovered-20261127/pixel-arm-viewer-right.png"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/recovered-20261127/shared-chair-brown-brass.png"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/recovered-20261127/pixel-armless-body-with-head.jpeg"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/generated-20261127/pixel-front-expression-study-v1.png"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/generated-20261127/pixel-head-down-working-v1.png"
+      },
+      {
+        "type": "fetch",
+        "path": "/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png"
+      }
+    ],
+    "warm": []
+  },
+  "errors": [],
+  "browser": "147.0.7727.15",
+  "replacement": {
+    "id": "office.coffee",
+    "running": true,
+    "phase": "coffee",
+    "captureReady": false,
+    "generation": 8,
+    "room": "bright",
+    "office": true,
+    "actors": 2
+  },
+  "repeatStop": {
+    "id": "office.passer-walking",
+    "running": false,
+    "phase": "Stopped - scene cleared",
+    "captureReady": false,
+    "generation": 11,
+    "room": "bright",
+    "office": false,
+    "actors": 0
+  },
+  "cold": {
+    "sha256": "79ab7c4c7b44ad7af270dc7721ac487f7ab3e4f3e7dc1847eed83bcdb474bf63",
+    "bytes": 2744906,
+    "width": 1536,
+    "height": 865,
+    "meanChannelDifference": 0.0352051722061657,
+    "bright": 225160,
+    "dark": 541582,
+    "targetMs": 7700
+  },
+  "warm": {
+    "sha256": "79ab7c4c7b44ad7af270dc7721ac487f7ab3e4f3e7dc1847eed83bcdb474bf63",
+    "bytes": 2744906,
+    "width": 1536,
+    "height": 865,
+    "meanChannelDifference": 0.0352051722061657,
+    "bright": 225160,
+    "dark": 541582,
+    "targetMs": 7700
+  },
+  "nativeSha256": "384ec482ebc6c04b7538b8e016756efa10085b1ace71ec6cb7dab34047f74d50",
+  "passed": true,
+  "driverSha256": "cb6236919a434bdd751a2b454ac411514422fe74dca5ff0fc34dc1543b1a3f11"
+}

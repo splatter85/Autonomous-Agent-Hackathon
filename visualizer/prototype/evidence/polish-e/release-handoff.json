@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "a85f798ef000934022b64dcfaba782e4e99552e2",
+  "files": 79,
+  "canonicalPayloadBytes": 13361575,
+  "manifestSha256": "db5599394352062ab07d655da50ea8441196189f1a50059a048c6a53b4e6957c",
+  "copies": {
+    "hermes": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\hermes",
+    "codex": "C:\\Users\\splat\\agent-visualizer-releases\\av20-a85f798\\codex"
+  },
+  "sourceEnabled": false,
+  "deployed": false,
+  "rights": "See work-notes/polish-e-provenance.md; pre-existing art provenance retained."
+}

@@ -1,0 +1,37 @@
+{
+    "sourceCommit":  "eb645d72f70e099eb4bd0f894c693aa2729a6b29",
+    "status":  {
+                   "activePacket":  null,
+                   "closedSweeps":  [
+                                        "C1-record-correction"
+                                    ],
+                   "mapsCurrent":  true,
+                   "mode":  "correction",
+                   "outcome":  "queue-complete",
+                   "providerInvocations":  "host-owned; not collected",
+                   "records":  12,
+                   "runID":  "package-f-final-20261129",
+                   "semanticAcceptance":  "unproven",
+                   "sourceCurrent":  true,
+                   "unresolvedPaths":  [
+
+                                       ],
+                   "unresolvedRecords":  [
+
+                                         ]
+               },
+    "maintenance":  {
+                        "affectedRecords":  [
+
+                                            ],
+                        "changedPaths":  [
+
+                                         ],
+                        "outcome":  "no-op",
+                        "qualification":  "Known evidence and reference impact only; semantic completeness unproven.",
+                        "sourceFingerprint":  "242d283646ed2e81b8173ab80c75b92a4beedf02bdc93bfa599066318991e330",
+                        "unmappedPaths":  [
+
+                                          ]
+                    }
+}

@@ -1,11 +1,15 @@
-import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO } from './automatic-dj-core.mjs';
+import { createWorkloadEnergy, validateDjConfig, isSharedDjManifest, chooseTrack, planHandoff, DJ_AUDIO, isSupportedTrackDuration } from './automatic-dj-core.mjs';
 
+import {createMusicMeter} from './music-motion.mjs';
+import {preparePerformanceGrid} from './performance-beat-grid.mjs';
+import {ORDINARY_TRACKS_PER_INTERLUDE} from './music-tags.mjs';
 import {readLocalDjManifest, readLocalDjBytes} from './c18-dj-library.mjs';
 
 const configUrl = new URL('./automatic-dj.config.json', import.meta.url);
 const volumeKey = 'operator-workshop.music-volume.v1';
 const lockName = 'operator-workshop.automatic-dj.v1';
 const silenceRamp = .035;
+let deckSequence = 0;
 const mediaTypes = {
   wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac',
   ogg: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac'
@@ -29,8 +33,11 @@ const messages = {
   playing: ''
 };
 
-async function readResponse(fetchFile, url, maxBytes, signal) {
-  const response = await fetchFile(url, { signal, mode: 'same-origin', redirect: 'error', cache: 'no-store' });
+function fetchAsset(fetchFile, url, signal) {
+  return fetchFile(url, { signal, mode: 'same-origin', redirect: 'error', cache: 'no-store' });
+}
+
+async function readAsset(response, maxBytes) {
   if (!response.ok || Number(response.headers.get('Content-Length')) > maxBytes || !response.body) {
     throw new Error('Music asset is unavailable or too large');
   }
@@ -58,6 +65,15 @@ async function readResponse(fetchFile, url, maxBytes, signal) {
     offset += chunk.length;
   }
   return bytes;
+}
+
+async function readResponse(fetchFile, url, maxBytes, signal) {
+  return readAsset(await fetchAsset(fetchFile, url, signal), maxBytes);
+}
+
+async function parseServedManifest(response) {
+  const bytes = await readAsset(response, 48 * 1024);
+  return validateDjConfig(JSON.parse(new TextDecoder().decode(bytes)));
 }
 
 function withDeadline(signal, ms) {
@@ -132,7 +148,10 @@ function makeMusicBus(context) {
   guard.release.value = .14;
   master.gain.value = 0;
   headroom.connect(guard).connect(master).connect(duck).connect(context.destination);
-  return { input: headroom, master: master.gain, duck:duck.gain, disconnect() {
+  // Measure the summed music before user gain so quiet listening keeps the same timing.
+  const meter = createMusicMeter(context, guard);
+  return { input: headroom, master: master.gain, duck:duck.gain, meter, disconnect() {
+    meter.disconnect();
     headroom.disconnect();
     guard.disconnect();
     master.disconnect();duck.disconnect();
@@ -165,11 +184,19 @@ function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateR
     return offset + held * rate + rampElapsed * (rate + (1 - rate) * rampProgress / 2) + tail;
   }
 
+  function rateAt(time) {
+    if (time < rateReturnAt) return rate;
+    if (!rateReturnSpan || time >= rateSettledAt) return 1;
+    return rate + (1-rate) * (time-rateReturnAt) / rateReturnSpan;
+  }
+
   const remaining = out - positionAt(rateSettledAt);
   const endAt = rateSettledAt + Math.max(0, remaining);
   let disposed = false;
   const deck = { source, bass: bass.gain, filter: filter.frequency, gain: gain.gain, nodes, buffer,
-    track, group, startAt: at, endAt, positionAt, rateSettledAt, ended: false,
+    track, group, startAt: at, endAt, positionAt, rateAt, rateSettledAt, ended: false,
+    occurrence:'deck-'+(++deckSequence), performanceGrid:incoming.performanceGrid ?? null,
+    audibleTrack: Object.freeze({trackId:track.id,country:track.country===true}),
     close() {
       if (disposed) return;
       disposed = true;
@@ -303,6 +330,7 @@ export function createAutomaticDj({
   let resumeAttempt = -Infinity;
   let gestureAttempt = -Infinity;
   let cachedGroup;
+  let ordinaryTracks = 0;
   let pageCached = false;
   let graphError = false;
   let blocked = false;
@@ -313,6 +341,7 @@ export function createAutomaticDj({
   let decoding = false;
   let interruptedAt = null;
   let standby;
+  let analysisLifetime = new AbortController();
   let current;
   let handoff;
   let masterFadeEnd = 0;
@@ -429,6 +458,10 @@ export function createAutomaticDj({
     if (configRequest || disposed) return;
     const deadline = withDeadline(lifetime.signal, 8000);
     configRequest = Promise.resolve().then(async () => {
+      const response = await fetchAsset(fetchFile, configUrl, deadline.signal).catch(() => null);
+      if (isSharedDjManifest(response)) {
+        return parseServedManifest(response);
+      }
       let local = null;
       try {
         local = await readLocalManifest(deadline.signal);
@@ -438,12 +471,13 @@ export function createAutomaticDj({
       }
       deadline.signal.throwIfAborted();
       if (local !== null) {
+        void response?.body?.cancel().catch(() => {});
         const parsed = validateDjConfig(local);
         localLibrary = true;
         return parsed;
       }
-      const bytes = await readResponse(fetchFile, configUrl, 48 * 1024, deadline.signal);
-      return validateDjConfig(JSON.parse(new TextDecoder().decode(bytes)));
+      if (!response) throw new Error('Music manifest is unavailable');
+      return parseServedManifest(response);
     })
       .then(parsed => {
         if (disposed) return;
@@ -473,6 +507,10 @@ export function createAutomaticDj({
   }
 
   function discardDecks() {
+    analysisLifetime.abort();
+    analysisLifetime = new AbortController();
+    bus?.meter.reset();
+    ordinaryTracks = 0;
     loading?.controller.abort();
     loading = null;
     standby = null;
@@ -521,9 +559,13 @@ export function createAutomaticDj({
     if (retainedGroup && config.fallback[pressure.target].includes(retainedGroup)) retainedGroup = null;
     const groups = new Set([pressure.target, ...config.fallback[pressure.target]]);
     if (retainedGroup) groups.add(retainedGroup);
+    const options = {current:current?.track,recent,failed,random};
     for (const group of groups) {
-      const track = chooseTrack(config.groups[group], { current: current?.track, recent, failed, random });
-      if (track) return { track, group };
+      const interludes = group===pressure.target ? config.interludes[group] : [];
+      const due = current?.group===group && ordinaryTracks>=ORDINARY_TRACKS_PER_INTERLUDE;
+      const track = (due && chooseTrack(interludes,options)) ||
+        chooseTrack(config.groups[group],options) || chooseTrack(interludes,options);
+      if (track) return {track,group};
     }
     return null;
   }
@@ -537,7 +579,7 @@ export function createAutomaticDj({
       if (controller.signal.aborted || owner !== context || !releaseLock) return;
       const duration = await inspectDuration(bytes, selection.track, deadline.signal);
       if (controller.signal.aborted || owner !== context || !releaseLock) return;
-      if (!Number.isFinite(duration) || duration < 4 || duration > DJ_AUDIO.maxSeconds) {
+      if (!isSupportedTrackDuration(duration)) {
         throw new Error('Unsupported track duration');
       }
       decoding = true;
@@ -545,9 +587,15 @@ export function createAutomaticDj({
       if (controller.signal.aborted || owner !== context || !releaseLock) return;
       if (deadline.signal.aborted) throw new Error('Track preparation exceeded its time limit');
       const out = selection.track.out ?? buffer.duration;
-      if (buffer.duration > DJ_AUDIO.maxSeconds || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
-          Math.abs(buffer.duration - duration) > 1 || out > buffer.duration + .005 || out - selection.track.in < 4) throw new Error('Unsupported decoded track bounds');
-      standby = { ...selection, ...{ in: selection.track.in, out: Math.min(out, buffer.duration), buffer } };
+      if (!isSupportedTrackDuration(buffer.duration) || buffer.numberOfChannels > DJ_AUDIO.maxChannels ||
+          Math.abs(buffer.duration - duration) > 1 || out > buffer.duration + .005 ||
+          out - selection.track.in < DJ_AUDIO.minSeconds) throw new Error('Unsupported decoded track bounds');
+      const performanceGrid = {grid:null};
+      if (selection.track.genres.length) {
+        void preparePerformanceGrid(buffer, analysisLifetime.signal)
+          .then(grid => { performanceGrid.grid=grid; }).catch(() => {});
+      }
+      standby = { ...selection, in: selection.track.in, out: Math.min(out, buffer.duration), buffer, performanceGrid };
     } catch {
       if (!controller.signal.aborted) failed.set(selection.track.id, now() + retryDelay);
     } finally {
@@ -560,6 +608,8 @@ export function createAutomaticDj({
 
   function remember(deck) {
     cachedGroup = deck.group;
+    ordinaryTracks = deck.track.country || deck.track.genres.length ? 0 :
+      Math.min(ORDINARY_TRACKS_PER_INTERLUDE,ordinaryTracks+1);
     const id = deck.track.id;
     const previous = recent.indexOf(id);
     if (previous >= 0) recent.splice(previous, 1);
@@ -652,7 +702,7 @@ export function createAutomaticDj({
     if (!current || changing || current.endAt - at <= decodeAhead) {
       if (current?.track.id === selection.track.id) {
         standby = { ...selection, in: selection.track.in, out: selection.track.out ?? current.buffer.duration,
-          buffer: current.buffer, target: pressure.target };
+          buffer: current.buffer, performanceGrid: current.performanceGrid, target: pressure.target };
       } else {
         const controller = new AbortController();
         loading = { controller };
@@ -675,6 +725,35 @@ export function createAutomaticDj({
     duckUntil=Math.max(duckUntil,now()+Math.min(ms,4000));setDuck(.58);
   }
   function clearDuck(){duckUntil=-Infinity;setDuck(1);}
+  // A standby selection has no voice. During a crossfade both decks play,
+  // and their complementary gain ramps cross at the midpoint on the audio clock.
+  function audibleDeck() {
+    if (disposed || pageCached || browserDocument?.hidden || !volume || !releaseLock ||
+        context?.state !== 'running' || !current) return null;
+    const at = context.currentTime;
+    const outgoing = !current.ended && at > current.startAt && at < current.endAt &&
+      (!handoff || at < handoff.end);
+    const incoming = handoff?.to;
+    if (incoming && !incoming.ended && at > incoming.startAt && at < incoming.endAt &&
+        (!outgoing || at >= handoff.at + (handoff.end - handoff.at) / 2)) return incoming;
+    return outgoing ? current : null;
+  }
+  function getAudibleTrack() { return audibleDeck()?.audibleTrack ?? null; }
+  function getPerformancePlayback() {
+    const deck=audibleDeck();
+    const grid=deck?.performanceGrid?.grid, genre=deck?.track.performanceGenre[deck.group];
+    if (!grid || !genre) return null;
+    const time=context.currentTime, position=deck.positionAt(time);
+    const evidence=grid.ranges.find(range=>position>=range.start && position<range.end);
+    if (!evidence) return null;
+    return {trackId:deck.track.id,deckId:deck.occurrence,genre,position,
+      beat:(position-grid.origin)*grid.bpm/60,bpm:grid.bpm*deck.rateAt(time),
+      confidence:evidence.confidence,playing:true};
+  }
+  function sampleMusicPulse(eligible) {
+    if (!bus) return 0;
+    return eligible && audibleDeck() ? bus.meter.sample() : bus.meter.reset();
+  }
   function getBeatPhase(){
     if(!volume||!releaseLock||context?.state!=='running'||handoff||!current||!current.track.timing)return null;
     const at=context.currentTime;
@@ -703,6 +782,7 @@ export function createAutomaticDj({
     const next = Math.min(1, Math.max(0, value));
     if (next !== volume) {
       volume = next;
+      if (!volume) bus?.meter.reset();
       try { storage?.setItem(volumeKey, String(volume)); } catch {}
       setMaster();
     }
@@ -758,7 +838,7 @@ export function createAutomaticDj({
       if (accepted) tick();
       return accepted;
     },
-    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,
+    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,getAudibleTrack,getPerformancePlayback,sampleMusicPulse,
     dispose() {
       if (disposed) return;
       disposed = true;

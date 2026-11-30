@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorkshopSound, SOUND_CUES, SOUND_GAINS, synthesizeCue} from './sound.js';
+import {createIdlePerformance} from './c18-idle.mjs';
 
 function rms(samples) { return Math.sqrt(samples.reduce((sum,x)=>sum+x*x,0)/samples.length); }
 function mockAudio({initialState = 'running', resume} = {}) {
@@ -30,6 +31,19 @@ test('every published recipe has repeatable finite PCM, edge fades, and distinct
     assert.equal(Math.abs(samples[0]),0,name);assert.ok(Math.abs(samples.at(-1))<.003,name);
   }
 });
+test('the painted trim can overlap only its own active report in a fast rehearsal',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  assert.equal(event('desk-pop','one-flash',{decorative:true}),true);advance(65);
+  assert.equal(event('desk-pop-impact','wrong-trim',{follows:'other-flash'}),false);
+  assert.equal(event('desk-pop-impact','one-trim',{follows:'one-flash',reduced:true}),false);
+  assert.equal(event('desk-pop-impact','one-trim',{follows:'one-flash'}),false,'a suppressed contact is consumed');
+  assert.equal(event('desk-pop-impact','one-painted-trim',{follows:'one-flash'}),true);
+  assert.equal(event('popper','foreign',{follows:'one-flash'}),false);
+  assert.equal(sound.snapshot().active,2);sound.cancelByPrefix('one-');
+  assert.equal(sound.snapshot().active,0);assert.ok(sources.every(s=>s.stopTime>1));
+  assert.equal(event('desk-pop-impact','after-cut',{follows:'one-flash'}),false);
+});
+
 test('voice recipes differentiate the cast and Continuity stays over 8 dB below Director',()=>{
   const spectra=new Set(['pixel','nexus','atlas','aureus'].map(character=>synthesizeCue('thought',{character}).samples[1677]));
   assert.equal(spectra.size,4);
@@ -48,6 +62,39 @@ test('silent on load and consumed muted/hidden/paused/old cues cannot replay',as
   sound.reset(1);assert.equal(event('intake','b'),false);assert.equal(event('intake','b',{epoch:1}),true);
   await sound.setEnabled(false);assert.equal(sound.snapshot().active,0);await sound.setEnabled(true);assert.equal(contexts(),1);
 });
+test('a visible idle gesture stays consumed after the recent-cue window advances',async()=>{
+  const {sound,event}=mockAudio();
+  const sent=[];
+  const idle=createIdlePerformance({scene:{},onCue:cue=>{
+    sent.push(cue);
+    sound.cue(cue.cue,{...cue,epoch:0});
+  }});
+  const sample=time=>idle.sample({time,character:'pixel',scope:'one',eligible:true,quiet:true});
+  sample(0);
+  sample(22000);
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].cue,'hum');
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+  for(let i=0;i<2049;i++)event('paper','during-recline-'+i);
+  assert.equal(sound.snapshot().rememberedCues,2048);
+  await sound.setEnabled(true);
+  sample(22010);
+  sample(22100);
+  sample(22240);
+  assert.equal(sent.length,1,'per-episode producer flag survives audio-cache eviction');
+  assert.equal(sound.snapshot().active,0);
+  assert.equal(event('paper','during-recline-2048'),false,'recent suppressed cue remains consumed');
+  assert.equal(event('hum',sent[0].id),true,'the old entry really left the consumer window');
+  sound.reset(1);
+  assert.equal(sound.snapshot().rememberedCues,0);
+  assert.equal(event('hum',sent[0].id),false,'old epochs always lose even after eviction');
+  sound.dispose();
+  const trace=sound.trace();
+  assert.equal(sound.cue('pen',{id:'late',epoch:1}),false);
+  assert.deepEqual(sound.trace(),trace);
+  assert.equal(sound.snapshot().rememberedCues,0);
+});
+
 test('role bursts coalesce separately, reduced playback drops decorative bursts and rate-limits both roles',async()=>{
   const {sound,event,advance}=mockAudio();await sound.setEnabled(true);
   assert.equal(event('director','a'),true);assert.equal(event('director','b'),false);assert.equal(event('continuity','a'),true);
@@ -111,6 +158,44 @@ test('quiet squeeze has cast-specific PCM, one occurrence, room response and wor
  advance(900);sound.setHidden(true);assert.equal(event('duck-squeak','hidden'),false);
  sound.setHidden(false);assert.equal(event('duck-squeak','hidden'),false);
  assert.equal(event('duck-squeak','reduced',{reduced:true}),false);
+});
+
+test('story contacts use effects gain, position and cancelable occurrence identity; Bell keeps its own voice',async()=>{
+  const {sound,event,advance,sources}=mockAudio();
+  const names=['office-lighter','office-drag','office-boss','office-extinguish'];
+  const categories=['foley','foley','robot','foley'];
+  for (const character of ['nexus','atlas','aureus']) {
+    assert.deepEqual(synthesizeCue('office-boss',{character}).samples,synthesizeCue('office-boss',{character:'pixel'}).samples);
+  }
+  await sound.setEnabled(true);
+  for (const [i,name] of names.entries()){
+    advance(1600);
+    const id='office-story-one-'+i;
+    const x=i===2?1050:650;
+    assert.equal(event(name,id,{x,character:'atlas'}),true);
+    const row=sound.trace().at(-1);
+    assert.deepEqual([row.category,row.robotId,row.decorative],[categories[i],i===2?'bell':'atlas',true]);
+    assert.equal(row.pan,(x-768)/768);
+    assert.equal(event(name,id),false);
+    const voice=sources.at(-1);
+    sound.cancelByPrefix('office-story-one-');
+    assert.ok(voice.stopTime>0);
+    assert.equal(sound.snapshot().active,0);
+    voice.onended();
+  }
+  sound.setGain('robot',0);
+  assert.equal(event('office-boss','quiet-boss'),false);
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+  sound.setGain('robot',1);sound.setHidden(true);
+  assert.equal(event('office-drag','hidden-draw'),false);sound.setHidden(false);
+  assert.equal(event('office-drag','hidden-draw'),false);
+  assert.equal(event('office-lighter','reduced-strike',{reduced:true}),false);
+  assert.equal(sound.trace().at(-1).disposition,'reduced');
+  advance(1800);
+  assert.equal(event('office-drag','later-draw'),true);
+  const interrupted=sources.at(-1);
+  assert.equal(event('intake','new-work'),true);
+  assert.ok(interrupted.stopTime>0);
 });
 
 test('travel panning follows registered waypoints by cumulative distance',async()=>{

@@ -1,0 +1,167 @@
+{
+  "profile": "av20.committed-nav-search-review.v1",
+  "observedUTC": "2026-11-29T18:54:59.321849+00:00",
+  "requestPath": "visualizer/prototype/evidence/polish-e/nav/search-requests.json",
+  "readCommit": "e2482242d73f9716e49324a29bd4b1851794721f",
+  "sourceViewFingerprint": "54ccf4b8ed63c8c0d50db61c90652b969875120d0c173092cca6023ea2291ef2",
+  "navFrozenSource": "3e859711f2d8070a7459add7e92fb03009b3b13e",
+  "navFrozenSourceFingerprint": "720c878e87f4525e6070b74b31d0f6d6d5290f8d0b09a8e6966bcfc778fb0938",
+  "nativeQualification": "Source routes, not semantic acceptance; live freshness unobserved.",
+  "reviewScope": "The matches are candidate routes to committed sources or an explicitly open AV16 gap. A matching committed source hash establishes the cited bytes only. Live source freshness, deployment and owner acceptance remain outside this readback. Rank is the position of the first expected record which cites one of the indicated source paths.",
+  "results": [
+    {
+      "query": "Bolt Reginald Tank Zip courier walking paper handoff",
+      "expectedRelevantRecordIDs": [
+        "SRC-visualizer-rig"
+      ],
+      "actualFirst": "SRC-visualizer-rig",
+      "resultCount": 8,
+      "matchedRecord": "SRC-visualizer-rig",
+      "rank": 1,
+      "matchedPaths": [
+        "visualizer/prototype/receiving-couriers.mjs"
+      ],
+      "matchingBindingCount": 21,
+      "review": "candidate",
+      "nativeResponsePageSHA256s": [
+        "ef7b9d6f225d7c798d25c582bdc8afe44cb330aea52d6149c566c7b4431dfeb4"
+      ]
+    },
+    {
+      "query": "Retro Industrial Smart Intake independent incoming outgoing pipes",
+      "expectedRelevantRecordIDs": [
+        "SURF-operators-workshop",
+        "SRC-visualizer-rig"
+      ],
+      "actualFirst": "SURF-operators-workshop",
+      "resultCount": 9,
+      "matchedRecord": "SURF-operators-workshop",
+      "rank": 1,
+      "matchedPaths": [
+        "visualizer/prototype/receiving-equipment.mjs"
+      ],
+      "matchingBindingCount": 12,
+      "review": "candidate",
+      "nativeResponsePageSHA256s": [
+        "6353bb04d4967fb33fbd81088cd3074d93a56581d9d57b8541a9f96f2be99e53"
+      ]
+    },
+    {
+      "query": "email pneumatic feeder gripper rollers",
+      "expectedRelevantRecordIDs": [
+        "SRC-visualizer-rig"
+      ],
+      "actualFirst": "SRC-visualizer-rig",
+      "resultCount": 5,
+      "matchedRecord": "SRC-visualizer-rig",
+      "rank": 1,
+      "matchedPaths": [
+        "visualizer/prototype/receiving-delivery.mjs"
+      ],
+      "matchingBindingCount": 21,
+      "review": "candidate",
+      "nativeResponsePageSHA256s": [
+        "374cf933f186670b5c31616a56006daa42a724416105130dd86a2d7d6b13fd99"
+      ]
+    },
+    {
+      "query": "received capture original UTC unknown replay reconnect",
+      "expectedRelevantRecordIDs": [
+        "JRN-visualizer-observations",
+        "GAP-bootstrap"
+      ],
+      "actualFirst": "JRN-visualizer-observations",
+      "resultCount": 8,
+      "matchedRecord": "JRN-visualizer-observations",
+      "rank": 1,
+      "matchedPaths": [
+        "visualizer/prototype/receiving-arrivals.mjs"
+      ],
+      "matchingBindingCount": 12,
+      "review": "candidate",
+      "nativeResponsePageSHA256s": [
+        "30937e9cf43bebd98167036a17e2d3117dbfbc3e5cffb1f9358991bb575dfe67"
+      ]
+    },
+    {
+      "query": "courier footsteps feeder synthesized sound",
+      "expectedRelevantRecordIDs": [
+        "SRC-visualizer-sound"
+      ],
+      "actualFirst": "SRC-visualizer-rig",
+      "resultCount": 5,
+      "matchedRecord": "SRC-visualizer-sound",
+      "rank": 2,
+      "matchedPaths": [
+        "visualizer/prototype/sound.js"
+      ],
+      "matchingBindingCount": 12,
+      "review": "candidate",
+      "nativeResponsePageSHA256s": [
+        "94c21da7972362cfe027ff083081c7bfe38cf7c2dc8de369f36fc05078dc0cbd"
+      ]
+    },
+    {
+      "query": "receiving camera safe physical controls",
+      "expectedRelevantRecordIDs": [
+        "SURF-operators-workshop",
+        "SRC-visualizer-rig",
+        "SRC-visualizer-awareness"
+      ],
+      "actualFirst": "SURF-operators-workshop",
+      "resultCount": 8,
+      "matchedRecord": "SURF-operators-workshop",
+      "rank": 1,
+      "matchedPaths": [
+        "visualizer/prototype/physical-status.mjs",
+        "visualizer/prototype/app.js"
+      ],
+      "matchingBindingCount": 12,
+      "review": "candidate",
+      "nativeResponsePageSHA256s": [
+        "2328c6bd3ea205b84799a4479279e83a53f4664cba2b5cd469db79a23f3065bd"
+      ]
+    },
+    {
+      "query": "Package E AV20 qualification standalone refresh",
+      "expectedRelevantRecordIDs": [
+        "JRN-visualizer-av-qualification",
+        "SRC-visualizer-campaign"
+      ],
+      "actualFirst": "JRN-visualizer-av-qualification",
+      "resultCount": 12,
+      "matchedRecord": "JRN-visualizer-av-qualification",
+      "rank": 1,
+      "matchedPaths": [
+        "visualizer/prototype/qa/polish-e-qualification.mjs",
+        "visualizer/RUNTIME_DISTRIBUTION.md"
+      ],
+      "matchingBindingCount": 13,
+      "review": "candidate",
+      "nativeResponsePageSHA256s": [
+        "dfa3c59f47438175a60cd5069ba9bc7e5ee8f2769f6126b1bb8ac950a76f9ae9",
+        "e6e2e5a031bd265df5486225dbd2bbc0767b665f69e623ba05c5d487cd6f038c"
+      ]
+    },
+    {
+      "query": "C21 AV16 producer consistent cut restart",
+      "expectedRelevantRecordIDs": [
+        "GAP-bootstrap",
+        "JRN-visualizer-observations"
+      ],
+      "actualFirst": "GAP-bootstrap",
+      "resultCount": 5,
+      "matchedRecord": "GAP-bootstrap",
+      "rank": 1,
+      "matchedPaths": [
+        "visualizer/prototype/RUNTIME_INTERFACE.md",
+        "visualizer/prototype/qa/c21-ethos-destination.py"
+      ],
+      "matchingBindingCount": 8,
+      "review": "gap",
+      "nativeResponsePageSHA256s": [
+        "b6ea540a55898330a602f562fd4ba3dfff43ea172b6b3e0eebedc7ff692d1ac3"
+      ]
+    }
+  ]
+}

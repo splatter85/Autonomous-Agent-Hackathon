@@ -1,0 +1,874 @@
+{
+  "scope": "Windows Chrome; actual normal viewer and Animation lab; source-expiry run uses isolated synthetic loopback publication",
+  "browser": "158.0.8127.37",
+  "evidenceSha256": {
+    "equipment-families.jpg": "bf0842bb8d18b09bcac6e8161b46d2ae52f3994ba986687e9627dad185723d4e",
+    "courier-pivot.jpg": "457810c5d7f10dd918ea94d9a29985402de5f6f81491411890acc81865096c63",
+    "email-transfer.jpg": "e780f393e6505f0c3682a9c350665597b4f230aced2e3c88e963fb536f60c5dd"
+  },
+  "pipeProbe": {
+    "method": "r=8 magenta circle in existing released props layer; count unoccluded magenta pixels at native scale",
+    "sites": [
+      [
+        "inbound",
+        100,
+        78
+      ],
+      [
+        "inbound",
+        101,
+        167
+      ],
+      [
+        "inbound",
+        191,
+        319
+      ],
+      [
+        "outlet",
+        1434,
+        78
+      ],
+      [
+        "outlet",
+        1434,
+        167
+      ],
+      [
+        "outlet",
+        1300,
+        329
+      ]
+    ],
+    "visiblePixels": {
+      "legacy": [
+        208,
+        0,
+        208,
+        208,
+        0,
+        208
+      ],
+      "classic": [
+        208,
+        0,
+        208,
+        208,
+        0,
+        205
+      ],
+      "industrial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transit": [
+        206,
+        0,
+        208,
+        207,
+        0,
+        206
+      ]
+    },
+    "equipmentSha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+  },
+  "courierReview": {
+    "initialFrames": 84,
+    "initialRigAndEquipment": {
+      "receiving-couriers.mjs": "f2ad024997550acbc223fb5643be3b0d7e6fbfce1983b6c0590ee5619c6029eb",
+      "receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+    },
+    "repairRigR2": {
+      "receiving-couriers.mjs": "bf5b2e6dba37229fe44688c707b2ce3e375ae395bfb1ceab3392e2627fc52209"
+    },
+    "repairedRigR4": {
+      "receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef"
+    },
+    "independentGaitFrames": 48,
+    "independentFinalPivot": {
+      "sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+      "frames": 32,
+      "normalizedTimes": [
+        0.69,
+        0.72,
+        0.73,
+        0.736,
+        0.741,
+        0.747,
+        0.755,
+        0.78
+      ]
+    }
+  },
+  "emailVisual": {
+    "sources": {
+      "app.js": "e070f09e87339292b612f886a1ed0c67e1b84ab54a56656285091b8b8c6b7484",
+      "receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+      "receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+    },
+    "frames": [
+      {
+        "machine": "retro",
+        "phase": "tube",
+        "t": 0.305,
+        "owner": "hatch",
+        "tip": {
+          "x": 249,
+          "y": 445
+        }
+      },
+      {
+        "machine": "retro",
+        "phase": "hatch",
+        "t": 0.396,
+        "owner": "hatch",
+        "tip": {
+          "x": 249,
+          "y": 445
+        }
+      },
+      {
+        "machine": "retro",
+        "phase": "transfer",
+        "t": 0.5,
+        "owner": "gripper",
+        "tip": {
+          "x": 220.42440589007145,
+          "y": 450.27549429721756
+        }
+      },
+      {
+        "machine": "retro",
+        "phase": "transfer",
+        "t": 0.564,
+        "owner": "gripper",
+        "tip": {
+          "x": 124.08400641492922,
+          "y": 471.75383680808665
+        }
+      },
+      {
+        "machine": "retro",
+        "phase": "contact",
+        "t": 0.65,
+        "owner": "gripper",
+        "tip": {
+          "x": 167,
+          "y": 495
+        }
+      },
+      {
+        "machine": "retro",
+        "phase": "release",
+        "t": 0.725,
+        "owner": "rollers",
+        "tip": {
+          "x": 178.07917769183797,
+          "y": 495
+        }
+      },
+      {
+        "machine": "retro",
+        "phase": "scan",
+        "t": 0.9180000000000001,
+        "owner": "intake",
+        "tip": {
+          "x": 231,
+          "y": 495
+        }
+      },
+      {
+        "machine": "industrial",
+        "phase": "tube",
+        "t": 0.305,
+        "owner": "hatch",
+        "tip": {
+          "x": 249,
+          "y": 445
+        }
+      },
+      {
+        "machine": "industrial",
+        "phase": "hatch",
+        "t": 0.396,
+        "owner": "hatch",
+        "tip": {
+          "x": 249,
+          "y": 445
+        }
+      },
+      {
+        "machine": "industrial",
+        "phase": "transfer",
+        "t": 0.5,
+        "owner": "gripper",
+        "tip": {
+          "x": 220.42440589007145,
+          "y": 450.27549429721756
+        }
+      },
+      {
+        "machine": "industrial",
+        "phase": "transfer",
+        "t": 0.564,
+        "owner": "gripper",
+        "tip": {
+          "x": 124.08400641492922,
+          "y": 471.75383680808665
+        }
+      },
+      {
+        "machine": "industrial",
+        "phase": "contact",
+        "t": 0.65,
+        "owner": "gripper",
+        "tip": {
+          "x": 167,
+          "y": 495
+        }
+      },
+      {
+        "machine": "industrial",
+        "phase": "release",
+        "t": 0.7250000000000002,
+        "owner": "rollers",
+        "tip": {
+          "x": 178.07917769183805,
+          "y": 495
+        }
+      },
+      {
+        "machine": "industrial",
+        "phase": "scan",
+        "t": 0.9180000000000001,
+        "owner": "intake",
+        "tip": {
+          "x": 231,
+          "y": 495
+        }
+      },
+      {
+        "machine": "smart",
+        "phase": "tube",
+        "t": 0.305,
+        "owner": "hatch",
+        "tip": {
+          "x": 249,
+          "y": 445
+        }
+      },
+      {
+        "machine": "smart",
+        "phase": "hatch",
+        "t": 0.39599999999999985,
+        "owner": "hatch",
+        "tip": {
+          "x": 249,
+          "y": 445
+        }
+      },
+      {
+        "machine": "smart",
+        "phase": "transfer",
+        "t": 0.5,
+        "owner": "gripper",
+        "tip": {
+          "x": 220.42440589007145,
+          "y": 450.27549429721756
+        }
+      },
+      {
+        "machine": "smart",
+        "phase": "transfer",
+        "t": 0.5639999999999997,
+        "owner": "gripper",
+        "tip": {
+          "x": 124.08400641492905,
+          "y": 471.7538368080866
+        }
+      },
+      {
+        "machine": "smart",
+        "phase": "contact",
+        "t": 0.65,
+        "owner": "gripper",
+        "tip": {
+          "x": 167,
+          "y": 495
+        }
+      },
+      {
+        "machine": "smart",
+        "phase": "release",
+        "t": 0.725,
+        "owner": "rollers",
+        "tip": {
+          "x": 178.07917769183797,
+          "y": 495
+        }
+      },
+      {
+        "machine": "smart",
+        "phase": "scan",
+        "t": 0.9179999999999999,
+        "owner": "intake",
+        "tip": {
+          "x": 231,
+          "y": 495
+        }
+      }
+    ]
+  },
+  "soundPrior": {
+    "sources": {
+      "sound.js": "1d1ef20118da0fa960dfb85badfce76ca64d6fb2a2eaebaa92f99b6117186ba9",
+      "receiving-delivery.mjs": "45799e9aacf3f41119fe3d37b0933ae626ff2fc3b11f2aad324b833d1e143024",
+      "receiving-couriers.mjs": "9fc5a3618636206b3eed26f56b49be529272f17e6ce57131b72cbc524a376f15",
+      "app.js": "ba4d92171c758f4e0c7eb92c150efc7eac55d30a8c00c8dd12d768c8ab4544b3",
+      "index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a"
+    },
+    "run": {
+      "route": "email",
+      "courier": null,
+      "machine": "industrial",
+      "counts": [
+        [
+          "intake",
+          "played",
+          1
+        ],
+        [
+          "valve-hiss",
+          "played",
+          1
+        ],
+        [
+          "paper",
+          "played",
+          1
+        ],
+        [
+          "latch-click",
+          "played",
+          1
+        ],
+        [
+          "affirmation",
+          "coalesced",
+          1
+        ],
+        [
+          "feed-industrial",
+          "coalesced",
+          1
+        ],
+        [
+          "scanner",
+          "played",
+          1
+        ]
+      ],
+      "samplesDuringDelivery": 227,
+      "rollerWindowPeak": 0.003809
+    }
+  },
+  "soundAfter": {
+    "sources": {
+      "sound.js": "1d1ef20118da0fa960dfb85badfce76ca64d6fb2a2eaebaa92f99b6117186ba9",
+      "receiving-delivery.mjs": "9375911226ddac0f886d588bc11765ce0d8d50b8ad6b06f491946f87d73e3415",
+      "receiving-couriers.mjs": "9fc5a3618636206b3eed26f56b49be529272f17e6ce57131b72cbc524a376f15",
+      "app.js": "cc34a84615ff22b36f5c1f9861aeebf7481bbaea70e8e471873c7199ca6581af",
+      "index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a"
+    },
+    "errors": [],
+    "runs": [
+      {
+        "route": "email",
+        "courier": null,
+        "machine": "retro",
+        "counts": [
+          [
+            "intake",
+            "played",
+            1
+          ],
+          [
+            "valve-hiss",
+            "played",
+            1
+          ],
+          [
+            "paper",
+            "played",
+            1
+          ],
+          [
+            "latch-click",
+            "played",
+            1
+          ],
+          [
+            "feed-retro",
+            "played",
+            1
+          ],
+          [
+            "scanner",
+            "played",
+            1
+          ]
+        ],
+        "samplesDuringDelivery": 242,
+        "rollerWindowPeak": 0.060776
+      },
+      {
+        "route": "email",
+        "courier": null,
+        "machine": "industrial",
+        "counts": [
+          [
+            "intake",
+            "played",
+            1
+          ],
+          [
+            "valve-hiss",
+            "played",
+            1
+          ],
+          [
+            "paper",
+            "played",
+            1
+          ],
+          [
+            "latch-click",
+            "played",
+            1
+          ],
+          [
+            "feed-industrial",
+            "played",
+            1
+          ],
+          [
+            "scanner",
+            "played",
+            1
+          ]
+        ],
+        "samplesDuringDelivery": 242,
+        "rollerWindowPeak": 0.07969
+      },
+      {
+        "route": "email",
+        "courier": null,
+        "machine": "smart",
+        "counts": [
+          [
+            "intake",
+            "played",
+            1
+          ],
+          [
+            "valve-hiss",
+            "played",
+            1
+          ],
+          [
+            "paper",
+            "played",
+            1
+          ],
+          [
+            "latch-click",
+            "played",
+            1
+          ],
+          [
+            "feed-smart",
+            "played",
+            1
+          ],
+          [
+            "scanner",
+            "played",
+            1
+          ]
+        ],
+        "samplesDuringDelivery": 242,
+        "rollerWindowPeak": 0.045888
+      },
+      {
+        "route": "desk-drop",
+        "courier": "bolt",
+        "machine": "retro",
+        "counts": [
+          [
+            "courier-bolt-step",
+            "played",
+            9
+          ],
+          [
+            "courier-bolt-step",
+            "coalesced",
+            6
+          ],
+          [
+            "latch-click",
+            "played",
+            1
+          ],
+          [
+            "affirmation",
+            "coalesced",
+            1
+          ],
+          [
+            "feed-retro",
+            "played",
+            1
+          ],
+          [
+            "scanner",
+            "played",
+            1
+          ]
+        ],
+        "samplesDuringDelivery": 410,
+        "rollerWindowPeak": 0.06055
+      },
+      {
+        "route": "desk-drop",
+        "courier": "reginald",
+        "machine": "industrial",
+        "counts": [
+          [
+            "courier-reginald-step",
+            "played",
+            8
+          ],
+          [
+            "courier-reginald-step",
+            "coalesced",
+            3
+          ],
+          [
+            "latch-click",
+            "played",
+            1
+          ],
+          [
+            "affirmation",
+            "coalesced",
+            1
+          ],
+          [
+            "feed-industrial",
+            "played",
+            1
+          ],
+          [
+            "scanner",
+            "played",
+            1
+          ]
+        ],
+        "samplesDuringDelivery": 411,
+        "rollerWindowPeak": 0.077792
+      },
+      {
+        "route": "desk-drop",
+        "courier": "tank",
+        "machine": "smart",
+        "counts": [
+          [
+            "courier-tank-step",
+            "played",
+            9
+          ],
+          [
+            "courier-tank-step",
+            "coalesced",
+            6
+          ],
+          [
+            "latch-click",
+            "played",
+            1
+          ],
+          [
+            "affirmation",
+            "coalesced",
+            1
+          ],
+          [
+            "feed-smart",
+            "played",
+            1
+          ],
+          [
+            "scanner",
+            "played",
+            1
+          ]
+        ],
+        "samplesDuringDelivery": 410,
+        "rollerWindowPeak": 0.046955
+      },
+      {
+        "route": "desk-drop",
+        "courier": "zip",
+        "machine": "retro",
+        "counts": [
+          [
+            "courier-zip-step",
+            "played",
+            9
+          ],
+          [
+            "courier-zip-step",
+            "coalesced",
+            10
+          ],
+          [
+            "latch-click",
+            "played",
+            1
+          ],
+          [
+            "affirmation",
+            "coalesced",
+            1
+          ],
+          [
+            "feed-retro",
+            "played",
+            1
+          ],
+          [
+            "scanner",
+            "played",
+            1
+          ]
+        ],
+        "samplesDuringDelivery": 411,
+        "rollerWindowPeak": 0.06173
+      }
+    ]
+  },
+  "lifecycle": {
+    "sources": {
+      "sound.js": "1d1ef20118da0fa960dfb85badfce76ca64d6fb2a2eaebaa92f99b6117186ba9",
+      "receiving-delivery.mjs": "9375911226ddac0f886d588bc11765ce0d8d50b8ad6b06f491946f87d73e3415",
+      "receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+      "app.js": "6ab707dbb637704a56bef8ba9b0520cfe8e41fa4b07811de02f62c69b50757f4",
+      "index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a"
+    },
+    "errors": [],
+    "results": {
+      "muted": [
+        [
+          "intake",
+          "muted"
+        ],
+        [
+          "valve-hiss",
+          "muted"
+        ],
+        [
+          "paper",
+          "muted"
+        ],
+        [
+          "latch-click",
+          "muted"
+        ],
+        [
+          "feed-retro",
+          "muted"
+        ],
+        [
+          "scanner",
+          "muted"
+        ]
+      ],
+      "mutedContext": "unopened",
+      "reduced": [
+        [
+          "latch-click",
+          "reduced"
+        ],
+        [
+          "feed-retro",
+          "reduced"
+        ],
+        [
+          "scanner",
+          "reduced"
+        ]
+      ],
+      "reducedVariant": "normal",
+      "stop": {
+        "active": null,
+        "voices": 0,
+        "fragments": 0
+      },
+      "postStopCues": [
+        [
+          "intake",
+          "played"
+        ]
+      ]
+    }
+  },
+  "finalCancelAndNeutral": {
+    "sources": {
+      "sound.js": "7f1acf300c9b5c338a06c24cbede43b3a6ba81391e3611921e3c396093f6a42c",
+      "receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+      "receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+      "app.js": "e070f09e87339292b612f886a1ed0c67e1b84ab54a56656285091b8b8c6b7484",
+      "index.html": "fcc28736aa8c4be8504b56f019965f4fbc90ff3335d6137cb0c100a373cb821a"
+    },
+    "errors": [],
+    "results": {
+      "neutral": {
+        "route": "unknown",
+        "view": "front",
+        "gaze": 0
+      },
+      "hideArtBefore": 2,
+      "hideArtAfter": {
+        "voices": 1,
+        "receiving": null,
+        "fragments": 0
+      },
+      "sourceExpiryBefore": 2,
+      "sourceExpiryAfter": {
+        "voices": 1,
+        "receiving": null,
+        "fragments": 0,
+        "received": 1
+      },
+      "comparisonVoice": "independently triggered unrelated outlet cue, synthetic fixture only"
+    }
+  },
+  "qualificationLimits": [
+    "Listening, fatigue and owner visual acceptance remain owner checks.",
+    "Source stale was tested with an isolated fixture. No live producer was changed or qualified by this review.",
+    "The 24 opaque/window checks are centerline pixel samples. The separate canonical matrix covers the independently selectable appearances."
+  ],
+  "centralIntegrationRecheck": {
+    "fullDemo": {
+      "chromium": "158.0.8127.37",
+      "appSha256": "d7aec702e62a794a3a1c064c8fda7fbe8a6285dfe3056b0015c7ddc4f712f8d8",
+      "runs": [
+        {
+          "routes": [
+            "desk-drop",
+            "email"
+          ],
+          "orders": [
+            {
+              "item": "sample-1",
+              "vent": 0,
+              "printer": 1,
+              "events": [
+                "intake",
+                "work.started",
+                "work.completed",
+                "review.open",
+                "dispatch",
+                "delivery"
+              ]
+            },
+            {
+              "item": "overlap-1-1",
+              "vent": 1,
+              "printer": 1,
+              "events": [
+                "intake"
+              ]
+            }
+          ],
+          "received": [
+            "sample-1",
+            "overlap-1-1"
+          ],
+          "completed": [
+            "sample-1"
+          ],
+          "reviews": [
+            "review-1"
+          ],
+          "queued": [
+            "overlap-1-1"
+          ]
+        },
+        {
+          "routes": [
+            "email",
+            "desk-drop"
+          ],
+          "orders": [
+            {
+              "item": "sample-2",
+              "vent": 1,
+              "printer": 1,
+              "events": [
+                "intake",
+                "work.started",
+                "work.completed",
+                "review.open",
+                "dispatch",
+                "delivery"
+              ]
+            },
+            {
+              "item": "overlap-2-2",
+              "vent": 0,
+              "printer": 1,
+              "events": [
+                "intake"
+              ]
+            }
+          ],
+          "received": [
+            "sample-2",
+            "overlap-2-2"
+          ],
+          "completed": [
+            "sample-2"
+          ],
+          "reviews": [
+            "review-2"
+          ],
+          "queued": [
+            "overlap-2-2"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "explicitScopeReset": {
+      "chromium": "158.0.8127.37",
+      "appSha256": "d7aec702e62a794a3a1c064c8fda7fbe8a6285dfe3056b0015c7ddc4f712f8d8",
+      "checks": {
+        "fullSeen": 2048,
+        "coalesced": 2042,
+        "capacityMessage": "Reset the demonstration to begin a new preview session.",
+        "stoppedSeen": 2048,
+        "resetSeen": 0,
+        "freshSeen": 1,
+        "freshActive": true,
+        "sourceSeen": 0,
+        "sourceActive": null
+      },
+      "errors": []
+    }
+  }
+}
