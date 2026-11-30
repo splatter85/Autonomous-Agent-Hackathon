@@ -14,3 +14,4 @@
 
 # Canonical bytes let native NAV and committed-source reads share one digest.
 /README.md text eol=lf
+runtime/operator/receiving/receiving_core.py -text

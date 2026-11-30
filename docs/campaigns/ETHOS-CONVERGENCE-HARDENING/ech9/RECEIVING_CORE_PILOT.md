@@ -1,10 +1,12 @@
 # ECH-9 receiving core pilot
 
-Shared file: `runtime/operator/receiving/receiving_core.py`, authored jointly by Codex and Hermes. Interface
-version 1. Codex and Hermes each vendor these exact bytes privately; neither edits its copy alone.
+Shared file: `runtime/operator/receiving/receiving_core.py`, vendored byte for byte (LF, binary copy; `.gitattributes`
+marks it `-text`) from the Codex contest backup
+`543f004809425c4cb456328b20e8ed244c6f27ad:operator/skills/receiving/receiving_core.py`, authored by the Codex ECH-9
+Sol worker. Interface version 1. Neither entry edits its copy alone; a test pins the hash.
 
 SHA-256 of `receiving_core.py`:
-`5ff3b4d36acd3adbb5403442883c77a34e2c71d4e1b14d832f793463939b85ce`
+`6b2bc9dcae7a5c72dc7484aead992a74686dcecffd2faa57a78a591a3cc35f25`
 
 ## Interface
 
@@ -18,7 +20,8 @@ None means the source has no row, never zero; 0 is a present value.
 - `('left-only', None)` / `('right-only', None)` when only that side is present
 - ValueError for negatives, bools and any non-int.
 
-Left is the first-named source: shipped against ordered, counted against shipped, counted against ordered.
+Left is the measured side. Call order: slip vs PO (shipped, ordered), dock vs slip (counted, shipped), dock vs PO
+(counted, ordered). Never pass an unreadable value in; the adapter keeps those items on `_compare`.
 
 ## Hermes adapter (reconcile.py), first slice
 

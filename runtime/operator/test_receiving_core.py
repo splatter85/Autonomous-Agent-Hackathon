@@ -1,4 +1,5 @@
 """ECH-9 shared receiving core: pure cases, and shadow equivalence with the Hermes _compare path. No I/O."""
+import hashlib
 import itertools
 import sys
 import unittest
@@ -8,6 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / 'receiving'))
 
 import receiving_core as core  # noqa: E402
 import reconcile  # noqa: E402
+PIN = '6b2bc9dcae7a5c72dc7484aead992a74686dcecffd2faa57a78a591a3cc35f25'  # Codex ECH-9 canonical bytes
+
 
 class ComparePair(unittest.TestCase):
     def test_cases(self):
@@ -27,9 +30,10 @@ class ComparePair(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     core.compare_pair(1, bad)
 
-    def test_module_is_only_the_function(self):
-        public = [n for n in dir(core) if not n.startswith('_')]
-        self.assertEqual(sorted(public), ['INTERFACE_VERSION', 'compare_pair'])
+    def test_file_matches_the_pin(self):
+        data = (Path(core.__file__)).read_bytes()
+        self.assertNotIn(b'', data)
+        self.assertEqual(hashlib.sha256(data).hexdigest(), PIN)
 
 
 class ShadowEquivalence(unittest.TestCase):
