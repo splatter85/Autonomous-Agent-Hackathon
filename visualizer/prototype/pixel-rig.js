@@ -131,9 +131,16 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
   bitmap(lower, bodyFile, 1086, 1448, pathClip("legs", "M280 768 Q545 799 806 768 V1392 H280 Z"));
   const torsoClip = node("g", { "clip-path": outline }, upperBody);
   bitmap(torsoClip, bodyFile, 1086, 1448, pathClip("torso", "M280 500 H806 V777 Q545 802 280 777 Z"));
+  // The upper shells overlap the torso, but the moving head must paint over
+  // them. Forearms and hands remain in their original desk-depth layer.
+  const shoulders = node("g", { "data-pixel-part": "shoulders-behind-head" }, upperBody);
   const headMount = node("g", { "data-pixel-part": "head-mount" }, upperBody);
   robotRoot.append(behind);
   const front = root(armLayer, "arms-front-of-desk");
+  // Repaint the portion of a forward upper arm crossing the desk, without
+  // bringing the shoulder itself back in front of the face.
+  const deskUpperClip = node("clipPath", {id: `${idPrefix}-desk-upper`, clipPathUnits: "userSpaceOnUse"}, defs);
+  node("rect", {x: 0, y: 530, width: 1536, height: 335}, deskUpperClip);
 
   const steel = node("radialGradient", {
     id: idPrefix + "-joint-metal", cx: ".38", cy: ".27", r: ".76"
@@ -167,7 +174,11 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     node("image", {id: sourceId, href: new URL("recovered-20261127/" + file, baseURL).href,
       x: 0, y: 0, width: 1086, height: 1448, preserveAspectRatio: "none"}, defs);
     const shell = (layer, clip) => node("use", {href: "#" + sourceId, "clip-path": clip}, layer);
-    const shoulder = node("g", { "data-pixel-part": side + "-upper-arm" }, front);
+    const shoulderId = `${idPrefix}-${side}-upper-arm`;
+    const shoulder = node("g", { id: shoulderId, "data-pixel-part": side + "-upper-arm" }, shoulders);
+    const deskUpper = node("g", {"clip-path": url("desk-upper")}, front);
+    const deskUpperFrame = node("g", {}, deskUpper);
+    node("use", {href: "#" + shoulderId}, deskUpperFrame);
     // The rounded metal end of the upper tube lies behind both moving shells.
     // A neutral elbow uses the unmodified seam so the original pose recomposes.
     const [ex, ey, erx, ery, axis] = spec.elbowCap;
@@ -176,7 +187,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     // bends. The socket is exposed progressively during the first 14 degrees.
     const upperImage = shell(shoulder, upperClip);
     const roundedUpper = shell(shoulder, roundedEndClip);
-    const elbow = node("g", { "data-pixel-part": side + "-forearm" }, shoulder);
+    const elbow = node("g", { "data-pixel-part": side + "-forearm" }, front);
     const [wx, wy] = spec.wrist;
     // The fixed socket belongs to the forearm. Its dark elliptical end meets
     // the rolled cuff while the hand and its smaller ball swivel above it.
@@ -190,7 +201,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     }, wrist);
     const hand = createHandGrip({side, wrist, spec, handClip, sourceId,
       jointFill: url("joint-metal"), node, pathClip, setMatrix});
-    armGroups[side] = { shoulder, elbow, wrist, elbowBearing, wristBearing, wristSocket, upperImage, roundedUpper, hand };
+    armGroups[side] = { shoulder, deskUpper, deskUpperFrame, elbow, wrist, elbowBearing, wristBearing, wristSocket, upperImage, roundedUpper, hand };
   }
 
   const base = new DOMMatrix().translate(ORIGIN.x, ORIGIN.y).scale(ORIGIN.scale).translate(-SEAT.x, 0);
@@ -242,7 +253,8 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
       for (const [joint, limit] of Object.entries(rotationLimits)) setNumber(side + joint, -limit, limit);
       const chain = armGroups[side];
       const depthGroup = pose[side + "ArmDepth"] === "behind" ? behind : front;
-      if (chain.shoulder.parentNode !== depthGroup) depthGroup.append(chain.shoulder);
+      if (chain.elbow.parentNode !== depthGroup) depthGroup.append(chain.elbow);
+      chain.deskUpper.setAttribute("display", depthGroup === front ? "inline" : "none");
       let shoulder = pivot(trunkScene, spec.shoulder, pose[side + "Shoulder"]);
       let elbow = pivot(identity, spec.elbow, pose[side + "Elbow"]);
       let wrist = pivot(identity, spec.wrist, pose[side + "Wrist"]);
@@ -270,8 +282,9 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
         wrist=raisedElbow.inverse().multiply(originalHand);
         chain.shoulder.setAttribute("data-shoulder-lift",raised.lift.toFixed(4));
       }else chain.shoulder.setAttribute("data-shoulder-lift","0");
-      setMatrix(chain.shoulder, shoulder);
-      setMatrix(chain.elbow, elbow);
+      setMatrix(chain.shoulder, swayedScene.inverse().multiply(shoulder));
+      setMatrix(chain.deskUpperFrame, swayedScene);
+      setMatrix(chain.elbow, shoulder.multiply(elbow));
       setMatrix(chain.wrist, wrist);
       const elbowBlend = Math.min(1, Math.abs(Math.atan2(elbow.b,elbow.a)*180/Math.PI) / 14);
       const wristBlend = Math.min(1, Math.abs(Math.atan2(wrist.b,wrist.a)*180/Math.PI) / 11);
