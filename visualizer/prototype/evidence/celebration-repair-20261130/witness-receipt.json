@@ -1,0 +1,290 @@
+{
+  "results": [
+    {
+      "variant": 0,
+      "frames": [
+        {
+          "ms": 960,
+          "variant": 0,
+          "shot": false,
+          "age": null,
+          "count": 0,
+          "board": "absent",
+          "foreground": "desk-pop",
+          "witness": null
+        },
+        {
+          "ms": 1760,
+          "variant": 0,
+          "shot": false,
+          "age": null,
+          "count": 0,
+          "board": "absent",
+          "foreground": "desk-pop",
+          "witness": null
+        },
+        {
+          "ms": 1968,
+          "variant": 0,
+          "shot": true,
+          "age": 112,
+          "count": 1,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": null
+        },
+        {
+          "ms": 2176,
+          "variant": 0,
+          "shot": true,
+          "age": 320,
+          "count": 1,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": null
+        },
+        {
+          "ms": 2608,
+          "variant": 0,
+          "shot": true,
+          "age": 752,
+          "count": 1,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": null
+        },
+        {
+          "ms": 3712,
+          "variant": 0,
+          "shot": true,
+          "age": 1856,
+          "count": 1,
+          "board": "holding",
+          "foreground": "desk-pop",
+          "witness": null
+        },
+        {
+          "ms": 4096,
+          "count": 1,
+          "board": "holding",
+          "foreground": null,
+          "witness": null
+        },
+        {
+          "ms": 13920,
+          "count": 1,
+          "board": "absent",
+          "foreground": null,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "variant": 1,
+      "frames": [
+        {
+          "ms": 960,
+          "variant": 1,
+          "shot": false,
+          "age": null,
+          "count": 1,
+          "board": "absent",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "1",
+            "transform": "translate(530 550) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":387.0755615234375,\"y\":571.9338989257812,\"width\":59.586456298828125,\"height\":98.01019287109375,\"top\":571.9338989257812,\"right\":446.6620178222656,\"bottom\":669.944091796875,\"left\":387.0755615234375}"
+          }
+        },
+        {
+          "ms": 1760,
+          "variant": 1,
+          "shot": false,
+          "age": null,
+          "count": 1,
+          "board": "absent",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "1",
+            "transform": "translate(530 550) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":387.0755615234375,\"y\":571.9338989257812,\"width\":59.586456298828125,\"height\":98.01019287109375,\"top\":571.9338989257812,\"right\":446.6620178222656,\"bottom\":669.944091796875,\"left\":387.0755615234375}"
+          }
+        },
+        {
+          "ms": 1968,
+          "variant": 1,
+          "shot": true,
+          "age": 112,
+          "count": 2,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "1",
+            "transform": "translate(530 557.9999925379849) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":366.12408447265625,\"y\":568.4844970703125,\"width\":75.382568359375,\"height\":107.1573486328125,\"top\":568.4844970703125,\"right\":441.50665283203125,\"bottom\":675.641845703125,\"left\":366.12408447265625}"
+          }
+        },
+        {
+          "ms": 2176,
+          "variant": 1,
+          "shot": true,
+          "age": 320,
+          "count": 2,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "1",
+            "transform": "translate(530 554.3404398102153) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":381.85858154296875,\"y\":570.0794677734375,\"width\":54.64630126953125,\"height\":102.9559326171875,\"top\":570.0794677734375,\"right\":436.5048828125,\"bottom\":673.035400390625,\"left\":381.85858154296875}"
+          }
+        },
+        {
+          "ms": 2608,
+          "variant": 1,
+          "shot": true,
+          "age": 752,
+          "count": 2,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "1",
+            "transform": "translate(530 550) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":387.0755615234375,\"y\":568.9239501953125,\"width\":59.586456298828125,\"height\":101.0201416015625,\"top\":568.9239501953125,\"right\":446.6620178222656,\"bottom\":669.944091796875,\"left\":387.0755615234375}"
+          }
+        },
+        {
+          "ms": 3712,
+          "variant": 1,
+          "shot": true,
+          "age": 1856,
+          "count": 2,
+          "board": "holding",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "1",
+            "transform": "translate(-62.75692519664199 550) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":-35.09241485595703,\"y\":571.9338989257812,\"width\":59.586421966552734,\"height\":98.01019287109375,\"top\":571.9338989257812,\"right\":24.494007110595703,\"bottom\":669.944091796875,\"left\":-35.09241485595703}"
+          }
+        },
+        {
+          "ms": 4096,
+          "count": 2,
+          "board": "holding",
+          "foreground": null,
+          "witness": null
+        },
+        {
+          "ms": 13920,
+          "count": 2,
+          "board": "absent",
+          "foreground": null,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "variant": 2,
+      "frames": [
+        {
+          "ms": 960,
+          "variant": 2,
+          "shot": false,
+          "age": null,
+          "count": 2,
+          "board": "absent",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "2",
+            "transform": "translate(1030 550) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":737.86083984375,\"y\":586.5433959960938,\"width\":70.22686767578125,\"height\":83.40069580078125,\"top\":586.5433959960938,\"right\":808.0877075195312,\"bottom\":669.944091796875,\"left\":737.86083984375}"
+          }
+        },
+        {
+          "ms": 1760,
+          "variant": 2,
+          "shot": false,
+          "age": null,
+          "count": 2,
+          "board": "absent",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "2",
+            "transform": "translate(1030 550) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":737.86083984375,\"y\":586.5433959960938,\"width\":70.22686767578125,\"height\":83.40069580078125,\"top\":586.5433959960938,\"right\":808.0877075195312,\"bottom\":669.944091796875,\"left\":737.86083984375}"
+          }
+        },
+        {
+          "ms": 1968,
+          "variant": 2,
+          "shot": true,
+          "age": 112,
+          "count": 3,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "2",
+            "transform": "translate(1030 557.9999925379849) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":738.552001953125,\"y\":580.0587158203125,\"width\":86.84356689453125,\"height\":95.5831298828125,\"top\":580.0587158203125,\"right\":825.3955688476562,\"bottom\":675.641845703125,\"left\":738.552001953125}"
+          }
+        },
+        {
+          "ms": 2176,
+          "variant": 2,
+          "shot": true,
+          "age": 320,
+          "count": 3,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "2",
+            "transform": "translate(1030 554.3404398102153) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":749.0418090820312,\"y\":583.7261962890625,\"width\":68.3623046875,\"height\":89.3092041015625,\"top\":583.7261962890625,\"right\":817.4041137695312,\"bottom\":673.035400390625,\"left\":749.0418090820312}"
+          }
+        },
+        {
+          "ms": 2608,
+          "variant": 2,
+          "shot": true,
+          "age": 752,
+          "count": 3,
+          "board": "descending",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "2",
+            "transform": "translate(1030 550) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":736.388916015625,\"y\":582.8948974609375,\"width\":71.69879150390625,\"height\":87.0491943359375,\"top\":582.8948974609375,\"right\":808.0877075195312,\"bottom\":669.944091796875,\"left\":736.388916015625}"
+          }
+        },
+        {
+          "ms": 3712,
+          "variant": 2,
+          "shot": true,
+          "age": 1856,
+          "count": 3,
+          "board": "holding",
+          "foreground": "desk-pop",
+          "witness": {
+            "variant": "2",
+            "transform": "translate(1599.435341254479 550) rotate(0) scale(0.83)",
+            "bounds": "{\"x\":1143.4189453125,\"y\":586.5433959960938,\"width\":70.226806640625,\"height\":83.40069580078125,\"top\":586.5433959960938,\"right\":1213.645751953125,\"bottom\":669.944091796875,\"left\":1143.4189453125}"
+          }
+        },
+        {
+          "ms": 4096,
+          "count": 3,
+          "board": "holding",
+          "foreground": null,
+          "witness": null
+        },
+        {
+          "ms": 13920,
+          "count": 3,
+          "board": "absent",
+          "foreground": null,
+          "witness": null
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

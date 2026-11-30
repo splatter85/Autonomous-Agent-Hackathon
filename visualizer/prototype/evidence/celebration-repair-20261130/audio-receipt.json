@@ -1,0 +1,239 @@
+{
+  "cases": [
+    {
+      "speed": 1,
+      "cues": [
+        {
+          "epoch": 2,
+          "id": "rocket-preview-1796022458172-0.5-flight",
+          "name": "rocket-flight",
+          "category": "foley",
+          "visualMs": 3626.899999976158,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 1,
+          "robotId": "pixel",
+          "acousticKey": "bright/neutral",
+          "room": "bright",
+          "material": null,
+          "pan": 0.16874069787814575,
+          "endPan": 0.16874069787814575,
+          "appliedIntensity": 1,
+          "pitchCents": 0,
+          "scheduledMs": 3630.600000023842,
+          "audioTime": 2.72,
+          "disposition": "played"
+        },
+        {
+          "epoch": 2,
+          "id": "rocket-preview-1796022458172-0.5-report",
+          "name": "rocket-report",
+          "category": "foley",
+          "visualMs": 4127.199999988079,
+          "variant": 1,
+          "decorative": true,
+          "intensity": 1,
+          "robotId": "pixel",
+          "acousticKey": "bright/neutral",
+          "room": "bright",
+          "material": null,
+          "pan": 0.2987985327923619,
+          "endPan": 0.2987985327923619,
+          "appliedIntensity": 1,
+          "pitchCents": 0,
+          "scheduledMs": 4132.399999976158,
+          "audioTime": 3.2213333333333334,
+          "disposition": "played"
+        }
+      ],
+      "visual": [
+        {
+          "kind": "cue",
+          "epoch": 2,
+          "visualMs": 3626.899999976158,
+          "animationMs": 3376.4,
+          "name": "rocket-flight",
+          "id": "rocket-preview-1796022458172-0.5-flight"
+        },
+        {
+          "kind": "cue",
+          "epoch": 2,
+          "visualMs": 4127.199999988079,
+          "animationMs": 3876.4,
+          "name": "rocket-report",
+          "id": "rocket-preview-1796022458172-0.5-report"
+        }
+      ],
+      "observed": {
+        "flight": {
+          "clock": 3376.4,
+          "wall": 3631
+        },
+        "report": {
+          "clock": 3876.4,
+          "wall": 4132.699999988079
+        }
+      },
+      "seen": true,
+      "error": null,
+      "bytes": 75644
+    },
+    {
+      "speed": 2,
+      "cues": [
+        {
+          "epoch": 2,
+          "id": "rocket-preview-1796022463698-0.5-flight",
+          "name": "rocket-flight",
+          "category": "foley",
+          "visualMs": 2098.100000023842,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 1,
+          "robotId": "pixel",
+          "acousticKey": "bright/neutral",
+          "room": "bright",
+          "material": null,
+          "pan": 0.16874069787814575,
+          "endPan": 0.16874069787814575,
+          "appliedIntensity": 1,
+          "pitchCents": 0,
+          "scheduledMs": 2102.699999988079,
+          "audioTime": 1.392,
+          "disposition": "played"
+        },
+        {
+          "epoch": 2,
+          "id": "rocket-preview-1796022463698-0.5-report",
+          "name": "rocket-report",
+          "category": "foley",
+          "visualMs": 2348,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 1,
+          "robotId": "pixel",
+          "acousticKey": "bright/neutral",
+          "room": "bright",
+          "material": null,
+          "pan": 0.2987985327923619,
+          "endPan": 0.2987985327923619,
+          "appliedIntensity": 1,
+          "pitchCents": 0,
+          "scheduledMs": 2350.699999988079,
+          "audioTime": 1.64,
+          "disposition": "played"
+        }
+      ],
+      "visual": [
+        {
+          "kind": "cue",
+          "epoch": 2,
+          "visualMs": 2098.100000023842,
+          "animationMs": 3400.0020000000004,
+          "name": "rocket-flight",
+          "id": "rocket-preview-1796022463698-0.5-flight"
+        },
+        {
+          "kind": "cue",
+          "epoch": 2,
+          "visualMs": 2348,
+          "animationMs": 3900.202,
+          "name": "rocket-report",
+          "id": "rocket-preview-1796022463698-0.5-report"
+        }
+      ],
+      "observed": {
+        "flight": {
+          "clock": 3400.0020000000004,
+          "wall": 2103.100000023842
+        },
+        "report": {
+          "clock": 3900.202,
+          "wall": 2350.800000011921
+        }
+      },
+      "seen": true,
+      "error": null,
+      "bytes": 38936
+    },
+    {
+      "speed": 0.5,
+      "cues": [
+        {
+          "epoch": 2,
+          "id": "rocket-preview-1796022466895-0.5-flight",
+          "name": "rocket-flight",
+          "category": "foley",
+          "visualMs": 6297.799999952316,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 1,
+          "robotId": "pixel",
+          "acousticKey": "bright/neutral",
+          "room": "bright",
+          "material": null,
+          "pan": 0.16874069787814575,
+          "endPan": 0.16874069787814575,
+          "appliedIntensity": 1,
+          "pitchCents": 0,
+          "scheduledMs": 6303.5,
+          "audioTime": 5.552,
+          "disposition": "played"
+        },
+        {
+          "epoch": 2,
+          "id": "rocket-preview-1796022466895-0.5-report",
+          "name": "rocket-report",
+          "category": "foley",
+          "visualMs": 7297.799999952316,
+          "variant": 0,
+          "decorative": true,
+          "intensity": 1,
+          "robotId": "pixel",
+          "acousticKey": "bright/neutral",
+          "room": "bright",
+          "material": null,
+          "pan": 0.2987985327923619,
+          "endPan": 0.2987985327923619,
+          "appliedIntensity": 1,
+          "pitchCents": 0,
+          "scheduledMs": 7300.699999988079,
+          "audioTime": 6.541333333333333,
+          "disposition": "played"
+        }
+      ],
+      "visual": [
+        {
+          "kind": "cue",
+          "epoch": 2,
+          "visualMs": 6297.799999952316,
+          "animationMs": 3374.9019999999996,
+          "name": "rocket-flight",
+          "id": "rocket-preview-1796022466895-0.5-flight"
+        },
+        {
+          "kind": "cue",
+          "epoch": 2,
+          "visualMs": 7297.799999952316,
+          "animationMs": 3874.852,
+          "name": "rocket-report",
+          "id": "rocket-preview-1796022466895-0.5-report"
+        }
+      ],
+      "observed": {
+        "flight": {
+          "clock": 3374.9019999999996,
+          "wall": 6304
+        },
+        "report": {
+          "clock": 3874.852,
+          "wall": 7300.899999976158
+        }
+      },
+      "seen": true,
+      "error": null,
+      "bytes": 153890
+    }
+  ],
+  "errors": []
+}

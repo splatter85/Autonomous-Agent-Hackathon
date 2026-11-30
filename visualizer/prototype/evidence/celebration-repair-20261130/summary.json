@@ -1,0 +1,621 @@
+{
+  "runtime": "b65f5de34e4f5b66d0083120ef5712b34ad6d487",
+  "frameSamples": 2256,
+  "screenshots": 280,
+  "denseAuditFailures": [],
+  "browserErrors": [],
+  "cases": [
+    {
+      "character": "pixel",
+      "kind": "fireworks",
+      "room": "bright",
+      "samples": 307,
+      "screenshots": 33,
+      "metrics": {
+        "leftShoulder-Elbow": {
+          "rest": 87.40745768218252,
+          "min": 87.40745768218233,
+          "max": 87.40745768218268,
+          "minRatio": 0.9999999999999977,
+          "maxRatio": 1.0000000000000018,
+          "minAt": 1312
+        },
+        "leftElbow-Wrist": {
+          "rest": 50.25350024729799,
+          "min": 50.25350024729784,
+          "max": 50.25350024729815,
+          "minRatio": 0.999999999999997,
+          "maxRatio": 1.000000000000003,
+          "minAt": 1840
+        },
+        "leftShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "leftElbowStep": {
+          "max": 14.46660524180183,
+          "at": 1936
+        },
+        "leftWristStep": {
+          "max": 11.613522802478817,
+          "at": 1920
+        },
+        "leftGripStep": {
+          "max": 11.838061924992585,
+          "at": 1920
+        },
+        "rightShoulder-Elbow": {
+          "rest": 87.40745768218252,
+          "min": 87.40745768218233,
+          "max": 87.40745768218274,
+          "minRatio": 0.9999999999999977,
+          "maxRatio": 1.0000000000000024,
+          "minAt": 2560
+        },
+        "rightElbow-Wrist": {
+          "rest": 47.40592262088036,
+          "min": 47.40592262088022,
+          "max": 47.405922620880574,
+          "minRatio": 0.999999999999997,
+          "maxRatio": 1.0000000000000044,
+          "minAt": 4320
+        },
+        "rightShoulderStep": {
+          "max": 1.1368683772161603e-13,
+          "at": 336
+        },
+        "rightElbowStep": {
+          "max": 10.068960225675395,
+          "at": 176
+        },
+        "rightWristStep": {
+          "max": 10.338730747927338,
+          "at": 176
+        },
+        "rightGripStep": {
+          "max": 10.679623103574677,
+          "at": 1024
+        },
+        "maxPropGripError": 0.00014553835183413126,
+        "report": {
+          "launchMs": 2800,
+          "reportMs": 3312,
+          "lastRocketToBurst": 2.1218678123485732
+        }
+      }
+    },
+    {
+      "character": "pixel",
+      "kind": "desk-pop",
+      "room": "bright",
+      "samples": 257,
+      "screenshots": 37,
+      "metrics": {
+        "leftShoulder-Elbow": {
+          "rest": 87.40745768218252,
+          "min": 87.40745768218238,
+          "max": 87.40745768218267,
+          "minRatio": 0.9999999999999983,
+          "maxRatio": 1.0000000000000016,
+          "minAt": 416
+        },
+        "leftElbow-Wrist": {
+          "rest": 50.25350024729799,
+          "min": 50.25350024729777,
+          "max": 50.2535002472982,
+          "minRatio": 0.9999999999999957,
+          "maxRatio": 1.000000000000004,
+          "minAt": 1872
+        },
+        "leftShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "leftElbowStep": {
+          "max": 1.9947316512993525,
+          "at": 3312
+        },
+        "leftWristStep": {
+          "max": 2.193882050305318,
+          "at": 3280
+        },
+        "leftGripStep": {
+          "max": 7.866009493697927,
+          "at": 1888
+        },
+        "rightShoulder-Elbow": {
+          "rest": 87.40745768218252,
+          "min": 87.40745768218221,
+          "max": 87.40745768218278,
+          "minRatio": 0.9999999999999964,
+          "maxRatio": 1.0000000000000029,
+          "minAt": 784
+        },
+        "rightElbow-Wrist": {
+          "rest": 47.40592262088036,
+          "min": 47.40592262088013,
+          "max": 47.40592262088066,
+          "minRatio": 0.9999999999999952,
+          "maxRatio": 1.0000000000000062,
+          "minAt": 3040
+        },
+        "rightShoulderStep": {
+          "max": 5.684341886080802e-14,
+          "at": 816
+        },
+        "rightElbowStep": {
+          "max": 7.7952704899666685,
+          "at": 1888
+        },
+        "rightWristStep": {
+          "max": 10.692902629475979,
+          "at": 1888
+        },
+        "rightGripStep": {
+          "max": 10.706747066536593,
+          "at": 1888
+        },
+        "maxWristOverlayError": 0.00018589785202306888
+      }
+    },
+    {
+      "character": "nexus",
+      "kind": "fireworks",
+      "room": "study",
+      "samples": 307,
+      "screenshots": 33,
+      "metrics": {
+        "leftShoulder-Elbow": {
+          "rest": 158.13196231716194,
+          "min": 157.91376507448607,
+          "max": 158.13196231716194,
+          "minRatio": 0.9986201572441235,
+          "maxRatio": 1,
+          "minAt": 96
+        },
+        "leftElbow-Wrist": {
+          "rest": 83.35913580506309,
+          "min": 83.24411330538622,
+          "max": 83.35913580506309,
+          "minRatio": 0.998620157244122,
+          "maxRatio": 1,
+          "minAt": 224
+        },
+        "leftShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "leftElbowStep": {
+          "max": 16.720274950705964,
+          "at": 1968
+        },
+        "leftWristStep": {
+          "max": 16.903039540122514,
+          "at": 1936
+        },
+        "leftGripStep": {
+          "max": 9.709980341942122,
+          "at": 1936
+        },
+        "rightShoulder-Elbow": {
+          "rest": 158.28154423216452,
+          "min": 157.91376507448607,
+          "max": 158.28154423216452,
+          "minRatio": 0.9976764242510864,
+          "maxRatio": 1,
+          "minAt": 528
+        },
+        "rightElbow-Wrist": {
+          "rest": 83.43798779035419,
+          "min": 83.24411330538624,
+          "max": 83.43798779035419,
+          "minRatio": 0.9976764242510848,
+          "maxRatio": 1,
+          "minAt": 976
+        },
+        "rightShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "rightElbowStep": {
+          "max": 9.724547688020353,
+          "at": 128
+        },
+        "rightWristStep": {
+          "max": 9.645243876021679,
+          "at": 176
+        },
+        "rightGripStep": {
+          "max": 9.645197727817335,
+          "at": 176
+        },
+        "maxPropGripError": 3.995776976412948e-05,
+        "report": {
+          "launchMs": 2800,
+          "reportMs": 3312,
+          "lastRocketToBurst": 2.1218607402022847
+        }
+      }
+    },
+    {
+      "character": "nexus",
+      "kind": "desk-pop",
+      "room": "study",
+      "samples": 257,
+      "screenshots": 37,
+      "metrics": {
+        "leftShoulder-Elbow": {
+          "rest": 158.13196231716194,
+          "min": 157.91376507448607,
+          "max": 158.13196231716194,
+          "minRatio": 0.9986201572441235,
+          "maxRatio": 1,
+          "minAt": 1024
+        },
+        "leftElbow-Wrist": {
+          "rest": 83.35913580506309,
+          "min": 83.24411330538622,
+          "max": 83.35913580506309,
+          "minRatio": 0.998620157244122,
+          "maxRatio": 1,
+          "minAt": 3280
+        },
+        "leftShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "leftElbowStep": {
+          "max": 2.430786332130827,
+          "at": 3552
+        },
+        "leftWristStep": {
+          "max": 2.340834736386305,
+          "at": 1888
+        },
+        "leftGripStep": {
+          "max": 7.9867371205394,
+          "at": 1888
+        },
+        "rightShoulder-Elbow": {
+          "rest": 158.28154423216452,
+          "min": 157.91376507448607,
+          "max": 158.28154423216452,
+          "minRatio": 0.9976764242510864,
+          "maxRatio": 1,
+          "minAt": 1040
+        },
+        "rightElbow-Wrist": {
+          "rest": 83.43798779035419,
+          "min": 83.24411330538624,
+          "max": 83.43798779035419,
+          "minRatio": 0.9976764242510848,
+          "maxRatio": 1,
+          "minAt": 3344
+        },
+        "rightShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "rightElbowStep": {
+          "max": 18.19813569322164,
+          "at": 1888
+        },
+        "rightWristStep": {
+          "max": 19.073642858098832,
+          "at": 3264
+        },
+        "rightGripStep": {
+          "max": 22.719996859819663,
+          "at": 3248
+        },
+        "maxWristOverlayError": 3.314929780073018e-05
+      }
+    },
+    {
+      "character": "atlas",
+      "kind": "fireworks",
+      "room": "observatory",
+      "samples": 307,
+      "screenshots": 33,
+      "metrics": {
+        "leftShoulder-Elbow": {
+          "rest": 202.56052527578024,
+          "min": 202.56052527578018,
+          "max": 202.56052527578038,
+          "minRatio": 0.9999999999999997,
+          "maxRatio": 1.0000000000000007,
+          "minAt": 432
+        },
+        "leftElbow-Wrist": {
+          "rest": 105.73532238566256,
+          "min": 105.73532238566246,
+          "max": 105.73532238566274,
+          "minRatio": 0.9999999999999991,
+          "maxRatio": 1.0000000000000018,
+          "minAt": 624
+        },
+        "leftShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "leftElbowStep": {
+          "max": 18.521279611267424,
+          "at": 1920
+        },
+        "leftWristStep": {
+          "max": 18.856354963328616,
+          "at": 1936
+        },
+        "leftGripStep": {
+          "max": 16.49524236951467,
+          "at": 1920
+        },
+        "rightShoulder-Elbow": {
+          "rest": 193.4993994822723,
+          "min": 193.49939948227217,
+          "max": 193.49939948227242,
+          "minRatio": 0.9999999999999992,
+          "maxRatio": 1.0000000000000007,
+          "minAt": 4128
+        },
+        "rightElbow-Wrist": {
+          "rest": 91.92388155425125,
+          "min": 91.923881554251,
+          "max": 91.92388155425131,
+          "minRatio": 0.9999999999999972,
+          "maxRatio": 1.0000000000000007,
+          "minAt": 4256
+        },
+        "rightShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "rightElbowStep": {
+          "max": 12.321545872262856,
+          "at": 2288
+        },
+        "rightWristStep": {
+          "max": 12.265826260632247,
+          "at": 2288
+        },
+        "rightGripStep": {
+          "max": 15.979018122398104,
+          "at": 2368
+        },
+        "maxPropGripError": 4.0018921115057643e-05,
+        "report": {
+          "launchMs": 2800,
+          "reportMs": 3312,
+          "lastRocketToBurst": 2.121822019631746
+        }
+      }
+    },
+    {
+      "character": "atlas",
+      "kind": "desk-pop",
+      "room": "observatory",
+      "samples": 257,
+      "screenshots": 37,
+      "metrics": {
+        "leftShoulder-Elbow": {
+          "rest": 202.56052527578024,
+          "min": 202.56052527578018,
+          "max": 202.56052527578038,
+          "minRatio": 0.9999999999999997,
+          "maxRatio": 1.0000000000000007,
+          "minAt": 176
+        },
+        "leftElbow-Wrist": {
+          "rest": 105.73532238566256,
+          "min": 105.73532238566249,
+          "max": 105.73532238566271,
+          "minRatio": 0.9999999999999993,
+          "maxRatio": 1.0000000000000016,
+          "minAt": 3088
+        },
+        "leftShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "leftElbowStep": {
+          "max": 3.4787114334668323,
+          "at": 1888
+        },
+        "leftWristStep": {
+          "max": 3.463740246538107,
+          "at": 1888
+        },
+        "leftGripStep": {
+          "max": 7.866009493697927,
+          "at": 1888
+        },
+        "rightShoulder-Elbow": {
+          "rest": 193.4993994822723,
+          "min": 193.49939948227222,
+          "max": 193.49939948227242,
+          "minRatio": 0.9999999999999996,
+          "maxRatio": 1.0000000000000007,
+          "minAt": 464
+        },
+        "rightElbow-Wrist": {
+          "rest": 91.92388155425125,
+          "min": 91.92388155425108,
+          "max": 91.92388155425131,
+          "minRatio": 0.9999999999999981,
+          "maxRatio": 1.0000000000000007,
+          "minAt": 32
+        },
+        "rightShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "rightElbowStep": {
+          "max": 16.437468325311972,
+          "at": 1888
+        },
+        "rightWristStep": {
+          "max": 14.595121496876262,
+          "at": 1888
+        },
+        "rightGripStep": {
+          "max": 10.88343810972386,
+          "at": 1888
+        },
+        "maxWristOverlayError": 3.8574412102512556e-05
+      }
+    },
+    {
+      "character": "aureus",
+      "kind": "fireworks",
+      "room": "conservatory",
+      "samples": 307,
+      "screenshots": 33,
+      "metrics": {
+        "leftShoulder-Elbow": {
+          "rest": 121.02571383848728,
+          "min": 105.23975116390189,
+          "max": 121.02571383848728,
+          "minRatio": 0.8695652173913035,
+          "maxRatio": 1,
+          "minAt": 576
+        },
+        "leftElbow-Wrist": {
+          "rest": 106.10161191750338,
+          "min": 92.26227123261158,
+          "max": 106.10161191750338,
+          "minRatio": 0.8695652173913039,
+          "maxRatio": 1,
+          "minAt": 1920
+        },
+        "leftShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "leftElbowStep": {
+          "max": 10.84266247465053,
+          "at": 1888
+        },
+        "leftWristStep": {
+          "max": 12.297536871320395,
+          "at": 1920
+        },
+        "leftGripStep": {
+          "max": 12.931118595999136,
+          "at": 1936
+        },
+        "rightShoulder-Elbow": {
+          "rest": 116.57090529154739,
+          "min": 101.36600460134544,
+          "max": 116.57090529154739,
+          "minRatio": 0.8695652173913033,
+          "maxRatio": 1,
+          "minAt": 3600
+        },
+        "rightElbow-Wrist": {
+          "rest": 118.94907341904687,
+          "min": 103.43397688612765,
+          "max": 118.94907341904687,
+          "minRatio": 0.8695652173913039,
+          "maxRatio": 1,
+          "minAt": 1008
+        },
+        "rightShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "rightElbowStep": {
+          "max": 10.246946734557023,
+          "at": 176
+        },
+        "rightWristStep": {
+          "max": 12.449625934723144,
+          "at": 176
+        },
+        "rightGripStep": {
+          "max": 9.645197727817335,
+          "at": 176
+        },
+        "maxPropGripError": 3.976034728876695e-05,
+        "report": {
+          "launchMs": 2800,
+          "reportMs": 3312,
+          "lastRocketToBurst": 2.121853668059804
+        }
+      }
+    },
+    {
+      "character": "aureus",
+      "kind": "desk-pop",
+      "room": "conservatory",
+      "samples": 257,
+      "screenshots": 37,
+      "metrics": {
+        "leftShoulder-Elbow": {
+          "rest": 121.02571383848728,
+          "min": 105.23975116390187,
+          "max": 121.02571383848728,
+          "minRatio": 0.8695652173913034,
+          "maxRatio": 1,
+          "minAt": 2064
+        },
+        "leftElbow-Wrist": {
+          "rest": 106.10161191750338,
+          "min": 92.26227123261158,
+          "max": 106.10161191750338,
+          "minRatio": 0.8695652173913039,
+          "maxRatio": 1,
+          "minAt": 1984
+        },
+        "leftShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "leftElbowStep": {
+          "max": 1.7552313954565202,
+          "at": 3488
+        },
+        "leftWristStep": {
+          "max": 4.478018547304797,
+          "at": 1888
+        },
+        "leftGripStep": {
+          "max": 7.9867371205394,
+          "at": 1888
+        },
+        "rightShoulder-Elbow": {
+          "rest": 116.57090529154739,
+          "min": 101.36600460134547,
+          "max": 116.57090529154739,
+          "minRatio": 0.8695652173913035,
+          "maxRatio": 1,
+          "minAt": 944
+        },
+        "rightElbow-Wrist": {
+          "rest": 118.94907341904687,
+          "min": 103.43397688612764,
+          "max": 118.94907341904687,
+          "minRatio": 0.8695652173913038,
+          "maxRatio": 1,
+          "minAt": 672
+        },
+        "rightShoulderStep": {
+          "max": 0,
+          "at": 16
+        },
+        "rightElbowStep": {
+          "max": 8.659614430312036,
+          "at": 1888
+        },
+        "rightWristStep": {
+          "max": 17.321165121667736,
+          "at": 3248
+        },
+        "rightGripStep": {
+          "max": 19.30876252194677,
+          "at": 3248
+        },
+        "maxWristOverlayError": 3.5713452694468075e-05
+      }
+    }
+  ]
+}
