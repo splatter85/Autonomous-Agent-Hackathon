@@ -245,6 +245,27 @@ const dj=STUDIO_MODE?silentStudioDj():createAutomaticDj({onStatus(status){
 }});
 const visualTrace=[];
 let receivingSample=null,receivingOverlay={},receivingSerial=0,lastReceivingAcknowledgment=null;
+const presentingIntake = new Set();
+let intakeLamp=null, intakeLabel=null;
+function drawIntakeActivity(){
+ if(!attachedSource||STUDIO_MODE)return;
+ const reading=feedStatus==='current'&&observation?.intakeActivity;
+ const phase=reading&&reading.deadline>Date.now()&&observation.receivedItems?.includes(reading.item)&&
+  !presentingIntake.has(reading.item)?reading.phase:'';
+ intakeLamp??=svg.querySelector('[data-indicator="intake-lamp"]');
+ if(!intakeLamp)return;
+ const steady=$('#reduced-motion').checked;
+ const display=phase?'inline':'none';
+ if(intakeLamp.getAttribute('display')!==display)intakeLamp.setAttribute('display',display);
+ if(intakeLamp.dataset.intakePhase===phase&&intakeLamp.dataset.intakeSteady===String(steady))return;
+ intakeLamp.dataset.intakePhase=phase;intakeLamp.dataset.intakeSteady=String(steady);
+ if(!intakeLabel){
+  intakeLabel=svg.ownerDocument.createElementNS('http://www.w3.org/2000/svg','text');
+  intakeLabel.setAttribute('data-intake-phase-label','');intakeLabel.setAttribute('text-anchor','middle');
+  intakeLabel.setAttribute('x','0');intakeLabel.setAttribute('y','27');intakeLamp.append(intakeLabel);
+ }
+ intakeLabel.textContent=phase==='reading'?'Intake reading':phase==='waiting'?'Awaiting Intake':'';
+}
 const receivingEquipment=installReceivingEquipment(svg);
 const receiving=createReceivingDelivery({scene,equipment:receivingEquipment,
  onTravel:p=>travelCapsule('intake',p),
@@ -253,6 +274,7 @@ const receiving=createReceivingDelivery({scene,equipment:receivingEquipment,
  onPhase:sample=>trace('receiving.phase',sample)
 });
 function clearReceiving(reason,{forget=false}={}){
+ presentingIntake.clear();
  sound.cancelByPrefix('receiving-');
  receiving.reset(reason,{forget});receivingSample=null;
  const had=Object.keys(receivingOverlay).length>0;receivingOverlay={};
@@ -884,6 +906,7 @@ function renderState(){
  receiving.setReceived(c.received);
  paintPending();
  scene.setState({...c,intake:observation?'off':state.intake,director:observation?(quality.director==='current'?observation.director:null):state.director,continuity:observation?(quality.continuity==='current'?observation.continuity:null):state.continuity});
+ drawIntakeActivity();
  const live=!!attachedSource&&attachedSource.provenance!=='fixture'&&feedStatus==='current';
  scene.setReviewStampFlags(observation?[]:state.reviews.slice(0,8).map(id=>stampedReviewIds.has(id)));
  const increases=countTracker(observation?JSON.stringify(observation.scope):'demo-'+demoGeneration,c,quality,!observation||live);
@@ -1692,11 +1715,14 @@ async function connectObservationSource(){
      cancelLife({preserveDesk:true});if(deskSnapshot())interruptDesk();
      const offer=receiving.offer(arrival);
      if(offer.accepted&&source.provenance==='producer'){
+      presentingIntake.add(arrival.item);
       const receipt=observedPaper.deliveryStarted(arrival.item);
       void offer.done.then(result=>{
        if(disposed||attachedSource!==source)return;
+       presentingIntake.delete(arrival.item);
        observedPaper.deliveryEnded(arrival.item,receipt,result.completed);
        drawObservedPaper();
+       drawIntakeActivity();
       });
      }
     }
@@ -2009,6 +2035,7 @@ listen($('#demo-continuity'),'click',()=>demoRole('continuity'));
 // Imported files remain settled: a saved idle observation is not fresh runtime proof.
 function idleFrame(now){
  if(disposed)return;
+ drawIntakeActivity();
  let dt=(lastFrame===null?0:Math.min(60,Math.max(0,now-lastFrame)))*studioTransport.speed;lastFrame=now;
  if(STUDIO_MODE&&studioRuntime)dt=studioRuntime.limitDelta(dt);
  if(STUDIO_MODE&&studioTransport.paused){requestAnimationFrame(idleFrame);return;}

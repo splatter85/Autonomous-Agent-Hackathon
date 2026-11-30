@@ -127,6 +127,7 @@ function decodePublication(text, source, now) {
     'recheckpoint', 'version', 'scope', 'packets'];
   if (publication && Object.hasOwn(publication, 'workRecords')) fields.push('workRecords');
   if (publication && Object.hasOwn(publication, 'deskTotals')) fields.push('deskTotals');
+  if (publication && Object.hasOwn(publication, 'intakeActivity')) fields.push('intakeActivity');
   exactFields(publication, fields, 'observation publication');
   exactFields(publication.scope, scopeKeys, 'publication scope');
   if (publication.profile !== sourceProfile || publication.provenance !== source.provenance ||
@@ -153,7 +154,17 @@ function decodePublication(text, source, now) {
         !Object.entries(t).every(([k,n])=>['received','completed'].includes(k)&&Array.isArray(final.facts?.[k])&&
           Number.isSafeInteger(n)&&n>=final.facts[k].length)) throw new TypeError('Invalid full desk totals');
   }
-  return {...publication, generated, expires, workRecords};
+  let intakeActivity = null;
+  if (fields.includes('intakeActivity')) {
+    const a = publication.intakeActivity;
+    exactFields(a, ['phase','item','observedUntil'], 'Intake activity');
+    const deadline = utcMillis(a.observedUntil);
+    if (source.producer!=='hermes-desk-view' || source.provenance!=='producer' ||
+        !['reading','waiting'].includes(a.phase) || typeof a.item!=='string' || !/^[0-9]{6,12}$/.test(a.item) ||
+        deadline > generated + 22001) throw new TypeError('Invalid Intake activity');
+    if(deadline > now) intakeActivity={phase:a.phase,item:a.item,deadline};
+  }
+  return {...publication, generated, expires, workRecords, intakeActivity};
 }
 
 export function createObservationFeed(settings, {
@@ -185,6 +196,8 @@ export function createObservationFeed(settings, {
       view.workRecords = accepted.workRecords.map(record => ({...record}));
       view.workRecordsQuality = workRecordsCurrent ? 'current' : 'stale';
     }
+    if (view && status==='current' && accepted?.intakeActivity?.deadline > now())
+      view.intakeActivity = {...accepted.intakeActivity};
     return {view, provenance: source.provenance, status,
       generatedAt: accepted?.generatedAt ?? null, expiresAt: accepted?.expiresAt ?? null};
   }
@@ -300,7 +313,8 @@ export function createObservationFeed(settings, {
       }
       observation = next;
       accepted = {text, generated: data.generated, expires: data.expires,
-        generatedAt: data.generatedAt, expiresAt: data.expiresAt, workRecords: data.workRecords,deskTotals:data.deskTotals};
+        generatedAt: data.generatedAt, expiresAt: data.expiresAt, workRecords: data.workRecords,deskTotals:data.deskTotals,
+        intakeActivity: data.intakeActivity};
       workRecordsCurrent = next.synchronized && data.workRecords !== null;
       scheduleExpiry(id);
       const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&

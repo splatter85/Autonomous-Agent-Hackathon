@@ -466,6 +466,18 @@ def _monitor(desk, state):
         at = monitor.get('at')
         if type(at) in (int, float) and math.isfinite(at):
             out['ageSeconds'] = max(0, min(10**9, int(time.time() - at)))
+        intake = _dict(records.get('intake'))
+        activity = _dict(intake.get('intake_activity'))
+        phase, item, seen = activity.get('phase'), activity.get('item'), activity.get('at')
+        now = time.time()
+        if (monitor.get('state') == 'running' and monitor.get('guarded') is True
+                and phase in ('reading', 'waiting') and isinstance(item, str) and NUMBER.fullmatch(item)
+                and intake.get('execution') == ('active' if phase == 'reading' else 'idle')
+                and type(seen) in (int, float) and math.isfinite(seen) and 0 <= now-seen < 22
+                and state['run'][0] not in ('owner-stop', 'unknown')
+                and item in (_names(desk, 'inbox', dirs=True) or ())
+                and _capture(desk, item) is not None and complete_order(desk, item) not in ('yes', 'no')):
+            state['intake_activity'] = {'phase': phase, 'item': item, 'observedUntil': utc_stamp(int((seen+22)*1000))}
     if isinstance(supervisor, dict):
         out['supervisor'] = _word(supervisor.get('state'), 'process')
     if isinstance(receipts, dict):
@@ -479,7 +491,7 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
     in summary['unreadable']); nothing is guessed."""
     facts, counts, unreadable = {}, {}, []
     state = {'known': set(), 'orders': None, 'objectives': False, 'closed': set(), 'held': set(),
-             'outcomes': set(), 'no_work': set(),
+             'outcomes': set(), 'no_work': set(), 'intake_activity': None,
              'run': ('unknown', 'unknown'), 'current': 'unknown', 'replies': None,
              'timer': {'state': 'unknown', 'minutesRemaining': None},
              'mail': {'checked': bool(mailpit), 'reachable': None, 'total': None, 'unread': None,
@@ -518,6 +530,8 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
         'counts': counts, 'roles': state['roles'], 'monitor': state['monitor'], 'mailpit': state['mail'],
         'unreadable': unreadable,
     }
+    if state['intake_activity']:
+        summary['intakeActivity'] = state['intake_activity']
     if captures is not None:
         for number in facts.get('received', [])[-IDENTITY_WINDOW:]:
             if number in (capture_seen or set()):
@@ -1085,6 +1099,8 @@ class DeskView:
                                            captures=captures if self.publisher.facts is not None else None,
                                            capture_seen=self.publisher.high.get('received'))
                 publication = self.publisher.publish(facts, captures=captures)
+                if summary.get('intakeActivity'):
+                    publication['intakeActivity'] = summary['intakeActivity']
                 summary['generatedAt'] = publication['generatedAt']
                 summary['viewerRun'] = self.publisher.run
                 assert_clean(summary)

@@ -404,3 +404,11 @@ main.workshop {
 .workshop .page-header #sandbox-toggle[data-running="true"]:hover:not(:disabled) { background:#963a34; }
 .workshop .page-header :is(button,select):focus-visible { outline-color:var(--metal-accent); outline-offset:2px; }
 .workshop .page-header select option { color:var(--metal-ink); background:var(--metal-bottom); }
+.workshop [data-intake-phase] > ellipse:first-child { fill: #f3c97a; opacity: .23; }
+.workshop [data-intake-phase] > ellipse:nth-child(2) { fill: #d9ad60; }
+.workshop [data-intake-phase="reading"] > ellipse:first-child { fill: #88ef9e; opacity: .33; }
+.workshop [data-intake-phase="reading"] > ellipse:nth-child(2) { fill: #9aefa6; }
+.workshop [data-intake-phase="reading"][data-intake-steady="false"] > ellipse:first-child { animation: intake-reading 1.35s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.workshop [data-intake-phase-label] { fill: #fff1ce; stroke: #211c16; stroke-width: 3px; paint-order: stroke; font: 700 12px system-ui; pointer-events: none; }
+@keyframes intake-reading { 0%,100% {opacity:.22;transform:scale(1)} 50% {opacity:.68;transform:scale(1.26)} }
+@media (prefers-reduced-motion: reduce) { .workshop [data-intake-phase="reading"][data-intake-steady="false"] > ellipse:first-child { animation:none; } }

@@ -1130,6 +1130,29 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     record = {'role': role, 'identity': identity, 'execution': observation.execution,
               'turn_end': observation.turn_end, 'action': decision.action, 'reason': decision.reason,
               'reference': decision.reference, 'submitted': False}
+    if (role == 'intake' and binding and observation.route_verified
+            and observation.owner_hold is False and observation.approval_open is False):
+        if observation.execution == 'active':
+            # The next eligible item is not necessarily the item the native turn
+            # is reading. Join the sole started admission to its original wake.
+            try:
+                live = store_rows(role_db(root, role, home),
+                                  "select admission_id, request_id, generation from session_admissions "
+                                  "where target_session_id=? and status='started' limit 2", (binding['session_id'],))
+            except (OSError, RuntimeError):
+                live = []  # Optional lamp failure must not change actual Intake scheduling.
+            if len(live) == 1 and type(live[0][2]) is int and live[0][2] > 0:
+                admission, request_id, _ = live[0]
+                matching = [key[7:] for key, wake in state['receipts'].items()
+                            if re.fullmatch(r'intake:[0-9]{6,12}', key) and isinstance(wake, dict)
+                            and wake.get('session_id') == binding['session_id']
+                            and wake.get('admission_id') == admission and wake.get('input_id') == request_id
+                            and bool(admission and request_id) and not wake.get('settled')]
+                if len(matching) == 1:
+                    record['intake_activity'] = {'item': matching[0], 'phase': 'reading', 'at': time.time()}
+        elif (observation.execution == 'idle' and not observation.delivery_unknown
+              and isinstance(observation.trigger_id, str) and re.fullmatch(r'[0-9]{6,12}', observation.trigger_id)):
+            record['intake_activity'] = {'item': observation.trigger_id, 'phase': 'waiting', 'at': time.time()}
     timer = settle_run_timer(root, role, observation, dry_run)
     if timer['state'] != 'none':
         record['run_timer'] = timer
