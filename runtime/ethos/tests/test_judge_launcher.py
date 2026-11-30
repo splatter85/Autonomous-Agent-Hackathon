@@ -133,7 +133,7 @@ class JudgeFlowTest(unittest.TestCase):
         with mock.patch.object(start.Start, 'run_enroll', new=lambda s, extra: self.fake_enroll(s, extra)), \
                 mock.patch.object(start.Start, 'hermes_json', new=lambda s, p, k: self.settings.get((p, k))), \
                 mock.patch.object(start.Start, 'config_set',
-                                  new=lambda s, p, k, v: self.settings.__setitem__((p, k), int(v)) is None), \
+                                  new=lambda s, p, k, v: self.settings.__setitem__((p, k), json.loads(v)) is None), \
                 mock.patch.object(start.Start, 'gateway', new=gateway), \
                 mock.patch.object(start.Start, 'spawn', new=lambda s, n, a: self.procs.spawn(n, a)), \
                 mock.patch.object(start.Start, 'sleep', new=lambda s, x: None), \
