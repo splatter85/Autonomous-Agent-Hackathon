@@ -1,4 +1,4 @@
-import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff, DJ_AUDIO, isSupportedTrackDuration } from './automatic-dj-core.mjs';
+import { createWorkloadEnergy, validateDjConfig, isSharedDjManifest, chooseTrack, planHandoff, DJ_AUDIO, isSupportedTrackDuration } from './automatic-dj-core.mjs';
 
 import {createMusicMeter} from './music-motion.mjs';
 import {preparePerformanceGrid} from './performance-beat-grid.mjs';
@@ -33,8 +33,11 @@ const messages = {
   playing: ''
 };
 
-async function readResponse(fetchFile, url, maxBytes, signal) {
-  const response = await fetchFile(url, { signal, mode: 'same-origin', redirect: 'error', cache: 'no-store' });
+function fetchAsset(fetchFile, url, signal) {
+  return fetchFile(url, { signal, mode: 'same-origin', redirect: 'error', cache: 'no-store' });
+}
+
+async function readAsset(response, maxBytes) {
   if (!response.ok || Number(response.headers.get('Content-Length')) > maxBytes || !response.body) {
     throw new Error('Music asset is unavailable or too large');
   }
@@ -62,6 +65,15 @@ async function readResponse(fetchFile, url, maxBytes, signal) {
     offset += chunk.length;
   }
   return bytes;
+}
+
+async function readResponse(fetchFile, url, maxBytes, signal) {
+  return readAsset(await fetchAsset(fetchFile, url, signal), maxBytes);
+}
+
+async function parseServedManifest(response) {
+  const bytes = await readAsset(response, 48 * 1024);
+  return validateDjConfig(JSON.parse(new TextDecoder().decode(bytes)));
 }
 
 function withDeadline(signal, ms) {
@@ -446,6 +458,10 @@ export function createAutomaticDj({
     if (configRequest || disposed) return;
     const deadline = withDeadline(lifetime.signal, 8000);
     configRequest = Promise.resolve().then(async () => {
+      const response = await fetchAsset(fetchFile, configUrl, deadline.signal).catch(() => null);
+      if (isSharedDjManifest(response)) {
+        return parseServedManifest(response);
+      }
       let local = null;
       try {
         local = await readLocalManifest(deadline.signal);
@@ -455,12 +471,13 @@ export function createAutomaticDj({
       }
       deadline.signal.throwIfAborted();
       if (local !== null) {
+        void response?.body?.cancel().catch(() => {});
         const parsed = validateDjConfig(local);
         localLibrary = true;
         return parsed;
       }
-      const bytes = await readResponse(fetchFile, configUrl, 48 * 1024, deadline.signal);
-      return validateDjConfig(JSON.parse(new TextDecoder().decode(bytes)));
+      if (!response) throw new Error('Music manifest is unavailable');
+      return parseServedManifest(response);
     })
       .then(parsed => {
         if (disposed) return;

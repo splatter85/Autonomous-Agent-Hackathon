@@ -1,5 +1,7 @@
 import {DJ_GROUPS, MUSIC_FOLDER_LIMIT, MUSIC_LIBRARY_LIMIT, MUSIC_TAGS, PERFORMANCE_GENRES, readTagSelection} from './music-tags.mjs';
 export {DJ_GROUPS} from './music-tags.mjs';
+export const isSharedDjManifest = response => response?.ok &&
+  response.headers.get('X-Workshop-Music-Library') === 'shared-v1';
 export const DJ_POLICY = Object.freeze({
   maxPending: 10000, maxTtl: 60000, staleGrace: 8000,
   riseRamp: 8000, riseHigh: 15000, fallHigh: 20000, fallRamp: 20000, dwell: 30000,

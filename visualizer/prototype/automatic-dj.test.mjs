@@ -267,6 +267,41 @@ async function until(check) {
   assert.fail('State did not settle');
 }
 
+test('a shared soundtrack takes precedence without reading or replacing saved browser music', async () => {
+  for (const shared of [true, false]) {
+    const context = new AudioContext();
+    context.allowed = true;
+    const config = configured();
+    const local = configured();
+    local.tracks[0] = item('local-calm', 110);
+    local.groups.calm = ['local-calm'];
+    const served = fetchFixture(config);
+    let localReads = 0;
+    let localAudioReads = 0;
+    const dj = createAutomaticDj({
+      contextFactory: () => context, locks: singleLock(), storage: {getItem: () => '.35'},
+      inspectDuration: async () => 40, tickInterval: 5,
+      readLocalManifest: async () => { localReads++; return local; },
+      readLocalBytes: async () => { localAudioReads++; return Uint8Array.of(110); },
+      fetchFile: async url => {
+        const response = await served(url);
+        if (shared && url.pathname.endsWith('.json')) {
+          response.headers.set('X-Workshop-Music-Library', 'shared-v1');
+        }
+        return response;
+      }
+    });
+    try {
+      dj.start();
+      await until(() => dj.getState().trackId === (shared ? 'calm-a' : 'local-calm'));
+      assert.equal(localReads, shared ? 0 : 1);
+      assert.equal(localAudioReads, shared ? 0 : 1);
+    } finally {
+      dj.dispose();
+    }
+  }
+});
+
 test('audio owner resumes only when allowed, schedules EQ/tempo on audio time and honors zero during overlap', async () => {
   const context = new AudioContext();
   const reports = [];

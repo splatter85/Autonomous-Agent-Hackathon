@@ -1,12 +1,20 @@
 import {DJ_GROUPS, MUSIC_FOLDERS, MUSIC_FOLDER_LIMIT, MUSIC_LIBRARY_LIMIT, MUSIC_TAGS} from './music-tags.mjs';
 import {emptyMusicManifest, readLocalDjManifest, saveLocalDjGroups} from './c18-dj-library.mjs';
 import {isSupportedMusicFile, prepareLocalTrack} from './c18-dj-prepare.mjs';
+import {isSharedDjManifest} from './automatic-dj-core.mjs';
 
 const form = document.querySelector('#setup');
 const save = document.querySelector('#save');
 const message = document.querySelector('#message');
 const groupControls = new Map(), paceInputs = new Map();
 const changedPaces = new Set();
+const sharedNotice = document.querySelector('#shared-library');
+const sharedMusic = fetch(new URL('./automatic-dj.config.json', import.meta.url), {
+  mode:'same-origin', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(4000)
+}).then(response => {
+  sharedNotice.hidden = !isSharedDjManifest(response);
+  void response.body?.cancel().catch(() => {});
+}).catch(() => {});
 
 for (const [group, title] of Object.entries(MUSIC_FOLDERS)) {
   const fieldset = document.createElement('fieldset');
@@ -103,7 +111,9 @@ form.addEventListener('submit',async event=>{
     const config=await saveLocalDjGroups(changes,{tagDuring});
     form.reset();showConfig(config);
     for (const {input} of groupControls.values()) input.disabled=false;
-    message.textContent='Saved. Open or reload Workshop to use this selection.';
+    await sharedMusic;
+    message.textContent=sharedNotice.hidden ? 'Saved. Open or reload Workshop to use this selection.'
+      : 'Saved in this browser. This Workshop is still using the shared library.';
   } catch (error) {
     let issue=`Check the ${MUSIC_LIBRARY_LIMIT}-track limit and available browser storage.`;
     if (group) issue=/^(Choose |Each selected )/.test(error.message)?error.message:'A selected audio file could not be read.';
