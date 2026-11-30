@@ -315,7 +315,7 @@ def worker_identity(root: Path, session_id: str) -> str:
 
 
 def pause(root: Path, reason: str, session_id: str) -> dict:
-    """Pause automatic wakes without closing the task or impersonating an owner STOP."""
+    """Rest with no task or a waiting task; never strand open work or impersonate owner STOP."""
     if not reason.strip():
         raise ValueError('a resume condition is required')
     with serialized(root, '.objectives-lock.sqlite'):
@@ -325,6 +325,9 @@ def pause(root: Path, reason: str, session_id: str) -> dict:
             raise ValueError('owner hold in force or unknown; leave it unchanged')
         if timer_expired_by_timer(data['run']):
             return data  # already off by the run timer; a pause would only hide that record
+        current = data.get('current_task')
+        if current is not None and (not isinstance(current, dict) or current.get('state') != 'waiting'):
+            raise ValueError('pause requires no current task or a task in state waiting; keep open work running')
         run = keep_timer(data['run'], {'enabled': False, 'owner_hold': False, 'set_by': identity,
                                        'reason': reason.strip()})
         if data['run'] != run:

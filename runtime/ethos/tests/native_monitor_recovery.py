@@ -88,8 +88,17 @@ def exercise(root, source):
             complete(submits[-1])
             assert scan()['submitted'] and len(submits) == 3
             complete(submits[-1])
+            before_pause = objectives.load(root)
+            try:
+                objectives.pause(root, 'Await a fresh authorized dock count', WORKER)
+            except ValueError as exc:
+                assert 'state waiting' in str(exc)
+            else:
+                raise AssertionError('an open task must not turn Run off')
+            assert objectives.load(root) == before_pause
+            objectives.set_task(root, 'fixture-job', None, 'waiting', [], ['fresh authorized dock count'], False)
             paused = objectives.pause(root, 'Await a fresh authorized dock count', WORKER)
-            assert paused['current_task']['id'] == 'fixture-job' and paused['current_task']['state'] == 'open'
+            assert paused['current_task']['id'] == 'fixture-job' and paused['current_task']['state'] == 'waiting'
             assert paused['run']['enabled'] is False and paused['run']['owner_hold'] is False
             # A Worker's own pause is a role rest (idle pause), not an owner hold.
             held = scan()
@@ -99,7 +108,8 @@ def exercise(root, source):
             return {'ordinary_admission': ordinary.admission_id, 'recovery_admission': wake.admission_id,
                     'generation': native.generation, 'initial_recovery_wakes': 1, 'extra_wakes_after_restart': 0,
                     'queued_original_consumed': incoming.admission_id, 'fresh_checkpoint_continued': True,
-                    'pause_prevented_wake_with_task_open': True, 'transport': 'fixture; no network or model'}
+                    'open_task_pause_refused': True, 'waiting_task_pause_prevented_wake': True,
+                    'transport': 'fixture; no network or model'}
     finally:
         close_stores_under(home)
 

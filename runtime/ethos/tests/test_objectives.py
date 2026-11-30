@@ -108,7 +108,7 @@ class ObjectivesTest(unittest.TestCase):
         self.assertEqual(out['run']['reason'], 'Authorized synthetic receiving work')
         self.assertEqual(self.run_cli('status'), out)
 
-    def test_checkpoint_and_pause_cli_preserve_open_assignment(self):
+    def test_pause_cli_requires_a_waiting_task_and_preserves_its_checkpoint(self):
         worker = self.bind()
         self.run_cli('run', '--reason', 'authorized', '--session', worker)
         self.run_cli('task', '--id', 'sample-task', '--state', 'open', '--dependency', 'dock count')
@@ -116,8 +116,13 @@ class ObjectivesTest(unittest.TestCase):
         marked = self.run_cli(*args)
         self.assertEqual(marked['current_task']['checkpoint']['next_step'], 'Verify saved report')
         self.assertEqual(self.run_cli(*args), marked)
+        self.assertIn('state waiting', self.run_cli('pause', '--session', worker,
+                                                  '--reason', 'Await dock count', ok=False))
+        self.assertEqual(self.run_cli('status'), marked)  # refusal cannot stop Run or bump the revision
+        waiting = self.run_cli('task', '--id', 'sample-task', '--state', 'waiting', '--dependency', 'dock count')
         paused = self.run_cli('pause', '--session', worker, '--reason', 'Await dock count')
-        self.assertEqual(paused['current_task'], marked['current_task'])
+        self.assertEqual(paused['current_task'], waiting['current_task'])
+        self.assertEqual(paused['current_task']['checkpoint'], marked['current_task']['checkpoint'])
         self.assertEqual(paused['current_task']['dependencies'], ['dock count'])
         self.assertFalse(paused['run']['enabled'])
         self.assertFalse(paused['run']['owner_hold'])
