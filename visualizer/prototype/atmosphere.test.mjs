@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DAY_LENGTH_MS,START_HOUR,lightAt,sunGeometry,weatherAt,weatherChoices,ROOM_EVENTS,createAtmosphereDirector,synthesizeWeatherBed} from './atmosphere.mjs';
+import {DAY_LENGTH_MS,START_HOUR,lightAt,sunGeometry,weatherAt,weatherChoices,ROOM_EVENTS,skyTrafficGeometry,createAtmosphereDirector,synthesizeWeatherBed} from './atmosphere.mjs';
 import {createWorkshopSound} from './sound.js';
 
 test('daylight transitions continuously, warms at sunset and returns to night',()=>{
@@ -126,4 +126,19 @@ test('unrelated weather breaks still fade precipitation to and from dry weather'
  assert.ok(at(390000).strength>.6);
  assert.ok(at(479900).strength<.01);
  assert.ok(at(755900).strength<.01);
+});
+
+test('sky routes lead the flock in the travel direction and aircraft show depth',()=>{
+ const extent=[585,0,951,333];
+ for(let variant=0;variant<6;variant++){
+  const a=skyTrafficGeometry('birds',variant,.3,extent),b=skyTrafficGeometry('birds',variant,.7,extent);
+  const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+  assert.ok(Math.abs(Math.sin((angle-a.angle)*Math.PI/180))<1e-9 && Math.cos((angle-a.angle)*Math.PI/180)>.999);
+  assert.equal(b.x>a.x,variant%2===0);
+ }
+ for(const variant of [4,5]){
+  const a=skyTrafficGeometry('airplane',variant,.2,extent),b=skyTrafficGeometry('airplane',variant,.8,extent);
+  assert.ok(a.headOn&&b.headOn);assert.equal(b.scale>a.scale,variant===4);
+ }
+ assert.ok(!ROOM_EVENTS.observatory.some(e=>['birds','solo-bird','airplane'].includes(e.id)));
 });

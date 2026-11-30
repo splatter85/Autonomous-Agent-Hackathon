@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createObservedPaper} from './observed-paper.mjs';
+import {WRITING_PEN_ROTATION} from './motion.js';
 
 const anchors={intake:{x:364,y:577,rotation:9},writing:{x:716,y:630},
  restingPen:{x:816,y:634,rotation:131}};
@@ -40,6 +41,8 @@ test('attach, reconnect, and skipped cuts put the sheet straight on the mat and 
  const attached=paper.sample(0);
  assert.equal(attached.stage,'writing');
  assert.deepEqual(attached.paper,mat);
+ assert.deepEqual(attached.pen,anchors.restingPen);
+ assert.equal(paper.sample(620).pen.rotation,WRITING_PEN_ROTATION);
  assert.notDeepEqual(paper.sample(1400).pen,paper.sample(1800).pen);
  accept(paper,cut(41,'idle',null,['000009']));
  accept(paper,active,{status:'stale'});

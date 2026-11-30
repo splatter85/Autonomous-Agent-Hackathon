@@ -21,7 +21,8 @@ import {createPixelHead} from './pixel-head.js';
 import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js';
 import {createTimeline} from './animation-timeline.mjs';
 import {mountScrubber} from './animation-scrubber.mjs';
-import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep} from './motion.js';
+import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep,penGripAtNib,
+ PEN_PINCH as penPinch,WRITING_PEN_ROTATION,WRITING_HAND_ROTATION} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,ambientEvidence as idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
@@ -194,7 +195,7 @@ let pendingCharacter=null,appearanceLoading=false,lastRotationCycle=0;
 const castRotation=createCastRotation();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 $('#reduced-motion').checked=motionPreference.matches;
-const basePose={leftShoulder:0,leftElbow:0,leftWrist:0,leftElbowInward:0,rightShoulder:0,rightElbow:0,rightWrist:0,rightElbowInward:0,recline:0,lean:0,shiftX:0,armDepth:'front',leftArmDepth:'front',rightArmDepth:'front',leftGrip:'open',rightGrip:'open',leftGripAmount:0,rightGripAmount:0,view:'front',expression:'neutral',tilt:0,gazeX:0,gazeY:0,blink:false};
+const basePose={leftShoulder:0,leftElbow:0,leftWrist:0,leftElbowInward:0,rightShoulder:0,rightElbow:0,rightWrist:0,rightElbowInward:0,writingElbowRoom:0,recline:0,lean:0,shiftX:0,armDepth:'front',leftArmDepth:'front',rightArmDepth:'front',leftGrip:'open',rightGrip:'open',leftGripAmount:0,rightGripAmount:0,view:'front',expression:'neutral',tilt:0,gazeX:0,gazeY:0,blink:false};
 const presets={
  rest:{...basePose},
  working:{...basePose,lean:-2,leftShoulder:-35.8,leftElbow:41.5,leftWrist:-.5,rightShoulder:9,rightElbow:-4,rightWrist:4,view:'working',expression:'focused'},
@@ -352,12 +353,13 @@ function syncDeskPopCount(){
  const count=life.snapshot().deskPops,label=count?'Desk pops '+count:'',output=$('#desk-pop-count');
  if(output.textContent!==label)output.textContent=label;
 }
-function solveWorkerContact(side,target,base=pose){
+function solveWorkerContact(side,target,base=pose,options){
  const native=rig.solveDecorativeContact?.(side,{angle:0,...target});
- return native?{...native,pose:{[side+'Contact']:{...native.contact}}}:solveContact(side,target,base);
+ return native?{...native,pose:{[side+'Contact']:{...native.contact}}}:solveContact(side,target,base,options);
 }
 function renderRig(){
  renderedPose={...pose,...idleOverlay,...sensoryOverlay,...microOverlay,...wardrobeOverlay,...lifeOverlay,...deskOverlay,...receivingOverlay,...observedPaperPose,...studioOverlay,...musicGroove,...contactOverlay,headBob:Math.max(musicHeadBob,musicGroove.headBob??0)};
+ if(contactOverlay)renderedPose.idleHeadY=0;
  rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();
  if(observedPen){
   const pinched=observedPaperPose.rightGripAmount===1&&svg.dataset.hideCharacter!=='true';
@@ -850,12 +852,12 @@ function movePose(target,duration,token,draw){
  if(style&&!precision&&!$('#reduced-motion').checked)trace('motion.style',{style:MOTION_STYLES[style],character:style,phase:motion});
  return tween(duration,t=>{const q=characterProgress(style,t,{precision,reduced:$('#reduced-motion').checked});const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],q);showPose(step,t===1);draw?.(q);},token);
 }
-function solveTargets(targets,body,shiftX){
+function solveTargets(targets,body,shiftX,preferElbowOut=character==='pixel'){
  // A slid body keeps the idle hand where it already rests.
  if(shiftX!==undefined)for(const side of ['left','right'])if(!targets[side]){const here=pixelContact({...pose,recline:0},side);targets={...targets,[side]:{x:here.x,y:here.y,angle:here.angle}};}
  let next={...pose,...body,...(shiftX===undefined?{}:{shiftX}),recline:0,leftArmDepth:body.leftArmDepth??'front',rightArmDepth:body.rightArmDepth??'front',blink:false};
  let worst=0;
- for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut:character==='pixel'});worst=Math.max(worst,result.error);next=result.pose;}
+ for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut});worst=Math.max(worst,result.error);next=result.pose;}
  return {pose:next,error:worst};
 }
 // Pixel keeps both elbows out at a natural shoulder width. The desk props are
@@ -882,6 +884,16 @@ function contactPose(targets,body={}){
  return best.pose;
 }
 async function reach(targets,body,duration,token,draw){if(!motion.startsWith('Writing'))cue('servo',{x:Object.values(targets)[0]?.x});return movePose(contactPose(targets,body),duration,token,draw);}
+const writingBody={shiftX:-80,lean:1,view:'working',leftElbowInward:0,rightElbowInward:0,writingElbowRoom:1};
+// Rest the fingertips on the paper margin with the palm supported by the mat.
+const writingSupport=paper=>({x:paper.x-76,y:paper.y-20,angle:-7});
+const writingSupportAmount=.25;
+function reachWriting(targets,body,duration,token,draw){
+ // Maintain one stance through the stroke so the left hand and seat stay put.
+ const solved=solveTargets(targets,body,undefined,true);
+ if(solved.error>4)throw new Error(`hand cannot reach this contact (${solved.error.toFixed(1)} px)`);
+ return movePose(solved.pose,duration,token,draw);
+}
 async function closeGrip(side,mode,token){await movePose({[side+'Grip']:mode,[side+'GripAmount']:1},220,token);}
 async function openGrip(side,token){await movePose({[side+'GripAmount']:0},220,token);showPose({[side+'Grip']:'open'});}
 function deskReset(){for(const n of Object.keys(held))detach(n);held={};hide('paper');hide('note');hide('cap');hide('incoming');put('queued',{visible:false,...A.intake,rotation:0,scale:1});scene.setPaperShape(0);scene.setInk(0);scene.setDocumentStamp('paper',null);scene.setDocumentStamp('note',null);put('stamp',{visible:true,...STAMP_REST});scene.setCapsuleGlint('intake',0);scene.setCapsuleGlint('outlet',0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(false);put('pen',{visible:true,...A.restingPen,scale:1});scene.placeProp('capsule',scene.storageLayer);put('capsule',{visible:true,...A.capsuleStorage,rotation:0,scale:1});}
@@ -912,10 +924,13 @@ function drawObservedPaper(){
   observedPaperPose={...body,...solveWorkerContact(side,target,body).pose,
    [side+'Grip']:'sheet',[side+'GripAmount']:sample.reach};
  }else if(stage==='writing'){
-  const angle=pen.rotation*Math.PI/180;
-  const body={...presets.working,shiftX:-34*sample.pickup,lean:3};
-  const target={x:pen.x-26*Math.cos(angle),y:pen.y-26*Math.sin(angle),angle:18};
-  observedPaperPose={...body,...solveWorkerContact('right',target,body).pose,rightGrip:'pen',rightGripAmount:sample.pickup};
+  const body={...presets.working,...writingBody,shiftX:writingBody.shiftX*sample.pickup,writingElbowRoom:sample.pickup};
+  const from=pixelContact(presets.working,'left'),support=writingSupport(paper);
+  const left={x:lerp(from.x,support.x,sample.pickup),y:lerp(from.y,support.y,sample.pickup),angle:lerp(from.angle,support.angle,sample.pickup)};
+  const target=penGripAtNib(pen,pen.rotation,lerp(18,WRITING_HAND_ROTATION,sample.pickup));
+  const supported=solveWorkerContact('left',left,body,{preferElbowOut:true}).pose;
+  observedPaperPose={...body,...supported,...solveWorkerContact('right',target,{...body,...supported},{preferElbowOut:true}).pose,
+   leftGrip:'sheet',leftGripAmount:writingSupportAmount*sample.pickup,rightGrip:'pen',rightGripAmount:sample.pickup};
  }
  if(changed){
   showPose(stage==='empty'?presets.rest:presets.working);
@@ -926,7 +941,7 @@ function drawObservedPaper(){
 function pointOnProp(name,point){const p=propPoses[name],r=p.rotation*Math.PI/180;return{x:p.x+p.scale*(point.x*Math.cos(r)-point.y*Math.sin(r)),y:p.y+p.scale*(point.x*Math.sin(r)+point.y*Math.cos(r))};}
 // All side IDs are viewer-relative: the robot's left arm is 'right'.
 const intakePinch={x:-58,y:-18},nearIntakePinch={x:50,y:-15},rightIntakePinch={x:50,y:-31};
-const rightPinch={x:30,y:-31},reviewPinch={x:-40,y:-31},penPinch={x:-26,y:0};
+const rightPinch={x:30,y:-31},reviewPinch={x:-40,y:-31};
 const outletClearance={x:930,y:470,angle:-15};
 const clearOutletBody={shiftX:60,lean:0};
 function intakeBendPoint(pinch,amount){
@@ -1079,23 +1094,24 @@ function vent(kind,id){
  cue('valve-hiss',{id,x:kind==='intake'?A.intake.x:A.outlet.x,intensity:.6});
 }
 async function writePaper(token){
- phase('Picking up the pen');await reach({left:{x:665,y:607,angle:0},right:{...pointOnProp('pen',penPinch),angle:10}},{shiftX:-20,lean:4,view:'working'},1000,token);
+ phase('Picking up the pen');await reach({right:{...pointOnProp('pen',penPinch),angle:10}},{shiftX:-20,lean:4,view:'working'},1000,token);
  await closeGrip('right','pen',token);hold('pen','right',penPinch,A.restingPen.rotation);
- await movePose({leftGrip:'sheet',leftGripAmount:.7},200,token);
+ await movePose({leftGrip:'sheet',leftGripAmount:writingSupportAmount},200,token);
  const passes=$('#long-work').checked?8:1;
  for(let pass=0;pass<passes;pass++){
   presentationWork=null;
   penDown=false;phase('Considering the assignment with the pen clear of the paper');
-  await reach({right:{x:800,y:564,angle:18}},{view:'thinking'},420,token);
+  await reach({right:{x:800,y:564,angle:18}},{view:'thinking',writingElbowRoom:0},420,token);
   penPerformer=awareness;penProgress=0;penClear=true;if($('#working-personality').checked&&pass%3===0)cue('thought',{x:768});await tween((passes>1?3800:700)/Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55),t=>{penProgress=t;},token);
   penClear=false;penProgress=null;penPerformer=null;cosmeticPenAngle=0;syncHeld();
   phase('Writing with the nib on the paper');
   for(let row=0;row<3;row++){
    // Land one stroke before the first endpoint so all four strokes move the nib.
-   const first=documentStroke(row,0),nib={x:A.writing.x+first.x,y:A.writing.y+first.y},r=117*Math.PI/180,contact={x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18};
+   const first=documentStroke(row,0),contact=penGripAtNib({x:A.writing.x+first.x,y:A.writing.y+first.y});
    // The demo camera can approach while the pen is already moving to the page.
    if(row===0)presentationWork={kind:'pen-work',id:demoGeneration+'/'+runNumber};
-   await reach({left:{x:665,y:607,angle:0},right:contact},{shiftX:-40,lean:4,view:'working'},350,token,t=>{held.pen.rotation=lerp(held.pen.rotation,117,t);syncHeld();});
+   const initialRotation=held.pen.rotation;
+   await reachWriting(row===0?{left:writingSupport(A.writing),right:contact}:{right:contact},writingBody,350,token,t=>{held.pen.rotation=lerp(initialRotation,WRITING_PEN_ROTATION,t);syncHeld();});
    // Seed the landed nib before the first endpoint, including settled motion.
    scene.addInkPoint(propPoses.pen.x-A.writing.x,propPoses.pen.y-A.writing.y,row);
    penDown=true;
@@ -1103,7 +1119,7 @@ async function writePaper(token){
     const point=documentStroke(row,stroke+1),nib={x:A.writing.x+point.x,y:A.writing.y+point.y};
     const strokeId=`nib-${pass}-${row}-${stroke}`;
     let priorNib={...propPoses.pen};
-    await reach({right:{x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18}},{},125/Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55),token,t=>{
+    await reachWriting({right:penGripAtNib(nib)},{},125/Math.min(workPace({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state}),1+workshopPressure*.55),token,t=>{
      const nib=propPoses.pen,travel=Math.hypot(nib.x-priorNib.x,nib.y-priorNib.y);
      scene.addInkPoint(nib.x-A.writing.x,nib.y-A.writing.y,row,strokeId);
      if(travel>.02)cue('nib',{id:strokeId,x:nib.x});priorNib={...nib};
@@ -1114,7 +1130,7 @@ async function writePaper(token){
  presentationWork=null;
  penClear=false;penDown=false;cosmeticPenAngle=0;
  phase('Returning the pen to its resting place');
- const r=A.restingPen.rotation*Math.PI/180;await reach({right:{x:A.restingPen.x-26*Math.cos(r),y:A.restingPen.y-26*Math.sin(r),angle:10}},{shiftX:-20,lean:4},700,token,t=>{held.pen.rotation=lerp(117,A.restingPen.rotation,t);syncHeld();});
+ await reach({right:penGripAtNib(A.restingPen,A.restingPen.rotation,10)},{shiftX:-20,lean:4,writingElbowRoom:0},700,token,t=>{held.pen.rotation=lerp(WRITING_PEN_ROTATION,A.restingPen.rotation,t);syncHeld();});
  detach('pen');put('pen',{visible:true,...A.restingPen,scale:1});await openGrip('right',token);await openGrip('left',token);
 }
 // The right hand supports the far half. In the native carrier pose the open

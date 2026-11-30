@@ -29,6 +29,10 @@ function installContactWitness(){
   }
   const hand=motion.held.pen,pen=svg.querySelector('[data-prop="pen"]'),paper=svg.querySelector('[data-prop="active-paper"]');
   const nib=point(pen),paperLocal=paper&&nib?new DOMPoint(nib.x,nib.y).matrixTransform(paper.getScreenCTM().inverse()):null,bb=paper?.getBBox();
+  const local=contact=>contact&&paper?new DOMPoint(contact.x,contact.y).matrixTransform(paper.getScreenCTM().inverse()).toJSON():null;
+  const sheetGrip=local(physical.left.grip);
+  const fingertip=api.getAnchors().leftFingertip;
+  const sheetFinger=local(fingertip&&point(svg,fingertip.x,fingertip.y));
   const penContact=hand&&point(pen,hand.point.x,hand.point.y);
   const grip=hand&&physical[hand.side].grip;
   const facts=api.getState();
@@ -38,6 +42,8 @@ function installContactWitness(){
   return {at:api.getSensory().animationTime,phase:motion.phase,studio:visualizerStudio.status().phase,
    running:visualizerStudio.status().running,physical,torso:point(torso,...chest),seat:point(chair,836,720),worker:s.worker,
    svgRect:svg.getBoundingClientRect().toJSON(),penDown:api.getSensory().penDown,nib,nibLocal:paperLocal?{x:paperLocal.x,y:paperLocal.y}:null,
+   sheetGrip,sheetFinger,stroke:paper?.querySelector('[data-stroke-id]')?.getAttribute('data-stroke-id')??null,
+   penRotation:motion.props.pen?.rotation??null,
    held:Object.keys(motion.held),penError:penContact&&grip?Math.hypot(penContact.x-grip.x,penContact.y-grip.y):null,
    nibOnSheet:!!(bb&&paperLocal&&paperLocal.x>=bb.x&&paperLocal.y>=bb.y&&paperLocal.x<=bb.x+bb.width&&paperLocal.y<=bb.y+bb.height),
    activeStage:svg.querySelectorAll('[data-music-performance]').length,received:facts.received.length,completed:facts.completed.length};
@@ -54,22 +60,27 @@ try{
    for(const mode of ['idle','working']){
     await page.evaluate(({cast,mode})=>visualizerStudio.run('dance.worker-'+mode,{character:cast,room:'bright',speed:1,sound:false}),{cast,mode});
     const sequence=[],photos=[];
-    for(const side of ['left','right']){
-     const chunk=await page.evaluate(async({side,mode,cast})=>{
+    const wanted=new Set(['left','right',...(mode==='working'?['nib-0-0-0','nib-0-1-1','nib-0-2-3']:[])]);
+    while(wanted.size){
+     const chunk=await page.evaluate(async({wanted,mode,cast})=>{
       const rows=[];
       for(let i=0;i<5500;i++){
        await window.__advance(32,16,true);
        const f=window.__readCastContact();rows.push(f);
-       const value=f.worker?.[side+'ShoulderLift']??0;
        const threshold=cast==='aureus'?(mode==='idle'?1.2:.34):(mode==='idle'?3:.88);
-       if(value>threshold&&((mode==='idle')||f.held.includes('pen')&&f.phase.startsWith('Writing')))return rows;
-       if(!f.running&&i>4)throw Error('Timed occurrence ended before '+side+' '+mode+' accent: '+f.studio);
+       const events=wanted.filter(event=>event===f.stroke||
+        (f.worker?.[event+'ShoulderLift']??0)>threshold&&(mode==='idle'||f.held.includes('pen')&&f.phase.startsWith('Writing')));
+       if(events.length)return {rows,events};
+       if(!f.running&&i>4)throw Error('Timed occurrence ended before '+wanted+' '+mode+': '+f.studio);
       }
-      throw Error('No '+side+' '+mode+' accent before 176 s');
-     },{side,mode,cast});
-     sequence.push(...chunk);
-     const file=mode+'-'+side+'.png',bytes=await page.locator('#workstation').screenshot({path:path.join(folder,file),animations:'allow'});
-     photos.push({side,file,sha256:createHash('sha256').update(bytes).digest('hex'),frame:chunk.at(-1)});
+      throw Error('No '+wanted+' '+mode+' event before 176 s');
+     },{wanted:[...wanted],mode,cast});
+     sequence.push(...chunk.rows);
+     for(const event of chunk.events){
+      wanted.delete(event);
+      const file=mode+'-'+event+'.png',bytes=await page.locator('#workstation').screenshot({path:path.join(folder,file),animations:'allow'});
+      photos.push({event,file,sha256:createHash('sha256').update(bytes).digest('hex'),frame:chunk.rows.at(-1)});
+     }
     }
     const rest=await page.evaluate(async()=>{
      const rows=[];
@@ -79,13 +90,14 @@ try{
      return rows;
     });sequence.push(...rest);
     await writeFile(path.join(folder,mode+'-samples.json'),JSON.stringify(sequence)+'\n');
-    const left=photos[0].frame,right=photos[1].frame;
+    const left=photos.find(photo=>photo.event==='left').frame,right=photos.find(photo=>photo.event==='right').frame;
     const differential=f=>f.physical.left.shoulder.y-f.physical.right.shoulder.y;
     const measured=differential(right)-differential(left);
     const peak=Math.max(...sequence.flatMap(f=>[f.worker?.leftShoulderLift??0,f.worker?.rightShoulderLift??0]));
     const writing=sequence.filter(f=>f.held.includes('pen')&&f.phase.startsWith('Writing')&&(f.worker?.leftShoulderLift>.3||f.worker?.rightShoulderLift>.3));
     const x=sequence.map(f=>f.torso.x);
     const torsoTravel=Math.max(...x)-Math.min(...x);
+    let writingStance;
     if(mode==='idle'){
      assert.ok(measured>4, 'No opposing motion of independently projected shoulder bearings: '+measured);
      assert.ok(torsoTravel>(cast==='aureus'?1.4:4), 'No visible lateral chest travel: '+torsoTravel);
@@ -94,13 +106,24 @@ try{
       for(const side of ['left','right'])assert.ok(Math.hypot(sample.physical[side].grip.x-left.physical[side].grip.x,sample.physical[side].grip.y-left.physical[side].grip.y)<.1);
      }
     }else{
+     const strokes=sequence.filter(f=>f.penDown&&f.held.includes('pen')&&f.phase.startsWith('Writing'));
+     const outward=(f,side)=>(f.physical[side].elbow.x-f.physical[side].shoulder.x)*(side==='left'?-1:1);
+     const min = read => Math.min(...strokes.map(read)), max = read => Math.max(...strokes.map(read));
+     writingStance={samples:strokes.length,leftElbowOut:min(f=>outward(f,'left')),rightElbowOut:min(f=>outward(f,'right')),
+      minSupportClearance:min(f=>f.nib.x-f.physical.left.grip.x),leftGripRange:[min(f=>f.sheetGrip.x),max(f=>f.sheetGrip.x)],
+      leftFingertipRange:[min(f=>f.sheetFinger.x),max(f=>f.sheetFinger.x)],
+      maxRotationError:max(f=>Math.abs(f.penRotation-140))};
+     assert.ok(writingStance.samples>16,JSON.stringify(writingStance));
+     assert.ok(writingStance.leftElbowOut>2&&writingStance.rightElbowOut>2,JSON.stringify(writingStance));
+     assert.ok(writingStance.minSupportClearance>55&&writingStance.leftGripRange.every(x=>x>-83&&x<-68),JSON.stringify(writingStance));
+     assert.ok(writingStance.maxRotationError<.01,JSON.stringify(writingStance));
      assert.ok(writing.length>=4,'Insufficient protected writing samples.');
      assert.ok(writing.every(f=>f.penError!==null&&f.penError<.65),'Pen lost the actual painted hand origin.');
      assert.ok(writing.every(f=>f.penDown===true&&f.nibOnSheet),'A raised working shoulder coincided with a nib outside the sheet or before touchdown.');
      assert.ok(sequence.every(f=>f.penDown||!(f.worker?.leftShoulderLift||f.worker?.rightShoulderLift||f.worker?.torsoSway)),'Working groove began before physical touchdown.');
      assert.ok(sequence.at(-1).completed>=1,'Writing rehearsal failed to complete local work.');
     }
-    evaluations[mode]={photos,frames:sequence.length,measuredShoulderDifferential:measured,peak,torsoTravel,
+    evaluations[mode]={photos,frames:sequence.length,measuredShoulderDifferential:measured,peak,torsoTravel,writingStance,
      writingFrames:writing.length,peakPenError:writing.length?Math.max(...writing.map(f=>f.penError)):null,
      nibContacts:writing.filter(f=>f.nibOnSheet).length,completed:sequence.at(-1).completed};
     await page.evaluate(()=>visualizerStudio.command('stop'));

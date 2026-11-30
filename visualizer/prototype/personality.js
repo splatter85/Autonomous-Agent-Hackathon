@@ -20,7 +20,7 @@ function envelope(time, start, rise, hold, fall) {
   return Math.min(ease((time-start)/rise), 1-ease((time-start-rise-hold)/fall));
 }
 
-export function idlePose({character, elapsedSeconds, eligible, reducedMotion} = {}) {
+export function idlePose({character, elapsedSeconds, eligible, reducedMotion, plantedHead=false} = {}) {
   if (eligible !== true || reducedMotion !== false || !Number.isFinite(elapsedSeconds) ||
       elapsedSeconds < 0 || !Object.hasOwn(profiles, character)) return null;
   const p = profiles[character];
@@ -63,6 +63,20 @@ export function idlePose({character, elapsedSeconds, eligible, reducedMotion} = 
     pose.gazeX = p.gaze*glance;
     pose.gazeY = .1*relax+.46*drowsy;
     pose.expression = asleep || fallingAsleep ? 'sleepy' : waking ? 'wake' : 'neutral';
+  }
+  if (character === 'pixel' && !plantedHead) {
+    // Two brief, softened saccades between the larger authored glances.
+    // Their direction varies with the existing deterministic glance cycle.
+    const local=t%p.glance, active=awake*still;
+    const first=envelope(local,.55,.12,.40,.25)*active;
+    const second=envelope(local,1.55,.12,.42,.25)*active;
+    const vertical=[-.18,.14,.19,-.13][(pass+glanceNumber)%4];
+    pose.gazeX+=direction*(.22*first-.16*second);
+    pose.gazeY+=vertical*first-vertical*.7*second;
+    pose.tilt+=direction*(.65*first-.45*second);
+    // At the end of some eye shifts the head follows a few scene pixels.
+    const nod=envelope(local,1.7,.17,.37,.30)*active;
+    if(nod&&glanceNumber%3!==0)pose.idleHeadY=-vertical*20*nod;
   }
   return {label,pose};
 }

@@ -14,6 +14,7 @@ export const DISCOVERIES=Object.freeze([
  deskMoment('desk-keepsake','A moment with a keepsake',.56,'keepsake'),
  deskMoment('wrist-check','Wrist articulation check',.52,null),
  item('balloon','Distant hot-air balloon','Bright studio',.42,2),item('birds','Passing flock of birds','Bright studio',.42,3),
+ item('solo-bird','A passing bird','Bright studio',.42,2),item('airplane','Distant airplane','Bright studio',.42,.55,true),
  item('leaf','Drifting golden leaves','Teal study',.42,3),item('fireflies','Fireflies among the trees','Teal study',.50,1,true),
  item('satellite','Passing satellite','Orbit observatory',.44,2),item('meteor','Shooting star','Orbit observatory',.44,1,true),
  item('butterfly','Fluttering butterfly','Glasshouse atelier',.43,2),item('dragonfly','Dragonfly by the glass','Glasshouse atelier',.43,3),
@@ -78,7 +79,7 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
    }else{
     if(!windowAllowed||e.group!==visibleRoom)return false;
     if(['fireflies','meteor'].includes(e.id)&&!(c.night>.43))return false;
-    if(['balloon','birds','butterfly','dragonfly'].includes(e.id)&&!(c.daylight>.42))return false;
+    if(['balloon','birds','solo-bird','airplane','butterfly','dragonfly'].includes(e.id)&&!(c.daylight>.42))return false;
    }
    if(e.rare&&now-started<rareAfter)return false;
    return !recent.slice(-2).includes(e.id)&&now-(lastPlayed.get(e.id)??-Infinity)>=(e.cooldownMs??(e.rare?480000:150000));

@@ -97,9 +97,9 @@ function sonnyHandPath(resolve,base) {
   return reachable?at:null;
 }
 
-function pinchAtNib(nib,rotation) {
+function pinchAtNib(nib,rotation,angle=12) {
   const a=rotation*Math.PI/180;
-  return {x:nib.x+penPinch.x*Math.cos(a), y:nib.y+penPinch.x*Math.sin(a), angle:12};
+  return {x:nib.x+penPinch.x*Math.cos(a), y:nib.y+penPinch.x*Math.sin(a), angle};
 }
 
 function makePenPlan(base,restingPen) {
@@ -107,40 +107,43 @@ function makePenPlan(base,restingPen) {
   const parked=solveContact('right',pinchAtNib(restingPen,restingPen.rotation),neutral);
   // Keep the same elbow branch throughout a tap. Registered endpoints and a
   // short dwell let sound follow the first frame that really reaches the desk.
-  const tapAngle=117;
+  const tapAngle=140;
   // The local result can remain on the mat. The exposed strip behind the
   // result leaves clearance for the nib between the sheet and the keyboard.
   const surface=scenePoint(restingPen.x-41,restingPen.y-27);
-  const down=solveContact('right',pinchAtNib(surface,tapAngle),parked.pose);
-  const up=solveContact('right',pinchAtNib({...surface,y:surface.y-14},tapAngle),down.pose);
+  const down=solveContact('right',pinchAtNib(surface,tapAngle,35),neutral);
+  // Keep the pinch in place while the wrist turns the nib away from the desk.
+  const up=solveContact('right',{...down.contact,angle:down.contact.angle+30},down.pose);
+  const upAngle=tapAngle+up.contact.angle-down.contact.angle;
   if (Math.max(parked.error,up.error,down.error)>2) return null;
-  return {parked:parked.pose,up:up.pose,down:down.pose,tapAngle,surface};
+  return {parked:parked.pose,up:up.pose,down:down.pose,tapAngle,upAngle,surface};
 }
 
 function penFrame(t,base,plan,restingPen) {
-  const {parked,up,down,tapAngle}=plan;
+  const {parked,up,down,tapAngle,upAngle}=plan;
   let pose, rotation=restingPen.rotation, tap=null;
   const held=t>=1.32 && t<6.5;
   if(t<1.32) pose=mixPose(base,parked,ease(t/1));
   else if(t<2.2) {
     const lift=ease((t-1.32)/.88);
     pose=mixPose(parked,up,lift);
-    rotation+=(tapAngle-rotation)*lift;
+    rotation+=(upAngle-rotation)*lift;
   } else if(t<5.6) {
     pose=mixPose(up,up,0);
-    rotation=tapAngle;
+    rotation=upAngle;
     for(const [index,at] of taps.entries()) {
       if(t<at-.03 || t>at+.10) continue;
       // A 70 ms contact dwell remains visible even with a 60 ms frame.
       const depth=ease((t-at+.03)/.03)*ease((at+.10-t)/.03);
       pose=mixPose(up,down,depth);
+      rotation=upAngle+(tapAngle-upAngle)*depth;
       if(t>=at && t<=at+.07) tap=index;
       break;
     }
   } else if(t<6.5) {
     const lower=ease((t-5.6)/.88);
     pose=mixPose(up,parked,lower);
-    rotation=tapAngle+(restingPen.rotation-tapAngle)*lower;
+    rotation=upAngle+(restingPen.rotation-upAngle)*lower;
   } else pose=mixPose(parked,base,ease((t-6.82)/.95));
   pose.rightArmDepth='front';
   pose.rightGrip='pen';
@@ -222,7 +225,8 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
       if(waking || (wakeTime>=-20 && wakeTime<0)) blocked.add('wake');
       returnPen(); clearWake(); return null;
     }
-    const original=idlePose({character,elapsedSeconds:elapsed,eligible:true,reducedMotion:false});
+    const original=idlePose({character,elapsedSeconds:elapsed,eligible:true,reducedMotion:false,
+      plantedHead:character==='pixel'&&resting&&!blocked.has('rest')});
     if(!original) {returnPen();clearWake();return null;}
     const result={label:original.label,pose:{...original.pose}};
     const pose=result.pose;

@@ -138,8 +138,9 @@ export function createPixelHead(parent, {
     if ('gazeY' in pose) state.gazeY = clamp(pose.gazeY, -1, 1);
     if ('blink' in pose) state.blink = Boolean(pose.blink);
     const bob = clamp(pose.headBob, 0, 1);
-    headMatrix=new DOMMatrix().translate(neck.x,neck.y+bob*9).rotate(state.tilt-bob*.8);
-    host.setAttribute('transform', 'translate(' + neck.x + ' ' + (neck.y + bob * 9) + ') rotate(' + (state.tilt - bob * .8) + ')');
+    const headY=neck.y+bob*9+clamp(pose.idleHeadY,-4,4);
+    headMatrix=new DOMMatrix().translate(neck.x,headY).rotate(state.tilt-bob*.8);
+    host.setAttribute('transform', 'translate(' + neck.x + ' ' + headY + ') rotate(' + (state.tilt - bob * .8) + ')');
     host.setAttribute('data-view', state.view);
     const weights=pose.viewWeights || {[state.view]:1};
     let total=0,crownX=0,crownY=0,mouthSum=0,eyeX=0,eyeY=0,dominant=state.view,maxWeight=0,activeViews=0;
