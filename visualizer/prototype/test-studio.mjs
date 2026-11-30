@@ -5,7 +5,7 @@ import {ROOM_CHOICES} from './environment.js';
 import {DEFAULT_RECEIVING_STYLE_PRESET, RECEIVING_STYLE_PRESETS} from './receiving-equipment.mjs';
 import {classifyStudioEntry, DEFAULT_LIBRARY_VIEW, LAUNCH_FAMILIES, matchesLaunchFamily, QUICK_SCENES, studioEntryContext} from './test-studio-ux.mjs';
 import {mountStudioMusic} from './studio-music.mjs';
-import {anchorMusicVolume} from './music-volume-control.mjs';
+import {anchorMusicVolume,mountUIStyle,mountAudioPanel} from './music-volume-control.mjs';
 import {mountSceneChoiceTiles} from './scene-menu.mjs';
 import {createSimArrivalClock} from './sim-arrival-clock.mjs';
 
@@ -13,7 +13,19 @@ const $ = id => document.getElementById(id);
 const viewer = $('viewer');
 const volumeLayout=new AbortController();
 const music=mountStudioMusic({controls:$('studio-music-controls'),volumeControl:$('studio-music-volume'),status:$('studio-music-status')});
-$('studio-music').hidden=false;
+const studioShell=document.querySelector('.studio-layout');
+mountUIStyle(studioShell,$('studio-ui-style'),{signal:volumeLayout.signal});
+mountAudioPanel($('studio-show-audio'),$('studio-music'),{signal:volumeLayout.signal});
+let tubeThemeObserver=null;
+viewer.addEventListener('load',()=>{
+  tubeThemeObserver?.disconnect();
+  const stage=viewer.contentDocument?.querySelector('#workstation');
+  if(!stage)return;
+  const sync=()=>{studioShell.dataset.autoMetal=stage.dataset.tube==='original'?'brass':stage.dataset.tube??'brass';};
+  sync();tubeThemeObserver=new MutationObserver(sync);
+  tubeThemeObserver.observe(stage,{attributes:true,attributeFilter:['data-tube']});
+},{signal:volumeLayout.signal});
+volumeLayout.signal.addEventListener('abort',()=>tubeThemeObserver?.disconnect(),{once:true});
 $('studio-music-volume').hidden=false;
 anchorMusicVolume({control:$('studio-music-volume'),frame:viewer.parentElement,
   layoutAnchor:document.querySelector('.preview-heading'),signal:volumeLayout.signal});

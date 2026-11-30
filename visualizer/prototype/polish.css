@@ -318,7 +318,7 @@ html:not([data-studio]) .workshop #workstation {
 .workshop .animation-lab:not([open]) > summary { color: var(--shell-muted); }
 .workshop .media-fallback { bottom: auto; top: 10px; z-index: 4; }
 .workshop:not(.workshop-cinema) #exit-cinema,
-.workshop-cinema :is(.workshop-options, .character-picker, #show-scene, #show-audio, #show-view, #show-preview, #show-source) { display: none; }
+.workshop-cinema :is(.workshop-options:not(.audio-panel), .character-picker, #show-scene, #show-view, #show-preview, #show-source) { display: none; }
 .workshop.workshop-cinema .page-header { justify-content: flex-end; padding: 4px 0; }
 .workshop.workshop-cinema .page-actions { opacity: 1; }
 @media (max-width: 1080px) { .workshop .page-title p { display: none; } }
@@ -386,12 +386,12 @@ html:not([data-studio]) .workshop #workstation {
   --metal-ink:#fff1dc; --metal-active:#4b3822;
   --metal-accent:#e5bc77; --metal-primary:#c08c4c;
 }
-.workshop:has(svg[data-tube="nickel"]) {
+.workshop:not([data-ui-metal="brass"],[data-ui-metal="copper"]):has(svg[data-tube="nickel"]), .workshop[data-ui-metal="nickel"] {
   --metal-top:#3c484e; --metal-bottom:#252e34; --metal-rim:#778f9a;
   --metal-ink:#edf5fa; --metal-active:#384b55;
   --metal-accent:#bad8e5; --metal-primary:#8eacba;
 }
-.workshop:has(svg[data-tube="copper"]) {
+.workshop:not([data-ui-metal="brass"],[data-ui-metal="nickel"]):has(svg[data-tube="copper"]), .workshop[data-ui-metal="copper"] {
   --metal-top:#4d342b; --metal-bottom:#30231f; --metal-rim:#9c6750;
   --metal-ink:#fff1ea; --metal-active:#57372c;
   --metal-accent:#f4b294; --metal-primary:#cf8d73;

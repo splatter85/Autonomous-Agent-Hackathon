@@ -42,7 +42,7 @@ import {createAutomaticDj} from './automatic-dj.mjs';
 import {createMusicPerformance} from './music-performance.mjs';
 import {sampleSeatedGroove} from './worker-groove.mjs';
 import {createObservationFeed,loadObservationSource} from './observation-feed.mjs';
-import {anchorMusicVolume} from './music-volume-control.mjs';
+import {anchorMusicVolume,mountUIStyle} from './music-volume-control.mjs';
 import {mountSceneChoiceTiles} from './scene-menu.mjs';
 import {createSimArrivalClock} from './sim-arrival-clock.mjs';
 
@@ -176,6 +176,7 @@ listen($('#preview-atmosphere-event'),'click',()=>{
  atmosphereDirector.requestEvent($('#atmosphere-event').value,{preview:true});
 });
 const workshop=$('main'),cinemaButton=$('#cinema-toggle'),exitCinema=$('#exit-cinema');
+mountUIStyle(workshop,$('#ui-style'),{signal:uiLifetime.signal});
 const cinema=createCinema({root:workshop,button:cinemaButton,preferences,signal:uiLifetime.signal});
 const shellButtons=all('button[aria-controls$="-options"]').filter(button=>button.id.startsWith('show-'));
 let openShellButton=null;

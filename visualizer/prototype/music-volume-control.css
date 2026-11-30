@@ -13,3 +13,43 @@
 .scene-music-volume input:focus-visible { outline: 2px solid #71e6ce; outline-offset: 1px; }
 .scene-music-volume output { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .scene-music-volume { --scene-music-gap: 7px; } }
+
+/* Shared volume dock and Audio panel match the active shell, not the artwork. */
+.scene-music-volume {
+  grid-template-columns: auto minmax(0,1fr) auto; align-items:center; column-gap:6px;
+  inline-size:min(11rem,calc(100% - 5rem));
+  padding:3px 7px; border-color:var(--metal-rim,#846644);
+  background:linear-gradient(var(--metal-top,#3e3223),var(--metal-bottom,#28211b));
+  color:var(--metal-ink,#fff1dc); accent-color:var(--metal-accent,#e5bc77);
+}
+.scene-music-volume > input { grid-column:2; grid-row:1; }
+.scene-music-volume > output { grid-column:3; grid-row:1; }
+.scene-music-volume .audio-speaker {
+  grid-column:1; grid-row:1; display:grid; place-items:center; padding:4px;
+  inline-size:34px; block-size:34px; min-height:34px; border:0; box-shadow:none;
+  color:inherit; background:transparent; border-radius:5px;
+}
+.scene-music-volume .audio-speaker svg { inline-size:21px; block-size:21px; }
+.scene-music-volume .audio-speaker:is(:hover,[aria-expanded="true"]) {background:#ffffff20;}
+.scene-music-volume :is(input,button):focus-visible { outline:2px solid var(--metal-accent,#e5bc77); outline-offset:1px; }
+.scene-music-volume:has(.audio-panel:not([hidden])) {z-index:8;}
+.workshop .scene-music-volume .audio-panel,.studio-layout .scene-music-volume .audio-panel {
+  position:absolute; inset:auto auto calc(100% + 7px) -1px; z-index:1;
+  width:min(21rem,calc(100vw - 30px)); max-height:min(190px,34vh); overflow:auto;
+  padding:10px; color:var(--metal-ink,#fff1dc); border:1px solid var(--metal-rim,#846644);
+  background:var(--metal-bottom,#28211b); border-radius:8px; box-shadow:0 4px 16px #0006;
+}
+.scene-music-volume .audio-panel h2 {font-size:14px;margin:0 0 6px;}
+.scene-music-volume .audio-panel p {color:inherit;margin:5px 0;}
+.scene-music-volume .audio-panel button,.studio-layout .preview-actions button {
+  color:var(--metal-ink,#fff1dc);border-color:var(--metal-rim,#846644);
+  background:linear-gradient(var(--metal-top,#3e3223),var(--metal-bottom,#28211b));
+}
+.ui-style-field {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:4px;}
+.ui-style-field select {min-inline-size:7rem;}
+.studio-layout[data-ui-metal="nickel"],.studio-layout[data-ui-metal="auto"][data-auto-metal="nickel"] {
+ --metal-top:#3c484e;--metal-bottom:#252e34;--metal-rim:#778f9a;--metal-ink:#edf5fa;--metal-accent:#bad8e5;
+}
+.studio-layout[data-ui-metal="copper"],.studio-layout[data-ui-metal="auto"][data-auto-metal="copper"] {
+ --metal-top:#4d342b;--metal-bottom:#30231f;--metal-rim:#9c6750;--metal-ink:#fff1ea;--metal-accent:#f4b294;
+}

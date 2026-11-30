@@ -26,3 +26,28 @@ export function anchorMusicVolume({control,frame,layoutAnchor,signal}) {
  },{once:true});
  place();
 }
+
+// A color preference only: never changes the physical scene or equipment.
+export function mountUIStyle(root,select,{signal}={}){
+ const styles=['auto','brass','nickel','copper'],key='agent-desk.ui-style.v1';
+ let saved;
+ try { saved=root.ownerDocument.defaultView.localStorage.getItem(key); } catch {}
+ const apply=value=>{select.value=styles.includes(value)?value:'auto';root.dataset.uiMetal=select.value;};
+ apply(saved);
+ select.addEventListener('change',()=>{
+  apply(select.value);
+  try { root.ownerDocument.defaultView.localStorage.setItem(key,select.value); } catch {}
+ },{signal});
+}
+export function mountAudioPanel(button,panel,{signal}={}){
+ const dom=button.ownerDocument;
+ const open=visible=>{
+  panel.hidden=!visible;button.setAttribute('aria-expanded',String(visible));
+  if(visible)panel.querySelector('button:not(:disabled),input:not(:disabled)')?.focus();
+ };
+ button.addEventListener('click',()=>open(panel.hidden),{signal});
+ dom.addEventListener('click',event=>{if(!panel.hidden&&!button.contains(event.target)&&!panel.contains(event.target))open(false);},{signal});
+ dom.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!panel.hidden){event.preventDefault();event.stopImmediatePropagation();open(false);button.focus();}
+ },{capture:true,signal});
+}

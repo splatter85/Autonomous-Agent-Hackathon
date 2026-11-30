@@ -37,7 +37,13 @@
             <p id="stage-message-text" role="status">Loading the workstation…</p>
             <button id="retry-viewer" type="button" hidden>Reload preview</button>
           </div>
-          <div class="scene-music-volume" id="studio-music-volume" hidden></div>
+          <div class="scene-music-volume" id="studio-music-volume" hidden>
+            <button class="audio-speaker" id="studio-show-audio" type="button" aria-label="Audio settings" title="Audio settings" aria-controls="studio-music" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>
+            <section id="studio-music" class="audio-panel" aria-label="Audio settings" hidden>
+              <h2>Audio</h2><div id="studio-music-controls"></div>
+              <p id="studio-music-status" role="status" aria-live="polite"></p>
+            </section>
+          </div>
         </div>
         <div class="preview-body">
           <div class="launch-now">
@@ -75,13 +81,6 @@
             <button id="studio-arrival-toggle" type="button" aria-describedby="studio-arrival-status" disabled>Start fake jobs</button>
             <span id="studio-arrival-status" role="status" aria-live="polite">Off. Synthetic only.</span>
           </fieldset>
-          <section id="studio-music" class="music-controls" aria-labelledby="studio-music-heading" hidden>
-            <details open>
-              <summary id="studio-music-heading">Music</summary>
-              <div id="studio-music-controls"></div>
-              <p id="studio-music-status" role="status" aria-live="polite"></p>
-            </details>
-          </section>
         </div>
       </div>
     </section>
@@ -182,7 +181,8 @@
             <div class="material-fields" id="style-fields"></div>
           </details>
           <div class="scene-setting-group">
-            <h3>Motion and effects</h3>
+            <h3>Appearance and effects</h3>
+            <label class="ui-style-field" for="studio-ui-style">UI style <select id="studio-ui-style"><option value="auto">Match tube finish</option><option value="brass">Brass</option><option value="nickel">Satin nickel</option><option value="copper">Burnished copper</option></select></label>
             <div class="context-toggles">
               <label><input type="checkbox" id="sound"> Preview sound effects</label>
               <label><input type="checkbox" id="reduced-motion"> Reduced motion</label>

@@ -143,7 +143,7 @@ export function createStudioMusic({
 export function mountStudioMusic({controls,volumeControl,status}) {
   const browserDocument = controls.ownerDocument;
   const make = name => browserDocument.createElement(name);
-  const play = make('button'), next = make('button'), label = make('label');
+  const play = make('button'), next = make('button');
   const slider = make('input'), level = make('output');
   play.type = next.type = 'button';
   next.textContent = 'Next track';
@@ -153,10 +153,10 @@ export function mountStudioMusic({controls,volumeControl,status}) {
   slider.max = '100';
   slider.step = '1';
   slider.setAttribute('aria-describedby','studio-music-status');
-  label.htmlFor = slider.id;
-  label.textContent = 'Music volume';
+  slider.setAttribute('aria-label','Music volume');
   level.setAttribute('for', slider.id);
-  volumeControl.append(label, level, slider);
+  volumeControl.insertBefore(level,volumeControl.querySelector('.audio-panel'));
+  volumeControl.insertBefore(slider,volumeControl.querySelector('.audio-panel'));
   controls.append(play, next);
   if (!status.hasAttribute('role')) status.setAttribute('role', 'status');
 
