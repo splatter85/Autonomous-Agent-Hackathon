@@ -50,7 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'receiving'))
 
 import ledger as ledger_module  # noqa: E402
 import reply as reply_module  # noqa: E402
-from desk import DeskError, complete_order_text, desk_root, inside, order_folder, write_json  # noqa: E402
+from desk import DeskError, complete_order_text, desk_root, inside, order_field, order_folder, write_json  # noqa: E402
 from reply import Uncertain, mailpit_getter, mailpit_matches, sandbox_address  # noqa: E402
 
 CALENDAR = Path('output') / 'calendar' / 'calendar.json'
@@ -799,18 +799,70 @@ def check_reply(root: Path, *, order: str, mailpit: str | None = None, get=None)
 
 # ---------------------------------------------------------------- book
 
-def book(root: Path, *, order: str, invite=None, expect: dict | None = None) -> dict:
-    result = inspect(root, order=order, invite=invite, expect=expect)
-    if result['status'] == 'booked':
-        return {'status': 'already-booked', 'order': order, 'event': result['event']}
-    if result['status'] != 'bookable':
-        raise DeskError(f'order {order} invite is {result["status"]}: the calendar is left unchanged'
-                        + ('; ask the original sender with ask' if result['status'] in ASK else ''))
-    calendar = load_calendar(root)
-    event = {key: result['event'][key] for key in EVENT_KEYS}
-    calendar['events'] = sorted(calendar['events'] + [event], key=lambda e: (e['start_utc'], e['id']))
-    write_json(inside(root, CALENDAR, write=True), calendar)
-    return {'status': 'booked', 'order': order, 'event': event, 'calendar': CALENDAR.as_posix()}
+def _demo_booking_authority(root: Path, order: str, expect: dict | None, result: dict) -> None:
+    if not expect or not all(expect.get(key) for key in ('date', 'start', 'end', 'zone')):
+        raise DeskError('demo booking requires the approved order date, start, end and timezone')
+    marker = root.parent / (root.name + '-work') / 'demo-desk.json'
+    objectives = root / 'current-objectives.json'
+    sender_path = root / 'sender-records' / f'{order}.json'
+
+    def local_record(path):
+        if path.resolve() != path or not path.is_file():
+            raise DeskError('trusted local demo booking record is missing or redirected')
+        with path.open('rb') as fh:
+            raw = fh.read(262145)
+        if len(raw) > 262144:
+            raise DeskError('trusted local demo booking record is too large')
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise DeskError('trusted local demo booking record is not an object')
+        return data
+
+    mark, state, capture = map(local_record, (marker, objectives, sender_path))
+    run, task = state.get('run'), state.get('current_task')
+    scope_confirmed = (mark.get('demo') is True and mark.get('desk') == str(root.resolve())
+                       and isinstance(run, dict) and run.get('enabled') is True
+                       and isinstance(task, dict) and task.get('state') == 'open'
+                       and task.get('order') == f'work-orders/{order}/order.md')
+    if not scope_confirmed:
+        raise DeskError('calendar booking needs the owner-marked demo desk and this admitted running order')
+    reply_module.require_owner_send_allowed(root)
+    reply_module.smtp_endpoint(root, None, None)
+    mailpit_getter(reply_module.mailpit_endpoint(root, None))  # validate local route; do not connect
+    text = complete_order_text(root, order)
+    sender = str(capture.get('from') or '')
+    if (capture.get('schema') != ledger_module.SENDER_SCHEMA or capture.get('number') != order
+            or capture.get('source') != 'mailpit' or capture.get('sender_kind') != 'known_external'
+            or capture.get('domain_mismatch') or capture.get('reply_to') not in (None, sender)
+            or re.fullmatch(r'dispatch@[a-z0-9][a-z0-9.-]*\.test', sender, re.IGNORECASE) is None
+            or str(order_field(text, 'Work requested') or '').rstrip('.').casefold() != 'yes'
+            or order_field(text, 'Work type') != 'Synthetic calendar'
+            or result.get('method') != 'REQUEST' or result.get('organizer_is_sender') is not True):
+        raise DeskError('no approved synthetic calendar request from the attested local demo sender')
+
+
+def book(root: Path, *, order: str, invite=None, expect: dict | None = None, demo=False) -> dict:
+    # A local lock serializes inspect + overlap comparison + write; another Worker
+    # process can never turn a clean pair of concurrent inspections into overlapping bookings.
+    with ledger_module.locked(root):
+        result = inspect(root, order=order, invite=invite, expect=expect)
+        if demo:
+            _demo_booking_authority(root, order, expect, result)
+        if result['status'] == 'booked':
+            return {'status': 'already-booked', 'order': order, 'event': result['event']}
+        if result['status'] != 'bookable':
+            raise DeskError(f'order {order} invite is {result["status"]}: the calendar is left unchanged'
+                            + ('; ask the original sender with ask' if result['status'] in ASK else ''))
+        calendar = load_calendar(root)
+        event = {key: result['event'][key] for key in EVENT_KEYS}
+        calendar['events'] = sorted(calendar['events'] + [event], key=lambda e: (e['start_utc'], e['id']))
+        if demo or (root / 'current-objectives.json').exists():
+            try:
+                reply_module.require_owner_send_allowed(root)
+            except DeskError:
+                raise DeskError('owner STOP is active or cannot be verified; no event was booked') from None
+        write_json(inside(root, CALENDAR, write=True), calendar)
+        return {'status': 'booked', 'order': order, 'event': event, 'calendar': CALENDAR.as_posix()}
 
 
 # ---------------------------------------------------------------- command line
@@ -840,6 +892,7 @@ def main(argv=None) -> int:
     look.add_argument('--order', required=True)
     look.add_argument('--mailpit', default=None, help='optional; default from DESK/mail.json')
     invite_options(commands.add_parser('book'))
+    invite_options(commands.add_parser('book-demo'))
     args = parser.parse_args(argv)
     try:
         root = desk_root(args.root)
@@ -851,8 +904,8 @@ def main(argv=None) -> int:
                                    'zone': args.expect_zone})
             if args.command == 'inspect':
                 result = inspect(root, **options)
-            elif args.command == 'book':
-                result = book(root, **options)
+            elif args.command in ('book', 'book-demo'):
+                result = book(root, demo=args.command == 'book-demo', **options)
             else:
                 result = ask(root, to=args.to, from_address=args.from_address, smtp_host=args.smtp_host,
                              smtp_port=args.smtp_port, dry_run=args.dry_run, **options)

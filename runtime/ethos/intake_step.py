@@ -645,6 +645,23 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
         else:
             out.append('- sender record: missing or unreadable (sender-records/N.json)')
             findings.append(('sender-record-missing', 'sender-records', number))
+    # This text belongs to the model-free facts section, not an external email body.
+    # Marked desks are disposable; live or copied desks receive no new booking authority.
+    demo_folder = root.parent / (root.name + '-work')
+    demo_path = demo_folder / 'demo-desk.json'
+    try:
+        mark = _read_json(demo_path) if demo_path.resolve() == demo_path else None
+    except (OSError, RuntimeError):
+        mark = None
+    address = str(record.get('from') or '') if isinstance(record, dict) else ''
+    demo_sender = (kind == 'mailpit' and isinstance(mark, dict) and mark.get('demo') is True
+                   and mark.get('desk') == str(root.resolve()) and source.get('sender_kind') == 'known_external'
+                   and not source.get('domain_mismatch') and isinstance(record, dict)
+                   and record.get('sender_kind') == 'known_external'
+                   and not record.get('domain_mismatch') and record.get('reply_to') in (None, address)
+                   and bool(re.fullmatch(r'dispatch@[a-z0-9][a-z0-9.-]*\.test', address, flags=re.IGNORECASE)))
+    if demo_sender:
+        out.append('- Synthetic calendar scope: verified local demo sender.')
     out.append('')
 
     sender_domain = str((record or {}).get('from') or '').rpartition('@')[2].casefold()

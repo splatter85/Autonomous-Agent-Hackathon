@@ -109,14 +109,42 @@ class CalendarDemoJobs(unittest.TestCase):
             with patch.object(watcher, 'get', side_effect=response.__getitem__):
                 saved = watcher.save(capture.Submission('mailpit', 'demo', datetime.now(timezone.utc)), order)
             self.assertEqual(len(saved), 1)
-            (order / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\n'
+            sender = str(message['From'])
+            (order / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n'
+                                            'Work type: Synthetic calendar\n\n'
+                                            f'From: {sender}\nMessage-ID: {message["Message-ID"]}\n'
                                             'Book the requested time if available.\n\nEND OF ORDER\n', encoding='utf8')
             (desk / 'output').mkdir()
+            (desk / 'sender-records').mkdir()
+            (desk / 'sender-records' / '000001.json').write_text(json.dumps(
+                {'schema': 'ethos.sender-record.v1', 'number': '000001', 'source': 'mailpit',
+                 'from': sender, 'message_id': str(message['Message-ID']), 'sender_kind': 'known_external'}))
+            (desk / 'mail.json').write_text(json.dumps({'smtp_host': '127.0.0.1', 'smtp_port': 1025,
+                                                        'mailpit_http': 'http://127.0.0.1:28025'}))
+            state_file = desk / 'current-objectives.json'
+            state = {'schema': 'ethos.current-objectives.v1', 'run': {'enabled': True, 'owner_hold': False},
+                     'current_task': {'state': 'open', 'order': 'work-orders/000001/order.md'}}
+            state_file.write_text(json.dumps(state))
+            result = expected['jobs']['job-01']
+            expect = {'date': result['start_utc'][:10], 'start': result['start_utc'][11:16],
+                      'end': result['end_utc'][11:16], 'zone': 'UTC'}
             self.assertEqual(invite.inspect(desk, order='000001')['status'], 'bookable')
-            event = invite.book(desk, order='000001')['event']
+            with self.assertRaises(invite.DeskError):
+                invite.book(desk, order='000001', expect=expect, demo=True)
+            marked = base / 'desk-work' / 'demo-desk.json'
+            marked.parent.mkdir()
+            marked.write_text(json.dumps({'demo': True, 'desk': str(desk.resolve())}))
+            state['run']['owner_hold'] = True
+            state_file.write_text(json.dumps(state))
+            with self.assertRaisesRegex(invite.DeskError, 'STOP'):
+                invite.book(desk, order='000001', expect=expect, demo=True)
+            self.assertFalse((desk / invite.CALENDAR).exists())
+            state['run']['owner_hold'] = False
+            state_file.write_text(json.dumps(state))
+            event = invite.book(desk, order='000001', expect=expect, demo=True)['event']
             for field in ('title', 'start_utc', 'end_utc', 'timezone'):
                 self.assertEqual(event[field], expected['jobs']['job-01'][field])
-            self.assertEqual(invite.book(desk, order='000001')['status'], 'already-booked')
+            self.assertEqual(invite.book(desk, order='000001', expect=expect, demo=True)['status'], 'already-booked')
             self.assertEqual(len(json.loads((desk / invite.CALENDAR).read_text())['events']), 1)
 
 

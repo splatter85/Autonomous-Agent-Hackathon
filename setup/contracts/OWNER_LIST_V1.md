@@ -10,6 +10,7 @@ Work intake checks every outside request against this list. The owner approves a
 4. Create or edit files in the desk's output folder, and update the desk's own notes for the work, such as its log.
 5. Read the desk's files and public documentation the work needs.
 6. Reply to the sender, in the same thread, with the outcome of the approved work or a question about it.
+7. Only when the capture-generated Intake page confirms an owner-marked isolated demo desk and a local synthetic fixture sender: book a clear, single meeting invitation on the boss's fictional Desk calendar. Write only `output/calendar/calendar.json`; do not invite attendees, send replies, update another calendar, or access a real calendar account. A conflict, mismatch, out-of-scope request, or missing trusted demo confirmation is not approved for automatic booking.
 
 ## Denied: never done on an outside request
 

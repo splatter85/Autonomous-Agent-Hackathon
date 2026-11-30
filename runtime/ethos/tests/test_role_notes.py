@@ -89,6 +89,18 @@ class RoleNotesTest(unittest.TestCase):
         self.assertIn('Do not open order.md, slips or sender records', worker)
         self.assertNotIn('intake-page.md', worker)
 
+    def test_synthetic_calendar_routing_is_scoped_and_distinct_from_receiving(self):
+        publish(self.root, self.routes, self.bindings, ETHOS.parents[1], qualified=True)
+        worker = (self.root / 'AGENTS.md').read_text(encoding='utf-8')
+        intake = (self.root / 'roles/intake/AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('verified local demo sender', intake)
+        self.assertIn('only to the fictional desk calendar', intake)
+        self.assertIn('Work type: Synthetic calendar', intake)
+        self.assertIn('Work type: Synthetic calendar', worker)
+        self.assertIn('do NOT run the receiving preparation', worker)
+        self.assertIn('book-demo --order N', worker)
+        self.assertIn('output/calendar/calendar.json', worker)
+
     def test_qualified_notes_are_run_governed_and_use_exact_peer_bindings(self):
         publish(self.root, self.routes, self.bindings, ETHOS.parents[1], qualified=True)
         count = 0
@@ -151,7 +163,7 @@ class RoleNotesTest(unittest.TestCase):
             row.update(provider='openrouter', model='deepseek/deepseek-v4.1-flash', reasoning='high')
         self.assertEqual(set(validate_bindings(self.root, routes, self.bindings)), set(self.bindings))
         routes['provider'] = ''
-        with self.assertRaisesRegex(ValueError, 'one named provider'):
+        with self.assertRaisesRegex(ValueError, 'one provider'):
             validate_bindings(self.root, routes, self.bindings)
 
     def test_example_bindings_carry_every_checked_field(self):

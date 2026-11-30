@@ -93,7 +93,7 @@ SPECS = {
     },
     # The calendar skill. It writes output/calendar/ itself; no role writes there directly.
     'invite': {
-        'inspect': (INVITE_READ, 0), 'book': (INVITE_READ, 0),
+        'inspect': (INVITE_READ, 0), 'book': (INVITE_READ, 0), 'book-demo': (INVITE_READ, 0),
         'ask': ({**INVITE_READ, '--to': 1, '--from-address': 1, '--smtp-host': 1, '--smtp-port': 1,
                  '--dry-run': 0}, 0),
         'check-reply': ({'--order': 1, '--mailpit': 1}, 0),
