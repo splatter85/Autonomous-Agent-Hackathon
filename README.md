@@ -22,7 +22,7 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 
 **One command (primary path):**
 
-1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.
+1. Clone this repository (`git clone --depth 1` followed by the repository URL you were given) and `cd` into it. If the clone fails on long paths, run `git config --global core.longpaths true` first, or clone into a short folder such as `C:\aw`.
 2. `hermes model`: choose **OpenRouter** and enter your OpenRouter key (or another provider; then add `--provider NAME --model MODEL` below).
 3. `Setup.cmd --start` (options: `--desk PATH`, default `..\agentware-desk`; `--smtp-port N` to pin Mailpit's SMTP port when Setup starts Mailpit; `--permissions full|standard`; `--timeout SECONDS`, default 900). One Mailpit sandbox (Compose project `agentware-v15-ethos`) and its desk mailbox serve one desk: Setup reuses a running one as it is and refuses `--smtp-port` that differs from it rather than recreate it; run a second desk on another machine, or stop the first desk and its Mailpit first. `Setup.cmd --start --dry-run` shows the plan and changes nothing. After Setup's own checks and Mailpit it:
    - enrolls the four roles (`setup\enroll.py --qualified-notes`), creates the per-desk owner key in `%USERPROFILE%\.ethos-owner` (outside the repository and the desk; it is never printed), and holds the fresh desk so Run stays **off**;
@@ -39,7 +39,7 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 
 **The same by hand** (what `--start` does, step by step):
 
-1. Clone this repository (`git clone --depth 1 <repository URL>`) and `cd` into it.
+1. Clone this repository (`git clone --depth 1` followed by the repository URL you were given) and `cd` into it (long paths: as above).
 2. `Setup.cmd`. Run `Setup.cmd --dry-run` first to see what it would do. It checks Python, installs [requirements.txt](requirements.txt) into that Python, and checks Hermes and Docker. It then prepares a desk at `..\agentware-desk` (`--desk PATH` to choose another), starts Mailpit on loopback only, and writes `<desk>\mail.json`. On failure it names the step and the next action.
 3. `hermes model`: choose **OpenRouter** and enter your OpenRouter key; enroll uses OpenRouter by default. If you choose another provider here, pass that same provider and one of its models to enroll in step 4 (`--provider NAME --model MODEL`). Enroll warns when the provider `hermes model` names differs from the one it will use.
 4. `python -B setup\enroll.py --desk ..\agentware-desk --qualified-notes`. Run it with `--dry-run` first to see every command; the dry run also makes enroll's read-only checks. Enroll creates the Intake profile `agentware-v15-work-intake` and the four role sessions, writes `<desk>\role-routes.json` and `<desk>\role-bindings.json` from what Hermes reports back, installs and enables the Intake guard plugin (`ethos-intake-scope`), and only then publishes the role notes. It makes no model call and leaves the desk off.
@@ -69,7 +69,7 @@ Use a Command Prompt (`cmd`) in the repository root. In PowerShell, type `.\Setu
 
 After a reboot, run `hermes gateway ensure` and `hermes -p agentware-v15-work-intake gateway ensure` (or open Hermes Desktop) before starting the monitor. If Docker gives Mailpit new ports, `Setup.cmd` warns, and you must correct `<desk>\mail.json` yourself.
 
-`Setup.cmd --verify` changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites.
+`Setup.cmd --verify` changes nothing. It checks Python, the packages, the repository files and the Hermes version, reports what the desk holds, and runs both unit suites. `ResourceWarning` and `ProactorEventLoop` lines on stderr during the suites are expected noise when the run ends OK.
 
 **More:**
 - [AGENT.md](AGENT.md): roles, tools and permission scope.

@@ -177,6 +177,25 @@ def check_docker():
     return 'running'
 
 
+def preflight(no_mailpit: bool) -> list[str]:
+    """Cheap up-front probe of the four prerequisites (Python, packages, Hermes, Docker): one line per missing item
+    with its next step. Only informational; each step below still fails on its own with its exact message."""
+    todo = []
+    if sys.version_info < MIN_PYTHON:
+        todo.append('Python 3.12+: install 64-bit Python from python.org')
+    try:
+        missing = missing_packages(requirements())
+    except (OSError, SetupError):
+        missing = []
+    if missing:
+        todo.append(f'packages {", ".join(missing)}: Setup.cmd installs them (needs internet access to PyPI)')
+    if not shutil.which('hermes'):
+        todo.append(f'Hermes: install Hermes Agent (tested: v{TESTED_HERMES})')
+    if not no_mailpit and not shutil.which('docker'):
+        todo.append('Docker: install Docker Desktop, or rerun with --no-mailpit')
+    return todo
+
+
 def operator_files():
     """Operator guide and skill files that are published into the desk (relative to runtime/operator)."""
     found = [Path(name) for name in OPERATOR_FILES if (OPERATOR_SRC / name).is_file()]
@@ -537,6 +556,11 @@ def main(argv=None):
             stream.reconfigure(errors='replace')
     step = 'Python'
     try:
+        todo = preflight(args.no_mailpit)
+        if len(todo) > 1:  # one gap is reported by its own step; several are listed together first
+            print(f'Preflight: {len(todo)} prerequisites are missing. Fix them together:')
+            for line in todo:
+                print(f'      - {line}')
         desk = Path(args.desk)
         if not desk.is_absolute():
             desk = Path(args.cwd or os.getcwd()) / desk

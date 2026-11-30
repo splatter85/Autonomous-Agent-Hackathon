@@ -90,7 +90,7 @@ Before anything is written or served, every string is checked. Each must be an i
 
 ## Publication schema (for Codex or another desk)
 
-Any producer can feed the viewer by serving this JSON as `application/json` (at most 2 MB) on the same numeric loopback origin as the page. It must use the pinned endpoint given in `prototype/observation-source.json`. The full contract is in [RUNTIME_INTERFACE.md](../visualizer/prototype/RUNTIME_INTERFACE.md).
+Any producer can feed the viewer by serving this JSON as `application/json` (at most 2 MB) on the same numeric loopback origin as the page. It must use the pinned endpoint given in `prototype/observation-source.json`. The full contract is in [RUNTIME_INTERFACE.md](../visualizer/prototype/RUNTIME_INTERFACE.md). The `run` value shown below, `desk-view`, is the label used with `--out`. Under `--serve` the run label is `view-<epoch>` (for example `view-1795000000`), a new one each start, so the setup file's `run` must name the one actually served.
 
 Setup file (`prototype/observation-source.json`, exact keys):
 

@@ -245,11 +245,27 @@ class Enrollment:
         if not worker_python:
             self.note('WARNING: no `python` on PATH; the Worker runs the desk scripts as `python ...`.')
             return
-        got = self.probe([worker_python, '-c', 'import importlib.util; '
-                          'print(importlib.util.find_spec("websockets") is not None)'], timeout=60)
-        if got.returncode or got.stdout.split()[-1:] != ['True']:
-            self.note(f'WARNING: `python` on PATH ({worker_python}) lacks websockets; the Worker runs '
-                      '`python peer_send.py` and needs it. Install requirements.txt into that Python too.')
+        names = []  # the packages requirements.txt pins (websockets and tzdata)
+        try:
+            for line in (Path(__file__).resolve().parent.parent / 'requirements.txt').read_text(encoding='utf-8').splitlines():
+                name = line.split('#', 1)[0].partition('==')[0].strip()
+                if name:
+                    names.append(name)
+        except OSError:
+            pass
+        names = names or ['websockets', 'tzdata']
+        got = self.probe([worker_python, '-c', 'import importlib.util, sys; '
+                          'print(",".join(n for n in sys.argv[1:] if importlib.util.find_spec(n) is None) or "OK")',
+                          *names], timeout=60)
+        words = got.stdout.split()
+        if got.returncode or not words:
+            missing = names
+        else:
+            missing = [] if words[-1] == 'OK' else words[-1].split(',')
+        if missing:
+            self.note(f'WARNING: `python` on PATH ({worker_python}) lacks {", ".join(missing)}; the Worker runs '
+                      '`python peer_send.py` (needs websockets) and the calendar skill (needs tzdata). '
+                      'Install requirements.txt into that Python too.')
 
     def desk_files(self):
         self.step('Desk folders, owner sender policy and the Current Objectives record')
