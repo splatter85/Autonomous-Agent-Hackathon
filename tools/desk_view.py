@@ -42,6 +42,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime' / 'ethos'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shown_path import shown_path  # noqa: E402
 from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
 from objectives import timer_state as run_timer_state  # noqa: E402  (stdlib-only; read only)
 
@@ -700,7 +702,7 @@ def main(argv=None) -> int:
         outs = [Path(p).resolve() for p in (args.out, args.summary_out) if p]
         for out in outs:
             if inside(out, desk):
-                raise ValueError(f'refusing to write inside the desk: {out}')
+                raise ValueError(f'refusing to write inside the desk: {shown_path(out, desk)}')
         if args.serve:
             check_bind(args.host)
     except ValueError as error:
@@ -743,10 +745,10 @@ def main(argv=None) -> int:
               'observation-source.json scope (or use --serve, which does this itself).', file=sys.stderr)
     if args.out:
         write_atomic(Path(args.out).resolve(), publication)
-        print(f'wrote {Path(args.out).resolve()} (seq {publisher.seq}, run {publisher.run})')
+        print(f'wrote {shown_path(Path(args.out).resolve(), desk)} (seq {publisher.seq}, run {publisher.run})')
     if args.summary_out:
         write_atomic(Path(args.summary_out).resolve(), summary)
-        print(f'wrote {Path(args.summary_out).resolve()}')
+        print(f'wrote {shown_path(Path(args.summary_out).resolve(), desk)}')
     if not args.out and not args.summary_out:
         print(json.dumps(publication, indent=1))
     return 0

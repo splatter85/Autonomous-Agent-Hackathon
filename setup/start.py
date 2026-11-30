@@ -45,6 +45,8 @@ import uuid
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / 'tools'))
+from shown_path import shown_path  # noqa: E402
 ETHOS = REPO / 'runtime' / 'ethos'
 sys.path.insert(0, str(ETHOS))
 import inbox  # noqa: E402
@@ -318,10 +320,10 @@ class Start:
         try:
             if key.is_file():
                 owner_controls.load_key(key, self.desk, self.home)  # checks location and length; never shown
-                self.note(f'kept the existing key at {key.as_posix()} (contents not shown)')
+                self.note(f'kept the existing key at {shown_path(key, self.desk)} (contents not shown)')
             else:
                 owner_controls.init_owner_key(self.desk, self.home, key)
-                self.note(f'created a new per-desk key at {key.as_posix()} (contents not shown)')
+                self.note(f'created a new per-desk key at {shown_path(key, self.desk)} (contents not shown)')
         except (OSError, ValueError) as exc:
             self.fail(f'owner key: {exc}', 'set ETHOS_OWNER_HOME to a private folder outside the desk, the Hermes '
                       f'home, OneDrive and any Git checkout (or fix the key file), then run again: {self.rerun}')
@@ -453,7 +455,7 @@ class Start:
                 break
             if time.monotonic() > deadline:
                 self.fail(f'after 120 s: watcher live {inbox.watcher_state(self.desk)["live"]}, monitor lock live '
-                          f'{watching}, monitor cycle seen {cycled} (logs in {(self.desk / REPORT_DIR).as_posix()})',
+                          f'{watching}, monitor cycle seen {cycled} (logs in {shown_path(self.desk / REPORT_DIR, self.desk)})',
                           f'read those logs and monitor.py --status, then run again: {self.rerun}')
             self.sleep(1)
         owner = child.get('owner_controls') or {}

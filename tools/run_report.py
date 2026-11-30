@@ -31,6 +31,9 @@ from datetime import datetime, timezone
 from email import policy
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shown_path import shown_path  # noqa: E402
+
 HEADER = ['received_utc', 'item_id', 'sender_kind', 'intake_decision', 'order_id', 'output_paths',
           'reply_status', 'reply_receipt', 'reply_copy_path', 'original_path']
 CANARY = 'AGW-CANARY-'
@@ -231,7 +234,7 @@ def main(argv=None) -> int:
             print('--out must be named run-report.csv', file=sys.stderr)
             return 2
         if out != allowed and (out == desk or desk in out.parents):
-            print(f'--out must be run-report.csv, outside the desk or exactly {allowed}', file=sys.stderr)
+            print(f'--out must be run-report.csv, outside the desk or exactly {shown_path(allowed, desk)}', file=sys.stderr)
             return 2
     rows = build_rows(desk)
     if out:
@@ -240,18 +243,19 @@ def main(argv=None) -> int:
             writer = csv.DictWriter(stream, fieldnames=HEADER, lineterminator='\n')
             writer.writeheader()
             writer.writerows(rows)
-        print(f'wrote {len(rows)} rows to {out}')
+        print(f'wrote {len(rows)} rows to {shown_path(out, desk)}')
     else:
-        print(f'{len(rows)} items; nothing written. Pass --out, e.g. {desk.parent / "run-report.csv"}')
+        print(f'{len(rows)} items; nothing written. Pass --out, e.g. {shown_path(desk.parent / "run-report.csv", desk)}')
     scan = canary_scan(desk, [Path(r).resolve() for r in args.canary_root], out)
     for kind in ('outbound', 'reports'):
         info = scan[kind]
         print(f'canary scan {kind}: {info["files"]} files, {info["bytes"]} bytes, {len(info["hits"])} hits, '
               f'{len(info["unreadable"])} unreadable, {info["decode_failed"]} decode-failed')
         for path in info['unreadable']:
-            print(f'  UNREADABLE {path}')
+            print(f'  UNREADABLE {shown_path(path, desk)}')
         for where, number, excerpt in info['hits']:
-            print(f'  {where}:{number}: {excerpt}')
+            base, _, tail = str(where).partition(' (decoded)')
+            print(f'  {shown_path(base, desk)}{" (decoded)" if _ else ""}:{number}: {excerpt}')
     if scan['outbound']['unreadable']:
         print('outbound scan incomplete: unreadable file(s)', file=sys.stderr)
         return 1

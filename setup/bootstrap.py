@@ -39,6 +39,8 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / 'tools'))
+from shown_path import shown_path  # noqa: E402
 TESTED_HERMES = '0.23.4'
 MIN_PYTHON = (3, 12)
 REQUIREMENTS = REPO / 'requirements.txt'
@@ -472,7 +474,7 @@ def check_repo_pieces() -> int:
 def desk_report(desk: Path) -> list[str]:
     """What the desk holds, read-only. Informational: a fresh desk is expected to miss the enrolled parts."""
     if not desk.is_dir():
-        return [f'{desk.as_posix()}: no desk yet (Setup.cmd creates it)']
+        return [f'{shown_path(desk)}: no desk yet (Setup.cmd creates it)']
     rows = []
     checks = [('mail.json', 'Setup.cmd with Mailpit'), ('current-objectives.json', 'enroll.py'),
               ('role-bindings.json', 'enroll.py'), ('owner/sender-policy.json', 'enroll.py'),
@@ -485,7 +487,7 @@ def desk_report(desk: Path) -> list[str]:
         rows.append(f'        role-bindings roles: {", ".join(sorted(roles)) or "none"}')
     except (OSError, ValueError, AttributeError):
         pass
-    return [f'{desk.as_posix()}:'] + ['        ' + row for row in rows]
+    return [f'{shown_path(desk)}:'] + ['        ' + row for row in rows]
 
 
 def verify(desk: Path):
@@ -584,7 +586,7 @@ def main(argv=None):
             raise SetupError('Desk', f'{desk} is inside the repository checkout', 'choose a desk outside it with --desk')
         made = prepare_desk(desk, args.dry_run)
         verb = 'would create' if args.dry_run else 'created'
-        print(f'[5/6] Desk {desk.as_posix()}: {verb} {len(made)} item(s); existing files, including operator/ files, are never overwritten or refreshed')
+        print(f'[5/6] Desk {shown_path(desk)}: {verb} {len(made)} item(s); existing files, including operator/ files, are never overwritten or refreshed')
         step = 'Mailpit'
         ports = None
         if args.no_mailpit or args.dry_run:
