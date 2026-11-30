@@ -11,6 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '0'  # these suites archive right after writing; settle tests set their own
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import monitor  # noqa: E402
@@ -689,6 +690,60 @@ class MonitorTest(unittest.TestCase):
 
     # --- ECH-6 H-04: the offer recomputes the archived package -------------------------------------
 
+    # --- spool visibility: a dead watcher and a long-held archive are attention, never acted on -----
+
+    def write_held(self, updated, held):
+        (self.root / '.inbox-held.json').write_text(json.dumps(
+            {'schema': 'ethos.inbox-held.v1', 'updated': updated, 'held': held}), encoding='utf-8')
+
+    def test_spool_attention_reports_a_watcher_that_is_not_running(self):
+        issues = [item['issue'] for item in monitor.spool_attention(self.root)]
+        self.assertEqual(len(issues), 1)
+        self.assertIn('inbox watcher is not running', issues[0])
+
+    def test_spool_attention_shows_an_item_held_over_five_minutes_with_its_reason(self):
+        now = time.time()
+        self.write_held(now - 1, [{'number': '000030', 'reason': 'held: package differs', 'since': now - 600},
+                                  {'number': '000031', 'reason': 'settling', 'since': now - 30}])
+        found = monitor.spool_attention(self.root, now)  # a fresh list: the watcher is passing
+        self.assertEqual([(item['item'], item['reason'], item['held_minutes']) for item in found],
+                         [('000030', 'held: package differs', 10)])
+        self.assertIn('PUB-01', found[0]['issue'])
+
+    def test_spool_attention_never_raises_and_retries_a_locked_held_list_once(self):
+        with patch.dict(sys.modules, {'inbox': None}):  # `import inbox` fails
+            (found,) = monitor.spool_attention(self.root)
+        self.assertIn('inbox spool state unreadable (ModuleNotFoundError', found['issue'])
+        self.assertIn('unless the owner stopped the desk', monitor.spool_attention(self.root)[0]['issue'])
+        now = time.time()
+        self.write_held(now - 1, [])
+        real, calls = Path.read_bytes, []
+
+        def flaky(path):
+            if path.name == '.inbox-held.json':
+                calls.append(1)
+                if len(calls) == 1:
+                    raise PermissionError('being replaced')
+            return real(path)
+        with patch.object(Path, 'read_bytes', flaky), patch.object(monitor.time, 'sleep'):
+            self.assertEqual(monitor.spool_attention(self.root, now), [])  # the retry read a fresh list
+        self.assertEqual(len(calls), 2)
+        with patch.object(Path, 'read_bytes', side_effect=PermissionError('held')), \
+                patch.object(monitor.time, 'sleep'):
+            issues = [item['issue'] for item in monitor.spool_attention(self.root, now)]
+        self.assertIn('inbox held list unreadable (PermissionError)', issues)
+
+    def test_spool_attention_reports_a_live_watcher_that_stopped_scanning(self):
+        import inbox
+        from local_files import process_lock
+        now = time.time()
+        self.write_held(now - 900, [])
+        with process_lock(self.root / inbox.WATCH_GUARD):
+            found = monitor.spool_attention(self.root, now)
+        self.assertEqual([item['issue'] for item in found],
+                         ['inbox watcher is running but has not finished a scan recently'])
+        self.assertEqual(found[0]['minutes_since_scan'], 15)
+
     def archive_through_the_spool(self, number, attachments=None):
         import inbox
         item = self.root / 'inbox' / number
@@ -738,7 +793,16 @@ class MonitorTest(unittest.TestCase):
                 if owner_stop:
                     self.desk(run=False, hold=True)
 
+        real_write = monitor.write_json
+        self.child_records = []
+
+        def write_json(path, data, **kw):
+            if path.name == monitor.CHILD and data.get('state') == 'running':
+                self.child_records.append(data['records'])
+            return real_write(path, data, **kw)
+
         with (patch.object(monitor, 'time', SimpleNamespace(monotonic=lambda: elapsed, time=time.time)),
+              patch.object(monitor, 'write_json', write_json),
               patch.object(monitor.asyncio, 'sleep', advance),
               patch.object(monitor.owner_controls, 'chat_events', return_value=[]),
               patch.object(monitor.Gateway, 'open', return_value=gateway)):
@@ -786,6 +850,9 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(scans, [0.0, 12.0])
         self.assertEqual([params['session_id'] for _, params in submits], [WORKER])
         self.assertIn('worker:order:000001', self.receipts())
+        # No inbox watcher runs in this fixture: the Intake record carries that as attention.
+        self.assertTrue(any('inbox watcher is not running' in item['issue']
+                            for item in self.child_records[-1]['intake']['attention']))
 
     def test_archive_during_role_observation_is_not_missed(self):
         scans, submits = self.watch_until_archive_rescan(during_scan=True)
@@ -871,6 +938,8 @@ class MonitorTest(unittest.TestCase):
             ('000003', 'unbound (no manifest, legacy): held until bound with inbox.py bind (operator step)', True),
             ('000004', 'held: archived item source.json is missing, linked or redirected', True),
         ])
+        self.assertEqual([f.get('operator_step') for f in flags],  # the operator command for a changed package
+                         ['after reading the changed paths: python -B inbox.py --root DESK rebind 000002', None, None])
         # What --status shows: the watch loop stores each role's record in monitor.json; status prints it.
         _, record = self.once('worker')
         self.assertEqual(record['identity'], 'worker:order:000001')

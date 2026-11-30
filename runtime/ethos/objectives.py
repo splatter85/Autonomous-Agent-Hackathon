@@ -531,6 +531,11 @@ def set_task(root: Path, task_id: str, order: str | None, state: str | None,
         if close and not task['order'] and not no_order:
             raise ValueError('this task has no work order recorded; close it with --order '
                              'work-orders/NNNNNN/order.md, or --no-order if it did not come from one')
+        if close:
+            missing = [item for item in task['evidence'] if not root.joinpath(*item.split('/')).exists()]
+            if missing:
+                raise ValueError('evidence named for this task does not exist in the desk: ' + ', '.join(missing)
+                                 + '; write it first or name the files that hold the work; the task was not closed')
         if no_order:
             task['no_order'] = True
         if 'checkpoint' in previous and task['order'] == previous.get('order'):

@@ -203,6 +203,25 @@ class Start:
         except ValueError:
             return None
 
+    def context_limits(self):
+        """A desk enrolled before enroll.py set them gets the same Hermes context limits (enroll.CONTEXT_LIMITS).
+        Read back first and set only what differs; a gateway that is already running may load them only on its
+        next start."""
+        changed = []
+        for profile in ('default', INTAKE_PROFILE):
+            for key, value in enroll.CONTEXT_LIMITS:
+                if self.hermes_json(profile, key) != int(value):
+                    if not self.config_set(profile, key, value):
+                        self.fail(f'`hermes config set {key}` failed for the {profile} profile',
+                                  f'check `hermes -p {profile} config path`, then run again: {self.rerun}')
+                    changed.append(f'{profile} {key}')
+        self.note('context limits ' + (f'set: {", ".join(changed)}' if changed else 'already in place'))
+
+    def config_set(self, profile, key, value) -> bool:
+        done = subprocess.run(self.hermes_cmd(profile, 'config', 'set', key, value), capture_output=True,
+                              encoding='utf-8', errors='replace', timeout=120)
+        return done.returncode == 0
+
     def run_enroll(self, extra: list[str]) -> int:
         """enroll.py, hidden, its output shown line by line and kept in DESK/.start/enroll.log."""
         argv = [console_python(), '-B', str(REPO / 'setup' / 'enroll.py'), '--desk', str(self.desk),
@@ -323,6 +342,7 @@ class Start:
         complete = all(p.is_file() for p in notes) and receipt.is_file()
         if complete and not held:
             self.note('existing enrollment reused (role-bindings.json, qualified notes and task boundary present)')
+            self.context_limits()
             progress = self.progress()
             if progress.get('enroll_started') and not progress.get('enrolled'):
                 # This setup began the enrollment and enroll.py failed after publishing the notes (its last

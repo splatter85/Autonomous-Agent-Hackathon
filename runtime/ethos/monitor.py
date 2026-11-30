@@ -759,6 +759,66 @@ def ingest_backlog(root: Path, stale_seconds: float = 60.0) -> int:
     return total
 
 
+SPOOL_HELD_ATTENTION_SECONDS = 300
+SPOOL_FRESH_SECONDS = 60  # the watcher rewrites its held list every 2 s pass
+
+
+def spool_attention(root: Path, now: float | None = None) -> list[dict]:
+    """Inbox spool problems nobody would otherwise see; reported, never acted on.
+
+    A watcher that is not running captures and archives nothing, and its stdout is read by no one.
+    An item the archive has held for SPOOL_HELD_ATTENTION_SECONDS stalls every later item behind it
+    (PUB-01); the barrier is not skipped, the item and its reason are shown instead. Any failure here,
+    the inbox import included, becomes an attention line: it never ends the monitor's watch.
+    """
+    try:
+        return _spool_attention(root, time.time() if now is None else now)
+    except Exception as exc:
+        return [{'issue': f'inbox spool state unreadable ({type(exc).__name__}: {exc})'}]
+
+
+def _spool_attention(root: Path, now: float) -> list[dict]:
+    import inbox
+    found = []
+    record, updated = None, None
+    for attempt in (1, 2):  # the watcher replaces the list every pass; a replace in progress is retried once
+        try:
+            record = json.loads((root / inbox.HELD_RECORD).read_bytes())
+            updated = record.get('updated')
+        except FileNotFoundError:
+            pass
+        except PermissionError as exc:
+            if attempt == 1:
+                time.sleep(0.05)
+                continue
+            found.append({'issue': f'inbox held list unreadable ({type(exc).__name__})'})
+        except (OSError, ValueError, AttributeError) as exc:
+            found.append({'issue': f'inbox held list unreadable ({type(exc).__name__})'})
+        break
+    fresh = type(updated) in (int, float) and now - updated < SPOOL_FRESH_SECONDS
+    if not fresh:  # the watcher writes the list every pass; only a stale list costs a lock probe
+        try:
+            live = inbox.watcher_state(root)['live']
+        except Exception as exc:  # unknown is reported as such; it must not fail the monitor cycle
+            found.append({'issue': f'inbox watcher state unreadable ({type(exc).__name__})'})
+        else:
+            if not live:
+                found.append({'issue': 'inbox watcher is not running: new mail and desk drops are not captured, '
+                                       'and completed orders are not archived; restart it with setup/start.py '
+                                       'unless the owner stopped the desk'})
+            elif type(updated) in (int, float) and now - updated >= SPOOL_HELD_ATTENTION_SECONDS:
+                found.append({'issue': 'inbox watcher is running but has not finished a scan recently',
+                              'minutes_since_scan': int((now - updated) // 60)})
+    rows = record.get('held') if isinstance(record, dict) else None
+    for row in rows if isinstance(rows, list) else []:
+        since = row.get('since') if isinstance(row, dict) else None
+        if type(since) in (int, float) and now - since >= SPOOL_HELD_ATTENTION_SECONDS:
+            found.append({'issue': 'inbox item not archived; later items wait behind it (PUB-01)',
+                          'item': row.get('number'), 'reason': row.get('reason'),
+                          'held_minutes': int((now - since) // 60)})
+    return found
+
+
 def inbox_waiting(root: Path) -> list[str]:
     """Numbers of captured inbox items whose work order is not complete yet (publication.inbox_waiting).
 
@@ -812,7 +872,10 @@ def worker_order_scan(root: Path, desk: dict, parked=frozenset()) -> tuple[str |
             hold, _ = publication.admission_hold(root, number)
             if hold:
                 flags.append({'number': number, 'reason': hold,
-                              **({'hold': True} if hold.startswith(HOLD_PREFIXES) else {})})
+                              **({'hold': True} if hold.startswith(HOLD_PREFIXES) else {}),
+                              **({'operator_step': f'after reading the changed paths: python -B inbox.py --root '
+                                                   f'DESK rebind {number}'}
+                                 if hold.startswith(publication.HOLD_CHANGED) else {})})
             elif order_predates_capture(order, manifest):
                 flags.append({'number': number, 'reason': 'order was written before its item was captured'})
             elif number in parked:
@@ -1252,6 +1315,9 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                     if dead:
                         with suppress(Exception):
                             await dead.close()
+            spool = spool_attention(root) if 'intake' in records else []
+            if spool:  # with the Intake record, where --status and the desk view count attention
+                records['intake']['attention'] = [*(records['intake'].get('attention') or []), *spool]
             write_json(directory / CHILD, {'state': 'running', 'guarded': True, 'pid': os.getpid(),
                                            'watched': list(WATCHED), 'at': time.time(), 'records': records,
                                            'owner_controls': owner}, replace=True)

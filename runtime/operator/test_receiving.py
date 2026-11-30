@@ -119,7 +119,16 @@ class DeskCase(unittest.TestCase):
         (folder / 'order.md').write_text(text + ('\nEND OF ORDER\n' if complete else ''), encoding='utf-8')
         if email:  # stands in for the model-free capture route's record
             self.sender_record(number, message_id=message_id)
+            self.admit(number)
         return f'work-orders/{number}/packing-slip.csv'
+
+    def admit(self, number: str | None) -> None:
+        """Stands in for objectives.py task --order: the desk's current task is this work order (None: no task)."""
+        task = None if number is None else {'id': f'task-{number}', 'order': f'work-orders/{number}/order.md',
+                                            'state': 'open', 'evidence': [], 'dependencies': []}
+        (self.root / reply.OBJECTIVES).write_text(json.dumps({
+            'schema': 'ethos.current-objectives.v1', 'revision': 1, 'current_task': task, 'closed_tasks': []}),
+            encoding='utf-8')
 
     def sender_record(self, order_number: str, *, sender: str = SENDER, message_id: str = ORIGINAL_ID, **extra):
         folder = self.root / 'sender-records'
@@ -297,6 +306,52 @@ class ReconcileTest(DeskCase):
         self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
         self.assertEqual(ledger.find(ledger.load(self.root), '000001')[1]['report'], 'output/differences-PO-OP2-731.md')
 
+    def run_out(self, *extra):
+        out = io.StringIO()
+        err = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = reconcile.main(['--root', str(self.root), '--po', 'PO-OP2-731',
+                                   '--purchase-order', 'records/PO-OP2-731/purchase-order.csv',
+                                   '--dock-count', 'records/PO-OP2-731/dock-count.csv', '--from-ledger',
+                                   '--out', 'output/receiving-report-PO-OP2-731.md', *extra])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_out_never_silently_replaces_a_different_report(self):
+        """A later order for the same PO must not overwrite a delivered report or its prose without --replace,
+        and --replace keeps the old file under output/superseded/ first."""
+        self.register('000001', self.order('000001'))
+        target = self.root / 'output' / 'receiving-report-PO-OP2-731.md'
+        self.assertEqual(self.run_out()[0], 0)
+        section = target.read_bytes()
+        self.assertEqual(self.run_out()[0], 0)        # a byte-identical rewrite is fine
+        self.assertEqual(target.read_bytes(), section)
+        delivered = b'# Receiving report\n\nWorker notes for order 000001.\n\n' + section
+        target.write_bytes(delivered)
+        code, out, _ = self.run_out()
+        self.assertEqual(code, 2)
+        self.assertIn('output/receiving-report-PO-OP2-731.md', json.loads(out)['error'])
+        self.assertIn('--replace', json.loads(out)['error'])
+        self.assertEqual(target.read_bytes(), delivered)
+        self.assertFalse((self.root / 'output' / 'superseded').exists())
+        code, out, err = self.run_out('--replace', '--format', 'json')
+        self.assertEqual(code, 0, out + err)
+        kept = json.loads(out)['superseded']
+        self.assertRegex(kept, r'^output/superseded/receiving-report-PO-OP2-731\.\d{8}T\d{6}Z\.md$')
+        self.assertIn(kept, err)
+        self.assertEqual((self.root / kept).read_bytes(), delivered)
+        self.assertEqual(target.read_bytes(), section)
+        # A second replacement in the same second never overwrites the first kept copy.
+        target.write_bytes(delivered + b'\nMore prose.\n')
+        same_second = reconcile.datetime.strptime(kept.split('.')[-2], '%Y%m%dT%H%M%SZ')
+        with mock.patch.object(reconcile, 'datetime') as clock:
+            clock.now.return_value = same_second
+            code, out, err = self.run_out('--replace', '--format', 'json')
+        self.assertEqual(code, 0, out + err)
+        second = json.loads(out)['superseded']
+        self.assertNotEqual(second, kept)
+        self.assertEqual((self.root / kept).read_bytes(), delivered)
+        self.assertEqual((self.root / second).read_bytes(), delivered + b'\nMore prose.\n')
+
 
 class LedgerTest(DeskCase):
     def test_exact_duplicate_produces_no_new_work_or_reply(self):
@@ -453,6 +508,45 @@ class LedgerTest(DeskCase):
                     self.register('000001', path, email=True)
         self.sender_record('000001')
         self.assertEqual(self.register('000001', path, email=True)['reply'], 'send')
+
+    def test_an_email_with_no_single_sender_or_message_id_is_worked_but_never_answered(self):
+        """The capture records null when the email had zero or two From addresses or Message-IDs. The order is
+        still registered (and reconciled); its reply is recorded as not possible, and no address is guessed."""
+        cases = {'000001': {'sender': None}, '000002': {'message_id': None},
+                 '000003': {'sender': None, 'message_id': None}}
+        def slip(number):
+            return f'purchase_order,shipment,sku,shipped_units\nPO-OP2-731,SH-{number},TAG-02,1\n'.encode()
+
+        for number, nulls in cases.items():
+            with self.subTest(nulls):
+                path = self.order(number, slip(number), email=True)
+                self.sender_record(number, **nulls)
+                with self.assertRaisesRegex(desk.DeskError, 'cannot supply one'):
+                    self.register(number, path, email=True, sender=SENDER, shipment=f'SH-{number}')
+                result = self.register(number, path, email=True, shipment=f'SH-{number}')
+                self.assertEqual((result['status'], result['work'], result['reply']), ('new', True, 'none'))
+                self.assertIn('no single', result['reply_not_possible'])
+                entry = ledger.find(ledger.load(self.root), number)[1]
+                self.assertEqual((entry['route'], entry['reply']['state'], entry['reply']['to']),
+                                 ('email', 'not-possible', None))
+                self.assertEqual(self.register(number, path, email=True, shipment=f'SH-{number}')['status'],
+                                 'already-registered')
+        # The desk-drop route is still refused for an email (the ledger records how it arrived).
+        path = self.order('000004', slip('000004'), email=True)
+        self.sender_record('000004', sender=None)
+        with self.assertRaisesRegex(desk.DeskError, 'register it with --route email'):
+            self.register('000004', path, shipment='SH-000004')
+        # The receiving work still gets done, and send refuses without touching SMTP.
+        self.assertTrue(self.reconcile()['lines'])
+        self.admit('000001')
+        with self.assertRaisesRegex(desk.DeskError, 'cannot be answered'):
+            reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS, smtp_host='127.0.0.1',
+                       smtp_port=1025, transport=lambda *a: self.fail('never answered'))
+        checked = reply.check(self.root, order='000001', mailpit='http://127.0.0.1:8025',
+                              get=lambda path: self.fail('nothing to read'))
+        self.assertEqual((checked['state'], checked['note']), ('not-possible', 'no reply was attempted'))
+        with self.assertRaisesRegex(desk.DeskError, 'not pending or accepted'):
+            reply.settle_not_sent(self.root, order='000001', owner_confirmed=True, reference='owner said so')
 
     def test_registration_checks_the_order(self):
         path = self.order('000001', complete=False)
@@ -751,6 +845,26 @@ class ReplyTest(DeskCase):
         with self.assertRaisesRegex(desk.DeskError, 'sandbox'):
             self.send(from_address='desk@ourshop.com')
         self.assertEqual((self.smtp.connections, self.smtp.messages), (0, []))
+
+    def test_no_reply_unless_the_order_is_the_current_admitted_task(self):
+        """An order cannot be answered with no admitted task behind it: the desk's current task must be it."""
+        before = ledger.load(self.root)
+        for label, setup, pattern in (
+                ('no task record', lambda: (self.root / reply.OBJECTIVES).unlink(), 'no readable task record'),
+                ('unreadable record', lambda: (self.root / reply.OBJECTIVES).write_text('{', encoding='utf-8'),
+                 'no readable task record'),
+                ('no current task', lambda: self.admit(None), r'current task order: none'),
+                ('another order', lambda: self.admit('000002'), r'work-orders/000002/order\.md')):
+            with self.subTest(label):
+                setup()
+                with self.assertRaisesRegex(desk.DeskError, pattern):
+                    self.send(transport=lambda *a: self.fail('no reply without the admitted task'))
+                with self.assertRaisesRegex(desk.DeskError, pattern):
+                    self.send(dry_run=True)
+        self.assertEqual(ledger.load(self.root), before)
+        self.assertFalse((self.root / 'output' / 'replies').exists())
+        self.admit('000001')
+        self.assertEqual(self.send()['status'], 'accepted')
 
     def record_mailbox(self, mailbox='receiving-desk@agentware.local'):
         (self.root / '.inbox-watch.json').write_text(json.dumps({'mailbox': mailbox}), encoding='utf-8')
@@ -1547,6 +1661,30 @@ class ReplyTest(DeskCase):
                   + reply_id.encode() + b'>\r\n\r\nThanks.\r\n')
         clean = self.check(self.mailbox([('m1', reply_id, wire), ('m2', 'supplier-answer-1@example.test.invalid', answer)]))
         self.assertEqual((clean['state'], clean['found'], clean['held']), ('sent', 1, False))
+
+    def test_a_malformed_unrelated_message_never_holds_the_delivery_check(self):
+        """A message whose raw bytes never contain the reply's Message-ID cannot be the reply or a copy of it,
+        so its header defects do not matter: it is unrelated, and the check still proves the one copy."""
+        self.send()
+        wire, reply_id = self.wire_copy(), self.stored_reply()['reply_message_id'].strip('<>')
+        other = self.other_message()
+        cases = {
+            'unencoded UTF-8 display name': other.replace(b'From: someone@', 'From: Søren Ærø <someone@'.encode()
+                                                          ).replace(b'.invalid\r\nTo:', b'.invalid>\r\nTo:', 1),
+            'empty From': other.replace(b'From: someone@example.test.invalid', b'From: <>', 1),
+            'two Message-IDs': other.replace(b'Subject: hello', b'Message-ID: <inbound-8@example.test.invalid>\r\n'
+                                                                b'Subject: hello', 1),
+        }
+        for label, neighbour in cases.items():
+            with self.subTest(label):
+                self.assertNotIn(reply_id.encode(), neighbour)
+                self.assertEqual(reply.raw_identity(neighbour, '<' + reply_id + '>'), 'other')
+                result = self.check(self.mailbox([('m2', 'inbound-7@example.test.invalid', neighbour),
+                                                  ('m1', reply_id, wire)]))
+                self.assertEqual((result['state'], result['found'], result['held']), ('sent', 1, False))
+        # The same defects on a message that does carry the reply's ID still hold the check (it could be a copy).
+        stray = cases['two Message-IDs'].replace(b'hi\r\n', b'see <' + reply_id.encode() + b'>\r\n')
+        self.assertIsNone(reply.raw_identity(stray, '<' + reply_id + '>'))
 
 
     def test_one_proven_copy_beside_a_mismatched_copy_stays_unsettled(self):

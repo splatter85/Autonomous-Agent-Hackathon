@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import AsyncMock
 
+os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '0'  # these suites archive right after writing; settle tests set their own
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / 'plugins/ethos-intake-scope/__init__.py'
 spec = importlib.util.spec_from_file_location('intake_scope_fixture', PLUGIN)

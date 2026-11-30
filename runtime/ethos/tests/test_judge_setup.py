@@ -196,6 +196,10 @@ class EnrollDryRunTest(Scratch):
         self.assertIn(['hermes', 'profile', 'show', enroll.INTAKE_PROFILE], fake.calls)
         for needed in ('hermes profile create agentware-v15-work-intake --no-alias',
                        'config set approvals.mode smart', 'config set agent.max_turns unlimited',
+                       'hermes config set compression.proactive_prune_tokens 40000',
+                       '-p agentware-v15-work-intake config set compression.proactive_prune_tokens 40000',
+                       'config set compression.proactive_prune_min_result_chars 1500',
+                       'config set compression.threshold_tokens 120000',
                        'hermes gateway ensure --json', 'hermes -p agentware-v15-work-intake gateway ensure --json',
                        'session.create {"title": "ETHOS Worker (v15)", "source": "cli"',
                        '"provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "reasoning": "high"',

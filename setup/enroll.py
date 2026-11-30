@@ -72,6 +72,11 @@ INTAKE_GUARD = (INTAKE_PROFILE, 'ethos-intake-scope')
 ROLE_GUARD = ('default', 'ethos-role-scope')  # optional hardening: installed only with --role-guard
 HELD_MARK = 'Remain in standby until the Builder qualifies'  # runtime/ethos/role_notes.py held notes
 STEPS = 9
+# Hermes compression settings for both role profiles (see Enroll.gateways). 2026-11-30 gauntlet: one session per role
+# reached ~240k tokens re-sent per call and re-sent context was 93% of the model bill.
+CONTEXT_LIMITS = (('compression.proactive_prune_tokens', '40000'),
+                  ('compression.proactive_prune_min_result_chars', '1500'),
+                  ('compression.threshold_tokens', '120000'))
 
 
 class EnrollError(Exception):
@@ -304,7 +309,15 @@ class Enrollment:
             self.run(self.hermes_cmd(self.intake, 'config', 'set', key, value), step='Intake profile', quiet=True)
 
     def gateways(self):
-        self.step('Make sure a gateway serves each profile')
+        self.step('Context limits, then make sure a gateway serves each profile')
+        # Each role keeps one session for the whole run, and every model call re-sends all of it; old tool output
+        # (file reads, terminal results) is most of that. Hermes' deterministic prune (no model call) replaces old
+        # tool results with short summaries once a session passes the trigger, keeping the newest messages whole.
+        # threshold_tokens caps the session before Hermes' model-written compression, the last resort. The session
+        # id never changes, so bindings and guards are untouched. Set before the gateways start, so they load it.
+        for profile in ('default', self.intake):
+            for key, value in CONTEXT_LIMITS:
+                self.run(self.hermes_cmd(profile, 'config', 'set', key, value), step='Context limits', quiet=True)
         for profile in ('default', self.intake):
             self.run(self.hermes_cmd(profile, 'gateway', 'ensure', '--json'), step='Gateway', quiet=True, timeout=240)
 

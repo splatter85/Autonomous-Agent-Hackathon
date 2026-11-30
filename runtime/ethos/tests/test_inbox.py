@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'inbox.py'
+os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '0'  # these suites archive right after writing; settle tests set their own
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'senders'
 
 
@@ -461,6 +462,197 @@ class InboxTest(unittest.TestCase):
         self.assertEqual(result['archived'], [])
         self.assertIn('package', result['held'][0]['reason'])
         self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+
+    def test_an_order_beside_a_write_in_progress_waits_and_then_archives_whole(self):
+        # 2026-11-30 gauntlet: the order landed while the slip was still a Hermes temp file; sealing the temp
+        # file held 3 of 80 shipments for good. The archive waits for the rename, then seals the real slip.
+        import hashlib
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        (folder / '.hermes-tmp.iLKumU').write_bytes(b'sku,qty\nA,1\n')
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertIn('still in progress', result['held'][0]['reason'])
+        self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+        (folder / '.hermes-tmp.iLKumU').rename(folder / 'packing-slip.csv')
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']],
+                         ['work-orders/000001/order.md', 'work-orders/000001/packing-slip.csv'])
+        self.assertEqual(manifest['files'][1]['sha256'], hashlib.sha256(b'sku,qty\nA,1\n').hexdigest())
+
+    def test_a_just_written_work_order_folder_waits_to_settle_then_archives(self):
+        # 2026-11-30: order 000030 landed 0.32 s before its slip's temp file existed, so a temp-file
+        # check alone sealed order.md by itself. The archive also waits until the folder is quiet.
+        import time
+        from unittest import mock
+        inbox = load_inbox()
+        with mock.patch.dict(os.environ):
+            os.environ.pop('ETHOS_ARCHIVE_SETTLE_SECONDS', None)
+            self.assertEqual(inbox.archive_settle_seconds(), 4.0)  # the live default
+            os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '-1'
+            self.assertEqual(inbox.archive_settle_seconds(), 4.0)  # a bad value never shortens it
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '1.5'}):
+            result = self.run_inbox('scan')
+            self.assertEqual(result['archived'], [])
+            self.assertIn('archived once it settles', result['held'][0]['reason'])
+            self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+            (folder / 'packing-slip.csv').write_bytes(b'sku,qty\nA,1\n')  # the slip lands late
+            time.sleep(1.6)
+            result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']],
+                         ['work-orders/000001/order.md', 'work-orders/000001/packing-slip.csv'])
+
+    def test_a_temp_file_waits_even_in_a_settled_folder(self):
+        import time
+        from unittest import mock
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        (folder / '.hermes-tmp.AbCdEf').write_bytes(b'partial')
+        time.sleep(1.1)
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '1'}):
+            result = self.run_inbox('scan')
+            self.assertEqual(result['archived'], [])
+            self.assertIn('still in progress', result['held'][0]['reason'])
+            (folder / '.hermes-tmp.AbCdEf').rename(folder / 'packing-slip.csv')  # a rename keeps its mtime
+            result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+
+    def test_a_crash_orphaned_temp_file_is_moved_aside_and_the_item_archives_without_it(self):
+        import time
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        temp = folder / '.hermes-tmp.Orphan'
+        temp.write_bytes(b'partial')
+        old = time.time() - 59  # young: a write may still be in progress, so it waits
+        os.utime(temp, (old, old))
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertIn('still in progress', result['held'][0]['reason'])
+        self.assertNotIn('quarantined', result)
+        old = time.time() - 61  # older than a minute in a complete order: left by a crash
+        os.utime(temp, (old, old))
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        (aside,) = result['quarantined']
+        self.assertEqual(aside['number'], '000001')
+        self.assertTrue(aside['moved_to'].startswith('.inbox-quarantine/000001/.hermes-tmp.Orphan.'))
+        self.assertEqual((self.root / aside['moved_to']).read_bytes(), b'partial')  # moved, never deleted
+        self.assertFalse(temp.exists())
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']], ['work-orders/000001/order.md'])
+        self.assertEqual(self.run_inbox('scan')['saved'], [])  # the aside folder spends no number
+
+    def test_a_future_dated_file_does_not_hold_the_archive_until_the_clock_catches_up(self):
+        import time
+        from unittest import mock
+        inbox = load_inbox()
+        folder = self.root / 'work-orders' / '000009'
+        folder.mkdir(parents=True)
+        path = folder / 'order.md'
+        path.write_text('x')
+        ahead = time.time() + 3600  # copied with its time, or a skewed clock: settled-unknown
+        os.utime(path, (ahead, ahead))
+        self.assertEqual(inbox.newest_write_age(folder), float('inf'))
+        (folder / 'slip.csv').write_text('y')  # a real recent write still counts
+        self.assertLess(inbox.newest_write_age(folder), 4)
+        (folder / 'slip.csv').unlink()
+        near = time.time() + 0.5  # just ahead: counts as written now, never a negative age
+        os.utime(path, (near, near))
+        self.assertEqual(inbox.newest_write_age(folder), 0.0)
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        os.utime(order, (ahead, ahead))
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '4'}):
+            self.assertEqual(self.run_inbox('scan')['archived'], ['000001'])
+
+    def test_the_watcher_survives_an_unexpected_fault_and_records_its_held_list(self):
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest import mock
+        inbox = load_inbox()
+        calls = []
+
+        def fake_scan(root, mail):
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError('surprise')  # not in SCAN_ERRORS: it used to end the watcher
+            if len(calls) == 3:
+                (root / inbox.STOP_MARKER).write_text('stop\n')
+            return {'saved': [], 'archived': [], 'failed': [], 'waiting': ['000001'],
+                    'held': [{'number': '000001', 'reason': 'settling'}]}
+        err = io.StringIO()
+        with mock.patch.object(inbox, 'scan', fake_scan), mock.patch.object(inbox.time, 'sleep'), \
+                redirect_stderr(err), redirect_stdout(io.StringIO()):
+            inbox.run_loop(self.root, None, 'watch')
+        self.assertEqual(len(calls), 3)
+        self.assertIn('RuntimeError: surprise', err.getvalue())
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual([(row['number'], row['reason']) for row in record['held']], [('000001', 'settling')])
+        first = record['held'][0]['since']
+        inbox.write_held(self.root, [{'number': '000001', 'reason': 'still settling'}], now=first + 400)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['held'][0]['since'], first)  # held since it was first seen
+        self.assertEqual(record['updated'], first + 400)
+        inbox.write_held(self.root, [], now=first + 500)
+        self.assertEqual(json.loads((self.root / inbox.HELD_RECORD).read_text())['held'], [])
+        with mock.patch.object(inbox, 'scan', side_effect=RuntimeError('surprise')):
+            with self.assertRaises(RuntimeError):  # a one-shot scan still fails loudly
+                inbox.run_loop(self.root, None, 'scan')
+
+    def rebind_fails(self, number, text):
+        p = subprocess.run([sys.executable, '-B', str(SCRIPT), '--root', str(self.root), 'rebind', number],
+                           capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn(text, p.stderr)
+
+    def test_rebind_reseals_only_a_package_held_as_changed_and_keeps_the_old_manifest(self):
+        import hashlib
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        self.run_inbox('scan')
+        archive = self.root / 'originals' / '000001'
+        old = (archive / 'package.json').read_bytes()
+        self.rebind_fails('000001', 'not held for a changed package (bound)')  # a matching package stays
+        (folder / '.hermes-tmp.Late').write_bytes(b'sku,qty\nA,1\n')  # the slip lands after the seal
+        self.rebind_fails('000001', 'still in progress')
+        (folder / '.hermes-tmp.Late').rename(folder / 'packing-slip.csv')
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n')
+        self.rebind_fails('000001', 'not complete')
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        result = self.run_inbox('rebind', '000001')
+        self.assertEqual(result['rebound'], '000001')
+        self.assertEqual(result['previous_sha256'], hashlib.sha256(old).hexdigest())
+        self.assertEqual(result['manifest_sha256'],
+                         hashlib.sha256((archive / 'package.json').read_bytes()).hexdigest())
+        self.assertIn('packing-slip.csv', result['changed'])
+        self.assertEqual((self.root / result['previous_manifest']).read_bytes(), old)  # kept, not deleted
+        self.assertEqual(result['files'], 2)
+        self.rebind_fails('000001', 'not held for a changed package (bound)')  # once only
+        self.rebind_fails('000002', '000002')  # no such archive
 
     def test_the_owner_binds_a_legacy_archive_once(self):
         self.ticket('wanted.ready', 100)

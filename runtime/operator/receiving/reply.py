@@ -236,6 +236,34 @@ def draft_body(root: Path, record: dict, entry: dict) -> str:
 VERIFY_ATTEMPTS, VERIFY_DELAY = 3, 0.5
 
 
+OBJECTIVES = 'current-objectives.json'   # the desk's one task record, written by ethos/objectives.py
+
+
+def require_current_task(root: Path, order: str) -> None:
+    """A reply goes out only for work the desk admitted: the current task must be this work order.
+
+    Read-only, from DESK/current-objectives.json (objectives.py `current_task.order`, recorded as
+    work-orders/NNNNNN/order.md). Anything unreadable or different refuses; nothing is sent.
+    """
+    record = root / OBJECTIVES
+    want = f'work-orders/{order}/order.md'
+    try:
+        if record.is_symlink() or not record.is_file():
+            raise ValueError('missing')
+        data = json.loads(record.read_bytes())
+        if not isinstance(data, dict) or data.get('schema') != 'ethos.current-objectives.v1':
+            raise ValueError('unrecognized')
+    except (OSError, ValueError):
+        raise DeskError(f'no readable task record at {OBJECTIVES}; order {order} gets no reply until its task is '
+                        f'admitted (objectives.py task --order {want}); nothing was sent') from None
+    task = data.get('current_task')
+    found = task.get('order') if isinstance(task, dict) else None
+    if found != want:
+        raise DeskError(f'order {order} is not the current task (current task order: {found or "none"}); a reply '
+                        f'goes out only for the admitted task. Admit or resume its task first (objectives.py task '
+                        f'--order {want}); nothing was sent')
+
+
 def send(root: Path, *, order: str, to: str, from_address: str | None = None, smtp_host: str | None = None,
          smtp_port: int | None = None, dry_run: bool = False, transport=smtp_transport, mailpit: str | None = None,
          get=None) -> dict:
@@ -251,11 +279,15 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
         raise DeskError(f'order {order} has been superseded by order {record["current"]} for {record["shipment"]}; '
                         'answer the current information only')
     reply = entry['reply']
+    if reply['state'] == ledger_module.NOT_POSSIBLE:
+        raise DeskError(f'order {order} cannot be answered: {reply.get("reason")}. Its result stays in the output '
+                        'folder; nothing was sent')
     done = _already(order, reply)
     if done:
         return done
     if reply['state'] == 'pending':
         raise Uncertain(f'an earlier reply for order {order} has an unknown outcome; run check before any retry')
+    require_current_task(root, order)
     to = sandbox_address(to, 'recipient')
     if to.lower() != reply['to'].lower():
         raise DeskError(f'order {order} may be answered only to its original sender {reply["to"]}, not {to}')
@@ -632,9 +664,14 @@ def raw_identity(raw: bytes | None, wanted: str) -> str | None:
     """'ours' when RAW cleanly parses with WANTED as its single Message-ID, 'other' when it cleanly parses with
     one different Message-ID (or none) and WANTED appears nowhere but in its thread headers, and None when it
     cannot be classified: unreadable, any header-block or header defect, more than one Message-ID, or WANTED
-    appearing anywhere it is not the parsed Message-ID or a thread reference (it could be a hidden copy)."""
+    appearing anywhere it is not the parsed Message-ID or a thread reference (it could be a hidden copy).
+
+    A message whose raw bytes do not contain WANTED's token at all is 'other' before any defect check: it
+    cannot be the reply or a copy of it, so one malformed unrelated email never holds the delivery check."""
     if raw is None:
         return None
+    if wanted.strip('<>').encode('utf-8', 'replace') not in raw:
+        return 'other'
     head = re.split(rb'\r?\n\r?\n', raw, maxsplit=1)[0]
     lines = re.split(rb'\r?\n', head)
     if not lines or not all(HEADER_LINE.fullmatch(line) for line in lines) or lines[0][:1] in (b' ', b'\t'):

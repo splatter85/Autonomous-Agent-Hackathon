@@ -9,8 +9,9 @@ from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from urllib.parse import urlsplit
 
-# Intake sends the pointer right after END OF ORDER; the spool archives on its next pass (about 2 s).
-ARCHIVE_WAIT_SECONDS, ARCHIVE_POLL_SECONDS = 10.0, 0.25
+# Intake sends the pointer right after END OF ORDER; the spool archives once the work-order folder has
+# been quiet for 4 s, on its next pass (2 s), so usually within about 7 s.
+ARCHIVE_WAIT_SECONDS, ARCHIVE_POLL_SECONDS = 15.0, 0.25
 
 
 def archived_hold(root, number, publication):

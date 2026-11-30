@@ -195,6 +195,8 @@ class StartTest(unittest.TestCase):
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.object(start.Start, 'run_enroll', new=lambda s, extra: self.fake_enroll(s, extra)), \
                 mock.patch.object(start.Start, 'hermes_json', new=lambda s, p, k: self.settings.get((p, k))), \
+                mock.patch.object(start.Start, 'config_set',
+                                  new=lambda s, p, k, v: self.settings.__setitem__((p, k), int(v)) is None), \
                 mock.patch.object(start.Start, 'gateway', new=gateway), \
                 mock.patch.object(start.Start, 'spawn', new=lambda s, n, a: self.procs.spawn(n, a)), \
                 mock.patch.object(start.Start, 'sleep', new=lambda s, x: None), \
@@ -263,6 +265,14 @@ class StartTest(unittest.TestCase):
         self.assertIn('existing enrollment reused', out)
         self.assertEqual(len(self.hermes.submits), 4)
         self.assertIn('READY', out)
+        # A desk enrolled before the context limits existed gets them; a third start finds them in place.
+        for profile in ('default', start.INTAKE_PROFILE):
+            for key, value in start.enroll.CONTEXT_LIMITS:
+                self.assertEqual(self.settings[(profile, key)], int(value))
+        self.assertIn('context limits set: default compression.proactive_prune_tokens', out)
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        self.assertIn('context limits already in place', out)
 
     def test_an_owner_stop_is_kept_exactly_as_found(self):
         self.assertEqual(self.run_start()[0], 0)
