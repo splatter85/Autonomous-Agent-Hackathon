@@ -1,0 +1,97 @@
+{
+  "schema": "agentdesk.sanitized-native-receipts.v1",
+  "scope": "Sanitized observed receipts for the preceding RC4 build only. No calendar or later-commit claim.",
+  "runs": [
+    {
+      "run": "desk-drop",
+      "sourceCommit": "581b518de994be4965db44d17d64a068d94ddecf",
+      "originalPrivateReceiptSha256": "11163948eba9e00da3ae5e4563988a775cbe54080de03309cf2ead56df42fa98",
+      "triggerAt": "2026-11-30T15:54:56.332422+00:00",
+      "secondsThroughOutlet": 44.96,
+      "observed": {
+        "number": "000002",
+        "source": "desk-drop",
+        "state": "done",
+        "inAt": "2026-11-30T15:54:56.686Z",
+        "outAt": "2026-11-30T15:55:30.460Z",
+        "outBasis": "report-registered",
+        "ledgerReplyState": null,
+        "verifiedAgainstOriginalSourceRecords": true,
+        "physicalMailDelta": 0,
+        "intake": {
+          "wokenAt": "2026-11-30T15:55:07.448Z",
+          "settledAt": "2026-11-30T15:55:20.850Z",
+          "state": "settled",
+          "attempts": 1
+        },
+        "worker": {
+          "wokenAt": "2026-11-30T15:55:20.826Z",
+          "settledAt": "2026-11-30T15:55:36.371Z",
+          "state": "settled",
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "run": "email",
+      "sourceCommit": "581b518de994be4965db44d17d64a068d94ddecf",
+      "originalPrivateReceiptSha256": "4efb5623f2738d6d5e7dd0362b5c115611f38af7e0f9af564acc218d58bda930",
+      "triggerAt": "2026-11-30T15:53:24.717127+00:00",
+      "secondsThroughOutlet": 61.63,
+      "observed": {
+        "number": "000001",
+        "source": "email",
+        "state": "done",
+        "inAt": "2026-11-30T15:53:25.786Z",
+        "outAt": "2026-11-30T15:54:15.000Z",
+        "outBasis": "reply-delivered",
+        "ledgerReplyState": "sent",
+        "verifiedAgainstOriginalSourceRecords": true,
+        "actualRepliesWithId": 1,
+        "threadVerified": true,
+        "intake": {
+          "wokenAt": "2026-11-30T15:53:41.556Z",
+          "settledAt": "2026-11-30T15:54:02.724Z",
+          "state": "settled",
+          "attempts": 1
+        },
+        "worker": {
+          "wokenAt": "2026-11-30T15:54:02.679Z",
+          "state": "working",
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "run": "no-reply",
+      "sourceCommit": "581b518de994be4965db44d17d64a068d94ddecf",
+      "originalPrivateReceiptSha256": "6e4c5a957868234ddff4c6e8f676946f4611dacc9eae5a1d9d5ed58290f19798",
+      "triggerAt": "2026-11-30T15:57:00.803497+00:00",
+      "secondsThroughOutlet": 43.18,
+      "observed": {
+        "number": "000003",
+        "source": "email",
+        "state": "done",
+        "inAt": "2026-11-30T15:57:01.190Z",
+        "outAt": "2026-11-30T15:57:35.091Z",
+        "outBasis": "report-registered",
+        "ledgerReplyState": "not-requested",
+        "verifiedAgainstOriginalSourceRecords": true,
+        "threadReplyCount": 0,
+        "outboundMailDelta": 0,
+        "intake": {
+          "wokenAt": "2026-11-30T15:57:12.528Z",
+          "settledAt": "2026-11-30T15:57:26.744Z",
+          "state": "settled",
+          "attempts": 1
+        },
+        "worker": {
+          "wokenAt": "2026-11-30T15:57:26.724Z",
+          "settledAt": "2026-11-30T15:57:42.076Z",
+          "state": "settled",
+          "attempts": 1
+        }
+      }
+    }
+  ]
+}

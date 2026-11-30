@@ -25,7 +25,9 @@
     "tools/skills_diff.py",
     "tools/viewer_current.py",
     "tools/viewer_music.py",
-    "tests/trap-pack/runs/hermes-official-v1-20261129-r1/RESULTS.md"
+    "tests/trap-pack/runs/hermes-official-v1-20261129-r1/RESULTS.md",
+    "traces/README.md",
+    "traces/rc4-receiving.json"
   ],
   "prefixes": [
     "runtime/",
