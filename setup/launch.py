@@ -255,12 +255,14 @@ def spawn_hidden(desk: Path, name: str, argv: list[str]) -> int:
     return start.Start.spawn(SimpleNamespace(desk=desk), name, argv)
 
 
-def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=spawn_hidden, answers=viewer_answers,
+def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, answers=viewer_answers,
                   free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep) -> str:
     """'reused' or 'started'. Never a second server for this desk; never another program's port.
 
     The Viewer is this desk's only when DESK/.launch/viewer.json names its port, its pid and that pid's
     creation time: a stale record whose pid now belongs to another process is not trusted."""
+    if spawn is None:  # spawn(name, argv); the real one also needs this desk
+        spawn = lambda name, argv: spawn_hidden(desk, name, argv)
     record = read_record(desk)
     ours = (record.get('port') == port and record.get('started') is not None
             and started(record.get('pid')) == record.get('started'))

@@ -130,6 +130,16 @@ class LauncherTest(unittest.TestCase):
         spawn.assert_called_once_with('viewer', launch.viewer_argv(self.desk, 8770, 'http://127.0.0.1:1'))
         self.assertEqual({k: launch.read_record(self.desk)[k] for k in ('pid', 'started')}, {'pid': 777, 'started': 555})
 
+    def test_the_default_spawn_is_given_this_desk(self):
+        # The real spawn_hidden takes (desk, name, argv); the default path must pass the desk (bug seen on a real run).
+        answers = iter([False, True])
+        with mock.patch.object(launch, 'spawn_hidden', return_value=778) as real:
+            state = launch.ensure_viewer(self.desk, 8770, None, self.log, answers=lambda p: next(answers),
+                                         free=lambda p: True, started=lambda pid: 5 if pid == 778 else None,
+                                         sleep=lambda s: None)
+        self.assertEqual(state, 'started')
+        real.assert_called_once_with(self.desk, 'viewer', launch.viewer_argv(self.desk, 8770, None))
+
     def test_the_live_desk_and_its_mailpit_ports_are_refused(self):
         live = Path(self.tmp.name) / launch.LIVE_DESK_NAMES[0]
         live.mkdir()
