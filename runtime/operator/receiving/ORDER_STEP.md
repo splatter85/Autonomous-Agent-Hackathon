@@ -24,7 +24,7 @@ Do not open `order.md`, the slip or the sender record: `prepare` prints the orde
 
    - `prose` `written`: the report is complete in the fixed wording below. Write nothing, unless the order reports a sender claim about a flagged item (for example "first of two shipments", or damage noted at the dock): then add one sentence after that item's bullet: `The {sender|ticket} adds that {claim}. That is the {supplier's|ticket's} own claim and no owner record confirms it, so it is not treated as established.`
    - `prose` `needed`: write the prose yourself (step 2).
-   - `prose` `kept`: your earlier prose is kept because the report still verifies.
+   - `prose` `kept`: your earlier prose is kept because the report still verifies. A kept report with no prose of its own reports `needed` instead.
 
    The report is one per purchase order and covers every shipment in the ledger. When an earlier shipment's report is already on disk, a new shipment's order replaces it: `report_state` is `new-shipment`, and the old report, with its prose, is kept at `report_state.backup`. Write the prose again for the whole purchase order (`Shipments compared` lists each shipment and its order).
 

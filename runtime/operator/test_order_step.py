@@ -182,6 +182,18 @@ class PrepareTest(OrderStepCase):
         self.assertEqual(out['register']['status'], 'already-registered')
         self.assertEqual((self.root / REPORT).read_text(encoding='utf-8'), edited)
 
+    def test_a_kept_report_without_prose_is_not_called_kept_prose(self):
+        self.arrive('000001')
+        self.assertEqual(self.prepare()[0], 0)
+        path = self.root / REPORT
+        path.write_text(path.read_text(encoding='utf-8') + '\n\n', encoding='utf-8')  # differs, verifies, no prose
+        code, out = self.prepare()
+        self.assertEqual((code, out['report_state']['state'], out['prose']), (0, 'kept', 'needed'), out)
+        self.assertIn('no prose of its own', out['report_state']['note'])
+        self.add_prose()
+        code, out = self.prepare()
+        self.assertEqual((code, out['report_state']['state'], out['prose']), (0, 'kept', 'kept'), out)
+
     def test_a_report_that_does_not_verify_is_never_overwritten_without_rebuild(self):
         self.arrive('000001')
         self.assertEqual(self.prepare()[0], 0)
@@ -473,8 +485,9 @@ class FixedWordingTest(OrderStepCase):
         self.assertEqual((code, out['prose']), (0, 'written'), out)
         report = self.report()
         self.assertIn('over-shipped against the purchase order by 2 units, and over-received by 2 units', report)
-        self.assertIn("- C3: the purchase order ordered 3, but the item is not on the packing slip and not in the dock "
-                      "count. On the desk's own evidence this is a short shipment against PO-1.", report)
+        self.assertIn('- C3: the purchase order ordered 3, but the item is not on the packing slip and not in the dock '
+                      'count; whether it is short or arrives in another shipment is not known.', report)
+        self.assertNotIn('short shipment against', report)
         self.assertIn('The other item (B2) matches', report)
         code, done = self.finish()
         self.assertEqual((code, done['verify']), (0, []), done)
