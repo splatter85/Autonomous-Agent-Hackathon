@@ -1,0 +1,71 @@
+{
+  "profile": "eutonos.tokenslang.write-batch.v1",
+  "operation_id": "package-h-admission-20261130",
+  "operations": [
+    {
+      "kind": "add",
+      "request": {
+        "owner_path": "docs/WORK_ITEMS.md",
+        "expected_sha256": "99142f58a64fb356b14e10da6582a2a64ffe2db64f169b797777b5e1d553fb94",
+        "index": 45,
+        "items": [
+          {
+            "id": "agent-visualizer-polish-h",
+            "type": "campaign",
+            "title": "Agent Visualizer Package H - comprehensive animation and visual quality audit",
+            "status": "active",
+            "summary": "Rick authorized H1-H6: expand existing capture infrastructure, inspect rendered motion with three GPT-6.2 Sol Medium reviewers, repair confirmed defects, qualify combined Workshop and publish a new immutable isolated preview. Preserve all A-G, both live desks, AV16 and owner acceptance gates."
+          },
+          {
+            "id": "agent-visualizer-polish-h-h1",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-h",
+            "title": "H1 - Expand the animation inspection utility",
+            "status": "active",
+            "summary": "Extend existing utility using source inventory, logical modules, per-event/character/category/full filters, deterministic phase captures, full scene/contact close-ups, sheets and motion evidence."
+          },
+          {
+            "id": "agent-visualizer-polish-h-h2",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-h",
+            "title": "H2 - Independent visual scrutiny",
+            "status": "planned",
+            "summary": "Three native GPT-6.2 Sol Medium agents inspect actual rendered frames and motion for worker, background/environment and entertainment scopes, then rotate cross-review."
+          },
+          {
+            "id": "agent-visualizer-polish-h-h3",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-h",
+            "title": "H3 - Consolidated source-backed defect register",
+            "status": "planned",
+            "summary": "Separate confirmed defects from artistic preferences, preserve before evidence and reproduction, prioritize shared architectural causes."
+          },
+          {
+            "id": "agent-visualizer-polish-h-h4",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-h",
+            "title": "H4 - Repairs and visual refinement",
+            "status": "planned",
+            "summary": "Repair confirmed defects and reasonable improvements with exclusive file ownership, before/after captures and independent non-author visual verification."
+          },
+          {
+            "id": "agent-visualizer-polish-h-h5",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-h",
+            "title": "H5 - Combined and extended-session audit",
+            "status": "planned",
+            "summary": "Representative ordinary idle/work/load/delivery/music/celebration/interrupt scenarios, pacing, cleanup and native performance; repair further confirmed defects."
+          },
+          {
+            "id": "agent-visualizer-polish-h-h6",
+            "type": "stage",
+            "parent_id": "agent-visualizer-polish-h",
+            "title": "H6 - Frozen qualification and isolated delivery",
+            "status": "planned",
+            "summary": "Final regressions and affected visual audits, report, Studio/docs/NAV/RAM/native closeout, publish established isolated branch and new immutable preview without modifying earlier releases or live desks."
+          }
+        ]
+      }
+    }
+  ]
+}

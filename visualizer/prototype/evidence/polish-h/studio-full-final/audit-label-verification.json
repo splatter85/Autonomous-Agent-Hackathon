@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "completed": true,
+  "archive": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\audit-label-final-review",
+  "baseline": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5",
+  "browser": "156.0.8078.4",
+  "manifest": "audit-label-review-files.sha256.json",
+  "manifestSha256": "d2c949dab3792d5ac4dbe1c48f4a04a30fc3425e1fc65f3f403dc5d8f6f0e81d",
+  "files": 110,
+  "bytes": 107708283,
+  "actualEvidence": "Independent Windows Chromium authored-room test, authored source fixture, controlled occurrence and native video inspection.",
+  "results": {
+    "wrong-bird-room": {
+      "selected": "outdoors.birds",
+      "requestedRoom": "observatory",
+      "authoredRoom": "bright",
+      "frames": 0,
+      "reason": "This authored case requires bright; an explicit incompatible room is not silently relabeled."
+    },
+    "wrong-environment-room": {
+      "selected": "environment.room-study",
+      "requestedRoom": "bright",
+      "authoredRoom": "study",
+      "frames": 0,
+      "reason": "This authored case requires study; an explicit incompatible room is not silently relabeled."
+    },
+    "outdoors.birds": {
+      "room": "bright",
+      "frames": 8,
+      "frameRoomMatch": true
+    },
+    "environment.room-study": {
+      "room": "study",
+      "frames": 5,
+      "frameRoomMatch": true
+    },
+    "source-waiting": {
+      "requestedCompanion": "combined.source-waiting",
+      "publishedScope": "Producer-only by design. Fixture verifies the waiting status and quiet desk.",
+      "directVisualCases": 0,
+      "producerAdmission": "unproven",
+      "limitation": "Authored fixture captures do not establish the producer-only waiting glance or AV16 live-source qualification."
+    },
+    "formatter-failure": {
+      "auditCompleted": false,
+      "framesRetained": 5,
+      "reason": "Contact sheets failed: spawnSync C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\audit-label-final-review\\deliberately-missing-python.exe ENOENT",
+      "intentionalInput": "missing AUDIT_PYTHON"
+    },
+    "popper-take-two": {
+      "controlledTake": 2,
+      "warmupOccurrences": 2,
+      "controlledFrames": 10,
+      "seed": 0.7160000000000001,
+      "nativeTake": 0,
+      "nativeSeed": 0.17,
+      "requestedTake": 2,
+      "requestedSeed": 0.7160000000000001,
+      "decodedFrames": 20,
+      "finalSheet": [
+        1600,
+        278
+      ],
+      "settled": true,
+      "truncated": false,
+      "videoSha256": "083a3a68651a20b718a97f0190af2a7c7b40609a5f65ca261e8b8741970299db"
+    }
+  }
+}

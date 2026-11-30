@@ -1,0 +1,187 @@
+{
+  "visualReview": "pass",
+  "beforeCommit": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5",
+  "candidate": "scratch V2, match these served hashes to final Git before claiming exact applicability",
+  "candidateRuntimePayloads": {
+    "visualizer/prototype/pixel-head.js": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305",
+    "visualizer/prototype/pixel-rig.js": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0"
+  },
+  "controlledComparisons": [
+    {
+      "transition": "front-to-thinking",
+      "comparison": "pixel-eye-front-to-thinking-comparison.jpg",
+      "comparisonSha256": "9d2887c67a58a5fe507636ff28ce658f6f80c0466de0f2f95f3f620ee1c8fdbd",
+      "inputs": [
+        {
+          "version": "Before",
+          "timeMs": 29056,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29056.png",
+          "sha256": "d6ee78551791ddfa5d5202fbabb4927809dd40b87d2383998eee9f8221322961"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29088,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29088.png",
+          "sha256": "c5759cc345b0af057f2de37623caacb1e0f75b87e4136ab1fed177605883e60a"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29104,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29104.png",
+          "sha256": "a93adb7f4c734682b71c3354ec4ee82c3344278f875e1e7bcf8a0c9e23261e17"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29120,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29120.png",
+          "sha256": "33988ec3f7e0cd65ad2d443fd7ff99ae03f13101c95fe2e3e3f2976864cb5157"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29152,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29152.png",
+          "sha256": "3804b5c42435fd63ed601187a3cd744660ecfbb948a39c884e482ada78eacab7"
+        },
+        {
+          "version": "After",
+          "timeMs": 29056,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29056.png",
+          "sha256": "f26fa43a5677983d7ec8c692af6bd8eced5c677d8844730aa5880b3779cc0c6a"
+        },
+        {
+          "version": "After",
+          "timeMs": 29088,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29088.png",
+          "sha256": "55c75d1c14952484ea8938f422bb8e0fa1a7403f81cb5e8257d113a5d71a6640"
+        },
+        {
+          "version": "After",
+          "timeMs": 29104,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29104.png",
+          "sha256": "4e16829bcd78b7d1e1a3bf1017b75e1ace29132271d0e287cd61b48be1501cad"
+        },
+        {
+          "version": "After",
+          "timeMs": 29120,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29120.png",
+          "sha256": "7295e350ab57a5515bea77efbc4ab8c1b885b99e2663236c1ea0b098ef1f9f76"
+        },
+        {
+          "version": "After",
+          "timeMs": 29152,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29152.png",
+          "sha256": "6f53b94122e51906c6ae33801bbb13f2e79b8e9e5f5b1b032745d998fe77aa4a"
+        }
+      ]
+    },
+    {
+      "transition": "thinking-to-front",
+      "comparison": "pixel-eye-thinking-to-front-comparison.jpg",
+      "comparisonSha256": "4b399beb83a4408eaa03a0de1c92e8fd8a995c19acd4d27e0c57cac9dd849b81",
+      "inputs": [
+        {
+          "version": "Before",
+          "timeMs": 29376,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29376.png",
+          "sha256": "112d93e54190f3bec8edee039430518605023ff532ce0253f5d9237e2e285fb1"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29408,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29408.png",
+          "sha256": "bade1671acda6d40ea326946d9b9add4f59b92fb528b5e0735f5501a789a982e"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29424,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29424.png",
+          "sha256": "7ec7d899d9f0f80275ab64003f53d74466c1237eb6d06962a55426dac22ff287"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29440,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29440.png",
+          "sha256": "592a650fd831bc45b7e236a68884559dc91e9ed1ee5327e5d26ba0824fe05dba"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29456,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29456.png",
+          "sha256": "79eb4f29a055e151b0feac58961ae1fd4425bd3d9fc219e67b0cdcd2072d87ce"
+        },
+        {
+          "version": "Before",
+          "timeMs": 29472,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\eye-29472.png",
+          "sha256": "870a8fe5d9cc84bf87832ec5cfc0cbdd735928ef2be9664d3868b40f8a083f4f"
+        },
+        {
+          "version": "After",
+          "timeMs": 29376,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29376.png",
+          "sha256": "112d93e54190f3bec8edee039430518605023ff532ce0253f5d9237e2e285fb1"
+        },
+        {
+          "version": "After",
+          "timeMs": 29408,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29408.png",
+          "sha256": "0503ce02827cc5c9b634f9cd3689c6864b3873047bb99a186fe073aa52d2bfe0"
+        },
+        {
+          "version": "After",
+          "timeMs": 29424,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29424.png",
+          "sha256": "e2733800c94658b531fbdce1ec6493ad841b9be1373e81f87564dcef08da0cbd"
+        },
+        {
+          "version": "After",
+          "timeMs": 29440,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29440.png",
+          "sha256": "ce768994ae70c1b180f9fd3c8111562a59efe67c76c76fb2683b803e41b61bdb"
+        },
+        {
+          "version": "After",
+          "timeMs": 29456,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29456.png",
+          "sha256": "1a3d99f1c5fbbb0076e7da8e613ae6aa2ab1435bc65164cdeaf7c7ddb741b0e8"
+        },
+        {
+          "version": "After",
+          "timeMs": 29472,
+          "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-candidate-v2\\eye-29472.png",
+          "sha256": "a679133220a16d33a1855f18552164722e3e6225ac84353b9f4d38ea77be27ef"
+        }
+      ]
+    }
+  ],
+  "identicalSettledCropMs": [
+    29184,
+    29216,
+    29280,
+    29376,
+    29536,
+    29952
+  ],
+  "nativeMotion": [
+    {
+      "mode": "before",
+      "reviewStrip": "pixel-eye-native-before-ordered.jpg",
+      "reviewStripSha256": "e0d2ee77c4d43db122e8e704b06f68fec43d41f97c58f9970bc51ac5e4fa80f2",
+      "rawVideo": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-native-before\\page@a3410af44658c14a1eabb56e74a32efa.webm",
+      "rawVideoSha256": "60bea9b6ec2a4b2ada0811b25b713b3b59c4349ed93909e234330d870c42a9a8",
+      "fps": 25
+    },
+    {
+      "mode": "after",
+      "reviewStrip": "pixel-eye-native-after-ordered.jpg",
+      "reviewStripSha256": "6bc6c1afe3790927a3a72f8f62753ec49085da3823687775d409a35e4f5d7805",
+      "rawVideo": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-native-after\\page@e7e83bdf9b2efe9e5e0cba20d140d00c.webm",
+      "rawVideoSha256": "a6ff7a676beee2bfaa0ae12d79df407d6a65cdc1e9868f7512b956d4a41c00aa",
+      "fps": 25
+    }
+  ],
+  "findings": [
+    "Separate dual emitters were visible in original native motion and both controlled directions.",
+    "Candidate retained one clear pair in each decoded native frame and matched controlled timings. The shape changes briskly as the eyes open or narrow. Eye centers travel between poses without a second contour."
+  ]
+}

@@ -1,0 +1,5837 @@
+{
+  "group": "environment",
+  "commit": "327ab5bd100454d3134db104f2b3f60189351dbd",
+  "host": "splatter",
+  "browser": "156.0.8078.4",
+  "method": "Actual Chromium stage screenshots; forward RAF samples at 16 ms, no pose or application clock assignment",
+  "cases": [
+    {
+      "id": "outdoors.balloon",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Distant hot-air balloon",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "balloon",
+              "opacity": "0.01672192",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 2112,
+          "phase": "Distant hot-air balloon",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "balloon",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 4800,
+          "phase": "Distant hot-air balloon",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "balloon",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 7360,
+          "phase": "Distant hot-air balloon",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "balloon",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 10208,
+          "phase": "Distant hot-air balloon",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "balloon",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 12464,
+          "phase": "Distant hot-air balloon",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "balloon",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 15600,
+          "phase": "Finished - Distant hot-air balloon",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-outdoors-balloon.jpg",
+        "hash": "cf2761110fc8fc84dbc33bd265bcae8eea9a0f14e389c1cf4460b820fa2c9183"
+      }
+    },
+    {
+      "id": "outdoors.birds",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Passing flock of birds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "birds",
+              "opacity": "0.06311936",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 1056,
+          "phase": "Passing flock of birds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "birds",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 2400,
+          "phase": "Passing flock of birds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "birds",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 3680,
+          "phase": "Passing flock of birds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "birds",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 5104,
+          "phase": "Passing flock of birds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "birds",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 6240,
+          "phase": "Passing flock of birds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "birds",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 7808,
+          "phase": "Finished - Passing flock of birds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-outdoors-birds.jpg",
+        "hash": "49d2cbefe00da258b1d815af5bf544567b9a6455b9435e7dcacc178467569e0a"
+      }
+    },
+    {
+      "id": "environment.time-dawn",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Dawn",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Dawn",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-time-dawn.jpg",
+        "hash": "b9a7c6d22d607a86112a745356e097736cd057e4b934589dc372a65d1bac39de"
+      }
+    },
+    {
+      "id": "environment.time-day",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Daylight",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Daylight",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-time-day.jpg",
+        "hash": "7e6c563bb6073fa9f1d7e10da9c04ac388a2587adfbeb55428285cd93759f9d0"
+      }
+    },
+    {
+      "id": "environment.time-dusk",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Sunset",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Sunset",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-time-dusk.jpg",
+        "hash": "57f2bec92727ae3879480570d84c3c1a5744126caaa6957b4375429e0c2aeac1"
+      }
+    },
+    {
+      "id": "environment.time-night",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Night",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Night",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-time-night.jpg",
+        "hash": "1fc1fe861c42bec8a4b7ac4f72b94ec1f8aa5c0ea4577b4a997eb60407e058f2"
+      }
+    },
+    {
+      "id": "environment.weather-cloudy",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-weather-cloudy.jpg",
+        "hash": "f72fd2f1c87c27156c5e6195eed82b1382e55c63467f6244793258d90a0dd1f3"
+      }
+    },
+    {
+      "id": "environment.weather-rain",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-weather-rain.jpg",
+        "hash": "08751cc2171f86e279b3b1fcfd52d5f49b84b38eeb7fec9f6a8ae3e267cf087d"
+      }
+    },
+    {
+      "id": "environment.weather-snow",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-weather-snow.jpg",
+        "hash": "75de12b4f2b18d6af86208df9694d65f2e10200bb0f9bd8a70fe87daa65f5ff0"
+      }
+    },
+    {
+      "id": "environment.weather-storm",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3904,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4080,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4352,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4544,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4704,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4864,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 5072,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 5808,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-weather-storm.jpg",
+        "hash": "ad967a2b0bc1db13a0600c42ca9807b6a3574fa58085eba3f4e21fcf581c97d5"
+      }
+    },
+    {
+      "id": "environment.weather-rainbow",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Clearing rainbow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Clearing rainbow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Clearing rainbow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Clearing rainbow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-weather-rainbow.jpg",
+        "hash": "f66f7e4195e268079014ad95ddb4ef1df94e2bc1925a01ae58c1e44fa4dfb3b3"
+      }
+    },
+    {
+      "id": "outdoors.leaf",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Drifting golden leaves",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "leaf",
+              "opacity": "0.036564479999999996",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 1408,
+          "phase": "Drifting golden leaves",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "leaf",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 3200,
+          "phase": "Drifting golden leaves",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "leaf",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 4912,
+          "phase": "Drifting golden leaves",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "leaf",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 6816,
+          "phase": "Drifting golden leaves",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "leaf",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 8304,
+          "phase": "Drifting golden leaves",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "leaf",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 10400,
+          "phase": "Finished - Drifting golden leaves",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-outdoors-leaf.jpg",
+        "hash": "64d7e523494a8fb4fc34ced705c71aeb3106dc6ce00f1182c11597458ac08a44"
+      }
+    },
+    {
+      "id": "outdoors.fireflies",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Fireflies among the trees",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "fireflies",
+              "opacity": "0.01911883381924198",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 1968,
+          "phase": "Fireflies among the trees",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "fireflies",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 4480,
+          "phase": "Fireflies among the trees",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "fireflies",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 6864,
+          "phase": "Fireflies among the trees",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "fireflies",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 9520,
+          "phase": "Fireflies among the trees",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "fireflies",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 11632,
+          "phase": "Fireflies among the trees",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "fireflies",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 14560,
+          "phase": "Finished - Fireflies among the trees",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-outdoors-fireflies.jpg",
+        "hash": "89c49712245726b67dd791a08408bb5b9114e7a6a91365c4279844f72c49b2da"
+      }
+    },
+    {
+      "id": "environment.time-dawn",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Dawn",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Dawn",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-environment-time-dawn.jpg",
+        "hash": "09798fb060d136e1b39063ea9519ae9a97c7c2898c59839110ef19f2037585e4"
+      }
+    },
+    {
+      "id": "environment.time-day",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Daylight",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Daylight",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-environment-time-day.jpg",
+        "hash": "5b35786cf3b8809561e3434746a2ec330228c3de9075529507ca5dcad51e3df2"
+      }
+    },
+    {
+      "id": "environment.time-dusk",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Sunset",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Sunset",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-environment-time-dusk.jpg",
+        "hash": "9487956222852164b6b3f592acfb4eaf35219d9576c98220d69ce2d0a913d572"
+      }
+    },
+    {
+      "id": "environment.time-night",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Night",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Night",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-environment-time-night.jpg",
+        "hash": "5286083e5e02c27fd8d294aeff6da59849157a418952276059e9898f4d274ed0"
+      }
+    },
+    {
+      "id": "environment.weather-cloudy",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-environment-weather-cloudy.jpg",
+        "hash": "68e57ddd03dd2b6a0e7ad7508a688e4cd6b48e1d2fa2e141769cd9cab530de32"
+      }
+    },
+    {
+      "id": "environment.weather-rain",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-environment-weather-rain.jpg",
+        "hash": "cf8ac750ee631d2bd1c6fedb2309f16840cb403e3e73ee13f221a517929e5688"
+      }
+    },
+    {
+      "id": "environment.weather-snow",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-environment-weather-snow.jpg",
+        "hash": "6352e193213a552dc31688787b52cc0480e891f87ab7755917a42c41b2339b6d"
+      }
+    },
+    {
+      "id": "environment.weather-storm",
+      "settings": {
+        "room": "study",
+        "character": "nexus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3904,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4080,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4352,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4544,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4704,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4864,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 5072,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 5808,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "study",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "study-environment-weather-storm.jpg",
+        "hash": "e8cd7411ee63600cbe6adc4c637fb2db02a64ac0f33cb8eaa9709ceb6b94dddc"
+      }
+    },
+    {
+      "id": "outdoors.satellite",
+      "settings": {
+        "room": "observatory",
+        "character": "atlas",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Passing satellite",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "satellite",
+              "opacity": "0.01911883381924198",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 1968,
+          "phase": "Passing satellite",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "satellite",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 4480,
+          "phase": "Passing satellite",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "satellite",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 6864,
+          "phase": "Passing satellite",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "satellite",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 9520,
+          "phase": "Passing satellite",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "satellite",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 11632,
+          "phase": "Passing satellite",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "satellite",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 14560,
+          "phase": "Finished - Passing satellite",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0009886448547673464",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "observatory-outdoors-satellite.jpg",
+        "hash": "095d829789400294606636a43549e305bc191430ba6c09760fe43bf2922483a5"
+      }
+    },
+    {
+      "id": "outdoors.meteor",
+      "settings": {
+        "room": "observatory",
+        "character": "atlas",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Shooting star",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "meteor",
+              "opacity": "0.1243695949021393",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 736,
+          "phase": "Shooting star",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "meteor",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 1664,
+          "phase": "Shooting star",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "meteor",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 2560,
+          "phase": "Shooting star",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "meteor",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 3552,
+          "phase": "Shooting star",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "meteor",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 4320,
+          "phase": "Shooting star",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "meteor",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 5408,
+          "phase": "Finished - Shooting star",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "observatory-outdoors-meteor.jpg",
+        "hash": "8b6824fd0c570bb0227671cf032df5c1f5968429a440cd57c4b98da3d74cf60c"
+      }
+    },
+    {
+      "id": "environment.time-dawn",
+      "settings": {
+        "room": "observatory",
+        "character": "atlas",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Dawn",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Dawn",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "observatory-environment-time-dawn.jpg",
+        "hash": "9189273599e1175a515742b621fae6ac88ede05ebc3e8a5fd0e2a7d13843b7a8"
+      }
+    },
+    {
+      "id": "environment.time-day",
+      "settings": {
+        "room": "observatory",
+        "character": "atlas",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Daylight",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Daylight",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "observatory-environment-time-day.jpg",
+        "hash": "9854ac8c372cbbf53c7859fc0918e7aad5fa0f10c92d97e492550e429103c449"
+      }
+    },
+    {
+      "id": "environment.time-dusk",
+      "settings": {
+        "room": "observatory",
+        "character": "atlas",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Sunset",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Sunset",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "observatory-environment-time-dusk.jpg",
+        "hash": "821e5baa7accfec3156db8cb0c9feb8b2a34ea2a875b9c1d1acbbd1d826a76aa"
+      }
+    },
+    {
+      "id": "environment.time-night",
+      "settings": {
+        "room": "observatory",
+        "character": "atlas",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Night",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Night",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "observatory-environment-time-night.jpg",
+        "hash": "a70829b9f4da72cf7ac1821f54c2200396419a654259ecfbe66827f38e2ab758"
+      }
+    },
+    {
+      "id": "environment.weather-cloudy",
+      "settings": {
+        "room": "observatory",
+        "character": "atlas",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "observatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.0017835769315059388",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "observatory-environment-weather-cloudy.jpg",
+        "hash": "4869d9dd21885156cccfad89bf7a608d1ae9410ad6060b8e2fdf568387adad71"
+      }
+    },
+    {
+      "id": "outdoors.butterfly",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Fluttering butterfly",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "butterfly",
+              "opacity": "0.036564479999999996",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 1408,
+          "phase": "Fluttering butterfly",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "butterfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 3200,
+          "phase": "Fluttering butterfly",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "butterfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 4912,
+          "phase": "Fluttering butterfly",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "butterfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 6816,
+          "phase": "Fluttering butterfly",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "butterfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 8304,
+          "phase": "Fluttering butterfly",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "butterfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 10400,
+          "phase": "Finished - Fluttering butterfly",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-outdoors-butterfly.jpg",
+        "hash": "a695ff75077a8774b6fb8286d7ed38933ccfb00d2d3aa4c899b4b52bb2d6862f"
+      }
+    },
+    {
+      "id": "outdoors.dragonfly",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Dragonfly by the glass",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "dragonfly",
+              "opacity": "0.06311936",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 1056,
+          "phase": "Dragonfly by the glass",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "dragonfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 2400,
+          "phase": "Dragonfly by the glass",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "dragonfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 3680,
+          "phase": "Dragonfly by the glass",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "dragonfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 5104,
+          "phase": "Dragonfly by the glass",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "dragonfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 6240,
+          "phase": "Dragonfly by the glass",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "dragonfly",
+              "opacity": "0.92",
+              "display": "inline"
+            }
+          ]
+        },
+        {
+          "time": 7808,
+          "phase": "Finished - Dragonfly by the glass",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-outdoors-dragonfly.jpg",
+        "hash": "deb44719f7a637d6e752f4179352efaecf5cf471f138d59188cdac15858064ae"
+      }
+    },
+    {
+      "id": "environment.time-dawn",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Dawn",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Dawn",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-time-dawn.jpg",
+        "hash": "3eb16704a74046075d8b550a999c3fd139af46071f89bb07ecd626c3c6c775d2"
+      }
+    },
+    {
+      "id": "environment.time-day",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Daylight",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Daylight",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-time-day.jpg",
+        "hash": "dea8016c56b74bff38db44ca77cc8b05e5c6b83aa5ecfe0f302c6da8166c25e7"
+      }
+    },
+    {
+      "id": "environment.time-dusk",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Sunset",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Sunset",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-time-dusk.jpg",
+        "hash": "69233d0baae5e0a6443f7b6e3f181c2ac49220708c84e6c467582b2961af5118"
+      }
+    },
+    {
+      "id": "environment.time-night",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Night",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1344,
+          "phase": "Inspecting - Night",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-time-night.jpg",
+        "hash": "5f0b25cf9752f8711ed4db8bcdd834f67cd94a6c188323c80b0a78da947447c6"
+      }
+    },
+    {
+      "id": "environment.weather-cloudy",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Passing clouds",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-weather-cloudy.jpg",
+        "hash": "6421100926f1f5164a357c7015555ac56868c709cd6ebc917aaade7be3251ac3"
+      }
+    },
+    {
+      "id": "environment.weather-rain",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Rain",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-weather-rain.jpg",
+        "hash": "04c2f26447fd04401c51b6cdfe1050eba424251743abaddb72b58724fbc11661"
+      }
+    },
+    {
+      "id": "environment.weather-snow",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Snow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-weather-snow.jpg",
+        "hash": "ac7536f74bafcd8a27a940372d1d12428c53073c5e8546b63dfbf5bbda861b6c"
+      }
+    },
+    {
+      "id": "environment.weather-storm",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3904,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4080,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4352,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4544,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4704,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 4864,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 5072,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 5808,
+          "phase": "Inspecting - Distant storm",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-weather-storm.jpg",
+        "hash": "ddec1df11440f70fb4e87f8895398656bb27050bd9ce1338c118cd8092a957db"
+      }
+    },
+    {
+      "id": "environment.weather-rainbow",
+      "settings": {
+        "room": "conservatory",
+        "character": "aureus",
+        "speed": 1,
+        "sound": false,
+        "reducedMotion": false
+      },
+      "samples": [
+        {
+          "time": 128,
+          "phase": "Inspecting - Clearing rainbow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 912,
+          "phase": "Inspecting - Clearing rainbow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 1712,
+          "phase": "Inspecting - Clearing rainbow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        },
+        {
+          "time": 3104,
+          "phase": "Inspecting - Clearing rainbow",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "conservatory",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "conservatory-environment-weather-rainbow.jpg",
+        "hash": "447af15a714efa444d3c4c64dd3eb2775575450848f443aadc8d1273b90396e6"
+      }
+    },
+    {
+      "id": "environment.desk-slate",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Desk finish · Architect’s slate",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-desk-slate.jpg",
+        "hash": "c32ce5a2ea3495b5ae4409315a79a366102c5d502634eea4f68eede1f37e1ac4"
+      }
+    },
+    {
+      "id": "environment.desk-maple",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Desk finish · Pale maple",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-desk-maple.jpg",
+        "hash": "fabf86a640081c56c40ce4c5d411d4a65a981f482092320dd78cb173a455aa54"
+      }
+    },
+    {
+      "id": "environment.tube-copper",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Tube finish · Burnished copper",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-tube-copper.jpg",
+        "hash": "20b790903657c7385629e6b93cd9483216362bfee84e54739f19c3e3b0e4b7b2"
+      }
+    },
+    {
+      "id": "environment.tube-nickel",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Tube finish · Satin nickel",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-tube-nickel.jpg",
+        "hash": "f1cae95bf4b16c09e3c643e828bcbd5f6b4595483bc9c31e2a4093c8da2859e8"
+      }
+    },
+    {
+      "id": "environment.machine-retro",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Intake machine · Retro Mechanical",
+          "error": null,
+          "styles": {
+            "machine": "retro",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-machine-retro.jpg",
+        "hash": "5907ff6085247c21bf481655e22111bb6ee73c2a62805b2fe3a3d32a760af6d3"
+      }
+    },
+    {
+      "id": "environment.machine-industrial",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Intake machine · Industrial Logistics",
+          "error": null,
+          "styles": {
+            "machine": "industrial",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-machine-industrial.jpg",
+        "hash": "22c7fd5dd5e8e377d48bd1e1e270f94ffbb46e131d3e0b9afeab944b497117ce"
+      }
+    },
+    {
+      "id": "environment.machine-smart",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Intake machine · Futuristic Smart Intake",
+          "error": null,
+          "styles": {
+            "machine": "smart",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-machine-smart.jpg",
+        "hash": "366106f44a7df425e85732aa8de40dee4ea9d50365c2570984455cdc0ca32d4a"
+      }
+    },
+    {
+      "id": "environment.inbound-classic",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Inbound pipe · Classic pneumatic",
+          "error": null,
+          "styles": {
+            "machine": "smart",
+            "inbound": "classic",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-inbound-classic.jpg",
+        "hash": "f75fa828d2b687ff3771fe8ee847d32b3adaf354c2c6b33dd7bc1078c0442b90"
+      }
+    },
+    {
+      "id": "environment.inbound-industrial",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Inbound pipe · Industrial conduit",
+          "error": null,
+          "styles": {
+            "machine": "smart",
+            "inbound": "industrial",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-inbound-industrial.jpg",
+        "hash": "b73fef4e71e74deca218575d998033a6136fc4e3734b4d8a93ba678596c2b26f"
+      }
+    },
+    {
+      "id": "environment.inbound-transit",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Inbound pipe · Futuristic transit",
+          "error": null,
+          "styles": {
+            "machine": "smart",
+            "inbound": "transit",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-inbound-transit.jpg",
+        "hash": "563cd81ed306b50f4bf279897763d135b729f88405fa5a45507d6f31784bdd15"
+      }
+    },
+    {
+      "id": "environment.outlet-classic",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Outbound pipe · Classic pneumatic",
+          "error": null,
+          "styles": {
+            "machine": "smart",
+            "inbound": "transit",
+            "outlet": "classic"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-outlet-classic.jpg",
+        "hash": "dac48ed47dfab3b43dc57350b6d8cecdca5592f6265de7b3d2493f71d089b08c"
+      }
+    },
+    {
+      "id": "environment.outlet-industrial",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Outbound pipe · Industrial conduit",
+          "error": null,
+          "styles": {
+            "machine": "smart",
+            "inbound": "transit",
+            "outlet": "industrial"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-outlet-industrial.jpg",
+        "hash": "e4af0edf61b05d9fc0cbda9d0ed8b2f5b1b095300c7271fe9e863983e3844a55"
+      }
+    },
+    {
+      "id": "environment.outlet-transit",
+      "settings": {
+        "room": "bright",
+        "character": "pixel",
+        "sound": false
+      },
+      "samples": [
+        {
+          "time": 192,
+          "phase": "Inspecting - Outbound pipe · Futuristic transit",
+          "error": null,
+          "styles": {
+            "machine": "smart",
+            "inbound": "transit",
+            "outlet": "transit"
+          },
+          "room": "bright",
+          "colleague": [],
+          "shoe": [],
+          "vehicle": [],
+          "courier": [],
+          "weather": [
+            {
+              "opacity": null,
+              "display": null
+            }
+          ],
+          "outdoors": [
+            {
+              "data-room-event": "none",
+              "opacity": "0.000486305185185213",
+              "display": "none"
+            }
+          ]
+        }
+      ],
+      "capture": {
+        "file": "bright-environment-outlet-transit.jpg",
+        "hash": "e72ba1c0188a6d4f760b60ae1104b2a81eed000f41b548a4ae90e07c9ed13342"
+      }
+    }
+  ],
+  "errors": [],
+  "served": {
+    "visualizer/prototype/index.html": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2",
+    "visualizer/prototype/styles.css": "d1d4f4d25ecaf2b14101a286d72cead5e48869ccd5efc996a44ad597deb7b1d0",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/prototype/app.js": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "visualizer/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "visualizer/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "visualizer/prototype/entertainment-director.mjs": "82e1a31b9a5e43175843063bab5f7dc1fab0f946e36761cb7c6d15d3094c55c1",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "4afa4678227fee4025aec00af0c84df3085cda674f241f84b5108b24a59b0d1c",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0",
+    "visualizer/prototype/pixel-head.js": "f480127fe1b6ce77d4f7aab919dc45104f92c51c842180b08f7d25a0e81f27a7",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/sound.js": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7",
+    "visualizer/prototype/awareness.js": "5ba2fde585a049042530a2526a55d46f1ba46325906350eb70731f59790ad2f6",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/living-workshop.mjs": "660d8bb073af5cf1a467f49aa3501bb7950e3d1b0675d631a42342a9c35cf5bc",
+    "visualizer/prototype/worker-attachments.mjs": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583",
+    "visualizer/prototype/country-wardrobe.mjs": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e",
+    "visualizer/prototype/automatic-dj.mjs": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6",
+    "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/grips.js": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/office-story-audio.mjs": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/background-colleagues.mjs": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6",
+    "visualizer/prototype/hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+    "visualizer/prototype/office-stories.mjs": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9",
+    "visualizer/prototype/office-boss.mjs": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/desk-pop-shot.mjs": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb",
+    "visualizer/prototype/desk-pop-board.mjs": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150",
+    "visualizer/prototype/cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+    "visualizer/prototype/automatic-dj-core.mjs": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72",
+    "visualizer/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "visualizer/prototype/music-tags.mjs": "9a7aca22c16f3476eb893f862393c0188a4d4550ac385eb78e0cf50063687f39",
+    "visualizer/prototype/c18-dj-library.mjs": "de3863427aa2df36e54566c4c715304d693f957c81596b71ce817571c8fcb4bf",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/prototype/test-studio-runtime.mjs": "14d63b2ce8aa1c94dbbad64a27d177dac1b14238b71dca92e2b553450fd817ba",
+    "visualizer/prototype/test-studio-catalog.mjs": "33e8a0ea7eb3e506d8ee93fad2c399ec5807f813a2b7caf3f0ed63b60ff64814",
+    "visualizer/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+    "visualizer/prototype/test-studio-inspector.mjs": "c1bc4ed8c752346ca3c7b22b03302d6c76bb588d581b6c796d71bd9cf59c9fe3",
+    "visualizer/prototype/cast-rig.js": "bb7fe9cbb44b9577f4fd4660356d7030834aefd033fe8182c852bc763162a3b3",
+    "visualizer/prototype/cinematic-rig.js": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8",
+    "visualizer/assets/c18-environments/slate.webp": "5c80c9207bf5b500784fcf1a620d0c92f9b8c7bfa07842eb471732648d628a95",
+    "visualizer/assets/c18-environments/maple.webp": "bad47437fa17cd52288edbb2848fa8fc21e961a6f195075260544ec58e22439a",
+    "visualizer/assets/c18-environments/copper.webp": "cf9f04be019321f80ed8aaa0497c59178b5d37bda0189fe353ca5c80bf4f5d59",
+    "visualizer/assets/c18-environments/nickel.webp": "78d0ecb548b576deaf9c27a30b1e46d46cd55fc3ea78ac233d61d3d3c439ae10"
+  }
+}

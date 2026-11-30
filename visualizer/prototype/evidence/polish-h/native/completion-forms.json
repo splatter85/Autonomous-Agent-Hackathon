@@ -1,0 +1,1439 @@
+{
+  "agent-visualizer-polish-h-h1": {
+    "attribution": {
+      "caller_context": {
+        "app": null,
+        "model": null,
+        "session": null
+      },
+      "integration": {
+        "evidence": [
+          "Actual integration evidence."
+        ],
+        "expected_revision": "553b14aa5f5862a25bbdb36673e27476b3e4467eb90bc89b85ed1a3060cad66f",
+        "integration": {
+          "source_commit": "<full commit>",
+          "target_commit": "<full commit>",
+          "target_ref": "refs/heads/main"
+        },
+        "item_id": "agent-visualizer-polish-h-h1",
+        "operation": "integrate"
+      },
+      "review": {
+        "decision": "KEEP|CHANGE|DEFER",
+        "evidence": [
+          "Exact check/review evidence."
+        ],
+        "expected_revision": "553b14aa5f5862a25bbdb36673e27476b3e4467eb90bc89b85ed1a3060cad66f",
+        "item_id": "agent-visualizer-polish-h-h1",
+        "operation": "review",
+        "reviewed_revision": "b4b27d96e38d42e5771a874f35df8313c4a49df30e27abbd97b83fac8843365b",
+        "source_commit": null
+      }
+    },
+    "closeout": {
+      "checks": [
+        "Relevant check results; name anything not run."
+      ],
+      "expected_revision": "553b14aa5f5862a25bbdb36673e27476b3e4467eb90bc89b85ed1a3060cad66f",
+      "item_id": "agent-visualizer-polish-h-h1",
+      "progress": {
+        "basis": "What percent is done, allowing for unequal stage effort?",
+        "percent": null
+      },
+      "result": "What was the result?",
+      "status": "active|blocked|completed",
+      "what": "What changed?",
+      "why": "Why?"
+    },
+    "execution_recommendation": {
+      "current": null,
+      "example": {
+        "advisory": true,
+        "basis": "Bounded implementation",
+        "effort": "Medium",
+        "model": "Sol"
+      },
+      "optional": true
+    },
+    "item": {
+      "attribution": {
+        "completion": null,
+        "content_revision": "b4b27d96e38d42e5771a874f35df8313c4a49df30e27abbd97b83fac8843365b",
+        "contributors": [],
+        "creator": {
+          "context": {
+            "app": null,
+            "model": null,
+            "session": null
+          },
+          "event_id": "96794319-c7d9-5100-9f16-0164b5453d12",
+          "human": null,
+          "kind": "created",
+          "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+        },
+        "diagnostics": [],
+        "events": [],
+        "integrations": [],
+        "labels": {
+          "completion": null,
+          "creator": "Created by Unknown",
+          "workers": []
+        },
+        "provenance_scope": "native",
+        "reviews": [],
+        "workers": []
+      },
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "96794319-c7d9-5100-9f16-0164b5453d12",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h1",
+      "order": 46,
+      "owner_path": "docs/WORK_ITEMS.md",
+      "parent_id": "agent-visualizer-polish-h",
+      "priority": null,
+      "revision": "553b14aa5f5862a25bbdb36673e27476b3e4467eb90bc89b85ed1a3060cad66f",
+      "status": "active",
+      "summary": "Extend existing utility using source inventory, logical modules, per-event/character/category/full filters, deterministic phase captures, full scene/contact close-ups, sheets and motion evidence.",
+      "title": "H1 - Expand the animation inspection utility",
+      "type": "stage",
+      "work_lane": null
+    },
+    "operations": [
+      "initialize",
+      "refresh",
+      "update",
+      "complete",
+      "cancel",
+      "supersede",
+      "delete-stage",
+      "archive",
+      "restore",
+      "reorder",
+      "organize-campaign",
+      "review",
+      "integrate",
+      "adopt"
+    ],
+    "order": {
+      "configured": true,
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-h"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1",
+      "revision": "b6ff1d5d7595cf99335a3a003ac4e779d023ab1fd1d9833b3ceb8ff8a8a9ae81",
+      "rows": {
+        "current": [
+          "agentware-contest-build",
+          "agent-visualizer",
+          "agent-visualizer-polish-h"
+        ],
+        "next": []
+      }
+    },
+    "outcome": "form",
+    "participant_profile": {
+      "configured": false,
+      "participant": null,
+      "path": "C:\\Users\\splat\\OneDrive\\Desktop\\Apps\\Autonomous Profit Lab\\Autonomous-Agent-Hackathon\\.eutonos-local\\participant-profile.json",
+      "profile": "eutonos.participant-profile.v1",
+      "revision": null,
+      "scope": "local-clone",
+      "setup": {
+        "instruction": "Ask the owner once for both given and family names; never guess. Save through Settings Participant profile or settings participant-profile set.",
+        "required": false
+      }
+    },
+    "profile": "eutonos.work-lifecycle.v1",
+    "request": {
+      "changes": {},
+      "expected_revision": "553b14aa5f5862a25bbdb36673e27476b3e4467eb90bc89b85ed1a3060cad66f",
+      "item_id": "agent-visualizer-polish-h-h1",
+      "operation": "update",
+      "progress": {
+        "basis": "Explain completed and remaining effort, or why unknown.",
+        "percent": null
+      }
+    },
+    "rules": [
+      "Use null for an unknown estimate. 100% does not mark work completed.",
+      "Completing a stage leaves the campaign open; guided closeout also requires the active parent campaign estimate, or null with a basis.",
+      "Campaign completion requires all stages terminal and explicit acceptance_confirmed: true.",
+      "Campaign completion, cancellation or supersession may explicitly set defer_owner_move: true to retain a mixed owner; the terminal decision still files natively, while archive/organize still require a dedicated owner.",
+      "Completing an associated slice requires its stage and active parent campaign closeout rows; completing a slice does not complete the stage automatically.",
+      "Remove work by cancelling or superseding with a reason; retain IDs, evidence and history.",
+      "Reorder supplies every live top-level ID exactly once, with expected_order_revision. A lane entry is an ID or {\"together\": [two or more IDs]}; a live campaign stage ID may also be a row, and stages of one campaign keep their campaign order. Qualification stages cannot sit in a together group."
+    ],
+    "stage_assessment": {
+      "current": null,
+      "example": {
+        "affected_stage_ids": [],
+        "basis": "Stage evidence leaves the next plan unchanged.",
+        "changes": [],
+        "disposition": "unchanged"
+      },
+      "optional": true
+    },
+    "stage_association": {
+      "prompt": "For a slice, assess the exact stage changed. Save extensions.stage_id through board update when applicable; otherwise state in the closeout result that no stage changed. Unmapped legacy slices remain standalone.",
+      "stage_id": null
+    },
+    "stage_delete": {
+      "expected_parent_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "expected_revision": "553b14aa5f5862a25bbdb36673e27476b3e4467eb90bc89b85ed1a3060cad66f",
+      "item_id": "agent-visualizer-polish-h-h1",
+      "operation": "delete-stage",
+      "why": "Why should this unfinished stage be removed?"
+    }
+  },
+  "agent-visualizer-polish-h-h2": {
+    "attribution": {
+      "caller_context": {
+        "app": null,
+        "model": null,
+        "session": null
+      },
+      "integration": {
+        "evidence": [
+          "Actual integration evidence."
+        ],
+        "expected_revision": "fc0ccb9ad5a51be957221b711a626108a9be2dfd1f8b289d332d903467d5b08f",
+        "integration": {
+          "source_commit": "<full commit>",
+          "target_commit": "<full commit>",
+          "target_ref": "refs/heads/main"
+        },
+        "item_id": "agent-visualizer-polish-h-h2",
+        "operation": "integrate"
+      },
+      "review": {
+        "decision": "KEEP|CHANGE|DEFER",
+        "evidence": [
+          "Exact check/review evidence."
+        ],
+        "expected_revision": "fc0ccb9ad5a51be957221b711a626108a9be2dfd1f8b289d332d903467d5b08f",
+        "item_id": "agent-visualizer-polish-h-h2",
+        "operation": "review",
+        "reviewed_revision": "b649e0bdfda455794142deb88e24cfb14841df60c15947509f8b62107ac4cc2e",
+        "source_commit": null
+      }
+    },
+    "closeout": {
+      "checks": [
+        "Relevant check results; name anything not run."
+      ],
+      "expected_revision": "fc0ccb9ad5a51be957221b711a626108a9be2dfd1f8b289d332d903467d5b08f",
+      "item_id": "agent-visualizer-polish-h-h2",
+      "progress": {
+        "basis": "What percent is done, allowing for unequal stage effort?",
+        "percent": null
+      },
+      "result": "What was the result?",
+      "status": "active|blocked|completed",
+      "what": "What changed?",
+      "why": "Why?"
+    },
+    "execution_recommendation": {
+      "current": null,
+      "example": {
+        "advisory": true,
+        "basis": "Bounded implementation",
+        "effort": "Medium",
+        "model": "Sol"
+      },
+      "optional": true
+    },
+    "item": {
+      "attribution": {
+        "completion": null,
+        "content_revision": "b649e0bdfda455794142deb88e24cfb14841df60c15947509f8b62107ac4cc2e",
+        "contributors": [],
+        "creator": {
+          "context": {
+            "app": null,
+            "model": null,
+            "session": null
+          },
+          "event_id": "540dfe54-b740-565c-bf5b-a86a605774f8",
+          "human": null,
+          "kind": "created",
+          "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+        },
+        "diagnostics": [],
+        "events": [],
+        "integrations": [],
+        "labels": {
+          "completion": null,
+          "creator": "Created by Unknown",
+          "workers": []
+        },
+        "provenance_scope": "native",
+        "reviews": [],
+        "workers": []
+      },
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "540dfe54-b740-565c-bf5b-a86a605774f8",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "04e25ea6c8ff41b6c2dc703a10c98ad82c3031341bf03d31bebecf2dfde5d3b5",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h2",
+      "order": 47,
+      "owner_path": "docs/WORK_ITEMS.md",
+      "parent_id": "agent-visualizer-polish-h",
+      "priority": null,
+      "revision": "fc0ccb9ad5a51be957221b711a626108a9be2dfd1f8b289d332d903467d5b08f",
+      "status": "active",
+      "summary": "Three native GPT-6.2 Sol Medium agents inspect actual rendered frames and motion for worker, background/environment and entertainment scopes, then rotate cross-review.",
+      "title": "H2 - Independent visual scrutiny",
+      "type": "stage",
+      "work_lane": null
+    },
+    "operations": [
+      "initialize",
+      "refresh",
+      "update",
+      "complete",
+      "cancel",
+      "supersede",
+      "delete-stage",
+      "archive",
+      "restore",
+      "reorder",
+      "organize-campaign",
+      "review",
+      "integrate",
+      "adopt"
+    ],
+    "order": {
+      "configured": true,
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-h"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1",
+      "revision": "b6ff1d5d7595cf99335a3a003ac4e779d023ab1fd1d9833b3ceb8ff8a8a9ae81",
+      "rows": {
+        "current": [
+          "agentware-contest-build",
+          "agent-visualizer",
+          "agent-visualizer-polish-h"
+        ],
+        "next": []
+      }
+    },
+    "outcome": "form",
+    "participant_profile": {
+      "configured": false,
+      "participant": null,
+      "path": "C:\\Users\\splat\\OneDrive\\Desktop\\Apps\\Autonomous Profit Lab\\Autonomous-Agent-Hackathon\\.eutonos-local\\participant-profile.json",
+      "profile": "eutonos.participant-profile.v1",
+      "revision": null,
+      "scope": "local-clone",
+      "setup": {
+        "instruction": "Ask the owner once for both given and family names; never guess. Save through Settings Participant profile or settings participant-profile set.",
+        "required": false
+      }
+    },
+    "profile": "eutonos.work-lifecycle.v1",
+    "request": {
+      "changes": {},
+      "expected_revision": "fc0ccb9ad5a51be957221b711a626108a9be2dfd1f8b289d332d903467d5b08f",
+      "item_id": "agent-visualizer-polish-h-h2",
+      "operation": "update",
+      "progress": {
+        "basis": "Explain completed and remaining effort, or why unknown.",
+        "percent": null
+      }
+    },
+    "rules": [
+      "Use null for an unknown estimate. 100% does not mark work completed.",
+      "Completing a stage leaves the campaign open; guided closeout also requires the active parent campaign estimate, or null with a basis.",
+      "Campaign completion requires all stages terminal and explicit acceptance_confirmed: true.",
+      "Campaign completion, cancellation or supersession may explicitly set defer_owner_move: true to retain a mixed owner; the terminal decision still files natively, while archive/organize still require a dedicated owner.",
+      "Completing an associated slice requires its stage and active parent campaign closeout rows; completing a slice does not complete the stage automatically.",
+      "Remove work by cancelling or superseding with a reason; retain IDs, evidence and history.",
+      "Reorder supplies every live top-level ID exactly once, with expected_order_revision. A lane entry is an ID or {\"together\": [two or more IDs]}; a live campaign stage ID may also be a row, and stages of one campaign keep their campaign order. Qualification stages cannot sit in a together group."
+    ],
+    "stage_assessment": {
+      "current": null,
+      "example": {
+        "affected_stage_ids": [],
+        "basis": "Stage evidence leaves the next plan unchanged.",
+        "changes": [],
+        "disposition": "unchanged"
+      },
+      "optional": true
+    },
+    "stage_association": {
+      "prompt": "For a slice, assess the exact stage changed. Save extensions.stage_id through board update when applicable; otherwise state in the closeout result that no stage changed. Unmapped legacy slices remain standalone.",
+      "stage_id": null
+    },
+    "stage_delete": {
+      "expected_parent_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "expected_revision": "fc0ccb9ad5a51be957221b711a626108a9be2dfd1f8b289d332d903467d5b08f",
+      "item_id": "agent-visualizer-polish-h-h2",
+      "operation": "delete-stage",
+      "why": "Why should this unfinished stage be removed?"
+    }
+  },
+  "agent-visualizer-polish-h-h3": {
+    "attribution": {
+      "caller_context": {
+        "app": null,
+        "model": null,
+        "session": null
+      },
+      "integration": {
+        "evidence": [
+          "Actual integration evidence."
+        ],
+        "expected_revision": "4c5ebf0729642fc0d026a6a485f47874163d31a2c3e7a05a3c387a9a26679865",
+        "integration": {
+          "source_commit": "<full commit>",
+          "target_commit": "<full commit>",
+          "target_ref": "refs/heads/main"
+        },
+        "item_id": "agent-visualizer-polish-h-h3",
+        "operation": "integrate"
+      },
+      "review": {
+        "decision": "KEEP|CHANGE|DEFER",
+        "evidence": [
+          "Exact check/review evidence."
+        ],
+        "expected_revision": "4c5ebf0729642fc0d026a6a485f47874163d31a2c3e7a05a3c387a9a26679865",
+        "item_id": "agent-visualizer-polish-h-h3",
+        "operation": "review",
+        "reviewed_revision": "44da0ae6a0ef020f54a15364dedb4f00b6ec85013e5640375bad3bba56b93841",
+        "source_commit": null
+      }
+    },
+    "closeout": {
+      "checks": [
+        "Relevant check results; name anything not run."
+      ],
+      "expected_revision": "4c5ebf0729642fc0d026a6a485f47874163d31a2c3e7a05a3c387a9a26679865",
+      "item_id": "agent-visualizer-polish-h-h3",
+      "progress": {
+        "basis": "What percent is done, allowing for unequal stage effort?",
+        "percent": null
+      },
+      "result": "What was the result?",
+      "status": "active|blocked|completed",
+      "what": "What changed?",
+      "why": "Why?"
+    },
+    "execution_recommendation": {
+      "current": null,
+      "example": {
+        "advisory": true,
+        "basis": "Bounded implementation",
+        "effort": "Medium",
+        "model": "Sol"
+      },
+      "optional": true
+    },
+    "item": {
+      "attribution": {
+        "completion": null,
+        "content_revision": "44da0ae6a0ef020f54a15364dedb4f00b6ec85013e5640375bad3bba56b93841",
+        "contributors": [],
+        "creator": {
+          "context": {
+            "app": null,
+            "model": null,
+            "session": null
+          },
+          "event_id": "01eba20b-13b7-51a4-80fe-35977232a9fd",
+          "human": null,
+          "kind": "created",
+          "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+        },
+        "diagnostics": [],
+        "events": [],
+        "integrations": [],
+        "labels": {
+          "completion": null,
+          "creator": "Created by Unknown",
+          "workers": []
+        },
+        "provenance_scope": "native",
+        "reviews": [],
+        "workers": []
+      },
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "01eba20b-13b7-51a4-80fe-35977232a9fd",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "c1f0396c4cf4d427b9fae1071b18c4c19421849a07271bc9db75268186930cf1",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h3",
+      "order": 48,
+      "owner_path": "docs/WORK_ITEMS.md",
+      "parent_id": "agent-visualizer-polish-h",
+      "priority": null,
+      "revision": "4c5ebf0729642fc0d026a6a485f47874163d31a2c3e7a05a3c387a9a26679865",
+      "status": "active",
+      "summary": "Separate confirmed defects from artistic preferences, preserve before evidence and reproduction, prioritize shared architectural causes.",
+      "title": "H3 - Consolidated source-backed defect register",
+      "type": "stage",
+      "work_lane": null
+    },
+    "operations": [
+      "initialize",
+      "refresh",
+      "update",
+      "complete",
+      "cancel",
+      "supersede",
+      "delete-stage",
+      "archive",
+      "restore",
+      "reorder",
+      "organize-campaign",
+      "review",
+      "integrate",
+      "adopt"
+    ],
+    "order": {
+      "configured": true,
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-h"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1",
+      "revision": "b6ff1d5d7595cf99335a3a003ac4e779d023ab1fd1d9833b3ceb8ff8a8a9ae81",
+      "rows": {
+        "current": [
+          "agentware-contest-build",
+          "agent-visualizer",
+          "agent-visualizer-polish-h"
+        ],
+        "next": []
+      }
+    },
+    "outcome": "form",
+    "participant_profile": {
+      "configured": false,
+      "participant": null,
+      "path": "C:\\Users\\splat\\OneDrive\\Desktop\\Apps\\Autonomous Profit Lab\\Autonomous-Agent-Hackathon\\.eutonos-local\\participant-profile.json",
+      "profile": "eutonos.participant-profile.v1",
+      "revision": null,
+      "scope": "local-clone",
+      "setup": {
+        "instruction": "Ask the owner once for both given and family names; never guess. Save through Settings Participant profile or settings participant-profile set.",
+        "required": false
+      }
+    },
+    "profile": "eutonos.work-lifecycle.v1",
+    "request": {
+      "changes": {},
+      "expected_revision": "4c5ebf0729642fc0d026a6a485f47874163d31a2c3e7a05a3c387a9a26679865",
+      "item_id": "agent-visualizer-polish-h-h3",
+      "operation": "update",
+      "progress": {
+        "basis": "Explain completed and remaining effort, or why unknown.",
+        "percent": null
+      }
+    },
+    "rules": [
+      "Use null for an unknown estimate. 100% does not mark work completed.",
+      "Completing a stage leaves the campaign open; guided closeout also requires the active parent campaign estimate, or null with a basis.",
+      "Campaign completion requires all stages terminal and explicit acceptance_confirmed: true.",
+      "Campaign completion, cancellation or supersession may explicitly set defer_owner_move: true to retain a mixed owner; the terminal decision still files natively, while archive/organize still require a dedicated owner.",
+      "Completing an associated slice requires its stage and active parent campaign closeout rows; completing a slice does not complete the stage automatically.",
+      "Remove work by cancelling or superseding with a reason; retain IDs, evidence and history.",
+      "Reorder supplies every live top-level ID exactly once, with expected_order_revision. A lane entry is an ID or {\"together\": [two or more IDs]}; a live campaign stage ID may also be a row, and stages of one campaign keep their campaign order. Qualification stages cannot sit in a together group."
+    ],
+    "stage_assessment": {
+      "current": null,
+      "example": {
+        "affected_stage_ids": [],
+        "basis": "Stage evidence leaves the next plan unchanged.",
+        "changes": [],
+        "disposition": "unchanged"
+      },
+      "optional": true
+    },
+    "stage_association": {
+      "prompt": "For a slice, assess the exact stage changed. Save extensions.stage_id through board update when applicable; otherwise state in the closeout result that no stage changed. Unmapped legacy slices remain standalone.",
+      "stage_id": null
+    },
+    "stage_delete": {
+      "expected_parent_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "expected_revision": "4c5ebf0729642fc0d026a6a485f47874163d31a2c3e7a05a3c387a9a26679865",
+      "item_id": "agent-visualizer-polish-h-h3",
+      "operation": "delete-stage",
+      "why": "Why should this unfinished stage be removed?"
+    }
+  },
+  "agent-visualizer-polish-h-h4": {
+    "attribution": {
+      "caller_context": {
+        "app": null,
+        "model": null,
+        "session": null
+      },
+      "integration": {
+        "evidence": [
+          "Actual integration evidence."
+        ],
+        "expected_revision": "23441ba92996488adb3a9fb6119280ce92cb0706d9f7a7f388638afa608c5e4d",
+        "integration": {
+          "source_commit": "<full commit>",
+          "target_commit": "<full commit>",
+          "target_ref": "refs/heads/main"
+        },
+        "item_id": "agent-visualizer-polish-h-h4",
+        "operation": "integrate"
+      },
+      "review": {
+        "decision": "KEEP|CHANGE|DEFER",
+        "evidence": [
+          "Exact check/review evidence."
+        ],
+        "expected_revision": "23441ba92996488adb3a9fb6119280ce92cb0706d9f7a7f388638afa608c5e4d",
+        "item_id": "agent-visualizer-polish-h-h4",
+        "operation": "review",
+        "reviewed_revision": "1deea0e73d85bf9d9a3927b6423d45c8aa634945e242afe7860cd41dd5665f49",
+        "source_commit": null
+      }
+    },
+    "closeout": {
+      "checks": [
+        "Relevant check results; name anything not run."
+      ],
+      "expected_revision": "23441ba92996488adb3a9fb6119280ce92cb0706d9f7a7f388638afa608c5e4d",
+      "item_id": "agent-visualizer-polish-h-h4",
+      "progress": {
+        "basis": "What percent is done, allowing for unequal stage effort?",
+        "percent": null
+      },
+      "result": "What was the result?",
+      "status": "active|blocked|completed",
+      "what": "What changed?",
+      "why": "Why?"
+    },
+    "execution_recommendation": {
+      "current": null,
+      "example": {
+        "advisory": true,
+        "basis": "Bounded implementation",
+        "effort": "Medium",
+        "model": "Sol"
+      },
+      "optional": true
+    },
+    "item": {
+      "attribution": {
+        "completion": null,
+        "content_revision": "1deea0e73d85bf9d9a3927b6423d45c8aa634945e242afe7860cd41dd5665f49",
+        "contributors": [],
+        "creator": {
+          "context": {
+            "app": null,
+            "model": null,
+            "session": null
+          },
+          "event_id": "541e963d-e218-5ae2-99e9-8c461703e066",
+          "human": null,
+          "kind": "created",
+          "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+        },
+        "diagnostics": [],
+        "events": [],
+        "integrations": [],
+        "labels": {
+          "completion": null,
+          "creator": "Created by Unknown",
+          "workers": []
+        },
+        "provenance_scope": "native",
+        "reviews": [],
+        "workers": []
+      },
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "541e963d-e218-5ae2-99e9-8c461703e066",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "36a6913545945634c3d34db8715b09a9a4e8c19ebe05f8ad8ec45c0a7fc00263",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h4",
+      "order": 49,
+      "owner_path": "docs/WORK_ITEMS.md",
+      "parent_id": "agent-visualizer-polish-h",
+      "priority": null,
+      "revision": "23441ba92996488adb3a9fb6119280ce92cb0706d9f7a7f388638afa608c5e4d",
+      "status": "active",
+      "summary": "Repair confirmed defects and reasonable improvements with exclusive file ownership, before/after captures and independent non-author visual verification.",
+      "title": "H4 - Repairs and visual refinement",
+      "type": "stage",
+      "work_lane": null
+    },
+    "operations": [
+      "initialize",
+      "refresh",
+      "update",
+      "complete",
+      "cancel",
+      "supersede",
+      "delete-stage",
+      "archive",
+      "restore",
+      "reorder",
+      "organize-campaign",
+      "review",
+      "integrate",
+      "adopt"
+    ],
+    "order": {
+      "configured": true,
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-h"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1",
+      "revision": "b6ff1d5d7595cf99335a3a003ac4e779d023ab1fd1d9833b3ceb8ff8a8a9ae81",
+      "rows": {
+        "current": [
+          "agentware-contest-build",
+          "agent-visualizer",
+          "agent-visualizer-polish-h"
+        ],
+        "next": []
+      }
+    },
+    "outcome": "form",
+    "participant_profile": {
+      "configured": false,
+      "participant": null,
+      "path": "C:\\Users\\splat\\OneDrive\\Desktop\\Apps\\Autonomous Profit Lab\\Autonomous-Agent-Hackathon\\.eutonos-local\\participant-profile.json",
+      "profile": "eutonos.participant-profile.v1",
+      "revision": null,
+      "scope": "local-clone",
+      "setup": {
+        "instruction": "Ask the owner once for both given and family names; never guess. Save through Settings Participant profile or settings participant-profile set.",
+        "required": false
+      }
+    },
+    "profile": "eutonos.work-lifecycle.v1",
+    "request": {
+      "changes": {},
+      "expected_revision": "23441ba92996488adb3a9fb6119280ce92cb0706d9f7a7f388638afa608c5e4d",
+      "item_id": "agent-visualizer-polish-h-h4",
+      "operation": "update",
+      "progress": {
+        "basis": "Explain completed and remaining effort, or why unknown.",
+        "percent": null
+      }
+    },
+    "rules": [
+      "Use null for an unknown estimate. 100% does not mark work completed.",
+      "Completing a stage leaves the campaign open; guided closeout also requires the active parent campaign estimate, or null with a basis.",
+      "Campaign completion requires all stages terminal and explicit acceptance_confirmed: true.",
+      "Campaign completion, cancellation or supersession may explicitly set defer_owner_move: true to retain a mixed owner; the terminal decision still files natively, while archive/organize still require a dedicated owner.",
+      "Completing an associated slice requires its stage and active parent campaign closeout rows; completing a slice does not complete the stage automatically.",
+      "Remove work by cancelling or superseding with a reason; retain IDs, evidence and history.",
+      "Reorder supplies every live top-level ID exactly once, with expected_order_revision. A lane entry is an ID or {\"together\": [two or more IDs]}; a live campaign stage ID may also be a row, and stages of one campaign keep their campaign order. Qualification stages cannot sit in a together group."
+    ],
+    "stage_assessment": {
+      "current": null,
+      "example": {
+        "affected_stage_ids": [],
+        "basis": "Stage evidence leaves the next plan unchanged.",
+        "changes": [],
+        "disposition": "unchanged"
+      },
+      "optional": true
+    },
+    "stage_association": {
+      "prompt": "For a slice, assess the exact stage changed. Save extensions.stage_id through board update when applicable; otherwise state in the closeout result that no stage changed. Unmapped legacy slices remain standalone.",
+      "stage_id": null
+    },
+    "stage_delete": {
+      "expected_parent_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "expected_revision": "23441ba92996488adb3a9fb6119280ce92cb0706d9f7a7f388638afa608c5e4d",
+      "item_id": "agent-visualizer-polish-h-h4",
+      "operation": "delete-stage",
+      "why": "Why should this unfinished stage be removed?"
+    }
+  },
+  "agent-visualizer-polish-h-h5": {
+    "attribution": {
+      "caller_context": {
+        "app": null,
+        "model": null,
+        "session": null
+      },
+      "integration": {
+        "evidence": [
+          "Actual integration evidence."
+        ],
+        "expected_revision": "b6dade1cd7baaf6e4c807d9ca9e1a8f660da8ae760c596d8e31dbdb4765ff8a8",
+        "integration": {
+          "source_commit": "<full commit>",
+          "target_commit": "<full commit>",
+          "target_ref": "refs/heads/main"
+        },
+        "item_id": "agent-visualizer-polish-h-h5",
+        "operation": "integrate"
+      },
+      "review": {
+        "decision": "KEEP|CHANGE|DEFER",
+        "evidence": [
+          "Exact check/review evidence."
+        ],
+        "expected_revision": "b6dade1cd7baaf6e4c807d9ca9e1a8f660da8ae760c596d8e31dbdb4765ff8a8",
+        "item_id": "agent-visualizer-polish-h-h5",
+        "operation": "review",
+        "reviewed_revision": "99478cc34a761aedfc53f0a64ba3257c1e2330386ec9a07fd712979d1cbe9052",
+        "source_commit": null
+      }
+    },
+    "closeout": {
+      "checks": [
+        "Relevant check results; name anything not run."
+      ],
+      "expected_revision": "b6dade1cd7baaf6e4c807d9ca9e1a8f660da8ae760c596d8e31dbdb4765ff8a8",
+      "item_id": "agent-visualizer-polish-h-h5",
+      "progress": {
+        "basis": "What percent is done, allowing for unequal stage effort?",
+        "percent": null
+      },
+      "result": "What was the result?",
+      "status": "active|blocked|completed",
+      "what": "What changed?",
+      "why": "Why?"
+    },
+    "execution_recommendation": {
+      "current": null,
+      "example": {
+        "advisory": true,
+        "basis": "Bounded implementation",
+        "effort": "Medium",
+        "model": "Sol"
+      },
+      "optional": true
+    },
+    "item": {
+      "attribution": {
+        "completion": null,
+        "content_revision": "99478cc34a761aedfc53f0a64ba3257c1e2330386ec9a07fd712979d1cbe9052",
+        "contributors": [],
+        "creator": {
+          "context": {
+            "app": null,
+            "model": null,
+            "session": null
+          },
+          "event_id": "bc941482-b3b9-5aa7-bec1-3d6fd5f6ad4a",
+          "human": null,
+          "kind": "created",
+          "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+        },
+        "diagnostics": [],
+        "events": [],
+        "integrations": [],
+        "labels": {
+          "completion": null,
+          "creator": "Created by Unknown",
+          "workers": []
+        },
+        "provenance_scope": "native",
+        "reviews": [],
+        "workers": []
+      },
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "bc941482-b3b9-5aa7-bec1-3d6fd5f6ad4a",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "c737365e16f3bf78d1e7e5719f6524209cac741dce486dd1191da1341ed3cd33",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h5",
+      "order": 50,
+      "owner_path": "docs/WORK_ITEMS.md",
+      "parent_id": "agent-visualizer-polish-h",
+      "priority": null,
+      "revision": "b6dade1cd7baaf6e4c807d9ca9e1a8f660da8ae760c596d8e31dbdb4765ff8a8",
+      "status": "active",
+      "summary": "Representative ordinary idle/work/load/delivery/music/celebration/interrupt scenarios, pacing, cleanup and native performance; repair further confirmed defects.",
+      "title": "H5 - Combined and extended-session audit",
+      "type": "stage",
+      "work_lane": null
+    },
+    "operations": [
+      "initialize",
+      "refresh",
+      "update",
+      "complete",
+      "cancel",
+      "supersede",
+      "delete-stage",
+      "archive",
+      "restore",
+      "reorder",
+      "organize-campaign",
+      "review",
+      "integrate",
+      "adopt"
+    ],
+    "order": {
+      "configured": true,
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-h"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1",
+      "revision": "b6ff1d5d7595cf99335a3a003ac4e779d023ab1fd1d9833b3ceb8ff8a8a9ae81",
+      "rows": {
+        "current": [
+          "agentware-contest-build",
+          "agent-visualizer",
+          "agent-visualizer-polish-h"
+        ],
+        "next": []
+      }
+    },
+    "outcome": "form",
+    "participant_profile": {
+      "configured": false,
+      "participant": null,
+      "path": "C:\\Users\\splat\\OneDrive\\Desktop\\Apps\\Autonomous Profit Lab\\Autonomous-Agent-Hackathon\\.eutonos-local\\participant-profile.json",
+      "profile": "eutonos.participant-profile.v1",
+      "revision": null,
+      "scope": "local-clone",
+      "setup": {
+        "instruction": "Ask the owner once for both given and family names; never guess. Save through Settings Participant profile or settings participant-profile set.",
+        "required": false
+      }
+    },
+    "profile": "eutonos.work-lifecycle.v1",
+    "request": {
+      "changes": {},
+      "expected_revision": "b6dade1cd7baaf6e4c807d9ca9e1a8f660da8ae760c596d8e31dbdb4765ff8a8",
+      "item_id": "agent-visualizer-polish-h-h5",
+      "operation": "update",
+      "progress": {
+        "basis": "Explain completed and remaining effort, or why unknown.",
+        "percent": null
+      }
+    },
+    "rules": [
+      "Use null for an unknown estimate. 100% does not mark work completed.",
+      "Completing a stage leaves the campaign open; guided closeout also requires the active parent campaign estimate, or null with a basis.",
+      "Campaign completion requires all stages terminal and explicit acceptance_confirmed: true.",
+      "Campaign completion, cancellation or supersession may explicitly set defer_owner_move: true to retain a mixed owner; the terminal decision still files natively, while archive/organize still require a dedicated owner.",
+      "Completing an associated slice requires its stage and active parent campaign closeout rows; completing a slice does not complete the stage automatically.",
+      "Remove work by cancelling or superseding with a reason; retain IDs, evidence and history.",
+      "Reorder supplies every live top-level ID exactly once, with expected_order_revision. A lane entry is an ID or {\"together\": [two or more IDs]}; a live campaign stage ID may also be a row, and stages of one campaign keep their campaign order. Qualification stages cannot sit in a together group."
+    ],
+    "stage_assessment": {
+      "current": null,
+      "example": {
+        "affected_stage_ids": [],
+        "basis": "Stage evidence leaves the next plan unchanged.",
+        "changes": [],
+        "disposition": "unchanged"
+      },
+      "optional": true
+    },
+    "stage_association": {
+      "prompt": "For a slice, assess the exact stage changed. Save extensions.stage_id through board update when applicable; otherwise state in the closeout result that no stage changed. Unmapped legacy slices remain standalone.",
+      "stage_id": null
+    },
+    "stage_delete": {
+      "expected_parent_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "expected_revision": "b6dade1cd7baaf6e4c807d9ca9e1a8f660da8ae760c596d8e31dbdb4765ff8a8",
+      "item_id": "agent-visualizer-polish-h-h5",
+      "operation": "delete-stage",
+      "why": "Why should this unfinished stage be removed?"
+    }
+  },
+  "agent-visualizer-polish-h-h6": {
+    "attribution": {
+      "caller_context": {
+        "app": null,
+        "model": null,
+        "session": null
+      },
+      "integration": {
+        "evidence": [
+          "Actual integration evidence."
+        ],
+        "expected_revision": "2b01034cc1b632bd37a055cae5989195c017d459b5d9e636b03b29a108ba7697",
+        "integration": {
+          "source_commit": "<full commit>",
+          "target_commit": "<full commit>",
+          "target_ref": "refs/heads/main"
+        },
+        "item_id": "agent-visualizer-polish-h-h6",
+        "operation": "integrate"
+      },
+      "review": {
+        "decision": "KEEP|CHANGE|DEFER",
+        "evidence": [
+          "Exact check/review evidence."
+        ],
+        "expected_revision": "2b01034cc1b632bd37a055cae5989195c017d459b5d9e636b03b29a108ba7697",
+        "item_id": "agent-visualizer-polish-h-h6",
+        "operation": "review",
+        "reviewed_revision": "ccf05c66e95c7973fa2d7d68574d748f5355e954c96bb8ed73c2f817b7ed2d9e",
+        "source_commit": null
+      }
+    },
+    "closeout": {
+      "checks": [
+        "Relevant check results; name anything not run."
+      ],
+      "expected_revision": "2b01034cc1b632bd37a055cae5989195c017d459b5d9e636b03b29a108ba7697",
+      "item_id": "agent-visualizer-polish-h-h6",
+      "progress": {
+        "basis": "What percent is done, allowing for unequal stage effort?",
+        "percent": null
+      },
+      "result": "What was the result?",
+      "status": "active|blocked|completed",
+      "what": "What changed?",
+      "why": "Why?"
+    },
+    "execution_recommendation": {
+      "current": null,
+      "example": {
+        "advisory": true,
+        "basis": "Bounded implementation",
+        "effort": "Medium",
+        "model": "Sol"
+      },
+      "optional": true
+    },
+    "item": {
+      "attribution": {
+        "completion": null,
+        "content_revision": "ccf05c66e95c7973fa2d7d68574d748f5355e954c96bb8ed73c2f817b7ed2d9e",
+        "contributors": [],
+        "creator": {
+          "context": {
+            "app": null,
+            "model": null,
+            "session": null
+          },
+          "event_id": "48522057-7506-5cd1-9d65-13f14da87a67",
+          "human": null,
+          "kind": "created",
+          "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+        },
+        "diagnostics": [],
+        "events": [],
+        "integrations": [],
+        "labels": {
+          "completion": null,
+          "creator": "Created by Unknown",
+          "workers": []
+        },
+        "provenance_scope": "native",
+        "reviews": [],
+        "workers": []
+      },
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "48522057-7506-5cd1-9d65-13f14da87a67",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "e9df53ad60d3ba598546f97274da5f3a2ef8c9cc314161b4051cce5f1dee1d5d",
+        "progress": {
+          "basis": "Implementation and independent rendered reviews are underway under owner-authorized H1-H6; frozen runtime c0a8b4c, broad final captures and final delivery records remain in progress.",
+          "percent": null,
+          "updated_on": "2026-11-29"
+        }
+      },
+      "id": "agent-visualizer-polish-h-h6",
+      "order": 51,
+      "owner_path": "docs/WORK_ITEMS.md",
+      "parent_id": "agent-visualizer-polish-h",
+      "priority": null,
+      "revision": "2b01034cc1b632bd37a055cae5989195c017d459b5d9e636b03b29a108ba7697",
+      "status": "active",
+      "summary": "Final regressions and affected visual audits, report, Studio/docs/NAV/RAM/native closeout, publish established isolated branch and new immutable preview without modifying earlier releases or live desks.",
+      "title": "H6 - Frozen qualification and isolated delivery",
+      "type": "stage",
+      "work_lane": null
+    },
+    "operations": [
+      "initialize",
+      "refresh",
+      "update",
+      "complete",
+      "cancel",
+      "supersede",
+      "delete-stage",
+      "archive",
+      "restore",
+      "reorder",
+      "organize-campaign",
+      "review",
+      "integrate",
+      "adopt"
+    ],
+    "order": {
+      "configured": true,
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-h"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1",
+      "revision": "b6ff1d5d7595cf99335a3a003ac4e779d023ab1fd1d9833b3ceb8ff8a8a9ae81",
+      "rows": {
+        "current": [
+          "agentware-contest-build",
+          "agent-visualizer",
+          "agent-visualizer-polish-h"
+        ],
+        "next": []
+      }
+    },
+    "outcome": "form",
+    "participant_profile": {
+      "configured": false,
+      "participant": null,
+      "path": "C:\\Users\\splat\\OneDrive\\Desktop\\Apps\\Autonomous Profit Lab\\Autonomous-Agent-Hackathon\\.eutonos-local\\participant-profile.json",
+      "profile": "eutonos.participant-profile.v1",
+      "revision": null,
+      "scope": "local-clone",
+      "setup": {
+        "instruction": "Ask the owner once for both given and family names; never guess. Save through Settings Participant profile or settings participant-profile set.",
+        "required": false
+      }
+    },
+    "profile": "eutonos.work-lifecycle.v1",
+    "request": {
+      "changes": {},
+      "expected_revision": "2b01034cc1b632bd37a055cae5989195c017d459b5d9e636b03b29a108ba7697",
+      "item_id": "agent-visualizer-polish-h-h6",
+      "operation": "update",
+      "progress": {
+        "basis": "Explain completed and remaining effort, or why unknown.",
+        "percent": null
+      }
+    },
+    "rules": [
+      "Use null for an unknown estimate. 100% does not mark work completed.",
+      "Completing a stage leaves the campaign open; guided closeout also requires the active parent campaign estimate, or null with a basis.",
+      "Campaign completion requires all stages terminal and explicit acceptance_confirmed: true.",
+      "Campaign completion, cancellation or supersession may explicitly set defer_owner_move: true to retain a mixed owner; the terminal decision still files natively, while archive/organize still require a dedicated owner.",
+      "Completing an associated slice requires its stage and active parent campaign closeout rows; completing a slice does not complete the stage automatically.",
+      "Remove work by cancelling or superseding with a reason; retain IDs, evidence and history.",
+      "Reorder supplies every live top-level ID exactly once, with expected_order_revision. A lane entry is an ID or {\"together\": [two or more IDs]}; a live campaign stage ID may also be a row, and stages of one campaign keep their campaign order. Qualification stages cannot sit in a together group."
+    ],
+    "stage_assessment": {
+      "current": null,
+      "example": {
+        "affected_stage_ids": [],
+        "basis": "Stage evidence leaves the next plan unchanged.",
+        "changes": [],
+        "disposition": "unchanged"
+      },
+      "optional": true
+    },
+    "stage_association": {
+      "prompt": "For a slice, assess the exact stage changed. Save extensions.stage_id through board update when applicable; otherwise state in the closeout result that no stage changed. Unmapped legacy slices remain standalone.",
+      "stage_id": null
+    },
+    "stage_delete": {
+      "expected_parent_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "expected_revision": "2b01034cc1b632bd37a055cae5989195c017d459b5d9e636b03b29a108ba7697",
+      "item_id": "agent-visualizer-polish-h-h6",
+      "operation": "delete-stage",
+      "why": "Why should this unfinished stage be removed?"
+    }
+  },
+  "agent-visualizer-polish-h": {
+    "attribution": {
+      "caller_context": {
+        "app": null,
+        "model": null,
+        "session": null
+      },
+      "integration": {
+        "evidence": [
+          "Actual integration evidence."
+        ],
+        "expected_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+        "integration": {
+          "source_commit": "<full commit>",
+          "target_commit": "<full commit>",
+          "target_ref": "refs/heads/main"
+        },
+        "item_id": "agent-visualizer-polish-h",
+        "operation": "integrate"
+      },
+      "review": {
+        "decision": "KEEP|CHANGE|DEFER",
+        "evidence": [
+          "Exact check/review evidence."
+        ],
+        "expected_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+        "item_id": "agent-visualizer-polish-h",
+        "operation": "review",
+        "reviewed_revision": "ab6dc5503c4a32243bd77cbdbb2623994ffc944c7ef2e97299ac4de0208d74a5",
+        "source_commit": null
+      }
+    },
+    "closeout": {
+      "checks": [
+        "Relevant check results; name anything not run."
+      ],
+      "expected_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "item_id": "agent-visualizer-polish-h",
+      "progress": {
+        "basis": "What percent is done, allowing for unequal stage effort?",
+        "percent": null
+      },
+      "result": "What was the result?",
+      "status": "active|blocked|completed",
+      "what": "What changed?",
+      "why": "Why?"
+    },
+    "execution_recommendation": null,
+    "item": {
+      "attribution": {
+        "completion": null,
+        "content_revision": "ab6dc5503c4a32243bd77cbdbb2623994ffc944c7ef2e97299ac4de0208d74a5",
+        "contributors": [],
+        "creator": {
+          "context": {
+            "app": null,
+            "model": null,
+            "session": null
+          },
+          "event_id": "366f5bb4-bc86-59df-a959-df57189b900b",
+          "human": null,
+          "kind": "created",
+          "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+        },
+        "diagnostics": [],
+        "events": [],
+        "integrations": [],
+        "labels": {
+          "completion": null,
+          "creator": "Created by Unknown",
+          "workers": []
+        },
+        "provenance_scope": "native",
+        "reviews": [],
+        "workers": []
+      },
+      "child_counts": {
+        "completed": 0,
+        "total": 6
+      },
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": null,
+              "model": null,
+              "session": null
+            },
+            "event_id": "366f5bb4-bc86-59df-a959-df57189b900b",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T00:11:54.564864+00:00"
+          },
+          "events": [],
+          "profile": "eutonos.work-attribution.v1"
+        }
+      },
+      "id": "agent-visualizer-polish-h",
+      "order": 45,
+      "owner_path": "docs/WORK_ITEMS.md",
+      "priority": 2,
+      "revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "status": "active",
+      "summary": "Rick authorized H1-H6: expand existing capture infrastructure, inspect rendered motion with three GPT-6.2 Sol Medium reviewers, repair confirmed defects, qualify combined Workshop and publish a new immutable isolated preview. Preserve all A-G, both live desks, AV16 and owner acceptance gates.",
+      "title": "Agent Visualizer Package H - comprehensive animation and visual quality audit",
+      "type": "campaign",
+      "work_lane": "current"
+    },
+    "operations": [
+      "initialize",
+      "refresh",
+      "update",
+      "complete",
+      "cancel",
+      "supersede",
+      "delete-stage",
+      "archive",
+      "restore",
+      "reorder",
+      "organize-campaign",
+      "review",
+      "integrate",
+      "adopt"
+    ],
+    "order": {
+      "configured": true,
+      "current": [
+        "agentware-contest-build",
+        "agent-visualizer",
+        "agent-visualizer-polish-h"
+      ],
+      "next": [],
+      "profile": "eutonos.work-order.v1",
+      "revision": "b6ff1d5d7595cf99335a3a003ac4e779d023ab1fd1d9833b3ceb8ff8a8a9ae81",
+      "rows": {
+        "current": [
+          "agentware-contest-build",
+          "agent-visualizer",
+          "agent-visualizer-polish-h"
+        ],
+        "next": []
+      }
+    },
+    "outcome": "form",
+    "participant_profile": {
+      "configured": false,
+      "participant": null,
+      "path": "C:\\Users\\splat\\OneDrive\\Desktop\\Apps\\Autonomous Profit Lab\\Autonomous-Agent-Hackathon\\.eutonos-local\\participant-profile.json",
+      "profile": "eutonos.participant-profile.v1",
+      "revision": null,
+      "scope": "local-clone",
+      "setup": {
+        "instruction": "Ask the owner once for both given and family names; never guess. Save through Settings Participant profile or settings participant-profile set.",
+        "required": false
+      }
+    },
+    "profile": "eutonos.work-lifecycle.v1",
+    "request": {
+      "changes": {},
+      "expected_revision": "11389acdae7a0b27a4d29ef5009b726f720672fe996431d349e8f5639c97ac57",
+      "item_id": "agent-visualizer-polish-h",
+      "operation": "update",
+      "progress": {
+        "basis": "Explain completed and remaining effort, or why unknown.",
+        "percent": null
+      }
+    },
+    "rules": [
+      "Use null for an unknown estimate. 100% does not mark work completed.",
+      "Completing a stage leaves the campaign open; guided closeout also requires the active parent campaign estimate, or null with a basis.",
+      "Campaign completion requires all stages terminal and explicit acceptance_confirmed: true.",
+      "Campaign completion, cancellation or supersession may explicitly set defer_owner_move: true to retain a mixed owner; the terminal decision still files natively, while archive/organize still require a dedicated owner.",
+      "Completing an associated slice requires its stage and active parent campaign closeout rows; completing a slice does not complete the stage automatically.",
+      "Remove work by cancelling or superseding with a reason; retain IDs, evidence and history.",
+      "Reorder supplies every live top-level ID exactly once, with expected_order_revision. A lane entry is an ID or {\"together\": [two or more IDs]}; a live campaign stage ID may also be a row, and stages of one campaign keep their campaign order. Qualification stages cannot sit in a together group."
+    ],
+    "stage_assessment": null,
+    "stage_association": {
+      "prompt": "For a slice, assess the exact stage changed. Save extensions.stage_id through board update when applicable; otherwise state in the closeout result that no stage changed. Unmapped legacy slices remain standalone.",
+      "stage_id": null
+    },
+    "stage_delete": null
+  }
+}

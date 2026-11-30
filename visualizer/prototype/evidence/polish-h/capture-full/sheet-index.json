@@ -1,0 +1,1633 @@
+[
+  {
+    "character": "atlas",
+    "action": "camera.pen-work",
+    "frames": 55,
+    "location": "atlas\\camera.pen-work-observatory",
+    "sheetPairs": 5
+  },
+  {
+    "character": "atlas",
+    "action": "camera.receiving-email",
+    "frames": 15,
+    "location": "atlas\\camera.receiving-email-observatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "atlas",
+    "action": "environment.desk-maple",
+    "frames": 5,
+    "location": "atlas\\environment.desk-maple-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "environment.inbound-legacy",
+    "frames": 5,
+    "location": "atlas\\environment.inbound-legacy-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "environment.machine-legacy",
+    "frames": 5,
+    "location": "atlas\\environment.machine-legacy-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "environment.outlet-legacy",
+    "frames": 5,
+    "location": "atlas\\environment.outlet-legacy-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "environment.room-observatory",
+    "frames": 5,
+    "location": "atlas\\environment.room-observatory-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "environment.time-day",
+    "frames": 9,
+    "location": "atlas\\environment.time-day-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "environment.weather-clear",
+    "frames": 9,
+    "location": "atlas\\environment.weather-clear-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "office.blower",
+    "frames": 8,
+    "location": "atlas\\office.blower-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "office.cleaner",
+    "frames": 12,
+    "location": "atlas\\office.cleaner-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "office.coffee",
+    "frames": 13,
+    "location": "atlas\\office.coffee-observatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "atlas",
+    "action": "office.country-hat",
+    "frames": 14,
+    "location": "atlas\\office.country-hat-observatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "atlas",
+    "action": "office.desk-pop",
+    "frames": 19,
+    "location": "atlas\\office.desk-pop-observatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "atlas",
+    "action": "office.desk-top",
+    "frames": 27,
+    "location": "atlas\\office.desk-top-observatory",
+    "sheetPairs": 3
+  },
+  {
+    "character": "atlas",
+    "action": "office.duck-squeak-1",
+    "frames": 27,
+    "location": "atlas\\office.duck-squeak-1-observatory",
+    "sheetPairs": 3
+  },
+  {
+    "character": "atlas",
+    "action": "office.hat",
+    "frames": 10,
+    "location": "atlas\\office.hat-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "office.popper",
+    "frames": 10,
+    "location": "atlas\\office.popper-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "office.smoke-break",
+    "frames": 27,
+    "location": "atlas\\office.smoke-break-observatory",
+    "sheetPairs": 3
+  },
+  {
+    "character": "atlas",
+    "action": "outdoors.dragonfly",
+    "frames": 8,
+    "location": "atlas\\outdoors.dragonfly-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "outdoors.fireflies",
+    "frames": 11,
+    "location": "atlas\\outdoors.fireflies-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.expression-concerned",
+    "frames": 5,
+    "location": "atlas\\pose.expression-concerned-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.expression-determined",
+    "frames": 5,
+    "location": "atlas\\pose.expression-determined-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.expression-neutral",
+    "frames": 5,
+    "location": "atlas\\pose.expression-neutral-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.gaze-right",
+    "frames": 5,
+    "location": "atlas\\pose.gaze-right-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.leftArmDepth-behind",
+    "frames": 5,
+    "location": "atlas\\pose.leftArmDepth-behind-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.preset-working",
+    "frames": 5,
+    "location": "atlas\\pose.preset-working-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.rightShoulder",
+    "frames": 5,
+    "location": "atlas\\pose.rightShoulder-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.rightWrist",
+    "frames": 5,
+    "location": "atlas\\pose.rightWrist-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "pose.view-front",
+    "frames": 5,
+    "location": "atlas\\pose.view-front-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "receiving.bolt-funny-a",
+    "frames": 16,
+    "location": "atlas\\receiving.bolt-funny-a-observatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "atlas",
+    "action": "receiving.reginald-funny-b",
+    "frames": 17,
+    "location": "atlas\\receiving.reginald-funny-b-observatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "atlas",
+    "action": "receiving.unknown",
+    "frames": 5,
+    "location": "atlas\\receiving.unknown-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "receiving.zip-normal",
+    "frames": 17,
+    "location": "atlas\\receiving.zip-normal-observatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "atlas",
+    "action": "work.consultation",
+    "frames": 80,
+    "location": "atlas\\work.consultation-observatory",
+    "sheetPairs": 7
+  },
+  {
+    "character": "atlas",
+    "action": "work.dispatch",
+    "frames": 52,
+    "location": "atlas\\work.dispatch-observatory",
+    "sheetPairs": 5
+  },
+  {
+    "character": "atlas",
+    "action": "work.local",
+    "frames": 36,
+    "location": "atlas\\work.local-observatory",
+    "sheetPairs": 3
+  },
+  {
+    "character": "atlas",
+    "action": "work.review",
+    "frames": 28,
+    "location": "atlas\\work.review-observatory",
+    "sheetPairs": 3
+  },
+  {
+    "character": "atlas",
+    "action": "work.split",
+    "frames": 62,
+    "location": "atlas\\work.split-observatory",
+    "sheetPairs": 6
+  },
+  {
+    "character": "atlas",
+    "action": "worker.attention-consultation",
+    "frames": 7,
+    "location": "atlas\\worker.attention-consultation-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.attention-continuity",
+    "frames": 6,
+    "location": "atlas\\worker.attention-continuity-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.attention-director",
+    "frames": 7,
+    "location": "atlas\\worker.attention-director-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.attention-intake",
+    "frames": 7,
+    "location": "atlas\\worker.attention-intake-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.attention-look-up",
+    "frames": 7,
+    "location": "atlas\\worker.attention-look-up-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.attention-pen-adjust",
+    "frames": 52,
+    "location": "atlas\\worker.attention-pen-adjust-observatory",
+    "sheetPairs": 5
+  },
+  {
+    "character": "atlas",
+    "action": "worker.attention-thinking",
+    "frames": 7,
+    "location": "atlas\\worker.attention-thinking-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.idle-chin",
+    "frames": 11,
+    "location": "atlas\\worker.idle-chin-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.idle-doze",
+    "frames": 6,
+    "location": "atlas\\worker.idle-doze-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.idle-fidget",
+    "frames": 6,
+    "location": "atlas\\worker.idle-fidget-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.idle-patient",
+    "frames": 5,
+    "location": "atlas\\worker.idle-patient-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.idle-pen",
+    "frames": 10,
+    "location": "atlas\\worker.idle-pen-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.idle-relax",
+    "frames": 9,
+    "location": "atlas\\worker.idle-relax-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.idle-sleep",
+    "frames": 6,
+    "location": "atlas\\worker.idle-sleep-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.wake-alarm",
+    "frames": 6,
+    "location": "atlas\\worker.wake-alarm-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.wake-bird",
+    "frames": 6,
+    "location": "atlas\\worker.wake-bird-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "atlas",
+    "action": "worker.wake-spontaneous",
+    "frames": 6,
+    "location": "atlas\\worker.wake-spontaneous-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "camera.receiving-desk-drop",
+    "frames": 18,
+    "location": "aureus\\camera.receiving-desk-drop-conservatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "camera.wrist-check",
+    "frames": 8,
+    "location": "aureus\\camera.wrist-check-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.inbound-classic",
+    "frames": 5,
+    "location": "aureus\\environment.inbound-classic-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.machine-retro",
+    "frames": 5,
+    "location": "aureus\\environment.machine-retro-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.outlet-classic",
+    "frames": 5,
+    "location": "aureus\\environment.outlet-classic-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.room-conservatory",
+    "frames": 5,
+    "location": "aureus\\environment.room-conservatory-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.time-auto",
+    "frames": 9,
+    "location": "aureus\\environment.time-auto-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.time-dusk",
+    "frames": 9,
+    "location": "aureus\\environment.time-dusk-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.tube-original",
+    "frames": 5,
+    "location": "aureus\\environment.tube-original-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.weather-cloudy",
+    "frames": 9,
+    "location": "aureus\\environment.weather-cloudy-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "environment.weather-rainbow",
+    "frames": 9,
+    "location": "aureus\\environment.weather-rainbow-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "office.birthday",
+    "frames": 21,
+    "location": "aureus\\office.birthday-conservatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "office.blower",
+    "frames": 8,
+    "location": "aureus\\office.blower-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "office.country-hat",
+    "frames": 14,
+    "location": "aureus\\office.country-hat-conservatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "office.delivery-cart",
+    "frames": 12,
+    "location": "aureus\\office.delivery-cart-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "office.desk-keepsake",
+    "frames": 22,
+    "location": "aureus\\office.desk-keepsake-conservatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "office.desk-pop",
+    "frames": 19,
+    "location": "aureus\\office.desk-pop-conservatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "office.hat",
+    "frames": 10,
+    "location": "aureus\\office.hat-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "office.popper",
+    "frames": 10,
+    "location": "aureus\\office.popper-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "office.smoke-break",
+    "frames": 27,
+    "location": "aureus\\office.smoke-break-conservatory",
+    "sheetPairs": 3
+  },
+  {
+    "character": "aureus",
+    "action": "outdoors.balloon",
+    "frames": 13,
+    "location": "aureus\\outdoors.balloon-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "outdoors.satellite",
+    "frames": 11,
+    "location": "aureus\\outdoors.satellite-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "pose.armDepth-front",
+    "frames": 5,
+    "location": "aureus\\pose.armDepth-front-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "pose.gaze-down",
+    "frames": 5,
+    "location": "aureus\\pose.gaze-down-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "pose.leftElbow",
+    "frames": 5,
+    "location": "aureus\\pose.leftElbow-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "pose.preset-thinking",
+    "frames": 5,
+    "location": "aureus\\pose.preset-thinking-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "pose.recline",
+    "frames": 5,
+    "location": "aureus\\pose.recline-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "pose.rightArmDepth-front",
+    "frames": 5,
+    "location": "aureus\\pose.rightArmDepth-front-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "pose.view-right",
+    "frames": 5,
+    "location": "aureus\\pose.view-right-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "receiving.bolt-funny-b",
+    "frames": 17,
+    "location": "aureus\\receiving.bolt-funny-b-conservatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "receiving.tank-normal",
+    "frames": 17,
+    "location": "aureus\\receiving.tank-normal-conservatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "receiving.zip-funny-a",
+    "frames": 17,
+    "location": "aureus\\receiving.zip-funny-a-conservatory",
+    "sheetPairs": 2
+  },
+  {
+    "character": "aureus",
+    "action": "work.continuity",
+    "frames": 80,
+    "location": "aureus\\work.continuity-conservatory",
+    "sheetPairs": 7
+  },
+  {
+    "character": "aureus",
+    "action": "work.dispatch",
+    "frames": 52,
+    "location": "aureus\\work.dispatch-conservatory",
+    "sheetPairs": 5
+  },
+  {
+    "character": "aureus",
+    "action": "work.local",
+    "frames": 36,
+    "location": "aureus\\work.local-conservatory",
+    "sheetPairs": 3
+  },
+  {
+    "character": "aureus",
+    "action": "work.review",
+    "frames": 28,
+    "location": "aureus\\work.review-conservatory",
+    "sheetPairs": 3
+  },
+  {
+    "character": "aureus",
+    "action": "work.split",
+    "frames": 63,
+    "location": "aureus\\work.split-conservatory",
+    "sheetPairs": 6
+  },
+  {
+    "character": "aureus",
+    "action": "worker.attention-consultation",
+    "frames": 7,
+    "location": "aureus\\worker.attention-consultation-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.attention-continuity",
+    "frames": 6,
+    "location": "aureus\\worker.attention-continuity-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.attention-director",
+    "frames": 7,
+    "location": "aureus\\worker.attention-director-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.attention-intake",
+    "frames": 7,
+    "location": "aureus\\worker.attention-intake-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.attention-look-up",
+    "frames": 7,
+    "location": "aureus\\worker.attention-look-up-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.attention-pen-adjust",
+    "frames": 52,
+    "location": "aureus\\worker.attention-pen-adjust-conservatory",
+    "sheetPairs": 5
+  },
+  {
+    "character": "aureus",
+    "action": "worker.attention-thinking",
+    "frames": 7,
+    "location": "aureus\\worker.attention-thinking-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.idle-doze",
+    "frames": 6,
+    "location": "aureus\\worker.idle-doze-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.idle-fidget",
+    "frames": 6,
+    "location": "aureus\\worker.idle-fidget-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.idle-patient",
+    "frames": 5,
+    "location": "aureus\\worker.idle-patient-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.idle-pen",
+    "frames": 10,
+    "location": "aureus\\worker.idle-pen-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.idle-relax",
+    "frames": 9,
+    "location": "aureus\\worker.idle-relax-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.idle-sleep",
+    "frames": 6,
+    "location": "aureus\\worker.idle-sleep-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.wake-alarm",
+    "frames": 6,
+    "location": "aureus\\worker.wake-alarm-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.wake-bird",
+    "frames": 6,
+    "location": "aureus\\worker.wake-bird-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "aureus",
+    "action": "worker.wake-spontaneous",
+    "frames": 6,
+    "location": "aureus\\worker.wake-spontaneous-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "camera.duck-squeak",
+    "frames": 27,
+    "location": "nexus\\camera.duck-squeak-study",
+    "sheetPairs": 3
+  },
+  {
+    "character": "nexus",
+    "action": "environment.desk-slate",
+    "frames": 5,
+    "location": "nexus\\environment.desk-slate-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "environment.inbound-transit",
+    "frames": 5,
+    "location": "nexus\\environment.inbound-transit-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "environment.machine-smart",
+    "frames": 5,
+    "location": "nexus\\environment.machine-smart-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "environment.outlet-transit",
+    "frames": 5,
+    "location": "nexus\\environment.outlet-transit-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "environment.room-study",
+    "frames": 5,
+    "location": "nexus\\environment.room-study-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "environment.time-dawn",
+    "frames": 9,
+    "location": "nexus\\environment.time-dawn-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "environment.tube-copper",
+    "frames": 5,
+    "location": "nexus\\environment.tube-copper-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "environment.weather-auto",
+    "frames": 9,
+    "location": "nexus\\environment.weather-auto-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "environment.weather-snow",
+    "frames": 9,
+    "location": "nexus\\environment.weather-snow-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "office.blower",
+    "frames": 8,
+    "location": "nexus\\office.blower-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "office.cart-double-take-1",
+    "frames": 12,
+    "location": "nexus\\office.cart-double-take-1-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "office.country-hat",
+    "frames": 14,
+    "location": "nexus\\office.country-hat-study",
+    "sheetPairs": 2
+  },
+  {
+    "character": "nexus",
+    "action": "office.desk-pop",
+    "frames": 19,
+    "location": "nexus\\office.desk-pop-study",
+    "sheetPairs": 2
+  },
+  {
+    "character": "nexus",
+    "action": "office.duck-squeak-0",
+    "frames": 27,
+    "location": "nexus\\office.duck-squeak-0-study",
+    "sheetPairs": 3
+  },
+  {
+    "character": "nexus",
+    "action": "office.hat",
+    "frames": 10,
+    "location": "nexus\\office.hat-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "office.passer-walking",
+    "frames": 8,
+    "location": "nexus\\office.passer-walking-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "office.popper",
+    "frames": 10,
+    "location": "nexus\\office.popper-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "office.smoke-break",
+    "frames": 27,
+    "location": "nexus\\office.smoke-break-study",
+    "sheetPairs": 3
+  },
+  {
+    "character": "nexus",
+    "action": "outdoors.butterfly",
+    "frames": 10,
+    "location": "nexus\\outdoors.butterfly-conservatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "outdoors.leaf",
+    "frames": 10,
+    "location": "nexus\\outdoors.leaf-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.blink",
+    "frames": 5,
+    "location": "nexus\\pose.blink-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.expression-delighted",
+    "frames": 5,
+    "location": "nexus\\pose.expression-delighted-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.expression-happy",
+    "frames": 5,
+    "location": "nexus\\pose.expression-happy-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.gaze-left",
+    "frames": 5,
+    "location": "nexus\\pose.gaze-left-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.leftArmDepth-front",
+    "frames": 5,
+    "location": "nexus\\pose.leftArmDepth-front-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.leftShoulder",
+    "frames": 5,
+    "location": "nexus\\pose.leftShoulder-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.leftWrist",
+    "frames": 5,
+    "location": "nexus\\pose.leftWrist-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.preset-rest",
+    "frames": 5,
+    "location": "nexus\\pose.preset-rest-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.view-left",
+    "frames": 5,
+    "location": "nexus\\pose.view-left-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "pose.view-thinking",
+    "frames": 5,
+    "location": "nexus\\pose.view-thinking-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "receiving.bolt-normal",
+    "frames": 15,
+    "location": "nexus\\receiving.bolt-normal-study",
+    "sheetPairs": 2
+  },
+  {
+    "character": "nexus",
+    "action": "receiving.email",
+    "frames": 14,
+    "location": "nexus\\receiving.email-study",
+    "sheetPairs": 2
+  },
+  {
+    "character": "nexus",
+    "action": "receiving.reginald-funny-a",
+    "frames": 17,
+    "location": "nexus\\receiving.reginald-funny-a-study",
+    "sheetPairs": 2
+  },
+  {
+    "character": "nexus",
+    "action": "receiving.tank-funny-b",
+    "frames": 17,
+    "location": "nexus\\receiving.tank-funny-b-study",
+    "sheetPairs": 2
+  },
+  {
+    "character": "nexus",
+    "action": "work.dispatch",
+    "frames": 51,
+    "location": "nexus\\work.dispatch-study",
+    "sheetPairs": 5
+  },
+  {
+    "character": "nexus",
+    "action": "work.local",
+    "frames": 35,
+    "location": "nexus\\work.local-study",
+    "sheetPairs": 3
+  },
+  {
+    "character": "nexus",
+    "action": "work.overlap",
+    "frames": 87,
+    "location": "nexus\\work.overlap-study",
+    "sheetPairs": 8
+  },
+  {
+    "character": "nexus",
+    "action": "work.review",
+    "frames": 28,
+    "location": "nexus\\work.review-study",
+    "sheetPairs": 3
+  },
+  {
+    "character": "nexus",
+    "action": "work.split",
+    "frames": 61,
+    "location": "nexus\\work.split-study",
+    "sheetPairs": 6
+  },
+  {
+    "character": "nexus",
+    "action": "worker.attention-consultation",
+    "frames": 7,
+    "location": "nexus\\worker.attention-consultation-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.attention-continuity",
+    "frames": 6,
+    "location": "nexus\\worker.attention-continuity-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.attention-director",
+    "frames": 7,
+    "location": "nexus\\worker.attention-director-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.attention-intake",
+    "frames": 7,
+    "location": "nexus\\worker.attention-intake-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.attention-look-up",
+    "frames": 7,
+    "location": "nexus\\worker.attention-look-up-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.attention-pen-adjust",
+    "frames": 51,
+    "location": "nexus\\worker.attention-pen-adjust-study",
+    "sheetPairs": 5
+  },
+  {
+    "character": "nexus",
+    "action": "worker.attention-thinking",
+    "frames": 7,
+    "location": "nexus\\worker.attention-thinking-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.idle-chin",
+    "frames": 11,
+    "location": "nexus\\worker.idle-chin-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.idle-doze",
+    "frames": 6,
+    "location": "nexus\\worker.idle-doze-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.idle-fidget",
+    "frames": 6,
+    "location": "nexus\\worker.idle-fidget-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.idle-patient",
+    "frames": 5,
+    "location": "nexus\\worker.idle-patient-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.idle-pen",
+    "frames": 10,
+    "location": "nexus\\worker.idle-pen-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.idle-relax",
+    "frames": 8,
+    "location": "nexus\\worker.idle-relax-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.idle-sleep",
+    "frames": 6,
+    "location": "nexus\\worker.idle-sleep-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.reaction-blocked",
+    "frames": 5,
+    "location": "nexus\\worker.reaction-blocked-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.wake-alarm",
+    "frames": 6,
+    "location": "nexus\\worker.wake-alarm-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.wake-bird",
+    "frames": 6,
+    "location": "nexus\\worker.wake-bird-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "nexus",
+    "action": "worker.wake-spontaneous",
+    "frames": 6,
+    "location": "nexus\\worker.wake-spontaneous-study",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "camera.desk-keepsake",
+    "frames": 21,
+    "location": "pixel\\camera.desk-keepsake-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "camera.window-event",
+    "frames": 13,
+    "location": "pixel\\camera.window-event-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "environment.desk-original",
+    "frames": 5,
+    "location": "pixel\\environment.desk-original-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.inbound-industrial",
+    "frames": 5,
+    "location": "pixel\\environment.inbound-industrial-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.machine-industrial",
+    "frames": 5,
+    "location": "pixel\\environment.machine-industrial-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.outlet-industrial",
+    "frames": 5,
+    "location": "pixel\\environment.outlet-industrial-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.room-bright",
+    "frames": 5,
+    "location": "pixel\\environment.room-bright-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.time-local",
+    "frames": 9,
+    "location": "pixel\\environment.time-local-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.time-night",
+    "frames": 9,
+    "location": "pixel\\environment.time-night-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.tube-nickel",
+    "frames": 5,
+    "location": "pixel\\environment.tube-nickel-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.weather-rain",
+    "frames": 9,
+    "location": "pixel\\environment.weather-rain-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "environment.weather-storm",
+    "frames": 9,
+    "location": "pixel\\environment.weather-storm-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "office.blower",
+    "frames": 8,
+    "location": "pixel\\office.blower-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "office.cart-double-take-0",
+    "frames": 12,
+    "location": "pixel\\office.cart-double-take-0-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "office.country-hat",
+    "frames": 14,
+    "location": "pixel\\office.country-hat-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "office.desk-pop",
+    "frames": 19,
+    "location": "pixel\\office.desk-pop-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "office.fireworks",
+    "frames": 8,
+    "location": "pixel\\office.fireworks-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "office.hat",
+    "frames": 10,
+    "location": "pixel\\office.hat-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "office.passer-rolling",
+    "frames": 8,
+    "location": "pixel\\office.passer-rolling-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "office.popper",
+    "frames": 10,
+    "location": "pixel\\office.popper-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "office.smoke-break",
+    "frames": 27,
+    "location": "pixel\\office.smoke-break-bright",
+    "sheetPairs": 3
+  },
+  {
+    "character": "pixel",
+    "action": "office.thumbs",
+    "frames": 8,
+    "location": "pixel\\office.thumbs-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "office.wrist-check",
+    "frames": 9,
+    "location": "pixel\\office.wrist-check-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "outdoors.birds",
+    "frames": 8,
+    "location": "pixel\\outdoors.birds-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "outdoors.meteor",
+    "frames": 7,
+    "location": "pixel\\outdoors.meteor-observatory",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.armDepth-behind",
+    "frames": 5,
+    "location": "pixel\\pose.armDepth-behind-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.expression-curious",
+    "frames": 5,
+    "location": "pixel\\pose.expression-curious-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.expression-focused",
+    "frames": 5,
+    "location": "pixel\\pose.expression-focused-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.expression-sleepy",
+    "frames": 5,
+    "location": "pixel\\pose.expression-sleepy-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.expression-surprised",
+    "frames": 5,
+    "location": "pixel\\pose.expression-surprised-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.expression-wake",
+    "frames": 5,
+    "location": "pixel\\pose.expression-wake-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.gaze-center",
+    "frames": 5,
+    "location": "pixel\\pose.gaze-center-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.gaze-up",
+    "frames": 5,
+    "location": "pixel\\pose.gaze-up-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.lean",
+    "frames": 5,
+    "location": "pixel\\pose.lean-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.preset-relaxed",
+    "frames": 5,
+    "location": "pixel\\pose.preset-relaxed-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.rightArmDepth-behind",
+    "frames": 5,
+    "location": "pixel\\pose.rightArmDepth-behind-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.rightElbow",
+    "frames": 5,
+    "location": "pixel\\pose.rightElbow-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.tilt",
+    "frames": 5,
+    "location": "pixel\\pose.tilt-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "pose.view-working",
+    "frames": 5,
+    "location": "pixel\\pose.view-working-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "receiving.reginald-normal",
+    "frames": 17,
+    "location": "pixel\\receiving.reginald-normal-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "receiving.tank-funny-a",
+    "frames": 17,
+    "location": "pixel\\receiving.tank-funny-a-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "receiving.zip-funny-b",
+    "frames": 17,
+    "location": "pixel\\receiving.zip-funny-b-bright",
+    "sheetPairs": 2
+  },
+  {
+    "character": "pixel",
+    "action": "work.dispatch",
+    "frames": 51,
+    "location": "pixel\\work.dispatch-bright",
+    "sheetPairs": 5
+  },
+  {
+    "character": "pixel",
+    "action": "work.extended",
+    "frames": 81,
+    "location": "pixel\\work.extended-bright",
+    "sheetPairs": 7
+  },
+  {
+    "character": "pixel",
+    "action": "work.local",
+    "frames": 35,
+    "location": "pixel\\work.local-bright",
+    "sheetPairs": 3
+  },
+  {
+    "character": "pixel",
+    "action": "work.resolve-review",
+    "frames": 28,
+    "location": "pixel\\work.resolve-review-bright",
+    "sheetPairs": 3
+  },
+  {
+    "character": "pixel",
+    "action": "work.review",
+    "frames": 28,
+    "location": "pixel\\work.review-bright",
+    "sheetPairs": 3
+  },
+  {
+    "character": "pixel",
+    "action": "work.split",
+    "frames": 61,
+    "location": "pixel\\work.split-bright",
+    "sheetPairs": 6
+  },
+  {
+    "character": "pixel",
+    "action": "worker.attention-consultation",
+    "frames": 7,
+    "location": "pixel\\worker.attention-consultation-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.attention-continuity",
+    "frames": 6,
+    "location": "pixel\\worker.attention-continuity-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.attention-director",
+    "frames": 7,
+    "location": "pixel\\worker.attention-director-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.attention-intake",
+    "frames": 7,
+    "location": "pixel\\worker.attention-intake-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.attention-look-up",
+    "frames": 7,
+    "location": "pixel\\worker.attention-look-up-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.attention-pen-adjust",
+    "frames": 51,
+    "location": "pixel\\worker.attention-pen-adjust-bright",
+    "sheetPairs": 5
+  },
+  {
+    "character": "pixel",
+    "action": "worker.attention-thinking",
+    "frames": 7,
+    "location": "pixel\\worker.attention-thinking-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.idle-chin",
+    "frames": 11,
+    "location": "pixel\\worker.idle-chin-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.idle-doze",
+    "frames": 6,
+    "location": "pixel\\worker.idle-doze-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.idle-fidget",
+    "frames": 6,
+    "location": "pixel\\worker.idle-fidget-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.idle-patient",
+    "frames": 5,
+    "location": "pixel\\worker.idle-patient-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.idle-pen",
+    "frames": 10,
+    "location": "pixel\\worker.idle-pen-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.idle-relax",
+    "frames": 9,
+    "location": "pixel\\worker.idle-relax-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.idle-sleep",
+    "frames": 6,
+    "location": "pixel\\worker.idle-sleep-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.reaction-arrival",
+    "frames": 5,
+    "location": "pixel\\worker.reaction-arrival-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.wake-alarm",
+    "frames": 6,
+    "location": "pixel\\worker.wake-alarm-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.wake-bird",
+    "frames": 6,
+    "location": "pixel\\worker.wake-bird-bright",
+    "sheetPairs": 1
+  },
+  {
+    "character": "pixel",
+    "action": "worker.wake-spontaneous",
+    "frames": 6,
+    "location": "pixel\\worker.wake-spontaneous-bright",
+    "sheetPairs": 1
+  }
+]

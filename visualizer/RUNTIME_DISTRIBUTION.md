@@ -56,3 +56,8 @@ Runtime a85f798ef000934022b64dcfaba782e4e99552e2 exports 79 payload files totali
 The final Windows standalone check verified every exported Git object, byte count and SHA-256, loaded the actual courier-to-feeder sequence from a cold copy, and passed twelve boundary tests including pickup-to-final refresh and exact entry configuration preservation. [Qualification](prototype/evidence/polish-e/qualification/README.md#standalone-release-and-reproduction) · [Original art/sound provenance](prototype/work-notes/polish-e-provenance.md) · [Entry handoff and publication](prototype/evidence/polish-e/delivery.md).
 
 Each entry receives a separate copy pinned to that same canonical runtime. Neither adapter nor live desk is changed by staging the copy. Old snapshot-only publications remain valid and visually neutral. The optional captured receipt occurrence requires the separately coordinated [Package E source contract](prototype/RUNTIME_INTERFACE.md#av20--package-e-optional-original-capture-evidence); full AV16 remains open.
+
+
+## Package H isolated distribution
+
+Package H uses the same explicit runtime export allowlist and immutable standalone procedure. [H delivery](prototype/evidence/polish-h/delivery-final.md) records the final exact Git source, new release directory, manifest, resolved dependency closure and new Splatter preview. [H quality report](prototype/work-notes/polish-h-closeout.md) distinguishes the broad first-candidate capture and performance receipts from the final affected reruns. Earlier A-G release roots and preview listeners are preserved. No live contest desk is refreshed by this isolated package.

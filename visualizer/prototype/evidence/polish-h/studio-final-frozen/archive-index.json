@@ -1,0 +1,99 @@
+{
+  "runtime": "1ab0b9ca95767dbed7aa8f52d3c8acdf6108b1c9",
+  "browser": "156.0.8078.4",
+  "servedFiles": {
+    "full": 92,
+    "foreground": 88,
+    "pixelMixedPng": 79,
+    "distinctFrozenPaths": 94
+  },
+  "full": {
+    "actions": 207,
+    "referenceRows": 27,
+    "delayedOutcomes": 12,
+    "screenshots": 4,
+    "driver": {
+      "path": "visualizer/prototype/qa/polish-g-studio-full-check.mjs",
+      "sha256": "795414373ae94d8d02ae1178484c127d39cea5e66f42efd501f161641dacbbae",
+      "verifiedAgainstFreeze": true
+    }
+  },
+  "foreground": {
+    "recipes": 5,
+    "exactMarks": 24,
+    "driver": {
+      "path": "visualizer/prototype/qa/polish-h-studio-check.mjs",
+      "bytes": 3803,
+      "sha256": "11750eb5d3ae3e837bd5f505582824c54cfacc4837aa7ea9079fb7fec3f18a9f",
+      "trackedByFreeze": false
+    }
+  },
+  "pixelMixedPng": {
+    "proof": {
+      "phase": "Considering the assignment with the pen clear of the paper",
+      "motion": "Considering the assignment with the pen clear of the paper",
+      "weights": {
+        "front": 0.7905980463624435,
+        "thinking": 0.2094019536375565
+      },
+      "dominant": "#pixel-head-1-visor-front",
+      "animationTime": 14848,
+      "mask": "url(#pixel-head-1-shared-visor)",
+      "useTransform": "translate(0.077 12.054)",
+      "decoded": [
+        1536,
+        865
+      ],
+      "capture": {
+        "version": 1,
+        "source": "synthetic-only",
+        "eventId": "work.overlap",
+        "phase": "Considering the assignment with the pen clear of the paper",
+        "bookmark": null,
+        "targetMs": null,
+        "elapsedMs": 14688,
+        "generation": 1,
+        "character": "pixel",
+        "room": "bright",
+        "styles": {
+          "machine": "retro",
+          "inbound": "classic",
+          "outlet": "classic"
+        },
+        "sound": false,
+        "reducedMotion": false,
+        "speed": 1,
+        "inspection": {
+          "view": "face",
+          "solo": false
+        },
+        "viewBox": "460 120 770 433.59",
+        "width": 1536,
+        "height": 865,
+        "ownership": {
+          "held": [
+            "pen"
+          ],
+          "idlePen": false,
+          "receivingPaper": "intake"
+        }
+      },
+      "files": {
+        "pixel-mixed-export.png": "84ba869c79447d395921c8251c4ded2dc5642835ccc156e963f1c3b29670748b",
+        "pixel-mixed-native.png": "9db919c947f383fd2677fe159acc9a5b63bcf08ea5b7f1c6b46977a9e108a3bb"
+      }
+    },
+    "comparison": {
+      "bytes": 124078,
+      "sha256": "f90dea469ed8f0392f5628d596287a9417efe775e9f77ae6ff2614d609767370"
+    }
+  },
+  "archive": {
+    "directory": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\studio-final-frozen",
+    "manifest": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\studio-final-frozen\\sha256-manifest.json",
+    "bytes": 5925,
+    "sha256": "5517f91e8ba958ef6e2812001277614ae938345ac0f2af71dff2288e7697f8cb",
+    "originals": 34,
+    "originalBytes": 40159187
+  }
+}

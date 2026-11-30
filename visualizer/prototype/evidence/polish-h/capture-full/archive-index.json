@@ -1,0 +1,510 @@
+{
+  "schema": "agent-visualizer.audit-archive.v1",
+  "runtime": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5",
+  "archive": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\final-full",
+  "manifest": "archive-manifest.json",
+  "manifestSha256": "dddb41cf94f406c4b0210378b65983f743a43daa65f75bdfe661e67d9e52cc0f",
+  "files": 7458,
+  "bytes": 6988024844,
+  "plannedCases": 234,
+  "capturedCases": 233,
+  "skippedCases": [
+    {
+      "id": "worker.idle-chin",
+      "character": "aureus",
+      "room": "conservatory",
+      "skipped": "This cast intentionally has no authored expression/chin performance."
+    }
+  ],
+  "originalStagePNGs": 3175,
+  "contactSheets": 754,
+  "nativeRecordings": 0,
+  "companions": [
+    {
+      "id": "ordinary",
+      "directory": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\final-full\\combined\\ordinary",
+      "completed": true,
+      "cases": [
+        {
+          "id": "combined.prop-interaction",
+          "status": "captured",
+          "files": [
+            "combined-top-before.jpg",
+            "combined-top-tap.jpg",
+            "combined-keepsake-before.jpg",
+            "combined-keepsake-tap.jpg",
+            "combined-keepsake-stowed.jpg"
+          ]
+        },
+        {
+          "id": "combined.vehicle-retire",
+          "status": "captured",
+          "files": [
+            "combined-vehicle-before.jpg",
+            "combined-vehicle-egress.jpg",
+            "combined-vehicle-cleared.jpg"
+          ]
+        },
+        {
+          "id": "combined.workload-pace",
+          "status": "captured",
+          "files": [
+            "combined-workload-baseline.jpg",
+            "combined-workload-pending-1.jpg",
+            "combined-workload-pending-2.jpg",
+            "combined-workload-accelerated.jpg",
+            "combined-workload-settled.jpg"
+          ],
+          "scope": "Two real queued demonstration receipts. The current work settles and retains pending items for a later work-start event."
+        },
+        {
+          "id": "combined.work-interruption",
+          "status": "captured",
+          "files": [
+            "combined-top-tap.jpg",
+            "combined-work-admitted.jpg",
+            "combined-writing-after-resume.jpg"
+          ]
+        },
+        {
+          "id": "combined.rotation",
+          "status": "captured",
+          "files": [
+            "combined-writing-after-resume.jpg",
+            "combined-rotated-after-release.jpg"
+          ]
+        },
+        {
+          "id": "combined.camera-interruption",
+          "status": "captured",
+          "files": [
+            "combined-work-closeup.jpg",
+            "combined-camera-interrupted.jpg"
+          ]
+        },
+        {
+          "id": "combined.source-interruption",
+          "status": "captured",
+          "files": [
+            "fixture-receiving.jpg",
+            "fixture-interrupted-stale.jpg",
+            "fixture-reconnected-waiting.jpg"
+          ]
+        },
+        {
+          "id": "combined.source-waiting",
+          "status": "captured",
+          "files": [
+            "fixture-initial-idle.jpg",
+            "fixture-reconnected-waiting.jpg",
+            "fixture-current-working.jpg",
+            "fixture-back-at-idle.jpg"
+          ]
+        },
+        {
+          "id": "worker.waiting",
+          "status": "fixture-only",
+          "files": [
+            "fixture-reconnected-waiting.jpg"
+          ],
+          "sourceHandlingStatus": "captured",
+          "producerGlanceQualified": false,
+          "scope": "Producer-only by design. Fixture verifies the waiting status and quiet desk."
+        },
+        {
+          "id": "combined.atmosphere-off",
+          "status": "captured",
+          "files": [
+            "pixel-atmosphere-off.jpg",
+            "nexus-atmosphere-off.jpg",
+            "atlas-atmosphere-off.jpg",
+            "aureus-atmosphere-off.jpg"
+          ]
+        }
+      ],
+      "limitation": "Authored fixture captures do not establish the producer-only waiting glance or AV16 live-source qualification."
+    },
+    {
+      "id": "music-workload",
+      "directory": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\final-full\\combined\\music-workload",
+      "completed": true
+    },
+    {
+      "id": "music-cast",
+      "directory": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\final-full\\combined\\music-cast",
+      "completed": true
+    },
+    {
+      "id": "country",
+      "directory": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\final-full\\combined\\country",
+      "completed": true
+    },
+    {
+      "id": "audio-scope",
+      "completed": null,
+      "limitation": "Music companions cover actual deck workload changes/fade, reactive cast motion and Country on/off. SFX audition, subjective listening, and beat-aligned EQ/echo need their separate existing audio checks."
+    }
+  ],
+  "errors": [],
+  "elapsedMs": 1739646,
+  "servedGitPayloads": [
+    {
+      "path": "visualizer/prototype/index.html",
+      "sha256": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2"
+    },
+    {
+      "path": "visualizer/prototype/styles.css",
+      "sha256": "d1d4f4d25ecaf2b14101a286d72cead5e48869ccd5efc996a44ad597deb7b1d0"
+    },
+    {
+      "path": "visualizer/prototype/c18-controls.css",
+      "sha256": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0"
+    },
+    {
+      "path": "visualizer/prototype/c18-ledger.css",
+      "sha256": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97"
+    },
+    {
+      "path": "visualizer/prototype/polish.css",
+      "sha256": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6"
+    },
+    {
+      "path": "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg",
+      "sha256": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260"
+    },
+    {
+      "path": "visualizer/prototype/app.js",
+      "sha256": "c5da24b69d1a4323b05bca0e3e3b286be83a56546fbffc34c6de385a890c7713"
+    },
+    {
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png",
+      "sha256": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c"
+    },
+    {
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png",
+      "sha256": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8"
+    },
+    {
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png",
+      "sha256": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602"
+    },
+    {
+      "path": "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg",
+      "sha256": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495"
+    },
+    {
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png",
+      "sha256": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775"
+    },
+    {
+      "path": "visualizer/prototype/receiving-equipment.mjs",
+      "sha256": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d"
+    },
+    {
+      "path": "visualizer/prototype/receiving-delivery.mjs",
+      "sha256": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a"
+    },
+    {
+      "path": "visualizer/prototype/receiving-arrivals.mjs",
+      "sha256": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58"
+    },
+    {
+      "path": "visualizer/prototype/receiving-couriers.mjs",
+      "sha256": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef"
+    },
+    {
+      "path": "visualizer/prototype/entertainment-director.mjs",
+      "sha256": "82e1a31b9a5e43175843063bab5f7dc1fab0f946e36761cb7c6d15d3094c55c1"
+    },
+    {
+      "path": "visualizer/prototype/desk-props.mjs",
+      "sha256": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74"
+    },
+    {
+      "path": "visualizer/prototype/physical-status.mjs",
+      "sha256": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412"
+    },
+    {
+      "path": "visualizer/prototype/presentation-camera.mjs",
+      "sha256": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3"
+    },
+    {
+      "path": "visualizer/prototype/presentation-shots.mjs",
+      "sha256": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14"
+    },
+    {
+      "path": "visualizer/prototype/desk-gestures.mjs",
+      "sha256": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d"
+    },
+    {
+      "path": "visualizer/prototype/desk-policy.mjs",
+      "sha256": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260"
+    },
+    {
+      "path": "visualizer/prototype/character-audio-polish.mjs",
+      "sha256": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc"
+    },
+    {
+      "path": "visualizer/prototype/atmosphere.mjs",
+      "sha256": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402"
+    },
+    {
+      "path": "visualizer/prototype/mechanical-polish.mjs",
+      "sha256": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb"
+    },
+    {
+      "path": "visualizer/prototype/polish.mjs",
+      "sha256": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b"
+    },
+    {
+      "path": "visualizer/prototype/sandbox-control.mjs",
+      "sha256": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416"
+    },
+    {
+      "path": "visualizer/prototype/scene.js",
+      "sha256": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37"
+    },
+    {
+      "path": "visualizer/prototype/pixel-rig.js",
+      "sha256": "77ccee63fe42e2d2f7338c45025a5ebc76051ff11fd4b475342a3b178322e3a0"
+    },
+    {
+      "path": "visualizer/prototype/pixel-head.js",
+      "sha256": "f480127fe1b6ce77d4f7aab919dc45104f92c51c842180b08f7d25a0e81f27a7"
+    },
+    {
+      "path": "visualizer/prototype/preview-state.js",
+      "sha256": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4"
+    },
+    {
+      "path": "visualizer/prototype/motion.js",
+      "sha256": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0"
+    },
+    {
+      "path": "visualizer/prototype/observations.js",
+      "sha256": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0"
+    },
+    {
+      "path": "visualizer/prototype/c18-idle.mjs",
+      "sha256": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8"
+    },
+    {
+      "path": "visualizer/prototype/work-list.js",
+      "sha256": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867"
+    },
+    {
+      "path": "visualizer/prototype/sound.js",
+      "sha256": "1b2d3a7c91224f528b93b78493326652611ff91a37a6a3513998d9ed7246ecc7"
+    },
+    {
+      "path": "visualizer/prototype/appearance.js",
+      "sha256": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782"
+    },
+    {
+      "path": "visualizer/prototype/environment.js",
+      "sha256": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702"
+    },
+    {
+      "path": "visualizer/prototype/awareness.js",
+      "sha256": "43e40ea375c6f378613ba46eccd9f087f51cf2883ecde85cbeb7f53a90bbb541"
+    },
+    {
+      "path": "visualizer/prototype/living-workshop.mjs",
+      "sha256": "dd29caa51f292c5c0e7b79c89f3607c2a4a0b01c78eacb26e38b7bf13e936bd2"
+    },
+    {
+      "path": "visualizer/prototype/country-wardrobe.mjs",
+      "sha256": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e"
+    },
+    {
+      "path": "visualizer/prototype/worker-attachments.mjs",
+      "sha256": "f6b7913b51e76cc3f8787d386eb362af09282f13b56b1029bd8adb7a11140583"
+    },
+    {
+      "path": "visualizer/prototype/automatic-dj.mjs",
+      "sha256": "53b5daeb22948936585e6a7ed6bf345fbfa7fd3db906211eb8dbbf742f5877b6"
+    },
+    {
+      "path": "visualizer/prototype/observation-feed.mjs",
+      "sha256": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351"
+    },
+    {
+      "path": "visualizer/prototype/office-comedy.mjs",
+      "sha256": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4"
+    },
+    {
+      "path": "visualizer/prototype/grips.js",
+      "sha256": "95746648d4b2cc5fee763ed0b72981387e758ff4d80152ab70ae5e9e45345f43"
+    },
+    {
+      "path": "visualizer/prototype/scene-finishing.js",
+      "sha256": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5"
+    },
+    {
+      "path": "visualizer/prototype/hat-dressing.mjs",
+      "sha256": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6"
+    },
+    {
+      "path": "visualizer/prototype/personality.js",
+      "sha256": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68"
+    },
+    {
+      "path": "visualizer/prototype/cowboy-hats.mjs",
+      "sha256": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2"
+    },
+    {
+      "path": "visualizer/prototype/office-story-audio.mjs",
+      "sha256": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e"
+    },
+    {
+      "path": "visualizer/prototype/music-tags.mjs",
+      "sha256": "9a7aca22c16f3476eb893f862393c0188a4d4550ac385eb78e0cf50063687f39"
+    },
+    {
+      "path": "visualizer/prototype/music-motion.mjs",
+      "sha256": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991"
+    },
+    {
+      "path": "visualizer/prototype/automatic-dj-core.mjs",
+      "sha256": "bd744ce75be9d4d3aeb2f8872234875ee7e6c638551de0f1262146f65f748d72"
+    },
+    {
+      "path": "visualizer/prototype/c18-dj-library.mjs",
+      "sha256": "de3863427aa2df36e54566c4c715304d693f957c81596b71ce817571c8fcb4bf"
+    },
+    {
+      "path": "visualizer/prototype/colleague-exchange.mjs",
+      "sha256": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697"
+    },
+    {
+      "path": "visualizer/prototype/office-stories.mjs",
+      "sha256": "05c993708ce82fc524b5d1d9f3325d18e9f5ab557033aced53613d11ab4d28f9"
+    },
+    {
+      "path": "visualizer/prototype/office-vehicles.mjs",
+      "sha256": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31"
+    },
+    {
+      "path": "visualizer/prototype/desk-pop-board.mjs",
+      "sha256": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150"
+    },
+    {
+      "path": "visualizer/prototype/background-colleagues.mjs",
+      "sha256": "69093b7abb9dde1e45a8535c5beb2606ea0ee10125b005ce8ac7718a37e590b6"
+    },
+    {
+      "path": "visualizer/prototype/desk-pop-shot.mjs",
+      "sha256": "ab4d494666a85bd5f66ef14296c3c65cfc8839d908a46d91bc4be85add7a4edb"
+    },
+    {
+      "path": "visualizer/prototype/office-boss.mjs",
+      "sha256": "f9416e51c388a43358985a458c45a78248c6406556b7ced8bbbe9a30064eaa93"
+    },
+    {
+      "path": "visualizer/prototype/ceiling-impact.mjs",
+      "sha256": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2"
+    },
+    {
+      "path": "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg",
+      "sha256": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df"
+    },
+    {
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png",
+      "sha256": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad"
+    },
+    {
+      "path": "visualizer/prototype/test-studio-runtime.mjs",
+      "sha256": "cd0dd9225183e70a134000fa21e3ef3cf7e1d90515eba9deb4ca2cd6ce571aaa"
+    },
+    {
+      "path": "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png",
+      "sha256": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793"
+    },
+    {
+      "path": "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png",
+      "sha256": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31"
+    },
+    {
+      "path": "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png",
+      "sha256": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991"
+    },
+    {
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png",
+      "sha256": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8"
+    },
+    {
+      "path": "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png",
+      "sha256": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6"
+    },
+    {
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png",
+      "sha256": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef"
+    },
+    {
+      "path": "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png",
+      "sha256": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6"
+    },
+    {
+      "path": "visualizer/assets/c18-environments/observatory.webp",
+      "sha256": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95"
+    },
+    {
+      "path": "visualizer/assets/c18-environments/conservatory.webp",
+      "sha256": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d"
+    },
+    {
+      "path": "visualizer/prototype/test-studio-catalog.mjs",
+      "sha256": "33e8a0ea7eb3e506d8ee93fad2c399ec5807f813a2b7caf3f0ed63b60ff64814"
+    },
+    {
+      "path": "visualizer/prototype/test-studio-inspector.mjs",
+      "sha256": "e1778e68ced3aa5e20c1cc17bd2949e4d67a26afbfa66a0adfa2b762069e3c1d"
+    },
+    {
+      "path": "visualizer/prototype/test-studio-performers.mjs",
+      "sha256": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29"
+    },
+    {
+      "path": "visualizer/prototype/cast-rig.js",
+      "sha256": "a63ef945d07e41a16d9b9f55a44ec945e15ac4be88a5680d3dca19a1780a287c"
+    },
+    {
+      "path": "visualizer/prototype/cinematic-rig.js",
+      "sha256": "f37a6933cd6265a935649b2fad4517028ed513f9e3be407413b8f6995184dede"
+    },
+    {
+      "path": "visualizer/prototype/cast-registration.json",
+      "sha256": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26"
+    },
+    {
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png",
+      "sha256": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049"
+    },
+    {
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png",
+      "sha256": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85"
+    },
+    {
+      "path": "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png",
+      "sha256": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+    },
+    {
+      "path": "visualizer/assets/c18-environments/slate.webp",
+      "sha256": "5c80c9207bf5b500784fcf1a620d0c92f9b8c7bfa07842eb471732648d628a95"
+    },
+    {
+      "path": "visualizer/assets/c18-environments/maple.webp",
+      "sha256": "bad47437fa17cd52288edbb2848fa8fc21e961a6f195075260544ec58e22439a"
+    },
+    {
+      "path": "visualizer/assets/c18-environments/nickel.webp",
+      "sha256": "78d0ecb548b576deaf9c27a30b1e46d46cd55fc3ea78ac233d61d3d3c439ae10"
+    },
+    {
+      "path": "visualizer/assets/c18-environments/copper.webp",
+      "sha256": "cf9f04be019321f80ed8aaa0497c59178b5d37bda0189fe353ca5c80bf4f5d59"
+    }
+  ],
+  "reviewStatus": "Execution complete; consult separately attributed visual reviews.",
+  "sourcesMeaning": "Every direct-audit served payload matched the exact selected Git blob. Companion receipts retain their own served hashes."
+}

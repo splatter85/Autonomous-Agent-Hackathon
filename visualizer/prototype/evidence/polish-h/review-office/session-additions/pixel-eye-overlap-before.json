@@ -1,0 +1,58 @@
+{
+  "runtime": "c0a8b4c15de4ae045a6a22e9582397a16da33ec5",
+  "method": "Ordered actual Chromium screenshots; controlled ordinary viewer, 16 ms frame clock",
+  "timingSource": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-h\\before-worker\\pixel-eye-probe\\pixel-eye-transition.json",
+  "timingSha256": "58786bcec90f224dba5cd898789f188052e3a913148bcf932cd714b975303b45",
+  "timelineSamples": 57,
+  "paintedSamples": 32,
+  "dualWeightsOverPoint15": [
+    29408,
+    29424,
+    29440,
+    29456
+  ],
+  "panels": [
+    {
+      "path": "pixel-eye-overlap-before-1.jpg",
+      "sha256": "7f4e95af7f56645db60bb27f7f9f4ef52ea68dc9073740cdf703585b6614ba5e"
+    },
+    {
+      "path": "pixel-eye-overlap-before-2.jpg",
+      "sha256": "dc273e64b895a399b549ffce14197e4818c80e9480151867a0672265607e2033"
+    }
+  ],
+  "paintedSha256": {
+    "eye-29056.png": "d6ee78551791ddfa5d5202fbabb4927809dd40b87d2383998eee9f8221322961",
+    "eye-29088.png": "c5759cc345b0af057f2de37623caacb1e0f75b87e4136ab1fed177605883e60a",
+    "eye-29104.png": "a93adb7f4c734682b71c3354ec4ee82c3344278f875e1e7bcf8a0c9e23261e17",
+    "eye-29120.png": "33988ec3f7e0cd65ad2d443fd7ff99ae03f13101c95fe2e3e3f2976864cb5157",
+    "eye-29152.png": "3804b5c42435fd63ed601187a3cd744660ecfbb948a39c884e482ada78eacab7",
+    "eye-29184.png": "ae547607cc8281df32ce2d7d849d1cebdac80bc408542301d4d87453e0b37a94",
+    "eye-29216.png": "1e3914725020afff17d9683d3641b293d962579a7a6a1c3e7474ce383524c147",
+    "eye-29248.png": "77ad490327a6734efd813c04e0e4a0ddd14e9db01d07c6fd319c9f70eead9bcd",
+    "eye-29280.png": "8bd9b2a4b9fc5124124cbe3f23ef3cda135898eb662878a5e8a6786e4e7180e1",
+    "eye-29312.png": "adb627a0a66dcdca295c9d0868dbceab96cbb61b4e7db55a617c853bea766e0f",
+    "eye-29344.png": "adb627a0a66dcdca295c9d0868dbceab96cbb61b4e7db55a617c853bea766e0f",
+    "eye-29376.png": "112d93e54190f3bec8edee039430518605023ff532ce0253f5d9237e2e285fb1",
+    "eye-29408.png": "bade1671acda6d40ea326946d9b9add4f59b92fb528b5e0735f5501a789a982e",
+    "eye-29424.png": "7ec7d899d9f0f80275ab64003f53d74466c1237eb6d06962a55426dac22ff287",
+    "eye-29440.png": "592a650fd831bc45b7e236a68884559dc91e9ed1ee5327e5d26ba0824fe05dba",
+    "eye-29456.png": "79eb4f29a055e151b0feac58961ae1fd4425bd3d9fc219e67b0cdcd2072d87ce",
+    "eye-29472.png": "870a8fe5d9cc84bf87832ec5cfc0cbdd735928ef2be9664d3868b40f8a083f4f",
+    "eye-29504.png": "23323877d0f4d91e1965c387cc012808e68cf1e387b4fd40de44f033ff43f11d",
+    "eye-29536.png": "8a2a917120900189646e4700c53b4255d35c8da25df98d3655a29daecb6dbee9",
+    "eye-29568.png": "d743ce8fda06b04067b1046660d166787e6a70d3d7abecb925438fe37eab5e71",
+    "eye-29600.png": "e2c9469cc40ced18e0386061d905916f1db599eca115e76d06c437569dc82068",
+    "eye-29632.png": "3ae3b71dbafa3c98032aab0ffbd619528aac04d247d4264fa77cc0958105e596",
+    "eye-29664.png": "4299fda2378fbb55cdc088147b84996467664502db510d24142616542ca3ec7d",
+    "eye-29696.png": "a822be2c8d4bdadf340b506a76756ba292b001b3487c1207bd8e9a7c92f663c3",
+    "eye-29728.png": "609d4bda16762c45fd2d723da7db4c8a82b84daf51ff119aede48e856c70c1fe",
+    "eye-29760.png": "9106c39abf6eb2f8885ad93d2af2b4b2a8564eac4b2602d496d44178caf9c333",
+    "eye-29792.png": "7b247414f328766f5cf7874283104b8033ab9ac4a8916057f376d63f60071693",
+    "eye-29824.png": "e280ae090479dac4bc61851682cc270a1c13d94444b53d4719da3b0a14f9477d",
+    "eye-29856.png": "d34b6287e4271ae013c78366c87c71837be00db2a3213206217a78bf886fa887",
+    "eye-29888.png": "ec64352b5dcc4ad59fe5622d8700a1dcccb33f0f6e2cd2ca795e03b23c41a6af",
+    "eye-29920.png": "771a306006182fec2337cc033e7f775d3d924daa0cb245bd081e2817302e8db9",
+    "eye-29952.png": "1e2938cd55836e37b0c86e2acce01200c8d67cabd037068ce20e1c4c1c96b164"
+  }
+}

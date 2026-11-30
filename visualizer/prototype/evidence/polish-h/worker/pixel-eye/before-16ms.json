@@ -1,0 +1,1216 @@
+[
+  {
+    "time": 29056,
+    "weights": {
+      "front": 0.9948307333430529,
+      "working": 0.005169266656947058
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.02816167776103793,
+      0.8609779218872853
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29056.png"
+  },
+  {
+    "time": 29072,
+    "weights": {
+      "front": 0.9561638722845897,
+      "thinking": 0.04383612771541038
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.02831488511455369,
+      0.8609842007099227
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29088,
+    "weights": {
+      "front": 0.7905980463624435,
+      "thinking": 0.2094019536375565
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028415443612172745,
+      0.8609883218500425
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29088.png"
+  },
+  {
+    "time": 29104,
+    "weights": {
+      "front": 0.5551631433153519,
+      "thinking": 0.44483685668464806
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028481445740734815,
+      0.860991026783255
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29104.png"
+  },
+  {
+    "time": 29120,
+    "weights": {
+      "front": 0.3071876366817321,
+      "thinking": 0.6928123633182679
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.02852476660448943,
+      0.8609928021811962
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29120.png"
+  },
+  {
+    "time": 29136,
+    "weights": {
+      "front": 0.10399999999999987,
+      "thinking": 0.8960000000000001
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028553200494082567,
+      0.8609939674734981
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29152,
+    "weights": {
+      "front": 0.002928706808572712,
+      "thinking": 0.9970712931914273
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028571863235480666,
+      0.8609947323195741
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29152.png"
+  },
+  {
+    "time": 29168,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028584112629477625,
+      0.8609952343305453
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29184,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.02859215258727868,
+      0.860995563828235
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29184.png"
+  },
+  {
+    "time": 29200,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028597429658247152,
+      0.8609957800958743
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29216,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028600893293093923,
+      0.8609959220443407
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29216.png"
+  },
+  {
+    "time": 29232,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028603166669067724,
+      0.8609960152130053
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29248,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028604658812017802,
+      0.8609960763647758
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29248.png"
+  },
+  {
+    "time": 29264,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028605638188332644,
+      0.8609961165020802
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29280,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028606281007417786,
+      0.8609961428464229
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29280.png"
+  },
+  {
+    "time": 29296,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.02860670292529548,
+      0.8609961601376785
+    ],
+    "behavior": "",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29312,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.02860697985343846,
+      0.8609961714868903
+    ],
+    "behavior": "pen-adjust",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29312.png"
+  },
+  {
+    "time": 29328,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.02860716161676357,
+      0.8609961789360085
+    ],
+    "behavior": "pen-adjust",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29344,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.028607280918131785,
+      0.8609961838252786
+    ],
+    "behavior": "pen-adjust",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 1,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29344.png"
+  },
+  {
+    "time": 29360,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.02860735922224759,
+      0.8609961870343782
+    ],
+    "behavior": "pen-adjust",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29376,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.5503083201801482,
+      0.8525621844199496
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29376.png"
+  },
+  {
+    "time": 29392,
+    "weights": {
+      "thinking": 1
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.552060179986963,
+      0.8470264799491138
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29408,
+    "weights": {
+      "thinking": 0.8094737408,
+      "front": 0.19052625920000002
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.5557157877760001,
+      0.843393089566236
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29408.png"
+  },
+  {
+    "time": 29424,
+    "weights": {
+      "thinking": 0.635540873165432,
+      "front": 0.36445912683456805
+    },
+    "view": "thinking",
+    "gaze": [
+      -0.5609337738050371,
+      0.8410082936032398
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29424.png"
+  },
+  {
+    "time": 29440,
+    "weights": {
+      "thinking": 0.43768493827160504,
+      "front": 0.562315061728395
+    },
+    "view": "front",
+    "gaze": [
+      -0.5668694518518519,
+      0.8394430195242628
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29440.png"
+  },
+  {
+    "time": 29456,
+    "weights": {
+      "thinking": 0.2508973056,
+      "front": 0.7491026944
+    },
+    "view": "front",
+    "gaze": [
+      -0.572473080832,
+      0.8384156431866918
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29456.png"
+  },
+  {
+    "time": 29472,
+    "weights": {
+      "thinking": 0.10706245278024684,
+      "front": 0.8929375472197532
+    },
+    "view": "front",
+    "gaze": [
+      -0.5767881264165926,
+      0.8377413190199677
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29472.png"
+  },
+  {
+    "time": 29488,
+    "weights": {
+      "thinking": 0.025015911664197477,
+      "front": 0.9749840883358025
+    },
+    "view": "front",
+    "gaze": [
+      -0.579249522650074,
+      0.8372987226069502
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29504,
+    "weights": {
+      "thinking": 0.0006022144000000784,
+      "front": 0.9993977855999999
+    },
+    "view": "front",
+    "gaze": [
+      -0.579981933568,
+      0.8370082219924346
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29504.png"
+  },
+  {
+    "time": 29520,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8368175503002296
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29536,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8366924018757799
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29536.png"
+  },
+  {
+    "time": 29552,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8366102600121339
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29568,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.836556345743593
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29568.png"
+  },
+  {
+    "time": 29584,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8365209588139172
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29600,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364977324060333
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29600.png"
+  },
+  {
+    "time": 29616,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364824876241851
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29632,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364724816269271
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29632.png"
+  },
+  {
+    "time": 29648,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364659141350388
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29664,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364616035252525
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29664.png"
+  },
+  {
+    "time": 29680,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364587742325716
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29696,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364569172106026
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29696.png"
+  },
+  {
+    "time": 29712,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364556983439165
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29728,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364548983339958
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29728.png"
+  },
+  {
+    "time": 29744,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364543732430398
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29760,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364540285966738
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29760.png"
+  },
+  {
+    "time": 29776,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364538023861168
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29792,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.836453653911561
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29792.png"
+  },
+  {
+    "time": 29808,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364535564594614
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29824,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364534924962345
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29824.png"
+  },
+  {
+    "time": 29840,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364534505136151
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29856,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364534229580897
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29856.png"
+  },
+  {
+    "time": 29872,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364534048718675
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29888,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364533930008751
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29888.png"
+  },
+  {
+    "time": 29904,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364533852092833
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29920,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364533800952286
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29920.png"
+  },
+  {
+    "time": 29936,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364533767385905
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    }
+  },
+  {
+    "time": 29952,
+    "weights": {
+      "thinking": 0,
+      "front": 1
+    },
+    "view": "front",
+    "gaze": [
+      -0.58,
+      0.8364533745354424
+    ],
+    "behavior": "intake",
+    "phase": "Considering the assignment with the pen clear of the paper",
+    "queued": 2,
+    "clip": {
+      "x": 427,
+      "y": 438,
+      "width": 228,
+      "height": 148
+    },
+    "file": "eye-29952.png"
+  }
+]

@@ -1,7 +1,8 @@
 {
   "current": [
     "agentware-contest-build",
-    "agent-visualizer"
+    "agent-visualizer",
+    "agent-visualizer-polish-h"
   ],
   "next": [],
   "profile": "eutonos.work-order.v1"

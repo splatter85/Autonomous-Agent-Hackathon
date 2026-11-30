@@ -172,3 +172,10 @@ The owner assigned [Package F](../docs/campaigns/AGENT-VISUALIZER-POLISH-F/READM
 The consolidated gate passes 275 unit tests, 4,340 native timing intervals, twelve complete cleanup sequences, all 88 standalone payloads and twelve export/refresh boundaries. Cold exported normal/studio checks confirm disabled source defaults, isolated storage/DJ behavior and a decoded full-resolution capture. [Closeout](prototype/work-notes/polish-f-closeout.md) and [final delivery](prototype/evidence/polish-f/delivery-final.md) preserve exact scopes, remaining acceptance and native/Git records.
 
 The earlier F1/F2 handoff remains historical. The qualified E release, AV16 and owner visual/listening/fatigue gates remain separate; no main merge, live desk deployment or submission occurred.
+
+
+## Package H - comprehensive animation and visual audit (2026-11-29)
+
+Rick authorized H1-H6 on the established isolated Splatter branch. The [Package H campaign](../docs/campaigns/AGENT-VISUALIZER-POLISH-H/README.md) expands the existing screenshot/animation utility, inventories the current implementation, assigns three native GPT-6.2 Sol Medium reviewers with rotated non-author scrutiny, fixes confirmed defects and qualifies ordinary combined sessions.
+
+The [defect register](prototype/work-notes/polish-h-defect-register.md) separates shared lighting, released-confetti ownership, wet-weather continuity and Pixel's overlapping eye emitters from the bounded Atlas expression refinement and optional artistic choices. The [quality report](prototype/work-notes/polish-h-closeout.md) and [delivery receipt](prototype/evidence/polish-h/delivery-final.md) own the final qualification, exact source/preview and native/publication state. Historical A-G evidence, prior standalone releases, AV16 and owner visual/listening/fatigue acceptance remain separate.
