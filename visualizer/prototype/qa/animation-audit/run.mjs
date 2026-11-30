@@ -53,13 +53,22 @@ export async function runAudit(argv){
  const session=combined||required.some(x=>x!=='combined.music');
  const cases=makeCases({events:resolved,categories,cast:list('cast'),rooms:list('room'),
   takes:(list('takes')??['0']).map(Number),full});
+ const headed=argv.includes('--headed'),motionOnly=argv.includes('--motion-only'),seed=option('seed');
+ if(seed!==undefined){
+  if(!seed.trim()||!Number.isFinite(Number(seed))||Number(seed)<0||Number(seed)>=1)throw Error('Choose a seed from 0 inclusive to 1 exclusive.');
+  if(!cases.length||cases.some(c=>!c.id.startsWith('dance.')))throw Error('Explicit seed/take rehearsal is supported for dance selectors.');
+  for(const c of cases){
+   c.seed=Number(seed);c.seededTake=true;
+   c.performanceOptions={seed:'audit:'+seed+':'+c.take};
+  }
+ }
  const count=option('dance-count'),formation=option('dance-formation'),entrance=option('dance-entrance');
- if(count!==undefined&&!['2','3','4'].includes(count))throw Error('dance-count must be 2, 3 or 4.');
+ if(count!==undefined&&!['1','2','3','4'].includes(count))throw Error('dance-count must be 1 through 4.');
  if(formation!==undefined&&!['line','chevron','stagger'].includes(formation))throw Error('Unknown dance formation.');
  if(entrance!==undefined&&!['left','right','split'].includes(entrance))throw Error('Unknown dance entrance.');
  if(count!==undefined||formation!==undefined||entrance!==undefined){
   if(!cases.length||cases.some(c=>!c.id.startsWith('dance.')))throw Error('Dance options require explicit dance selections.');
-  for(const c of cases)c.performanceOptions={...(count&&{count:Number(count)}),...(formation&&{formation}),...(entrance&&{entrance})};
+  for(const c of cases)c.performanceOptions={...c.performanceOptions,...(count&&{count:Number(count)}),...(formation&&{formation}),...(entrance&&{entrance})};
  }
  const report={version:2,host:os.hostname(),startedAt:new Date().toISOString(),
   commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
@@ -77,9 +86,9 @@ export async function runAudit(argv){
  const began=Date.now();
  try{
   if(cases.length){
-   const h=await setup();report.browser=h.browser.version();
+   const h=await setup({headed});report.browser=h.browser.version();report.headed=h.headed;
    try{
-    for(const c of cases){
+    for(const c of motionOnly?[]:cases){
      if(c.skip){report.cases.push({id:c.id,character:c.character,room:c.room,skipped:c.skip});continue;}
      try{
       const result=await captureCase(h,c,out);report.cases.push(result);
@@ -87,11 +96,11 @@ export async function runAudit(argv){
      }catch(error){report.errors.push({id:c.id,character:c.character,room:c.room,error:error.message});console.error(c.id,error.message);}
      await writeFile(path.join(out,'audit.json'),JSON.stringify({...report,elapsedMs:Date.now()-began,sources:h.sources.current},null,2)+'\n');
     }
-    if(argv.includes('--motion')){
+    if(motionOnly||argv.includes('--motion')){
      const chosen=requested?cases:cases.filter(c=>c.id==='dance.'+c.row.args?.routineId||['office.passer-walking','office.desk-pop','office.smoke-break','receiving.zip-funny-a','camera.wrist-check'].includes(c.id));
      const unique=new Set();
      for(const c of chosen){
-      const filmKey=[c.id,c.character,c.room].join('/');
+      const filmKey=[c.id,c.character,c.room,c.seededTake?c.take:0].join('/');
       if(c.skip||unique.has(filmKey))continue;unique.add(filmKey);
       report.motion.push(await recordCase(h,c,out));
      }

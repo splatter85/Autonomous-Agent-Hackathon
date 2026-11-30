@@ -1,6 +1,6 @@
 # Agent Visualizer — Package I: Music Performance Choreography
 
-Rick explicitly authorized **Phase 1, I1–I3**, on November 29, 2026 (America/Chicago). This execution assignment supersedes the earlier planning-only filing. Native campaign: `agent-visualizer-polish-i`. The complete Package I campaign remains active until its separately reserved Phase 2 is assigned and qualified.
+Rick explicitly authorized **Phase 1, I1–I3**, and subsequently **all Phase 2A–2D** on November 29, 2026 (America/Chicago). Phase 1 is engineering-qualified, natively closed and published; its recovery readback is committed at `7d5aaab12370c33d924ea540d64629e29dbf3e74`. Native campaign: `agent-visualizer-polish-i`. Phase 2 is active under [the current execution plan](PHASE2-PLAN.md); that assignment supersedes historical reserved/unassigned language below. The complete Package I campaign remains active until Phase 2 qualification and delivery.
 
 ## Target and recovery
 

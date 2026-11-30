@@ -7,6 +7,22 @@ const danceRecipes=Object.fromEntries(['side-pocket','walk-up','corner-answer','
 danceRecipes['dance.worker-idle']=[[1000,'Left shoulder'],[1500,'Right shoulder'],[2250,'Shoulder exchange'],[3500,'Right shoulder'],[8100,'Settled']];
 danceRecipes['dance.worker-working']=[[15000,'Approaching the writing passage'],[16000,'Early writing passage'],[16500,'Writing motion'],[17000,'Registered pen and paper']];
 danceRecipes['dance.interrupt-work']=[[6000,'Dancing'],[9800,'Before work'],[10016,'Work priority'],[11600,'Clear floor and incoming work']];
+for (const id of ['cascade-together','together-cascade','cascade-cascade'])
+  danceRecipes['dance.travel-'+id]=danceMarks;
+for (const id of ['none','amber-arc','rose-fan','velvet-mist','prism-cross','relay-blades','neon-tide'])
+  danceRecipes['dance.fx-'+id]=danceMarks;
+const storyPassages={
+  'late-arrival':[[1000,'The missing dancer'],[2500,'Hurrying in'],[4500,'The group notices'],[5600,'Catching the count'],[6250,'Back together']],
+  'wrong-count':[[3500,'Prepare'],[4600,'Wrong count'],[5200,'Partner notices'],[5900,'Hold'],[6500,'Correct the step'],[7200,'Shared count']],
+  solo:[[3100,'Prepare the solo'],[4200,'Spotlight'],[5200,'Solo accent'],[6200,'Answer'],[7150,'Final solo accent']],
+  'bell-investigate':[[3200,'Bell arrives'],[5000,'Inspect the group'],[5800,'Bell investigates'],[6700,'Release'],[8000,'Roll away']],
+  'bell-interrupt':[[3200,'Bell approaches'],[5000,'The dancers notice'],[5800,'Bell interrupts'],[6700,'Release'],[8000,'Roll away']],
+  'bell-join':[[3200,'Bell approaches'],[5000,'The dancers notice'],[5800,'Bell joins the count'],[6700,'Release'],[8000,'Roll away']],
+  'worker-answer':[[4200,'Offer the phrase'],[5250,'Left shoulder answers'],[6250,'Right shoulder answers'],[7100,'Shared ending']]
+};
+for (const [id,passage] of Object.entries(storyPassages))
+  danceRecipes['dance.story-'+id]=[...passage,[10500,'Second formation'],[16000,'Finale'],[18500,'Exit'],[20500,'Clear floor']];
+danceRecipes['dance.story-work-interruption']=danceRecipes['dance.interrupt-work'];
 export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
   ...danceRecipes,
   'office.thumbs': [[400,'Raise'],[1400,'Approval'],[2200,'Lower'],[2600,'Recovery']],
@@ -28,6 +44,7 @@ export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
 
 export const INSPECTION_VIEWS = Object.freeze({
   scene:     {label:'Production camera', box:null},
+  theater:   {label:'Ceiling lights and full stage', box:'0 0 1536 865'},
   ensemble:  {label:'Dancers and floor', box:'0 240 1536 585.3'},
   wardrobe:  {label:'Worker and headwear', box:'225 -64 1120 630.73'},
   worker:    {label:'Worker and desk', box:'345 170 830 467.42'},
@@ -74,6 +91,7 @@ export function createCaptureClock() {
 }
 
 const allowedLayers={
+  theater:['[data-layer="office-life"]'],
   ensemble:['[data-layer="office-life"]'],
   worker:['[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]','[data-layer="intake-paper"]'],
   wardrobe:['[data-layer="chair"]','[data-layer="robot-body"]','[data-layer="foreground-arms"]','[data-layer="desk-props"]','[data-layer="props"]'],

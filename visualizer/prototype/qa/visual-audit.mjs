@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-const comprehensive=process.argv.some(a=>a==='--full'||a==='--inventory-only'||a==='--motion'||a.startsWith('--event=')||a.startsWith('--category=')||a.startsWith('--modules='));
+const comprehensive=process.argv.some(a=>a==='--full'||a==='--inventory-only'||a==='--motion'||a==='--motion-only'||a.startsWith('--event=')||a.startsWith('--category=')||a.startsWith('--modules='));
 if(comprehensive){await (await import('./animation-audit/run.mjs')).runAudit(process.argv.slice(2));}else{
 const out=process.argv[2];if(!out)throw Error('Usage: node qa/visual-audit.mjs OUTPUT [--quick] [--step=32|64|96] [--strict-depth] [--recurring] [--cast=pixel,nexus,atlas,aureus] [--action=work-split,...]');
 const quick=process.argv.includes('--quick');

@@ -424,7 +424,7 @@ function studioPlayback(task,time){
 function beginStudioDance(args={}){
  const kind=args.kind??'ensemble',genre=args.genre??'boy-band';
  if(!['ensemble','worker-idle','worker-working','interrupt-work'].includes(kind))throw new Error('Unknown dance rehearsal.');
- for(const [key,allowed]of [['count',[2,3,4]],['formation',['line','chevron','stagger']],['entrance',['left','right','split']]])
+ for(const [key,allowed]of [['count',[1,2,3,4]],['formation',['line','chevron','stagger']],['entrance',['left','right','split']]])
   if(args[key]!==undefined&&!allowed.includes(args[key]))throw new Error('Unknown dance '+key+'.');
  clearDance('rehearsal');studioDance=null;
  if(kind==='worker-working'){
@@ -435,7 +435,7 @@ function beginStudioDance(args={}){
   done.then(()=>{if(studioDance===task)task.done=true;}).catch(error=>{if(studioDance===task){task.done=true;task.error=String(error);}});
  }else{
   studioDance={kind,genre,start:animationTime,id:'studio-dance-'+(++presentationClock),done:false};
-  if(kind!=='worker-idle'&&!musicPerformance.start(studioPlayback(studioDance,animationTime),{...args,character,synthetic:true,now:animationTime,scope:studioDance.id})){
+  if(kind!=='worker-idle'&&!musicPerformance.start(studioPlayback(studioDance,animationTime),{...args,character,room,synthetic:true,now:animationTime,scope:studioDance.id})){
    studioDance=null;return false;
   }
  }
@@ -461,7 +461,7 @@ function frameStudioDance(time){
   if(elapsed>=11800){task.done=true;return false;}return true;
  }
  const ensembleState=musicPerformance.step(p,{eligible:true,scope:task.id,now:time,automatic:false});
- musicGroove=sampleSeatedGroove(p,{enabled:ensembleState.active,character,strength:Math.min(1,Math.max(0,ensembleState.scoreBeat??0)/3)});
+ musicGroove=sampleSeatedGroove(p,{enabled:ensembleState.active,character,cue:ensembleState.workerCue,strength:Math.min(1,Math.max(0,ensembleState.scoreBeat??0)/3)});
  if(!ensembleState.active){task.done=true;musicGroove=sampleSeatedGroove(null);return false;}
  return true;
 }
@@ -1198,8 +1198,17 @@ async function connectObservationSource(){
  observationFeed=createObservationFeed(source,{onUpdate({view,status,cue:occurrence}){
   if(disposed)return;
   const wasFreshIdle=idleEvidence({observation,feedCurrent:feedStatus==='current'});
+  const previousObservation=observation,previousFeedStatus=feedStatus;
   observation=view??emptyView;
   feedStatus=status;
+  // A new accepted work occurrence or activity change owns the foreground even
+  // when both source cuts say working. Equal-state heartbeats are not arrivals.
+  const activityChanged=previousFeedStatus==='current'&&previousObservation?.quality.activity==='current'&&
+   observation.quality.activity==='current'&&(previousObservation.activeItem!==observation.activeItem||previousObservation.phase!==observation.phase);
+  if(status==='current'&&(['receipt','intake','outbound'].includes(occurrence?.type)||activityChanged)){
+   const hadGroove=musicGroove.leftShoulderLift||musicGroove.rightShoulderLift||musicGroove.shoulderRestDrop;
+   clearDance('source-work-priority');if(hadGroove)renderRig();
+  }
   if(!choreographyRolesQuiet()){
    const hadGroove=musicGroove.leftShoulderLift||musicGroove.rightShoulderLift||musicGroove.shoulderRestDrop;
    clearDance('role-priority');if(hadGroove)renderRig();
@@ -1556,7 +1565,7 @@ function idleFrame(now){
  const playback=dj.getPerformancePlayback?.()??null;
  const stableWork=busy&&!observation&&state.phase==='working'||!!attachedSource&&feedStatus==='current'&&observation?.quality.activity==='current'&&observation.phase==='working'&&observation.activeItem!==null;
  const danceEligible=!STUDIO_MODE&&choreographyRolesQuiet()&&decorativeAllowed&&!reduced&&!presentationReduced()&&!appearanceLoading&&!workInspectOpen&&!receivingSample&&!deskActive&&officeQuiet&&!lastOffice.pending&&!lastWindow?.event&&!idlePerformance.ownsPen&&!wardrobe.handling&&(ambientIdle||stableWork);
- const dance=musicPerformance.step(playback,{eligible:danceEligible,scope:scope+'|'+room+'|'+character,character,now:animationTime});
+ const dance=musicPerformance.step(playback,{eligible:danceEligible,scope:scope+'|'+room+'|'+character,character,room,now:animationTime,elapsedNow:now});
  const rehearsingWork=STUDIO_MODE&&studioDance?.kind==='worker-working'&&!studioDance.done;
  const rehearsalWriting=rehearsingWork&&busy&&state.phase==='working'&&!!held.pen&&penDown&&!penClear&&motion.startsWith('Writing');
  const groovePlayback=rehearsingWork?studioPlayback(studioDance,animationTime):playback;
@@ -1564,7 +1573,7 @@ function idleFrame(now){
  if(!grooveEligible)musicGrooveSince=null;else musicGrooveSince??=animationTime;
  const fade=grooveEligible?Math.min(1,Math.max(0,(animationTime-musicGrooveSince)/350)):0;
  const nextGroove=sampleSeatedGroove(groovePlayback,
-  {enabled:grooveEligible,working:rehearsingWork||musicWorking,character,strength:fade*fade*(3-2*fade)});
+  {enabled:grooveEligible,working:rehearsingWork||musicWorking,character,cue:dance.active?dance.workerCue:null,strength:fade*fade*(3-2*fade)});
  const grooveChanged=['leftShoulderLift','rightShoulderLift','shoulderRestDrop'].some(key=>Math.abs((nextGroove[key]??0)-(musicGroove[key]??0))>.00001);
  musicGroove=nextGroove;
  const pulse=dj.sampleMusicPulse?.(musicEligible)??0;

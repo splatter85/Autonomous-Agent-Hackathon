@@ -86,7 +86,8 @@ export function mountBoss(parent,{country=false}={}){
   path(hand,'M-1 0 L-7 2 L-6 4 L-1 6 L3 3Z',copper,ink,1);
   const wear=country?mountCowboyHat(head,'bell'):null;
   wear?.set({x:-3,y:-139,angle:-2,scale:.9});
-  function set({x,y,scale=1,travel=0,point=0,reprimand=0}){
+  let poseWasMoving=false;
+  function set({x,y,scale=1,travel=0,point=0,reprimand=0,look=0,tilt=0,lean=0,step=0}){
     const gesture=unit(point),yell=unit(reprimand);
     node.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');
     for(const wheel of wheels)wheel(travel/scale);
@@ -96,7 +97,15 @@ export function mountBoss(parent,{country=false}={}){
     elbow.setAttribute('transform','translate('+ex+' '+ey+')');
     hand.setAttribute('transform','translate('+hx+' '+hy+') rotate('+(12-18*gesture)+')');
     finger.setAttribute('d','M-4 -5 L'+(-9-8*gesture)+' '+(-3-2*gesture)+' Q'+(-13-8*gesture)+' '+(-1-2*gesture)+' '+(-9-8*gesture)+' '+(1-2*gesture)+' L-2 0Z');
-    head.setAttribute('transform','rotate('+(-2*gesture-yell*2)+' 0 -96)');
+    const nod=-2*gesture-yell*2+tilt;
+    head.setAttribute('transform',look?'translate('+(look*3)+' 0) rotate('+nod+' 0 -96)':'rotate('+nod+' 0 -96)');
+    if(lean||step){
+      trunk.setAttribute('transform','rotate('+lean+' 0 -37)');
+      arm.setAttribute('transform','rotate('+(-8*step)+' -29 -81)');
+    }else if(poseWasMoving){
+      trunk.removeAttribute('transform');arm.removeAttribute('transform');
+    }
+    poseWasMoving=Boolean(lean||step);
     brows.setAttribute('transform','translate(0 '+(1.6*yell)+')');
     speaker.setAttribute('transform','translate(-13 -107) scale(1 '+(1+.45*yell)+') translate(13 107)');
     node.setAttribute('data-boss-reprimanding',yell>.1?'true':'false');

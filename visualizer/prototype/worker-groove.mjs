@@ -3,13 +3,22 @@
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 
-export function sampleSeatedGroove(playback,{enabled=false,working=false,character='pixel',strength=1}={}) {
+export function sampleSeatedGroove(playback,{enabled=false,working=false,character='pixel',strength=1,cue=null}={}) {
   if(!enabled||!playback?.playing||!Number.isFinite(playback.beat)||!Number.isFinite(playback.confidence)||playback.confidence<.72)
     return {leftShoulderLift:0,rightShoulderLift:0,headBob:0};
   const amount=clamp(Number.isFinite(strength)?strength:0,0,1);
   const amplitude=({pixel:6,nexus:4.5,atlas:4.5,aureus:5.5}[character]??5.5)*(working?.29:1)*amount;
   const wave=Math.cos(Math.PI*playback.beat);
-  const left=Math.max(0,wave)**2,right=Math.max(0,-wave)**2;
+  let left=Math.max(0,wave)**2,right=Math.max(0,-wave)**2;
+  // A finite score may ask for a held answering shoulder on a shared count.
+  // Blend only the existing amplitude: hands, props and work poses remain owned
+  // by their original rig, and writing keeps the same reduced motion budget.
+  const answer=cue&&['left','right'].includes(cue.side)&&Number.isFinite(cue.amount)
+    ?clamp(cue.amount,0,1):0;
+  if(answer){
+    left=left*(1-answer)+(cue.side==='left'?answer:0);
+    right=right*(1-answer)+(cue.side==='right'?answer:0);
+  }
   return {leftShoulderLift:amplitude*left,rightShoulderLift:amplitude*right,
     headBob:(left+right)*(working?.07:.18)*amount,
     // Nexus starts with nearly straight arms. A lowered active rest provides

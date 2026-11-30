@@ -57,3 +57,33 @@ test('Nexus alternates a visible socket lift from its active rest with exact ori
  assert(Math.abs(positions[1]-positions[0]-4.5)<1e-7);
  assert.deepEqual(liftShoulderKeepingWrist(s,e,w,0).shoulder,s);
 });
+
+
+test('authored Worker answer changes shoulder ownership inside the existing contact-safe budget',()=>{
+ const p={playing:true,confidence:1,beat:1};
+ for(const character of ['pixel','nexus','atlas','aureus'])for(const working of [false,true]){
+  const plain=sampleSeatedGroove(p,{enabled:true,character,working});
+  assert(plain.rightShoulderLift>0);
+  const answer=sampleSeatedGroove(p,{enabled:true,character,working,cue:{side:'left',amount:1}});
+  assert.equal(answer.leftShoulderLift,plain.rightShoulderLift);
+  assert.equal(answer.rightShoulderLift,0);
+  if(character==='nexus')assert.equal(answer.shoulderRestDrop,plain.shoulderRestDrop);
+  for(let amount=0;amount<=1;amount+=.05){
+   const sample=sampleSeatedGroove(p,{enabled:true,character,working,cue:{side:'left',amount}});
+   assert(sample.leftShoulderLift+sample.rightShoulderLift<=plain.rightShoulderLift+1e-10);
+  }
+  assert.deepEqual(sampleSeatedGroove(p,{enabled:true,character,working,cue:{side:'left',amount:0}}),plain);
+ }
+});
+test('an authored answer cannot override playback eligibility, confidence or input bounds',()=>{
+ const p={playing:true,confidence:1,beat:1},cue={side:'left',amount:1};
+ for(const bad of [null,{...p,playing:false},{...p,confidence:.71},{...p,beat:NaN}])
+  assert.deepEqual(sampleSeatedGroove(bad,{enabled:true,cue}),{leftShoulderLift:0,rightShoulderLift:0,headBob:0});
+ assert.deepEqual(sampleSeatedGroove(p,{enabled:false,cue}),{leftShoulderLift:0,rightShoulderLift:0,headBob:0});
+ const plain=sampleSeatedGroove(p,{enabled:true});
+ for(const bad of [{side:'up',amount:1},{side:'left',amount:NaN},{side:'left',amount:-5}])
+  assert.deepEqual(sampleSeatedGroove(p,{enabled:true,cue:bad}),plain);
+ const capped=sampleSeatedGroove(p,{enabled:true,cue:{side:'left',amount:99}});
+ assert.equal(capped.leftShoulderLift,plain.rightShoulderLift);
+ assert.equal(capped.rightShoulderLift,0);
+});

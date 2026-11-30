@@ -1,4 +1,8 @@
 import {mountColleague} from './background-colleagues.mjs';
+import {mountBoss} from './office-boss.mjs';
+import {PERFORMANCE_EFFECTS,mountPerformanceEffects,samplePerformanceEffects} from './performance-effects.mjs';
+import {PERFORMANCE_VARIATIONS,PERFORMANCE_STYLES,configureStory,createVariationPolicy,isBell,performanceSeed,
+  routeBeat,sampleStoryBell,sampleWorkerCue,storyEvent,storyGaze,storyGestureKeys} from './performance-variations.mjs';
 
 export const PERFORMANCE_ROUTINES=Object.freeze({
   'boy-band':Object.freeze(['side-pocket','walk-up','corner-answer']),
@@ -23,6 +27,8 @@ function pose(lx,ly,rx,ry,lean=0,head=0,leftLift=0,rightLift=0,leftMode='relax',
 }
 const poses={
   neutral:pose(-8,35,8,35),
+  caught:pose(-19,-20,16,-22,-4,10,7,6,'wave','wave'),
+  question:pose(-29,14,18,-24,5,-8,1,7,'relax','point'),
   sway:pose(-29,20,8,30,-6,5,1,5),
   draw:pose(8,7,-13,0,6,-7,2,8),
   open:pose(-46,-8,36,4,-5,7,6,1,'wave','wave'),
@@ -87,12 +93,12 @@ function casting(count,random){
 }
 
 function formationMark(shape,slot,stations){
-  const count=stations.length,x=stations[slot],rank=slot/(count-1),edge=Math.abs(2*rank-1);
+  const count=stations.length,x=stations[slot],rank=count===1?.5:slot/(count-1),edge=Math.abs(2*rank-1);
   if(shape==='chevron')return {x:x+(rank-.5)*14,y:count===2?517-slot*23:497+19*edge};
   if(shape==='stagger')return {x:x+(slot%2?9:-9),y:slot%2?517:495};
   return {x,y:514};
 }
-function floorMark(plan,actor,beat){
+function scoreFloorMark(plan,actor,beat){
   const {slot,wing}=actor,{totalBeats,routineId,stations}=plan;
   const a=formationMark(plan.formation,slot,stations);
   const b=formationMark(plan.nextFormation,slot,stations);
@@ -102,7 +108,7 @@ function floorMark(plan,actor,beat){
   const exitBeat=totalBeats-6,finale=totalBeats-8;
   if(beat<8){
     const t=clamp(beat/8),arrival=1-(1-t)**1.42;
-    const first=floorMark(plan,actor,8);
+    const first=scoreFloorMark(plan,actor,8);
     return {x:mix(wing.x,first.x,arrival),y:mix(wing.y,first.y,arrival)};
   }
   if(beat>=exitBeat){
@@ -120,6 +126,14 @@ function floorMark(plan,actor,beat){
   // Keep both narrow windows clear as the gesture transfers weight.
   const x=stations[slot]===475?clamp(grooveX,464,485):stations[slot]===987?clamp(grooveX,981,1000):grooveX;
   return {x,y:mark.y+dy*(routineId==='prism-relay'&&slot%2?-1:1)};
+}
+function floorMark(plan,actor,beat){
+  const mark=scoreFloorMark(plan,actor,beat);
+  if(!isBell(plan.variation)||actor.slot!==plan.count-1)return mark;
+  // The exposed right aisle has a distinct, lower skirting-to-floor seam.
+  // Approach it continuously, keeping wheel/shoe anchors on that visible plane.
+  const rightAisle=smooth((mark.x-1250)/102);
+  return {x:mark.x,y:mix(mark.y,538+(mark.y-505)*.14,rightAisle)};
 }
 function gestureKeys(plan,actor){
   const keys=[];
@@ -141,6 +155,11 @@ function gestureKeys(plan,actor){
   }
   add(end,finales[plan.routineId]);add(end+2,'neutral');
   for(let i=end+3;i<=plan.totalBeats;i++)add(i,i%2?'highSwing':'lowSwing');
+  const story=storyGestureKeys(plan,actor);
+  if(story){
+    for(let i=keys.length-1;i>=0;i--)if(keys[i].beat>=story.from&&keys[i].beat<story.to)keys.splice(i,1);
+    for(const [beat,name,flip] of story.keys)add(beat,name,flip);
+  }
   return keys.sort((a,b)=>a.beat-b.beat);
 }
 
@@ -193,27 +212,39 @@ function indexAt(keys,beat){
 export function makePerformanceScore(genre,options={},random=seeded(1),bpm=120){
   const routines=PERFORMANCE_ROUTINES[genre];
   if(!routines)return null;
-  const routineId=options.routineId??choose(routines,random),count=options.count??choose([2,3,4],random);
+  const variation=options.variation??'plain',effects=options.effects??'none';
+  const entryStyle=options.entryStyle??'together',exitStyle=options.exitStyle??'together';
+  if(!PERFORMANCE_VARIATIONS.includes(variation)||!PERFORMANCE_STYLES.includes(entryStyle)||
+      !PERFORMANCE_STYLES.includes(exitStyle)||!PERFORMANCE_EFFECTS[genre].includes(effects))return null;
+  const routineId=options.routineId??choose(routines,random);
+  const count=variation==='solo'?1:options.count??choose([2,3,4],random);
   const formation=options.formation??choose(PERFORMANCE_FORMATIONS,random),entrance=options.entrance??choose(PERFORMANCE_ENTRANCES,random);
-  if(!routines.includes(routineId)||![2,3,4].includes(count)||!PERFORMANCE_FORMATIONS.includes(formation)||!PERFORMANCE_ENTRANCES.includes(entrance))return null;
+  if(!routines.includes(routineId)||!(variation==='solo'||[2,3,4].includes(count))||!PERFORMANCE_FORMATIONS.includes(formation)||!PERFORMANCE_ENTRANCES.includes(entrance))return null;
   const nextFormation=choose(PERFORMANCE_FORMATIONS.filter(v=>v!==formation),random);
   // Atlas's diagonal linkages and Aureus's wide sleeves hide the middle
   // of the rear aisle. The outer alcoves keep the entire cast readable.
   const broadWorker=options.character==='atlas'||options.character==='aureus';
   const lanes=broadWorker?[94,475,987,1412]:[475,600,925,997];
-  const stations=count===4?lanes:count===2?(broadWorker?[475,987]:[475,972]):
+  const stations=count===1?[choose(broadWorker?[475,987]:[475,972],random)]:count===4?lanes:count===2?(broadWorker?[475,987]:[475,972]):
     random()<.5?(broadWorker?lanes.slice(0,3):[475,600,972]):(broadWorker?lanes.slice(1):[475,925,997]);
+  // Pair Bell with a right-wing colleague in the open aisle beyond the dispatch pipe.
+  if(isBell(variation))stations[stations.length-1]=1380;
   // Three middle eights at normal pop tempos. Faster or slower tracks
   // receive whole extra/fewer phrases, preserving the shared finale.
   const phrases=clamp(Math.round((bpm*21/60-16)/8),1,8);
-  const plan={genre,routineId,count,formation,nextFormation,entrance,stations,totalBeats:16+8*phrases};
-  plan.actors=casting(count,random).map((design,slot)=>{
+  const plan={genre,routineId,count,formation,nextFormation,entrance,stations,totalBeats:16+8*phrases,
+    variation,effects,entryStyle,exitStyle,room:options.room??null,policy:options.policy??null};
+  const cast=count===1?[choose(actorCast,random)]:casting(count,random);
+  plan.actors=cast.map((design,slot)=>{
     const fromLeft=entrance==='left'||entrance==='split'&&slot<Math.ceil(count/2);
     const wing={x:fromLeft?-80-(count-1-slot)*82:1616+slot*82,y:512+(slot%2)*9};
-    const actor={...design,slot,wing,scale:.70,role:routineId==='corner-answer'?(slot%2?'answer':'call'):routineId==='prism-relay'?'ripple-'+(slot+1):'ensemble'};
-    actor.path=compilePath(plan,actor);actor.gestures=gestureKeys(plan,actor);
-    return actor;
+    return {...design,slot,wing,scale:.70,role:count===1?'solo':routineId==='corner-answer'?(slot%2?'answer':'call'):routineId==='prism-relay'?'ripple-'+(slot+1):'ensemble'};
   });
+  configureStory(plan,random);
+  for(const actor of plan.actors){
+    actor.path=compilePath(plan,actor);
+    actor.gestures=gestureKeys(plan,actor);
+  }
   return plan;
 }
 function blendGesture(actor,beat,genre){
@@ -237,13 +268,16 @@ function blendGesture(actor,beat,genre){
     headTilt:mix(p.headTilt,q.headTilt,t),leftLift:mix(p.leftLift,q.leftLift,t),rightLift:mix(p.rightLift,q.rightLift,t)};
 }
 function sampleActor(plan,actor,beat,phase){
-  const {path,scale}=actor,i=indexAt(path,beat),from=path[i],to=path[i+1];
-  const t=clamp((beat-from.beat)/(to.beat-from.beat));
-  const movingWing=phase==='entrance'||phase==='exit';
+  const travelBeat=routeBeat(plan,actor,beat);
+  const {path,scale}=actor,i=indexAt(path,travelBeat),from=path[i],to=path[i+1];
+  const t=clamp((travelBeat-from.beat)/(to.beat-from.beat));
+  const movingWing=travelBeat<8||phase==='exit';
   // Travel maintains momentum across shuffle steps. Weight shifts inside
   // the phrase ease from foot to foot and settle exactly on each mark.
   const progress=movingWing?t:smooth(t),x=mix(from.x,to.x,progress),y=mix(from.y,to.y,progress);
-  const frame=blendGesture(actor,beat,plan.genre);
+  // A late actor walks to its own mark as the rest of the company keeps time.
+  const armBeat=plan.variation==='late-arrival'&&actor.slot===plan.leadSlot&&beat<12?travelBeat:beat;
+  const frame=blendGesture(actor,armBeat,plan.genre);
   const finish=plan.totalBeats-8,still=beat>=finish&&beat<finish+2;
   const stride=clamp(Math.hypot(to.x-from.x,to.y-from.y)/9);
   const liftEnvelope=Math.sin(Math.PI*t)**2;
@@ -258,9 +292,9 @@ function sampleActor(plan,actor,beat,phase){
     return {x:(fx-x)/scale,y:(fy-y)/scale-lift,angle:moving?4*Math.sin(2*Math.PI*t)*Math.min(1,distance/6):0,
       planted:!moving||lift<.00001,worldX:fx,worldY:fy-lift*scale,floorY:fy};
   }):null;
-  const opacity=smooth(beat/1.2)*smooth((plan.totalBeats-beat)/1.1);
+  const opacity=smooth(travelBeat/1.2)*smooth((plan.totalBeats-travelBeat)/1.1);
   return {...frame,x,y,scale,opacity,feet,wheels,slot:actor.slot,design:actor.design,service:actor.service,
-    role:actor.role,walking:actor.walking,bob:still?0:(actor.walking?-1.7:.7)*liftEnvelope*stride};
+    role:actor.role,walking:actor.walking,gaze:storyGaze(plan,actor,beat),bob:still?0:(actor.walking?-1.7:.7)*liftEnvelope*stride};
 }
 export function samplePerformanceScore(plan,scoreBeat){
   const beat=clamp(scoreBeat,0,plan.totalBeats),end=plan.totalBeats;
@@ -269,10 +303,14 @@ export function samplePerformanceScore(plan,scoreBeat){
   const count=Math.floor(beat),pulse=scoreBeat<0?0:Math.exp(-6*(beat-count));
   const envelope=smooth((beat-2)/3)*smooth((end-beat)/3);
   const accent=pulse*envelope;
-  return {active:true,genre:plan.genre,routineId:plan.routineId,count:plan.count,entrance:plan.entrance,
+  const state={active:true,genre:plan.genre,routineId:plan.routineId,count:plan.count,entrance:plan.entrance,
+    variation:plan.variation,entryStyle:plan.entryStyle,exitStyle:plan.exitStyle,room:plan.room,policy:plan.policy,
+    event:storyEvent(plan,scoreBeat),bell:sampleStoryBell(plan,beat),workerCue:sampleWorkerCue(plan,beat),
     formation:plan.formation,nextFormation:plan.nextFormation,displayFormation:beat<(Math.min(15,end-14)+Math.min(20,end-9))/2?plan.formation:plan.nextFormation,
     scoreBeat,phase,totalBeats:end,actors:plan.actors.map(actor=>sampleActor(plan,actor,beat,phase)),
     groove:{left:count%2?0:accent,right:count%2?accent:0,accent}};
+  state.effects=samplePerformanceEffects(plan.effects,state);
+  return state;
 }
 
 function validPlayback(p){
@@ -284,6 +322,9 @@ function mountStage(parent,plan){
   const node=parent.ownerDocument.createElementNS('http://www.w3.org/2000/svg','g');
   node.setAttribute('data-music-performance',plan.routineId);
   node.setAttribute('data-genre',plan.genre);
+  node.setAttribute('data-variation',plan.variation);
+  node.setAttribute('data-entry-style',plan.entryStyle);
+  node.setAttribute('data-exit-style',plan.exitStyle);
   node.setAttribute('data-entrance',plan.entrance);
   node.setAttribute('pointer-events','none');
   node.setAttribute('aria-hidden','true');
@@ -292,20 +333,37 @@ function mountStage(parent,plan){
   const fixtures=parent.querySelector?.('[data-life-layer="fixtures"]');
   if(fixtures?.parentNode===parent)parent.insertBefore(node,fixtures);
   else parent.append(node);
+  const effects=mountPerformanceEffects(node,plan.effects);
+  const bell=isBell(plan.variation)?mountBoss(node):null;
+  bell?.node.setAttribute('data-dance-bell',plan.variation);
   const cast=plan.actors.map(actor=>{
     const rig=mountColleague(node,actor.design,{service:actor.service});
     rig.g.setAttribute('data-dance-slot',String(actor.slot));
     rig.g.setAttribute('data-dance-role',actor.role);
+    if(plan.variation!=='plain'){
+      const look=node.ownerDocument.createElementNS('http://www.w3.org/2000/svg','g');
+      look.setAttribute('data-dance-look',actor.design);
+      rig.head.parentNode.insertBefore(look,rig.head);look.append(rig.head);rig.look=look;
+    }
     return rig;
   });
-  let previousOrder='',previousPhase='',previousFormation='';
+  let previousOrder='',previousPhase='',previousFormation='',previousEvent='';
   return {remove:()=>node.remove(),render(state){
     if(previousPhase!==state.phase){previousPhase=state.phase;node.setAttribute('data-phase',state.phase);}
     if(previousFormation!==state.displayFormation){previousFormation=state.displayFormation;node.setAttribute('data-formation',previousFormation);}
+    if(state.event&&state.event.phase!==previousEvent){
+      previousEvent=state.event.phase;node.setAttribute('data-event-phase',previousEvent);
+    }
+    if(bell){
+      bell.node.setAttribute('display',state.bell.visible?'inline':'none');
+      if(state.bell.visible)bell.set(state.bell);
+    }
+    effects?.render(state.effects);
     const order=state.actors.slice().sort((a,b)=>a.y-b.y||a.slot-b.slot);
     const orderKey=order.map(actor=>actor.slot).join('');
     if(orderKey!==previousOrder){
       for(const actor of order)node.append(cast[actor.slot].g);
+      if(effects)node.append(effects.front);
       previousOrder=orderKey;
     }
     for(const actor of state.actors){
@@ -313,17 +371,23 @@ function mountStage(parent,plan){
       rig.g.setAttribute('transform','translate('+round(actor.x)+' '+round(actor.y)+') scale('+actor.scale+')');
       rig.g.setAttribute('opacity',String(round(actor.opacity)));
       rig.dance(actor);
+      if(rig.look){
+        // Slight horizontal head turn about the neck locates the gaze target.
+        const g=actor.gaze;
+        rig.look.setAttribute('transform','matrix('+round(1-.085*Math.abs(g))+' 0 '+round(-.065*g)+' 1 '+round(-4*g)+' 0)');
+      }
     }
   }};
 }
 const empty=reason=>({active:false,phase:'idle',reason,routineId:null,genre:null,count:0,formation:null,entrance:null,
-  beat:null,scoreBeat:null,totalBeats:0,actors:[],groove:{left:0,right:0,accent:0}});
+  beat:null,scoreBeat:null,totalBeats:0,actors:[],variation:null,entryStyle:null,exitStyle:null,
+  event:null,workerCue:null,bell:null,effects:null,policy:null,groove:{left:0,right:0,accent:0}});
 
 // This owner has no timer or sound source. Ordinary admission needs repeated
 // samples of one audible, phase-qualified deck. Studio supplies its explicitly
 // synthetic deck through start() and then samples the same score and renderer.
 export function createMusicPerformance({parent=null,seed=Math.floor(Math.random()*4294967295)}={}){
-  const random=seeded(seed),seen=new Set();
+  const random=seeded(performanceSeed(seed)),seen=new Set(),policy=createVariationPolicy();
   let task=null,state=empty('initial'),stage=null,candidate=null,nextAt=-Infinity,lastRoutine=null;
   function cancel(reason='cancelled'){
     stage?.remove();stage=null;task=null;candidate=null;
@@ -332,9 +396,14 @@ export function createMusicPerformance({parent=null,seed=Math.floor(Math.random(
   }
   function start(playback,options={}){
     if(!validPlayback(playback))return false;
-    const remaining=PERFORMANCE_ROUTINES[playback.genre].filter(id=>id!==lastRoutine);
-    const args={...options,routineId:options.routineId??choose(remaining,random)};
-    const plan=makePerformanceScore(playback.genre,args,random,playback.bpm);
+    const synthetic=options.synthetic===true;
+    const local=synthetic&&options.seed!==undefined?seeded(performanceSeed(options.seed)):random;
+    const remaining=synthetic&&options.seed!==undefined?PERFORMANCE_ROUTINES[playback.genre]:
+      PERFORMANCE_ROUTINES[playback.genre].filter(id=>id!==lastRoutine);
+    const elapsed=options.elapsedNow??options.now??0;
+    const decision=synthetic?null:policy.select({genre:playback.genre,bpm:playback.bpm,now:elapsed},local);
+    const args={...options,...decision,routineId:options.routineId??choose(remaining,local)};
+    const plan=makePerformanceScore(playback.genre,args,local,playback.bpm);
     if(!plan)return false;
     cancel('replaced');
     task={deckId:playback.deckId,trackId:playback.trackId,genre:playback.genre,scope:options.scope,plan,
@@ -342,6 +411,7 @@ export function createMusicPerformance({parent=null,seed=Math.floor(Math.random(
       lastNow:options.now,synthetic:options.synthetic===true};
     lastRoutine=plan.routineId;
     if(!task.synthetic){
+      policy.record(decision,elapsed);
       seen.add(playback.deckId);if(seen.size>96)seen.delete(seen.values().next().value);
     }
     if(parent)stage=mountStage(parent,plan);
@@ -376,7 +446,7 @@ export function createMusicPerformance({parent=null,seed=Math.floor(Math.random(
     if(!candidate||candidate.deckId!==playback.deckId||candidate.scope!==scope){
       candidate={deckId:playback.deckId,scope,at:now+6500+random()*7500};
     }else if(now>=candidate.at){
-      if(start(playback,{scope,now,character:context.character}))nextAt=now+90000+random()*60000;
+      if(start(playback,{scope,now,elapsedNow:context.elapsedNow,character:context.character,room:context.room}))nextAt=now+90000+random()*60000;
     }
     return state;
   }

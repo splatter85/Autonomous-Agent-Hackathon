@@ -1,0 +1,13 @@
+{
+  "item_id": "agent-visualizer-polish-i-phase2",
+  "operation": "update",
+  "expected_revision": "827bc1b6e0f0017176cc61c14d542d4a6453df16f12f5842702576a70c56b34a",
+  "changes": {
+    "status": "active",
+    "summary": "Rick explicitly assigned Phase 2 A-D in the current session: theatrical lighting/fog, authored comedy/Bell/solo variations, bounded weighted scheduling, comprehensive independent continuous-motion and extended-session qualification. Phase 1 recovery published 7d5aaab12370c33d924ea540d64629e29dbf3e74 with native I1-I3/NAV/RAM verified and 101 immutable HTTP payloads unchanged. Windows Splatter F target only; root sole Git/native integration owner; three native GPT-6.2 Astra Ultra helpers. No main merge or live desk deployment. Scope and ownership: docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-PLAN.md."
+  },
+  "progress": {
+    "percent": 0,
+    "basis": "Phase 1 administrative recovery complete and published. Phase 2 implementation, independent motion review, repairs, final qualification, NAV/RAM and immutable delivery remain."
+  }
+}

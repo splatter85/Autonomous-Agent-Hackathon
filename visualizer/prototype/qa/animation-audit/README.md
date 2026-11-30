@@ -32,6 +32,8 @@ Each output directory must be new or empty. The broad capture can take many minu
 | --full | A representative four-cast plan for core work, idle and entertainment, plus every direct visual family and ordinary combined/music companions. This is not an exhaustive Cartesian product. |
 | --inventory-only | Source-backed inventory and plan, with no browser rendering or visual approval. |
 
+Use `--headed` to launch a visible browser. `--motion-only` records and decodes native video without the separate exact-step screenshot pass. For dance, `--seed=0.17 --takes=0,2` passes the explicit score keys `audit:0.17:0` and `audit:0.17:2` to the same public Studio action in either mode. The take indexes a deterministic score here. Unseeded native capture retains the historical first occurrence. The film receipt identifies mode, applied score options, take and seed. Production playback uses its own score selection.
+
 Without the new audit flags, the existing legacy visual-audit arguments continue through their original implementation.
 
 ## Files and responsibilities

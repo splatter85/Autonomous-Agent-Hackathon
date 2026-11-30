@@ -99,3 +99,5 @@ prototype/desk-pop-board.mjs
 prototype/worker-groove.mjs
 prototype/music-performance.mjs
 prototype/performance-beat-grid.mjs
+prototype/performance-effects.mjs
+prototype/performance-variations.mjs

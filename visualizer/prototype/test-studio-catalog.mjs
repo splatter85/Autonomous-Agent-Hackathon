@@ -337,4 +337,40 @@ for(const entrance of ['left','right','split'])
 add('dance','worker-idle','Worker · seated shoulder groove','dance',{kind:'worker-idle',genre:'boy-band'},['Left shoulder lift','Right shoulder lift','Quiet hand contacts','Settle'],danceRequires,'worker-groove.mjs#sampleSeatedGroove');
 add('dance','worker-working','Worker · subtle groove during writing','dance',{kind:'worker-working',genre:'k-pop'},['Actual authored intake and reading','Alternating shoulder articulation during writing','Pen and paper contacts preserved','Local completion'],danceRequires,'worker-groove.mjs#sampleSeatedGroove');
 add('dance','interrupt-work','Work arrives · dancers clear immediately','dance',{kind:'interrupt-work',routineId:'prism-relay',genre:'k-pop',count:4,formation:'stagger',entrance:'split'},['Dance','New authored work at ten seconds','Release temporary performers','Work intake'],danceRequires,'app.js#frameStudioDance');
+const theaterGenres = {
+  'boy-band': {routineId:'side-pocket', formation:'line'},
+  'k-pop': {routineId:'switchframe', formation:'chevron'}
+};
+for (const [genre, recipes] of Object.entries({
+  'boy-band': [['none','Unlit rehearsal'],['amber-arc','Amber arc'],['rose-fan','Rose fan'],['velvet-mist','Velvet mist']],
+  'k-pop': [['prism-cross','Prism cross'],['relay-blades','Relay blades'],['neon-tide','Neon tide']]
+})) {
+  for (const [effects,label] of recipes) {
+    add('dance','fx-'+effects,label,'dance',
+      {...theaterGenres[genre],genre,effects,variation:'plain',count:4,entrance:'split'},
+      dancePhases,danceRequires,'music-performance.mjs#createMusicPerformance');
+  }
+}
+for (const [variation,label,genre,effects,count,entryStyle,exitStyle] of [
+  ['late-arrival','Late arrival','boy-band','amber-arc',3,'cascade','together'],
+  ['wrong-count','Missed count and recovery','k-pop','prism-cross',3,'together','cascade'],
+  ['solo','Solo spotlight','boy-band','rose-fan',1,'together','together'],
+  ['bell-investigate','Bell investigates','boy-band','velvet-mist',2,'together','together'],
+  ['bell-interrupt','Bell interrupts','k-pop','relay-blades',3,'together','cascade'],
+  ['bell-join','Bell joins the phrase','k-pop','neon-tide',2,'cascade','together'],
+  ['worker-answer','The seated Worker answers','boy-band','none',2,'together','together']
+]) {
+  add('dance','story-'+variation,label,'dance',
+    {...theaterGenres[genre],genre,variation,effects,count,entrance:'split',entryStyle,exitStyle},
+    dancePhases,danceRequires,'music-performance.mjs#createMusicPerformance');
+}
+for (const [entryStyle,exitStyle] of [['cascade','together'],['together','cascade'],['cascade','cascade']])
+  add('dance','travel-'+entryStyle+'-'+exitStyle,'Entrance '+entryStyle+' / exit '+exitStyle,'dance',
+    {routineId:'walk-up',genre:'boy-band',variation:'plain',effects:'none',count:4,
+      entrance:'split',formation:'line',entryStyle,exitStyle},dancePhases,danceRequires,'music-performance.mjs#createMusicPerformance');
+add('dance','story-work-interruption','Work interrupts the performance','dance',
+  {kind:'interrupt-work',routineId:'prism-relay',genre:'k-pop',variation:'bell-join',effects:'neon-tide',
+    count:3,formation:'stagger',entrance:'split'},
+  ['Entrance and lighting','Bell joins','Incoming work','Clear performers and effects','Recover work'],
+  danceRequires,'app.js#frameStudioDance');
 export const STUDIO_EVENTS = freeze(rows);

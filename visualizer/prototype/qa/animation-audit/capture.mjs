@@ -13,7 +13,15 @@ export async function observe(page){
   const grips=Object.fromEntries(['left','right'].map(side=>[side,project(anchors[side+'Grip'])]));
   const attaches=a.getAttachments(),receive=a.getReceiving().active;
   const transientNodes=svg.querySelectorAll('[data-desk-pop-board],[data-office-story-part],[data-office-vehicle],[data-receiving-email],[data-courier],[data-colleague],[data-popper-confetti],[data-celebration],[data-hat-dressing],[data-desk-pop-effects],[data-desk-pop-casing],[data-ceiling-impact]').length;
-  return {phase:s.phase,running:s.running,error:s.error,runError:window.__auditRunError,time:a.getSensory().animationTime,
+  const performanceRoot=svg.querySelector('[data-music-performance]');
+  const effectNodes=svg.querySelectorAll('[data-performance-effects],[data-performance-effects-front],[data-stage-fixture],[data-stage-beam],[data-stage-pool],[data-floor-fog]');
+  const theater=performanceRoot?{variation:performanceRoot.dataset.variation,entryStyle:performanceRoot.dataset.entryStyle,
+   exitStyle:performanceRoot.dataset.exitStyle,eventPhase:performanceRoot.dataset.eventPhase,
+   bell:performanceRoot.querySelector('[data-dance-bell]')?.getAttribute('display')==='inline',
+   bellBox:performanceRoot.querySelector('[data-dance-bell]')?.getBoundingClientRect().toJSON()??null,
+   effects:s.performance?.effects??null,event:s.performance?.event??null,
+   workerCue:s.performance?.workerCue??null}:null;
+  return {theater,effectNodes:effectNodes.length,phase:s.phase,running:s.running,error:s.error,runError:window.__auditRunError,time:a.getSensory().animationTime,
    dance:window.__danceAudit?.read() ?? null,
    eventElapsedMs:s.performance?.elapsedMs??s.deskPop?.elapsedMs??s.story?.elapsedMs??s.wardrobe?.elapsedMs??l.occurrence?.elapsedMs??null,
    character:s.character,room:s.room,source:s.source,
@@ -27,7 +35,7 @@ export async function observe(page){
  });
 }
 const key=f=>JSON.stringify([f.phase,f.workPhase,f.desk,Object.entries(f.held).map(([k,v])=>[k,v.side]),
- f.dance?.phase,f.dance?.formation,f.story?.stage,f.wardrobe?.state,f.receiving?.phase,f.shot?.scoreboard?.phase,f.camera?.phase]);
+ f.dance?.phase,f.dance?.formation,f.theater?.eventPhase,f.story?.stage,f.wardrobe?.state,f.receiving?.phase,f.shot?.scoreboard?.phase,f.camera?.phase]);
 async function launch(page,c){
  await page.evaluate(c=>{
   window.__auditRunError=null;
@@ -45,11 +53,26 @@ async function open(h,c,{native=false,recordVideo}={}){
  const dance=c.id.startsWith('dance.');
  if(dance)await p.page.evaluate(installDanceWitness);
  const baseline=await observe(p.page);
- if(native&&dance)await p.page.evaluate(()=>window.__danceAudit.start());
+ if(native&&dance)await p.page.evaluate(seeded=>{
+  window.__danceAudit.start();
+  if(!seeded)return;
+  const canvas=document.createElement('canvas');canvas.width=590;canvas.height=18;
+  Object.assign(canvas.style,{position:'fixed',left:'0',top:'0',zIndex:2147483647,pointerEvents:'none'});
+  canvas.setAttribute('aria-hidden','true');document.body.append(canvas);
+  const ctx=canvas.getContext('2d');
+  function stamp(){
+   const s=window.pixelPreview.getMusicPerformance();
+   ctx.fillStyle='#17221f';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='white';ctx.font='13px monospace';
+   const beat=Number.isFinite(s.scoreBeat)?s.scoreBeat.toFixed(2):'-';
+   ctx.fillText('QA  '+Math.round(s.elapsedMs??0)+' ms  beat '+beat+'  '+(s.variation??'')+'  '+(s.event?.phase??s.phase??''),4,14);
+   requestAnimationFrame(stamp);
+  }
+  stamp();
+ },c.seededTake);
  await launch(p.page,c);
  const applied=await observe(p.page);
  if(applied.room!==c.room)throw Error('Rendered room '+applied.room+' does not match requested '+c.room+'.');
- if(!native)for(let i=0;i<c.take;i++){
+ if(!native&&!c.seededTake)for(let i=0;i<c.take;i++){
   await advance(p.page,c.profile.duration);
   const prior=await observe(p.page);if(prior.error||prior.runError)throw Error(prior.error||prior.runError);
   await launch(p.page,c);
@@ -113,10 +136,10 @@ export async function captureCase(h,c,out){
    stopped.life.foreground||stopped.life.background||stopped.life.reaction||stopped.life.pending||
    stopped.life.scoreboard?.phase&&stopped.life.scoreboard.phase!=='absent'||
    stopped.wardrobe?.state&&stopped.wardrobe.state!=='absent';
-  if(retained||stopped.dance?.active||stopped.dance?.stageCount||stopped.transientNodes!==baseline.transientNodes)throw Error('Retained event ownership/artwork after Stop.');
+  if(retained||stopped.dance?.active||stopped.dance?.stageCount||stopped.effectNodes||stopped.transientNodes!==baseline.transientNodes)throw Error('Retained event ownership/artwork after Stop.');
   const receipt={version:2,completed:true,reviewStatus:'UNREVIEWED',character:c.character,room:c.room,
    action:c.id,label:c.label,category:c.category,sourceRef:c.source,sourceMode:'synthetic-only',
-   seed:c.seed,take:c.take,performanceOptions:c.performanceOptions??null,warmupOccurrences:c.take,method:'Single continuous exact-step controlled clock; actual Chromium raster screenshots; target and observed occurrence time retained',
+   seed:c.seed,take:c.take,performanceOptions:c.performanceOptions??null,warmupOccurrences:c.seededTake?0:c.take,method:'Single continuous exact-step controlled clock; actual Chromium raster screenshots; target and observed occurrence time retained',
    closeup:profile.closeup,frames,trace,cleanup:{running:stopped.running,held:stopped.held,life:stopped.life,
     wardrobe:stopped.wardrobe,transientNodes:stopped.transientNodes,baselineTransientNodes:baseline.transientNodes,camera:stopped.camera}};
   await writeFile(path.join(folder,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');
@@ -129,11 +152,11 @@ export async function captureCase(h,c,out){
  }finally{await context.close();}
 }
 export async function recordCase(h,c,out){
- const folder=path.join(out,'motion',c.character+'-'+c.id+'-'+c.room+'-take0');
+ // The historical mode records a representative first occurrence. Explicit dance
+ // seeds identify a rehearsable score directly, including its take number.
+ const nativeCase=c.seededTake?c:{...c,take:0,seed:0.17};
+ const folder=path.join(out,'motion',c.character+'-'+c.id+'-'+c.room+'-take'+nativeCase.take);
  await mkdir(folder,{recursive:true});
- // Native films are representative take zero; controlled take warmups are not
- // silently relabeled native. Distinct requested casts/rooms each get a film.
- const nativeCase={...c,take:0,seed:0.17};
  const {page,context}=await open(h,nativeCase,{native:true,recordVideo:{dir:folder,size:{width:1536,height:1000}}});
  const samples=[],start=Date.now();
  try{
@@ -152,7 +175,8 @@ export async function recordCase(h,c,out){
   }
   const video=page.video();await context.close();
   const videoPath=await video.path(),receipt={version:1,id:c.id,character:c.character,
-   room:c.room,take:0,seed:nativeCase.seed,requestedTake:c.take,requestedSeed:c.seed,variationScope:'Native recording is representative take zero; controlled stills separately honor requested warmup takes.',source:'synthetic-only',method:'Native requestAnimationFrame and wall time; actual browser recording',
+   room:c.room,take:nativeCase.take,seed:nativeCase.seed,headed:h.headed,requestedTake:c.take,requestedSeed:c.seed,
+   variationScope:c.seededTake?'Explicit score seed and take in the first Studio occurrence.':'Native recording is representative take zero; controlled stills separately honor requested warmup takes.',source:'synthetic-only',method:'Native requestAnimationFrame and wall time; actual browser recording',
    elapsedMs:Date.now()-start,settled,truncated:!settled,maxDurationMs:duration,
    performanceOptions:c.performanceOptions??null,paintedFrames:danceFrames?{file:'painted-frames.json',count:danceFrames.length}:null,
    video:path.basename(videoPath),samples,reviewStatus:'UNREVIEWED'};

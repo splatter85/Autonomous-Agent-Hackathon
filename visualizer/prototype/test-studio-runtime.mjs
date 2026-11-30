@@ -103,7 +103,7 @@ export function createStudioRuntime(env) {
       case 'work': await work(a,token);break;
       case 'dance': {
         const options={...a};
-        for(const key of ['count','formation','entrance'])if(runContext[key]!==undefined)options[key]=runContext[key];
+        for(const key of ['count','formation','entrance','variation','effects','entryStyle','exitStyle','seed'])if(runContext[key]!==undefined)options[key]=runContext[key];
         mode='dance';running=true;
         if(env.dance(options)===false)throw new Error('The dance rehearsal could not start.');
         break;
