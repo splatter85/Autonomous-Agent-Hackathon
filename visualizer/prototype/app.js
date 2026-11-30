@@ -255,7 +255,7 @@ async function demonstrateReceipt(item,route,token){
  // Room and motion preference changes may dismiss the cosmetic arrival while
  // the same demonstration remains valid. Stop, reset and stale epochs must
  // still cancel the work rather than manufacture a receipt.
- if(token!==epoch||(!result.completed&&!['room-change','reduced-motion'].includes(result.reason)))throw cancelled;
+ if(token!==epoch||(!result.completed&&!['room-change','reduced-motion','appearance-hidden','hidden','pagehide'].includes(result.reason)))throw cancelled;
 }
 function trace(kind,detail={}){visualTrace.push({kind,epoch,visualMs:performance.now(),animationMs:animationTime,...detail});if(visualTrace.length>5000)visualTrace.splice(0,1000);}
 function cue(name,options={}){
