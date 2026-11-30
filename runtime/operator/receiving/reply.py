@@ -68,7 +68,8 @@ from urllib.parse import quote, urlencode, urlsplit
 
 import ledger as ledger_module
 import reconcile
-from desk import DeskError, complete_order_text, desk_root, inside, unit_set, write_bytes, write_text
+from desk import (DeskError, complete_order_text, desk_root, inside, result_destination, unit_set, write_bytes,
+                  write_text)
 
 # .local is special-use (RFC 6762): never resolved by global DNS. The desk's own Mailpit mailbox uses it.
 TEST_SUFFIXES = ('.test', '.invalid', '.localhost', '.local', '.example', '.example.com', '.example.net',
@@ -282,6 +283,9 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
     if reply['state'] == ledger_module.NOT_POSSIBLE:
         raise DeskError(f'order {order} cannot be answered: {reply.get("reason")}. Its result stays in the output '
                         'folder; nothing was sent')
+    if reply['state'] == ledger_module.NOT_REQUESTED:
+        raise DeskError(f'order {order} gets no reply: {reply.get("reason")}. Its result stays in the output '
+                        'folder; nothing was sent')
     done = _already(order, reply)
     if done:
         return done
@@ -291,9 +295,13 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
     to = sandbox_address(to, 'recipient')
     if to.lower() != reply['to'].lower():
         raise DeskError(f'order {order} may be answered only to its original sender {reply["to"]}, not {to}')
-    target = ledger_module.reply_target(root, complete_order_text(root, order), order)  # order + sender record
+    text = complete_order_text(root, order)
+    target = ledger_module.reply_target(root, text, order)  # order + sender record
     if (target['to'], target['message_id']) != (reply['to'], reply['message_id']):
         raise DeskError(f'order {order} From:/Message-ID: no longer match the ledger; check the order and record')
+    destination, why = result_destination(text)   # read again here: a ledger from before this check never bypasses it
+    if destination != 'reply':
+        raise DeskError(f'order {order} gets no reply: {why}. Its result stays in the output folder; nothing was sent')
     from_address = resolve_from(root, from_address)
     host, port = smtp_endpoint(root, smtp_host, smtp_port)
     body = draft_body(root, record, entry)

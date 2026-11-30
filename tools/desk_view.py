@@ -661,7 +661,7 @@ def read_work_list(desk: Path, captures: dict | None = None) -> tuple[list, dict
         if (reply.get('state') == 'sent' and _unique_proof(desk, number, reply.get('destination'))
                 and type(delivered.get('proven')) is int and delivered['proven'] >= 1 and _iso(delivered.get('at'))):
             row['outAt'], row['outBasis'] = _iso(delivered['at']), 'reply-delivered'
-        elif reply.get('state') in (None, 'not-possible') and 'report' in item_files and _iso(entry.get('registered_at')):
+        elif reply.get('state') in (None, 'not-possible', 'not-requested') and 'report' in item_files and _iso(entry.get('registered_at')):
             row['outAt'], row['outBasis'] = _iso(entry['registered_at']), 'report-registered'
         if folder == 'no-work':
             row['state'] = 'no-work'

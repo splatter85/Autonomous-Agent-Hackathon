@@ -102,6 +102,47 @@ def order_field(text: str, label: str) -> str | None:
     return values.pop() if values else None
 
 
+# The order's own destination section (INTAKE_RULES_V1 rule 4; role_notes ORDER_SKELETON), as Intake writes it:
+#   WHERE THE RESULT GOES
+#   Email: a reply to the From address in the same thread.   |   Desk output folder, no reply: ...
+DESTINATION_HEADING = re.compile(r'\s*(?:#+\s*)?(?:\*\*)?\s*where the result goes\s*(?:\*\*)?\s*:?\s*(?:\*\*)?\s*(.*)',
+                                 re.IGNORECASE)
+# The skeleton's other section names (a Markdown heading also ends the section).
+SECTION_HEADING = re.compile(r'\s*(?:#+\s*\S.*|(?:\*\*)?\s*(?:PREMISE|OBJECTIVE|APPROVED DELIVERABLES\b.*|PLAIN FACTS'
+                             r'|WORK DOCUMENTS|MISSING OR CONFLICTING|FOR THE DIRECTOR|LEFT OUT)\s*(?:\*\*)?\s*:?\s*)',
+                             re.IGNORECASE)
+NO_REPLY = re.compile(r"(?i)\bno[\s-]+reply\b|\bnothing is sent\b|\bno result\b|\bwithout (?:a |any )?reply\b"
+                      r"|\b(?:not|never|don'?t)\s+(?:to\s+)?(?:be\s+)?(?:reply|replied|answer|answered)\b")
+EMAIL_REPLY = re.compile(r'(?i)^(?:[-*]\s*)?(?:\*\*)?\s*e-?mail\s*(?:\*\*)?\s*:|\ba (?:same[- ]thread )?reply to\b')
+
+
+def result_destination(text: str) -> tuple[str, str]:
+    """('reply' | 'no-reply', why) from the order's WHERE THE RESULT GOES section. Model-free and fail-closed:
+    only an explicit reply destination ("Email: a reply to ...") with no "no reply" wording anywhere in that
+    section allows a reply. A missing, empty or unclear section is no reply, never a guess."""
+    lines = text.splitlines()
+    bodies, inside_section = [], False
+    for line in lines:
+        heading = DESTINATION_HEADING.fullmatch(line)
+        if heading:
+            inside_section = True
+            bodies.append([heading[1]] if heading[1].strip() else [])
+        elif inside_section and (SECTION_HEADING.fullmatch(line) or line.strip() == END_OF_ORDER):
+            inside_section = False
+        elif inside_section:
+            bodies[-1].append(line)
+    if not bodies:
+        return 'no-reply', 'the order has no WHERE THE RESULT GOES section, so no reply is in scope'
+    body = '\n'.join(line.strip() for section in bodies for line in section if line.strip())
+    if not body:
+        return 'no-reply', 'the order\'s WHERE THE RESULT GOES section is empty, so no reply is in scope'
+    if NO_REPLY.search(body):
+        return 'no-reply', 'the order says no reply (WHERE THE RESULT GOES)'
+    if any(EMAIL_REPLY.search(line) for line in body.splitlines()):
+        return 'reply', 'the order says the result goes by reply (WHERE THE RESULT GOES)'
+    return 'no-reply', 'the order\'s WHERE THE RESULT GOES section names no reply, so none is in scope'
+
+
 def norm_id(value: str) -> str:
     """Purchase order, shipment and item IDs match regardless of case and spacing."""
     return re.sub(r'\s+', ' ', value or '').strip().upper()
