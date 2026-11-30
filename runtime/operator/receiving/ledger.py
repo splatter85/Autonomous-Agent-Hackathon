@@ -19,7 +19,9 @@ A submission is a duplicate only when its lines, including the raw text of every
 unit each line gives, equal the shipment's current slip and every quantity is readable; a slip with
 an unreadable quantity is never a duplicate. A duplicate needs no work only when the current order's report is recorded and
 still verifies; otherwise "work" is true and the current order's work is finished first. "reply" is
-"send" only for new or revised information that arrived by email. Re-running register for the same
+"send" only for new or revised information that arrived by email. An email whose capture record holds no
+single From address or no single Message-ID is still registered and worked; its reply state is
+"not-possible" ("reply_not_possible" says why) and it is never answered. Re-running register for the same
 order is a no-op. Purchase order and shipment IDs match regardless of case and spacing.
 """
 import argparse
@@ -40,6 +42,7 @@ LOCK = LEDGER.with_name(LEDGER.name + '.lock')
 ROUTES = ('email', 'desk-drop')
 SENDER_RECORDS = Path('sender-records')
 SENDER_SCHEMA = 'ethos.sender-record.v1'
+NOT_POSSIBLE = 'not-possible'   # reply state: the email had no single From or Message-ID; worked, never answered
 
 
 @contextlib.contextmanager
@@ -133,9 +136,16 @@ def sender_record(root: Path, order: str) -> dict:
         raise DeskError(f'sender record for order {order} is not valid JSON') from None
     if not isinstance(data, dict) or data.get('schema') != SENDER_SCHEMA or data.get('number') != order:
         raise DeskError(f'sender record for order {order} is not an {SENDER_SCHEMA} record for this number')
-    return {'from': _single_line('recorded sender', data.get('from')),
-            'message_id': _single_line('recorded Message-ID', data.get('message_id')),
+    # The capture writes null when the email had no single From address or no single Message-ID: kept as None,
+    # so the order is still registered and worked, with no reply (reply_target raises NoReplyTarget).
+    return {'from': None if data.get('from') in (None, '') else _single_line('recorded sender', data['from']),
+            'message_id': (None if data.get('message_id') in (None, '')
+                           else _single_line('recorded Message-ID', data['message_id'])),
             'subject': _single_line('recorded subject', data['subject']) if data.get('subject') else None}
+
+
+class NoReplyTarget(DeskError):
+    """The capture recorded no usable single sender or Message-ID: the order is worked, but never answered."""
 
 
 def reply_target(root: Path, text: str, order: str) -> dict:
@@ -147,10 +157,12 @@ def reply_target(root: Path, text: str, order: str) -> dict:
     """
     captured = sender_record(root, order)
     address, message_id = captured['from'], captured['message_id']
-    if not re.fullmatch(r'[^@\s<>]+@[^@\s<>]+', address):
-        raise DeskError(f'sender record for order {order} holds no single address: {address!r}')
-    if not re.fullmatch(r'<[^<>\s@]+@[^<>\s@]+>', message_id):
-        raise DeskError(f'sender record for order {order} Message-ID must look like <local@domain>: {message_id!r}')
+    if address is None or not re.fullmatch(r'[^@\s<>]+@[^@\s<>]+', address):
+        raise NoReplyTarget(f'sender record for order {order} holds no single From address ({address!r}): the email '
+                            'had none or more than one, so it cannot be answered')
+    if message_id is None or not re.fullmatch(r'<[^<>\s@]+@[^<>\s@]+>', message_id):
+        raise NoReplyTarget(f'sender record for order {order} holds no single Message-ID like <local@domain> '
+                            f'({message_id!r}): the email had none or more than one, so no same-thread reply is possible')
     if address.casefold() not in text.casefold():
         raise DeskError(f'order {order} does not name the recorded sender {address}, so the order and the sender '
                         'record do not match; no reply until they agree')
@@ -178,11 +190,15 @@ def _report_done(root: Path, record: dict, entry: dict) -> bool:
 
 def _result(record: dict, entry: dict, status: str | None = None) -> dict:
     work = entry.get('work', entry['status'] in ('new', 'revision'))
-    reply = 'send' if entry['status'] in ('new', 'revision') and entry['route'] == 'email' else 'none'
-    return {'status': status or entry['status'], 'order': entry['order'], 'route': entry['route'],
-            'po': record['po'], 'shipment': record['shipment'], 'current': record['current'],
-            'supersedes': entry.get('supersedes'), 'duplicate_of': entry.get('duplicate_of'),
-            'work': work, 'reply': reply, 'issues': entry['issues']}
+    possible = (entry.get('reply') or {}).get('state') != NOT_POSSIBLE
+    reply = 'send' if entry['status'] in ('new', 'revision') and entry['route'] == 'email' and possible else 'none'
+    result = {'status': status or entry['status'], 'order': entry['order'], 'route': entry['route'],
+              'po': record['po'], 'shipment': record['shipment'], 'current': record['current'],
+              'supersedes': entry.get('supersedes'), 'duplicate_of': entry.get('duplicate_of'),
+              'work': work, 'reply': reply, 'issues': entry['issues']}
+    if not possible:
+        result['reply_not_possible'] = entry['reply']['reason']
+    return result
 
 
 def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str, sender: str | None = None,
@@ -193,7 +209,14 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
     text = complete_order_text(root, order)
     reply = None
     if route == 'email':
-        reply = dict(reply_target(root, text, order), state='none')
+        try:
+            reply = dict(reply_target(root, text, order), state='none')
+        except NoReplyTarget as error:
+            # Register and work the order; record that no reply is possible. Never guess an address.
+            if sender is not None or message_id is not None:
+                raise DeskError(f'{error}; --sender and --message-id cannot supply one: register without them') \
+                    from None
+            reply = {'state': NOT_POSSIBLE, 'to': None, 'message_id': None, 'subject': None, 'reason': str(error)}
         if sender is not None and sender.strip().casefold() != reply['to'].casefold():
             raise DeskError(f'order {order} From: is {reply["to"]}, not {sender}; only the original sender is answered')
         if message_id is not None and f'<{message_id.strip().strip("<>")}>' != reply['message_id']:

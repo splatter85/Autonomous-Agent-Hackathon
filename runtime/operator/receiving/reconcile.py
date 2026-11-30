@@ -29,6 +29,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import ledger as ledger_module
@@ -410,6 +411,43 @@ def checked_report(root: Path, report, *, po: str, purchase_order=None, dock_cou
     return problems, result
 
 
+def write_report(root: Path, path: Path, text: str, *, replace: bool = False) -> str | None:
+    """Write the report to PATH without silently losing an earlier one.
+
+    A byte-identical rewrite is fine. A different existing file (an earlier order for the same PO, or a
+    report with prose added) is refused unless REPLACE is given; then it is first copied to
+    output/superseded/<name>.<UTC stamp>.md under a name that never overwrites. Returns that copy's
+    desk-relative path, or None when nothing was superseded.
+    """
+    data = text.encode('utf-8')
+    kept = None
+    if path.exists():
+        old = path.read_bytes()
+        if old != data:
+            name = path.relative_to(root).as_posix()
+            if not replace:
+                raise DeskError(f'{name} already exists and differs from this result (an earlier order or revision '
+                                'for this PO, or added prose); nothing was written. Re-run with --replace to keep '
+                                'the old file in output/superseded/ and write the new one')
+            folder = root / 'output' / 'superseded'
+            folder.mkdir(parents=True, exist_ok=True)
+            stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+            for count in range(1000):
+                suffix = f'.{count}' if count else ''
+                candidate = folder / f'{path.stem}.{stamp}{suffix}.md'
+                try:
+                    with open(candidate, 'xb') as stream:
+                        stream.write(old)
+                except FileExistsError:
+                    continue
+                kept = candidate.relative_to(root).as_posix()
+                break
+            else:
+                raise DeskError(f'could not find a free name in output/superseded/ for {name}')
+    write_text(path, text)
+    return kept
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--root', required=True, help='desk root')
@@ -421,6 +459,8 @@ def main(argv=None) -> int:
     parser.add_argument('--columns', action='append', help='KIND:ROLE=HEADER when a header is not recognised')
     parser.add_argument('--format', choices=('md', 'json'), default='md')
     parser.add_argument('--out', help='also write the Markdown section to this path in the output folder')
+    parser.add_argument('--replace', action='store_true',
+                        help='let --out replace a different existing report; the old one is kept in output/superseded/')
     parser.add_argument('--verify-report', help='check a written report against the sources it names')
     args = parser.parse_args(argv)
     try:
@@ -440,11 +480,18 @@ def main(argv=None) -> int:
             raise DeskError('--purchase-order and --dock-count are required')
         result = reconcile(root, po=args.po, purchase_order=args.purchase_order, dock_count=args.dock_count,
                            slips=args.slip, from_ledger=args.from_ledger, columns=columns)
+        superseded = None
         if args.out:
-            write_text(inside(root, args.out, write=True), markdown(result))
+            superseded = write_report(root, inside(root, args.out, write=True), markdown(result),
+                                      replace=args.replace)
     except (DeskError, OSError, json.JSONDecodeError) as error:
         print(json.dumps({'error': str(error)}))
         return 2
+    if superseded:
+        note = f'replaced {args.out}; the earlier report was kept at {superseded}'
+        print(note, file=sys.stderr)
+        if args.format == 'json':
+            result = dict(result, superseded=superseded)
     print(markdown(result) if args.format == 'md' else json.dumps(result, indent=2))
     return 0
 
