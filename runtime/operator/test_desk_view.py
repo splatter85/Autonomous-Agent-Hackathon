@@ -911,10 +911,14 @@ class FakeControl:
         self.calls.append('stop')
         return 'STOP signed'
 
-    def send_work(self, count):
+    def send_work(self, count, **demo):
         if count == 7:
             raise self.Error('count must be one of (1, 5, 10)')
-        self.calls.append(('work', count))
+        if demo.get('test') is True and count == 2:
+            error = self.Error('Send test job is available only on a marked, isolated loopback demo desk')
+            error.status = 403
+            raise error
+        self.calls.append(('work', count, demo) if demo else ('work', count))
         return f'Sending {count} job(s)'
 
 
@@ -959,6 +963,13 @@ class ServeControl(DeskViewBase):
         status, body = self.post('/sandbox/work', {'count': 5})
         self.assertEqual((status, json.loads(body)['message']), (200, 'Sending 5 job(s)'))
         self.assertEqual(self.control.calls, ['start', 'stop', ('work', 5)])
+
+    def test_demo_rate_and_test_job_reach_the_control_and_a_refused_demo_is_403(self):
+        self.assertEqual(self.post('/sandbox/work', {'count': 1, 'test': True})[0], 200)
+        self.assertEqual(self.post('/sandbox/work', {'count': 5, 'rate': 2})[0], 200)
+        status, body = self.post('/sandbox/work', {'count': 2, 'test': True})
+        self.assertEqual((status, json.loads(body)['ok']), (403, False))
+        self.assertEqual(self.control.calls, [('work', 1, {'test': True}), ('work', 5, {'rate': 2})])
 
     def test_refusals(self):
         self.assertEqual(self.post('/sandbox/run', {'action': 'start'}, token=None)[0], 403)
