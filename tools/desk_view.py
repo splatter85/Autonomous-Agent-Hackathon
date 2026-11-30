@@ -748,7 +748,11 @@ def read_work_list(desk: Path, captures: dict | None = None, *, item_numbers=Non
     objectives = objectives if isinstance(objectives, dict) else {}
     closed = {order_number(_dict(t).get('order')) for t in _list(objectives.get('closed_tasks'))}
     parked = {order_number(_dict(t).get('order')) for t in _list(objectives.get('parked_tasks'))}
-    current = order_number(_dict(objectives.get('current_task')).get('order'))
+    task = _dict(objectives.get('current_task'))
+    current = order_number(task.get('order'))
+    run = _dict(objectives.get('run'))
+    stopped = run.get('owner_hold') is True or (run.get('enabled') is False and
+              not (idle_pause(run) and not timer_blocks_new_work(run) and task.get('state') == 'waiting'))
     rows, files = [], {}
     # Batch accounting requests its exact (bounded) item numbers; the human UI
     # retains held and active items before filling the remaining newest rows.
@@ -789,10 +793,10 @@ def read_work_list(desk: Path, captures: dict | None = None, *, item_numbers=Non
             row['state'] = 'no-work'
         elif number in closed:
             row['state'] = 'done'
-        elif number == current:
-            row['state'] = 'working'
         elif number in parked:
             row['state'] = 'held'
+        elif number == current:
+            row['state'] = 'held' if stopped else 'waiting' if task.get('state') == 'waiting' else 'working'
         elif number in orders:
             row['state'] = 'ordered'
         else:

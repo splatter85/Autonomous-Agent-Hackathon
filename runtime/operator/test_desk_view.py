@@ -732,6 +732,15 @@ def proof_desk(d: Path, outside: Path) -> None:
 
 
 class WorkList(DeskViewBase):
+    def test_current_wait_and_owner_stop_are_not_labeled_working(self):
+        proof_desk(self.desk,self.outside)
+        edit_objectives(self.desk,lambda d: d.update(run={'enabled':True},current_task={
+            'order':'work-orders/000004/order.md','state':'waiting'}))
+        read = lambda: desk_view.read_work_list(self.desk,item_numbers={'000004'})[0][0]['state']
+        self.assertEqual(read(),'waiting')
+        edit_objectives(self.desk,lambda d: d.update(run={'enabled':False,'owner_hold':True}))
+        self.assertEqual(read(),'held')
+
     def test_closed_work_and_verified_outcomes_are_separate(self):
         proof_desk(self.desk, self.outside)
         read = lambda: desk_view.read_desk(self.desk)

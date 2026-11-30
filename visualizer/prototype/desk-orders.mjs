@@ -10,7 +10,7 @@ export const WAKE_GRACE_S = 30;
 const NUMBER = /^[0-9]{6,9}$/;
 const STAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
 const KIND = /^(?:message|ticket|order|slip|report|reply|attachment-[1-9])$/;
-const STATES = {done:'Done', 'no-work':'No work', working:'Working', held:'Held', ordered:'Order written', received:'Received'};
+const STATES = {done:'Done', 'no-work':'No work', working:'Working', waiting:'Waiting', held:'Held', ordered:'Order written', received:'Received'};
 const OUT_LABELS = {'reply-delivered':'reply delivered', 'report-registered':'report filed'};
 const GROUPS = [
   ['in', 'In', kind => kind === 'message' || kind === 'ticket' || kind.startsWith('attachment-')],
@@ -64,7 +64,7 @@ function wakeLine(name, record, clock) {
 
 /** The wake the desk is now waiting for, from receipts alone; only after the grace period is it a wait. */
 function pendingWake(row, intake, worker, generatedAt, clock) {
-  if (!['received', 'ordered', 'held', 'working'].includes(row.state) || row.outAt) return null;
+  if (!['received', 'ordered', 'working'].includes(row.state) || row.outAt) return null;
   if (row.state === 'working' && !worker) return {role:'worker', waiting:false, parts:[{text:'Worker working on it (current task)'}]};
   const now = Date.parse(generatedAt);
   if (!worker && intake?.state === 'settled' && intake.settledAt && row.state !== 'received') {
@@ -101,7 +101,9 @@ export function projectDeskOrders(list, {timeZone, stale = false} = {}) {
     if (row.outAt && Object.hasOwn(OUT_LABELS, source.outBasis)) {
       times.push({label:'Out', text:'Out ' + clock(row.outAt) + ' · ' + OUT_LABELS[source.outBasis], iso:row.outAt});
     }
-    const wake = [wakeLine('Intake', intake, clock), wakeLine('Worker', worker, clock)].filter(Boolean);
+    // A worker-started receipt is historical if the current objective now waits or is held.
+    const workerDisplay = worker?.state==='working'&&['held','waiting'].includes(row.state)?{...worker,state:null}:worker;
+    const wake = [wakeLine('Intake', intake, clock), wakeLine('Worker', workerDisplay, clock)].filter(Boolean);
     const pending = generatedAt ? pendingWake(row, intake, worker, generatedAt, clock) : null;
     if (pending) wake.push(pending);
     const files = new Set((Array.isArray(source.files) ? source.files : []).filter(kind => typeof kind === 'string' && KIND.test(kind)));
