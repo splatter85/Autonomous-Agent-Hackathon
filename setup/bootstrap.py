@@ -469,7 +469,9 @@ def make_shortcuts(desk: Path, args) -> str:
     try:
         made = launch.make_shortcuts(desk, desktop=args.desktop_shortcut,
                                      compose_project=args.compose_project if named else None,
-                                     permissions=args.permissions, no_mailpit=args.no_mailpit)
+                                     permissions=args.permissions, no_mailpit=args.no_mailpit,
+                                     provider=args.provider, model=args.model, reasoning=args.reasoning,
+                                     timeout=args.timeout)
     except (OSError, subprocess.SubprocessError) as exc:
         return f'WARNING: the {launch.DISPLAY_NAME} shortcuts were not made ({exc}); the desk works without them'
     return 'made ' + ', '.join(shown_path(Path(p), desk) for p in made)

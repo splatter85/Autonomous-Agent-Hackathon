@@ -5,6 +5,7 @@ are all replaced by fakes. Only a disposable desk folder is written.
 """
 import argparse
 import importlib.util
+import io
 import json
 import os
 import struct
@@ -81,18 +82,37 @@ class LauncherTest(unittest.TestCase):
 
     def test_a_running_viewer_of_this_desk_is_reused(self):
         launch.record_path(self.desk).parent.mkdir(parents=True)
-        launch.record_path(self.desk).write_text(json.dumps({'pid': 4242, 'port': 8770}), encoding='utf-8')
+        launch.record_path(self.desk).write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111}),
+                                                 encoding='utf-8')
         spawn = mock.Mock()
         state = launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
-                                     alive=lambda pid: pid == 4242)
+                                     started=lambda pid: 111 if pid == 4242 else None)
         self.assertEqual(state, 'reused')
         spawn.assert_not_called()
+
+    def test_a_stale_record_whose_pid_was_reused_is_not_trusted(self):
+        launch.record_path(self.desk).parent.mkdir(parents=True)
+        launch.record_path(self.desk).write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111}),
+                                                 encoding='utf-8')
+        spawn = mock.Mock()
+        with self.assertRaises(launch.LaunchError) as refused:
+            launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
+                                 started=lambda pid: 222)  # same pid, another process
+        self.assertIn('did not start', refused.exception.problem)
+        spawn.assert_not_called()
+
+    def test_a_viewer_that_dies_at_once_fails_fast_and_names_its_log(self):
+        with self.assertRaises(launch.LaunchError) as died:
+            launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=lambda *a: 99, answers=lambda p: False,
+                                 free=lambda p: True, started=lambda pid: None, sleep=self.fail)
+        self.assertIn('exited', died.exception.problem)
+        self.assertIn('viewer.log', died.exception.action)
 
     def test_another_viewer_or_program_on_the_port_is_refused_not_doubled(self):
         spawn = mock.Mock()
         with self.assertRaises(launch.LaunchError) as other_viewer:
             launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
-                                 alive=lambda pid: False)
+                                 started=lambda pid: None)
         self.assertIn('did not start', other_viewer.exception.problem)
         with self.assertRaises(launch.LaunchError) as busy:
             launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: False,
@@ -104,11 +124,35 @@ class LauncherTest(unittest.TestCase):
         answers = iter([False, False, True])
         spawn = mock.Mock(return_value=777)
         state = launch.ensure_viewer(self.desk, 8770, 'http://127.0.0.1:1', self.log, spawn=spawn,
-                                     answers=lambda p: next(answers), free=lambda p: True, alive=lambda pid: False,
-                                     sleep=lambda s: None)
+                                     answers=lambda p: next(answers), free=lambda p: True,
+                                     started=lambda pid: 555 if pid == 777 else None, sleep=lambda s: None)
         self.assertEqual(state, 'started')
         spawn.assert_called_once_with('viewer', launch.viewer_argv(self.desk, 8770, 'http://127.0.0.1:1'))
-        self.assertEqual(launch.read_record(self.desk)['pid'], 777)
+        self.assertEqual({k: launch.read_record(self.desk)[k] for k in ('pid', 'started')}, {'pid': 777, 'started': 555})
+
+    def test_the_live_desk_and_its_mailpit_ports_are_refused(self):
+        live = Path(self.tmp.name) / launch.LIVE_DESK_NAMES[0]
+        live.mkdir()
+        with self.assertRaises(launch.LaunchError):
+            launch.refuse_live_desk(live)
+        (self.desk / 'mail.json').write_text(json.dumps({'smtp_port': 41025, 'mailpit_http': 'http://127.0.0.1:57395'}),
+                                             encoding='utf-8')
+        with self.assertRaises(launch.LaunchError):
+            launch.refuse_live_desk(self.desk)
+        (self.desk / 'mail.json').write_text(json.dumps({'smtp_port': 41025, 'mailpit_http': 'http://127.0.0.1:41026'}),
+                                             encoding='utf-8')
+        launch.refuse_live_desk(self.desk)  # a disposable desk with its own ports passes
+
+    def test_an_answering_mailpit_still_goes_through_the_shared_mailbox_guard(self):
+        import bootstrap as imported  # the module launch.ensure_mailpit imports
+        (self.desk / 'mail.json').write_text(json.dumps({'smtp_port': 41025, 'mailpit_http': 'http://127.0.0.1:41026'}),
+                                             encoding='utf-8')
+        refusal = imported.SetupError('Mailpit', 'stale mail.json: another desk', 'give this desk its own Mailpit')
+        with mock.patch.object(imported, 'start_mailpit', side_effect=refusal) as guard:
+            with self.assertRaises(launch.LaunchError) as refused:
+                launch.ensure_mailpit(self.desk, launch_args(), self.log)
+        guard.assert_called_once()
+        self.assertIn('another desk', refused.exception.problem)
 
     def test_a_running_desk_is_reused_and_a_stopped_one_runs_the_start_steps(self):
         with mock.patch.object(launch, 'launcher_start_class') as cls:
@@ -130,10 +174,20 @@ class LauncherTest(unittest.TestCase):
         finally:
             held.close()
 
+    def test_a_lock_problem_that_is_not_a_held_lock_is_reported_as_such(self):
+        import errno
+        import msvcrt
+        with mock.patch.object(msvcrt, 'locking', side_effect=OSError(errno.EIO, 'I/O error')):
+            with self.assertRaises(launch.LaunchError) as broken:
+                launch.acquire_lock(self.desk)
+        self.assertIn('cannot be taken', broken.exception.problem)
+        with mock.patch.object(msvcrt, 'locking', side_effect=OSError(errno.EACCES, 'held')):
+            self.assertIsNone(launch.acquire_lock(self.desk))
+
     def test_the_working_desk_is_not_waited_on(self):
         import asyncio
         cls = launch.launcher_start_class()
-        runner = cls(self.desk, launch.start_args('full'), 'again', out=self.log)
+        runner = cls(self.desk, launch.start_args(launch_args()), 'again', out=self.log)
         with mock.patch.object(cls, 'wait_idle') as wait:
             self.assertEqual(asyncio.run(runner.skip_messages({}, 'Run is on')), {})
         wait.assert_not_called()
@@ -177,12 +231,41 @@ class LauncherTest(unittest.TestCase):
 
     def test_stop_asks_first_then_signs_the_owner_stop(self):
         run = mock.Mock(return_value=subprocess.CompletedProcess([], 0, '', ''))
-        self.assertEqual(launch.stop(self.desk, self.log, ask=lambda *a: 7, run=run), 0)  # IDNO
+        ask = mock.Mock(return_value=launch.IDNO)
+        self.assertEqual(launch.stop(self.desk, self.log, ask=ask, run=run), 0)
         run.assert_not_called()
-        self.assertEqual(launch.stop(self.desk, self.log, ask=lambda *a: launch.IDYES, run=run), 0)
+        flags = ask.call_args.args[2]
+        self.assertEqual(flags & 0xF, launch.MB_YESNO)
+        self.assertTrue(flags & launch.MB_DEFBUTTON2, 'Enter must mean No')
+        ask.return_value = launch.IDYES
+        self.assertEqual(launch.stop(self.desk, self.log, ask=ask, run=run), 0)
         argv = run.call_args.args[0]
         self.assertEqual(argv[-3:], ['sign-control', '--action', 'stop'])
         self.assertIn(str(REPO / 'runtime' / 'ethos' / 'owner_controls.py'), argv)
+
+
+    def test_without_a_message_box_a_question_is_answered_no(self):
+        run = mock.Mock(return_value=subprocess.CompletedProcess([], 0, '', ''))
+        broken = mock.Mock()
+        broken.user32.MessageBoxW.side_effect = OSError('no desktop')
+        failed = mock.Mock()
+        failed.user32.MessageBoxW.return_value = 0  # MessageBoxW's own failure value
+        for windll in (broken, failed):
+            with mock.patch('ctypes.windll', windll, create=True), mock.patch('sys.stderr', new=io.StringIO()):
+                self.assertEqual(launch.message('Sign?', flags=launch.MB_YESNO), launch.IDNO)
+                self.assertNotEqual(launch.message('Note'), launch.IDYES)
+                self.assertEqual(launch.stop(self.desk, self.log, run=run), 0)
+        run.assert_not_called()
+
+    def test_shortcut_arguments_carry_the_setup_choices(self):
+        line = launch.launcher_arguments(self.desk, provider='openai-api', model='m-1', reasoning='low', timeout=1200)
+        self.assertEqual(line[4:], ['--provider', 'openai-api', '--model', 'm-1', '--reasoning', 'low',
+                                    '--timeout', '1200'])
+        args = launch.parse(['--desk', str(self.desk), *line[4:]])
+        built = launch.start_args(args)
+        self.assertEqual((built.provider, built.model, built.reasoning, built.timeout),
+                         ('openai-api', 'm-1', 'low', 1200))
+        self.assertEqual(launch.start_args(launch.parse(['--desk', str(self.desk)])).timeout, 900)
 
 
 class ShortcutTest(unittest.TestCase):
@@ -195,7 +278,12 @@ class ShortcutTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def made(self, desktop):
-        run = mock.Mock(return_value=subprocess.CompletedProcess([], 0, '', ''))
+        def write(argv, env, **kwargs):  # stands in for PowerShell: writes the files the plan names
+            for item in json.loads(env['DESK_SHORTCUTS']):
+                Path(item['path']).parent.mkdir(parents=True, exist_ok=True)
+                Path(item['path']).write_bytes(b'lnk')
+            return subprocess.CompletedProcess(argv, 0, '', '')
+        run = mock.Mock(side_effect=write)
         finder = mock.Mock(return_value=self.desktop)
         paths = launch.make_shortcuts(self.desk, desktop=desktop, run=run, desktop_dir=finder)
         plan = json.loads(run.call_args.kwargs['env']['DESK_SHORTCUTS'])
@@ -214,6 +302,12 @@ class ShortcutTest(unittest.TestCase):
             self.assertIn('launch.py', item['arguments'])
         self.assertIn('--stop', next(i for i in plan if launch.STOP_NAME in i['path'])['arguments'])
 
+    def test_a_success_code_without_the_files_is_a_failure(self):
+        run = mock.Mock(return_value=subprocess.CompletedProcess([], 0, '', ''))
+        with self.assertRaises(OSError) as missing:
+            launch.make_shortcuts(self.desk, run=run)
+        self.assertIn('missing', str(missing.exception))
+
     def test_the_desktop_gets_them_only_with_the_flag(self):
         plan, finder = self.made(desktop=True)
         finder.assert_called_once()
@@ -223,13 +317,15 @@ class ShortcutTest(unittest.TestCase):
     def test_setup_passes_the_flag_through_and_a_failure_is_only_a_warning(self):
         bootstrap = load('setup/bootstrap.py', 'bootstrap_shortcut_under_test')
         args = argparse.Namespace(desktop_shortcut=False, compose_project=bootstrap.PROJECT, explicit_project=False,
-                                  permissions='full', no_mailpit=False)
+                                  permissions='full', no_mailpit=False, provider='openai-api', model=None,
+                                  reasoning=None, timeout=900)
         sys.path.insert(0, str(REPO / 'setup'))
         import launch as imported  # the module bootstrap.make_shortcuts imports
         with mock.patch.object(imported, 'make_shortcuts', return_value=[]) as made:
             bootstrap.make_shortcuts(self.desk, args)
         self.assertFalse(made.call_args.kwargs['desktop'])
         self.assertIsNone(made.call_args.kwargs['compose_project'])
+        self.assertEqual(made.call_args.kwargs['provider'], 'openai-api')
         with mock.patch.object(imported, 'make_shortcuts', side_effect=OSError('no PowerShell')):
             self.assertIn('WARNING', bootstrap.make_shortcuts(self.desk, args))
 

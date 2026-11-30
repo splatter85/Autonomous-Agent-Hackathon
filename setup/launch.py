@@ -8,11 +8,12 @@ Setup.cmd makes two shortcuts in the desk folder (and, with --desktop-shortcut o
 "Start Desk" runs the first line and "Stop Desk" the second. Run with pythonw, so no console shows.
 
 Start, in order; everything already running is reused, never doubled:
-  1. Mailpit: the sandbox named by DESK/mail.json; one that answers is reused, otherwise
-     setup/bootstrap.py's start_mailpit starts (or refuses) it exactly as Setup does;
+  0. refuses the machine's live receiving desk (by folder name or its Mailpit ports);
+  1. Mailpit: the sandbox named by DESK/mail.json, always through setup/bootstrap.py's start_mailpit,
+     which reuses a running one and refuses another desk's mailbox exactly as Setup does;
   2. the Hermes gateways (`hermes [-p PROFILE] gateway ensure`), as enroll.py does;
   3. the Viewer: tools/desk_view.py --serve on loopback port VIEWER_PORT with --mailpit from mail.json;
-     one this launcher started for this desk and that still answers is reused;
+     one this launcher started for this desk (same pid and process start time) is reused;
   4. waits until the Viewer answers, then opens it in its own app window: Microsoft Edge with --app and a
      profile folder inside the desk (DESK/.viewer-window), so it has its own window and taskbar entry.
      Without Edge the default browser opens it, and a message says so;
@@ -62,8 +63,12 @@ VIEWER_WAIT = 30
 LOG_LIMIT = 512 * 1024
 DESK_MAILBOX = 'receiving-desk@agentware.local'
 INTAKE_PROFILE = 'agentware-v15-work-intake'
+LIVE_DESK_NAMES = ('agentware-v15-receiving',)  # the live desk's folder name (matched by name, not by path)
+LIVE_PORTS = (57394, 57395)  # the live desk's Mailpit SMTP and HTTP ports
 
-MB_OK, MB_YESNO, MB_ICONERROR, MB_ICONQUESTION, MB_ICONINFO, IDYES = 0x0, 0x4, 0x10, 0x20, 0x40, 6
+MB_OK, MB_YESNO, MB_ICONERROR, MB_ICONQUESTION, MB_ICONINFO, MB_DEFBUTTON2 = 0x0, 0x4, 0x10, 0x20, 0x40, 0x100
+IDOK, IDYES, IDNO = 1, 6, 7
+LOCK_HELD = (13, 36)  # EACCES, EDEADLOCK: msvcrt.locking on a region another process holds
 
 
 class LaunchError(Exception):
@@ -102,14 +107,18 @@ class Log:
 
 
 def message(text, title=DISPLAY_NAME, flags=MB_OK | MB_ICONINFO) -> int:
-    """A Windows message box (scrubbed). Returns the button pressed; elsewhere it prints."""
+    """A Windows message box (scrubbed). Returns the button pressed. When no box can be shown, it prints and
+    answers a question with No (IDNO): nothing is ever confirmed without a press of Yes."""
     text = scrub(text)
     try:
         import ctypes
-        return ctypes.windll.user32.MessageBoxW(None, text, title, flags | 0x10000)  # MB_SETFOREGROUND
+        pressed = ctypes.windll.user32.MessageBoxW(None, text, title, flags | 0x10000)  # MB_SETFOREGROUND
+        if pressed:
+            return pressed
     except (ImportError, AttributeError, OSError):
-        print(f'{title}: {text}', file=sys.stderr)
-        return IDYES
+        pass
+    print(f'{title}: {text}', file=sys.stderr)
+    return IDNO if flags & 0xF == MB_YESNO else IDOK
 
 
 # --- the Viewer and its window --------------------------------------------------------------------
@@ -188,14 +197,6 @@ def viewer_answers(port: int) -> bool:
         return False
 
 
-def mailpit_answers(url: str) -> bool:
-    try:
-        with _get(url.rstrip('/') + '/api/v1/info') as reply:
-            return reply.status == 200
-    except (OSError, ValueError):
-        return False
-
-
 def port_free(port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
         try:
@@ -205,12 +206,35 @@ def port_free(port: int) -> bool:
             return False
 
 
-def pid_alive(pid) -> bool:
-    import monitor
+def process_started(pid) -> int | None:
+    """The creation time (FILETIME ticks) of a running process, else None (exited, absent or unreadable).
+
+    Stored beside the pid, it tells this launcher's Viewer apart from a later process that reuses the pid."""
+    if type(pid) is not int or pid <= 0:
+        return None
     try:
-        return monitor.alive(pid)
-    except (OSError, subprocess.SubprocessError):
-        return False
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+        handle = kernel.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return None
+        try:
+            code = wintypes.DWORD()
+            if not kernel.GetExitCodeProcess(handle, ctypes.byref(code)) or code.value != 259:  # STILL_ACTIVE
+                return None
+            created, ended, kernel_time, user_time = (wintypes.FILETIME() for _ in range(4))
+            if not kernel.GetProcessTimes(handle, ctypes.byref(created), ctypes.byref(ended),
+                                          ctypes.byref(kernel_time), ctypes.byref(user_time)):
+                return None
+            return (created.dwHighDateTime << 32) | created.dwLowDateTime
+        finally:
+            kernel.CloseHandle(handle)
+    except (ImportError, AttributeError, OSError):
+        return None
 
 
 def record_path(desk: Path) -> Path:
@@ -232,10 +256,14 @@ def spawn_hidden(desk: Path, name: str, argv: list[str]) -> int:
 
 
 def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=spawn_hidden, answers=viewer_answers,
-                  free=port_free, alive=pid_alive, wait=VIEWER_WAIT, sleep=time.sleep) -> str:
-    """'reused' or 'started'. Never a second server for this desk; never another program's port."""
+                  free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep) -> str:
+    """'reused' or 'started'. Never a second server for this desk; never another program's port.
+
+    The Viewer is this desk's only when DESK/.launch/viewer.json names its port, its pid and that pid's
+    creation time: a stale record whose pid now belongs to another process is not trusted."""
     record = read_record(desk)
-    ours = record.get('port') == port and alive(record.get('pid'))
+    ours = (record.get('port') == port and record.get('started') is not None
+            and started(record.get('pid')) == record.get('started'))
     if answers(port):
         if ours:
             log(f'Viewer already running on {viewer_base(port)} (pid {record.get("pid")}); reused')
@@ -250,10 +278,15 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=spawn_h
                           f'{DISPLAY_NAME} again')
     pid = spawn('viewer', viewer_argv(desk, port, mailpit))
     record_path(desk).parent.mkdir(parents=True, exist_ok=True)
-    record_path(desk).write_text(json.dumps({'pid': pid, 'port': port, 'at': time.time()}), encoding='utf-8')
+    record_path(desk).write_text(json.dumps({'pid': pid, 'port': port, 'started': started(pid), 'at': time.time()}),
+                                 encoding='utf-8')
     log(f'started the Viewer (pid {pid}) on {viewer_base(port)}' + ('' if mailpit else ' without Mailpit'))
     deadline = time.monotonic() + wait
     while not answers(port):
+        if started(pid) is None:
+            raise LaunchError('Viewer', 'the Viewer exited as soon as it started',
+                              'read .start/viewer.log in the desk folder, then double-click '
+                              f'{DISPLAY_NAME} again')
         if time.monotonic() > deadline:
             raise LaunchError('Viewer', f'the Viewer did not answer on {viewer_base(port)} within {wait} s',
                               'read .start/viewer.log in the desk folder, then double-click '
@@ -277,10 +310,9 @@ def ensure_mailpit(desk: Path, args, log) -> str | None:
     except ValueError:
         log(f'mail.json names {url!r}, which the Viewer does not accept; the Viewer runs without Mailpit')
         return None
-    if mailpit_answers(url):
-        log(f'Mailpit already answers at {url}; reused')
-        return url
     import bootstrap
+    # Always through bootstrap.start_mailpit, also when Mailpit already answers: it reuses a running one without
+    # recreating it, and it holds the same shared-mailbox guard Setup does (another desk's Mailpit is refused).
     try:
         ports = bootstrap.start_mailpit(None, None, args.compose_project, desk, explicit_project=args.explicit_project)
     except bootstrap.SetupError as err:
@@ -288,8 +320,22 @@ def ensure_mailpit(desk: Path, args, log) -> str | None:
     except (OSError, subprocess.SubprocessError) as exc:
         raise LaunchError('Mailpit', f'Docker could not be asked to start Mailpit: {exc}',
                           f'start Docker Desktop, then double-click {DISPLAY_NAME} again') from None
-    log(f'started Mailpit (Compose project {args.compose_project}): http {ports["http"]}, smtp {ports["smtp"]}')
+    log(f'Mailpit (Compose project {args.compose_project}) up: http {ports["http"]}, smtp {ports["smtp"]}')
     return url
+
+
+def refuse_live_desk(desk: Path):
+    """This launcher never runs against the machine's live receiving desk or its Mailpit ports."""
+    import start
+    mail = start.read_mail(desk)
+    ports = {mail.get('smtp_port')}
+    found = re.search(r':(\d+)/?$', str(mail.get('mailpit_http') or ''))
+    if found:
+        ports.add(int(found.group(1)))
+    if desk.name.lower() in LIVE_DESK_NAMES or ports & set(LIVE_PORTS):
+        raise LaunchError('Desk', 'this is the live receiving desk (by its folder name or its Mailpit ports), '
+                          f'which {DISPLAY_NAME} does not start',
+                          'use a disposable desk made by Setup.cmd --desk PATH (with its own Mailpit ports)')
 
 
 def ensure_gateways(desk: Path, log, run=subprocess.run, hermes=None):
@@ -318,10 +364,13 @@ def desk_running(desk: Path) -> bool:
     return bool(supervising and watching and inbox.watcher_state(desk)['live'])
 
 
-def start_args(permissions: str):
+def start_args(args):
+    """setup/start.py's arguments from the shortcut's (Setup's own choices), enroll.py's defaults otherwise."""
     import bootstrap
-    return bootstrap.start_args(argparse.Namespace(permissions=permissions, provider=None, model=None,
-                                                   reasoning=None, timeout=900))
+    return bootstrap.start_args(argparse.Namespace(
+        permissions=getattr(args, 'permissions', 'full'), provider=getattr(args, 'provider', None),
+        model=getattr(args, 'model', None), reasoning=getattr(args, 'reasoning', None),
+        timeout=getattr(args, 'timeout', None) or 900))
 
 
 def launcher_start_class():
@@ -345,7 +394,7 @@ def start_desk(desk: Path, args, log, running=desk_running) -> str:
         return 'reused'
     import start
     rerun = f'double-click "{DISPLAY_NAME}" in the desk folder again'
-    runner = launcher_start_class()(desk, start_args(args.permissions), rerun, out=log)
+    runner = launcher_start_class()(desk, start_args(args), rerun, out=log)
     try:
         runner.run_all()
     except start.StartError as err:
@@ -356,19 +405,28 @@ def start_desk(desk: Path, args, log, running=desk_running) -> str:
 # --- one launcher at a time -----------------------------------------------------------------------
 
 def acquire_lock(desk: Path):
-    """An open, locked handle, or None while another launcher holds this desk's lock."""
+    """An open, locked handle, or None while another launcher holds this desk's lock. Any other problem
+    (an unwritable desk, a missing folder) is a LaunchError, not "already starting"."""
     path = desk / LAUNCH_DIR / 'launch.lock'
-    path.parent.mkdir(parents=True, exist_ok=True)
-    handle = open(path, 'a+b')
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handle = open(path, 'a+b')
+    except OSError as exc:
+        raise LaunchError('Start', f'the launch lock in the desk folder cannot be opened: {exc}',
+                          'check that the desk folder exists and is writable, then double-click '
+                          f'{DISPLAY_NAME} again') from None
     try:
         import msvcrt
         handle.seek(0)
         msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
     except ImportError:
         pass
-    except OSError:
+    except OSError as exc:
         handle.close()
-        return None
+        if exc.errno in LOCK_HELD:
+            return None
+        raise LaunchError('Start', f'the launch lock in the desk folder cannot be taken: {exc}',
+                          f'check the desk folder, then double-click {DISPLAY_NAME} again') from None
     return handle
 
 
@@ -396,6 +454,7 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
         return 0
     try:
         log(f'{DISPLAY_NAME}: desk {shown_path(desk)}')
+        refuse_live_desk(desk)
         mailpit = ensure_mailpit(desk, args, log)
         ensure_gateways(desk, log)
         ensure_viewer(desk, args.port, mailpit, log)
@@ -416,7 +475,7 @@ def stop(desk: Path, log, ask=message, run=subprocess.run) -> int:
     import owner_controls
     answer = ask('Sign the owner STOP for this desk?\n\nThe roles stop working. The monitor and the Viewer keep '
                  'running so they can apply and show it. Only a signed start releases it.',
-                 STOP_NAME, MB_YESNO | MB_ICONQUESTION)
+                 STOP_NAME, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2)  # Enter means No
     if answer != IDYES:
         log('Stop Desk: not confirmed; nothing changed')
         return 0
@@ -444,10 +503,16 @@ def parse(argv=None):
     ap.add_argument('--permissions', choices=('full', 'standard'), default='full')
     ap.add_argument('--no-mailpit', action='store_true', help='no email sandbox for this desk')
     ap.add_argument('--port', type=int, default=VIEWER_PORT, help=f'Viewer loopback port (default {VIEWER_PORT})')
+    ap.add_argument('--provider', default=None, help='model provider for a fresh enrollment (the Setup choice)')
+    ap.add_argument('--model', default=None, help='model for a fresh enrollment (the Setup choice)')
+    ap.add_argument('--reasoning', default=None, help='reasoning effort for a fresh enrollment (the Setup choice)')
+    ap.add_argument('--timeout', type=float, default=None, help='seconds start.py waits (the Setup choice, default 900)')
     ap.add_argument('--stop', action='store_true', help=f'{STOP_NAME}: ask, then sign the owner STOP')
     args = ap.parse_args(argv)
     if not 1024 <= args.port <= 65535:
         ap.error('--port must be between 1024 and 65535')
+    if args.timeout is not None and not (args.timeout > 0 and args.timeout != float('inf')):
+        ap.error('--timeout must be a positive number of seconds')
     args.explicit_project = bool(args.compose_project)
     args.compose_project = args.compose_project or bootstrap.PROJECT
     return args
@@ -506,10 +571,15 @@ def desktop_folder() -> Path | None:
     return None
 
 
-def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_mailpit=False) -> list[str]:
+def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_mailpit=False, provider=None,
+                       model=None, reasoning=None, timeout=None) -> list[str]:
+    """The Start Desk arguments: Setup's own choices, so a start from the shortcut matches Setup's."""
     extra = ['--compose-project', compose_project] if compose_project else []
     extra += ['--permissions', permissions] if permissions != 'full' else []
     extra += ['--no-mailpit'] if no_mailpit else []
+    for flag, value in (('--provider', provider), ('--model', model), ('--reasoning', reasoning)):
+        extra += [flag, value] if value else []
+    extra += ['--timeout', f'{timeout:g}'] if timeout and timeout != 900 else []
     return ['-B', str(REPO / 'setup' / 'launch.py'), '--desk', str(desk), *extra]
 
 
@@ -547,6 +617,9 @@ def make_shortcuts(desk: Path, desktop: bool = False, run=subprocess.run, deskto
                capture_output=True, text=True, timeout=60)
     if done.returncode:
         raise OSError('PowerShell could not write the shortcuts: ' + ' '.join((done.stderr or '').split())[-200:])
+    missing = [Path(item['path']).name for item in plan if not Path(item['path']).is_file()]
+    if missing:
+        raise OSError('PowerShell reported success, but these shortcuts are missing: ' + ', '.join(missing))
     return [item['path'] for item in plan]
 
 
