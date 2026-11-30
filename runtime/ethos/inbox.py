@@ -426,13 +426,40 @@ def quarantine(item: Path, root: Path) -> str:
     return f'{QUARANTINE}/{target.name}'
 
 
+ARCHIVE_SETTLE_SECONDS = 4.0
+SETTLE_ENV = 'ETHOS_ARCHIVE_SETTLE_SECONDS'  # test hook: suites that archive at once set it to 0
+
+
+def archive_settle_seconds() -> float:
+    """Read at call time, so a test (or the subprocess it starts) can set it; a bad value keeps 4 s."""
+    try:
+        value = float(os.environ.get(SETTLE_ENV, ARCHIVE_SETTLE_SECONDS))
+    except ValueError:
+        return ARCHIVE_SETTLE_SECONDS
+    return value if value >= 0 else ARCHIVE_SETTLE_SECONDS
+
+
+def newest_write_age(folder: Path) -> float:
+    """Seconds since the newest file under folder was last written (negative if its clock is ahead)."""
+    newest = None
+    for parent, _, names in os.walk(folder, followlinks=False):
+        for name in names:
+            mtime = os.lstat(os.path.join(parent, name)).st_mtime
+            newest = mtime if newest is None or mtime > newest else newest
+    return float('inf') if newest is None else time.time() - newest
+
+
 def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
     """Archive items whose order is complete and was written after the item was captured.
 
     An order whose header reads "Work requested: No" sends the item to no-work/ instead of
     originals/; any other complete order (Yes, or a header the monitor will flag) goes to originals/.
     A move that fails (a file held open) is reported under held and retried next scan.
+    The package is sealed only once its newest file is ARCHIVE_SETTLE_SECONDS old: Intake writes
+    the slip and the order in one turn, and the order can land before the slip's temp file exists
+    (2026-11-30: order 000030 0.32 s ahead of it), so a temp-file check alone can seal too early.
     """
+    settle = archive_settle_seconds()
     moved, no_work_moved, held = [], [], []
     for item in numbered_items(inbox):
         order = orders / item.name / 'order.md'
@@ -458,6 +485,10 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
             unsettled = publication.package_unsettled(record['files'])
             if unsettled:  # not a hold: retried every scan, archived once the temp file is gone
                 held.append({'number': item.name, 'reason': f'{unsettled}; not archived yet'})
+                continue
+            if settle and newest_write_age(orders / item.name) < settle:  # not a hold: retried every scan
+                held.append({'number': item.name, 'reason': 'work-order folder was written in the last '
+                                                            f'{settle:g} s; archived once it settles'})
                 continue
             write_json(item / publication.MANIFEST, record, replace=True)
             item.rename((no_work if answer == 'no' else originals) / item.name)
@@ -667,8 +698,79 @@ def bind_legacy(root: Path, number: str) -> dict:
     return {'bound': number, **evidence} if status == 'bound' else {'bound': number, 'check': evidence}
 
 
+def rebind(root: Path, number: str) -> dict:
+    """Operator step, never automatic: reseal an archive held only because its package differs.
+
+    For a package sealed too early (2026-11-30: a slip that landed after its order was sealed). The
+    old manifest is moved aside in the same archive folder under a new name, never overwritten or
+    deleted, and a fresh manifest is written from the bytes now in work-orders/N. Refused unless the
+    item is held for HOLD_CHANGED, the order is complete, and no write is in progress. Like bind, it is
+    not an owner acceptance: the operator reads both digests and the changed paths before relying on it.
+    """
+    import hashlib
+    if not publication.NUMBER.fullmatch(number or ''):
+        raise ValueError('rebind needs an item number such as 000001')
+    with serialized(root, '.inbox-lock.sqlite', SCAN_LOCK_TIMEOUT):
+        archive = local_directory(root / 'originals' / number)
+        status, detail = publication.check_package(root, number, archive)
+        if status != 'held' or not str(detail).startswith(publication.HOLD_CHANGED):
+            raise ValueError(f'originals/{number} is not held for a changed package ({status}); nothing rebound')
+        if not has_complete_order(root / 'work-orders' / number / 'order.md'):
+            raise ValueError(f'work-orders/{number}/order.md is missing or not complete; nothing rebound')
+        record = publication.package_record(root, number)
+        unsettled = publication.package_unsettled(record['files'])
+        if unsettled:
+            raise ValueError(f'{unsettled}; nothing rebound')
+        settle = archive_settle_seconds()
+        if settle and newest_write_age(root / 'work-orders' / number) < settle:
+            raise ValueError(f'work-orders/{number} was written in the last {settle:g} s; nothing rebound')
+        manifest = archive / publication.MANIFEST
+        old_bytes = manifest.read_bytes()
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        aside = archive / f'{publication.MANIFEST}.replaced-{stamp}'
+        os.link(manifest, aside)  # fails if the name exists: nothing is overwritten
+        manifest.unlink()  # the old bytes stay under the aside name
+        scratch = archive / f'.{publication.MANIFEST}.{os.getpid()}.tmp'
+        try:
+            write_json(scratch, record)
+            os.link(scratch, manifest)
+        except OSError:
+            if not manifest.exists():
+                manifest.write_bytes(old_bytes)  # put the old manifest back; the hold stays visible
+            raise
+        finally:
+            scratch.unlink(missing_ok=True)
+    new_status, evidence = publication.check_package(root, number, archive)
+    return {'rebound': number, 'previous_manifest': f'originals/{number}/{aside.name}',
+            'previous_sha256': hashlib.sha256(old_bytes).hexdigest(), 'changed': detail,
+            **(evidence if new_status == 'bound' else {'check': evidence})}
+
+
+HELD_RECORD = '.inbox-held.json'  # the watcher's current held list; the monitor reads it for attention
+
+
+def write_held(root: Path, held: list, now: float | None = None) -> None:
+    """Record what the archive is holding now, each with the time it was first seen held.
+
+    The watcher's stdout is not watched by anyone; this file is what the monitor reads to show an
+    item held long enough to stall every later item behind it (PUB-01). A number keeps its first
+    `since` while it stays held, across watcher restarts too.
+    """
+    now = time.time() if now is None else now
+    try:
+        previous = json.loads((root / HELD_RECORD).read_bytes()).get('held') or []
+        first = {row['number']: row['since'] for row in previous
+                 if isinstance(row, dict) and isinstance(row.get('number'), str)
+                 and type(row.get('since')) in (int, float)}
+    except (OSError, ValueError, AttributeError, TypeError):
+        first = {}
+    rows = [{'number': row['number'], 'reason': row['reason'], 'since': first.get(row['number'], now)}
+            for row in held]
+    write_json(root / HELD_RECORD, {'schema': 'ethos.inbox-held.v1', 'updated': now, 'held': rows}, replace=True)
+
+
 def run_loop(root: Path, mail, action: str) -> None:
-    reported = None
+    reported, last_error = None, None
     while True:
         if action == 'watch' and (root / STOP_MARKER).exists():
             (root / STOP_MARKER).unlink(missing_ok=True)
@@ -682,10 +784,22 @@ def run_loop(root: Path, mail, action: str) -> None:
                     or result.get('quarantined') or standing != reported):
                 print(json.dumps(result), flush=True)  # a standing problem is reported once, not every 2 s
             reported = standing
+            if action == 'watch':
+                write_held(root, result.get('held') or [])
+            last_error = None
         except SCAN_ERRORS as exc:  # e.g. the scan lock is busy: report it, try again next pass
             if action == 'scan':
                 raise
             print(f'Inbox scan did not finish: {exc}', file=sys.stderr, flush=True)
+        except Exception as exc:  # an unexpected fault must not end the watcher: log it, retry next pass
+            if action == 'scan':
+                raise
+            import traceback
+            error = f'{type(exc).__name__}: {exc}'
+            if error != last_error:  # logged once while it repeats, not every 2 s
+                print(f'Inbox scan failed unexpectedly; retrying: {error}', file=sys.stderr, flush=True)
+                traceback.print_exc(file=sys.stderr)
+            last_error = error
         if action == 'scan':
             return
         time.sleep(2)
@@ -721,14 +835,18 @@ def main():
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--mailpit')
     parser.add_argument('--mailbox', default='receiving@ourshop.test.invalid')
-    parser.add_argument('action', choices=('scan', 'watch', 'stop', 'status', 'bind'))
-    parser.add_argument('number', nargs='?', help='bind (operator step, not an owner attestation): the legacy archived item to bind')
+    parser.add_argument('action', choices=('scan', 'watch', 'stop', 'status', 'bind', 'rebind'))
+    parser.add_argument('number', nargs='?', help='bind or rebind (operator steps, not owner attestations): '
+                        'the legacy archive to bind, or the archive held for a changed package to reseal')
     args = parser.parse_args()
     try:
         mail = Mailpit(args.mailpit, args.mailbox) if args.mailpit else None
         root = local_directory(args.root.absolute())
         if args.action == 'bind':
             print(json.dumps(bind_legacy(root, args.number)))
+            return
+        if args.action == 'rebind':
+            print(json.dumps(rebind(root, args.number)))
             return
         if args.action == 'stop':
             sys.exit(request_stop(root))
