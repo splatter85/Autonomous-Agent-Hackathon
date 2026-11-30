@@ -29,17 +29,13 @@ export function createScenePolish(svg,scene,anchors,routePoint){
     part(light,'ellipse',{rx:11,ry:4,fill:'#9bf3dd',opacity:.14});
     part(light,'ellipse',{rx:5,ry:2.4,fill:'#c4ffe7',opacity:.8});
   }
-  const display=part(svg.querySelector('[data-layer="machine-indicators"]'),'g',{'data-polish':'intake-display','pointer-events':'none',transform:'translate(284 522)',display:'none'});
-  part(display,'rect',{x:-54,y:-10,width:108,height:20,rx:3,fill:'#192923',stroke:'#b18e58','stroke-width':1.3});
-  const readout=part(display,'text',{'text-anchor':'middle',y:4,fill:'#c5f8cb','font-size':9.5,'letter-spacing':.9,'font-family':'monospace'});
   const motes=part(scene.officeLayer,'g',{'data-polish':'room-life','pointer-events':'none','aria-hidden':'true',display:'none'});
   scene.officeLayer.prepend(motes);
   const points=Array.from({length:9},(_,i)=>part(motes,'circle',{r:1.3+(i%3)*.45}));
-  let scanUntil=0,printerUntil=0,traveling=false,lastRoom='',lastTime=-Infinity;
-  function clearTravel(){traveling=false;guide.setAttribute('display','none');}
+  let lastRoom='',lastTime=-Infinity;
+  function clearTravel(){guide.setAttribute('display','none');}
   function travel(kind,t,reduced){
     if(reduced||t>=1||!Number.isFinite(t)){clearTravel();return;}
-    traveling=kind==='intake';
     const route=kind==='intake'?anchors.intakeRoute:anchors.outboundRoute;
     guide.setAttribute('display','inline');
     lights.forEach((light,i)=>{
@@ -50,15 +46,8 @@ export function createScenePolish(svg,scene,anchors,routePoint){
       light.setAttribute('transform','translate('+point.x+' '+point.y+') rotate('+point.rotation+')');
     });
   }
-  function cue(name,time){
-    if(name==='scanner')scanUntil=time+190;
-    if(name==='printer')printerUntil=time+650;
-  }
   function tick(time,room,{visible=true,reduced=false,environment=true}={}){
     if(!visible||reduced){clear();return;}
-    const text=traveling?'RECEIVING':time<scanUntil?'SCANNING':time<printerUntil?'PRINTING':'';
-    if(readout.textContent!==text)readout.textContent=text;
-    display.setAttribute('display',text?'inline':'none');
     motes.setAttribute('display',environment?'inline':'none');
     if(!environment)return;
     if(room!==lastRoom||time-lastTime>=100){
@@ -83,9 +72,9 @@ export function createScenePolish(svg,scene,anchors,routePoint){
       el.animate?.([{opacity:.35,transform:'scaleY(.18)'},{opacity:1,transform:'scaleY(1.07)',offset:.65},{opacity:1,transform:'scaleY(1)'}],{duration:220,easing:'ease-out'});
     }
   }
-  function clear(){clearTravel();scanUntil=printerUntil=0;display.setAttribute('display','none');motes.setAttribute('display','none');}
-  function dispose(){clear();guide.remove();display.remove();motes.remove();}
-  return {travel,clearTravel,cue,tick,count,clear,dispose};
+  function clear(){clearTravel();motes.setAttribute('display','none');}
+  function dispose(){clear();guide.remove();motes.remove();}
+  return {travel,clearTravel,tick,count,clear,dispose};
 }
 export function createMicroActing(){
   let key='',start=0;

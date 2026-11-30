@@ -16,13 +16,13 @@ UNSUPPORTED, "official_slots") are carried for the record; UNSUPPORTED slots are
         email: "ech5" like ech5 common/judge/hermes-source.eml (ech8_run.composed_email), "sample-761" as
         setup/sample.py does (build_message). SMTP goes only to the loopback Mailpit in DESK/mail.json.
   drop  a folder holding ticket.md and the slip is copied byte for byte to DESK/desk-drop/<label>.ready, built
-        in a .staging folder and renamed (ech8_run.drop_ready), so the watcher never sees half a drop.
+        in a .staging folder and renamed (feed_transport.drop_ready), so the watcher never sees half a drop.
   job   {"kind": "job", "job": "job-01", ...}: a folder that tools/make_jobs.py wrote under --jobs (outside the
         desk). Every file is checked against its SHA256SUMS; its records go to DESK/records/<po>/ with the
         others, then its mail/message.eml is sent as smtp above, or its desk-drop/ folder dropped as above.
 
 Before the first send, each records folder is copied to DESK/records/<po>/ (identical files are kept; a file
-with other bytes is refused). The SMTP and drop code is ech8_run.py's (smtp_deliver, drop_ready); the loopback
+with other bytes is refused). The SMTP and drop code is feed_transport.py's (smtp_deliver, drop_ready); the loopback
 mail.json and watcher mailbox checks are setup/sample.py's (smtp_endpoint, desk_mailbox).
 
 Once only: FEED.jsonl is append-only. Each send writes a "pending" row first and its result after. On a
@@ -66,6 +66,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / 'tools'))
 sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
 import desk_feed_state as feed_state
+import feed_transport as transport
 from shown_path import shown_path  # noqa: E402
 
 ECH8_DIR = REPO / 'docs' / 'campaigns' / 'ETHOS-CONVERGENCE-HARDENING' / 'ech8'
@@ -78,7 +79,8 @@ def _load(name: str, path: Path):
     return module
 
 
-ech8 = _load('ech8_run_for_feed', ECH8_DIR / 'ech8_run.py')
+# Existing source-side consumers patch the feeder transport through this name.
+ech8 = transport
 sample = _load('sample_for_feed', REPO / 'setup' / 'sample.py')
 
 KINDS = ('smtp', 'drop', 'job')
@@ -111,13 +113,13 @@ def utc() -> str:
 def check_targets(desk: Path, log: Path) -> tuple[str, int, str, str]:
     """Refuse the live desk and ports; return (smtp host, smtp port, mailpit http, desk mailbox or '')."""
     problems = []
-    if desk.name.casefold() == ech8.LIVE_DESK.name.casefold():
+    if desk.name.casefold() == transport.LIVE_DESK.name.casefold():
         problems.append(f'the desk folder name {desk.name} is the live desk\'s')
-    for other, label in ((ech8.LIVE_DESK, 'the live desk'), (ech8.LIVE_HERMES_HOME, 'the live Hermes home'),
-                         (ech8.LIVE_OWNER_HOME, 'the live owner folder'), (REPO, 'this repository')):
-        if ech8.inside(desk, other) or ech8.inside(other, desk):
+    for other, label in ((transport.LIVE_DESK, 'the live desk'), (transport.LIVE_HERMES_HOME, 'the live Hermes home'),
+                         (transport.LIVE_OWNER_HOME, 'the live owner folder'), (REPO, 'this repository')):
+        if transport.inside(desk, other) or transport.inside(other, desk):
             problems.append(f'the desk overlaps {label}')
-    if ech8.inside(log, desk) or ech8.inside(log, ech8.LIVE_DESK):
+    if transport.inside(log, desk) or transport.inside(log, transport.LIVE_DESK):
         problems.append('the feed log must be outside the desk')
     if problems:
         raise FeedError('refused:\n  ' + '\n  '.join(problems))
@@ -130,8 +132,8 @@ def check_targets(desk: Path, log: Path) -> tuple[str, int, str, str]:
         http_port = urllib.parse.urlsplit(http).port if http else None
     except ValueError:
         pass
-    if port in ech8.LIVE_PORTS or http_port in ech8.LIVE_PORTS:
-        raise FeedError(f'refused: mail.json names a live Mailpit port ({ech8.LIVE_PORTS[0]}/{ech8.LIVE_PORTS[1]})')
+    if port in transport.LIVE_PORTS or http_port in transport.LIVE_PORTS:
+        raise FeedError(f'refused: mail.json names a live Mailpit port ({transport.LIVE_PORTS[0]}/{transport.LIVE_PORTS[1]})')
     try:
         mailbox = sample.desk_mailbox(desk)
     except sample.SampleError:
@@ -192,7 +194,7 @@ def load_schedule(path: Path) -> dict:
 
 def source_path(rel: str) -> Path:
     path = (REPO / rel).resolve()
-    if not ech8.inside(path, REPO):
+    if not transport.inside(path, REPO):
         raise FeedError(f'source {rel} is outside the repository')
     return path
 
@@ -201,7 +203,7 @@ def pinned(path: Path) -> bytes:
     """The file's bytes, checked against the nearest SHA256SUMS or MANIFEST.sha256 above it (if any)."""
     data = path.read_bytes()
     for folder in path.parents:
-        if not ech8.inside(folder, REPO):
+        if not transport.inside(folder, REPO):
             break
         for name in ('SHA256SUMS', 'MANIFEST.sha256'):
             sums = folder / name
@@ -252,7 +254,12 @@ def build_email(item: dict, mailbox: str) -> tuple[str, list, bytes, str]:
     if path.suffix.lower() == '.eml' and compose is None:
         raw = data
     elif path.suffix.lower() == '.csv' and compose == 'ech5':
-        raw = ech8.composed_email(data)
+        # This historical composer needs the original frozen fixture renderer.
+        # Judge jobs, public sample mail, and physical drops use only package files.
+        legacy = ECH8_DIR / 'ech8_run.py'
+        if not legacy.is_file():
+            raise FeedError('The ech5 composer requires the original campaign fixtures; use the sample-761 composer or a generated job.')
+        raw = _load('ech8_fixture_composer', legacy).composed_email(data)
     elif path.suffix.lower() == '.csv' and compose == 'sample-761':
         raw = sample.build_message(mailbox, data).as_bytes()
     else:
@@ -261,7 +268,7 @@ def build_email(item: dict, mailbox: str) -> tuple[str, list, bytes, str]:
 
 
 def fresh_headers(raw: bytes, label: str, mailbox: str) -> tuple[str, list, bytes, str]:
-    sender, _ = ech8.mail_endpoints(raw)
+    sender, _ = transport.mail_endpoints(raw)
     mid = message_id(label, sender)
     raw = with_headers(raw, {'To': mailbox, 'Message-ID': mid, 'Date': formatdate(localtime=True)})
     return sender, [mailbox], raw, mid
@@ -504,7 +511,7 @@ def _run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock, sleep, po
         raise FeedError('the schedule names generated jobs: pass --jobs, the folder tools/make_jobs.py wrote')
     if jobs is not None:
         jobs = jobs.resolve()
-        if ech8.inside(jobs, desk) or ech8.inside(desk, jobs):
+        if transport.inside(jobs, desk) or transport.inside(desk, jobs):
             raise FeedError('refused: the jobs folder must be outside the desk')
     loaded = {job_id: load_job(jobs, job_id) for job_id in job_ids}
     plan = records_plan(desk, schedule, loaded)
@@ -663,11 +670,11 @@ def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: flo
             append(log, result='not-sent', message_id=mid, error=reason, **base)
             raise Stopped(reason)
         try:
-            refused = ech8.smtp_deliver(host, port, sender, recipients, raw)
-        except ech8.SmtpNotSent as exc:
+            refused = transport.smtp_deliver(host, port, sender, recipients, raw)
+        except transport.SmtpNotSent as exc:
             append(log, result='not-sent', message_id=mid, error=str(exc), **base)
             raise FeedError(f'{label}: {exc}; rerun to try it again') from None
-        except ech8.SmtpUncertain as exc:
+        except transport.SmtpUncertain as exc:
             append(log, result='uncertain', message_id=mid, error=str(exc), **base)
             print(f'{label}: SMTP failed after connecting; logged uncertain, never resent')
             return
@@ -683,8 +690,8 @@ def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: flo
             raise Stopped(reason)
         drop = desk / 'desk-drop'
         try:
-            ech8.drop_ready(drop, name, what)
-        except (OSError, ech8.RunnerError) as exc:
+            transport.drop_ready(drop, name, what)
+        except (OSError, transport.TransportError) as exc:
             if (drop / name).exists():  # the rename may have happened: keep pending, never redrop
                 raise FeedError(f'{label}: drop state unclear ({exc}); logged pending, never redropped') from None
             shutil.rmtree(drop / (name[:-len('.ready')] + '.staging'), ignore_errors=True)
@@ -716,8 +723,8 @@ def main(argv=None) -> int:
     except KeyboardInterrupt:
         print('Interrupted before sending started.')
         return 130
-    except (FeedError, ech8.RunnerError, OSError, ValueError, UnicodeError) as exc:
-        what = '' if isinstance(exc, (FeedError, ech8.RunnerError)) else f'{type(exc).__name__}: '
+    except (FeedError, transport.TransportError, OSError, ValueError, UnicodeError) as exc:
+        what = '' if isinstance(exc, (FeedError, transport.TransportError)) else f'{type(exc).__name__}: '
         print(f'FEED FAILED: {what}{exc}', file=sys.stderr)
         return 1
 

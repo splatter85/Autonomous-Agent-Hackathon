@@ -55,6 +55,14 @@ export function intakeSheetPose(anchor, index=0, feed=1) {
     y:anchor.y-1+TRAY_DEPTH.y*depth-layer*1.15,rotation:0,tray:1};
 }
 
+// Return the left end of the winding edge in page-local coordinates.
+export function getPaperRollContact(roll=0) {
+  const n=Math.max(0,Math.min(1,Number(roll)||0));
+  if(n===1)return {x:-25,y:0};
+  const width=1-(1-62/132)*n*n*(3-2*n);
+  return {x:(-56-10*n)*width+6,y:-32+32*n+4.5*Math.sin(Math.PI*n)};
+}
+
 function intakeSheetAxes(amount) {
   return [1+(TRAY_WIDTH.x-1)*amount,TRAY_WIDTH.y*amount,TRAY_DEPTH.x*amount,1+(TRAY_DEPTH.y-1)*amount];
 }
@@ -259,13 +267,6 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   node(rolledPaper,'path',{d:'M30 -3.5 C32.4 -3.7 32.4 3.8 30.2 3.8 C28.3 3.8 28.2 -2.1 29.9 -2.1 C31.2 -2.1 31.4 1.5 30.2 1.5',
     fill:'none',stroke:'#fff0cf','stroke-width':.9,'stroke-linecap':'round'});
 
-  // Return the left end of the winding edge in page-local coordinates.
-  function getPaperRollContact(roll=0) {
-    const n=Math.max(0,Math.min(1,Number(roll)||0));
-    if(n===1)return {x:-25,y:0};
-    const width=1-(1-62/132)*n*n*(3-2*n);
-    return {x:(-56-10*n)*width+6,y:-32+32*n+4.5*Math.sin(Math.PI*n)};
-  }
   function setPaperBend(amount=0) {
     const n=Math.max(0,Math.min(1,Number(amount)||0));
     // Hinge the far side away from the gripping edge, keeping the pinch fixed.
@@ -398,9 +399,9 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     setPhysicalPresentation: finishing.update,
     setCastContact: finishing.setCastContact,
     getProp: name=>props[name],
-    placeProp(name,parent=deskPropsLayer){
+    placeProp(name,parent=deskPropsLayer,front=false){
       const prop=props[name];
-      if(prop&&prop.parentNode!==parent){
+      if(prop&&(prop.parentNode!==parent||(front&&parent.lastElementChild!==prop))){
         parent.append(prop);
         finishing.placeShadow(name);
       }
@@ -470,9 +471,9 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
         paintPendingSheets();
       }
     },
-    setPending({count=null,quality='unavailable'}={}){
+    setPending({count=null,quality='unavailable',visibleCount=count}={}){
       const known=Number.isSafeInteger(count)&&count>=0&&quality!=='unavailable';
-      pendingCount=known?count:0;
+      pendingCount=known?Math.min(count,Number.isSafeInteger(visibleCount)?Math.max(0,visibleCount):count):0;
       paintPendingSheets();
       pendingText.textContent=known?`PENDING ${count}${quality==='stale'?' · last known':''}`:'PENDING —';
       pendingText.setAttribute('data-quality',quality);

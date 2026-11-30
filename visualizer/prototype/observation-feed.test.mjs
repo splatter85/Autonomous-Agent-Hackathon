@@ -381,3 +381,37 @@ test('batch continuity is transient and any sequence gap suppresses all its pres
  assert.equal(h.updates.at(-1).cue,null);
  h.feed.stop();
 });
+
+test('only an accepted contiguous live poll releases its intermediate worker cuts',async()=>{
+ const settings={...source,version:2,provenance:'producer'};
+ const make=(seq,phase,item,pending,done)=>({kind:'snapshot',seq,facts:{
+  activity:{phase,item},received:[],completed:done,
+  workerQueue:{queueId:settings.scope.queue,pending:pending.map(item=>({item,submission:item,revision:1}))}}});
+ const base=make(20,'idle',null,[],[]),ready=make(21,'idle',null,['a'],[]);
+ const active=make(22,'working','a',[],[]),closed=make(23,'idle',null,[],['a']);
+ const records=[[base],[base,ready,active,closed],[closed],[make(29,'idle',null,[],['a','historical'])]];
+ const h=harness(n=>json(report((n-1)*100,records[n-1],{version:2,provenance:'producer',recheckpoint:true})),settings);
+ h.feed.start();await settle();
+ assert.deepEqual(h.updates.at(-1).paperCuts,[]);
+ await h.advance(100);
+ assert.deepEqual(h.updates.at(-1).paperCuts.map(c=>[c.cursor,c.phase,c.activeItem,c.completedItems]),[
+  [21,'idle',null,[]],[22,'working','a',[]],[23,'idle',null,['a']]]);
+ assert.equal(Object.hasOwn(h.feed.getState(),'paperCuts'),false);
+ await h.advance(100);assert.deepEqual(h.updates.at(-1).paperCuts,[]);
+ await h.advance(100);assert.deepEqual(h.updates.at(-1).paperCuts,[]);
+ assert.deepEqual(h.feed.getState().view.completedItems,['a','historical']);
+ h.feed.stop();
+});
+
+test('the terminal paper cut includes a same-watermark covering snapshot',async()=>{
+ const settings={...source,version:2,provenance:'producer'};
+ const facts={received:[],activity:{phase:'idle',item:null}};
+ const base={kind:'snapshot',seq:1,facts};
+ const receipt={kind:'event',seq:2,type:'received',item:'quick'};
+ const cut={kind:'snapshot',seq:2,facts:{...facts,received:['quick'],completed:['quick']}};
+ const records=[[base],[base,receipt,cut]];
+ const h=harness(n=>json(report((n-1)*100,records[n-1],{version:2,provenance:'producer',recheckpoint:true})),settings);
+ h.feed.start();await settle();await h.advance(100);
+ assert.deepEqual(h.updates.at(-1).paperCuts.map(c=>[c.cursor,c.completedItems]),[[2,['quick']]]);
+ h.feed.stop();
+});

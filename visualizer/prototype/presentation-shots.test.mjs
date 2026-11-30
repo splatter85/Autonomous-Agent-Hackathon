@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {selectPresentationShot} from './presentation-shots.mjs';
 import {createPresentationCamera} from './presentation-camera.mjs';
 import {COURIER_DURATION_MS, courierFrame} from './receiving-couriers.mjs';
-import {emailFrame} from './receiving-delivery.mjs';
+import {EMAIL_TRANSIT_MS,emailFrame} from './receiving-delivery.mjs';
 
 const stage = {character:'pixel', room:'bright'};
 const work = {kind:'pen-work', id:'demo-4/run-1'};
@@ -109,9 +109,9 @@ test('receiving visits require a currently performed, admitted route and mask co
   }
 });
 
-test('receiving camera leads into both rendered routes and holds through the feeder handoff', () => {
+test('receiving camera follows an email into the machine and a physical delivery through the feeder', () => {
   const routes = [
-    {route:'email', duration:4800, render:emailFrame, approach:.28, transfer:.48, fed:.86, returnAt:.91},
+    {route:'email', duration:EMAIL_TRANSIT_MS, render:emailFrame, approach:.28, transfer:.72, fed:.86, returnAt:.91},
     {route:'desk-drop', duration:COURIER_DURATION_MS, render:progress=>courierFrame({courier:'bolt', progress}),
       approach:.25, transfer:.58, fed:.73, returnAt:.86}
   ];

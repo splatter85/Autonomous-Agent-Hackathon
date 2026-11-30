@@ -1,0 +1,46 @@
+{
+  "profile": "agentdesk.contest-package-policy.v1",
+  "files": [
+    ".agentware.toml",
+    ".env.example",
+    "LICENSE",
+    "Setup.cmd",
+    "Start Agent Desk (Hermes).cmd",
+    "THIRD_PARTY_NOTICES.md",
+    "requirements.txt",
+    "docs/JUDGE_SETUP_TIMING.md",
+    "tools/desk-launch.ico",
+    "tools/desk-stop.ico",
+    "tools/desk.ico",
+    "tools/desk_control.py",
+    "tools/desk_feed_state.py",
+    "tools/desk_view.py",
+    "tools/feed.py",
+    "tools/feed_transport.py",
+    "tools/make_desk_icon.py",
+    "tools/make_jobs.py",
+    "tools/make_viewer_bundle.py",
+    "tools/run_report.py",
+    "tools/shown_path.py",
+    "tools/skills_diff.py",
+    "tools/viewer_current.py",
+    "tools/viewer_music.py"
+  ],
+  "prefixes": [
+    "runtime/",
+    "setup/",
+    "checks/operator/",
+    "tests/fixtures/calendar/"
+  ],
+  "exclude": [
+    "runtime/ethos/tests/test_ech8_runner.py",
+    "runtime/ethos/tests/test_feed_and_skills_diff.py"
+  ],
+  "mappedFiles": {
+    "README.md": "release/JUDGE_README.md",
+    "AGENT.md": "release/JUDGE_AGENT.md",
+    "SAFETY.md": "release/JUDGE_SAFETY.md"
+  },
+  "viewer": "visualizer",
+  "notes": "All file bytes come from the same immutable Git revision. The canonical Viewer exporter supplies the managed visualizer directory. Private development boards, memory, navigation, campaigns, evaluator data, credentials and existing desk files are excluded."
+}

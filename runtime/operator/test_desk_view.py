@@ -273,6 +273,20 @@ class DeskFacts(DeskViewBase):
         edit_objectives(self.desk, lambda d: d.update(current_task=None))
         self.assertEqual(desk_view.read_desk(self.desk)[0]['activity'], {'phase': 'idle', 'item': None})
 
+    def test_role_rest_after_completion_is_idle_but_preserves_the_run_switch(self):
+        init_desk(self.desk)
+        def resting(data):
+            data.update(run={'enabled': False, 'owner_hold': False, 'set_by': 'role:worker'},
+                        current_task=None, closed_tasks=[{'order':'work-orders/000003/order.md'}])
+        edit_objectives(self.desk, resting)
+        facts, summary = desk_view.read_desk(self.desk)
+        self.assertEqual(facts['activity'], {'phase':'idle', 'item':None})
+        self.assertEqual(facts['completed'], ['000003'])
+        self.assertEqual(summary['run'], {'state':'off', 'setBy':'role'})
+        edit_objectives(self.desk, lambda data: data.update(current_task={
+            'order':'work-orders/000004/order.md', 'state':'open'}))
+        self.assertEqual(desk_view.read_desk(self.desk)[0]['activity']['phase'], 'stopped')
+
     def test_run_timer_summary_is_fixed_vocabulary(self):
         init_desk(self.desk)
         self.assertEqual(desk_view.read_desk(self.desk)[1]['runTimer'], {'state': 'none', 'minutesRemaining': None})

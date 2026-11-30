@@ -177,10 +177,10 @@ export function createObservationFeed(settings, {
       generatedAt: accepted?.generatedAt ?? null, expiresAt: accepted?.expiresAt ?? null};
   }
 
-  function publish(next, cue = null, cues = [], continuedFrom = null) {
+  function publish(next, cue = null, cues = [], continuedFrom = null, paperCuts = []) {
     status = next;
     // Occurrences are a one-update notification, never returned by a settled read.
-    onUpdate({...getState(), cue, cues, continuedFrom});
+    onUpdate({...getState(), cue, cues, continuedFrom, paperCuts});
   }
 
   function markStale() {
@@ -238,7 +238,9 @@ export function createObservationFeed(settings, {
         next = recheckpointObservation(observation, packets[0]);
         collectCues = false; // A covering jump is catch-up, not a current arrival.
       }
-      next = applyObservationBatch(next, packets, {collectCues});
+      let paperCuts = [];
+      next = applyObservationBatch(next, packets, {collectCues,
+        onPaperCuts:source.provenance === 'producer' ? cuts => {paperCuts = cuts;} : undefined});
       const cues = collectCues ? next.cues : [];
       const continuedFrom = next.continuedFrom;
       const lastPacket = packets.at(-1);
@@ -258,7 +260,8 @@ export function createObservationFeed(settings, {
       const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&
         !Object.values(next.quality).includes('current') ? 'stale' : 'current';
       publish(nextStatus, nextStatus === 'current' ? (cues[0] ?? next.cue) : null,
-        nextStatus === 'current' ? cues : [], nextStatus === 'current' ? continuedFrom : null);
+        nextStatus === 'current' ? cues : [], nextStatus === 'current' ? continuedFrom : null,
+        nextStatus === 'current' ? paperCuts : []);
     } catch {
       if (running && generation === id) markStale();
     } finally {

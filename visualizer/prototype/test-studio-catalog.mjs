@@ -67,7 +67,7 @@ for (const [key,label,phases,requires,source] of [
   ['workload','Workload pace',['Pressure rises with multiple queued assignments','Writing pace increases','Pressure settles when the queue drains'],['At least two pending during actual work.'],'c18-idle.mjs#workPace'],
   ['count','Physical count change',['Counter flips','Counter click','Updated count remains'],['An eligible counter increases in the same scope. Initial counters and settled snapshots stay quiet.'],'polish.mjs#createScenePolish'],
   ['travel','Tube and fixture effects',['Flow guides and capsule reflections','Valve opens and vents','Puff dissipates','Machinery settles'],['Observe pneumatic intake or an outbound dispatch with motion enabled.'],'mechanical-polish.mjs#createMechanicalEffects'],
-  ['indicators','Machine and role indicators',['Receiving','Scanning','Printing','Role lights follow accepted state'],['Work or role changes from the selected rehearsal.'],'polish.mjs#createScenePolish'],
+  ['indicators','Machine and role indicators',['Inbound tube lights','Intake counter and activity light','Role lights follow accepted state'],['Work or role changes from the selected rehearsal.'],'polish.mjs#createScenePolish'],
   ['contacts','Grip, layering and shadows',['Open','Sheet pinch','Pen pinch','Capsule support','Pistol grip','Thumbs-up','Seated, desk and prop contact shadows'],['Hands follow the rig and choreographed ownership through work and celebration.'],'grips.js#GRIP_MODES']
 ]) {
   const intervention = {overlap:'incoming',consultation:'director',continuity:'continuity','resolve-review':'resolve-review'}[key];
@@ -90,8 +90,8 @@ for (const [courier,variants] of Object.entries(COURIER_VARIANTS)) {
   }
 }
 add('receiving','email','Email through the tube','receiving',{route:'email'},
-  ['Tube','Hatch','Transfer by mechanical gripper','Contact','Release to rollers','Scan','Finished'],
-  ['Reduced motion uses a compact contact, release and scan.'],'receiving-delivery.mjs#emailFrame');
+  ['Capsule descends the tube','Machine receives the email','Order prints from the front'],
+  ['Reduced motion settles the receipt at the intake machine.'],'receiving-delivery.mjs#emailFrame');
 add('receiving','unknown','Unknown route · neutral receipt','receiving',{route:'unknown'},
   ['Neutral status','Finish'],['Status only. Route, courier, sheet and travel remain unassigned.'],'receiving-delivery.mjs#createReceivingDelivery');
 add('receiving','acknowledgment','Worker acknowledges a courier',null,{},

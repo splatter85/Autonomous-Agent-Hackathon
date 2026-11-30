@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createCountTracker,createMicroActing,validatedPreferences,createPreferences,takeVariation,fatiguePolicy,synthesizeAmbience,duckDuration} from './polish.mjs';
+import {createScenePolish,createCountTracker,createMicroActing,validatedPreferences,createPreferences,takeVariation,fatiguePolicy,synthesizeAmbience,duckDuration} from './polish.mjs';
 test('count effects require consecutive current observations in one scope',()=>{
  const track=createCountTracker(),q={received:'current',completed:'current',reviews:'current'};
  assert.deepEqual(track('a',{received:3},q,true),[]);
@@ -9,6 +9,27 @@ test('count effects require consecutive current observations in one scope',()=>{
  assert.deepEqual(track('a',{received:7},q,true),[]);
  assert.deepEqual(track('b',{received:9},q,true),[]);
  assert.deepEqual(track('b',{received:10},q,false),[]);
+});
+test('receiving keeps its tube lights and leaves the machine face free of an overlay plate',()=>{
+ const document={createElementNS:(_ns,tag)=>element(tag)};
+ function element(tag){
+  return {tag,ownerDocument:document,attrs:{},children:[],
+   setAttribute(key,value){this.attrs[key]=String(value);},
+   append(child){this.children.push(child);},prepend(){},remove(){}};
+ }
+ const scene={propsLayer:element('g'),officeLayer:element('g')};
+ const machineLayer=element('g');
+ const svg={querySelector:()=>machineLayer};
+ const polish=createScenePolish(svg,scene,{intakeRoute:[[0,0],[10,10]]},
+   (_route,t)=>({x:t*10,y:t*10,rotation:0}));
+ polish.travel('intake',.4,false);polish.tick(100,'bright');
+ const guide=scene.propsLayer.children[0];
+ assert.equal(guide.attrs.display,'inline');
+ assert.equal(guide.children.length,4);
+ assert.deepEqual(machineLayer.children,[]);
+ polish.clear();
+ assert.equal(guide.attrs.display,'none');
+ polish.dispose();
 });
 test('micro performances require eligibility and exclude the gold robot',()=>{
  const act=createMicroActing(),a={identity:'test',character:'pixel',eligible:true,quiet:true};

@@ -589,23 +589,40 @@ export function applyObservation(previous, packet) {
 
 /** A bounded batch settles atomically. Only an already-current live feed opts
  * into collecting new, contiguous occurrences; imports and catch-up stay quiet. */
-export function applyObservationBatch(previous, packets, {collectCues = false} = {}) {
+export function applyObservationBatch(previous, packets, {collectCues = false, onPaperCuts} = {}) {
   if (!Array.isArray(packets)) throw new TypeError('Expected a packets array');
   if (packets.length > MAX_OBSERVATION_PACKETS) throw new ObservationCapacityError('Too many observation packets');
   const state = structuredClone(previous);
   const cues = [];
+  // Keep the proved intermediate worker states when one poll covers multiple
+  // changes. Publish them only after the complete batch passes validation.
+  const paperCuts = [];
   let contiguous = previous.synchronized;
   for (const packet of packets) {
+    const cursor = state.cursor;
     if (packet?.kind === 'disconnect' || (state.cursor !== null && packet?.seq > state.cursor + 1)) {
       contiguous = false;
     }
     reducePacket(state, packet);
     if (collectCues && contiguous && state.cue) cues.push(state.cue);
+    if (onPaperCuts && collectCues && contiguous &&
+        (state.cursor > cursor || packet.seq === state.cursor && paperCuts.at(-1)?.cursor === state.cursor)) {
+      // A snapshot and occurrence can share one inclusive watermark. Replace
+      // its partial view after the second packet has supplied its facets.
+      if (paperCuts.at(-1)?.cursor === state.cursor) paperCuts.pop();
+      const {facts, quality} = state;
+      paperCuts.push({cursor:state.cursor, phase:facts.activity?.phase ?? null,
+        activeItem:facts.activity?.item ?? null,
+        pending:facts.workerQueue ? [...facts.workerQueue.pending.values()] : null,
+        completedItems:facts.completed instanceof Set ? [...facts.completed] : null,
+        quality:{activity:quality.activity, workerQueue:quality.workerQueue, completed:quality.completed}});
+    }
   }
   checkQueueHistory(state);
   if (packets.length !== 1) state.cue = null;
   state.cues = contiguous ? cues : [];
   state.continuedFrom = collectCues && contiguous ? previous.cursor : null;
+  if (onPaperCuts) onPaperCuts(contiguous ? paperCuts : []);
   return state;
 }
 

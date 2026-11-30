@@ -63,6 +63,7 @@ prototype/observation-feed.mjs
 prototype/observation-source.json
 prototype/observations.js
 prototype/observed-paper.mjs
+prototype/observed-dispatch.mjs
 prototype/office-comedy.mjs
 prototype/office-vehicles.mjs
 prototype/personality.js

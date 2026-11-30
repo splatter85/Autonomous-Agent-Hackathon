@@ -27,8 +27,9 @@ report, reply) and the server alone maps it to a path from the item folders and 
 it against a strict pattern, desk containment, no symlink or junction, one hard link and a size cap.
 owner/, .monitor/, mail.json, sender-records/, roles/ and everything else are never served.
 
-STOP and start are not available from the page. They are signed owner commands
-(runtime/ethos/owner_controls.py sign-control, or the Worker chat), never a browser button.
+The default server is read-only. With --control, the local Viewer offers Start and Stop through the
+same signed owner commands and can submit bounded test work. The server checks its loopback Host,
+origin and per-session token before accepting a control request.
 """
 from __future__ import annotations
 
@@ -57,7 +58,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime' / 'ethos'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shown_path import shown_path  # noqa: E402
 from local_files import is_redirected, order_header, regular_file  # noqa: E402  (stdlib-only module)
-from objectives import timer_state as run_timer_state  # noqa: E402  (stdlib-only; read only)
+from objectives import idle_pause, timer_blocks_new_work, timer_state as run_timer_state  # noqa: E402  (stdlib-only; read only)
 from viewer_current import CurrentViewer, music_overlay  # noqa: E402
 
 PROFILE = 'agent-visualizer.observation-publication.v1'
@@ -77,8 +78,8 @@ SETUP_PATH = '/prototype/observation-source.json'
 LIFETIME_S = 60
 CACHE_S = 1.0
 WORK_LIST_S = 2.5
-CONTROLS_NOTE = ('STOP and start are signed owner commands (owner_controls.py sign-control or the '
-                 'Worker chat). This page cannot send them.')
+CONTROLS_NOTE = ('Start and Stop use signed owner commands. A read-only Viewer cannot send them. '
+                 'The local Viewer enables these commands when the desk is served with --control.')
 LOOPBACK = ('127.0.0.1', '::1')
 ITEM_FOLDERS = ('inbox', 'originals', 'no-work')
 SERVED_TOPS = ('prototype', 'assets')
@@ -299,6 +300,13 @@ def _objectives(desk, facts, counts, state):
         run_state, phase = 'owner-stop', {'phase': 'stopped.owner', 'item': None}
     elif run.get('enabled') is False:
         run_state, phase = 'off', {'phase': 'stopped', 'item': None}
+        # A role may rest between orders with Run off. Preserve the actual
+        # switch state in the summary; paint only the attested worker activity.
+        if idle_pause(run) and not timer_blocks_new_work(run):
+            if task is None:
+                phase = {'phase': 'idle', 'item': None}
+            elif task.get('state') == 'waiting':
+                phase = {'phase': 'waiting', 'item': item}
     elif run.get('enabled') is True:
         run_state = 'on'
         phase = ({'phase': 'waiting' if task.get('state') == 'waiting' else 'working', 'item': item}

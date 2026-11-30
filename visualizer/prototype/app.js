@@ -2,6 +2,7 @@ import {installReceivingEquipment,MACHINE_CHOICES,PIPE_CHOICES,RECEIVING_STYLE_P
 import {createReceivingDelivery} from './receiving-delivery.mjs';
 import {arrivalFromObservation} from './receiving-arrivals.mjs';
 import {createObservedPaper} from './observed-paper.mjs';
+import {observedDispatchFrame} from './observed-dispatch.mjs';
 import {COURIER_VARIANTS} from './receiving-couriers.mjs';
 import {createEntertainmentDirector,createDiscoveryJournal,createEncounterTracker,mountDiscoveryJournal,officeDiscovery} from './entertainment-director.mjs';
 import {createDeskProps} from './desk-props.mjs';
@@ -209,7 +210,8 @@ let held={},propPoses={},motion='At rest',idleStarted=0,paused=false,importReque
 let attachedSource=null,observationFeed=null,feedStatus=null;
 const observedPaper=createObservedPaper(A);
 let focusProp=null,contactOverlay=null;
-let observedPaperStage='empty',observedPaperPose={},observedPen=null;
+let observedPaperStage='empty',observedPaperItem=null,observedDispatchPhase=null,observedPaperPose={},observedPen=null;
+function paperOwnsForeground(){return ['handoff','writing','return-pen','dispatch'].includes(observedPaperStage);}
 const feedLabels={connecting:'Connecting',current:'Current',stale:'Last known',unavailable:'Unavailable'};
 let manualOverride=false,idleApplied=false,idleLabel='';
 const sound=createWorkshopSound(),punctuation=createPunctuationPolicy();
@@ -261,10 +263,38 @@ async function demonstrateReceipt(item,route,token){
  // still cancel the work rather than manufacture a receipt.
  if(token!==epoch||(!result.completed&&!['room-change','reduced-motion','appearance-hidden','hidden','pagehide'].includes(result.reason)))throw cancelled;
 }
+// Standalone lab and studio receipts own a disposable preview sheet. The
+// normal demonstration and the live source each print their own order sheet.
+let previewPrintSerial=0;
+function previewReceipt(receipt){
+ const offer=receiving.offer(receipt);
+ if(!offer.accepted||receipt.route!=='email')return offer;
+ const token=epoch;
+ const done=offer.done.then(async result=>{
+  if(!result.completed||token!==epoch||observation||disposed)return result;
+  const serial=++previewPrintSerial;
+  try{
+   scene.placeProp('queued',scene.intakePaperLayer);
+   cue('printer',{id:'preview-print-'+receipt.id,x:A.intake.x});
+   await tween(950,t=>{
+    if(serial!==previewPrintSerial)throw cancelled;
+    put('queued',{visible:true,...intakeSheetPose(A.intake,state.queued.length,t),scale:1});
+   },token);
+   await tween(450,()=>{},token);
+   return result;
+  }catch(error){
+   if(error!==cancelled)throw error;
+   return {completed:false,reason:'interrupted'};
+  }finally{
+   if(serial===previewPrintSerial&&token===epoch)hide('queued');
+  }
+ });
+ return {...offer,done};
+}
 function trace(kind,detail={}){visualTrace.push({kind,epoch,visualMs:performance.now(),animationMs:animationTime,...detail});if(visualTrace.length>5000)visualTrace.splice(0,1000);}
 function cue(name,options={}){
  const id=options.id??`cue-${++cueNumber}`,visualMs=performance.now(),reduced=$('#reduced-motion').checked;
- trace('cue',{name,id});if(!reduced&&!paused&&!document.hidden)polish.cue(name,animationTime);
+ trace('cue',{name,id});
  const played=sound.cue(name,{epoch,id,character,reduced,visualMs,room,desk:svg.dataset.desk,tube:svg.dataset.tube,...options});
  if(played)dj.duckFor(name.startsWith('motif-')?1050:duckDuration(name,options.decorative));
  return played;
@@ -372,7 +402,7 @@ function renderRig(){
  if(observedPen){
   const pinched=observedPaperPose.rightGripAmount===1&&svg.dataset.hideCharacter!=='true';
   scene.placeProp('pen',pinched?rig.getGripLayer('right'):scene.deskPropsLayer);
-  put('pen',{visible:true,...propAtGrip(rig.getGripPose('right'),{point:penPinch,rotation:observedPen.rotation})});
+  put('pen',{visible:true,scale:1,...(pinched?propAtGrip(rig.getGripPose('right'),{point:penPinch,rotation:observedPen.rotation}):observedPen)});
  }
  const attachments=getWorkerAttachments(),right=attachments?.right;
  countryWardrobe.updateContacts(attachments);
@@ -422,7 +452,7 @@ function sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,
  }
  return countryWardrobe.snapshot();
 }
-function deskSourceReady(){return deskSourceEligible({observation,attached:!!attachedSource,feedCurrent:feedStatus==='current',demoState:state});}
+function deskSourceReady(){return !paperOwnsForeground()&&deskSourceEligible({observation,attached:!!attachedSource,feedCurrent:feedStatus==='current',demoState:state});}
 function choreographyRolesQuiet(){
  return observation?['director','continuity'].every(key=>observation.quality[key]==='current'&&observation[key]===false):!state.director&&!state.continuity;
 }
@@ -551,6 +581,7 @@ function frameStudioDance(time){
 function clearSensory(){contactOverlay=null;clearMusicMotion({render:false});awareness.reset();sensoryOverlay={};idleOverlay={};microOverlay={};cosmeticPenAngle=0;behaviorLabel='';svg.dataset.behavior='';renderRig();}
 // Use only props visible in this presentation. A snapshot cannot start a trip.
 function paintedWorkTarget(){
+ if(observedPaperStage==='dispatch')return null;
  if(character!=='pixel'&&character!=='nexus'||manualOverride||paused||document.hidden||
     $('#reduced-motion').checked||$('#hide-art').checked||demoTransport==='stopped')return null;
  if(observation&&(!attachedSource||feedStatus!=='current'||observation.quality.activity!=='current'))return null;
@@ -833,7 +864,7 @@ function renderState(){
  sourceButton.setAttribute('aria-label','Source mode: '+sourceButton.title);
  renderWorkList();syncStatusLabels();
  receiving.setReceived(c.received);
- scene.setPending({count:observation?observation.workload?.pending:state.queued.length,quality:observation?observation.workload?.pendingQuality:'demonstration'});
+ paintPending();
  scene.setState({...c,intake:observation?'off':state.intake,director:observation?(quality.director==='current'?observation.director:null):state.director,continuity:observation?(quality.continuity==='current'?observation.continuity:null):state.continuity});
  const live=!!attachedSource&&attachedSource.provenance!=='fixture'&&feedStatus==='current';
  scene.setReviewStampFlags(observation?[]:state.reviews.slice(0,8).map(id=>stampedReviewIds.has(id)));
@@ -849,6 +880,13 @@ function renderState(){
  const events=attachedSource?[{label:`${feedLabel()}. Source ${observation.source}; cursor ${observation.cursor??'unknown'}. ${feedLabels[feedStatus]}.`}]:observation?[{label:`Source ${observation.source}; cursor ${observation.cursor??'unknown'}. No animation or live connection follows this import.`}]:state.history.slice(-16);
  if(!events.length){const li=document.createElement('li');li.className='empty';li.textContent='Run a sample to see its events.';list.append(li);}
  for(const e of events){const li=document.createElement('li');li.textContent=e.label;list.append(li);}describeScene();
+}
+function paintPending(){
+ const count=observation?observation.workload?.pending:state.queued.length;
+ const quality=observation?observation.workload?.pendingQuality:'demonstration';
+ const visibleCount=attachedSource?.provenance==='producer'&&feedStatus==='current'&&quality==='current'?
+  observedPaper.visiblePendingCount():count;
+ scene.setPending({count,quality,visibleCount});
 }
 function record(type,extra={}){
  const event={id:`run-${runNumber}-event-${++eventNumber}`,type,...extra},previous=state;
@@ -1002,18 +1040,33 @@ function canAnimateObservedPaper(){
  return attachedSource?.provenance==='producer'&&!document.hidden&&!paused&&!manualOverride&&
   !$('#reduced-motion').checked&&!$('#hide-art').checked;
 }
+function observedFoley(item,key,name,x,intensity){
+ if(observedPaper.takeCue(item,key))cue(name,{id:'observed-'+item+'-'+key,x,intensity});
+}
 function drawObservedPaper(){
  const penAngles=writingPenAngles(character);
  const sample=observedPaper.sample(animationTime,{animate:canAnimateObservedPaper(),character,penRotation:penAngles.barrel});
- const {stage,paper,pen}=sample,changed=stage!==observedPaperStage;
- if(!changed&&(stage==='empty'||stage==='settled'))return;
- observedPaperStage=stage;
+ const {stage,paper,pen}=sample;
+ const changed=stage!==observedPaperStage||(sample.item??null)!==observedPaperItem;
+ if(!changed&&['empty','settled','tray'].includes(stage))return;
+ if(observedPaperStage==='dispatch'&&(stage!=='dispatch'||observedPaperItem!==sample.item)){
+  hide('cap');scene.setPaperShape(0);scene.setCapsuleOpen(false);scene.setCapsuleLoaded(0);
+  scene.setCapsuleGlint('outlet',0);receiving.setOutlet(0);
+  scene.placeProp('capsule',scene.storageLayer);
+  put('capsule',{visible:true,...A.capsuleStorage,rotation:0,scale:1});
+  observedDispatchPhase=null;
+ }
+ const previousItem=observedPaperItem;
+ observedPaperStage=stage;observedPaperItem=sample.item??null;
+ if(changed){paintPending();trace('observed.paper',{item:observedPaperItem,stage});}
  observedPaperPose={};
  observedPen=pen??null;
- scene.setInkStrokes(sample.ink??[],sample.inkMark==null?undefined:`observed-sonny-${sample.inkMark}`);
+ if(stage!=='dispatch'||sample.item!==previousItem)
+  scene.setInkStrokes(sample.ink??[],sample.inkMark==null?undefined:`observed-sonny-${sample.inkMark}`);
  if(stage==='empty')hide('paper');
- else {
-  scene.placeProp('paper',stage==='handoff'&&sample.travel===0?scene.intakePaperLayer:scene.deskPropsLayer);
+ else if(paper){
+  const inTray=['print','tray'].includes(stage)||stage==='handoff'&&sample.travel===0;
+  scene.placeProp('paper',inTray?scene.intakePaperLayer:scene.deskPropsLayer);
   put('paper',{visible:true,...paper,scale:1});
  }
  if(changed&&!pen){
@@ -1021,6 +1074,7 @@ function drawObservedPaper(){
   put('pen',{visible:true,...A.restingPen,scale:1});
  }
  if(stage==='handoff'){
+  if(sample.reach>=.98)observedFoley(sample.item,'pickup','paper',paper.x,.58);
   const side=['pixel','nexus'].includes(character)?'right':'left';
   const {x,y}=pointOnProp('paper',{x:49,y:-12});
   const shift=side==='right'?-248:-172;
@@ -1028,7 +1082,46 @@ function drawObservedPaper(){
   const target={x:lerp(side==='right'?805:635,x,sample.reach),y:lerp(578,y,sample.reach),angle:lerp(30,6,sample.travel)};
   observedPaperPose={...body,...solveWorkerContact(side,target,body).pose,
    [side+'Grip']:'sheet',[side+'GripAmount']:sample.reach};
- }else if(stage==='writing'){
+ }else if(stage==='dispatch'){
+  const frame=observedDispatchFrame(sample.progress,A);
+  if(changed){
+   // Put the shell in front of the rolling sheet so the inserted length is
+   // represented only by its matching segment inside the carrier window.
+   scene.placeProp('paper',scene.deskPropsLayer,true);
+   scene.placeProp('capsule',scene.deskPropsLayer,true);
+   scene.placeProp('cap',scene.deskPropsLayer,true);
+  }
+  put('paper',frame.paper);put('cap',frame.cap);
+  scene.setPaperShape(frame.roll);scene.setCapsuleOpen(frame.open);scene.setCapsuleLoaded(frame.loaded);
+  if(frame.outletProgress===null)put('capsule',frame.capsule);
+  else{
+   scene.placeProp('capsule',scene.propsLayer);
+   travelCapsule('outlet',frame.outletProgress);
+  }
+  const shift=frame.outletProgress===null?Math.max(0,frame.capsule.x-A.capsulePacking.x):0;
+  const body={...presets.working,shiftX:Math.min(180,shift),view:frame.phase==='carry'||frame.phase==='outlet'?'right':'working'};
+  observedPaperPose={...body};
+  for(const side of ['left','right']){
+   const contact=frame[side+'Contact'];
+   if(!contact)continue;
+   const {grip,...target}=contact;
+   Object.assign(observedPaperPose,solveWorkerContact(side,target,observedPaperPose).pose,
+    {[side+'Grip']:grip,[side+'GripAmount']:grip==='open'?0:1});
+  }
+  if(frame.phase!==observedDispatchPhase){
+   observedDispatchPhase=frame.phase;
+   trace('observed.output',{item:sample.item,phase:frame.phase});
+   if(frame.phase==='roll')observedFoley(sample.item,'output-roll','roll',A.writing.x,.75);
+   if(frame.phase==='insert')observedFoley(sample.item,'output-insert','paper',frame.paper.x,.45);
+   if(frame.phase==='carry')observedFoley(sample.item,'output-latch','latch-click',frame.capsule.x,.8);
+   if(frame.phase==='outlet'){
+    vent('outlet','observed-vent-'+sample.item);
+    cue('outlet',{id:'observed-outlet-'+sample.item,x:A.outlet.x,endX:A.outboundRoute.at(-1)[0],travelRoute:A.outboundRoute,easedTravel:true});
+   }
+  }
+ }else if(stage==='writing'||stage==='return-pen'){
+  if(stage==='writing'&&sample.pickup>=.95)observedFoley(sample.item,'pen-pickup','pen',pen.x,.55);
+  if(stage==='writing'&&sample.nibBeat!=null)observedFoley(sample.item,'nib-'+sample.nibBeat,'nib',pen.x,.65);
   const writingBody=writingStance(character);
   const body={...presets.working,...writingBody,shiftX:writingBody.shiftX*sample.pickup,writingElbowRoom:sample.pickup};
   const from=pixelContact(presets.working,'left'),support=writingSupport(paper);
@@ -1040,9 +1133,11 @@ function drawObservedPaper(){
    leftGrip:'sheet',leftGripAmount:writingSupportAmount*sample.pickup,rightGrip:'pen',rightGripAmount:sample.pickup};
  }
  if(changed){
-  showPose(stage==='empty'?presets.rest:presets.working);
-  phase(stage==='handoff'?'Moving the active sheet to the work mat':
-    stage==='writing'?'Writing on the work mat':'Settled source observations');
+  const label={print:'Printing the observed order',tray:'Order on the intake tray',handoff:'Moving the active sheet to the work mat',
+   writing:'Writing on the work mat','return-pen':'Returning the pen',dispatch:'Packing the completed report for the output tube'};
+  if(stage==='print')observedFoley(sample.item,'print','printer',A.intake.x,.8);
+  showPose(['empty','print','tray'].includes(stage)?presets.rest:presets.working);
+  phase(label[stage]??'Settled source observations');
  }else renderRig();
 }
 function pointOnProp(name,point){
@@ -1533,7 +1628,7 @@ async function connectObservationSource(){
  showPose(presets.rest);
  phase('Settled source observations');
  setBusy(false);
- observationFeed=createObservationFeed(source,{onUpdate({view,status,cue:occurrence,cues=[],continuedFrom=null}){
+ observationFeed=createObservationFeed(source,{onUpdate({view,status,cue:occurrence,cues=[],continuedFrom=null,paperCuts=[]}){
    const occurrences=cues.length?cues:(occurrence?[occurrence]:[]);
   if(disposed)return;
   contactOverlay=null;
@@ -1553,11 +1648,26 @@ async function connectObservationSource(){
    const hadGroove=hasMusicGroove();
    clearDance('role-priority');if(hadGroove)renderRig();
   }
-  if(status!=='current')clearReceiving('source-'+status);
-  else {
+  const sourceStopped=['stopped','stopped.owner'].includes(observation.phase)&&observation.quality.activity==='current';
+  const crossedStop=paperCuts.some(cut=>cut.quality.activity==='current'&&['stopped','stopped.owner'].includes(cut.phase));
+  if(status!=='current'||sourceStopped||crossedStop){
+   sound.cancelByPrefix('observed-');
+   clearReceiving(sourceStopped||crossedStop?'source-stopped':'source-'+status);
+  }else {
    for(const occurrence of occurrences){
     const arrival=arrivalFromObservation(observation,{status,provenance:source.provenance,cue:occurrence});
-    if(arrival){cancelLife({preserveDesk:true});if(deskSnapshot())interruptDesk();receiving.offer(arrival);}
+    if(arrival&&!document.hidden&&!manualOverride&&!$('#hide-art').checked){
+     cancelLife({preserveDesk:true});if(deskSnapshot())interruptDesk();
+     const offer=receiving.offer(arrival);
+     if(offer.accepted&&source.provenance==='producer'){
+      const receipt=observedPaper.deliveryStarted(arrival.item);
+      void offer.done.then(result=>{
+       if(disposed||attachedSource!==source)return;
+       observedPaper.deliveryEnded(arrival.item,receipt,result.completed);
+       drawObservedPaper();
+      });
+     }
+    }
    }
   }
   // Accepted source cuts preempt optional stories before the next render tick.
@@ -1577,7 +1687,7 @@ async function connectObservationSource(){
    cancelLife({preserveDesk:true});
    if(motion.startsWith('Idle ·'))phase('Settled source observations');
   }
-  observedPaper.observe(view,{status,animate:canAnimateObservedPaper(),time:animationTime,continuedFrom});
+  observedPaper.observe(view,{status,animate:canAnimateObservedPaper(),time:animationTime,continuedFrom,paperCuts});
   drawObservedPaper();
   const sourceScope=source.scope;
   $('#source-status').textContent=`${feedLabel()} ${sourceScope.source} / ${sourceScope.run}. ${feedLabels[status]}. Worker ${sourceScope.worker}, queue ${sourceScope.queue}. Facets have separate availability.`;
@@ -1624,7 +1734,7 @@ listen($('#preview-receiving'),'click',()=>{
  }
  cancelLife();idlePerformance.cancel();const [courier,variant]=$('#courier-variant').value.split(':');
  const item='receipt-preview-'+(++receivingSerial);
- const offered=receiving.offer({id:'lab-'+demoGeneration+'-'+item,item,route:$('#receiving-route').value,mode:'demo',preview:true,courier,variant});
+ const offered=previewReceipt({id:'lab-'+demoGeneration+'-'+item,item,route:$('#receiving-route').value,mode:'demo',preview:true,courier,variant});
  $('#receiving-preview-status').textContent=offered.accepted?'Animation lab demonstration only. This preview does not add a receipt or work item.':offered.reason==='capacity'?'Reset the demonstration to begin a new preview session.':'The delivery preview queue is full; let its current deliveries finish.';
 });
 for(const [kind,choices]of [['desk',DESK_CHOICES],['tube',TUBE_CHOICES]]){
@@ -1854,7 +1964,7 @@ function idleFrame(now){
  if(paused||document.hidden){clearMusicMotion();interruptPresentation(paused?'paused':'hidden');idlePerformance.cancel();cancelLife();mechanical.clear();polish.clear();clearAtmosphere();microOverlay={};sound.setAmbientRoom(null);dj.clearDuck();requestAnimationFrame(idleFrame);return;}
  animationTime+=dt;
  if(STUDIO_MODE&&studioRuntime?.frame(animationTime,dt)){renderRig();studioRuntime.afterFrame(animationTime);requestAnimationFrame(idleFrame);return;}
- if(observedPaperStage==='handoff'||observedPaperStage==='writing')drawObservedPaper();
+ if(attachedSource?.provenance==='producer'&&feedStatus==='current')drawObservedPaper();
  const reduced=$('#reduced-motion').checked,decorativeAllowed=(!STUDIO_MODE||studioRuntime?.allowsAmbience())&&$('#office-life').checked&&!manualOverride&&demoTransport!=='stopped'&&(!observation||(!!attachedSource&&feedStatus==='current'&&observation.quality.activity==='current'));
  polish.tick(animationTime,room,{visible:!document.hidden,reduced,environment:decorativeAllowed&&!$('#atmosphere-enabled').checked});mechanical.tick(animationTime,reduced);
  sound.setAmbientRoom(decorativeAllowed&&!reduced?room:null);
@@ -1872,7 +1982,7 @@ function idleFrame(now){
   competing:!$('#office-life').checked||countryWardrobe.snapshot().handling||!!(receivingContext.foreground||receivingContext.background||receivingContext.scoreboard?.phase!=='absent'||deskSnapshot()),
   cameraBusy:presentationCamera.snapshot().phase!=='wide',allowCamera:!busy||!held.paper&&!held.pen});
  if(previousReceiving&&!receivingSample)void settleCharacterChoice(false);
- const freshIdle=idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state});
+ const freshIdle=!paperOwnsForeground()&&idleEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',demoState:state});
  let deskActive=sampleDesk();
  const hadLife=Object.keys(lifeOverlay).length>0;
  const ambientIdle=freshIdle||(!observation&&!attachedSource&&state.phase==='idle'&&state.activeItem===null&&!state.queued.length);
@@ -1931,7 +2041,7 @@ function idleFrame(now){
  // The beat adds a seated sway to eligible poses. The rigs retain the authored
  // hand contacts and give foreground reaches and wardrobe changes priority.
  const musicIdle=eligible&&quiet&&(!sample||sample.label==='Patient sitting')&&!idlePerformance.ownsPen;
- const observedWorkOwnsForeground=observedPaperStage==='handoff'||
+ const observedWorkOwnsForeground=['handoff','dispatch','return-pen'].includes(observedPaperStage)||
   (observedPaperStage==='writing'&&observedPaperPose.rightGripAmount<1);
  const musicWorking=$('#working-personality').checked&&pose.view==='working'&&(
   busy&&!observation&&state.phase==='working'&&!!held.pen&&penDown&&!penClear&&motion.startsWith('Writing')||
@@ -2128,7 +2238,7 @@ if(STUDIO_MODE)void import('./test-studio-runtime.mjs').then(({createStudioRunti
    else if(kind==='director'||kind==='continuity')void demoRole(kind);
    else if(kind==='resolve-review')$('#clear-review').click();
   },
-  receiving(args){const item='studio-'+(++receivingSerial);return receiving.offer({id:item,item,route:args.route,mode:'demo',preview:true,courier:args.courier,variant:args.variant});},
+  receiving(args){const item='studio-'+(++receivingSerial);return previewReceipt({id:item,item,route:args.route,mode:'demo',preview:true,courier:args.courier,variant:args.variant});},
   life:args=>life.preview(args.kind,{variant:args.variant,walking:args.locomotion===undefined?undefined:args.locomotion==='walking'}),
   wardrobe(){cancelWardrobe();studioWardrobe={start:animationTime,started:false,error:null};return true;},
   desk:args=>beginDesk(args.kind,{preview:true,variant:args.variant}),

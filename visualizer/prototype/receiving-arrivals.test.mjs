@@ -264,29 +264,27 @@ test('maintained feed exposes a receipt only during its accepted poll callback',
   }finally{feed.stop();}
 });
 
-test('the email carrier, hatch, gripper and rollers consume one paper on the equipment registration',async()=>{
-  const {emailFrame}=await import('./receiving-delivery.mjs');
-  const owners=[],phases=[];
-  let priorTip;
-  for(let i=0;i<=2000;i++){
-    const f=emailFrame(i/2000);
-    if(owners.at(-1)!==f.paper.owner)owners.push(f.paper.owner);
-    if(phases.at(-1)!==f.phase)phases.push(f.phase);
-    if(f.phase==='tube')assert.equal(f.paper.visible,false);
-    if(f.phase==='contact'){
-      assert.ok(near(f.paper.tip,{x:167,y:495}));
-      assert.ok(near(f.grip,{x:167-44+.65*4.5,y:495+.65*11.5}));
-    }
-    if(f.phase==='release'){
-      assert.ok(f.paper.tip.x+1e-10>=priorTip.x);
-      assert.equal(f.paper.tip.y,495);
-    }
-    if(f.phase==='scan')assert.equal(f.paper.visible,false);
-    if(priorTip&&f.paper.visible)assert.ok(Math.hypot(f.paper.tip.x-priorTip.x,f.paper.tip.y-priorTip.y)<2);
-    priorTip=f.paper.tip;
+test('email runs through the inbound tube and settles at machine entry without making a second page',async()=>{
+  const {createReceivingDelivery,EMAIL_TRANSIT_MS}=await import('./receiving-delivery.mjs');
+  const travel=[],activity=[],cues=[];
+  // There is deliberately no paperLayer: only physical delivery may mount
+  // equipment-side sheet geometry. The host prints onto the registered tray.
+  const host=createReceivingDelivery({scene:{},equipment:{setActivity:f=>activity.push(f),reset(){}},
+    onTravel:t=>travel.push(t),onCue:name=>cues.push(name)});
+  const request=host.offer({id:'email-1',item:'order-1',route:'email',mode:'fixture'});
+  const start=100;
+  for(let i=0;i<100;i++){
+    const f=host.step(start+i*EMAIL_TRANSIT_MS/100);
+    assert.equal(f.phase,'tube');
+    assert.equal(f.paper.visible,false);
+    assert.equal(f.paper.owner,null);
+    assert.equal(f.routeProgress,i/100);
   }
-  assert.deepEqual(owners,['hatch','gripper','rollers','intake']);
-  assert.deepEqual(phases,['tube','hatch','transfer','contact','release','scan','finished']);
+  assert.equal(host.step(start+EMAIL_TRANSIT_MS),null);
+  assert.deepEqual(await request.done,{completed:true,reason:'completed'});
+  assert.equal(travel.at(-1),1);
+  assert.deepEqual(cues,['intake']);
+  assert.ok(activity.every(f=>!f.feed&&!f.hatch&&!f.scan));
 });
 
 test('rapid unknown-route observations stay neutral and settle all waiters on disconnect',async()=>{
@@ -313,17 +311,13 @@ test('rapid unknown-route observations stay neutral and settle all waiters on di
   host.dispose();assert.equal(offer(12).reason,'disposed');
 });
 
-test('reduced email motion presents a stationary feeder with no traveling capsule or gripper sweep',async()=>{
+test('reduced email motion settles at the machine without a sweep, moving paper or scanner beam',async()=>{
   const {emailFrame}=await import('./receiving-delivery.mjs');
   for(let i=0;i<=100;i++){
     const f=emailFrame(i/100,{reduced:true});
+    assert.equal(f.phase,i===100?'finished':'received');
     assert.equal(f.routeProgress,1);
-    assert.equal(f.gripperVisible,false);
-    assert.ok(near(f.grip,{x:188,y:468}));
+    assert.deepEqual(f.paper,{owner:null,visible:false});
     assert.equal(f.approach,0);
-    assert.equal(f.hatch,0);
-    assert.equal(f.paper.tip.y,495);
-    if(i<=55)assert.equal(f.paper.tip.x,167);
-    else assert.ok(f.paper.tip.x>=167&&f.paper.tip.x<=231);
   }
 });
