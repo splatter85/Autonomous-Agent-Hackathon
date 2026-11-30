@@ -1,6 +1,6 @@
 // Pixel's four plated digits, measured at the dark knuckle, middle hinge and tip
 // on each original arm. Left/right always mean the viewer's side of the desk.
-export const GRIP_MODES = Object.freeze(["open", "sheet", "pen", "capsule", "thumbs-up"]);
+export const GRIP_MODES = Object.freeze(["open", "sheet", "pen", "capsule", "pistol", "thumbs-up"]);
 
 const FINGERS = {
   left: [
@@ -31,9 +31,10 @@ const CLOSED = {
   sheet:   [[-34, 17, -26, 29], [-9, -1, -5, 15], [18, -15, 0, 2], [30, -18, 3, 0]],
   pen:     [[-31, 13, -16, 11], [-7, -1, 2, 8], [17, -17, 0, 1], [29, -16, 1, -1]],
   capsule: [[-34, 13, -20, 19], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]],
+  pistol: [[-27, 7, -10, 2], [-10, -5, 4, 2], [5, -12, 8, -3], [25, -17, 15, -13]],
   'thumbs-up': [[-97, -23, -132, -39], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
 };
-const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2], 'thumbs-up': [0, 1, 2] };
+const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2], pistol: [0, 1, 2], 'thumbs-up': [0, 1, 2] };
 
 function clamp01(value) {
   return Math.min(1, Math.max(0, value));
@@ -148,7 +149,7 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
     const shellBlend = clamp01(t / .18);
     for (const layer of [back, nearFingers]) {
       layer.setAttribute('display', visible ? 'inline' : 'none');
-      layer.setAttribute('opacity', shellBlend);
+      layer.setAttribute('opacity', shellBlend*(targetMode==='pistol'?1-clamp01((t-.25)/.5):1));
     }
     openHand.setAttribute('display', shellBlend < 1 ? 'inline' : 'none');
     openHand.setAttribute('opacity', 1 - shellBlend);
