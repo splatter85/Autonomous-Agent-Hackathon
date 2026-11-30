@@ -2,9 +2,21 @@
 
 Agent Desk is a receiving desk run by four Hermes Agent roles: Intake, Worker, Director and Continuity. Supplier email arrives through a local Mailpit sandbox; physical desk drops enter the same oldest-first queue. The Worker checks the packing slip, purchase order and dock count, writes the receiving report, and sends a reply only when the approved order calls for one.
 
-## Start the judge version
+## Try Agent Desk without a key
 
-1. Use a Windows PC with 64-bit Python 3.12 or newer, Hermes Agent v0.23.4 and Docker Desktop running. The tested provider is OpenRouter with `deepseek/deepseek-v4.1-flash`. Enter your own provider key through Hermes, never in this package.
+Open the extracted package folder in PowerShell. This check runs the same receiving comparison on three bundled synthetic CSVs. It needs Python 3.12 or newer, no network, no Docker, and no credentials:
+
+```powershell
+python -B runtime/operator/receiving/reconcile.py --root checks/operator/s3-mail-761-case --po PO-OP3-761 --purchase-order owner-records/purchase-order.csv --dock-count owner-records/dock-count.csv --slip SH-OP3-761=mail/packing-slip-SH-OP3-761.csv
+```
+
+Look for 20 washers short on the dock and four extra brackets. To inspect the bundled Viewer without running a model, run `python -m http.server 8765 --bind 127.0.0.1 --directory visualizer`, open `http://127.0.0.1:8765/prototype/`, and choose **Source → Load synthetic example**. Stop the server with Ctrl+C when done. This checks the receiving calculation and Viewer independently. The synthetic example is not a live Worker run or a calendar booking. The demo video shows the live path. The local checks cost nothing in model usage; live provider costs vary and are not estimated for this build.
+
+[Trap Pack results and coverage](tests/trap-pack/RESULTS.md)
+
+## Run live in an existing maintainer sandbox (optional)
+
+1. Use Windows with 64-bit Python 3.12 or newer, a previously configured Hermes Agent v0.23.4 test profile, and local Docker Desktop. The live tests used OpenRouter `deepseek/deepseek-v4.1-flash`. Judges do not need to add a provider key for the preview above.
 2. Double-click **Start Agent Desk (Hermes).cmd**. Follow the console's Hermes/provider instructions. The setup checks prerequisites, prepares a desk outside this package, enrolls the four roles, and opens Agent Desk in its own window. READY appears only after the runtime checks pass.
 3. Follow the printed signed-start command, then send one sample with the printed `setup/sample.py --desk ...` command. Use its `--check` command after the order closes. For a disposable judge desk, enable its controls with `python -B tools/desk_control.py demo-desk --desk <the desk path printed by setup>`. The Viewer then provides **Send Test Job** and bounded demo arrivals from one to four jobs per minute. Do this only for the isolated judge desk.
 4. Open the Work row to inspect the source-backed times and actual local order, report and reply files. Email enters through the tube and prints from the machine front. Physical drops use a courier and side feeder. The same work sheet continues through writing and completion into the completed tube. This physical output animation represents completed work; an email reply is a separately evidenced action.
