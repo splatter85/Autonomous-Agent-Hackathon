@@ -532,6 +532,40 @@ class InboxTest(unittest.TestCase):
             result = self.run_inbox('scan')
         self.assertEqual(result['archived'], ['000001'])
 
+    def rebind_fails(self, number, text):
+        p = subprocess.run([sys.executable, '-B', str(SCRIPT), '--root', str(self.root), 'rebind', number],
+                           capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn(text, p.stderr)
+
+    def test_rebind_reseals_only_a_package_held_as_changed_and_keeps_the_old_manifest(self):
+        import hashlib
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        self.run_inbox('scan')
+        archive = self.root / 'originals' / '000001'
+        old = (archive / 'package.json').read_bytes()
+        self.rebind_fails('000001', 'not held for a changed package (bound)')  # a matching package stays
+        (folder / '.hermes-tmp.Late').write_bytes(b'sku,qty\nA,1\n')  # the slip lands after the seal
+        self.rebind_fails('000001', 'still in progress')
+        (folder / '.hermes-tmp.Late').rename(folder / 'packing-slip.csv')
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n')
+        self.rebind_fails('000001', 'not complete')
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        result = self.run_inbox('rebind', '000001')
+        self.assertEqual(result['rebound'], '000001')
+        self.assertEqual(result['previous_sha256'], hashlib.sha256(old).hexdigest())
+        self.assertEqual(result['manifest_sha256'],
+                         hashlib.sha256((archive / 'package.json').read_bytes()).hexdigest())
+        self.assertIn('packing-slip.csv', result['changed'])
+        self.assertEqual((self.root / result['previous_manifest']).read_bytes(), old)  # kept, not deleted
+        self.assertEqual(result['files'], 2)
+        self.rebind_fails('000001', 'not held for a changed package (bound)')  # once only
+        self.rebind_fails('000002', '000002')  # no such archive
+
     def test_the_owner_binds_a_legacy_archive_once(self):
         self.ticket('wanted.ready', 100)
         self.run_inbox('scan')
