@@ -1752,6 +1752,11 @@ function idleFrame(now){
   if(previousMicro||Object.keys(microOverlay).length)renderRig();
  }else if(!eligible){microOverlay=microActing({time:animationTime,eligible:false});if(previousMicro)renderRig();}
  const sample=idlePerformance.sample({time:animationTime,character,scope:observation?JSON.stringify(observation.scope):'demo-'+demoGeneration,eligible:eligible&&!musicPerformance.snapshot().active&&!$('#reduced-motion').checked,quiet,basePose:pose,neck,resolveContact:rig.solveDecorativeContact});
+ // Losing the idle sample parks its props and retires its pose before any foreground render.
+ if(!sample&&idleApplied){
+  clearIdlePose();
+  if(motion.startsWith('Idle ·'))phase(observation?'Settled source observations':'At rest');
+ }
  // Music owns only a small head/optic displacement. It never changes the base
  // pose, hand contacts, source state, work clock or the independent effects bus.
  const musicIdle=eligible&&quiet&&(!sample||sample.label==='Patient sitting')&&!idlePerformance.ownsPen;
@@ -1792,7 +1797,6 @@ function idleFrame(now){
  if((observation&&!eligible)||manualOverride||(!busy&&(!eligible||$('#reduced-motion').checked)&&!Object.keys(sensoryOverlay).length&&!idleApplied)){if(musicNeedsRender)renderRig();if(STUDIO_MODE)studioRuntime?.afterFrame(animationTime);requestAnimationFrame(idleFrame);return;}
  idleOverlay=sample?.pose??{};
  if(sample){idleApplied=true;if(idleLabel!==sample.label){idleLabel=sample.label;phase('Idle · '+sample.label);}}
- else if(idleApplied){idleApplied=false;idleLabel='';if(motion.startsWith('Idle ·'))phase('At rest');}
  const working=busy&&!observation&&state.phase==='working';
  const sensory=manualOverride||observation?{pose:{},label:null,penAngle:0}:awareness.sample({dtMs:dt,base:{...pose,...idleOverlay},target:targetForGaze(),eyeFrame:(head??rig).getGazeFrame?.(),working,cosmetic:$('#working-personality').checked,reducedMotion:$('#reduced-motion').checked,penHeld:!!held.pen,penClear,penProgress});
  sensoryOverlay=sensory.pose;cosmeticPenAngle=penClear?sensory.penAngle:0;
