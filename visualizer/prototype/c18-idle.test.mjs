@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createCastRotation,createIdlePerformance,idleEvidence,workPace} from './c18-idle.mjs';
+import {createCastRotation,createIdlePerformance,idleEvidence,restingEvidence,ambientEvidence,workPace} from './c18-idle.mjs';
 import {pixelContact} from './motion.js';
 
 const parking={x:816,y:634,rotation:131};
@@ -104,4 +104,13 @@ test('Sonny supports the cheek only after the complete native contact path is ad
   const retry=stage();
   retry.frame(0,'nexus',rejected);
   assert.equal(retry.frame(11000,'nexus',rejected).pose.rightContact,undefined);
+});
+
+test('a desk with Run off counts as resting for colleague life, never an owner stop or unverified queue',()=>{
+  const observation={quality:{activity:'current'},phase:'stopped',activeItem:null,workload:{pendingQuality:'current',pending:0}};
+  assert.equal(restingEvidence({observation,feedCurrent:true}),true);assert.equal(ambientEvidence({observation,feedCurrent:true}),true);
+  assert.equal(idleEvidence({observation,feedCurrent:true}),false);
+  for(const bad of [{feedCurrent:false},{observation:{...observation,phase:'stopped.owner'}},{observation:{...observation,activeItem:'3'}},{observation:{...observation,workload:{pendingQuality:'stale',pending:0}}},{observation:{...observation,workload:{pendingQuality:'current',pending:2}}},{observation:{...observation,quality:{activity:'stale'}}}])
+    assert.equal(ambientEvidence({observation,feedCurrent:true,...bad}),false);
+  assert.equal(restingEvidence({}),false);
 });
