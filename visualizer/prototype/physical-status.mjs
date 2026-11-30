@@ -1,9 +1,9 @@
 // Physical inspection targets are presentation only; no work facts are written.
 export const STATUS_TARGETS=Object.freeze([
- {facet:'intake',label:'Intake',x:286,y:649,width:166,height:29},
+ {facet:'intake',label:'Intake',x:303,y:620,width:166,height:29},
  {facet:'completed',label:'Completed work',x:1207,y:35,width:153,height:38},
- {facet:'dispatch',label:'Dispatch',x:1050,y:440,width:185,height:84},
- {facet:'review',label:'Needs review',x:954,y:716,width:158,height:38},
+ {facet:'dispatch',label:'Dispatch',x:1050,y:430,width:270,height:140},
+ {facet:'review',label:'Needs review',x:957,y:668,width:158,height:38},
  {facet:'director',label:'Director',x:358,y:29,width:198,height:70},
  {facet:'continuity',label:'Continuity',x:979,y:29,width:198,height:70},
 ]);

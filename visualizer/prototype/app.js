@@ -18,7 +18,9 @@ import {createScene,SCENE_ANCHORS as A} from './scene.js';
 import {createPixelRig} from './pixel-rig.js';
 import {createPixelHead} from './pixel-head.js';
 import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js';
-import {solveContact,propAtGrip,routePoint,smoothstep} from './motion.js';
+import {createTimeline} from './animation-timeline.mjs';
+import {mountScrubber} from './animation-scrubber.mjs';
+import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,ambientEvidence as idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
@@ -641,14 +643,18 @@ function pauseMotion({preserveDesk=false,workInterrupt=false}={}){
   $('#activity').textContent=state.status+' · Sample stopped';
  }
 }
+// Animation lab scrubber: while active it meters every tween; a rewind replays the same sample.
+let scrubRun=null,scrubber=null,scrubReceivingTime=0;
+const timeline=createTimeline({restart(){pauseMotion();if(scrubRun===null)scrubRun=runNumber;runNumber=scrubRun;++demoGeneration;void playCycle();},onChange:s=>{if(!s.active&&scrubRun!==null){scrubRun=null;}scrubber?.render(s);}});
 function tween(duration,draw,token,{linear=false,semantic=false}={}){
  return new Promise((resolve,reject)=>{
   let elapsed=0,last,clock=presentationClock,drawn=false;
   function frame(time){
    if(token!==epoch){reject(cancelled);return;}
    const dt=last===undefined||clock!==presentationClock?0:Math.max(0,time-last);last=time;clock=presentationClock;
-   if(paused||studioTransport.paused||document.hidden){requestAnimationFrame(frame);return;}
-   elapsed+=dt*studioTransport.speed;
+   const scrubbing=timeline.active;
+   if(!scrubbing&&(paused||studioTransport.paused||document.hidden)){requestAnimationFrame(frame);return;}
+   elapsed+=scrubbing?timeline.take(Math.max(0,duration-elapsed)):dt*studioTransport.speed;
    const reduced=$('#reduced-motion').checked&&!semantic;
    const t=reduced?(elapsed>=Math.min(180,duration)?1:0):Math.min(1,elapsed/duration);
    if(reduced&&t===0&&drawn){requestAnimationFrame(frame);return;}
@@ -666,10 +672,36 @@ function movePose(target,duration,token,draw){
  if(style&&!precision&&!$('#reduced-motion').checked)trace('motion.style',{style:MOTION_STYLES[style],character:style,phase:motion});
  return tween(duration,t=>{const q=characterProgress(style,t,{precision,reduced:$('#reduced-motion').checked});const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],q);showPose(step,t===1);draw?.(q);},token);
 }
+function solveTargets(targets,body,shiftX){
+ // A slid body keeps the idle hand where it already rests.
+ if(shiftX!==undefined)for(const side of ['left','right'])if(!targets[side]){const here=pixelContact({...pose,recline:0},side);targets={...targets,[side]:{x:here.x,y:here.y,angle:here.angle}};}
+ let next={...pose,...body,...(shiftX===undefined?{}:{shiftX}),recline:0,leftArmDepth:body.leftArmDepth??'front',rightArmDepth:body.rightArmDepth??'front',blink:false};
+ let worst=0;
+ for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut:character==='pixel'});worst=Math.max(worst,result.error);next=result.pose;}
+ return {pose:next,error:worst};
+}
+// Pixel keeps both elbows out at a natural shoulder width. The desk props are
+// fixed, so the body slides a little sideways (at most 48 px) to put the
+// hands on their own side of the chest. Hand contact stays as exact as before.
+let slideMemory=null;
 function contactPose(targets,body={}){
- let next={...pose,...body,recline:0,leftArmDepth:body.leftArmDepth??'front',rightArmDepth:body.rightArmDepth??'front',blink:false};
- for(const [side,target]of Object.entries(targets)){const result=solveContact(side,target,next,{preferElbowOut:character==='pixel'&&next.view==='working'});if(result.error>4)throw new Error(`${side} hand cannot reach this contact (${result.error.toFixed(1)} px)`);next=result.pose;}
- return next;
+ const first=solveTargets(targets,body);
+ if(first.error>4)throw new Error(`hand cannot reach this contact (${first.error.toFixed(1)} px)`);
+ const view=body.view??pose.view;
+ if(character!=='pixel'||view!=='working'||body.rightArmDepth==='behind'||body.leftArmDepth==='behind'||(!body.leftArmDepth&&pose.leftArmDepth==='behind')||(!body.rightArmDepth&&pose.rightArmDepth==='behind'))return first.pose;
+ // The requested shift: explicit, else what the choreography last intended.
+ const intended=body.shiftX!==undefined?body.shiftX:(slideMemory&&slideMemory.applied===pose.shiftX?slideMemory.intended:pose.shiftX??0);
+ const sides=['left','right'],width=p=>Math.min(100,...sides.map(side=>elbowOutward(p,side)));
+ let best={...first,shift:intended,score:width(first.pose)};
+ if(best.score<80)for(const slide of [-12,12,-24,24,-36,36,-48,48]){
+  const shift=intended+slide,trial=solveTargets(targets,body,shift);
+  if(trial.error>Math.max(2,first.error+.5))continue;
+  const score=width(trial.pose)-.25*Math.abs(slide);
+  if(score>best.score+3)best={...trial,shift,score};
+ }
+ const finalShift=best.pose.shiftX;
+ slideMemory={intended,applied:finalShift};
+ return best.pose;
 }
 async function reach(targets,body,duration,token,draw){if(!motion.startsWith('Writing'))cue('servo',{x:Object.values(targets)[0]?.x});return movePose(contactPose(targets,body),duration,token,draw);}
 async function closeGrip(side,mode,token){await movePose({[side+'Grip']:mode,[side+'GripAmount']:1},220,token);}
@@ -822,7 +854,7 @@ function travelCapsule(kind,time){
  const reduced=$('#reduced-motion').checked,route=kind==='intake'?A.intakeRoute:A.outboundRoute;
  const {progress,...carrier}=capsulePose(route,time,{reduced});
  polish.travel(kind,progress,reduced);mechanical.travel(kind,progress,reduced);scene.setCapsuleGlint(kind,reduced?0:progress);
- put(kind==='intake'?'incoming':'capsule',{visible:time<1,...carrier,scale:1});
+ put(kind==='intake'?'incoming':'capsule',{visible:time<1,...carrier,scale:kind==='outlet'&&time>0?1.4:1});
  if(kind==='outlet')receiving.setOutlet(time<1?1:0);
 }
 function vent(kind,id){
@@ -885,7 +917,7 @@ async function loadCapsule(token) {
  // The elbow and fingers both clear the painted desktop at this waypoint.
  // Change depth there so the same arm can lower behind the desk and rise again.
  const clearance={x:892,y:482,angle:-15};
- await reach({right:clearance},{shiftX:90,lean:0,view:'working',rightArmDepth:'front',rightElbowInward:0},440,token);
+ await reach({right:clearance},{shiftX:90,lean:0,view:'working',rightArmDepth:'front',rightElbowInward:0},1000,token);
  showPose({rightArmDepth:'behind'});
  await reach({right:{...supportAt(A.capsuleStorage),angle:20}},
    {rightArmDepth:'behind'},510,token);
@@ -974,7 +1006,7 @@ async function playCycle(){
   hide('incoming');if(arrivalRoute==='email')vent('intake','vent-'+item);phase('The intake prints a new assignment');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
   const atlas=character==='atlas',aureus=character==='aureus',rightIntake=!atlas&&!aureus;
   scene.placeProp('paper',scene.intakePaperLayer);
-  await tween(650,t=>{put('paper',{visible:true,x:A.intake.x-14*(1-t)+(rightIntake?20*t:0),y:A.intake.y-22*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
+  await tween(1100,t=>{put('paper',{visible:true,x:A.intake.x-62*(1-t)+(rightIntake?20*t:0),y:A.intake.y-46*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
   phase('Reaching for the edge of the sheet');
   const pinch=rightIntake?rightIntakePinch:nearIntakePinch;
   if(rightIntake){
@@ -1035,7 +1067,7 @@ async function playCycle(){
     record('dispatch',{item,label:'One outbound dispatch observed at the tube release'});vent('outlet','vent-outlet-'+item);phase('Capsule travelling inside the outbound tube');
     const departurePose={...pose};let outletSound=false;
     const retreatPose=atlas||aureus?contactPose({right:approach},{...approachBody,view:'right'}):null;
-    await tween(1800,t=>{
+    await tween(3200,t=>{
       travelCapsule('outlet',t);
       if(!outletSound){
        outletSound=true;cue('outlet',{id:`outlet-${item}`,x:A.outlet.x,endX:A.outboundRoute.at(-1)[0],travelRoute:A.outboundRoute,easedTravel:true});
@@ -1056,6 +1088,7 @@ async function playCycle(){
    if(state.director)record('role',{role:'director',active:false,label:'Director activity ended independently'});
    await movePose(presets.rest,950,token);
   }
+  timeline.finished();
   record('idle',{label:'Worker explicitly idle; outstanding review membership preserved'});phase('At rest');idleStarted=animationTime;
   if(state.completed.includes(item)&&state.completed.length%5===0)punctuate('milestone','demo-'+demoGeneration+'-'+item,true);
   $('#sample-note').textContent=outcome==='review'?'The flagged sheet was filed without being completed or sent.':outcome==='local'?'The result is complete and still on the desk. No dispatch occurred.':outcome==='split'?'The safe result was sent once. Its separate review note remains.':'The result was completed, loaded and sent once. Delivery was a separate event.';
@@ -1073,6 +1106,7 @@ for(const side of ['left','right'])listen($('#'+side+'-arm-depth'),'change',e=>u
 listen($('#gaze'),'change',e=>{const g={center:[0,0],left:[-1,0],right:[1,0],down:[0,1],up:[0,-1]}[e.target.value];userPose({gazeX:g[0],gazeY:g[1]});});
 listen($('#reset-pose'),'click',()=>{pauseMotion();choosePreset('rest');const next={...presets.rest};for(const h of Object.values(held)){next[h.side+'Grip']=pose[h.side+'Grip'];next[h.side+'GripAmount']=pose[h.side+'GripAmount'];}showPose(next);phase('Manual pose');});
 listen($('#blink'),'click',async()=>{pauseMotion();const token=epoch;showPose({blink:true});await tween(180,()=>{},token).catch(()=>{});if(token===epoch)showPose({blink:false});});
+scrubber=mountScrubber({root:$('#animation-scrubber'),timeline,signal:uiLifetime.signal});
 listen($('#play-cycle'),'click',playCycle);listen($('#stop-cycle'),'click',pauseMotion);
 listen($('#pause-cycle'),'click',()=>{if(attachedSource)return;paused=!paused;clearMusicMotion();interruptPresentation('pause');demoTransport=paused?'paused':'active';++presentationClock;sound.setPaused(paused);cancelLife();updateWorkload();$('#pause-cycle').textContent=paused?'Resume':'Pause';updateDemoEventControls();trace('pause',{paused});});
 function resetSample(){if(attachedSource)return;idlePerformance.cancel();++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();clearReceiving('demo-reset',{forget:true});observation=null;demoTransport='idle';state=createPreviewState();stampedReviewIds.clear();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';void settleCharacterChoice(false);}
@@ -1414,7 +1448,9 @@ function idleFrame(now){
  workshopPressure+=(targetPressure-workshopPressure)*(1-Math.exp(-dt/(targetPressure>workshopPressure?2200:6500)));
  const previousReceiving=receivingSample;
  const receivingContext=life.snapshot();
- receivingSample=receiving.step(animationTime,{enabled:!manualOverride&&!$('#hide-art').checked&&(!observation||!!attachedSource&&feedStatus==='current'),reduced,
+ // The scrubber meters the delivery wait like a tween so its time is part of the timeline.
+ if(timeline.active&&(receivingSample||receiving.pendingCount>0))scrubReceivingTime+=timeline.take(64)??0;
+ receivingSample=receiving.step(timeline.active?scrubReceivingTime:animationTime,{enabled:!manualOverride&&!$('#hide-art').checked&&(!observation||!!attachedSource&&feedStatus==='current'),reduced,
   highWorkload:workshopPressure>.3||extraIntakeBusy||receiving.pendingCount>1,
   competing:!$('#office-life').checked||countryWardrobe.snapshot().handling||!!(receivingContext.foreground||receivingContext.background||receivingContext.scoreboard?.phase!=='absent'||deskSnapshot()),
   cameraBusy:presentationCamera.snapshot().phase!=='wide',allowCamera:!busy||!held.paper&&!held.pen});
