@@ -342,6 +342,34 @@ test('sampled pen contacts remain audible on slow irregular frames',async()=>{
   }
 });
 
+test('interrupted sampled pen phrase yields to work and keeps unrelated foley quiet',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  const started=new Map(),scene={deskPropsLayer:{},placeProp(){}};
+  const idle=createIdlePerformance({scene,restingPen:{x:816,y:634,rotation:131},putPen(){},
+    onCue:cue=>sound.cue(cue.cue,{...cue,epoch:0})});
+  let time=0,i=0;const increments=[40,60,45,55];
+  while(time<35000) {
+    const sample=idle.sample({time,character:'pixel',scope:'test',eligible:true,quiet:true});
+    if(sample) idle.updateContact(pixelContact(sample.pose,'right'),{});
+    for(const source of sources) if(!started.has(source)) started.set(source,time);
+    const step=increments[i++%increments.length];time+=step;advance(step);
+    for(const [source,at] of started) if(source.onended && time-at>=source.buffer.duration*1000) source.onended();
+  }
+  const before=sound.trace().filter(row=>row.name==='pen-tap').length;
+  assert.ok(before>0 && before<15);
+  assert.equal(event('hum','unrelated'),false);
+  idle.sample({time,character:'pixel',scope:'test',eligible:false,quiet:false});
+  sound.cancelDecorative();
+  assert.equal(event('intake','work'),true);
+  for(let n=0;n<60;n++) {
+    time+=50;advance(50);
+    const sample=idle.sample({time,character:'pixel',scope:'test',eligible:false,quiet:false});
+    if(sample) idle.updateContact(pixelContact(sample.pose,'right'),{});
+  }
+  assert.equal(sound.trace().filter(row=>row.name==='pen-tap').length,before);
+  assert.equal(idle.ownsPen,false);
+});
+
 test('a replacement graph with the same panner failure stays unavailable on the retry gesture',async()=>{
   const first=mockAudio().ctx, second=mockAudio().ctx;
   const failPanner=()=>{throw new DOMException('Stereo output unavailable','NotSupportedError');};
