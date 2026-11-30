@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 SIZE = (1536, 865)
 AA = 3
+LUMINANCE = np.array([.2126, .7152, .0722], dtype='float32')
 
 TABLE = 'M0 544 Q72 530 133 528 L449 529 L1040 529 L1455 530 L1536 542 V865 H0 Z'
 INTAKE = 'M126 581 L132 574 L133 509 Q134 451 171 441 L208 435 L211 423 Q274 413 345 420 L351 429 Q418 428 438 469 Q451 491 451 553 L496 580 L500 594 L499 608 L481 615 L480 625 L466 628 L464 619 L340 635 L318 629 L276 606 L275 627 L258 638 L228 639 L218 634 L218 628 L148 606 Q127 607 127 598 Z'
@@ -20,7 +21,6 @@ FOOT_GAP = 'M1218 513 L1244 473 Q1261 490 1262 538 L1255 547 L1221 541 Z'
 KEYBOARD = 'M633 546 L908 546 L922 570 L919 580 L620 580 L618 569 Z'
 MAT = 'M560 597 L867 598 Q879 598 881 609 L904 697 Q906 711 897 714 L507 714 Q494 713 498 701 L543 609 Q549 597 560 597 Z'
 TRAY = 'M917 605 Q920 598 935 598 L1091 598 Q1108 598 1115 608 L1153 654 L1155 709 Q1155 714 1148 714 L939 715 Q932 714 932 708 Z'
-FRONT_TRAY = 'M553 773 L568 735 Q571 726 584 725 L948 725 Q963 726 967 736 L980 772 L982 786 Q981 797 966 799 L568 800 Q551 800 551 789 Z'
 RINGS = [
     'M43 155 Q50 146 77 148 Q112 144 155 149 L163 155 L167 162 L170 165 L168 177 L160 182 Q112 192 47 182 L41 179 L37 172 L38 164 Z',
     'M1374 157 Q1390 147 1428 147 Q1470 145 1491 152 L1497 158 L1500 171 L1494 181 Q1442 190 1380 184 L1373 178 L1370 170 Z',
@@ -68,7 +68,7 @@ def palette(light, positions, colors):
 def build(source_path, scene_path):
     base = Image.open(source_path).convert('RGB')
     source = np.asarray(base, dtype='float32')
-    luminance = source @ np.array([.2126, .7152, .0722], dtype='float32')
+    luminance = source @ LUMINANCE
     blurred = np.asarray(base.convert('L').filter(ImageFilter.GaussianBlur(4)), dtype='float32')
     scene = scene_path.read_text(encoding='utf-8')
     glass_paths = re.findall(r"'(M[^']+)'", re.search(r'const GLASS_SHELLS = \[(.*?)\];', scene, re.S)[1])
@@ -89,15 +89,22 @@ def build(source_path, scene_path):
         backdrop.paste(rgb(refraction+(250-refraction)*glints), mask=glass)
         backdrop.paste(base, mask=hardware)
         backdrop.save(HERE / (name+'.webp'), quality=93, method=6)
-    table = mask([TABLE], [INTAKE, OUTLET, KEYBOARD, MAT, TRAY, FRONT_TRAY])
+    # The room plates retain their shared source. The live scene and both
+    # alternative desk finishes use the same registered front-surface repair.
+    walnut = base.copy()
+    with Image.open(HERE / 'walnut-front-surface.png') as repair:
+        walnut.paste(repair, (512, 716), repair)
+    desk_light = np.asarray(walnut, dtype='float32') @ LUMINANCE
+    desk_blurred = np.asarray(walnut.convert('L').filter(ImageFilter.GaussianBlur(4)), dtype='float32')
+    table = mask([TABLE], [INTAKE, OUTLET, KEYBOARD, MAT, TRAY])
     # Preserve the original objects' contact shadows, desk edge and highlights.
     # The slate surface uses finer grain and a softer sheen than varnished wood.
     rng = np.random.default_rng(1801)
     fine = rng.normal(0, 2.2, size=luminance.shape)
     materials = {
-        'slate': (np.clip(.68*blurred+.32*luminance+fine,0,255),
+        'slate': (np.clip(.68*desk_blurred+.32*desk_light+fine,0,255),
                   [(14,21,24),(28,40,45),(51,67,72),(94,112,115),(160,174,171)]),
-        'maple': (luminance, [(37,30,25),(104,79,52),(174,141,97),(222,193,148),(251,235,207)])
+        'maple': (desk_light, [(37,30,25),(104,79,52),(174,141,97),(222,193,148),(251,235,207)])
     }
     for name, (values, colors) in materials.items():
         surface = rgb(palette(values,[0,42,92,160,255],colors)).convert('RGBA')

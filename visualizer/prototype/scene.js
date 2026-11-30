@@ -37,7 +37,6 @@ const GLASS_SHELLS = [
 const RIM_PATHS = [
   'M270 566 L338 608 L496 581 L499 597 L342 632 L327 629 L270 586Z',
   'M918 607 L929 604 L949 657 L951 692 L1136 692 L1138 653 L1146 646 L1154 657 L1153 710 L935 712 L928 673Z',
-  'M552 776 Q563 784 576 784 L963 782 L980 775 L980 786 Q977 796 956 796 L569 796 Q556 794 552 790Z',
   // Near-facing brass lip of the outlet mouth. Repaint only the lip,
   // not the complete terminal or the opening that receives the capsule.
   'M1100 441 Q1097 400 1113 374 Q1129 345 1152 342 Q1194 335 1227 364 Q1252 390 1248 434 L1234 455 L1225 446 Q1239 410 1223 383 Q1205 354 1174 355 Q1146 354 1129 381 Q1112 406 1117 435Z',
@@ -169,6 +168,9 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   `);
   const plate=node(defs,'g',{id:id('plate')});
   const imageDef=node(plate,'image',{'data-environment-plate':'room',...roomImage});
+  // All rooms inherit the same walnut foreground. Slate and maple cover this patch.
+  node(plate,'image',{x:512,y:716,width:512,height:95,preserveAspectRatio:'none',
+    href:assetBase.replace(/\/?$/,'/')+'c18-environments/walnut-front-surface.png'});
   for(const [kind,y,height] of [['desk',521,344],['tube',0,641]]){
     node(plate,'image',{'data-environment-plate':kind,x:0,y,width:1536,height,preserveAspectRatio:'none',display:'none'});
   }

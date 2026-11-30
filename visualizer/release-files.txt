@@ -4,6 +4,7 @@ assets/c18-environments/maple.webp
 assets/c18-environments/nickel.webp
 assets/c18-environments/observatory.webp
 assets/c18-environments/slate.webp
+assets/c18-environments/walnut-front-surface.png
 assets/continuation-20261127/cast-and-room/atlas-parts.png
 assets/continuation-20261127/cast-and-room/atlas-portrait.png
 assets/continuation-20261127/cast-and-room/aureus-parts.png
