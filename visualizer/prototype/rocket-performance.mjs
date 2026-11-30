@@ -8,6 +8,9 @@ const add=(p,tag,attrs={})=>{const e=p.ownerDocument.createElementNS(NS,tag);for
 const show=(e,b)=>e.setAttribute('display',b?'inline':'none');
 const at=(x,y,angle=0)=>({x,y,angle});
 const place=(e,p,point,rotation=0)=>{if(e.parentNode!==p)p.append(e);e.setAttribute('transform','translate('+point.x+' '+point.y+') rotate('+rotation+')');};
+export function rocketFlight(origin,t){const u=clamp((t-LAUNCH_MS)/(REPORT_MS-LAUNCH_MS)),angle=16*u,rad=angle*Math.PI/180;
+ const x=origin.x+85*u,y=origin.y-250*u;
+ return {u,x,y,angle,head:{x:x+54*Math.sin(rad),y:y-54*Math.cos(rad)}};}
 const stageAt=t=>t<790?'Retrieve props':t<1300?'Raise props':t<1750?'Ignition effect':t<LAUNCH_MS?'Anticipation':t<REPORT_MS?'Rocket flies':t<3800?'Sharp report':'Return to rest';
 const rightPath=[[0,'rest'],[350,'clear'],[650,'storage'],[790,'storage'],[1300,'ready'],[2050,'ready'],[2650,'launch'],[3400,'launch'],[4200,'clear'],[4650,'rest']];
 const leftPath=[[0,'rest'],[350,'clear'],[650,'storage'],[790,'storage'],[1300,'light'],[1750,'light'],[2100,'clear'],[2500,'storage'],[2700,'storage'],[3200,'rest']];
@@ -29,7 +32,9 @@ export function createRocketPerformance({scene,onCue=()=>{},cancelCues=()=>{}}){
   const lighter=add(scene.storageLayer,'g',{'data-rocket-lighter':'','data-hand-owned':'left',display:'none'});
   add(lighter,'rect',{x:-9,y:-16,width:18,height:32,rx:3,fill:'#b68d52',stroke:'#443a32','stroke-width':1.6});
   add(lighter,'rect',{x:-9,y:-23,width:18,height:9,rx:2,fill:'#646a6c',stroke:'#33383a','stroke-width':1.2});
-  const flame=add(lighter,'path',{d:'M0 -23 Q-13 -32 0 -47 Q10 -33 0 -23Z',fill:'#ffae4e',stroke:'#ffe7a0','stroke-width':1.5,opacity:0});
+  const flame=add(lighter,'g',{opacity:0,'data-rocket-flame':''});
+  add(flame,'path',{d:'M0 -23 Q-13 -32 0 -47 Q10 -33 0 -23Z',fill:'#ffae4e',stroke:'#ffe7a0','stroke-width':1.2});
+  add(flame,'path',{d:'M0 -25 Q-5 -31 0 -40 Q4 -31 0 -25Z',fill:'#fff7cb'});
   const effects=add(scene.propsLayer,'g',{'data-rocket-effects':'','pointer-events':'none'});
   const trail=add(effects,'path',{d:'',fill:'none',stroke:'#d9cbb7','stroke-width':5,'stroke-linecap':'round',opacity:0});
   const plume=add(effects,'g',{'data-rocket-smoke':'',opacity:0});
@@ -38,8 +43,13 @@ export function createRocketPerformance({scene,onCue=()=>{},cancelCues=()=>{}}){
   const core=add(burst,'circle',{r:11,fill:'#fff9e6',stroke:'#ffb54d','stroke-width':3});
   for(let i=0;i<12;i++){const a=i*Math.PI/6,r=25+(i%3)*5;add(burst,'path',{d:'M'+(Math.cos(a)*7)+' '+(Math.sin(a)*7)+' L'+(Math.cos(a)*r)+' '+(Math.sin(a)*r),fill:'none',stroke:i%3===0?'#f3a448':'#fff1c5','stroke-width':2.9,'stroke-linecap':'round'});}
   for(let i=0;i<7;i++){const a=i*Math.PI*2/7;add(burst,'circle',{cx:Math.cos(a)*38,cy:Math.sin(a)*38,r:1.9,fill:'#ffc469'});}
-  const spark=add(effects,'circle',{r:3,fill:'#fff3af',opacity:0});
-  s={id,character,start,right,left,rocket,lighter,flame,effects,trail,plume,burst,core,spark,t:0,origin:null,cued:false,lit:false,prefix:'rocket-'+id+'-'};
+  const spark=add(effects,'g',{'data-rocket-spark':'',opacity:0});
+  add(spark,'circle',{r:6,fill:'#ffbd5a',opacity:.28});
+  add(spark,'circle',{r:2.8,fill:'#fff9cd'});
+  const motes=[];
+  for(let i=0;i<9;i++)motes.push(add(effects,'circle',{'data-rocket-trail-mote':i,r:2.4+(i%3)*1.3,fill:i%3===0?'#ffd989':'#d9cabe',opacity:0}));
+  const ignition=add(effects,'circle',{'data-rocket-ignition-glow':'',r:7,fill:'#ffce71',opacity:0});
+  s={id,character,start,right,left,rocket,lighter,flame,effects,trail,plume,burst,core,spark,motes,ignition,t:0,origin:null,lastHeld:null,cued:false,reportCued:false,painted:false,lit:false,prefix:'rocket-'+id+'-'};
   return true;
  }
  function sample(time){
@@ -49,36 +59,48 @@ export function createRocketPerformance({scene,onCue=()=>{},cancelCues=()=>{}}){
   const r=ease(t,650,1000)*(1-ease(t,LAUNCH_MS,LAUNCH_MS+180));
   const l=ease(t,650,1000)*(1-ease(t,2400,2700));
   const stage=stageAt(t);
-  return {stage,pose:{...sampleArm('right',s.right,rightPath,t),...sampleArm('left',s.left,leftPath,t),rightGrip:'capsule',leftGrip:'pen',rightGripAmount:r,leftGripAmount:l,rightArmDepth:'front',leftArmDepth:'front',gazeX:.12+.62*ease(t,LAUNCH_MS,REPORT_MS),gazeY:-.76*ease(t,LAUNCH_MS,REPORT_MS),...(s.character==='aureus'?{}:{expression:t>=REPORT_MS?'delighted':'focused'})}};
+  return {stage,pose:{...sampleArm('right',s.right,rightPath,t),...sampleArm('left',s.left,leftPath,t),rightGrip:'capsule',leftGrip:'pen',rightGripAmount:r,leftGripAmount:l,rightArmDepth:'front',leftArmDepth:'front',...(s.character==='aureus'?{leftCelebrationLinkScale:1+.15*(1-ease(t,0,400)*(1-ease(t,2700,3200))),rightCelebrationLinkScale:1+.15*(1-ease(t,0,400)*(1-ease(t,4200,4650)))}:{}),gazeX:(.12+.62*ease(t,LAUNCH_MS,REPORT_MS))*(1-ease(t,3800,4600)),gazeY:-.76*ease(t,LAUNCH_MS,REPORT_MS)*(1-ease(t,3800,4600)),tilt:s.character==='atlas'?0:7*ease(t,2500,REPORT_MS)*(1-ease(t,3750,4600)),...(s.character==='aureus'?{}:{expression:t>=REPORT_MS?'delighted':'focused'})}};
  }
  function updateContacts(a){
   if(!s)return;
   if(!a?.right?.layer||!a?.left?.layer||![a.right.grip?.x,a.right.grip?.y,a.left.grip?.x,a.left.grip?.y].every(Number.isFinite)){cancel();return;}
   const t=s.t,r=a.right.grip,l=a.left.grip;
   show(s.rocket,t>=790&&t<REPORT_MS);show(s.lighter,t>=790&&t<2700);
+  s.rocket.setAttribute('opacity',ease(t,790,950));s.lighter.setAttribute('opacity',ease(t,790,950)*(1-ease(t,2500,2700)));
   place(s.lighter,a.left.layer,l,30);
-  s.flame.setAttribute('opacity',t>=1400&&t<1750?1:0);
+  s.flame.setAttribute('opacity',t>=1400&&t<1750?.82+.18*Math.sin(t*.065):0);
+  s.ignition.setAttribute('cx',r.x-7);s.ignition.setAttribute('cy',r.y-12);
+  s.ignition.setAttribute('opacity',t>=1450&&t<1750?.24+.2*Math.sin(t*.035)**2:0);
   if(!s.lit&&t>=1400&&t<1550){s.lit=true;onCue('office-lighter',{id:s.prefix+'light',x:l.x,decorative:true,intensity:.55});if(!s)return;}
   if(t<LAUNCH_MS){
    place(s.rocket,a.right.layer,r,0);
-   s.spark.setAttribute('cx',r.x-7);s.spark.setAttribute('cy',r.y-12);
+   if(t>=790)s.lastHeld={x:r.x,y:r.y};
+   s.spark.setAttribute('transform','translate('+(r.x-7)+' '+(r.y-12)+')');
    s.spark.setAttribute('opacity',t>=1550?(0.55+0.45*Math.sin(t*.035)**2):0);
   }else{
-   if(!s.origin)s.origin={x:r.x,y:r.y};
-   if(!s.cued&&t<LAUNCH_MS+120){s.cued=true;onCue('fireworks',{id:s.prefix+'flight',x:s.origin.x,decorative:true,intensity:1});if(!s)return;}
+   if(!s.origin&&t<REPORT_MS)s.origin={x:r.x,y:r.y};
    s.spark.setAttribute('opacity',0);
-   const u=clamp((t-LAUNCH_MS)/(REPORT_MS-LAUNCH_MS)),x=s.origin.x+85*u,y=s.origin.y-250*u;
-   place(s.rocket,s.effects,at(x,y),16*u);
+   if(!s.origin){show(s.rocket,false);return;}
+   const {u,x,y,angle,head}=rocketFlight(s.origin,t);
+   place(s.rocket,s.effects,at(x,y),angle);
+   if(!s.cued&&t<REPORT_MS){s.cued=true;onCue('rocket-flight',{id:s.prefix+'flight',x:s.origin.x,decorative:true,intensity:1});if(!s)return;}
+   for(const [i,mote] of s.motes.entries()){
+    const lag=70+i*38,age=t-LAUNCH_MS-lag,f=rocketFlight(s.origin,t-lag);
+    mote.setAttribute('cx',f.x+Math.sin(i*3.1+t*.009)*4);mote.setAttribute('cy',f.y+14+(i%3)*3);
+    mote.setAttribute('opacity',age>0&&t<REPORT_MS+350?(.65-i*.035)*(1-ease(t,REPORT_MS,REPORT_MS+350)):0);
+   }
    s.trail.setAttribute('d','M'+s.origin.x+' '+(s.origin.y-6)+' Q'+(s.origin.x+30*u)+' '+(s.origin.y-70*u)+' '+x+' '+(y+12));
    s.trail.setAttribute('opacity',.65*(1-ease(t,REPORT_MS,REPORT_MS+500)));
    const b=clamp((t-REPORT_MS)/500);
-   s.burst.setAttribute('transform','translate('+(s.origin.x+85)+' '+(s.origin.y-250)+' ) scale('+(.68+.85*b)+')');
-   s.plume.setAttribute('transform','translate('+(s.origin.x+85+13*b)+' '+(s.origin.y-250+9*b)+' ) scale('+(.5+1.3*b)+')');
+   s.burst.setAttribute('transform','translate('+head.x+' '+head.y+') scale('+(.68+.85*b)+')');
+   s.plume.setAttribute('transform','translate('+(head.x+13*b)+' '+(head.y+9*b)+') scale('+(.5+1.3*b)+')');
    s.plume.setAttribute('opacity',t>=REPORT_MS?(1-b)*.55:0);
    s.burst.setAttribute('opacity',t>=REPORT_MS?1-b:0);
    s.core.setAttribute('opacity',1-ease(t,REPORT_MS,REPORT_MS+140));
+   if(t>=REPORT_MS&&t<REPORT_MS+500){s.painted=true;if(!s.reportCued){s.reportCued=true;onCue('rocket-report',{id:s.prefix+'report',follows:s.prefix+'flight',x:head.x,decorative:true,intensity:1});}}
+
   }
  }
- function snapshot(){return s?{id:s.id,elapsedMs:s.t,stage:stageAt(s.t),launched:!!s.origin,reported:!!s.origin&&s.t>=REPORT_MS}:null;}
+ function snapshot(){return s?{id:s.id,elapsedMs:s.t,stage:stageAt(s.t),launched:!!s.origin,reported:s.painted}:null;}
  return {begin,sample,updateContacts,snapshot,cancel,dispose:cancel};
 }

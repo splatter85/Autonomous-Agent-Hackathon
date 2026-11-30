@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const [releaseArg,outArg,pin,extraRecipe]=process.argv.slice(2);
-assert.ok(extraRecipe===undefined||extraRecipe==='--desk-pop','Unknown recipe option');
+assert.ok(extraRecipe===undefined||['--desk-pop','--celebrations'].includes(extraRecipe),'Unknown recipe option');
 if(!releaseArg||!outArg||!/^[0-9a-f]{40}$/.test(pin??''))throw new Error('Usage: node qa/polish-g-export-recipes.mjs STANDALONE EMPTY_OUTPUT SOURCE_COMMIT');
 const release=await realpath(releaseArg),out=path.resolve(outArg),sha=b=>createHash('sha256').update(b).digest('hex');
 assert.ok(out!==release&&!out.startsWith(release+path.sep));await mkdir(out,{recursive:true});assert.deepEqual(await readdir(out),[]);
@@ -61,7 +61,7 @@ async function caseRun({id,character,room,marks,still}){
       await frame.waitForFunction(()=>visualizerStudio.status().capture?.reached||visualizerStudio.status().error,null,{timeout:18000});
       const info=await frame.evaluate(()=>{
         const s=visualizerStudio.status();
-        return {event:s.activeId,phase:s.phase,clock:s.capture,story:s.story,wardrobe:s.wardrobe,deskPop:s.deskPop,source:s.source,observation:pixelPreview.getObservation(),paused:s.paused,error:s.error};
+        return {event:s.activeId,phase:s.phase,clock:s.capture,story:s.story,wardrobe:s.wardrobe,deskPop:s.deskPop,rocket:pixelPreview.getLife().rocket,source:s.source,observation:pixelPreview.getObservation(),paused:s.paused,error:s.error};
       });
       assert.equal(info.error,null);assert.equal(info.event,id);assert.equal(info.source,'synthetic-only');assert.equal(info.observation,null);
       assert.ok(info.paused);assert.ok(Math.abs(info.clock.elapsedMs-ms)<1e-6);
@@ -81,11 +81,14 @@ async function caseRun({id,character,room,marks,still}){
         const boardMounted=await frame.locator('[data-desk-pop-board]').count();
         assert.equal(boardMounted,expected==='absent'?0:1);
         if(ms>=5000)assert.equal(d.shot,null);
+      }else if(id==='office.fireworks'){
+        assert.ok(info.rocket&&Math.abs(info.rocket.elapsedMs-ms)<1e-6);
+        assert.equal(info.rocket.launched,ms>=2800);assert.equal(info.rocket.reported,ms>=3300);
       }else{
         assert.ok(Math.abs(info.wardrobe.elapsedMs-ms)<1e-6);assert.equal(info.wardrobe.owner,ms===1600||ms===8000?'right':ms===9600?null:'head');
       }
       if(ms===still){
-        const file=character+'-'+(info.story?'bell':info.deskPop?'scoreboard':'country')+'.jpg';
+        const file=character+'-'+(info.story?'bell':info.deskPop?'scoreboard':info.rocket?'rocket':'country')+'.jpg';
         const shot=await frame.locator('#workstation').screenshot({path:path.join(out,file),type:'jpeg',quality:90});info.still={file,sha256:sha(shot)};
         const png=await frame.evaluate(async()=>{
           const x=await visualizerStudio.capture(),bitmap=await createImageBitmap(x.blob),c=document.createElement('canvas');
@@ -98,6 +101,7 @@ async function caseRun({id,character,room,marks,still}){
         assert.equal(png.metadata.targetMs,ms);assert.equal(png.metadata.eventId,id);
         if(info.story)assert.equal(png.metadata.ownership.story.id,info.story.id);
         else if(info.deskPop)assert.equal(png.metadata.ownership.deskPop.witness.id,info.deskPop.id);
+        else if(info.rocket)assert.equal(png.metadata.eventId,'office.fireworks');
         else assert.equal(png.metadata.ownership.wardrobe.owner,'head');
         info.png=png;
       }
@@ -105,15 +109,22 @@ async function caseRun({id,character,room,marks,still}){
     }
     await frame.evaluate(()=>visualizerStudio.command('stop'));
     const cleanup=await frame.evaluate(()=>({running:visualizerStudio.status().running,ready:visualizerStudio.status().capabilities.capture,
-      nodes:document.querySelectorAll('[data-office-story-part],[data-cowboy-hat],[data-hat-dressing="clip"],[data-desk-pop-board],[data-celebration="desk-pop"],[data-desk-pop-casing],[data-ceiling-impact]').length,proof:window.proof}));
+      nodes:document.querySelectorAll('[data-office-story-part],[data-cowboy-hat],[data-hat-dressing="clip"],[data-desk-pop-board],[data-celebration="desk-pop"],[data-desk-pop-casing],[data-ceiling-impact],[data-rocket],[data-rocket-lighter],[data-rocket-effects],[data-pistol-palm],[data-desk-pop-witness]').length,proof:window.proof}));
     assert.deepEqual(cleanup,{running:false,ready:false,nodes:0,proof:{storage:[],audio:0}});
     assert.deepEqual(await page.evaluate(()=>window.proof),{storage:[],audio:0});
     return {id,character,room,rows,cleanup,requestCount:requests.length};
   }finally{await context.close();}
 }
 try{
+  if(extraRecipe!=='--celebrations'){
   report.cases.push(await caseRun({id:'office.smoke-break',character:'pixel',room:'bright',marks:[2300,4680,7580,8620,12200,15050,18400],still:12200}));
   report.cases.push(await caseRun({id:'office.country-hat',character:'aureus',room:'study',marks:[1600,2400,4600,8000,9600],still:4600}));
+  }
+  if(extraRecipe==='--celebrations'){
+    report.cases.push(await caseRun({id:'office.fireworks',character:'pixel',room:'bright',marks:[720,1568,2400,2912,3312,4160],still:3312}));
+    report.cases.push(await caseRun({id:'office.desk-pop',character:'nexus',room:'study',marks:[1880,1970,2050,3300,5000,12300,13000,13800],still:5000}));
+    for(const module of ['celebration-reach.mjs','rocket-performance.mjs','desk-pop-shot.mjs','desk-pop-board.mjs'])assert.ok(report.served['prototype/'+module]);
+  }
   if(extraRecipe==='--desk-pop'){
     report.cases.push(await caseRun({id:'office.desk-pop',character:'atlas',room:'observatory',
       marks:[1880,1970,2050,3300,5000,12300,13000,13800],still:5000}));

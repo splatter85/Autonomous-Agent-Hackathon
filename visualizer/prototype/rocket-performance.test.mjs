@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createRocketPerformance,ROCKET_MS,LAUNCH_MS,REPORT_MS} from './rocket-performance.mjs';
+import {createRocketPerformance,rocketFlight,ROCKET_MS,LAUNCH_MS,REPORT_MS} from './rocket-performance.mjs';
 import {synthesizeCue} from './sound.js';
 
 function fixture(){
@@ -24,8 +24,9 @@ test('single decorative rocket moves from both hand layers into the effects laye
  f.tick(LAUNCH_MS-16);assert.equal(f.controller.snapshot().launched,false);
  f.tick(LAUNCH_MS);f.tick(LAUNCH_MS+16);
  assert.equal(f.right.children.length,0);assert.equal(f.controller.snapshot().launched,true);
- assert.deepEqual(f.cues.map(c=>c[0]),['office-lighter','fireworks']);
+ assert.deepEqual(f.cues.map(c=>c[0]),['office-lighter','rocket-flight']);
  f.tick(REPORT_MS);assert.equal(f.controller.snapshot().reported,true);
+ assert.deepEqual(f.cues.map(c=>c[0]),['office-lighter','rocket-flight','rocket-report']);
  f.tick(ROCKET_MS);assert.equal(f.controller.snapshot(),null);assert.equal(f.nodes().length,0);
  assert.deepEqual(f.cancelled,['rocket-test-']);
 });
@@ -46,4 +47,12 @@ test('whistle and report have a distinct loud transient and rapidly decaying tai
   assert.ok(peak(.5,.55)>2*peak(.1,.4));
   assert.ok(peak(.6,.8)<peak(.5,.55)/5);
  }
+});
+
+
+test('the visible overhead payoff is registered to the animated artwork, not the grip origin',()=>{
+ const origin={x:900,y:450},last=rocketFlight(origin,REPORT_MS-1),end=rocketFlight(origin,REPORT_MS);
+ assert.ok(Math.hypot(end.head.x-last.head.x,end.head.y-last.head.y)<1);
+ assert.ok(Math.abs(Math.hypot(end.head.x-end.x,end.head.y-end.y)-54)<1e-8);
+ assert.deepEqual(rocketFlight(origin,REPORT_MS+900),end);
 });

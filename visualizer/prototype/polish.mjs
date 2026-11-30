@@ -165,7 +165,7 @@ export function synthesizeAmbience(room,rate=12000){
 export function duckDuration(name,decorative=false){
   if(name==='director'||name==='continuity')return 850;
   if(['intake','outlet','printer'].includes(name))return name==='printer'?900:1900;
-  if(decorative&&['fireworks','popper','blower','desk-pop'].includes(name))return 850;
+  if(decorative&&['fireworks','rocket-flight','rocket-report','popper','blower','desk-pop'].includes(name))return 850;
   return 0;
 }
 
