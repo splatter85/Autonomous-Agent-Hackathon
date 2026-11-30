@@ -2,3 +2,5 @@
 *.md text eol=lf
 SHA256SUMS text eol=lf
 uom-case/** -text
+quote-case/** -text
+s3-mail-761-case/** -text
