@@ -26,7 +26,7 @@ import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep,
  PEN_PINCH as penPinch,writingPenAngles} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,ambientEvidence as idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
-import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
+import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails,workRecordDetails} from './work-list.js';
 import {createWorkshopSound} from './sound.js';
 import {createAwareness} from './awareness.js';
 import {stageCharacter,preloadArtwork,CHARACTER_DISPLAY_NAMES as names} from './appearance.js';
@@ -620,7 +620,7 @@ function syncPoseControls(){
 function choosePreset(name){for(const b of all('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===name));}
 function statusSourceText(){
  if(!observation)return 'Demonstration · No live connection';
- const mode=attachedSource?feedLabel()+' · '+feedLabels[feedStatus]:'Saved observations · Not live';
+ const mode=attachedSource?feedLabel()+' · '+feedLabels[observation.workRecordsQuality==='current'?'current':feedStatus]:'Saved observations · Not live';
  const scope=observation.scope;
  return mode+' · Source '+scope.source+' · Run '+scope.run+' · Worker '+scope.worker+' · Queue '+scope.queue+' · Position '+(observation.cursor??'unknown')+(workFacet==='all'?' · Director: '+roleStatus(observation,'director')+' · Continuity: '+roleStatus(observation,'continuity'):'');
 }
@@ -725,9 +725,29 @@ function renderWorkList(){
   row.el.querySelector('summary').setAttribute('aria-label',row.title.textContent+', '+entry.status);
   row.el.dataset.showStatus=String(entry.status.includes('(last known)') || (entry.completed && !['Completed','Completed · Needs review'].includes(entry.status)));
   row.status.textContent=entry.status;
-  row.detail.replaceChildren();
   const details=expandedWorkDetails(entry,{demoTitle});
-  for(const line of details){const p=document.createElement('p');p.textContent=line;row.detail.append(p);}
+  const record=workRecordDetails(entry);
+  const detailKey=JSON.stringify([details,record]);
+  if(detailKey!==row.detailKey){
+   row.detailKey=detailKey;
+   row.detail.replaceChildren();
+   for(const {label,value} of record.times){
+    const line=document.createElement('p');
+    line.append(label+(value?' · ':' time unavailable'));
+    if(value){
+     const time=document.createElement('time');time.dateTime=value;
+     time.textContent=value.replace('T',' ').replace(/(?:Z|\+00:00)$/,' UTC');line.append(time);
+     if(!record.current)line.append(' (last known)');
+    }
+    row.detail.append(line);
+   }
+   for(const {label,href} of record.links){
+    const line=document.createElement('p'),link=document.createElement('a');
+    link.className='work-artifact';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;
+    line.append(link);row.detail.append(line);
+   }
+   for(const line of details){const p=document.createElement('p');p.textContent=line;row.detail.append(p);}
+  }
   if(list.children[i]!==row.el)list.insertBefore(row.el,list.children[i]||null);
  }
 }

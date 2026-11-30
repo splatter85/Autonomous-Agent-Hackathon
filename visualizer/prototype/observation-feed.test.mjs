@@ -49,6 +49,37 @@ const json = value => new Response(JSON.stringify(value), {headers: {'content-ty
 const report = (offset, packets, change) => ({...fixture, generatedAt: new Date(fixtureTime + offset).toISOString(),
   expiresAt: new Date(fixtureTime + offset + 1_000).toISOString(), packets, ...change});
 
+test('only accepted producer heartbeats expose work records without producing occurrences', async () => {
+  const workRecords = [{item: '000030', receivedAt: '2026-11-30T10:28:31.123456789+00:00', complete: true,
+    completedAt: '2026-11-30T10:30:30Z', input: true, output: true}];
+  const active = [{kind: 'snapshot', seq: 10, facts: {activity: {phase: 'assigned', item: '000030'}}}];
+  const packets = [{kind: 'snapshot', seq: 11, facts: {}}];
+  const snapshots = [report(0, active, {provenance: 'producer'}),
+    report(100, packets, {provenance: 'producer', workRecords}),
+    report(200, packets, {provenance: 'producer', workRecords: [...workRecords, ...workRecords]}),
+    report(300, packets, {provenance: 'producer'})];
+  const {feed, advance, updates} = harness(index => json(snapshots[index - 1]), {...source, provenance: 'producer'});
+  feed.start();
+  await settle();
+  await advance(100);
+  assert.deepEqual(feed.getState().view.workRecords, workRecords);
+  assert.equal(feed.getState().view.workRecordsQuality, 'current');
+  assert.equal(feed.getState().view.quality.activity, 'stale');
+  assert.equal(feed.getState().view.completed, null);
+  assert.equal(updates.at(-1).cue, null);
+  await advance(100);
+  assert.equal(feed.getState().view.workRecordsQuality, 'stale');
+  await advance(100);
+  assert.equal(feed.getState().view.workRecords, undefined);
+  feed.stop();
+
+  const replay = harness(() => json(report(0, packets, {workRecords})));
+  replay.feed.start();
+  await settle();
+  assert.equal(replay.feed.getState().view, null);
+  replay.feed.stop();
+});
+
 test('disabled setup stays inert on a remote origin and endpoint is a fixed loopback GET', async () => {
   assert.deepEqual(JSON.parse(await readFile(new URL('./observation-source.json', import.meta.url))), {enabled: false});
   const uncalled = () => { throw new Error('Unexpected fetch'); };

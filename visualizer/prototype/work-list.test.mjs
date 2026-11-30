@@ -2,12 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createPreviewState, applyPreviewEvent} from './preview-state.js';
 import {importObservations} from './observations.js';
-import {projectDemoWork, projectObservedWork, projectObservedWorkPage, projectStatusWorkPage, expandedWorkDetails, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS} from './work-list.js';
+import {projectDemoWork, projectObservedWork, projectObservedWorkPage, projectStatusWorkPage, expandedWorkDetails, workRecordDetails, OBSERVATION_PAGE_SIZE, OBSERVATION_ROW_DETAILS} from './work-list.js';
 
 const scope = {source:'fixture',run:'run-1',worker:'pixel',queue:'desk'};
 const snapshot = facts => ({kind:'snapshot',seq:5,facts});
 const observed = (...packets) => projectObservedWork(importObservations({version:1,scope,packets}));
 const demo = (...events) => events.reduce((s,e,i)=>applyPreviewEvent(s,{id:String(i),...e}),createPreviewState());
+
+test('approved work records preserve work row keys, original times, and current-only fixed links', () => {
+  const view = importObservations({version: 1, scope, packets: [snapshot({activity: {phase: 'assigned', item: 'earlier'}})]});
+  const workRecords = [{item: '000030', receivedAt: '2026-11-30T10:28:31.123456789+00:00', complete: true,
+    completedAt: null, input: true, output: true}];
+  const observation = {...view, workRecords, workRecordsQuality: 'current'};
+  const rows = projectObservedWork(observation);
+  assert.deepEqual(rows.slice(0, 2).map(row => row.id), ['work:earlier', 'work:000030']);
+  assert.deepEqual(workRecordDetails(rows[1]), {current: true,
+    times: [{label: 'Received', value: workRecords[0].receivedAt}, {label: 'Completed', value: null}],
+    links: [{label: 'View input', href: '/work-artifacts/000030/input'}, {label: 'View output', href: '/work-artifacts/000030/output'}]});
+  assert.equal(projectStatusWorkPage({observation}, 'completed').rows[0].id, 'work:000030');
+  const stale = projectObservedWork({...observation, workRecordsQuality: 'stale'})[1];
+  assert.equal(stale.completionQuality, 'stale');
+  assert.deepEqual(workRecordDetails(stale).links, []);
+});
 
 test('linked unresolved notes stay named alongside a separately completed and delivered job', () => {
   const state = demo({type:'intake',item:'job'},
