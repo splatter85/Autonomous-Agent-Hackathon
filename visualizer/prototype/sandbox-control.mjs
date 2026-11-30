@@ -2,7 +2,7 @@
 // Fails closed: without that server (Studio, a plain file, desk_view without --control) the buttons stay
 // disabled and say so. Start turns Run on; Stop signs the owner STOP (only a signed start releases it).
 const COUNTS=[1,5,10];
-const STATUS={on:'Working',off:'Idle: press Start work',held:'Stopped by owner: press Start work to release',unknown:'Run state unknown'};
+const STATUS={on:'Desk on',off:'Idle: press Start work',held:'Stopped by owner: press Start work to release',unknown:'Run state unknown'};
 
 export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.fetch?.bind(globalThis),doc=globalThis.document,pollMs=3000}){
  let token='',run='unknown',action='start',busy=false,disposed=false,timer=0,work={running:false,sent:0,total:0};
