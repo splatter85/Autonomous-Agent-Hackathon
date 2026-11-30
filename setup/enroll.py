@@ -49,6 +49,8 @@ from contextlib import closing
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / 'tools'))
+from shown_path import shown_path  # noqa: E402
 ETHOS = REPO / 'runtime' / 'ethos'
 PLUGINS = ETHOS / 'plugins'
 TESTED_HERMES = '0.23.4'
@@ -142,7 +144,7 @@ class Enrollment:
                               timeout=timeout)
 
     def write_new(self, path: Path, data: bytes, *, step):
-        print(f'      {"would write" if self.dry else "write"}: {path.as_posix()}', flush=True)
+        print(f'      {"would write" if self.dry else "write"}: {shown_path(path, self.desk)}', flush=True)
         if self.dry:
             return
         try:
@@ -271,7 +273,7 @@ class Enrollment:
         self.step('Desk folders, owner sender policy and the Current Objectives record')
         for rel in ('roles/director', 'roles/continuity', 'roles/intake', 'records', 'owner'):
             if not (self.desk / rel).is_dir():
-                print(f'      {"would create" if self.dry else "create"}: {(self.desk / rel).as_posix()}/')
+                print(f'      {"would create" if self.dry else "create"}: {shown_path(self.desk / rel, self.desk)}/')
                 if not self.dry:
                     (self.desk / rel).mkdir(parents=True, exist_ok=True)
         policy = {'internal_domains': [self.args.mailbox.rpartition('@')[2]],
@@ -441,7 +443,7 @@ class Enrollment:
 
     def install_plugin(self, source: Path, target: Path):
         files = sorted(p.relative_to(source) for p in source.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-        print(f'      {"would copy" if self.dry else "copy"}: {source.relative_to(REPO).as_posix()} -> {target.as_posix()}')
+        print(f'      {"would copy" if self.dry else "copy"}: {source.relative_to(REPO).as_posix()} -> {shown_path(target, self.desk)}')
         if self.dry:
             return
         if target.exists():
@@ -481,7 +483,7 @@ class Enrollment:
         if self.args.qualified_notes:
             argv.append('--qualified')
         self.run(argv, step='Role notes', quiet=True)  # repeatable: an identical note is kept
-        print(f'      {"would append" if self.dry else "append"}: the TASK_BOUNDARY.md paragraph to {note.as_posix()}')
+        print(f'      {"would append" if self.dry else "append"}: the TASK_BOUNDARY.md paragraph to {shown_path(note, self.desk)}')
         if self.dry:
             return
         original = note.read_bytes()
