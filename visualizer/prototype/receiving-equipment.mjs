@@ -370,6 +370,11 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
   const support=makeLayer('outlet-support',machineIndicators);
   const pipeFront=makeLayer('pipe-faces',arms);
   const trayFront=makeLayer('tray-lip',arms);
+  const pendingLabel=tree.querySelector('[data-indicator="pending-label"]');
+  const pendingLabelParent=pendingLabel?.parentNode??null;
+  const pendingLabelNext=pendingLabel?.nextSibling??null;
+  const pendingLabelLayer=pendingLabel?makeLayer('pending-label',arms):null;
+  if(pendingLabel)pendingLabelLayer.append(pendingLabel);
   const paperLayer=makeLayer('paper',arms);
   const feederFront=makeLayer('roller-lip',arms);
   const mounts={}, shutters={};
@@ -435,6 +440,11 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
     dispose(){
       if(disposed)return;
       disposed=true;
+      if(pendingLabel&&pendingLabelParent){
+        if(pendingLabelNext?.parentNode===pendingLabelParent)pendingLabelParent.insertBefore(pendingLabel,pendingLabelNext);
+        else pendingLabelParent.append(pendingLabel);
+      }
+      if(pendingLabelLayer)pendingLabelLayer.remove();
       for(const node of [body,support,pipeFront,trayFront,paperLayer,feederFront,defs])node.remove();
     }
   };
