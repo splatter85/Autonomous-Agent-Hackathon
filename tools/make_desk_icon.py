@@ -2,7 +2,7 @@
 
   python -B tools/make_desk_icon.py [--out tools/desk.ico]
 
-A teal rounded square with a cream desk (top and two legs) and an amber disc above it. Every size is
+A teal rounded square with a leather briefcase (handle on top) and a yellow lightning bolt on it. Every size is
 rendered from the same shapes with 4x4 supersampling and stored as a PNG image inside the ICO, so the
 same script always writes the same bytes.
 """
@@ -18,35 +18,52 @@ SIZES = (16, 32, 48, 256)
 SAMPLES = 4
 
 TEAL = (31, 95, 107)
-CREAM = (244, 239, 230)
-AMBER = (242, 165, 65)
+LEATHER = (166, 104, 52)
+DARK = (92, 54, 26)
+BOLT = (255, 212, 59)
+BOLT_POINTS = ((0.58, 0.36), (0.38, 0.60), (0.49, 0.60), (0.42, 0.80), (0.64, 0.54), (0.53, 0.54), (0.60, 0.36))
+
+
+def _round_rect(x, y, x0, y0, x1, y1, radius):
+    if not (x0 <= x <= x1 and y0 <= y <= y1):
+        return False
+    dx = max(x0 + radius - x, 0, x - (x1 - radius))
+    dy = max(y0 + radius - y, 0, y - (y1 - radius))
+    return dx * dx + dy * dy <= radius * radius
 
 
 def _round_square(x, y, inset=0.03, radius=0.2):
-    lo, hi = inset + radius, 1 - inset - radius
-    dx = max(lo - x, 0, x - hi)
-    dy = max(lo - y, 0, y - hi)
-    return inset <= x <= 1 - inset and inset <= y <= 1 - inset and dx * dx + dy * dy <= radius * radius
+    return _round_rect(x, y, inset, inset, 1 - inset, 1 - inset, radius)
 
 
-def _desk(x, y):
-    top = 0.18 <= x <= 0.82 and 0.56 <= y <= 0.64
-    legs = 0.64 <= y <= 0.82 and (0.24 <= x <= 0.32 or 0.68 <= x <= 0.76)
-    return top or legs
+def _case(x, y):
+    return _round_rect(x, y, 0.13, 0.30, 0.87, 0.84, 0.07)
 
 
-def _disc(x, y):
-    return (x - 0.5) ** 2 + (y - 0.36) ** 2 <= 0.14 ** 2
+def _handle(x, y):
+    outer = _round_rect(x, y, 0.35, 0.16, 0.65, 0.34, 0.06)
+    inner = _round_rect(x, y, 0.41, 0.22, 0.59, 0.34, 0.03)
+    return outer and not inner
+
+
+def _bolt(x, y):
+    inside, pts = False, BOLT_POINTS
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            inside = not inside
+    return inside
 
 
 def colour_at(x, y):
     """RGBA of one sample point in the unit square (y grows downwards)."""
     if not _round_square(x, y):
         return (0, 0, 0, 0)
-    if _disc(x, y):
-        return (*AMBER, 255)
-    if _desk(x, y):
-        return (*CREAM, 255)
+    if _bolt(x, y):
+        return (*BOLT, 255)
+    if _case(x, y):
+        return (*(DARK if 0.30 <= y <= 0.36 else LEATHER), 255)
+    if _handle(x, y):
+        return (*DARK, 255)
     return (*TEAL, 255)
 
 

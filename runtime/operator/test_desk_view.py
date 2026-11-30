@@ -592,6 +592,7 @@ class Serve(DeskViewBase):
         self.assertEqual(self.get('/prototype/')[2], b'<html>viewer</html>')
         self.assertEqual(self.get('/prototype/app.mjs')[1], 'text/javascript; charset=utf-8')
         self.assertEqual(self.get('/')[0], 302)
+        self.assertEqual(self.get('/favicon.ico')[1:], ('image/x-icon', (REPO / 'tools' / 'desk.ico').read_bytes()))
         _, _, cached = self.get('/observations.json')
         self.assertEqual(json.loads(cached)['generatedAt'], publication['generatedAt'])  # cached within 1 s
         time.sleep(desk_view.CACHE_S + 0.1)

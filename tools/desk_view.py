@@ -626,6 +626,9 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list):
             path = urllib.parse.urlsplit(self.path).path
             if path == '/':
                 return self._send(302, extra=[('Location', '/prototype/')])
+            if path == '/favicon.ico':  # the desk icon, so the Viewer window is not shown with a globe
+                icon = Path(__file__).resolve().parent / 'desk.ico'
+                return self._send(200, icon.read_bytes(), 'image/x-icon') if icon.is_file() else self._send(404, b'not found')
             if path in (ENDPOINT, SUMMARY_ENDPOINT, SETUP_PATH):
                 try:
                     body = view.current()[path]
