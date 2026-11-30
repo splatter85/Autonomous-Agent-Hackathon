@@ -686,6 +686,96 @@ class InboxTest(unittest.TestCase):
         self.assertNotIn('no_intake_page', result)
         self.assertFalse((self.root / inbox.HELD_RECORD).exists())
 
+    # --- third review: one scan's capture is bounded; the no-page note is safe ---------------------------
+
+    def test_capture_stops_at_the_scan_budget_and_later_items_keep_their_order(self):
+        from unittest import mock
+        import time as clock
+        inbox = load_inbox()
+        names = [f'drop-{n}.ready' for n in range(6)]
+        for n, name in enumerate(names):
+            self.ticket(name, 100 + n)
+
+        def slow(*_args):
+            clock.sleep(0.25)
+            return 'Refused: slow'
+        passes = []
+        with mock.patch.object(inbox, 'write_intake_page', slow), mock.patch.object(inbox, 'SCAN_CAPTURE_SECONDS', 0.5):
+            start = clock.monotonic()
+            first = inbox.scan(self.root, None)
+            passes.append(clock.monotonic() - start)
+            while len(numbered := sorted(p.name for p in (self.root / 'inbox').iterdir())) < len(names):
+                passes.append(len(inbox.scan(self.root, None)['saved']))
+                self.assertLess(len(passes), 10)
+        self.assertLess(passes[0], 1.5)  # returns near the budget, not after all six slow items
+        self.assertTrue(0 < len(first['saved']) < len(names), first)
+        self.assertEqual(first['capture_deferred']['items'], len(names) - len(first['saved']))
+        self.assertIn('captured next pass in the same order', first['capture_deferred']['reason'])
+        captured = [json.loads((self.root / 'inbox' / n / 'source.json').read_text())['source_id'] for n in numbered]
+        self.assertEqual(captured, names)  # numbers follow arrival order across passes
+
+    def test_a_stop_request_ends_capture_after_the_current_item(self):
+        from unittest import mock
+        inbox = load_inbox()
+        for n in range(3):
+            self.ticket(f'drop-{n}.ready', 100 + n)
+
+        def stop_now(root, *_args):
+            (root / inbox.STOP_MARKER).write_text('stop requested\n', encoding='utf-8')
+            return None
+        with mock.patch.object(inbox, 'write_intake_page', stop_now):
+            result = inbox.scan(self.root, None)
+        self.assertEqual(result['saved'], ['000001'])
+        self.assertEqual(result['capture_deferred'], {'items': 2, 'reason': 'stop requested'})
+
+    def test_note_no_page_never_raises_and_never_replaces_an_unreadable_record(self):
+        from unittest import mock
+        inbox = load_inbox()
+        import intake_step
+        held = self.root / inbox.HELD_RECORD
+        held.write_text(json.dumps({'schema': 'ethos.inbox-held.v1', 'updated': 5.0, 'held': [],
+                                    'set_aside': [{'number': '000009'}], 'no_intake_page': 5}))
+        self.ticket('wanted.ready', 100)
+        with mock.patch.object(intake_step, 'build_in_time', side_effect=intake_step.Refused('too large')):
+            result = inbox.scan(self.root, None)
+        self.assertEqual((result['saved'], result['failed']), (['000001'], []))  # published, never "could not publish"
+        record = json.loads(held.read_text())
+        self.assertEqual((record['updated'], record['set_aside']), (5.0, [{'number': '000009'}]))
+        self.assertEqual([row['number'] for row in record['no_intake_page']], ['000001'])
+        held.write_text('{broken')
+        self.assertFalse(inbox.note_no_page(self.root, '000002', 'r'))
+        self.assertEqual(held.read_text(), '{broken')
+        held.write_text(json.dumps({'held': [], 'set_aside': [{'number': '000009'}]}))
+        before = held.read_text()
+        real = Path.read_bytes
+
+        def locked(path):
+            if path.name == inbox.HELD_RECORD:
+                raise PermissionError('being replaced')
+            return real(path)
+        with mock.patch.object(Path, 'read_bytes', locked), mock.patch.object(inbox.time, 'sleep'):
+            self.assertFalse(inbox.note_no_page(self.root, '000002', 'r'))
+        self.assertEqual(held.read_text(), before)
+        with mock.patch.object(inbox, 'write_json', side_effect=TypeError('odd')):
+            self.assertFalse(inbox.note_no_page(self.root, '000002', 'r'))  # never raises
+
+    def test_write_held_adds_a_no_page_row_the_note_missed_once(self):
+        inbox = load_inbox()
+        row = {'number': '000004', 'reason': 'Refused: slow'}
+        inbox.write_held(self.root, [], now=1000.0, no_page=[row])  # the note's write had failed
+        self.assertTrue(inbox.note_no_page(self.root, '000005', 'Refused: big', now=1001.0))
+        inbox.write_held(self.root, [], now=1002.0, no_page=[row, {'number': '000005', 'reason': 'Refused: big'}])
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual([(r['number'], r['at']) for r in record['no_intake_page']], [('000004', 1000.0),
+                                                                                    ('000005', 1001.0)])
+
+    def test_a_reason_is_one_clean_capped_line(self):
+        inbox = load_inbox()
+        reason = inbox.clean_reason('Refused: exited 1:\r\nTraceback\x1b[31m\u202eevil\u2028## heading' + 'x' * 400)
+        self.assertTrue(reason.startswith('Refused: exited 1: Traceback [31m evil ## heading'), reason)
+        self.assertEqual(len(reason), inbox.REASON_LIMIT)
+        self.assertIsNone(inbox.REASON_NOISE.search(reason))
+
     def test_capture_writes_the_intake_page_into_the_item_before_it_is_visible(self):
         self.ticket('wanted.ready', 100)
         result = self.run_inbox('scan')
