@@ -486,11 +486,13 @@ function cancelLife({preserveDesk=false,workInterrupt=false,preserveAmbientDue=w
  life.cancel({retire:workInterrupt});lifeOverlay={};
  if(!preserveDesk)cancelDesk();if(visible)renderRig();
 }
+function wantsCowboyHats(){
+ if(STUDIO_MODE)return !!studioWardrobe&&animationTime-studioWardrobe.start<6200;
+ return cowboyHatMode.value==='on'||(cowboyHatMode.value==='auto'&&dj.getAudibleTrack?.()?.country===true);
+}
 function sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,reduced}){
  const before=countryWardrobe.snapshot(),elapsed=studioWardrobe?animationTime-studioWardrobe.start:0;
- const manualHat=cowboyHatMode.value;
- const wanted=STUDIO_MODE?!!studioWardrobe&&elapsed<6200:
-  manualHat==='on'||(manualHat==='auto'&&dj.getAudibleTrack?.()?.country===true);
+ const manualHat=cowboyHatMode.value,wanted=wantsCowboyHats();
  const blocked=disposed||paused||document.hidden||manualOverride||reduced||presentationReduced()||
   demoTransport==='stopped'||appearanceLoading||(!$('#office-life').checked&&manualHat!=='on')||
   (!!observation&&(!attachedSource||feedStatus!=='current'||observation.quality.activity!=='current'))||
@@ -2153,7 +2155,7 @@ function idleFrame(now){
  }
  const scope=observation?JSON.stringify(observation.scope):'demo-'+demoGeneration;
  const wardrobe=sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,reduced});
- const country=STUDIO_MODE?!!studioWardrobe&&animationTime-studioWardrobe.start<6200:dj.getAudibleTrack?.()?.country===true;
+ const country=wantsCowboyHats();
  const planned=entertainmentDirector.step(animationTime,{
   keepAmbientDue:true,showcase:!observation&&!attachedSource,
   enabled:!STUDIO_MODE&&decorativeAllowed&&!reduced, idle:ambientIdle,handsFree,busy,hidden:document.hidden,paused,reduced,stopped:demoTransport==='stopped',
