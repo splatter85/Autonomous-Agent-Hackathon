@@ -710,6 +710,29 @@ class MonitorTest(unittest.TestCase):
                          [('000030', 'held: package differs', 10)])
         self.assertIn('PUB-01', found[0]['issue'])
 
+    def test_spool_attention_never_raises_and_retries_a_locked_held_list_once(self):
+        with patch.dict(sys.modules, {'inbox': None}):  # `import inbox` fails
+            (found,) = monitor.spool_attention(self.root)
+        self.assertIn('inbox spool state unreadable (ModuleNotFoundError', found['issue'])
+        self.assertIn('unless the owner stopped the desk', monitor.spool_attention(self.root)[0]['issue'])
+        now = time.time()
+        self.write_held(now - 1, [])
+        real, calls = Path.read_bytes, []
+
+        def flaky(path):
+            if path.name == '.inbox-held.json':
+                calls.append(1)
+                if len(calls) == 1:
+                    raise PermissionError('being replaced')
+            return real(path)
+        with patch.object(Path, 'read_bytes', flaky), patch.object(monitor.time, 'sleep'):
+            self.assertEqual(monitor.spool_attention(self.root, now), [])  # the retry read a fresh list
+        self.assertEqual(len(calls), 2)
+        with patch.object(Path, 'read_bytes', side_effect=PermissionError('held')), \
+                patch.object(monitor.time, 'sleep'):
+            issues = [item['issue'] for item in monitor.spool_attention(self.root, now)]
+        self.assertIn('inbox held list unreadable (PermissionError)', issues)
+
     def test_spool_attention_reports_a_live_watcher_that_stopped_scanning(self):
         import inbox
         from local_files import process_lock
@@ -879,6 +902,8 @@ class MonitorTest(unittest.TestCase):
             ('000003', 'unbound (no manifest, legacy): held until bound with inbox.py bind (operator step)', True),
             ('000004', 'held: archived item source.json is missing, linked or redirected', True),
         ])
+        self.assertEqual([f.get('operator_step') for f in flags],  # the operator command for a changed package
+                         ['after reading the changed paths: python -B inbox.py --root DESK rebind 000002', None, None])
         # What --status shows: the watch loop stores each role's record in monitor.json; status prints it.
         _, record = self.once('worker')
         self.assertEqual(record['identity'], 'worker:order:000001')
