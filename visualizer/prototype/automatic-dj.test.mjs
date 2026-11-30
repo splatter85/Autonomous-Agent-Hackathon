@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setTimeout as wait } from 'node:timers/promises';
+import { readFileSync } from 'node:fs';
 import { createAutomaticDj, scheduleHandoff } from './automatic-dj.mjs';
 import { createWorkloadEnergy, validateDjConfig, chooseTrack, planHandoff } from './automatic-dj-core.mjs';
 
@@ -51,6 +52,37 @@ test('pressure requires persistence, freshness and bounded dwell', () => {
   energy.observe(observation(6, 0, 'idle'), 70000);
   update(70000);
   assert.equal(update(98200), 'calm');
+});
+test('shipped demo cue files exercise normal DJ ownership, volume and Next track', async () => {
+  const manifest = new URL('./automatic-dj.config.json',import.meta.url);
+  const raw = readFileSync(manifest);
+  const config = validateDjConfig(JSON.parse(raw));
+  if(!config.selected)return assert.fail('Release soundtrack is none');
+  for(const group of ['calm','ramp','high'])assert.equal(config.groups[group].length,2);
+  const context = new AudioContext(true);
+  context.decodeAudioData=async bytes=>{
+    assert.ok(bytes.byteLength>300000,'packaged audio file was fetched');
+    return fixture(90,true,64);
+  };
+  const dj = createAutomaticDj({contextFactory:()=>context,locks:singleLock(),storage:null,
+    random:()=>0,readLocalManifest:async()=>null,
+    fetchFile:async url=>new Response(readFileSync(url)),tickInterval:5,inspectDuration:async()=>64});
+  try {
+    dj.start();await until(()=> context.sources.length===1);
+    context.currentTime=16;
+    assert.equal(dj.getState().status,'playing');
+    assert.equal(dj.getState().trackId,'pneumatic-nocturne');
+    assert.equal(dj.setVolume(.47),.47);
+    assert.equal(dj.getState().volume,.47);
+    assert.ok(context.gains[1].gain.events.some(event=>event.value===.47));
+    assert.equal(dj.requestNextTrack(),true);
+    await until(()=>Boolean(dj.getState().planned));
+    assert.equal(dj.getState().planned.successorId,'brass-and-bakelite');
+    context.currentTime=dj.getState().planned.startsAt+.07;
+    await until(()=>dj.getState().trackId==='brass-and-bakelite');
+    assert.equal(dj.setVolume(0),0);
+    assert.equal(dj.getState().status,'muted');
+  } finally { dj.dispose(); }
 });
 
 test('holes cannot accumulate pressure and scope change rebaselines without replay', () => {

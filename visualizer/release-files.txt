@@ -116,3 +116,6 @@ prototype/performance-beat-grid.mjs
 prototype/performance-effects.mjs
 prototype/performance-variations.mjs
 assets/equipment-photographic/copier.webp
+prototype/music/brass-and-bakelite.mp3
+prototype/music/night-shift-relay.mp3
+prototype/music/pneumatic-nocturne.mp3

@@ -213,9 +213,42 @@ def viewer_argv(desk: Path, port: int, mailpit: str | None, viewer: str | None =
             + selection)
 
 
+def primary_work_area():
+    """Primary monitor's work area, excluding taskbar, in the window's coordinates."""
+    try:
+        from ctypes import WinDLL, byref
+        from ctypes.wintypes import RECT
+        area = RECT()
+        if WinDLL('user32').SystemParametersInfoW(0x0030, 0, byref(area), 0):
+            return area.left, area.top, area.right, area.bottom
+    except (ImportError, OSError, AttributeError):
+        pass
+    return None
+
+
+def centered_viewer_bounds(area):
+    if area is None:
+        return None
+    left, top, right, bottom = area
+    available_width, available_height = right-left, bottom-top
+    if available_width < 100 or available_height < 100:
+        return None
+    maximum_width, maximum_height = ((1984, 1116) if available_width >= 2100 and available_height >= 1200
+                                     else (1920, 1080))
+    width = min(maximum_width, available_width-60)
+    height = min(maximum_height, available_height-60)
+    return left+(available_width-width)//2, top+(available_height-height)//2, width, height
+
+
 def window_argv(edge: str, url: str, desk: Path) -> list[str]:
-    return [edge, f'--app={url}', f'--user-data-dir={desk / WINDOW_DIR}', '--no-first-run',
-            '--no-default-browser-check']
+    args = [edge, f'--app={url}', f'--user-data-dir={desk / WINDOW_DIR}', '--no-first-run',
+            '--no-default-browser-check', '--disable-extensions', '--disable-sync',
+            '--disable-component-extensions-with-background-pages']
+    bounds = centered_viewer_bounds(primary_work_area())
+    if bounds:
+        x,y,w,h = bounds
+        args += [f'--window-position={x},{y}', f'--window-size={w},{h}']
+    return args
 
 
 def edge_candidates(env=None) -> list[str]:

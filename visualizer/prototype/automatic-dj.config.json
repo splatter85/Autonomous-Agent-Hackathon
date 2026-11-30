@@ -1,9 +1,13 @@
 {
   "version": 1,
   "groups": {
-    "calm": [],
-    "ramp": [],
-    "high": []
+    "calm": ["pneumatic-nocturne", "brass-and-bakelite"],
+    "ramp": ["brass-and-bakelite", "pneumatic-nocturne"],
+    "high": ["night-shift-relay", "brass-and-bakelite"]
   },
-  "tracks": []
+  "tracks": [
+    {"id":"pneumatic-nocturne","src":"music/pneumatic-nocturne.mp3","label":"Pneumatic Nocturne (original demo score)"},
+    {"id":"brass-and-bakelite","src":"music/brass-and-bakelite.mp3","label":"Brass & Bakelite (original demo score)"},
+    {"id":"night-shift-relay","src":"music/night-shift-relay.mp3","label":"Night Shift Relay (original demo score)"}
+  ]
 }
