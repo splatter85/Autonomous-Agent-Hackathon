@@ -3,11 +3,11 @@ import {createColleagueWardrobe} from './cowboy-hats.mjs';
 // Original rear-room colleagues. Coordinates are local to the floor between their feet.
 const SVG = 'http://www.w3.org/2000/svg';
 const DESIGNS = {
-  lark: {walk:true, hip:47, span:13, shoulder:[20,-94], neck:-111, mouth:-127, stride:36, lift:10,
+  lark: {walk:true, hip:47, span:13, shoulder:[20,-94], neck:-111, mouth:-127, stride:44, lift:11, bob:8.5,
     enamel:['#f2e2c1','#bec6b2','#72877c','#425c58'], trim:['#fff1c7','#b99560','#664a36'], eye:'#f9db8b'},
   spool: {walk:false, hip:35, span:22, shoulder:[29,-80], neck:-98, mouth:-102, stride:32, lift:0,
     enamel:['#d7e6d9','#8ab8ae','#447e7b','#304d56'], trim:['#f1d7ae','#b68e61','#695344'], eye:'#c4efe0'},
-  pip: {walk:true, hip:34, span:17, shoulder:[23,-83], neck:-98, mouth:-103, stride:28, lift:8,
+  pip: {walk:true, hip:34, span:17, shoulder:[23,-83], neck:-98, mouth:-103, stride:34, lift:9, bob:7,
     enamel:['#eee0cc','#bdabb9','#89778b','#4e5063'], trim:['#ffdda1','#be9365','#6e4f3e'], eye:'#b3e4e6'}
 };
 export const COLLEAGUE_DESIGNS = Object.freeze(Object.keys(DESIGNS));
@@ -122,19 +122,27 @@ const blend=t=>t*t*(3-2*t);
 
 // Footfall anchors are expressed in scene space. A planted foot stays on the
 // same point while the hip advances; both feet close onto the mark at each stop.
-export function colleagueFeet(design,x,from,to,scale=1){
+export function colleagueGait(design,x,from,to,scale=1){
   const spec=DESIGNS[design],len=to-from;
-  if(Math.abs(len)<.001)return [-1,1].map(sign=>({x:sign*spec.span,y:0,angle:0,planted:true}));
+  if(!spec.walk||Math.abs(len)<.001)return {bob:0,feet:[-1,1].map(sign=>({x:sign*spec.span,y:0,angle:0,planted:true}))};
   const steps=Math.max(2,2*Math.ceil(Math.abs(len)/(scale*spec.stride*2)));
   const q=clamp((x-from)/len,0,1)*steps,index=Math.min(Math.floor(q),steps-1),f=q-index;
   const anchor=k=>k<0?from:k>=steps-2?to:from+(k+1.5)*len/steps;
-  return [-1,1].map((sign,foot)=>{
+  // The torso rises only as the stance leg extends in mid-step. Both pickup
+  // and touchdown are settled; the shadow and the stance foot never bob.
+  const step=f>0&&f<1?Math.sin(Math.PI*f)**2:0;
+  const feet=[-1,1].map((sign,foot)=>{
     const swing=index%2===foot,prior=swing?index-2:index-1;
     const a=anchor(prior),b=swing?anchor(index):a;
-    const lift=swing?Math.sin(Math.PI*f)**2:0;
+    const lift=swing?step:0;
     return {x:sign*spec.span+(a+(b-a)*blend(f)-x)/scale,y:-spec.lift*lift,
-      angle:swing?Math.sign(len)*6*Math.sin(2*Math.PI*f):0,planted:!swing||f===0||f===1};
+      angle:swing?Math.sign(len)*7*Math.sin(2*Math.PI*f)*lift:0,planted:!swing||step===0};
   });
+  return {bob:step?-spec.bob*step:0,feet};
+}
+
+export function colleagueFeet(design,x,from,to,scale=1){
+  return colleagueGait(design,x,from,to,scale).feet;
 }
 function beam(p,width,metal,m){
   const outline=path(p,'', 'none',m.rubber,width*.88);
@@ -260,13 +268,25 @@ export function mountColleague(parent,design,{service=false}={}){
   }
   if(design==='lark')lark(torso,head,m);else if(design==='spool')spool(torso,head,m,service);else pip(torso,head,m);
   const arms={left:arm(body,-1,s,m),right:arm(body,1,s,m)};
-  let previous='';
+  let previous='',bodyOffsetY=0;
   function drive(x,from,to,scale,lean=0){
     const key=[x,from,to,scale,lean].join(',');
     if(key===previous)return;previous=key;
-    if(s.walk)colleagueFeet(design,x,from,to,scale).forEach((foot,i)=>support[i](foot));
-    else for(const turn of support)turn(x/scale);
-    body.setAttribute('transform','rotate('+round(lean)+')');
+    if(!s.walk){
+      for(const turn of support)turn(x/scale);
+      body.setAttribute('transform','rotate('+round(lean)+')');
+      return;
+    }
+    const gait=colleagueGait(design,x,from,to,scale);
+    // Match the rounded visible transform when solving each leg back from its
+    // unchanged sole location to the hip bearing on the moving carrier.
+    const angle=round(lean),radians=angle*Math.PI/180,cos=Math.cos(radians),sin=Math.sin(radians);
+    bodyOffsetY=round(gait.bob)||0;
+    body.setAttribute('transform',at(0,bodyOffsetY)+' rotate('+angle+')');
+    gait.feet.forEach((foot,i)=>{
+      const side=i===0?-s.span:s.span;
+      support[i](foot,{x:side*cos+s.hip*sin,y:bodyOffsetY+side*sin-s.hip*cos});
+    });
   }
   const requested={left:[],right:[]};
   let baseTilt=0,paintedTilt=null;
@@ -303,7 +323,7 @@ export function mountColleague(parent,design,{service=false}={}){
     }
     paintTilt(headTilt);
   }
-  return {g,head,walking:s.walk,mouthY:s.mouth,drive,restHand,dance,
+  return {g,head,walking:s.walk,mouthY:s.mouth,drive,restHand,dance,bodyYOffset:()=>bodyOffsetY,
     arm(side,...args){requested[side]=args;arms[side].set(...args);},
     tiltHead(angle){baseTilt=angle;paintTilt(angle);},
     countryHat(options){

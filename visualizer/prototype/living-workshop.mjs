@@ -155,7 +155,8 @@ const show=(el,on)=>el.setAttribute('display',on?'inline':'none');
 const move=(el,x,y,scale=1,angle=0)=>el.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
 // Convert a physical stage contact into the rotated upper rig's local frame.
 function handTo(actor,side,world,origin,weight=1){
- const a=-origin.angle*Math.PI/180,dx=(world.x-origin.x)/origin.scale,dy=(world.y-origin.y)/origin.scale;
+ const a=-origin.angle*Math.PI/180,dx=(world.x-origin.x)/origin.scale;
+ const dy=(world.y-origin.y)/origin.scale-actor.bodyYOffset();
  const point={x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)};
  const rest=actor.restHand(side),w=clamp(weight);
  actor.arm(side,{x:rest.x+(point.x-rest.x)*w,y:rest.y+(point.y-rest.y)*w},w>.97?'grip':'relax');

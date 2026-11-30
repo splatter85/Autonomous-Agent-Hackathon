@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {COLLEAGUE_DESIGNS,colleagueFeet,mountColleague} from './background-colleagues.mjs';
+import {COLLEAGUE_DESIGNS,colleagueFeet,colleagueGait,mountColleague} from './background-colleagues.mjs';
 
 test('three original chassis preserve the two travel modes and four birthday stations',()=>{
   assert.deepEqual(COLLEAGUE_DESIGNS,['lark','spool','pip']);
@@ -89,4 +89,78 @@ test('dance cuts keep the same mechanical elbow branch through every authored sh
       }
     }
   }finally{if(original===undefined)delete globalThis.document;else globalThis.document=original;}
+});
+
+for(const design of ['lark','pip'])test(design+' body bobs in phase with each real footfall, never dragging the planted feet',()=>{
+  for(const [from,to,scale] of [[180,515,1.242],[965,151,.88],[470,480,1.16],[1110,1110,1.17]]){
+    let deepest=0,rest=0;
+    for(let i=0;i<=1200;i++){
+      const x=from+(to-from)*i/1200,{bob,feet}=colleagueGait(design,x,from,to,scale);
+      const swing=feet.find(foot=>!foot.planted);
+      if(swing){
+        assert.ok(bob<0&&swing.y<0);
+        // Keep both outsole corners above the floor even under toe pitch.
+        const a=swing.angle*Math.PI/180;
+        for(const toe of [-7,13])assert.ok(swing.y+toe*Math.sin(a)+2*Math.cos(a)-2<=1e-8);
+        deepest=Math.min(deepest,bob);
+      }else{
+        assert.equal(bob,0);
+        rest++;
+      }
+    }
+    assert.ok(rest>=2);
+    if(from!==to)assert.ok(deepest<=-7);
+    else assert.equal(deepest,0);
+  }
+});
+
+test('walker hips track the torso and their real SVG feet ground; wheeled body and rotation are unchanged',()=>{
+  class Element{
+    constructor(){this.attrs={};this.children=[];}
+    append(n){this.children.push(n);}
+    setAttribute(k,v){this.attrs[k]=String(v);}
+  }
+  const old=globalThis.document;
+  globalThis.document={createElementNS:()=>new Element()};
+  const first=(s,re)=>s.match(re).slice(1).map(Number);
+  const translate=/translate\((-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)\)/;
+  const start=/^M(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/;
+  const actorPart=(actor,attribute)=>actor.g.children.find(n=>n.attrs[attribute]);
+  try{
+    for(const [design,hip,span] of [['lark',47,13],['pip',34,17]]){
+      const rig=mountColleague(new Element(),design);
+      const body=actorPart(rig,'data-colleague-body');
+      const supports=rig.g.children.filter(n=>n.attrs['data-colleague-support']);
+      const from=38,to=532;
+      for(let i=0;i<=120;i++){
+        const x=from+(to-from)*i/120,angle=4,rad=angle*Math.PI/180;
+        rig.drive(x,from,to,1.21,angle);
+        const [,bob]=first(body.attrs.transform,translate);
+        const gait=colleagueGait(design,x,from,to,1.21);
+        assert.ok(Math.abs(bob-gait.bob)<.01);
+        assert.equal(rig.bodyYOffset(),bob);
+        for(const [j,support] of supports.entries()){
+          const [footX,footY]=first(support.attrs.transform,translate);
+          const [hipFromFootX,hipFromFootY]=first(support.children[0].attrs.d,start);
+          const goalX=(j?span:-span)*Math.cos(rad)+hip*Math.sin(rad);
+          const goalY=bob+(j?span:-span)*Math.sin(rad)-hip*Math.cos(rad);
+          assert.ok(Math.abs(footX+hipFromFootX-goalX)<.02);
+          assert.ok(Math.abs(footY+hipFromFootY-goalY)<.02);
+          if(gait.feet[j].planted)assert.equal(footY,0);
+        }
+      }
+      assert.equal(rig.bodyYOffset(),0,'Stops settle without a floating chassis');
+    }
+    const wheel=mountColleague(new Element(),'spool');
+    const body=actorPart(wheel,'data-colleague-body');
+    wheel.drive(142,0,600,1.29,-3);
+    assert.equal(body.attrs.transform,'rotate(-3)');
+    assert.equal(wheel.bodyYOffset(),0);
+    const supports=wheel.g.children.filter(n=>n.attrs['data-colleague-support']);
+    for(const [i,part] of supports.entries()){
+      const r=i?14:11,hub=part.children.find(n=>n.attrs['data-colleague-wheel']);
+      const [turn]=first(hub.attrs.transform,/rotate\((-?\d+(?:\.\d+)?)\)/);
+      assert.ok(Math.abs(turn-142/1.29/r*180/Math.PI)<.01);
+    }
+  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
