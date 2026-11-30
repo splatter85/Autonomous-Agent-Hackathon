@@ -153,9 +153,9 @@ class Windows:
     def properties(self, hwnd, pid, title, mode, icon, rerun, *, clear=False):
         # https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shgetpropertystoreforwindow
         # Set relaunch/icon before ID; setting the ID refreshes that window's taskbar entry.
-        shell, props, ole = (C.WinDLL(name) for name in ("shell32", "propsys", "ole32"))
+        shell, shlwapi, ole = (C.WinDLL(name) for name in ("shell32", "shlwapi", "ole32"))
         get = native(shell, "SHGetPropertyStoreForWindow", C.c_long, W.HWND, PTR, C.POINTER(PTR))
-        init = native(props, "InitPropVariantFromString", C.c_long, W.LPCWSTR, PTR)
+        dup = native(shlwapi, "SHStrDupW", C.c_long, W.LPCWSTR, C.POINTER(PTR))
         free = native(ole, "PropVariantClear", C.c_long, PTR)
         com_init = native(ole, "CoInitializeEx", C.c_long, PTR, W.DWORD)
         com_end = native(ole, "CoUninitialize", None)
@@ -179,9 +179,14 @@ class Windows:
                     if not self.matches(hwnd, pid, title):
                         return False
                     key, variant = PropertyKey(group, field), PropVariant()
-                    if not clear and init(value, C.byref(variant)) < 0:
-                        result = False
-                        continue
+                    if not clear:
+                        address = PTR()
+                        if dup(value, C.byref(address)) < 0 or not address:
+                            result = False
+                            continue
+                        # InitPropVariantFromString is an inline SDK helper, not
+                        # a DLL export. SHStrDupW allocates with CoTaskMemAlloc.
+                        variant.vt, variant.storage[0] = 31, address.value  # VT_LPWSTR
                     try:
                         result = set_value(store, C.byref(key), C.byref(variant)) >= 0 and result
                     finally:
