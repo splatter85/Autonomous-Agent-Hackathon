@@ -1,0 +1,45 @@
+[
+  {
+    "image": "before-after.jpg",
+    "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-pixels-after-sole\\before-after.jpg",
+    "sha256": "5ed22cbd48276a6242d10cd62a8ec533eb343d2d672bd8ee34a1ff53bb1f379c"
+  },
+  {
+    "image": "all-feet-and-lights.png",
+    "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\registered-integrated\\floor-probe\\all-feet-and-lights.png",
+    "sha256": "ab00a37467ed04b9fbb9962ed1ca920df9530e8dfa8bb3b561d89db4cf4c4174"
+  },
+  {
+    "receipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-pixels-before\\floor.json",
+    "sha256": "3437a8c6b60b5353803a639be780e8365bde88beb00f15579aaace8f6cd84ce8",
+    "samples": 24,
+    "sourceDigests": {
+      "visualizer/prototype/app.js": "d0990887ed8c115a49bd207f41dd47ae9da5aa9ec7f9507af96a05e0ade35689",
+      "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+      "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876",
+      "visualizer/prototype/performance-effects.mjs": "4e9959179fbc050ab558e328ed2d8dc08452969791df924735d43f01cc8c9aad"
+    }
+  },
+  {
+    "receipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-pixels-after-sole\\floor.json",
+    "sha256": "ffffd43c5dee0e0d86fe0cce09ea90f8beb9ef2c859159e6a486f78fec56becd",
+    "samples": 24,
+    "sourceDigests": {
+      "visualizer/prototype/app.js": "d0990887ed8c115a49bd207f41dd47ae9da5aa9ec7f9507af96a05e0ade35689",
+      "visualizer/prototype/music-performance.mjs": "8549941fa3e34b6ec5bb96895bead655c32a149f581b61287a429c804423efee",
+      "visualizer/prototype/performance-variations.mjs": "7b3b10c56c20e037607b0a91713a70fa2b6dbb939b96595f1924a0e2ecc70ff8",
+      "visualizer/prototype/performance-effects.mjs": "2b1041d4a7c99df3ed399771ea0d0e62f3fa3a123fbe20fffa951e0308eac3a4"
+    }
+  },
+  {
+    "receipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\registered-integrated\\floor-probe\\floor.json",
+    "sha256": "bba7b98609dbe852194f2887a264fe01750a5ced25436dfa2468d353082287d7",
+    "samples": 24,
+    "sourceDigests": {
+      "visualizer/prototype/app.js": "d0990887ed8c115a49bd207f41dd47ae9da5aa9ec7f9507af96a05e0ade35689",
+      "visualizer/prototype/music-performance.mjs": "8549941fa3e34b6ec5bb96895bead655c32a149f581b61287a429c804423efee",
+      "visualizer/prototype/performance-effects.mjs": "2b1041d4a7c99df3ed399771ea0d0e62f3fa3a123fbe20fffa951e0308eac3a4",
+      "visualizer/prototype/performance-variations.mjs": "7b3b10c56c20e037607b0a91713a70fa2b6dbb939b96595f1924a0e2ecc70ff8"
+    }
+  }
+]

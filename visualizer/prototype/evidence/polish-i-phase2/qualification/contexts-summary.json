@@ -1,0 +1,1206 @@
+{
+  "pin": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "browser": "156.0.8078.4",
+  "headed": true,
+  "clock": "Controlled 32 ms requestAnimationFrame through public Studio. Contact evidence supplements the native films.",
+  "harness": "379aa2f8417a33c90503518adc0180042d4d6fc060cfdd41bf9c51b38c36f50c",
+  "structural": {
+    "scores": 288,
+    "samples": 23328,
+    "actions": [
+      "dance.fx-none",
+      "dance.fx-amber-arc",
+      "dance.fx-rose-fan",
+      "dance.fx-velvet-mist",
+      "dance.fx-prism-cross",
+      "dance.fx-relay-blades",
+      "dance.fx-neon-tide",
+      "dance.story-late-arrival",
+      "dance.story-wrong-count",
+      "dance.story-solo",
+      "dance.story-bell-investigate",
+      "dance.story-bell-interrupt",
+      "dance.story-bell-join",
+      "dance.story-worker-answer",
+      "dance.travel-cascade-together",
+      "dance.travel-together-cascade",
+      "dance.travel-cascade-cascade",
+      "dance.story-work-interruption"
+    ],
+    "casts": [
+      "pixel",
+      "nexus",
+      "atlas",
+      "aureus"
+    ],
+    "rooms": [
+      "bright",
+      "study",
+      "observatory",
+      "conservatory"
+    ],
+    "beatStep": 0.5,
+    "method": "Pure production score sampling for every selector in every cast/room. Separate from the painted context cases."
+  },
+  "checks": [
+    "16 cast/room contexts, true solo in every context, all seven stories, seven lighting choices and three explicit travel styles; 28 repeated lifecycle operations after warmup."
+  ],
+  "cleanup": [
+    {
+      "at": "2026-11-30T04:12:50.939Z",
+      "documents": 1,
+      "nodes": 3055,
+      "jsEventListeners": 151,
+      "elements": 1807,
+      "owned": 0,
+      "heap": 4982916,
+      "task": 4.69646,
+      "script": 0.00411,
+      "style": 0.287717,
+      "layout": 0.096026,
+      "postGC": true,
+      "detached": {
+        "roots": 0,
+        "owned": 0
+      }
+    },
+    {
+      "at": "2026-11-30T04:12:51.832Z",
+      "documents": 1,
+      "nodes": 3055,
+      "jsEventListeners": 151,
+      "elements": 1807,
+      "owned": 0,
+      "heap": 5012120,
+      "task": 5.320936,
+      "script": 0.00486,
+      "style": 0.327529,
+      "layout": 0.110463,
+      "postGC": true,
+      "detached": {
+        "roots": 0,
+        "owned": 0
+      }
+    },
+    {
+      "at": "2026-11-30T04:12:52.733Z",
+      "documents": 1,
+      "nodes": 3055,
+      "jsEventListeners": 151,
+      "elements": 1807,
+      "owned": 0,
+      "heap": 5027440,
+      "task": 5.966613,
+      "script": 0.005494,
+      "style": 0.36943,
+      "layout": 0.126213,
+      "postGC": true,
+      "detached": {
+        "roots": 0,
+        "owned": 0
+      }
+    },
+    {
+      "at": "2026-11-30T04:12:53.702Z",
+      "documents": 1,
+      "nodes": 3055,
+      "jsEventListeners": 151,
+      "elements": 1807,
+      "owned": 0,
+      "heap": 5066228,
+      "task": 6.635261,
+      "script": 0.006232,
+      "style": 0.413315,
+      "layout": 0.141381,
+      "postGC": true,
+      "detached": {
+        "roots": 0,
+        "owned": 0
+      }
+    },
+    {
+      "at": "2026-11-30T04:12:54.571Z",
+      "documents": 1,
+      "nodes": 3055,
+      "jsEventListeners": 151,
+      "elements": 1807,
+      "owned": 0,
+      "heap": 5081480,
+      "task": 7.239424,
+      "script": 0.006779,
+      "style": 0.451424,
+      "layout": 0.155528,
+      "postGC": true,
+      "detached": {
+        "roots": 0,
+        "owned": 0
+      }
+    }
+  ],
+  "passed": true,
+  "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\contexts\\matrix.json",
+  "originalSha256": "fb5870ed559c93e9ebf6e4633981bce414152765c8a278de841facb35694de5a",
+  "verifiedServedFiles": 90,
+  "paintedCases": 46,
+  "additionalWarmRepeatOperations": 28,
+  "paintedRows": [
+    {
+      "id": "story-solo",
+      "cast": "pixel",
+      "room": "bright",
+      "seed": "i2-cell-0-story-solo",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-late-arrival",
+      "cast": "pixel",
+      "room": "bright",
+      "seed": "i2-cell-0-story-late-arrival",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-amber-arc",
+      "cast": "pixel",
+      "room": "bright",
+      "seed": "i2-cell-0-fx-amber-arc",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "pixel",
+      "room": "study",
+      "seed": "i2-cell-1-story-solo",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-wrong-count",
+      "cast": "pixel",
+      "room": "study",
+      "seed": "i2-cell-1-story-wrong-count",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-rose-fan",
+      "cast": "pixel",
+      "room": "study",
+      "seed": "i2-cell-1-fx-rose-fan",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "pixel",
+      "room": "observatory",
+      "seed": "i2-cell-2-story-solo",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-velvet-mist",
+      "cast": "pixel",
+      "room": "observatory",
+      "seed": "i2-cell-2-fx-velvet-mist",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "pixel",
+      "room": "conservatory",
+      "seed": "i2-cell-3-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-bell-investigate",
+      "cast": "pixel",
+      "room": "conservatory",
+      "seed": "i2-cell-3-story-bell-investigate",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-prism-cross",
+      "cast": "pixel",
+      "room": "conservatory",
+      "seed": "i2-cell-3-fx-prism-cross",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "nexus",
+      "room": "bright",
+      "seed": "i2-cell-4-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-bell-interrupt",
+      "cast": "nexus",
+      "room": "bright",
+      "seed": "i2-cell-4-story-bell-interrupt",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-relay-blades",
+      "cast": "nexus",
+      "room": "bright",
+      "seed": "i2-cell-4-fx-relay-blades",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "nexus",
+      "room": "study",
+      "seed": "i2-cell-5-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-bell-join",
+      "cast": "nexus",
+      "room": "study",
+      "seed": "i2-cell-5-story-bell-join",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-neon-tide",
+      "cast": "nexus",
+      "room": "study",
+      "seed": "i2-cell-5-fx-neon-tide",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "nexus",
+      "room": "observatory",
+      "seed": "i2-cell-6-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-worker-answer",
+      "cast": "nexus",
+      "room": "observatory",
+      "seed": "i2-cell-6-story-worker-answer",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "travel-cascade-together",
+      "cast": "nexus",
+      "room": "observatory",
+      "seed": "i2-cell-6-travel-cascade-together",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "nexus",
+      "room": "conservatory",
+      "seed": "i2-cell-7-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-none",
+      "cast": "nexus",
+      "room": "conservatory",
+      "seed": "i2-cell-7-fx-none",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "travel-together-cascade",
+      "cast": "nexus",
+      "room": "conservatory",
+      "seed": "i2-cell-7-travel-together-cascade",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "atlas",
+      "room": "bright",
+      "seed": "i2-cell-8-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-amber-arc",
+      "cast": "atlas",
+      "room": "bright",
+      "seed": "i2-cell-8-fx-amber-arc",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "travel-cascade-cascade",
+      "cast": "atlas",
+      "room": "bright",
+      "seed": "i2-cell-8-travel-cascade-cascade",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "atlas",
+      "room": "study",
+      "seed": "i2-cell-9-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-rose-fan",
+      "cast": "atlas",
+      "room": "study",
+      "seed": "i2-cell-9-fx-rose-fan",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-late-arrival",
+      "cast": "atlas",
+      "room": "study",
+      "seed": "i2-cell-9-story-late-arrival",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "atlas",
+      "room": "observatory",
+      "seed": "i2-cell-10-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-velvet-mist",
+      "cast": "atlas",
+      "room": "observatory",
+      "seed": "i2-cell-10-fx-velvet-mist",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-wrong-count",
+      "cast": "atlas",
+      "room": "observatory",
+      "seed": "i2-cell-10-story-wrong-count",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "atlas",
+      "room": "conservatory",
+      "seed": "i2-cell-11-story-solo",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-prism-cross",
+      "cast": "atlas",
+      "room": "conservatory",
+      "seed": "i2-cell-11-fx-prism-cross",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "aureus",
+      "room": "bright",
+      "seed": "i2-cell-12-story-solo",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-relay-blades",
+      "cast": "aureus",
+      "room": "bright",
+      "seed": "i2-cell-12-fx-relay-blades",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-bell-investigate",
+      "cast": "aureus",
+      "room": "bright",
+      "seed": "i2-cell-12-story-bell-investigate",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "aureus",
+      "room": "study",
+      "seed": "i2-cell-13-story-solo",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fx-neon-tide",
+      "cast": "aureus",
+      "room": "study",
+      "seed": "i2-cell-13-fx-neon-tide",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-bell-interrupt",
+      "cast": "aureus",
+      "room": "study",
+      "seed": "i2-cell-13-story-bell-interrupt",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "aureus",
+      "room": "observatory",
+      "seed": "i2-cell-14-story-solo",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "travel-cascade-together",
+      "cast": "aureus",
+      "room": "observatory",
+      "seed": "i2-cell-14-travel-cascade-together",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-bell-join",
+      "cast": "aureus",
+      "room": "observatory",
+      "seed": "i2-cell-14-story-bell-join",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-solo",
+      "cast": "aureus",
+      "room": "conservatory",
+      "seed": "i2-cell-15-story-solo",
+      "end": "stop",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "travel-together-cascade",
+      "cast": "aureus",
+      "room": "conservatory",
+      "seed": "i2-cell-15-travel-together-cascade",
+      "end": "reset",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "story-worker-answer",
+      "cast": "aureus",
+      "room": "conservatory",
+      "seed": "i2-cell-15-story-worker-answer",
+      "end": "complete",
+      "remaining": 0,
+      "running": false,
+      "initialFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finalFacts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

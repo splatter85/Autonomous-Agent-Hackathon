@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {setup} from './polish-a-review-browser.mjs';
 import {destination,checkSources,save,resourceSample,describeIntervals,sha,owned} from './polish-i2-checks.mjs';
@@ -10,7 +10,7 @@ const cases=['stop','reset','mute','hidden','reduced','room','worker','intake','
 const chosen=mode==='soak'?['soak']:requested.length?requested:cases;
 assert.ok(chosen.every(s=>s==='soak'||cases.includes(s)));
 const host=await setup({headed:true});
-const report={pin,mode,headed:host.headed,browser:host.browser.version(),host:process.env.COMPUTERNAME,
+const report={pin,mode,driverSha256:sha(await readFile(new URL(import.meta.url))),headed:host.headed,browser:host.browser.version(),host:process.env.COMPUTERNAME,
   clock:'Native animation and Web Audio clocks in a visible private loopback browser; physical output muted. Authored PCM and optional source-cut fixture. No real desk access.',
   started:new Date().toISOString(),rows:[],passed:false};
 const ids=['band','pop'],genres=['boy-band','k-pop'];
@@ -34,7 +34,7 @@ async function one(gate){
  const record=gate==='intake',size={width:1536,height:1000};
  const {page,context}=await host.pageFor('current',{controlled:false,seed:.17,viewport:size,...(record?{recordVideo:{dir:where,size}}:{})});
  const cdp=await context.newCDPSession(page);await cdp.send('Performance.enable');
- let cut='idle',seq=0;
+ let cut='idle',seq=0,minimizedWindow;
  const source=['intake','source-loss','soak'].includes(gate),scope={source:'i2-fixture',run:gate,worker:'bench',queue:'private'};
  const selected=gate==='soak'?ids:[ids[0]];
  const config={version:1,tracks:selected.map(id=>({id,label:id+' private measured PCM',src:'music/i2-'+id+'.wav'})),
@@ -114,19 +114,39 @@ async function one(gate){
    if(gate==='mute'){await slider.focus();await slider.press('Home');}
    if(gate==='reduced')await page.emulateMedia({reducedMotion:'reduce'});
    if(gate==='room')await page.locator('[data-room="study"]').first().click();
-   if(gate==='worker')await page.locator('[data-character="atlas"]').first().click();
+   if(gate==='worker'){
+    await page.locator('#character-toggle').click();
+    const beforeChoice=await state();assert.ok(beforeChoice.active&&beforeChoice.stage===1);
+    evidence.checkpoints.push({label:'Visible picker before selecting Atlas',...beforeChoice});
+    await page.locator('#character-options button[data-character="atlas"]').click();
+   }
    if(gate==='intake')cut='work';
    if(gate==='source-loss')cut='lost';
    if(gate==='dispose')await page.evaluate(()=>pixelPreview.dispose());
    if(gate==='suspend')await page.evaluate(()=>window.__i2Audio.suspend());
-   let cover;
-   if(gate==='hidden'){cover=await context.newPage();await cover.bringToFront();await wait(s=>s.hidden,3500,'Native document hidden');}
+   if(gate==='hidden'){
+    await page.evaluate(selector=>{window.__i2Visibility=[];document.addEventListener('visibilitychange',()=>{
+     const score=pixelPreview.getMusicPerformance();window.__i2Visibility.push({state:document.visibilityState,ms:performance.now(),active:score.active,reason:score.reason,owned:document.querySelectorAll(selector).length});
+    });},owned);
+    await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:false});
+    const current=await cdp.send('Browser.getWindowForTarget');minimizedWindow=current.windowId;
+    const beforeHide=await state();assert.ok(!beforeHide.hidden&&beforeHide.active&&beforeHide.stage===1);
+    evidence.checkpoints.push({label:'Immediately before native minimize',windowBounds:current.bounds,...beforeHide});
+    await cdp.send('Browser.setWindowBounds',{windowId:minimizedWindow,bounds:{windowState:'minimized'}});
+    await wait(s=>s.hidden,6500,'Native document hidden');
+   }
    const cleared=await wait(s=>!s.active&&s.owned===0,gate==='source-loss'?16000:9000,'All theater and choreography cleared');
    if(gate==='intake'){assert.equal(cleared.received,1);assert.equal(cleared.source,'working');assert.equal(cleared.deck,on.deck);}
    if(gate==='mute')assert.equal(cleared.volume,0);
    if(gate==='room')await wait(s=>s.room==='study',5000,'New room committed');
    if(gate==='worker')await wait(s=>s.cast==='atlas',5000,'New Worker committed');
-   if(cover){await cover.close();await page.bringToFront();await wait(s=>!s.hidden,3500,'Native document restored');}
+   if(gate==='hidden'){
+    await cdp.send('Browser.setWindowBounds',{windowId:minimizedWindow,bounds:{windowState:'normal'}});
+    minimizedWindow=undefined;await page.bringToFront();await wait(s=>!s.hidden,6500,'Native document restored');
+    evidence.visibility=await page.evaluate(()=>window.__i2Visibility);
+    assert.deepEqual(evidence.visibility.map(row=>row.state),['hidden','visible']);
+    assert.ok(!evidence.visibility[0].active&&evidence.visibility[0].owned===0,'Native hide handler clears stage synchronously');
+   }
    if(gate==='reduced')await page.emulateMedia({reducedMotion:'no-preference'});
    if(gate==='suspend'){await page.evaluate(()=>window.__i2Audio.resume());await wait(s=>s.clock?.confidence>=.72,7000,'Measured clock recovered');}
    if(gate==='source-loss'){assert.match(cleared.sourceStatus,/last known|unavailable/i);cut='idle';await wait(s=>s.source==='idle'&&/current/i.test(s.sourceStatus),12000,'Fresh fixture recovered');}
@@ -135,7 +155,10 @@ async function one(gate){
   }
   assert.deepEqual(host.errors.slice(errorsAtStart),[]);evidence.passed=true;
  }catch(e){evidence.errors.push(e.stack);throw e;}
- finally{const video=page.video();await context.close();if(video)evidence.video=await video.path();await save(where,'receipt.json',evidence);}
+ finally{
+  if(minimizedWindow!==undefined)await cdp.send('Browser.setWindowBounds',{windowId:minimizedWindow,bounds:{windowState:'normal'}}).catch(()=>{});
+  const video=page.video();await context.close();if(video)evidence.video=await video.path();await save(where,'receipt.json',evidence);
+ }
  return {gate,passed:true,shows:evidence.shows.length,decks:evidence.decks.length,wallMs:evidence.wallMs,video:evidence.video};
 }
 try{

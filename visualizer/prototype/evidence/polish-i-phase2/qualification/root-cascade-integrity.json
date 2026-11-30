@@ -1,0 +1,35 @@
+{
+  "pin": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\travel-cascade-cascade-atlas\\motion\\atlas-dance.travel-cascade-cascade-observatory-take0\\page@cb4ed9defc0182c8b2bdf349f4e722c3.webm",
+  "rawSha256": "b9ae2e04af75acb1b03cf25ea0e16d3da85cca0258c4130d9ac380ac233ae9fd",
+  "viewingCopy": {
+    "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\travel-cascade-cascade-atlas.mp4",
+    "sha256": "5b1831655565aec813b339b48df6960a3548ae4764c7f398cdb3c2613a5d08eb",
+    "frames": 562,
+    "matchedPresentationTimes": true
+  },
+  "frames": 562,
+  "firstPTS": 0.0,
+  "lastPTS": 22.44,
+  "dimensions": {
+    "width": 1536,
+    "height": 1000
+  },
+  "orderedScenes": [
+    "all-frames/scene/001.jpg",
+    "all-frames/scene/002.jpg",
+    "all-frames/scene/003.jpg",
+    "all-frames/scene/004.jpg",
+    "all-frames/scene/005.jpg",
+    "all-frames/scene/006.jpg",
+    "all-frames/scene/007.jpg",
+    "all-frames/scene/008.jpg"
+  ],
+  "overviewFrames": [
+    55,
+    160,
+    400,
+    478
+  ],
+  "review": "Source verification complete; visual decision recorded separately."
+}

@@ -1,0 +1,16 @@
+{
+  "pin": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "started": "2026-11-30T04:17:01.706Z",
+  "finished": "2026-11-30T04:22:06.614Z",
+  "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\soak\\soak\\receipt.json",
+  "sha256": "c732f86ba32904cb55fbf587f57e8c22db20dfc68ee5108f2c083213f5b2060a",
+  "observedMs": 294327.59999996424,
+  "nativeSamples": 448,
+  "actualDecks": 6,
+  "naturalShows": 3,
+  "lastCompleteWindow": 272629,
+  "errors": [
+    "page.waitForTimeout: Target page, context or browser has been closed\n    at one (C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\qa\\polish-i2-session.mjs:99:16)\n    at async file:///C:/Users/splat/source/repos/autonomous-agent-hackathon-visualizer-polish-f-20261129/visualizer/prototype/qa/polish-i2-session.mjs:143:24"
+  ],
+  "passed": false
+}

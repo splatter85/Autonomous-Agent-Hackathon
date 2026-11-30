@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 import runpy
 import subprocess
+import re
+import psutil
 
 ROOT = Path(__file__).resolve().parents[3]
 BASELINE = "7d5aaab12370c33d924ea540d64629e29dbf3e74"
@@ -19,6 +21,45 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 def text(data):
     return data.decode("utf-8-sig").replace("\r\n", "\n")
+def listener_roots(expected, *, allow_duplicate_roots=False):
+    """Verify every native listener identity, including same-root Windows binds."""
+    stats=subprocess.check_output(["netstat","-ano","-p","tcp"],text=True)
+    ports="|".join(str(p) for p in expected)
+    rows=re.findall(r"TCP\s+(\S+):("+ports+r")\s+\S+\s+LISTENING\s+(\d+)",stats)
+    assert {int(port) for _,port,_ in rows}==set(expected),rows
+    if not allow_duplicate_roots: assert len(rows)==len(expected),rows
+    result=[]
+    for address,port,pid in rows:
+        port,pid=int(port),int(pid)
+        assert address=="127.0.0.1",(address,port,pid)
+        process=psutil.Process(pid)
+        argv=process.cmdline()
+        assert Path(argv[0]).name.lower() in {"python.exe","pythonw.exe"},argv
+        module=argv.index("-m")
+        assert argv[module+1]=="http.server",argv
+        assert str(port) in argv[module+2:],argv
+        bind=argv.index("--bind")
+        assert argv[bind+1]=="127.0.0.1",argv
+        cwd=process.cwd()
+        explicit="--directory" in argv
+        serving=argv[argv.index("--directory")+1] if explicit else cwd
+        assert Path(serving).resolve()==expected[port].resolve(),(pid,serving,expected[port])
+        manifest=(expected[port]/"viewer-release.json").read_bytes()
+        http=HTTPConnection(address,port,timeout=5)
+        try:
+            http.request("GET","/viewer-release.json")
+            response=http.getresponse()
+            served=response.read(len(manifest)+1)
+            assert response.status==200 and served==manifest,(port,pid,response.status)
+        finally: http.close()
+        result.append({"port":port,"pid":pid,"parentPid":process.ppid(),"address":address,
+            "createdUtc":datetime.fromtimestamp(process.create_time(),UTC).isoformat(),
+            "arguments":argv,"cwd":cwd,"directory":str(expected[port]),
+            "directoryMode":"explicit" if explicit else "process-cwd",
+            "httpStatus":200,"manifestSha256":sha(served),
+            "sourceCommit":json.loads(served)["sourceCommit"]})
+    return sorted(result,key=lambda row:(row["port"],row["pid"]))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--runtime",required=True)
@@ -39,7 +80,8 @@ def main():
         report["priorReleases"].append(old["verify_release"](ROOT,Path(row["path"]),row["pin"],row["manifestSha256"]))
     report["priorPayloads"]=sum(row["payloads"] for row in report["priorReleases"])
     roots={row["port"]:Path(row["directory"]) for row in prior["isolatedNumericLoopbackListeners"]}
-    report["priorListeners"]=old["listener_roots"](roots)
+    report["priorListeners"]=listener_roots(roots,allow_duplicate_roots=True)
+    report["priorListenerPolicy"]="Every observed PID checked; same-root duplicate binds allowed, no listener mutated"
     baseline_rows=old["block"](text(git("show",BASELINE+":docs/WORK_ITEMS.md")),"tokenslang-board")["items"]
     current_rows=old["block"]((ROOT/"docs/WORK_ITEMS.md").read_text(encoding="utf-8-sig"),"tokenslang-board")["items"]
     assert [row["id"] for row in current_rows]==[row["id"] for row in baseline_rows], "Existing native record order changed"
@@ -82,7 +124,7 @@ def main():
         payload=response.read()
         assert response.status==200 and sha(payload)==item["sha256"] and len(payload)==item["bytes"],name
     http.close()
-    report["newListener"]=old["listener_roots"]({args.port:args.release})
+    report["newListener"]=listener_roots({args.port:args.release})
     report["httpPayloadsVerified"]=len(manifest_data["files"])
     report["sourceDisabledByDefault"]=json.loads((args.release/"prototype/observation-source.json").read_text())["enabled"] is False
     assert report["sourceDisabledByDefault"]

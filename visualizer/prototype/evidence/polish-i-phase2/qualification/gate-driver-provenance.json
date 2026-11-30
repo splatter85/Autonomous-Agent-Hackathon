@@ -1,0 +1,62 @@
+{
+  "runtimeCommit": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "pinnedDriver": {
+    "file": "visualizer/prototype/qa/polish-i2-session.mjs",
+    "sha256": "1bca357774dcc7819249694743fc142264804f82ce2bf258e0322ddf6009c8f7",
+    "originalGatesStarted": "2026-11-30T04:13:03.436Z",
+    "originalGatesFinished": "2026-11-30T04:17:00.816Z",
+    "completeGateNames": [
+      "stop",
+      "reset",
+      "mute",
+      "reduced",
+      "room",
+      "intake",
+      "source-loss",
+      "dispose",
+      "suspend"
+    ],
+    "diagnosticGateNames": [
+      "hidden",
+      "worker"
+    ],
+    "sessionStartLog": "START soak 2026-11-29T22:17:01.1184140-06:00",
+    "note": "Original bundle and first, interrupted soak loaded the pinned driver. Its partial time span is recorded separately."
+  },
+  "updatedGateDriver": {
+    "file": "visualizer/prototype/qa/polish-i2-session.mjs",
+    "sha256": "5625804c99bdc6a3d7688a275faafd823a5634f19166a6720cbaef058aede7a2",
+    "scope": [
+      "hidden",
+      "worker"
+    ],
+    "changes": [
+      "Minimize and restore the browser window belonging to the current CDP target, observe document.hidden and the native visibilitychange events.",
+      "Open the public character picker before selecting the visibly available Atlas option.",
+      "Require the illuminated active stage immediately before the native minimize and picker selection, and observe zero stage nodes in the hidden-event listener itself."
+    ],
+    "receipt": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\gates-native-window-and-picker\\session.json",
+    "gateResults": {
+      "hidden": false,
+      "worker": true
+    },
+    "soakRetry": {
+      "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\soak-retry\\session.json",
+      "wallMs": 360192,
+      "unchangedSoakLogic": true
+    }
+  },
+  "finalNativeVisibility": {
+    "file": "visualizer/prototype/qa/polish-i2-native-visibility.py",
+    "sha256": "effde945260269399c2a77d893f084d604be3533cd2673b2b017fdca44eb71fe",
+    "legacyRawCDPHelperSha256": "5078b3588bf9c5857c9d92dbd03a43b367373c1d5cf643331c57407657a80c61",
+    "actualBrowser": "Chrome/158.0.8127.37",
+    "privateOriginal": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\native-chrome-visibility\\receipt.json",
+    "receipt": "native-chrome-visibility.json",
+    "events": [
+      "hidden",
+      "visible"
+    ],
+    "passed": true
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "runtimeCommit": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "host": "SPLATTER",
+  "privateArchive": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4",
+  "qualificationDoc": "../../../../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-QUALIFICATION.md",
+  "recordings": {
+    "headedStudioFilms": 14,
+    "rawFrames": 7577,
+    "firstToLastSeconds": 302.52,
+    "rawWebMBytes": 173919379,
+    "frameMatchedMP4Bytes": 18788340,
+    "ordinaryWritingReview": "../worker-review/FINAL-MOTION-REVIEW.md"
+  },
+  "ordinaryControls": {
+    "effectivePassed": 11,
+    "cases": 11,
+    "firstBundle": 9,
+    "completedByTargetedRechecks": [
+      "worker",
+      "hidden"
+    ],
+    "hiddenBrowser": "Chrome/158.0.8127.37",
+    "soakWallMs": 360192,
+    "nativeObservations": 547,
+    "resourceWindows": 11,
+    "distinctRealDecks": 8,
+    "naturalShows": 3,
+    "warm": {
+      "at": "2026-11-30T04:26:16.417Z",
+      "documents": 2,
+      "nodes": 3072,
+      "jsEventListeners": 171,
+      "elements": 1805,
+      "owned": 0,
+      "heap": 4489704,
+      "task": 0.394623,
+      "script": 0.205004,
+      "style": 0.016141,
+      "layout": 0.01479,
+      "postGC": true,
+      "detached": {
+        "roots": 0,
+        "owned": 0
+      }
+    },
+    "settled": {
+      "at": "2026-11-30T04:32:16.622Z",
+      "documents": 2,
+      "nodes": 3338,
+      "jsEventListeners": 171,
+      "elements": 2072,
+      "owned": 0,
+      "heap": 5548344,
+      "task": 23.031702,
+      "script": 8.107264,
+      "style": 1.09337,
+      "layout": 0.627589,
+      "postGC": true,
+      "detached": {
+        "roots": 0,
+        "owned": 0
+      }
+    },
+    "interruptedAttempt": "ordinary-soak-interrupted.json"
+  },
+  "matchedMeasurements": {
+    "headed": true,
+    "rows": 12,
+    "baseline": "948195764233bf4d30d7c94d2b80d145c1bb07e8",
+    "candidate": "b021dd4961e4768822f4d1619549cc0f617c0629"
+  },
+  "studioRegression": {
+    "headless": true,
+    "actions": 240,
+    "verifiedServedFiles": 97
+  },
+  "immutablePreview": {
+    "origin": "http://127.0.0.1:58026",
+    "manifestSha256": "7054aab2c576890b1e229e52ef87fd12c45635cb087f24910569ddedf987cfc3",
+    "headlessInheritedResources": 89,
+    "headedUniqueResources": 89
+  },
+  "driverProvenance": {
+    "qa/polish-a-review-browser.mjs": {
+      "sha256": "a8547f3b273183886ea3e26f80d603c6c9b9ae33441392a4e1986d9a9a527756",
+      "frozenSha256": "a8547f3b273183886ea3e26f80d603c6c9b9ae33441392a4e1986d9a9a527756",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/visual-audit.mjs": {
+      "sha256": "401ed854e09199e7dbe217e5ebaecf85d0b92eafa87f14187ccb700727424e19",
+      "frozenSha256": "401ed854e09199e7dbe217e5ebaecf85d0b92eafa87f14187ccb700727424e19",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/animation-audit/full-motion.py": {
+      "sha256": "3a1b69c75248a5116e4e26f98e91b3f8e7b1cf89fc0af14f6161546fbc653d37",
+      "frozenSha256": "3a1b69c75248a5116e4e26f98e91b3f8e7b1cf89fc0af14f6161546fbc653d37",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/polish-i2-checks.mjs": {
+      "sha256": "b544e1d2a4958f4ba9ac4cb271f5e3bfc3eb134ce694118a2689a18ac6a56061",
+      "frozenSha256": "b544e1d2a4958f4ba9ac4cb271f5e3bfc3eb134ce694118a2689a18ac6a56061",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/polish-i2-films.mjs": {
+      "sha256": "60ed602376c9224a4495a41a2bc031aa574c7659961b7ffb64418dbe015b9aa2",
+      "frozenSha256": "60ed602376c9224a4495a41a2bc031aa574c7659961b7ffb64418dbe015b9aa2",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/polish-i2-contexts.mjs": {
+      "sha256": "379aa2f8417a33c90503518adc0180042d4d6fc060cfdd41bf9c51b38c36f50c",
+      "frozenSha256": "379aa2f8417a33c90503518adc0180042d4d6fc060cfdd41bf9c51b38c36f50c",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/polish-i2-session.mjs": {
+      "sha256": "5625804c99bdc6a3d7688a275faafd823a5634f19166a6720cbaef058aede7a2",
+      "frozenSha256": "1bca357774dcc7819249694743fc142264804f82ce2bf258e0322ddf6009c8f7",
+      "currentBytesInFrozenSource": false
+    },
+    "qa/polish-i2-performance.mjs": {
+      "sha256": "a0699d6d9a7034db3ae0906547c1abb552ffa549ad1e32487d5cbc643c528d6d",
+      "frozenSha256": "a0699d6d9a7034db3ae0906547c1abb552ffa549ad1e32487d5cbc643c528d6d",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/polish-i2-writing-review.mjs": {
+      "sha256": "c343462ec62fbebac1bbd36a0eb1e6d710c4dd1840f3f33b732ab17d70f5bd92",
+      "frozenSha256": "c343462ec62fbebac1bbd36a0eb1e6d710c4dd1840f3f33b732ab17d70f5bd92",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/polish-g-studio-full-check.mjs": {
+      "sha256": "795414373ae94d8d02ae1178484c127d39cea5e66f42efd501f161641dacbbae",
+      "frozenSha256": "795414373ae94d8d02ae1178484c127d39cea5e66f42efd501f161641dacbbae",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/polish-i-cold-export.mjs": {
+      "sha256": "785b0e1d2582f4830b499aa95abea078ac0368dee13fbb2bed3348d4607577e9",
+      "frozenSha256": "785b0e1d2582f4830b499aa95abea078ac0368dee13fbb2bed3348d4607577e9",
+      "currentBytesInFrozenSource": true
+    },
+    "qa/polish-i2-native-visibility.py": {
+      "sha256": "effde945260269399c2a77d893f084d604be3533cd2673b2b017fdca44eb71fe",
+      "frozenSha256": null,
+      "currentBytesInFrozenSource": false
+    },
+    "qa/polish-i2-cold-export.mjs": {
+      "sha256": "6ca4cbba93aac9366ba272d5d44119d9217ea69d7b7ae26010fecb01df5c565c",
+      "frozenSha256": null,
+      "currentBytesInFrozenSource": false
+    }
+  },
+  "evidence": {
+    "film-index.json": {
+      "sha256": "bdea56305ec7dce57f26909797bd6a8f5303a19305d33ec89abe462715a96710",
+      "bytes": 25113
+    },
+    "story-motion-review.json": {
+      "sha256": "947e5f1e57d100352990daebec4534bf36190359fb9e567426230482cfbfd1c5",
+      "bytes": 7348
+    },
+    "root-cascade-review.md": {
+      "sha256": "66440d783b5926fcdd514a59fd5634a59c3c1ee92e139f174e2510d01e908b66",
+      "bytes": 4349
+    },
+    "painted-support.json": {
+      "sha256": "d2dcd09096b685bd0ec6ba9eed60ca9e53f4540b5b486af55492a6b9a840715f",
+      "bytes": 11933
+    },
+    "writing-summary.json": {
+      "sha256": "790c5b1929cc456a10104cd85d841c9cf47f1060844046b0745c16791018a1b6",
+      "bytes": 28462
+    },
+    "contexts-summary.json": {
+      "sha256": "f43bb65acafbe6c52ff7737533d0b7aa20d7f9c1796d1b8b447dae0eb93911e3",
+      "bytes": 21031
+    },
+    "ordinary-gates.json": {
+      "sha256": "db31de9df1aa8780acc1be34e2c2b693a46f292786709e5216bffbcc76588e3b",
+      "bytes": 66030
+    },
+    "native-chrome-visibility.json": {
+      "sha256": "96bb877a0652a34310e8ea94264bd67d740a3fcfc3a5c48b30971c06d8621091",
+      "bytes": 12175
+    },
+    "gate-driver-provenance.json": {
+      "sha256": "dadc0a383ad8a43f89ac4001a9f952a7470748b9906bbaf52ebf057e4cabdb74",
+      "bytes": 2472
+    },
+    "ordinary-soak-interrupted.json": {
+      "sha256": "c7d7ecc04cbdcee3ef8d7bce8c6cdcd17840abf95da49f5eea183586cd4f86bb",
+      "bytes": 902
+    },
+    "ordinary-soak.json": {
+      "sha256": "3c40bdf93e2b302d771c682b4cd00f5bc4eb2613015020256d905547f9b46e55",
+      "bytes": 19408
+    },
+    "matched-performance.json": {
+      "sha256": "2b24f8f25b55d0a6d26fdc301e19b2f9d89e522cf07e34fd690f4bd24b555d42",
+      "bytes": 19138
+    },
+    "full-studio-summary.json": {
+      "sha256": "e8101502ef2459961abf0c5a7c4e2276e914c88708b61474706e8928c044b9fc",
+      "bytes": 18135
+    },
+    "cold-inherited.json": {
+      "sha256": "3c14d244ef7289bfe59cc4b6d08ae60e085b15eff3f2a24f05887ab55567bc2c",
+      "bytes": 21392
+    },
+    "cold-deployed.json": {
+      "sha256": "8e9cd031956cbe598d2fd92b947a0fdc8308fbf19400e3f0f5000032e683662c",
+      "bytes": 21396
+    },
+    "archive-inventory.json": {
+      "sha256": "d9b4c67f13f9d4c2f787fa20a9ac77eb938e3eeb74b7f06f969050ccd2d26d6c",
+      "bytes": 11934
+    },
+    "../worker-review/FINAL-MOTION-REVIEW.md": {
+      "sha256": "3d914f702ba6e375bdff9e0bf45ff5c96deeecb5ebf354ba21f95af57b81fe2e",
+      "bytes": 7758
+    },
+    "../comedy-author/independent-effects-review.md": {
+      "sha256": "2586d5519b8414e4a264c34540dcfbeb44ba0639e4af732618a33274e94d5052",
+      "bytes": 9923
+    },
+    "../worker-review/b021dd4-ordinary-source-interruption.md": {
+      "sha256": "c193c9b7baf69db4342040002e27044b908b1666cd8f1bbca817e7381d393ef6",
+      "bytes": 2383
+    }
+  }
+}

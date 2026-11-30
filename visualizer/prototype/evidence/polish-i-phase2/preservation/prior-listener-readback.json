@@ -1,0 +1,84 @@
+{
+  "profile": "agent-visualizer.prior-preview-listener-readback.v1",
+  "observedUtc": "2026-11-30T04:39:21.312934+00:00",
+  "historical": {
+    "source": "visualizer/prototype/evidence/polish-i/preservation/integrated-readback.json",
+    "fileSha256": "c4099bcde8f17f8239addb819f4865ad086979b2edab5a44415911001df639f6",
+    "observedUtc": "2026-11-30T02:34:49.793205+00:00",
+    "rows": [
+      {
+        "address": "127.0.0.1",
+        "directory": "C:\\Users\\splat\\agent-visualizer-releases\\package-i-9481957",
+        "httpStatus": 200,
+        "manifestSha256": "a1288f317112ace4a573731ad294443512d19ed0aea478ae98fa9035b44d0c33",
+        "pid": 64580,
+        "port": 58025,
+        "sourceCommit": "948195764233bf4d30d7c94d2b80d145c1bb07e8"
+      }
+    ]
+  },
+  "netstatCommand": [
+    "netstat",
+    "-ano",
+    "-p",
+    "tcp"
+  ],
+  "rawListeningRows": [
+    "  TCP    127.0.0.1:58025        0.0.0.0:0              LISTENING       64580",
+    "  TCP    127.0.0.1:58025        0.0.0.0:0              LISTENING       91248"
+  ],
+  "owners": [
+    {
+      "pid": 64580,
+      "parentPid": 60012,
+      "parentPresentAtRead": true,
+      "startUtc": "2026-11-30T02:02:04.423942+00:00",
+      "argv": [
+        "C:\\Users\\splat\\.eutonos\\runtime\\Scripts\\python.exe",
+        "-m",
+        "http.server",
+        "58025",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:\\Users\\splat\\agent-visualizer-releases\\package-i-9481957"
+      ],
+      "processExecutable": "C:\\Program Files\\Python314\\python.exe",
+      "cwd": "C:\\Users\\splat\\AppData\\Local\\npm-cache\\_npx\\e81ce25c759b3516\\node_modules\\@wonderwhy-er\\desktop-commander\\dist",
+      "effectiveRoot": "C:\\Users\\splat\\agent-visualizer-releases\\package-i-9481957",
+      "rootSource": "--directory",
+      "confirmedOwnListeningSocket": true
+    },
+    {
+      "pid": 91248,
+      "parentPid": 73480,
+      "parentPresentAtRead": false,
+      "startUtc": "2026-11-30T03:10:41.016981+00:00",
+      "argv": [
+        "C:\\Program Files\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "http.server",
+        "58025",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "processExecutable": "C:\\Program Files\\Python314\\python.exe",
+      "cwd": "C:\\Users\\splat\\agent-visualizer-releases\\package-i-9481957",
+      "effectiveRoot": "C:\\Users\\splat\\agent-visualizer-releases\\package-i-9481957",
+      "rootSource": "OS process current working directory",
+      "confirmedOwnListeningSocket": true
+    }
+  ],
+  "http": {
+    "url": "http://127.0.0.1:58025/viewer-release.json",
+    "status": 200,
+    "bytes": 22500,
+    "sha256": "a1288f317112ace4a573731ad294443512d19ed0aea478ae98fa9035b44d0c33",
+    "diskManifest": "C:\\Users\\splat\\agent-visualizer-releases\\package-i-9481957\\viewer-release.json",
+    "diskByteIdentical": true,
+    "sourceCommit": "948195764233bf4d30d7c94d2b80d145c1bb07e8",
+    "listedPayloads": 101
+  },
+  "scope": "Netstat and the OS process table identify each listener and its resolved serving directory. One HTTP request verifies the shared endpoint. A TCP response does not identify which listener handled that request."
+}

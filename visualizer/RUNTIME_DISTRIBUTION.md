@@ -67,3 +67,12 @@ Package H uses the same explicit runtime export allowlist and immutable standalo
 Runtime `948195764233bf4d30d7c94d2b80d145c1bb07e8` adds exactly three allowlisted modules: `worker-groove.mjs`, `music-performance.mjs` and `performance-beat-grid.mjs`. The export has 101 files / 13,640,772 bytes, 133 closed static dependency edges and unchanged disabled-source defaults. Its standalone root is `C:\Users\splat\agent-visualizer-releases\package-i-9481957`, served on numeric loopback 58025. Earlier candidate, H and other immutable release roots remain unchanged.
 
 [Phase 1 delivery](../docs/campaigns/AGENT-VISUALIZER-POLISH-I/DELIVERY.md) links exact Git/manifest/HTTP byte verification, cold starts, quartet and real nib-contact captures, native records and publication. Studio uses a labelled synthetic clock. Actual playback uses user-selected browser-local Boy Band or K-Pop music with measured rhythmic support; no commercial tracks are bundled. This separate release does not refresh a live contest entry.
+
+
+## Package I Phase 2 isolated distribution
+
+Qualified runtime `b021dd4961e4768822f4d1619549cc0f617c0629` adds `performance-variations.mjs` and `performance-effects.mjs` to the explicit allowlist. The fresh canonical export contains **103 files / 13,676,259 bytes**, with **137 closed static dependency edges**. Its manifest SHA-256 is `7054aab2c576890b1e229e52ef87fd12c45635cb087f24910569ddedf987cfc3`.
+
+The separate immutable root is `C:\Users\splat\agent-visualizer-releases\package-i-phase2-b021dd4`, served on [numeric loopback 58026](http://127.0.0.1:58026/prototype/); [Studio](http://127.0.0.1:58026/prototype/test-studio.html) uses the same export. All 103 payloads match raw Git blobs, manifest lengths/digests, disk and actual HTTP responses. Independent cold probes check 89 distinct fetched resources and public Bell/solo/Stop behavior. The ordinary default is Demonstration with source disabled and no owner music bundled.
+
+[Phase 2 delivery](../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-DELIVERY.md) links exact preservation, cold readbacks and source pins. Twelve prior immutable copies / 1,117 payloads and previous numeric-loopback preview roots are unchanged, including the separate Phase 1 port 58025. Native records and later evidence/NAV/RAM commits retain the qualified runtime pin. Neither live contest desk is refreshed.

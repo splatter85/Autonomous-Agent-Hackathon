@@ -1,0 +1,15 @@
+{
+  "operation": "integrate",
+  "item_id": "agent-visualizer-polish-i",
+  "integration": {
+    "source_commit": "b021dd4961e4768822f4d1619549cc0f617c0629",
+    "target_commit": "b021dd4961e4768822f4d1619549cc0f617c0629",
+    "target_ref": "refs/heads/work/agent-visualizer-polish-f-20261129"
+  },
+  "evidence": [
+    "Phase 1 recovered at 7d5aaab12370c33d924ea540d64629e29dbf3e74; final Phase 2 runtime b021dd4961e4768822f4d1619549cc0f617c0629 is directly integrated on the authorized F target. Root is sole Git integration owner.",
+    "Canonical immutable export package-i-phase2-b021dd4 on Windows Splatter: 103 files, 13,676,259 bytes, 137 closed static edges, manifest SHA256 7054aab2c576890b1e229e52ef87fd12c45635cb087f24910569ddedf987cfc3. Actual preview 127.0.0.1:58026 cold-tested; prior 58025 and older copies preserved.",
+    "Qualified A-H / I Phase1 functionality retained under final regression and preservation checks; main and live desks unchanged. Final records-only NAV/RAM/publication commits retain this runtime pin."
+  ],
+  "expected_revision": "6b7985eb9a0a5541e9a82648face73f691bb3211edf6346a952e93ceafd0b36e"
+}

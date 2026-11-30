@@ -1,0 +1,480 @@
+{
+  "pin": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "method": "Native draw callbacks accompanying each native recorded film, separate from encoded video frame rate. Compare positions only when the same fully opaque onscreen walking performer has consecutive callbacks no more than 45ms apart and body registration moves by over 0.7 px. The smaller of the two corresponding painted shoe-tip displacements measures near-stationary support. Samples can cross an exchange of the support foot. Report all tails and maximum consecutive excursions. Rolling hub and depth counts use the full-motion decoder.",
+  "rows": [
+    {
+      "key": "bell-interrupt-nexus",
+      "nativeDrawingSamples": 2287,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "pip",
+          "worst": {
+            "pixels": 0.711,
+            "scoreBeat": 34.735,
+            "dtMs": 9.9,
+            "bodyTravel": 3.01,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 568,
+          "median": 0.01,
+          "p95": 0.022,
+          "p99": 0.266,
+          "over3": 0
+        },
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 0.022,
+            "scoreBeat": 35.602,
+            "dtMs": 8.8,
+            "bodyTravel": 1.03,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 245,
+          "median": 0.01,
+          "p95": 0.014,
+          "p99": 0.02,
+          "over3": 0
+        }
+      ],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 637,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "bell-investigate-aureus",
+      "nativeDrawingSamples": 2319,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 1.01,
+            "scoreBeat": 37.585,
+            "dtMs": 11.5,
+            "bodyTravel": 3.802,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 608,
+          "median": 0.01,
+          "p95": 0.022,
+          "p99": 0.324,
+          "over3": 0
+        }
+      ],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 165,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "bell-join-atlas",
+      "nativeDrawingSamples": 2399,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 0.356,
+            "scoreBeat": 38.152,
+            "dtMs": 8.5,
+            "bodyTravel": 1.965,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 615,
+          "median": 0.01,
+          "p95": 0.022,
+          "p99": 0.275,
+          "over3": 0
+        }
+      ],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 142,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "late-arrival-pixel",
+      "nativeDrawingSamples": 2169,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 1.767,
+            "scoreBeat": 37.685,
+            "dtMs": 12.4,
+            "bodyTravel": 4.95,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 577,
+          "median": 0.01,
+          "p95": 0.106,
+          "p99": 1.198,
+          "over3": 0
+        },
+        {
+          "design": "pip",
+          "worst": {
+            "pixels": 1.224,
+            "scoreBeat": 37.019,
+            "dtMs": 10.0,
+            "bodyTravel": 4.11,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 501,
+          "median": 0.01,
+          "p95": 0.149,
+          "p99": 0.46,
+          "over3": 0
+        }
+      ],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 627,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "solo-atlas",
+      "nativeDrawingSamples": 2402,
+      "depthOrderViolations": 0,
+      "walking": [],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 759,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "solo-aureus",
+      "nativeDrawingSamples": 2411,
+      "depthOrderViolations": 0,
+      "walking": [],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 764,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "solo-lark-nexus",
+      "nativeDrawingSamples": 2321,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 2.96,
+            "scoreBeat": 37.356,
+            "dtMs": 17.1,
+            "bodyTravel": 8.97,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 700,
+          "median": 0.01,
+          "p95": 0.947,
+          "p99": 1.153,
+          "over3": 0
+        }
+      ],
+      "rolling": []
+    },
+    {
+      "key": "solo-nexus",
+      "nativeDrawingSamples": 2402,
+      "depthOrderViolations": 0,
+      "walking": [],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 759,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "solo-pip-aureus",
+      "nativeDrawingSamples": 2409,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "pip",
+          "worst": {
+            "pixels": 0.906,
+            "scoreBeat": 2.736,
+            "dtMs": 8.3,
+            "bodyTravel": 3.74,
+            "phase": "entrance"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 761,
+          "median": 0.01,
+          "p95": 0.22,
+          "p99": 0.671,
+          "over3": 0
+        }
+      ],
+      "rolling": []
+    },
+    {
+      "key": "solo-pixel",
+      "nativeDrawingSamples": 2355,
+      "depthOrderViolations": 0,
+      "walking": [],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 733,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "travel-cascade-cascade-atlas",
+      "nativeDrawingSamples": 2379,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "pip",
+          "worst": {
+            "pixels": 0.125,
+            "scoreBeat": 5.95,
+            "dtMs": 8.1,
+            "bodyTravel": 0.868,
+            "phase": "entrance"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 208,
+          "median": 0.01,
+          "p95": 0.014,
+          "p99": 0.051,
+          "over3": 0
+        },
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 0.078,
+            "scoreBeat": 5.95,
+            "dtMs": 8.1,
+            "bodyTravel": 0.805,
+            "phase": "entrance"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 148,
+          "median": 0.01,
+          "p95": 0.014,
+          "p99": 0.028,
+          "over3": 0
+        }
+      ],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 583,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        },
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 560,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "work-interruption-aureus",
+      "nativeDrawingSamples": 1420,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 0.032,
+            "scoreBeat": 6.003,
+            "dtMs": 8.3,
+            "bodyTravel": 0.7,
+            "phase": "entrance"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 123,
+          "median": 0.01,
+          "p95": 0.014,
+          "p99": 0.022,
+          "over3": 0
+        }
+      ],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 344,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "worker-answer-pixel",
+      "nativeDrawingSamples": 2419,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 0.386,
+            "scoreBeat": 36.866,
+            "dtMs": 8.2,
+            "bodyTravel": 1.82,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 624,
+          "median": 0.01,
+          "p95": 0.014,
+          "p99": 0.214,
+          "over3": 0
+        }
+      ],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 663,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    },
+    {
+      "key": "wrong-count-nexus",
+      "nativeDrawingSamples": 2085,
+      "depthOrderViolations": 0,
+      "walking": [
+        {
+          "design": "pip",
+          "worst": {
+            "pixels": 1.436,
+            "scoreBeat": 36.302,
+            "dtMs": 9.6,
+            "bodyTravel": 3.87,
+            "phase": "exit"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 526,
+          "median": 0.01,
+          "p95": 0.041,
+          "p99": 0.366,
+          "over3": 0
+        },
+        {
+          "design": "lark",
+          "worst": {
+            "pixels": 0.156,
+            "scoreBeat": 6.353,
+            "dtMs": 11.3,
+            "bodyTravel": 0.929,
+            "phase": "entrance"
+          },
+          "longestConsecutiveOver3": 0,
+          "samples": 87,
+          "median": 0.01,
+          "p95": 0.014,
+          "p99": 0.156,
+          "over3": 0
+        }
+      ],
+      "rolling": [
+        {
+          "kind": "rolling",
+          "design": "spool",
+          "moving": 653,
+          "unchangedHubs": 0,
+          "maxTireFloorPx": 0,
+          "measuredSupportFrames": 0,
+          "supportMedianPx": null,
+          "supportMaxPx": null
+        }
+      ]
+    }
+  ]
+}

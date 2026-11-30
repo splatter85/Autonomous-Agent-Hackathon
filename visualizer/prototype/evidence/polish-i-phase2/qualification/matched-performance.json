@@ -1,0 +1,751 @@
+{
+  "baseline": "948195764233bf4d30d7c94d2b80d145c1bb07e8",
+  "candidate": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "browser": "156.0.8078.4",
+  "headed": true,
+  "host": "SPLATTER",
+  "order": [
+    "base",
+    "current",
+    "current",
+    "base"
+  ],
+  "method": "Same device, visible Chromium, 1536x1000 viewport, native requestAnimationFrame, private source-disabled Studio. Fresh context every window. No recording, screenshot, geometry reading, forced GC or film decoding during timings. Synthetic Studio clock: 120 BPM. Writing window starts at real nib landing. Matched full-paint comparison includes the new effects; browser counters do not measure physical GPU utilization or speaker output.",
+  "passed": true,
+  "rows": [
+    {
+      "version": "base",
+      "scenario": "idle",
+      "mode": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 601,
+        "median": 8.300000000001091,
+        "p95": 8.400000000001455,
+        "p99": 8.5,
+        "max": 8.600000000000364,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:22:17.675Z",
+        "documents": 4,
+        "nodes": 3215,
+        "jsEventListeners": 153,
+        "elements": 1807,
+        "owned": 0,
+        "heap": 5421120,
+        "task": 0.048048,
+        "script": 0.027036,
+        "style": 0,
+        "layout": 0,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:22:22.694Z",
+        "documents": 4,
+        "nodes": 3215,
+        "jsEventListeners": 153,
+        "elements": 1807,
+        "owned": 0,
+        "heap": 4644924,
+        "task": 0.172572,
+        "script": 0.101416,
+        "style": 0,
+        "layout": 0,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 0.2071946755407654,
+      "scriptMsPerFrame": 0.12376039933444259,
+      "layoutMsPerFrame": 0,
+      "styleMsPerFrame": 0
+    },
+    {
+      "version": "current",
+      "scenario": "idle",
+      "mode": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 601,
+        "median": 8.300000000000182,
+        "p95": 8.400000000000546,
+        "p99": 8.5,
+        "max": 8.5,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:22:25.134Z",
+        "documents": 4,
+        "nodes": 3206,
+        "jsEventListeners": 153,
+        "elements": 1807,
+        "owned": 0,
+        "heap": 5304488,
+        "task": 0.057293,
+        "script": 0.028328,
+        "style": 0,
+        "layout": 0,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:22:30.152Z",
+        "documents": 4,
+        "nodes": 3206,
+        "jsEventListeners": 153,
+        "elements": 1807,
+        "owned": 0,
+        "heap": 4634020,
+        "task": 0.228315,
+        "script": 0.114476,
+        "style": 0,
+        "layout": 0,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 0.2845623960066556,
+      "scriptMsPerFrame": 0.14334109816971713,
+      "layoutMsPerFrame": 0,
+      "styleMsPerFrame": 0
+    },
+    {
+      "version": "current",
+      "scenario": "idle",
+      "mode": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 601,
+        "median": 8.300000000000182,
+        "p95": 8.400000000000546,
+        "p99": 8.5,
+        "max": 10.600000000000364,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:22:32.527Z",
+        "documents": 4,
+        "nodes": 3206,
+        "jsEventListeners": 153,
+        "elements": 1807,
+        "owned": 0,
+        "heap": 5334684,
+        "task": 0.064219,
+        "script": 0.030203,
+        "style": 0,
+        "layout": 0,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:22:37.544Z",
+        "documents": 4,
+        "nodes": 3206,
+        "jsEventListeners": 153,
+        "elements": 1807,
+        "owned": 0,
+        "heap": 4615824,
+        "task": 0.229356,
+        "script": 0.127476,
+        "style": 0,
+        "layout": 0,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 0.27477038269550746,
+      "scriptMsPerFrame": 0.16185191347753744,
+      "layoutMsPerFrame": 0,
+      "styleMsPerFrame": 0
+    },
+    {
+      "version": "base",
+      "scenario": "idle",
+      "mode": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 601,
+        "median": 8.300000000000182,
+        "p95": 8.400000000000546,
+        "p99": 8.5,
+        "max": 10.600000000000364,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:22:39.953Z",
+        "documents": 4,
+        "nodes": 3206,
+        "jsEventListeners": 153,
+        "elements": 1807,
+        "owned": 0,
+        "heap": 5130692,
+        "task": 0.055961,
+        "script": 0.033729,
+        "style": 0,
+        "layout": 0,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:22:44.969Z",
+        "documents": 4,
+        "nodes": 3206,
+        "jsEventListeners": 153,
+        "elements": 1807,
+        "owned": 0,
+        "heap": 4417392,
+        "task": 0.251033,
+        "script": 0.150259,
+        "style": 0,
+        "layout": 0,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 0.32457903494176377,
+      "scriptMsPerFrame": 0.1938935108153078,
+      "layoutMsPerFrame": 0,
+      "styleMsPerFrame": 0
+    },
+    {
+      "version": "base",
+      "scenario": "quartet",
+      "mode": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 4,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 4,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 601,
+        "median": 8.300000000000182,
+        "p95": 8.400000000001455,
+        "p99": 8.5,
+        "max": 8.5,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:22:50.394Z",
+        "documents": 1,
+        "nodes": 3595,
+        "jsEventListeners": 153,
+        "elements": 2347,
+        "owned": 5,
+        "heap": 4406968,
+        "task": 0.981159,
+        "script": 0.255156,
+        "style": 0.132214,
+        "layout": 0.057581,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:22:55.410Z",
+        "documents": 1,
+        "nodes": 3595,
+        "jsEventListeners": 153,
+        "elements": 2347,
+        "owned": 5,
+        "heap": 4988360,
+        "task": 2.147141,
+        "script": 0.535739,
+        "style": 0.285571,
+        "layout": 0.125924,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 1.9400698835274541,
+      "scriptMsPerFrame": 0.4668602329450915,
+      "layoutMsPerFrame": 0.11371547420965061,
+      "styleMsPerFrame": 0.2551697171381032
+    },
+    {
+      "version": "current",
+      "scenario": "quartet",
+      "mode": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 4,
+        "fixtures": 4,
+        "recipe": "neon-tide"
+      },
+      "end": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 4,
+        "fixtures": 4,
+        "recipe": "neon-tide"
+      },
+      "intervals": {
+        "intervals": 429,
+        "median": 8.399999999999636,
+        "p95": 16.799999999999272,
+        "p99": 18.399999999999636,
+        "max": 33.30000000000018,
+        "over25": 1,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:23:00.936Z",
+        "documents": 1,
+        "nodes": 3720,
+        "jsEventListeners": 153,
+        "elements": 2472,
+        "owned": 23,
+        "heap": 4798480,
+        "task": 0.927273,
+        "script": 0.253353,
+        "style": 0.129831,
+        "layout": 0.054086,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:23:05.953Z",
+        "documents": 1,
+        "nodes": 3720,
+        "jsEventListeners": 153,
+        "elements": 2472,
+        "owned": 23,
+        "heap": 5389548,
+        "task": 1.890687,
+        "script": 0.505418,
+        "style": 0.260127,
+        "layout": 0.111653,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 2.2457202797202798,
+      "scriptMsPerFrame": 0.5875641025641026,
+      "layoutMsPerFrame": 0.13418881118881118,
+      "styleMsPerFrame": 0.3037202797202797
+    },
+    {
+      "version": "current",
+      "scenario": "quartet",
+      "mode": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 4,
+        "fixtures": 4,
+        "recipe": "neon-tide"
+      },
+      "end": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 4,
+        "fixtures": 4,
+        "recipe": "neon-tide"
+      },
+      "intervals": {
+        "intervals": 501,
+        "median": 8.399999999999636,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 24.900000000000546,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:23:11.406Z",
+        "documents": 1,
+        "nodes": 3720,
+        "jsEventListeners": 153,
+        "elements": 2472,
+        "owned": 23,
+        "heap": 5898164,
+        "task": 0.928861,
+        "script": 0.254928,
+        "style": 0.129247,
+        "layout": 0.052431,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:23:16.423Z",
+        "documents": 1,
+        "nodes": 3720,
+        "jsEventListeners": 153,
+        "elements": 2472,
+        "owned": 23,
+        "heap": 5238480,
+        "task": 2.011951,
+        "script": 0.541972,
+        "style": 0.276065,
+        "layout": 0.115837,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 2.1618562874251497,
+      "scriptMsPerFrame": 0.5729421157684631,
+      "layoutMsPerFrame": 0.1265588822355289,
+      "styleMsPerFrame": 0.2930499001996008
+    },
+    {
+      "version": "base",
+      "scenario": "quartet",
+      "mode": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 4,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "At rest",
+        "penDown": false,
+        "actors": 4,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 592,
+        "median": 8.300000000001091,
+        "p95": 8.400000000001455,
+        "p99": 16.600000000000364,
+        "max": 16.700000000000728,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:23:21.853Z",
+        "documents": 1,
+        "nodes": 3595,
+        "jsEventListeners": 153,
+        "elements": 2347,
+        "owned": 5,
+        "heap": 4655736,
+        "task": 1.017247,
+        "script": 0.263902,
+        "style": 0.136331,
+        "layout": 0.059196,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:23:26.868Z",
+        "documents": 1,
+        "nodes": 3595,
+        "jsEventListeners": 153,
+        "elements": 2347,
+        "owned": 5,
+        "heap": 5022100,
+        "task": 2.255738,
+        "script": 0.565312,
+        "style": 0.300593,
+        "layout": 0.131558,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 2.092045608108108,
+      "scriptMsPerFrame": 0.5091385135135136,
+      "layoutMsPerFrame": 0.12223310810810813,
+      "styleMsPerFrame": 0.2774695945945946
+    },
+    {
+      "version": "base",
+      "scenario": "writing",
+      "mode": {
+        "phase": "Writing with the nib on the paper",
+        "penDown": true,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "Writing with the nib on the paper",
+        "penDown": true,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 157,
+        "median": 8.30000000000291,
+        "p95": 8.400000000001455,
+        "p99": 8.5,
+        "max": 8.5,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:23:43.585Z",
+        "documents": 1,
+        "nodes": 3125,
+        "jsEventListeners": 154,
+        "elements": 1819,
+        "owned": 0,
+        "heap": 5223492,
+        "task": 3.017937,
+        "script": 1.093676,
+        "style": 0.281901,
+        "layout": 0.171281,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:23:44.899Z",
+        "documents": 1,
+        "nodes": 3115,
+        "jsEventListeners": 154,
+        "elements": 1819,
+        "owned": 0,
+        "heap": 5060680,
+        "task": 3.294788,
+        "script": 1.192317,
+        "style": 0.301997,
+        "layout": 0.184087,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 1.7633821656050965,
+      "scriptMsPerFrame": 0.6282866242038215,
+      "layoutMsPerFrame": 0.0815668789808918,
+      "styleMsPerFrame": 0.12800000000000003
+    },
+    {
+      "version": "current",
+      "scenario": "writing",
+      "mode": {
+        "phase": "Writing with the nib on the paper",
+        "penDown": true,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "Writing with the nib on the paper",
+        "penDown": true,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 156,
+        "median": 8.299999999999272,
+        "p95": 8.400000000001455,
+        "p99": 8.5,
+        "max": 9.399999999997817,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:24:01.545Z",
+        "documents": 1,
+        "nodes": 3106,
+        "jsEventListeners": 154,
+        "elements": 1819,
+        "owned": 0,
+        "heap": 5575696,
+        "task": 2.852119,
+        "script": 1.030827,
+        "style": 0.260783,
+        "layout": 0.164929,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:24:02.857Z",
+        "documents": 1,
+        "nodes": 3090,
+        "jsEventListeners": 154,
+        "elements": 1819,
+        "owned": 0,
+        "heap": 4524704,
+        "task": 3.162678,
+        "script": 1.142527,
+        "style": 0.283563,
+        "layout": 0.179246,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 1.9907628205128207,
+      "scriptMsPerFrame": 0.7160256410256418,
+      "layoutMsPerFrame": 0.09177564102564101,
+      "styleMsPerFrame": 0.14602564102564117
+    },
+    {
+      "version": "current",
+      "scenario": "writing",
+      "mode": {
+        "phase": "Writing with the nib on the paper",
+        "penDown": true,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "Writing with the nib on the paper",
+        "penDown": true,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 157,
+        "median": 8.30000000000291,
+        "p95": 8.400000000001455,
+        "p99": 8.5,
+        "max": 8.5,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:24:19.576Z",
+        "documents": 1,
+        "nodes": 3106,
+        "jsEventListeners": 154,
+        "elements": 1819,
+        "owned": 0,
+        "heap": 5775932,
+        "task": 2.821084,
+        "script": 1.018068,
+        "style": 0.257016,
+        "layout": 0.15947,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:24:20.889Z",
+        "documents": 1,
+        "nodes": 3096,
+        "jsEventListeners": 154,
+        "elements": 1819,
+        "owned": 0,
+        "heap": 5327724,
+        "task": 3.099201,
+        "script": 1.117426,
+        "style": 0.277104,
+        "layout": 0.172146,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 1.7714458598726113,
+      "scriptMsPerFrame": 0.6328535031847138,
+      "layoutMsPerFrame": 0.08073885350318467,
+      "styleMsPerFrame": 0.12794904458598721
+    },
+    {
+      "version": "base",
+      "scenario": "writing",
+      "mode": {
+        "phase": "Writing with the nib on the paper",
+        "penDown": true,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "end": {
+        "phase": "Writing with the nib on the paper",
+        "penDown": true,
+        "actors": 0,
+        "fixtures": 0,
+        "recipe": null
+      },
+      "intervals": {
+        "intervals": 156,
+        "median": 8.299999999999272,
+        "p95": 8.400000000001455,
+        "p99": 8.5,
+        "max": 8.5,
+        "over25": 0,
+        "over50": 0
+      },
+      "before": {
+        "at": "2026-11-30T04:24:37.534Z",
+        "documents": 1,
+        "nodes": 3099,
+        "jsEventListeners": 154,
+        "elements": 1819,
+        "owned": 0,
+        "heap": 5478540,
+        "task": 2.760578,
+        "script": 0.995997,
+        "style": 0.252794,
+        "layout": 0.153997,
+        "postGC": false,
+        "detached": null
+      },
+      "after": {
+        "at": "2026-11-30T04:24:38.841Z",
+        "documents": 1,
+        "nodes": 3115,
+        "jsEventListeners": 154,
+        "elements": 1819,
+        "owned": 0,
+        "heap": 5611012,
+        "task": 3.031134,
+        "script": 1.094607,
+        "style": 0.272948,
+        "layout": 0.166622,
+        "postGC": false,
+        "detached": null
+      },
+      "taskMsPerFrame": 1.7343333333333335,
+      "scriptMsPerFrame": 0.6321153846153852,
+      "layoutMsPerFrame": 0.08092948717948716,
+      "styleMsPerFrame": 0.12919230769230772
+    }
+  ],
+  "original": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\timing\\performance.json",
+  "originalSha256": "fd3e098bb830a83336ebf5447481650bc08a9d04629eb04ed643cf27500da94e"
+}

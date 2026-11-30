@@ -1,14 +1,14 @@
 # Agent Visualizer — Package I: Music Performance Choreography
 
-Rick explicitly authorized **Phase 1, I1–I3**, and subsequently **all Phase 2A–2D** on November 29, 2026 (America/Chicago). Phase 1 is engineering-qualified, natively closed and published; its recovery readback is committed at `7d5aaab12370c33d924ea540d64629e29dbf3e74`. Native campaign: `agent-visualizer-polish-i`. Phase 2 is active under [the current execution plan](PHASE2-PLAN.md); that assignment supersedes historical reserved/unassigned language below. The complete Package I campaign remains active until Phase 2 qualification and delivery.
+Rick explicitly authorized **Phase 1, I1–I3**, and subsequently **all Phase 2A–2D** on November 29, 2026 (America/Chicago). All four native stages and the Package I parent campaign are engineering-complete. Phase 1 recovery is published at `7d5aaab12370c33d924ea540d64629e29dbf3e74`; Phase 2's qualified runtime is `b021dd4961e4768822f4d1619549cc0f617c0629`. Read the [Phase 2 delivery](PHASE2-DELIVERY.md), [qualification](PHASE2-QUALIFICATION.md) and [execution plan and ownership](PHASE2-PLAN.md). Native campaign: `agent-visualizer-polish-i`. Historical admission/reservation text below records the earlier scope boundary, not current lifecycle status. AV16, owner visual, physical listening and subjective fatigue gates remain separate.
 
 ## Target and recovery
 
 Final integration target: `work/agent-visualizer-polish-f-20261129`, Windows Splatter, in `C:\Users\splat\source\repos\autonomous-agent-hackathon-visualizer-polish-f-20261129`. No main merge or live contest desk change.
 
-H was still qualifying H-D04/H6 at pickup. To protect its active source hashes, I development uses the temporary Splatter worktree `C:\Users\splat\source\repos\autonomous-agent-hackathon-visualizer-i-phase1-20261129`, branch `work/agent-visualizer-i-phase1-20261129`, initially based on H runtime candidate `c0a8b4c15de4ae045a6a22e9582397a16da33ec5`. Read [coordination](COORDINATION.md). H's final qualified checkpoint must be integrated before I's frozen regression and final target publication. A provisional H QA copy is not a final H release.
+H was still qualifying H-D04/H6 at pickup. To protect its active source hashes, Phase 1 development used the temporary Splatter worktree `C:\Users\splat\source\repos\autonomous-agent-hackathon-visualizer-i-phase1-20261129`, branch `work/agent-visualizer-i-phase1-20261129`, initially based on H runtime candidate `c0a8b4c15de4ae045a6a22e9582397a16da33ec5`. Read [coordination](COORDINATION.md). H's final qualified checkpoint must be integrated before I's frozen regression and final target publication. A provisional H QA copy is not a final H release.
 
-The native I campaign and stages are admitted in the isolated worktree through the managed board route. Root reconciles these exact IDs into the final target after H closes, preserving every H and earlier record and their relative order. The ordinary contest Builder selection remains authoritative for its separate campaign.
+The native I campaign and stages are admitted in the isolated worktree through the managed board route. Root reconciled these exact IDs into the final target after H closed, preserving every H and earlier record and their relative order. The ordinary contest Builder selection remains authoritative for its separate campaign.
 
 ## Stage and phase map
 
@@ -64,15 +64,15 @@ Repair confirmed defects before freezing. Run the affected existing regression a
 
 Preserve all qualified A–H behavior, original artwork, immutable releases, live desks, independent AV16 source acceptance, physical listening/fatigue and owner visual gates. Engineering qualification does not close those independent gates.
 
-## Exclusive ownership
+## Phase 1 ownership at admission
 
-Root alone owns Git, integration, native board/NAV/RAM and shared root records. Three native **GPT-6.2 Astra at Ultra reasoning** helpers are active, with no model substitution:
+Root alone owns Git, integration, native board/NAV/RAM and shared root records. Three native **GPT-6.2 Astra at Ultra reasoning** helpers were assigned, with no model substitution:
 
 - Research/audio helper: primary dance research, music folders/storage and measured audio clock; then independent Worker review.
 - Engine helper: canonical choreography engine, backward-compatible colleague articulation and focused tests; then independent audio review.
 - Qualification helper: H audit extension, source-bound clips and independent rendered/motion review.
 - Root: Worker contact-preserving articulation, ordinary app arbitration, Studio integration, publication and final verification.
 
-## Reserved Phase 2
+## Phase 2 scope at the original reservation
 
-Ceiling spotlights and sweeping beams; low floor smoke/fog; late and off-beat colleagues; solos; Bell interruptions and rare participation; advanced randomized combinations; comprehensive extended-session qualification. Keep these planned, with no placeholder UI implying they already work. Phase 1 handoff must identify the qualified checkpoint, preview, engine extension points, exact remaining work and inherited acceptance boundaries.
+Ceiling spotlights and sweeping beams; low floor smoke/fog; late and off-beat colleagues; solos; Bell interruptions and rare participation; advanced randomized combinations; comprehensive extended-session qualification. Those items were reserved during Phase 1. The subsequently authorized Phase 2 implementation and qualification are complete as documented above; the Phase 1 handoff remains historical evidence.

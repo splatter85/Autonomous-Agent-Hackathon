@@ -1,0 +1,1 @@
+{"code":"invalid","mechanicalOnly":true,"message":"Positive disposition needs inspected current source.","outcome":"invalid","qualification":"Mechanical validation only: no semantic acceptance, no state written, no retry consumed. Submit would record this as an unresolved diagnostic and consume the packet retry.","valid":false}

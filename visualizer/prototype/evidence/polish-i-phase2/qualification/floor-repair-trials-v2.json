@@ -1,0 +1,69 @@
+{
+  "method": "Normal-clock headed native source trials before the next Git freeze. Two targeted foreground composition failures retained.",
+  "rows": [
+    {
+      "case": "bell-join-atlas",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\bell-join-atlas\\motion\\atlas-dance.story-bell-join-observatory-take0\\page@80d4d9f3a16c8c0e46226ea8a203a6ea.webm",
+      "sha256": "f220963ad2acdcca91883c7d6960ea9ea31055bfb49910b4af2163e10674b84a",
+      "frames": 558,
+      "lastPTS": 22.28,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\bell-join-atlas\\all-frames\\decoded.json",
+      "floorFrame": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\bell-join-atlas\\inspection\\practical.jpg",
+      "whole": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\bell-join-atlas\\inspection\\whole.jpg",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "3f61aba12f582bf1af9bd838fca23fdae7f70fd1cc90be8779dc3b8b401c90af",
+        "visualizer/prototype/performance-effects.mjs": "db9b883075a9c9f1e5554a90d9081cf1eeb3ade33a607e82ccd07ebc5bce451d",
+        "visualizer/prototype/performance-variations.mjs": "2f285e149b6512996d26860429789809066bc734dea9031daf4fd2a7cc71fb00"
+      },
+      "nonAuthorFinding": "All 558 frames inspected in the far-right pair crop. Bell glides toward the grounded partner, answers with his own hand, then rolls back separately. Both characters remain distinguishable. Full native frame 180 showed no readily visible floor-pool or low haze in that aisle although four moving shafts were clear in the full room."
+    },
+    {
+      "case": "late-arrival-pixel",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\late-arrival-pixel\\motion\\pixel-dance.story-late-arrival-bright-take0\\page@d9f54a4a3236dca7d4a7cee9be476303.webm",
+      "sha256": "d139edad82a90603c8a14f871404d3ab8862d1071aa8c7ecc472d2f3512cb48d",
+      "frames": 565,
+      "lastPTS": 22.56,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\late-arrival-pixel\\all-frames\\decoded.json",
+      "floorFrame": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\late-arrival-pixel\\inspection\\practical.jpg",
+      "whole": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\late-arrival-pixel\\inspection\\whole.jpg",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "3f61aba12f582bf1af9bd838fca23fdae7f70fd1cc90be8779dc3b8b401c90af",
+        "visualizer/prototype/performance-variations.mjs": "2f285e149b6512996d26860429789809066bc734dea9031daf4fd2a7cc71fb00",
+        "visualizer/prototype/performance-effects.mjs": "db9b883075a9c9f1e5554a90d9081cf1eeb3ade33a607e82ccd07ebc5bce451d"
+      },
+      "nonAuthorFinding": "The missing cast member comes from outside the group, resolves into the visible left opening, stands with articulated knees and joins the shared hits. The foreground intake clips the rear foot on part of arrival. The former vertical-panel hover was gone."
+    },
+    {
+      "case": "solo-atlas",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\solo-atlas\\motion\\atlas-dance.story-solo-observatory-take0\\page@844f69649c0f15f224821a8d793a460d.webm",
+      "sha256": "17872f04fafc89e87bf8a8715724eafef928b206d4ca0ccfd368afc58ad84111",
+      "frames": 559,
+      "lastPTS": 22.32,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\solo-atlas\\all-frames\\decoded.json",
+      "floorFrame": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\solo-atlas\\inspection\\practical.jpg",
+      "whole": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\solo-atlas\\inspection\\whole.jpg",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "3f61aba12f582bf1af9bd838fca23fdae7f70fd1cc90be8779dc3b8b401c90af",
+        "visualizer/prototype/performance-effects.mjs": "db9b883075a9c9f1e5554a90d9081cf1eeb3ade33a607e82ccd07ebc5bce451d",
+        "visualizer/prototype/performance-variations.mjs": "2f285e149b6512996d26860429789809066bc734dea9031daf4fd2a7cc71fb00"
+      },
+      "nonAuthorFinding": "Ground plane corrected. Wheels become nearly fully occluded at the former center-left mark throughout the solo. Original frame 168 through 223 shows the horizontal foreground edge across both tires. Rejected focal staging."
+    },
+    {
+      "case": "wrong-count-nexus",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\wrong-count-nexus\\motion\\nexus-dance.story-wrong-count-study-take0\\page@c894be75f2cab1d186960340d40fd73d.webm",
+      "sha256": "fff33135410e75ed34744740f3c4c5873205f6eec5fe07eff1551005f6e4dfc3",
+      "frames": 553,
+      "lastPTS": 22.08,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\wrong-count-nexus\\all-frames\\decoded.json",
+      "floorFrame": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\wrong-count-nexus\\inspection\\practical.jpg",
+      "whole": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2\\wrong-count-nexus\\inspection\\whole.jpg",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "3f61aba12f582bf1af9bd838fca23fdae7f70fd1cc90be8779dc3b8b401c90af",
+        "visualizer/prototype/performance-effects.mjs": "db9b883075a9c9f1e5554a90d9081cf1eeb3ade33a607e82ccd07ebc5bce451d",
+        "visualizer/prototype/performance-variations.mjs": "2f285e149b6512996d26860429789809066bc734dea9031daf4fd2a7cc71fb00"
+      },
+      "nonAuthorFinding": "Both flank walkers reach the floor plane. Spool is the featured wrong-count performer. Its raised arm, held wrong hit and retreat across its face register between the Worker and copier, but much of the torso and wheels are obscured. Rejected focal staging."
+    }
+  ]
+}

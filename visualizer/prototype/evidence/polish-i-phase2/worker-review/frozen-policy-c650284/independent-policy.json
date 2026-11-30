@@ -1,0 +1,229 @@
+{
+  "passed": true,
+  "kind": "Independent public engine exercise with simulated source samples and divergent elapsed and active-presentation timelines. No native elapsed or rendered acceptance claim.",
+  "source": {
+    "music-performance.mjs": "bb969cbfb4a574c0c2245429713c6e3ecd95f0c8d791643259ec7432b4a947b1",
+    "performance-variations.mjs": "2f285e149b6512996d26860429789809066bc734dea9031daf4fd2a7cc71fb00",
+    "worker-groove.mjs": "cbd067093d12b75ce8282de0d5fa6f61693817214b318a5ecd8996098f4ad691",
+    "app.js": "d0990887ed8c115a49bd207f41dd47ae9da5aa9ec7f9507af96a05e0ade35689"
+  },
+  "deckOccurrences": 3600,
+  "admissions": 2584,
+  "counts": {
+    "plain": 2226,
+    "late-arrival": 96,
+    "bell-join": 11,
+    "solo": 65,
+    "worker-answer": 75,
+    "wrong-count": 70,
+    "bell-investigate": 27,
+    "bell-interrupt": 14
+  },
+  "lookCounts": {
+    "neon-tide": 14,
+    "none": 2041,
+    "prism-cross": 126,
+    "amber-arc": 187,
+    "rose-fan": 117,
+    "relay-blades": 75,
+    "velvet-mist": 24
+  },
+  "explicitWorkInterruptions": 202,
+  "rewinds": 95,
+  "seed": 410551,
+  "rules": "One feature per admission; actual elapsed/performance gaps, family budget and tempo eligibility independently checked for each selected story and look. Visibility gaps advance elapsed time only; 9th-pattern low-confidence decks never perform.",
+  "sample": [
+    {
+      "n": 1,
+      "at": 12600,
+      "variation": "plain",
+      "effects": "neon-tide",
+      "genre": "k-pop",
+      "bpm": 58
+    },
+    {
+      "n": 2,
+      "at": 814807,
+      "variation": "late-arrival",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 70
+    },
+    {
+      "n": 3,
+      "at": 946721,
+      "variation": "plain",
+      "effects": "prism-cross",
+      "genre": "k-pop",
+      "bpm": 117
+    },
+    {
+      "n": 4,
+      "at": 1065322,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 128
+    },
+    {
+      "n": 5,
+      "at": 1231125,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "k-pop",
+      "bpm": 165
+    },
+    {
+      "n": 6,
+      "at": 1393330,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 180
+    },
+    {
+      "n": 7,
+      "at": 1548824,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "k-pop",
+      "bpm": 70
+    },
+    {
+      "n": 8,
+      "at": 1683259,
+      "variation": "late-arrival",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 96
+    },
+    {
+      "n": 9,
+      "at": 1805267,
+      "variation": "plain",
+      "effects": "amber-arc",
+      "genre": "boy-band",
+      "bpm": 117
+    },
+    {
+      "n": 10,
+      "at": 1946846,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "k-pop",
+      "bpm": 128
+    },
+    {
+      "n": 11,
+      "at": 2103276,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "k-pop",
+      "bpm": 180
+    },
+    {
+      "n": 12,
+      "at": 2859656,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 58
+    },
+    {
+      "n": 13,
+      "at": 2970907,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 70
+    },
+    {
+      "n": 14,
+      "at": 3132590,
+      "variation": "plain",
+      "effects": "prism-cross",
+      "genre": "k-pop",
+      "bpm": 96
+    },
+    {
+      "n": 15,
+      "at": 3254017,
+      "variation": "bell-join",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 117
+    },
+    {
+      "n": 16,
+      "at": 3377923,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 128
+    },
+    {
+      "n": 17,
+      "at": 3507115,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "k-pop",
+      "bpm": 149
+    },
+    {
+      "n": 18,
+      "at": 3661121,
+      "variation": "solo",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 165
+    },
+    {
+      "n": 19,
+      "at": 3775188,
+      "variation": "plain",
+      "effects": "prism-cross",
+      "genre": "k-pop",
+      "bpm": 58
+    },
+    {
+      "n": 20,
+      "at": 3887505,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 70
+    },
+    {
+      "n": 21,
+      "at": 4002940,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 96
+    },
+    {
+      "n": 22,
+      "at": 4136532,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "k-pop",
+      "bpm": 117
+    },
+    {
+      "n": 23,
+      "at": 4257792,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "boy-band",
+      "bpm": 128
+    },
+    {
+      "n": 24,
+      "at": 4411606,
+      "variation": "plain",
+      "effects": "none",
+      "genre": "k-pop",
+      "bpm": 165
+    }
+  ]
+}

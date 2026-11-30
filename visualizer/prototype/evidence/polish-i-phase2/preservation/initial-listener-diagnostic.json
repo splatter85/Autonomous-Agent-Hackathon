@@ -1,0 +1,43 @@
+{
+  "profile": "agent-visualizer.package-i2-preservation-diagnostic.v1",
+  "passed": false,
+  "processId": 78224,
+  "exitCode": 1,
+  "driverCommit": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "reason": "Inherited listener_roots required exactly one PID per port. Native netstat observed two 127.0.0.1:58025 listeners. All prior release verification preceded the failed assertion; the failed run was not accepted.",
+  "observedRows": [
+    [
+      "127.0.0.1",
+      58021,
+      7316
+    ],
+    [
+      "127.0.0.1",
+      58022,
+      15964
+    ],
+    [
+      "127.0.0.1",
+      58023,
+      72564
+    ],
+    [
+      "127.0.0.1",
+      58024,
+      58900
+    ],
+    [
+      "127.0.0.1",
+      58025,
+      64580
+    ],
+    [
+      "127.0.0.1",
+      58025,
+      91248
+    ]
+  ],
+  "repair": "Only the Phase2 QA driver now validates every observed native process and its exact effective root, Python http.server invocation, numeric loopback bind/port and exact HTTP manifest. Prior listener processes were not mutated. The new 58026 listener remains single-process strict.",
+  "recheck": "precloseout.json",
+  "independentReadback": "prior-listener-readback.json"
+}

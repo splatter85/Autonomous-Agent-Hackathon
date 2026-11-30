@@ -1,0 +1,16 @@
+{
+  "capture": {
+    "path": "RAM/record-6a6690e93c038a7cbaa44e1150a09bd524f3493057036ca9fb6e9d04e25d92f7.json",
+    "revision": 1,
+    "sha256": "804276482ca616b99fa4d87d65ca6a7c825c59cbed307a827d80e44bfba0afe7",
+    "writes": 2
+  },
+  "readback": {
+    "historical": false,
+    "path": "RAM/record-6a6690e93c038a7cbaa44e1150a09bd524f3493057036ca9fb6e9d04e25d92f7.json",
+    "revision": 1,
+    "sha256": "804276482ca616b99fa4d87d65ca6a7c825c59cbed307a827d80e44bfba0afe7"
+  },
+  "currentVerified": true,
+  "priorRecordsPreserved": 19
+}

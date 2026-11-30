@@ -1,0 +1,560 @@
+{
+  "sourceCommit": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "takes": [
+    {
+      "key": "bell-interrupt-nexus",
+      "id": "dance.story-bell-interrupt",
+      "cast": "nexus",
+      "room": "study",
+      "scoreSeed": "audit:.17:0",
+      "variation": "bell-interrupt",
+      "effects": "relay-blades",
+      "entryStyle": "together",
+      "exitStyle": "cascade",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "approach",
+        "inspect",
+        "interrupt",
+        "release",
+        "depart",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-interrupt-nexus\\motion\\nexus-dance.story-bell-interrupt-study-take0\\page@34f9edfb2012e2715352df5aa7940228.webm",
+      "rawSha256": "93494be9d70c162fb02dda294beff10531367f04d604eaf86bdf54a857fae6b8",
+      "frames": 562,
+      "encodedSeconds": 22.44,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\bell-interrupt-nexus.mp4",
+        "sha256": "d91423941921208f46063211fdb0e49997311a4cc45eac50ba32a1439e917414",
+        "frames": 562,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-interrupt-nexus\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-interrupt-nexus\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-interrupt-nexus\\motion\\nexus-dance.story-bell-interrupt-study-take0\\motion.json"
+    },
+    {
+      "key": "bell-investigate-aureus",
+      "id": "dance.story-bell-investigate",
+      "cast": "aureus",
+      "room": "conservatory",
+      "scoreSeed": "audit:.17:0",
+      "variation": "bell-investigate",
+      "effects": "velvet-mist",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "approach",
+        "inspect",
+        "notice",
+        "release",
+        "depart",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-investigate-aureus\\motion\\aureus-dance.story-bell-investigate-conservatory-take0\\page@b5e5cadf1a9edb52ab04db1b11154ed2.webm",
+      "rawSha256": "b534290285be57a431c3b7171637616d0f011ed914f0f5a707d913eb15160fe8",
+      "frames": 547,
+      "encodedSeconds": 21.84,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\bell-investigate-aureus.mp4",
+        "sha256": "0ab43fe22af4715d4eda81a87a65a310c349ad8c204ab9f9bc831e571874bd98",
+        "frames": 547,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-investigate-aureus\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-investigate-aureus\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-investigate-aureus\\motion\\aureus-dance.story-bell-investigate-conservatory-take0\\motion.json"
+    },
+    {
+      "key": "bell-join-atlas",
+      "id": "dance.story-bell-join",
+      "cast": "atlas",
+      "room": "observatory",
+      "scoreSeed": "audit:.17:0",
+      "variation": "bell-join",
+      "effects": "neon-tide",
+      "entryStyle": "cascade",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "approach",
+        "inspect",
+        "join",
+        "answer",
+        "depart",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-join-atlas\\motion\\atlas-dance.story-bell-join-observatory-take0\\page@5939dc5875a88d34284bbdda719bb5e8.webm",
+      "rawSha256": "a52abfa137fe2087427c85aee7746335f1cca7b953f40c9d03f2ab66295bd571",
+      "frames": 552,
+      "encodedSeconds": 22.04,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\bell-join-atlas.mp4",
+        "sha256": "1f75aa162c6b0ebed7a9f355c7ebcd2511e9340082073197f5c67aac8222bb8b",
+        "frames": 552,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-join-atlas\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-join-atlas\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\bell-join-atlas\\motion\\atlas-dance.story-bell-join-observatory-take0\\motion.json"
+    },
+    {
+      "key": "late-arrival-pixel",
+      "id": "dance.story-late-arrival",
+      "cast": "pixel",
+      "room": "bright",
+      "scoreSeed": "audit:.17:0",
+      "variation": "late-arrival",
+      "effects": "amber-arc",
+      "entryStyle": "cascade",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "missing",
+        "rush",
+        "notice",
+        "catch",
+        "rejoin",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\late-arrival-pixel\\motion\\pixel-dance.story-late-arrival-bright-take0\\page@b14bf58e0f1bed2d098bb9d8abdbbdcd.webm",
+      "rawSha256": "9a2c7fdf2f4e888aae4ce499066b5bc2d6575b6a2a34deb31a77d49424352c5b",
+      "frames": 559,
+      "encodedSeconds": 22.32,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\late-arrival-pixel.mp4",
+        "sha256": "c311287e1de6d338fe1ee8e82357167d9afbd7e586e43f539ea07c4f67ee6684",
+        "frames": 559,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\late-arrival-pixel\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\late-arrival-pixel\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\late-arrival-pixel\\motion\\pixel-dance.story-late-arrival-bright-take0\\motion.json"
+    },
+    {
+      "key": "solo-atlas",
+      "id": "dance.story-solo",
+      "cast": "atlas",
+      "room": "observatory",
+      "scoreSeed": "audit:.17:0",
+      "variation": "solo",
+      "effects": "rose-fan",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "set-up",
+        "spotlight",
+        "solo-hit",
+        "answer",
+        "button",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-atlas\\motion\\atlas-dance.story-solo-observatory-take0\\page@123de1d145c8466061755017a3f9f959.webm",
+      "rawSha256": "3dee00284461740d64e23bd4d9febc79afb27401824c10bc5d955ede2182e8b2",
+      "frames": 553,
+      "encodedSeconds": 22.08,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-atlas.mp4",
+        "sha256": "6c8384d317f16e272676c5eef579db9fa5bbc7a30b45f00bf73f0ee6ae85d3b6",
+        "frames": 553,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-atlas\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-atlas\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-atlas\\motion\\atlas-dance.story-solo-observatory-take0\\motion.json"
+    },
+    {
+      "key": "solo-aureus",
+      "id": "dance.story-solo",
+      "cast": "aureus",
+      "room": "conservatory",
+      "scoreSeed": "audit:.17:0",
+      "variation": "solo",
+      "effects": "rose-fan",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "set-up",
+        "spotlight",
+        "solo-hit",
+        "answer",
+        "button",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-aureus\\motion\\aureus-dance.story-solo-conservatory-take0\\page@41a5507465a060728503ee27e0c80cad.webm",
+      "rawSha256": "1b0c2400f7c354a7aa11e859900542292352c58417ba498e32b7b0140b7c159e",
+      "frames": 556,
+      "encodedSeconds": 22.2,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-aureus.mp4",
+        "sha256": "a67939ca1ed08a3a2105b64d32bc9e67f798fa79f9e5ecacef7b7a2d4764f5e1",
+        "frames": 556,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-aureus\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-aureus\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-aureus\\motion\\aureus-dance.story-solo-conservatory-take0\\motion.json"
+    },
+    {
+      "key": "solo-lark-nexus",
+      "id": "dance.story-solo",
+      "cast": "nexus",
+      "room": "study",
+      "scoreSeed": "audit:.1:0",
+      "variation": "solo",
+      "effects": "rose-fan",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "set-up",
+        "spotlight",
+        "solo-hit",
+        "answer",
+        "button",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-lark-nexus\\motion\\nexus-dance.story-solo-study-take0\\page@c70994c5331796f250fd2da128c6a4cf.webm",
+      "rawSha256": "4fbc2c3f5b3cf8e0704ebe9a6dbf7afe66e788b7f72f6a920529b9a219f08e98",
+      "frames": 552,
+      "encodedSeconds": 22.04,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-lark-nexus.mp4",
+        "sha256": "3f91b2c5d368f0617248a13724f761bbbcb91dd68c198a73c4930a1ac050dc85",
+        "frames": 552,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-lark-nexus\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-lark-nexus\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-lark-nexus\\motion\\nexus-dance.story-solo-study-take0\\motion.json"
+    },
+    {
+      "key": "solo-nexus",
+      "id": "dance.story-solo",
+      "cast": "nexus",
+      "room": "study",
+      "scoreSeed": "audit:.17:0",
+      "variation": "solo",
+      "effects": "rose-fan",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "set-up",
+        "spotlight",
+        "solo-hit",
+        "answer",
+        "button",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-nexus\\motion\\nexus-dance.story-solo-study-take0\\page@0c2a44f54c8e221d370cc61161468a18.webm",
+      "rawSha256": "290844cbba213894e2a783a1b173963ddfb16ed469a3316b1af63c5d78a9e520",
+      "frames": 554,
+      "encodedSeconds": 22.12,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-nexus.mp4",
+        "sha256": "f284195025971a120d3c3520b96507e5897aeaf8652193222f3e12189c962c1b",
+        "frames": 554,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-nexus\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-nexus\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-nexus\\motion\\nexus-dance.story-solo-study-take0\\motion.json"
+    },
+    {
+      "key": "solo-pip-aureus",
+      "id": "dance.story-solo",
+      "cast": "aureus",
+      "room": "conservatory",
+      "scoreSeed": "audit:.8:0",
+      "variation": "solo",
+      "effects": "rose-fan",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "set-up",
+        "spotlight",
+        "solo-hit",
+        "answer",
+        "button",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-pip-aureus\\motion\\aureus-dance.story-solo-conservatory-take0\\page@4422dbc001afc867084c06b859e27870.webm",
+      "rawSha256": "7688b19af4d2e530e800fc32eee5681ae08b5bcf3e0f377ef84ae110abc257e7",
+      "frames": 545,
+      "encodedSeconds": 21.76,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-pip-aureus.mp4",
+        "sha256": "b8a6f8edff0dec876c0700c6dd9213ed30f7695db905558ed28e9b27c0978567",
+        "frames": 545,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-pip-aureus\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-pip-aureus\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-pip-aureus\\motion\\aureus-dance.story-solo-conservatory-take0\\motion.json"
+    },
+    {
+      "key": "solo-pixel",
+      "id": "dance.story-solo",
+      "cast": "pixel",
+      "room": "bright",
+      "scoreSeed": "audit:.17:0",
+      "variation": "solo",
+      "effects": "rose-fan",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "set-up",
+        "spotlight",
+        "solo-hit",
+        "answer",
+        "button",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-pixel\\motion\\pixel-dance.story-solo-bright-take0\\page@16da4953d5da61c12fab834379e28aec.webm",
+      "rawSha256": "13fabf6f1673ba7f55cf4efedff094b60a1bd5915d143b0e92491bbb113c11d4",
+      "frames": 555,
+      "encodedSeconds": 22.16,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-pixel.mp4",
+        "sha256": "e098065b06335b68bada0445afdd6a2f030678000bcadddb374162382d0da55e",
+        "frames": 555,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-pixel\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-pixel\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\solo-pixel\\motion\\pixel-dance.story-solo-bright-take0\\motion.json"
+    },
+    {
+      "key": "travel-cascade-cascade-atlas",
+      "id": "dance.travel-cascade-cascade",
+      "cast": "atlas",
+      "room": "observatory",
+      "scoreSeed": "audit:.17:0",
+      "variation": "plain",
+      "effects": "none",
+      "entryStyle": "cascade",
+      "exitStyle": "cascade",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\travel-cascade-cascade-atlas\\motion\\atlas-dance.travel-cascade-cascade-observatory-take0\\page@cb4ed9defc0182c8b2bdf349f4e722c3.webm",
+      "rawSha256": "b9ae2e04af75acb1b03cf25ea0e16d3da85cca0258c4130d9ac380ac233ae9fd",
+      "frames": 562,
+      "encodedSeconds": 22.44,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\travel-cascade-cascade-atlas.mp4",
+        "sha256": "5b1831655565aec813b339b48df6960a3548ae4764c7f398cdb3c2613a5d08eb",
+        "frames": 562,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\travel-cascade-cascade-atlas\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\travel-cascade-cascade-atlas\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\travel-cascade-cascade-atlas\\motion\\atlas-dance.travel-cascade-cascade-observatory-take0\\motion.json"
+    },
+    {
+      "key": "work-interruption-aureus",
+      "id": "dance.story-work-interruption",
+      "cast": "aureus",
+      "room": "conservatory",
+      "scoreSeed": "audit:.17:0",
+      "variation": "bell-join",
+      "effects": "neon-tide",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition"
+      ],
+      "eventPhases": [
+        "prelude",
+        "approach",
+        "inspect",
+        "join",
+        "answer",
+        "depart",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\work-interruption-aureus\\motion\\aureus-dance.story-work-interruption-conservatory-take0\\page@7d4b0af2c140abfed013d24e0aafc048.webm",
+      "rawSha256": "7876d06ea76fbc0d3f10c76541e1a830e24a7418681be040fe5eae4f4efbf47e",
+      "frames": 346,
+      "encodedSeconds": 13.8,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\work-interruption-aureus.mp4",
+        "sha256": "af1a3f2189496611cec31c50b758e2465c88162f22524ce62a81740bc1d3af9c",
+        "frames": 346,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\work-interruption-aureus\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\work-interruption-aureus\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\work-interruption-aureus\\motion\\aureus-dance.story-work-interruption-conservatory-take0\\motion.json"
+    },
+    {
+      "key": "worker-answer-pixel",
+      "id": "dance.story-worker-answer",
+      "cast": "pixel",
+      "room": "bright",
+      "scoreSeed": "audit:.17:0",
+      "variation": "worker-answer",
+      "effects": "none",
+      "entryStyle": "together",
+      "exitStyle": "together",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "prepare",
+        "offer",
+        "worker-left",
+        "worker-right",
+        "together",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\worker-answer-pixel\\motion\\pixel-dance.story-worker-answer-bright-take0\\page@c1f584635b38a0c1054c563e11f98f95.webm",
+      "rawSha256": "a3fb7ac59b64f332b6be7046bed5e2086d055abdb1219ed37ff0e44e5c2e15a4",
+      "frames": 559,
+      "encodedSeconds": 22.32,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\worker-answer-pixel.mp4",
+        "sha256": "2924caaad6ca145951a7492a38c9fde383a49ead73dfd9db6e21bf1e8491874f",
+        "frames": 559,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\worker-answer-pixel\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\worker-answer-pixel\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\worker-answer-pixel\\motion\\pixel-dance.story-worker-answer-bright-take0\\motion.json"
+    },
+    {
+      "key": "wrong-count-nexus",
+      "id": "dance.story-wrong-count",
+      "cast": "nexus",
+      "room": "study",
+      "scoreSeed": "audit:.17:0",
+      "variation": "wrong-count",
+      "effects": "prism-cross",
+      "entryStyle": "together",
+      "exitStyle": "cascade",
+      "stagePhases": [
+        "entrance",
+        "phrase",
+        "transition",
+        "finale",
+        "exit"
+      ],
+      "eventPhases": [
+        "prelude",
+        "prepare",
+        "mistake",
+        "notice",
+        "hold",
+        "recover",
+        "rejoin",
+        "resolved"
+      ],
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\wrong-count-nexus\\motion\\nexus-dance.story-wrong-count-study-take0\\page@9da9076b6cad9563c7b76d42fce84a64.webm",
+      "rawSha256": "b8afaed784ac5b0fed3e6ff09a9438d25a46ec81081c52a22260d612d555bab1",
+      "frames": 575,
+      "encodedSeconds": 22.96,
+      "viewingCopy": {
+        "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\wrong-count-nexus.mp4",
+        "sha256": "7836bd28de87a5eef98dce8bf3e6246b1a5e2608b46604c1a0e45b7484906406",
+        "frames": 575,
+        "matchedPresentationTimes": true
+      },
+      "compactPages": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\wrong-count-nexus\\compact",
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\wrong-count-nexus\\all-frames\\decoded.json",
+      "metadata": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films\\wrong-count-nexus\\motion\\nexus-dance.story-wrong-count-study-take0\\motion.json"
+    }
+  ],
+  "count": 14,
+  "sourceFrames": 7577,
+  "firstToLastSeconds": 302.52,
+  "originalWebMBytes": 173919379,
+  "frameMatchedMP4Bytes": 18788340
+}

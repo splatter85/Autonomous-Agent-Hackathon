@@ -1,0 +1,123 @@
+{
+  "result": "Rejected the combined focal staging and first right-aisle effects projection on physical foreground contact.",
+  "findings": [
+    "Moving solo and wrong-count lead/witness into the far-right aisle made heads and both arms clear; body, two-person timing and distinct poses now read.",
+    "At 7.20s, captured rendered foreground cut through the Atlas solo tire hubs and the Nexus solo walker shoes. The native stage registration fell 7 to 9 pixels behind the visible desk edge around x1400. Multiple counts repeated it, and a sharp PNG control confirmed the cut.",
+    "The paired right fixtures now reached the actual actors in neon and prism. Native video still showed much of the projected pool ellipse merging into the foreground edge."
+  ],
+  "uncompressedPaintedControl": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-pixels-before\\floor.json",
+  "rows": [
+    {
+      "trial": "focal-trials-v3",
+      "case": "solo-atlas",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-atlas\\motion\\atlas-dance.story-solo-observatory-take0\\page@1ce503a02567537946cba11f458a99ff.webm",
+      "sha256": "641d947f22167f69fea6e1127db7d8805656d0747c6657f330a00da60c0d5a8c",
+      "frames": 554,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-atlas\\all-frames\\decoded.json",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+        "visualizer/prototype/performance-effects.mjs": "db9b883075a9c9f1e5554a90d9081cf1eeb3ade33a607e82ccd07ebc5bce451d",
+        "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876"
+      },
+      "wheelOrSoleCloseup": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-atlas\\tire-at-7s.png"
+    },
+    {
+      "trial": "focal-trials-v3",
+      "case": "solo-lark-nexus",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-lark-nexus\\motion\\nexus-dance.story-solo-study-take0\\page@64b615c40cbba2d443d23aad33b4abe7.webm",
+      "sha256": "a554948b73eb7fa1fa995340228cbb8e3b6f0ef4dcbbf829b372f24ddea9b636",
+      "frames": 549,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-lark-nexus\\all-frames\\decoded.json",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+        "visualizer/prototype/performance-effects.mjs": "51a6fb2c080eb79a134ad2d58acce1c430a9a046d10d71e7650df7085af68b2e",
+        "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876"
+      },
+      "wheelOrSoleCloseup": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-lark-nexus\\tire-at-7s.png"
+    },
+    {
+      "trial": "focal-trials-v3",
+      "case": "solo-pip-aureus",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-pip-aureus\\motion\\aureus-dance.story-solo-conservatory-take0\\page@572070e2850fddb45f72021ec329eee1.webm",
+      "sha256": "452487b773ae01e65d6f62980da6dafc75d743b60af5d1427b81122625f1b14f",
+      "frames": 554,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-pip-aureus\\all-frames\\decoded.json",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+        "visualizer/prototype/performance-effects.mjs": "51a6fb2c080eb79a134ad2d58acce1c430a9a046d10d71e7650df7085af68b2e",
+        "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876"
+      },
+      "wheelOrSoleCloseup": null
+    },
+    {
+      "trial": "focal-trials-v3",
+      "case": "solo-pixel",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-pixel\\motion\\pixel-dance.story-solo-bright-take0\\page@624261ee67cb6d11dbff55b9585e62c0.webm",
+      "sha256": "9c6c35542a4bc864817c3320ff5654a675cccf273c94d8f8accfaa5af105e290",
+      "frames": 554,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\solo-pixel\\all-frames\\decoded.json",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+        "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876",
+        "visualizer/prototype/performance-effects.mjs": "51a6fb2c080eb79a134ad2d58acce1c430a9a046d10d71e7650df7085af68b2e"
+      },
+      "wheelOrSoleCloseup": null
+    },
+    {
+      "trial": "focal-trials-v3",
+      "case": "wrong-count-nexus",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\wrong-count-nexus\\motion\\nexus-dance.story-wrong-count-study-take0\\page@382290525f0d82187a2243187949b41e.webm",
+      "sha256": "0d610eb17511a815df4c50c2d23661a21bbfdc5c9ab197b43e3a7971d7852599",
+      "frames": 558,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\wrong-count-nexus\\all-frames\\decoded.json",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+        "visualizer/prototype/performance-effects.mjs": "db9b883075a9c9f1e5554a90d9081cf1eeb3ade33a607e82ccd07ebc5bce451d",
+        "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876"
+      },
+      "wheelOrSoleCloseup": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3\\wrong-count-nexus\\tire-at-7s.png"
+    },
+    {
+      "trial": "combined-light-trials",
+      "case": "bell-join-atlas",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\combined-light-trials\\bell-join-atlas\\motion\\atlas-dance.story-bell-join-observatory-take0\\page@b577055a3ad1f43bba531e097672ef82.webm",
+      "sha256": "94128fb244ef33f131b4c1ece5e7822576352431d970528105cd4b6c4c31d0cf",
+      "frames": 557,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\combined-light-trials\\bell-join-atlas\\all-frames\\decoded.json",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+        "visualizer/prototype/performance-effects.mjs": "51a6fb2c080eb79a134ad2d58acce1c430a9a046d10d71e7650df7085af68b2e",
+        "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876"
+      },
+      "wheelOrSoleCloseup": null
+    },
+    {
+      "trial": "combined-light-trials",
+      "case": "solo-atlas",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\combined-light-trials\\solo-atlas\\motion\\atlas-dance.story-solo-observatory-take0\\page@c39058c6596a85cfd309b36bbc211c4b.webm",
+      "sha256": "1934463acd6668b32884ac47ba5a86d318256226170e4b4e1369ee4219e2067c",
+      "frames": 557,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\combined-light-trials\\solo-atlas\\all-frames\\decoded.json",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+        "visualizer/prototype/performance-effects.mjs": "51a6fb2c080eb79a134ad2d58acce1c430a9a046d10d71e7650df7085af68b2e",
+        "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876"
+      },
+      "wheelOrSoleCloseup": null
+    },
+    {
+      "trial": "combined-light-trials",
+      "case": "wrong-count-nexus",
+      "raw": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\combined-light-trials\\wrong-count-nexus\\motion\\nexus-dance.story-wrong-count-study-take0\\page@3cee33dc31813370b44e5e750a295028.webm",
+      "sha256": "78b0190e3bfa6021cfe7f66168b7dac8c44bb3dd21beb135c071159a7410a208",
+      "frames": 564,
+      "decoded": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\combined-light-trials\\wrong-count-nexus\\all-frames\\decoded.json",
+      "workingSources": {
+        "visualizer/prototype/music-performance.mjs": "d14a904973fb05e03412669f9472cb8eb84f7a24a3fba62dda3d58f98e6e842f",
+        "visualizer/prototype/performance-effects.mjs": "51a6fb2c080eb79a134ad2d58acce1c430a9a046d10d71e7650df7085af68b2e",
+        "visualizer/prototype/performance-variations.mjs": "9eb6653cca9a4ef60e82559e56b7bf86002c63170cd931ec68daf7fc900ce876"
+      },
+      "wheelOrSoleCloseup": null
+    }
+  ]
+}

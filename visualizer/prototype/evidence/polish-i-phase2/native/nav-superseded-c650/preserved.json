@@ -1,0 +1,100 @@
+{
+  "reason": "Unaccepted NAV construction on c650284 became stale after independently confirmed floor defect. Preserve all packets and diagnostics before journal-attributed rollback; new final maintenance will use repaired and qualified source. No report was accepted.",
+  "files": [
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-content.json",
+      "preserved": "package-i2-nav-content.json",
+      "sha256": "bd1e42a7b88b66715b50f364b9e5d95e7994f0d8be2c7405b600131feffa3235"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-effects-pre-rollback.json",
+      "preserved": "package-i2-nav-effects-pre-rollback.json",
+      "sha256": "ecb783ae797561ff2dbcb3e083b760b6ef36efe00798001db40daf43f09daaf2"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-history-plan.json",
+      "preserved": "package-i2-nav-history-plan.json",
+      "sha256": "658f33afadbae75d4a7e2f281403838089b4a3e3cb0b89bc34d85ec26b402ef7"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-host-start.json",
+      "preserved": "package-i2-nav-host-start.json",
+      "sha256": "d1ef92870523816dc2bee84687864c1c3d1a8b91daa4b330a57e75112fe35622"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-maintenance-frozen.json",
+      "preserved": "package-i2-nav-maintenance-frozen.json",
+      "sha256": "304c210761be30de67c4eb6bf7f5bae2e72d2228d9b11292f59b2f735b10d396"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-maintenance-pre.json",
+      "preserved": "package-i2-nav-maintenance-pre.json",
+      "sha256": "d73f92028bf0a520dec8510680c86a299dd231623a460dffce2c192f72811f56"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-next-1.json",
+      "preserved": "package-i2-nav-next-1.json",
+      "sha256": "7df1106f5fac36815a6210a969b51620b4a919c93f87c3cf43e9e6a00108ab08"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-report-1.json",
+      "preserved": "package-i2-nav-report-1.json",
+      "sha256": "35827fc51e1d94aac28e6cebd452c0ec1c188dc9dbfb4539cf62f7404e7fe0e9"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-reserve.json",
+      "preserved": "package-i2-nav-reserve.json",
+      "sha256": "03d4073dd97db885facbfa3b4f431df9417983abe0bbdaca21cd628fcf1b7940"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-start.json",
+      "preserved": "package-i2-nav-start.json",
+      "sha256": "5e7ac865a48f0e710cc9cb1e25b1938af1d640fcd38b696dbb83d5003ebfe9d3"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-status-pre.json",
+      "preserved": "package-i2-nav-status-pre.json",
+      "sha256": "d73f92028bf0a520dec8510680c86a299dd231623a460dffce2c192f72811f56"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-status-pre2.json",
+      "preserved": "package-i2-nav-status-pre2.json",
+      "sha256": "3354efe8ab8982be13312d14cbe57b947ce9dacb9928122a2f2496dc4e69f590"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-template-1.json",
+      "preserved": "package-i2-nav-template-1.json",
+      "sha256": "ae5cecafca7204ca0253d4f49941359baf3304c32919228caf80e898c9aa71ca"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-validate-1.json",
+      "preserved": "package-i2-nav-validate-1.json",
+      "sha256": "a13d7b7dfc7fc6a4973a55a63cf23735afa3662fa14b0bba77943b436e71d632"
+    },
+    {
+      "source": "C:\\Users\\splat\\AppData\\Local\\Temp\\package-i2-nav-validate-1b.json",
+      "preserved": "package-i2-nav-validate-1b.json",
+      "sha256": "c539f2ebce1d27b692c7c29dc52d276d609750d31068c2f470e6c19fff395098"
+    },
+    {
+      "source": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\NAV\\NAV_RUN.json",
+      "preserved": "NAV_RUN.json",
+      "sha256": "95fc95d63b52c024eb58a09f6b6fbe80076c9e5857ce8bcb00be3ea11692f389"
+    },
+    {
+      "source": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\NAV\\NAV_HISTORY.json",
+      "preserved": "NAV_HISTORY.json",
+      "sha256": "463a9719f71fcbfa62127805ec172716da30b668a52f5322f8751a7b1d8fe049"
+    },
+    {
+      "source": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\NAV\\NAV_HISTORY_66c2642557d294c560408129547dbfee731627e1fd0c7416b63b0643c057ad38.json",
+      "preserved": "NAV_HISTORY_66c2642557d294c560408129547dbfee731627e1fd0c7416b63b0643c057ad38.json",
+      "sha256": "66c2642557d294c560408129547dbfee731627e1fd0c7416b63b0643c057ad38"
+    },
+    {
+      "source": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\NAV\\NAV_HISTORY_9b02e418caf2aef2c6cb3537ea5a344a426075a0bb01cf1de7e1a57689252064.json",
+      "preserved": "NAV_HISTORY_9b02e418caf2aef2c6cb3537ea5a344a426075a0bb01cf1de7e1a57689252064.json",
+      "sha256": "2bacdd2c958df899271bee08521ab5fc1767c31258093a2a5b6a15feb81ed802"
+    }
+  ]
+}

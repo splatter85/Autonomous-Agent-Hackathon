@@ -1,0 +1,95 @@
+{
+  "pin": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "reviewer": "Qualification worker independent of choreography, effects and seated Worker implementation",
+  "method": "Inspected original visible-Chromium rendered frames decoded in native presentation order, every frame 0 through the recorded last index for the listed focal/scene region. Time and frame numbers index the original 25 fps WebM. Additional enlarged native frame spans resolve gaze, physical contacts, foreground layering and prop interactions. A timestamp-matched MP4 is retained for normal-speed playback. Compact sources and receipt hashes identify the actual capture. Studio music here is a synthetic 120 BPM clock. Ordinary measured audio and working hand constraints have their own independent records.",
+  "rows": [
+    {
+      "key": "bell-join-atlas",
+      "rawSha256": "a52abfa137fe2087427c85aee7746335f1cca7b953f40c9d03f2ab66295bd571",
+      "viewSha256": "1f75aa162c6b0ebed7a9f355c7ebcd2511e9340082073197f5c67aac8222bb8b",
+      "nativeFrames": 552,
+      "firstReviewed": 0,
+      "lastReviewed": 551,
+      "durationSeconds": 22.04,
+      "region": "bell-and-partner",
+      "review": "Frames 0 through 551 in order. The right dancer arrives first, Bell rolls in from the outer right, stops with visible space between the two chassis and answers the arm hit. The visitor rolls out before the remaining dancer finishes; the sweeping cyan/violet light and the low horizontal haze then clear from the empty aisle. Both wheel pairs remain visually distinct above their floor contact during the shared response."
+    },
+    {
+      "key": "late-arrival-pixel",
+      "rawSha256": "9a2c7fdf2f4e888aae4ce499066b5bc2d6575b6a2a34deb31a77d49424352c5b",
+      "viewSha256": "c311287e1de6d338fe1ee8e82357167d9afbd7e586e43f539ea07c4f67ee6684",
+      "nativeFrames": 559,
+      "firstReviewed": 0,
+      "lastReviewed": 558,
+      "durationSeconds": 22.32,
+      "region": "leadSlot",
+      "review": "Frames 0 through 558 in order. Spool crosses the open slot before Pip arrives behind the intake contour. Pip appears late, bends into a catch, points and resumes the ensemble phrase at the open left station. The intake briefly overlaps a limb during travel. The landed shoes and the held arm are clear for the reaction, and the departure returns the opening to an empty floor."
+    },
+    {
+      "key": "wrong-count-nexus",
+      "rawSha256": "b8afaed784ac5b0fed3e6ff09a9438d25a46ec81081c52a22260d612d555bab1",
+      "viewSha256": "7836bd28de87a5eef98dce8bf3e6246b1a5e2608b46604c1a0e45b7484906406",
+      "nativeFrames": 575,
+      "firstReviewed": 0,
+      "lastReviewed": 574,
+      "durationSeconds": 22.96,
+      "region": "leadSlot, plus partnerSlot 0 through 199",
+      "review": "Frames 0 through 574 in lead-slot order and paired witness during the complete comic beat. Spool rolls into a station beside Lark. Spool raises an arm into the visibly wrong wide pose while Lark checks and holds; the pause separates the mistake from the crossed-arm correction. The pair releases back into common rhythm before a staggered departure. The small footprints stay separate and the brass bookshelf ornament remains behind their distinct head silhouettes."
+    },
+    {
+      "key": "bell-investigate-aureus",
+      "rawSha256": "b534290285be57a431c3b7171637616d0f011ed914f0f5a707d913eb15160fe8",
+      "viewSha256": "0ab43fe22af4715d4eda81a87a65a310c349ad8c204ab9f9bc831e571874bd98",
+      "nativeFrames": 547,
+      "firstReviewed": 0,
+      "lastReviewed": 546,
+      "durationSeconds": 21.84,
+      "region": "bell-and-partner, including enlarged frames 168 through 223",
+      "review": "Frames 0 through 546 in order. Bell approaches from the open side of the conservatory and stops an arm's length from the rolling dancer. The restrained leftward gesture and look read as an inspection; the dancer raises, then draws down its forearms without merging into the visitor. Bell leaves on its own wheels while the other character stays in position, then the dancer exits. Both wheel pairs are legible against the pale floor light."
+    },
+    {
+      "key": "solo-atlas",
+      "rawSha256": "3dee00284461740d64e23bd4d9febc79afb27401824c10bc5d955ede2182e8b2",
+      "viewSha256": "6c8384d317f16e272676c5eef579db9fa5bbc7a30b45f00bf73f0ee6ae85d3b6",
+      "nativeFrames": 553,
+      "firstReviewed": 0,
+      "lastReviewed": 552,
+      "durationSeconds": 22.08,
+      "region": "leadSlot",
+      "review": "Frames 0 through 552 in order. One rolling body enters the otherwise empty right spotlight, compresses its arms into the setup, opens to a hit, answers asymmetrically, then returns to the wider phrase. The rose fan follows the floor without washing out either hand or the visor. The fully visible wheel pair stays with the chassis through sway and exit before the floor reflection fades."
+    },
+    {
+      "key": "bell-interrupt-nexus",
+      "rawSha256": "93494be9d70c162fb02dda294beff10531367f04d604eaf86bdf54a857fae6b8",
+      "viewSha256": "d91423941921208f46063211fdb0e49997311a4cc45eac50ba32a1439e917414",
+      "nativeFrames": 562,
+      "firstReviewed": 0,
+      "lastReviewed": 561,
+      "durationSeconds": 22.44,
+      "region": "bell-and-partner",
+      "review": "Frames 0 through 561 in order. The walker steps into the right aisle, then Bell rolls alongside it. The reaching arm arrests and holds while both bodies occupy separate ground marks. The dancer extends away and returns to its phrase as Bell leaves. The two departures are distinguishable from the quick changing beams. Shoes settle separately from the rolling wheels."
+    },
+    {
+      "key": "worker-answer-pixel",
+      "rawSha256": "a3fb7ac59b64f332b6be7046bed5e2086d055abdb1219ed37ff0e44e5c2e15a4",
+      "viewSha256": "2924caaad6ca145951a7492a38c9fde383a49ead73dfd9db6e21bf1e8491874f",
+      "nativeFrames": 559,
+      "firstReviewed": 0,
+      "lastReviewed": 558,
+      "durationSeconds": 22.32,
+      "region": "worker, including enlarged frames 168 through 223",
+      "review": "Frames 0 through 558 in order. The seated Pixel response is small next to the background performance. The upper shoulder and forearm angles change across the two-sided offer while both hands stay anchored at the desk. No theatrical FX accompany this case. This Studio clip shows the idle answer; the ordinary writing and pose-matched records separately establish landed nib/prop contact and measure the bearing differences."
+    },
+    {
+      "key": "work-interruption-aureus",
+      "rawSha256": "7876d06ea76fbc0d3f10c76541e1a830e24a7418681be040fe5eae4f4efbf47e",
+      "viewSha256": "af1a3f2189496611cec31c50b758e2465c88162f22524ce62a81740bc1d3af9c",
+      "nativeFrames": 346,
+      "firstReviewed": 0,
+      "lastReviewed": 345,
+      "durationSeconds": 13.8,
+      "region": "entire scene and bell-and-partner",
+      "review": "Frames 0 through 345 in both views. The rear cast enters and Bell shares a short response in the right aisle. As incoming work takes priority the remaining performer, shafts and low fog clear together around 10.6 s in the recording. The normal desk painting and Aureus remain visible through the end. The accompanying work-state samples enter the assignment capsule intake phase. The show does not resume over the incoming work in the recorded tail."
+    }
+  ]
+}

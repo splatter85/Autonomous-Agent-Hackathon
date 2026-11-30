@@ -4,9 +4,11 @@ Four selectable robots work at one calibrated desk in Bright studio, Teal study,
 
 ## Current delivery and entry packaging
 
-**Current isolated engineering release: Package H, runtime `4695b2e6895744a0e9a5e158784699aaacc813b8`.** [Final visual quality report](work-notes/polish-h-closeout.md) and [delivery receipt](evidence/polish-h/delivery-final.md) cover the comprehensive animation audit, five confirmed runtime corrections, Atlas expression refinement, independent actual-render review and expanded reusable capture utility. On Windows Splatter, use [the Workshop](http://127.0.0.1:58024/prototype/) or its [Studio](http://127.0.0.1:58024/prototype/test-studio.html). Qualified A-G copies, earlier previews and both live desks retain their own releases; AV16 and owner acceptance remain separate.
+**Current isolated engineering release: Package I Phase 2, runtime `b021dd4961e4768822f4d1619549cc0f617c0629`.** [Complete delivery](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-DELIVERY.md) and [qualification](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-QUALIFICATION.md) cover six original lighting/fog looks, authored comedy and solos, Bell/Worker answers, bounded scheduling, repaired floor/work-priority defects and independent actual-motion review. On Windows Splatter, open [the Workshop](http://127.0.0.1:58026/prototype/) or [the Studio](http://127.0.0.1:58026/prototype/test-studio.html). Qualified A–H and I Phase 1 copies, earlier previews and both live desks retain their own releases. AV16 and owner visual/listening/fatigue acceptance remain separate.
 
-C21 preserves the qualified Package D runtime and adds independently verified packaging. The [current closeout](work-notes/c21-closeout.md) and [evidence index](evidence/c21/README.md) distinguish engineering qualification, native filing, publication, actual destination checks and remaining acceptance. Use the [distribution guide](../RUNTIME_DISTRIBUTION.md) to export a commit-pinned viewer for either entry. Runtime and animation changes remain canonical; each desk's read-only adapter stays with that entry. A release copy can be served independently and does not depend on the canonical checkout at run time.
+The dense neon quartet measured 16.7–16.8 ms p95 frame intervals versus Phase 1's 8.4 ms on this host, with one 33.3 ms interval. Idle and measured landed-writing p95 remained 8.4 ms. The bounded six-minute session cleared theater ownership while whole-viewer heap grew; the delivery report preserves these limits and the first interrupted session.
+
+C21 preserves the qualified Package D runtime and adds independently verified packaging. The [C21 closeout](work-notes/c21-closeout.md) and [evidence index](evidence/c21/README.md) distinguish engineering qualification, native filing, publication, actual destination checks and remaining acceptance. Use the [distribution guide](../RUNTIME_DISTRIBUTION.md) to export a commit-pinned viewer for either entry. Runtime and animation changes remain canonical; each desk's read-only adapter stays with that entry. A release copy can be served independently and does not depend on the canonical checkout at run time.
 
 The actual Hermes Stage4 destination has been independently checked. The later Hermes adapter passed a bounded real source-to-screen check and poll recovery; [coverage, consistent-cut and restart qualification](work-notes/c21-adapter-qualification.md) remain open. The default static observation configuration remains disabled.
 
@@ -179,8 +181,8 @@ Actual maintained receipts animate only when a new accepted source occurrence in
 ## Animation Test Studio (Package F)
 
 Open [test-studio.html](test-studio.html) for the searchable, ten-module rehearsal page.
-It uses this same canonical renderer in explicitly isolated synthetic mode, with 222 direct controls
-and 27 documented coupled/source conditions after Package I Phase 1. Select a case, choose scene settings, then Play or Replay.
+It uses this same canonical renderer in explicitly isolated synthetic mode, with 240 direct controls
+and 27 documented coupled/source conditions after Package I Phase 2. Select a case, choose scene settings, then Play or Replay.
 Pause/Resume and 0.5x/1x/2x affect visual playback; sound auditions retain natural timing.
 Stop and Reset clear the synthetic run. Source attachment, sandbox jobs and automatic DJ are disabled.
 Normal viewer settings and discovery history are untouched.
@@ -191,7 +193,7 @@ The office scenes now use three original supporting colleagues: tall plated **La
 
 Package G adds `office.country-hat` and `office.smoke-break`, and extends `office.desk-pop` with continuous forward bookmarks through the flash, recoil/casing, impact, falling chips, lowered board, ten-second hold, retraction and full stow. Studio keeps its soundtrack and source disabled; these rehearsals do not change saved owner music or the normal counter. The copier remains in every ordinary room independently of temporary office scenes.
 
-[Current Package G closeout](work-notes/polish-g-closeout.md),
+[Package G closeout](work-notes/polish-g-closeout.md),
 [Package G delivery](evidence/polish-g/delivery-final.md),
 [original F inventory](work-notes/polish-f-event-inventory.md),
 [Package F closeout](work-notes/polish-f-closeout.md),
@@ -217,4 +219,19 @@ The Worker alternates individual shoulder lifts and coupled elbow motion, visibl
 
 Studio's **Music performance** category supplies 15 synthetic 120 BPM rehearsals for scores, formations, entrances, Worker idle/working and interruption. **Dancers and floor** spans the wide quartet; solo/capture preserve its geometry. Working capture labels describe the passage; use the normal-speed 17,000 ms contact bookmark to inspect the nib and sheet. Studio does not open owner music or a live source.
 
-Core owners are `music-performance.mjs`, `performance-beat-grid.mjs` and `worker-groove.mjs`, integrated through the existing DJ, rigs, application loop and Studio. [Research](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/RESEARCH.md), [delivery](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/DELIVERY.md), [independent qualification](evidence/polish-i/qualification/README.md) and [Phase 2 handoff](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE1-HANDOFF.md). Lighting, fog, comedy, solos, advanced combinations and extended-session qualification remain Phase 2.
+Core owners are `music-performance.mjs`, `performance-beat-grid.mjs` and `worker-groove.mjs`, integrated through the existing DJ, rigs, application loop and Studio. [Research](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/RESEARCH.md), [delivery](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/DELIVERY.md), [independent qualification](evidence/polish-i/qualification/README.md) and [Phase 2 handoff](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE1-HANDOFF.md). This historical Phase 1 boundary is extended by the completed Phase 2 below.
+
+
+## Theatrical performances and comedy (Package I Phase 2)
+
+The six original routines now combine with six authored looks or the bare office: Boy Band **Amber arc, Rose fan, Velvet mist** and K-Pop **Prism cross, Relay blades, Neon tide**. Visible ceiling fixtures anchor sweeps and intersections; shallow pools and low translucent fog follow the calibrated foreground surface. Existing office illumination and actual desk/Worker depth remain. Most scheduled shows stay unlit.
+
+Authored stories include a late arrival, wrong count with recognition and recovery, a true solo, Bell investigating or interrupting, a rare Bell join and an occasional Worker answer. Lark, Pip, Spool and service Spool retain distinct acting. Together/cascade entrances and exits supplement left/right/split travel and line/chevron/stagger formations. Solo and focal comedy use the open right aisle; incidental group actors can pass behind physical equipment.
+
+`performance-variations.mjs` supplies seeded weighted choices, compatibility, rarity, admitted-performance gaps and elapsed cooldowns. `performance-effects.mjs` renders finite ceiling fixtures, beams, pools and wisps inside the existing performance owner. Actual audible media position and measured rhythm remain the timing source. There is no second music clock, perpetual render loop or work-state owner.
+
+Accepted current work changes and single event cues cancel the stage; unchanged heartbeats do not restart it. Local writing cues wait for nib landing and preserve the hand/pen/page solution. Stop, Reset, mute, reduced/hidden presentation, context/source changes and disposal clear owned performance nodes without replay.
+
+Studio adds 18 public recipes. **Ceiling lights and full stage** exposes fixtures and depth; the existing dancer/contact views retain their purpose. Full source-bound review, all 16 Worker/room contexts, real writing, natural recurrence, 11 lifecycle gates and matched performance measurements are documented.
+
+[Theater research](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-EFFECTS-RESEARCH.md) · [score and scheduling design](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-PERFORMANCE-DESIGN.md) · [independent lighting/fog review](evidence/polish-i-phase2/comedy-author/independent-effects-review.md) · [independent solo/writing review](evidence/polish-i-phase2/worker-review/FINAL-MOTION-REVIEW.md) · [independent cascade review](evidence/polish-i-phase2/qualification/root-cascade-review.md) · [source-priority evidence method](evidence/polish-i-phase2/source-priority-method.md) · [final delivery](../../docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-DELIVERY.md).

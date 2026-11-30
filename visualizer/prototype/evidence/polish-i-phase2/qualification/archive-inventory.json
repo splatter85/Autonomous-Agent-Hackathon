@@ -1,0 +1,476 @@
+{
+  "root": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2",
+  "candidate": "b021dd4961e4768822f4d1619549cc0f617c0629",
+  "workingAndFailed": {
+    "c650284": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284",
+      "files": 1543,
+      "bytes": 2002872833,
+      "byExtension": {
+        ".jpg": {
+          "files": 492,
+          "bytes": 223442585
+        },
+        ".json": {
+          "files": 81,
+          "bytes": 56038835
+        },
+        ".log": {
+          "files": 2,
+          "bytes": 2144
+        },
+        ".png": {
+          "files": 956,
+          "bytes": 1571589129
+        },
+        ".webm": {
+          "files": 12,
+          "bytes": 151800140
+        }
+      }
+    },
+    "combined-light-trials": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\combined-light-trials",
+      "files": 436,
+      "bytes": 547953785,
+      "byExtension": {
+        ".jpg": {
+          "files": 143,
+          "bytes": 60222874
+        },
+        ".json": {
+          "files": 21,
+          "bytes": 15756632
+        },
+        ".png": {
+          "files": 269,
+          "bytes": 433620196
+        },
+        ".webm": {
+          "files": 3,
+          "bytes": 38354083
+        }
+      }
+    },
+    "floor-pixels-after-sole": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-pixels-after-sole",
+      "files": 32,
+      "bytes": 3315713,
+      "byExtension": {
+        ".jpg": {
+          "files": 7,
+          "bytes": 1688395
+        },
+        ".json": {
+          "files": 1,
+          "bytes": 23109
+        },
+        ".png": {
+          "files": 24,
+          "bytes": 1604209
+        }
+      }
+    },
+    "floor-pixels-before": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-pixels-before",
+      "files": 31,
+      "bytes": 3109997,
+      "byExtension": {
+        ".jpg": {
+          "files": 6,
+          "bytes": 1487383
+        },
+        ".json": {
+          "files": 1,
+          "bytes": 23109
+        },
+        ".png": {
+          "files": 24,
+          "bytes": 1599505
+        }
+      }
+    },
+    "floor-trials-v2": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\floor-trials-v2",
+      "files": 546,
+      "bytes": 711241583,
+      "byExtension": {
+        ".jpg": {
+          "files": 158,
+          "bytes": 71672618
+        },
+        ".json": {
+          "files": 28,
+          "bytes": 22138614
+        },
+        ".png": {
+          "files": 356,
+          "bytes": 567504305
+        },
+        ".webm": {
+          "files": 4,
+          "bytes": 49926046
+        }
+      }
+    },
+    "focal-trials-v3": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\focal-trials-v3",
+      "files": 635,
+      "bytes": 888570879,
+      "byExtension": {
+        ".jpg": {
+          "files": 148,
+          "bytes": 68575172
+        },
+        ".json": {
+          "files": 35,
+          "bytes": 22942092
+        },
+        ".png": {
+          "files": 447,
+          "bytes": 732677697
+        },
+        ".webm": {
+          "files": 5,
+          "bytes": 64375918
+        }
+      }
+    },
+    "registered-integrated": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\registered-integrated",
+      "files": 462,
+      "bytes": 549115296,
+      "byExtension": {
+        ".jpg": {
+          "files": 144,
+          "bytes": 62958176
+        },
+        ".json": {
+          "files": 22,
+          "bytes": 15225608
+        },
+        ".png": {
+          "files": 293,
+          "bytes": 433472507
+        },
+        ".webm": {
+          "files": 3,
+          "bytes": 37459005
+        }
+      }
+    },
+    "sanity-bell-1": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\sanity-bell-1",
+      "files": 102,
+      "bytes": 159579258,
+      "byExtension": {
+        ".jpg": {
+          "files": 7,
+          "bytes": 3463341
+        },
+        ".json": {
+          "files": 6,
+          "bytes": 5344927
+        },
+        ".png": {
+          "files": 88,
+          "bytes": 138413918
+        },
+        ".webm": {
+          "files": 1,
+          "bytes": 12357072
+        }
+      }
+    },
+    "sanity-bell-2": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\sanity-bell-2",
+      "files": 103,
+      "bytes": 161202390,
+      "byExtension": {
+        ".jpg": {
+          "files": 7,
+          "bytes": 3554135
+        },
+        ".json": {
+          "files": 6,
+          "bytes": 5385133
+        },
+        ".png": {
+          "files": 89,
+          "bytes": 139902276
+        },
+        ".webm": {
+          "files": 1,
+          "bytes": 12360846
+        }
+      }
+    },
+    "sanity-bell-3": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\sanity-bell-3",
+      "files": 143,
+      "bytes": 181537471,
+      "byExtension": {
+        ".jpg": {
+          "files": 45,
+          "bytes": 20817113
+        },
+        ".json": {
+          "files": 7,
+          "bytes": 5444157
+        },
+        ".mp4": {
+          "files": 1,
+          "bytes": 1414895
+        },
+        ".png": {
+          "files": 89,
+          "bytes": 141631882
+        },
+        ".webm": {
+          "files": 1,
+          "bytes": 12229424
+        }
+      }
+    }
+  },
+  "final": {
+    "cold-deployed": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\cold-deployed",
+      "files": 3,
+      "bytes": 375195,
+      "byExtension": {
+        ".jpg": {
+          "files": 2,
+          "bytes": 354526
+        },
+        ".json": {
+          "files": 1,
+          "bytes": 20669
+        }
+      }
+    },
+    "cold-inherited": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\cold-inherited",
+      "files": 3,
+      "bytes": 4951000,
+      "byExtension": {
+        ".json": {
+          "files": 1,
+          "bytes": 21145
+        },
+        ".png": {
+          "files": 2,
+          "bytes": 4929855
+        }
+      }
+    },
+    "contexts": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\contexts",
+      "files": 1,
+      "bytes": 454309,
+      "byExtension": {
+        ".json": {
+          "files": 1,
+          "bytes": 454309
+        }
+      }
+    },
+    "films": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\films",
+      "files": 2030,
+      "bytes": 2523377342,
+      "byExtension": {
+        ".jpg": {
+          "files": 705,
+          "bytes": 260124391
+        },
+        ".json": {
+          "files": 100,
+          "bytes": 70200365
+        },
+        ".png": {
+          "files": 1211,
+          "bytes": 2019133207
+        },
+        ".webm": {
+          "files": 14,
+          "bytes": 173919379
+        }
+      }
+    },
+    "fx-independent-details": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\fx-independent-details",
+      "files": 28,
+      "bytes": 18255733,
+      "byExtension": {
+        ".jpg": {
+          "files": 21,
+          "bytes": 14916061
+        },
+        ".png": {
+          "files": 7,
+          "bytes": 3339672
+        }
+      }
+    },
+    "gates": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\gates",
+      "files": 13,
+      "bytes": 6843579,
+      "byExtension": {
+        ".json": {
+          "files": 12,
+          "bytes": 53264
+        },
+        ".webm": {
+          "files": 1,
+          "bytes": 6790315
+        }
+      }
+    },
+    "gates-native-window-and-picker": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\gates-native-window-and-picker",
+      "files": 3,
+      "bytes": 21215,
+      "byExtension": {
+        ".json": {
+          "files": 3,
+          "bytes": 21215
+        }
+      }
+    },
+    "native-chrome-visibility": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\native-chrome-visibility",
+      "files": 1,
+      "bytes": 12175,
+      "byExtension": {
+        ".json": {
+          "files": 1,
+          "bytes": 12175
+        }
+      }
+    },
+    "soak": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\soak",
+      "files": 3,
+      "bytes": 396827,
+      "byExtension": {
+        ".json": {
+          "files": 3,
+          "bytes": 396827
+        }
+      }
+    },
+    "soak-retry": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\soak-retry",
+      "files": 3,
+      "bytes": 487643,
+      "byExtension": {
+        ".json": {
+          "files": 3,
+          "bytes": 487643
+        }
+      }
+    },
+    "studio": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\studio",
+      "files": 5,
+      "bytes": 934518,
+      "byExtension": {
+        ".jpg": {
+          "files": 4,
+          "bytes": 621931
+        },
+        ".json": {
+          "files": 1,
+          "bytes": 312587
+        }
+      }
+    },
+    "timing": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\timing",
+      "files": 1,
+      "bytes": 39844,
+      "byExtension": {
+        ".json": {
+          "files": 1,
+          "bytes": 39844
+        }
+      }
+    },
+    "writing": {
+      "path": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\b021dd4\\writing",
+      "files": 2,
+      "bytes": 18762178,
+      "byExtension": {
+        ".json": {
+          "files": 1,
+          "bytes": 314298
+        },
+        ".webm": {
+          "files": 1,
+          "bytes": 18447880
+        }
+      }
+    }
+  },
+  "versionedEvidence": {
+    "failed-c650284": {
+      "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284",
+      "files": 23,
+      "bytes": 15247915,
+      "byExtension": {
+        ".json": {
+          "files": 12,
+          "bytes": 171940
+        },
+        ".mp4": {
+          "files": 11,
+          "bytes": 15075975
+        }
+      }
+    },
+    "films": {
+      "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films",
+      "files": 14,
+      "bytes": 18788340,
+      "byExtension": {
+        ".mp4": {
+          "files": 14,
+          "bytes": 18788340
+        }
+      }
+    },
+    "floor-repair": {
+      "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\floor-repair",
+      "files": 3,
+      "bytes": 675033,
+      "byExtension": {
+        ".jpg": {
+          "files": 1,
+          "bytes": 200203
+        },
+        ".json": {
+          "files": 1,
+          "bytes": 2735
+        },
+        ".png": {
+          "files": 1,
+          "bytes": 472095
+        }
+      }
+    },
+    "receipts": {
+      "path": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\receipts",
+      "files": 14,
+      "bytes": 205198,
+      "byExtension": {
+        ".json": {
+          "files": 14,
+          "bytes": 205198
+        }
+      }
+    }
+  },
+  "notes": "Private retained archive includes raw recordings, native painted samples and all consecutive decoded review sheets. Versioned evidence includes matching MP4 viewing copies and compact machine/human receipts. Sizes count files as stored, without filesystem block overhead or deduplication."
+}

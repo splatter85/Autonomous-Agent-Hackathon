@@ -1,0 +1,124 @@
+{
+  "GAP-bootstrap": {
+    "prefix": "Package I Phase 2 source-priority checks use private authored publications and decoded fixture audio. The app clears optional theater for current working-item/phase changes and accepted one-event receipt, intake or outbound cues; unchanged heartbeats remain quiet. Multi-packet catch-up deliberately has no occurrence cue. These checks establish presentation precedence, not actual producer coverage, destination evidence or owner acceptance.",
+    "evidence": [
+      "visualizer/prototype/qa/polish-i2-source-priority.mjs",
+      "visualizer/prototype/qa/polish-i2-session.mjs"
+    ]
+  },
+  "JRN-visualizer-av-qualification": {
+    "title": "Trace Package I theater, comedy, source priority and preserved animation qualification",
+    "prefix": "Package I Phase 2 adds explicit headed native capture, source hashes, every-frame decoding with presentation timestamps, and frame-count/time-matched viewing copies. Use polish-i2-films for authored stories and lighting, contexts for the four Workers and rooms plus repeated cleanup, writing-review for ordinary decoded-audio participation and controlled hand contacts, session for ordinary interruption gates and elapsed sessions, performance for matched ABBA timing, source-priority for working-item and single-event cuts, and preservation for immutable exports and prior native records. Capture/decoding, independent visual review, controlled sampling and actual elapsed playback are separate evidence. Consult the campaign delivery and qualification records for the final source pin and results.",
+    "evidence": [
+      "visualizer/prototype/qa/animation-audit/full-motion.py",
+      "visualizer/prototype/qa/polish-i2-checks.mjs",
+      "visualizer/prototype/qa/polish-i2-contexts.mjs",
+      "visualizer/prototype/qa/polish-i2-films.mjs",
+      "visualizer/prototype/qa/polish-i2-performance.mjs",
+      "visualizer/prototype/qa/polish-i2-preservation.py",
+      "visualizer/prototype/qa/polish-i2-session.mjs",
+      "visualizer/prototype/qa/polish-i2-source-priority.mjs",
+      "visualizer/prototype/qa/polish-i2-writing-review.mjs",
+      "visualizer/prototype/performance-effects.test.mjs",
+      "visualizer/prototype/performance-variations.test.mjs"
+    ],
+    "aliases": [
+      "Package I Phase 2 native films",
+      "all-frame presentation timestamps",
+      "six-minute ordinary session",
+      "theater cleanup",
+      "Bell floor contact",
+      "same-item source priority"
+    ]
+  },
+  "JRN-visualizer-observations": {
+    "prefix": "The Phase 2 app compares prior and newly accepted current activity before replacing the view. Working A to working B or a phase change preempts optional choreography even when both cuts are busy. Explicit accepted receipt, intake and outbound occurrences also clear the stage without stopping the actual music deck. The source-priority regression preserves a valid defect/repair pair, the initial catch-up fixture error and the corrected single-contiguous-event evidence. Observation reducers and producers retain their existing contract; theater does not create work or authority.",
+    "evidence": [
+      "visualizer/prototype/qa/polish-i2-source-priority.mjs",
+      "visualizer/prototype/qa/polish-i2-session.mjs"
+    ],
+    "aliases": [
+      "current working item replacement",
+      "one-event source cut",
+      "catch-up remains quiet"
+    ]
+  },
+  "SRC-visualizer-awareness": {
+    "prefix": "Phase 2 Worker answers blend an authored left/right shoulder cue inside the existing seated amplitude and contact solver. Working movement still needs the pen-down eligibility and reduced writing budget. The app shares normal source, work, role, context, hidden, reduced-motion, mute and disposal cancellation with the entire finite stage, including Bell, lights and fog. Read performance-variations for the authored cue and the ordinary writing/contact companion for its evidence.",
+    "evidence": [
+      "visualizer/prototype/performance-variations.mjs",
+      "visualizer/prototype/qa/polish-i2-writing-review.mjs",
+      "visualizer/prototype/qa/polish-i2-source-priority.mjs"
+    ],
+    "aliases": [
+      "authored Worker answer",
+      "contact-safe shared shoulder cue",
+      "source work priority"
+    ]
+  },
+  "SRC-visualizer-campaign": {
+    "title": "Find Package I theatrical performances, comedy, qualification and immutable delivery",
+    "prefix": "Package I Phase 2 extends the six existing original routines with six ceiling-lighting looks, optional low fog, late arrival, wrong-count recovery, solo, Bell investigation/interruption/rare joining and Worker answers. A bounded policy combines cast, formation, travel styles and effects on the existing actual-audio lifecycle. The canonical guide and checkpoint/distribution records route to the Phase 2 design, independent full-motion qualification, repaired defects, preserved Phase 1 administrative recovery and new immutable preview. Root owns target-branch publication; main and live contest desks retain their separate boundaries.",
+    "evidence": [
+      "visualizer/prototype/performance-effects.mjs",
+      "visualizer/prototype/performance-variations.mjs",
+      "visualizer/prototype/office-boss.mjs",
+      "visualizer/prototype/qa/polish-i2-preservation.py",
+      "visualizer/prototype/qa/polish-i2-films.mjs"
+    ],
+    "aliases": [
+      "Package I Phase 2 A-D",
+      "theatrical performance effects",
+      "authored comedy",
+      "immutable Phase 2 preview"
+    ]
+  },
+  "SRC-visualizer-rig": {
+    "title": "Find grounded performers, theatrical lighting and contact-preserving Worker articulation",
+    "prefix": "Phase 2 mounts finite ceiling plates, yokes and rotating lamp barrels in rear-stage coordinates. Beam origins follow each actual lens, with floor pools and front/rear translucent fog around the cast; the full stage stays behind foreground work. Six genre-specific looks and none reuse the score beat and teardown owner. Authored story support paths create late arrival, an early plant with caught/recovery poses, solo and Bell exchanges. Bell and its right-side partner use exposed floor contacts at the office skirting; backward-compatible boss articulation keeps old callers unchanged. Worker answers reuse the seated hand-preserving solver.",
+    "evidence": [
+      "visualizer/prototype/performance-effects.mjs",
+      "visualizer/prototype/performance-effects.test.mjs",
+      "visualizer/prototype/performance-variations.mjs",
+      "visualizer/prototype/performance-variations.test.mjs",
+      "visualizer/prototype/office-boss.mjs",
+      "visualizer/prototype/qa/polish-i2-contexts.mjs",
+      "visualizer/prototype/qa/polish-i2-writing-review.mjs"
+    ],
+    "aliases": [
+      "ceiling fixture lens origin",
+      "floor fog depth",
+      "Bell join grounded aisle",
+      "late dancer and wrong-count recovery",
+      "true solo"
+    ]
+  },
+  "SRC-visualizer-sound": {
+    "prefix": "The Phase 2 theater sampler uses the existing performance beat and phase; it creates no separate music clock, audio player or perpetual rendering loop. Musical accents use measured beat phrases rather than song-section recognition. Ordinary variation admission uses elapsed time plus occurrence gaps, tempo compatibility, bounded history and weighted rarity; plain and no-effects shows remain common. The decoded fixture sessions verify actual deck continuity while source work cancels optional visuals. The Studio retains its explicitly synthetic clock, and physical listening/fatigue remains independent.",
+    "evidence": [
+      "visualizer/prototype/performance-effects.mjs",
+      "visualizer/prototype/performance-variations.mjs",
+      "visualizer/prototype/qa/polish-i2-session.mjs",
+      "visualizer/prototype/qa/polish-i2-performance.mjs"
+    ],
+    "aliases": [
+      "musical phrase lighting",
+      "elapsed occurrence cooldown",
+      "rare Bell join",
+      "plain no-effects performances"
+    ]
+  },
+  "SURF-operators-workshop": {
+    "prefix": "The Package I Phase 2 Studio exposes seven lighting choices including none, seven authored story variations, work interruption and together/cascade travel combinations through the same canonical score. The full-stage inspection view includes ceiling fixtures; event bookmarks identify anticipation, mistake, notice, recovery, Bell exchange and Worker answer counts. Ordinary admission remains bounded and automatic only on suitable real playback. Source facts, work contacts and the fixed office remain authoritative.",
+    "evidence": [
+      "visualizer/prototype/performance-effects.mjs",
+      "visualizer/prototype/performance-variations.mjs",
+      "visualizer/prototype/qa/polish-i2-contexts.mjs"
+    ],
+    "aliases": [
+      "Ceiling lights and full stage",
+      "theater and comedy Studio selectors",
+      "score story bookmarks"
+    ]
+  }
+}

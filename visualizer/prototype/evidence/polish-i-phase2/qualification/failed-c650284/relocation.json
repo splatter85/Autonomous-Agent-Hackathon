@@ -1,0 +1,105 @@
+{
+  "candidate": "c650284f8bcd4a5bea91a20a3c8b6c4f8ea769dc",
+  "status": "Rejected by native floor-contact inspection; keep the original raw recordings intact. The viewing copies in this directory are the original encoded files.",
+  "rows": [
+    {
+      "key": "bell-interrupt-nexus",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\bell-interrupt-nexus\\motion\\nexus-dance.story-bell-interrupt-study-take0\\page@08f1141f7cec867213dc9e11bd48197d.webm",
+      "nativeSha256": "57ad61d01e0c91814b0e00ad384771ad2e9d710c5a9fb356aafc30a9b067ce38",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\bell-interrupt-nexus.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\bell-interrupt-nexus.mp4",
+      "viewingSha256": "b20b0a08875fb3ed897108f01ef2a498b465ac890cdfb6654ee29cfc242e8a4c",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\bell-interrupt-nexus.json"
+    },
+    {
+      "key": "bell-investigate-aureus",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\bell-investigate-aureus\\motion\\aureus-dance.story-bell-investigate-conservatory-take0\\page@fcd13c9de78e8acdc8cf8a82cfc9aab8.webm",
+      "nativeSha256": "8e95cbd0eb973ed35ff16778b2cf63c490415b2e4a5ac80fc75eb83164e332e1",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\bell-investigate-aureus.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\bell-investigate-aureus.mp4",
+      "viewingSha256": "f0c87c7c5a0e3cdf944e1b4a60514a63eebf589ff0bbb8026b3077fd57638e73",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\bell-investigate-aureus.json"
+    },
+    {
+      "key": "bell-join-atlas",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\bell-join-atlas\\motion\\atlas-dance.story-bell-join-observatory-take0\\page@7f13da82b2ca6e9c259c34ed75991801.webm",
+      "nativeSha256": "d2bd8642c9ff66f685e469085985e56a11ff242dac894121a78cd60cd407d50b",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\bell-join-atlas.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\bell-join-atlas.mp4",
+      "viewingSha256": "b083c93660869d7b4fee1542b4f2afddb489ac112febfe65c3bd5da753752f98",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\bell-join-atlas.json"
+    },
+    {
+      "key": "late-arrival-pixel",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\late-arrival-pixel\\motion\\pixel-dance.story-late-arrival-bright-take0\\page@efb59c21b7e0cc0186d23a7d8926921d.webm",
+      "nativeSha256": "48d49d559014769cf97a25aa277c79856a412e1610c4cea64fd0d1c44cf7ed25",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\late-arrival-pixel.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\late-arrival-pixel.mp4",
+      "viewingSha256": "205cb2fa8a2f6f0bff19a90bb5bb7a9e2140de72b8368eee74400438842b6b08",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\late-arrival-pixel.json"
+    },
+    {
+      "key": "solo-atlas",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\solo-atlas\\motion\\atlas-dance.story-solo-observatory-take0\\page@8055285f2cde9a36bdddf456a4a721e6.webm",
+      "nativeSha256": "0c8753ad0ea29864ed503d058b2feda6b01e548f85fa164f41b6c12b7066e405",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-atlas.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\solo-atlas.mp4",
+      "viewingSha256": "ce7ed8abb92fef6aa0ad81c8475663a0cd0629ff745556a610b7347a091fbfab",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\solo-atlas.json"
+    },
+    {
+      "key": "solo-aureus",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\solo-aureus\\motion\\aureus-dance.story-solo-conservatory-take0\\page@4509d9846be2576d075139c8668fd4a2.webm",
+      "nativeSha256": "967db07bf141975094acb45bc73d27c93e5f865717f5d669c24e3280b63d9a30",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-aureus.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\solo-aureus.mp4",
+      "viewingSha256": "8ae6eb62d7a9240ba42e7fef71923dc9a9404b4ba82db9a548484793e6783928",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\solo-aureus.json"
+    },
+    {
+      "key": "solo-nexus",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\solo-nexus\\motion\\nexus-dance.story-solo-study-take0\\page@30177e715461a5a8c5809385b13f7f41.webm",
+      "nativeSha256": "b2499389e2274bc2a2399f41fa1f09c1f0b5a7c6824844293ed470cbe4dadd5c",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-nexus.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\solo-nexus.mp4",
+      "viewingSha256": "682b7fd71ccd9678e731259a08b4d023a38a18505e73b2ae82e69519d93e5618",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\solo-nexus.json"
+    },
+    {
+      "key": "solo-pixel",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\solo-pixel\\motion\\pixel-dance.story-solo-bright-take0\\page@6597f7fdae93c53df8feba409ceaf50f.webm",
+      "nativeSha256": "f1cb04908408b0d384c2e4f84c3d9f576af26144e89b4e0d47ae6e334d31fafb",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\solo-pixel.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\solo-pixel.mp4",
+      "viewingSha256": "ecf9cd61c2cdbb4a45f54b560a87c01106664904dd864647dc200846a23e15ac",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\solo-pixel.json"
+    },
+    {
+      "key": "work-interruption-aureus",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\work-interruption-aureus\\motion\\aureus-dance.story-work-interruption-conservatory-take0\\page@cfabd05bc7b833f872ce302854bf47b2.webm",
+      "nativeSha256": "f65fc4d69b3bffe6954f3754d4a74a5991635525399f0625c45f48c6bee87d29",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\work-interruption-aureus.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\work-interruption-aureus.mp4",
+      "viewingSha256": "7649af4f5d0fb0834bee4602c11803145c23b620f32127cac500d7d2bd0414b8",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\work-interruption-aureus.json"
+    },
+    {
+      "key": "worker-answer-pixel",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\worker-answer-pixel\\motion\\pixel-dance.story-worker-answer-bright-take0\\page@0fc5433e882bf6aca436aa210c31b4a0.webm",
+      "nativeSha256": "cab626902ca5c17b574eb63f5841c3130a0a2ba31b6d835509cf2b8da10f5ffb",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\worker-answer-pixel.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\worker-answer-pixel.mp4",
+      "viewingSha256": "001e063013c75e15bd88281e6f290307f2ceef6353e73beeff7c462c9ad79a87",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\worker-answer-pixel.json"
+    },
+    {
+      "key": "wrong-count-nexus",
+      "originalNative": "C:\\Users\\splat\\agent-visualizer-visual-audits\\package-i-phase2\\c650284\\films\\wrong-count-nexus\\motion\\nexus-dance.story-wrong-count-study-take0\\page@44fc9b160f728eecb33bdf5673d8318f.webm",
+      "nativeSha256": "48a4e209aa8762fb85afe0200db6d722198e0a785b2f2afef2bd602e54c5f7fd",
+      "viewingAtCapture": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\films\\wrong-count-nexus.mp4",
+      "viewingNow": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\films\\wrong-count-nexus.mp4",
+      "viewingSha256": "11f308ca74bf50ceaa21bc6faa82fdd11cd85b3a1ed41dabe29e00ebd79fc9fc",
+      "receipt": "C:\\Users\\splat\\source\\repos\\autonomous-agent-hackathon-visualizer-polish-f-20261129\\visualizer\\prototype\\evidence\\polish-i-phase2\\qualification\\failed-c650284\\receipts\\wrong-count-nexus.json"
+    }
+  ]
+}

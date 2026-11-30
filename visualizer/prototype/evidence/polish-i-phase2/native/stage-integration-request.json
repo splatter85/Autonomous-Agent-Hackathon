@@ -1,0 +1,15 @@
+{
+  "operation": "integrate",
+  "item_id": "agent-visualizer-polish-i-phase2",
+  "integration": {
+    "source_commit": "b021dd4961e4768822f4d1619549cc0f617c0629",
+    "target_commit": "b021dd4961e4768822f4d1619549cc0f617c0629",
+    "target_ref": "refs/heads/work/agent-visualizer-polish-f-20261129"
+  },
+  "evidence": [
+    "Qualified runtime b021dd4961e4768822f4d1619549cc0f617c0629 is already the exact F target HEAD on Windows Splatter; root alone owns integration.",
+    "visualizer/prototype/evidence/polish-i-phase2/preservation/precloseout.json verifies all 103 immutable Git/disk/HTTP payloads, 137 closed static edges, 12 prior copies/1117 payloads and all 55 unrelated work records. New preview 127.0.0.1:58026; both cold probes pass.",
+    "Metadata/evidence/native/NAV/RAM closeout and remote branch publication follow the runtime pin; no merge into main or live desk deployment."
+  ],
+  "expected_revision": "bed14d546c8cbf9bf8e557335e7282386a2688a87ffbe1d62e92195e96bb5cd0"
+}

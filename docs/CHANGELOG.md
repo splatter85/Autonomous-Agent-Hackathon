@@ -428,6 +428,34 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-66b2dae3c777b06551e1",
+  "title": "Package I - Music Performance Choreography",
+  "summary": "All four native stages are complete. Qualified Phase2 runtime b021dd4961e4768822f4d1619549cc0f617c0629 preserves Phase1 playback/hand-contact/work ownership and A-H functionality under final regression. The source-disabled 103-file standalone is at package-i-phase2-b021dd4, preview 127.0.0.1:58026; older copies/listeners are preserved. Acceptance here is the assigned engineering campaign only; AV16 actual-producer/destination/restart, owner visual, physical listening and subjective fatigue remain separate. Final records-only NAV/RAM and remote publication follow this filing without changing runtime or live desks.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-i",
+    "why": "Rick authorized all remaining Phase2 work, native Package I completion, NAV/RAM, publication and a new immutable standalone preview on the isolated F branch.",
+    "checks": [
+      "Phase1 recovery published 7d5aaab12370c33d924ea540d64629e29dbf3e74; I1-I3 complete and unchanged; exact original uncommitted evidence and prior RAM/NAV preserved.",
+      "363 Node tests, 240 callable Studio actions, 288 structural scores, all 16 Worker/room pairs in 46 rendered rehearsals. Fourteen final films / 7577 native frames with independent non-author complete ordered-motion review; separate actual-audio writing and work-cancellation reviews.",
+      "Eleven effective ordinary boundary gates, 28 repeated lifecycle cycles, a completed 360.192-second session / 8 decks / 3 natural shows; first interrupted attempt and bounded whole-viewer heap growth retained.",
+      "Matched performance discloses dense quartet p95 16.7-16.8 ms versus Phase1 8.4 ms, one 33.3 ms interval; idle/writing p95 8.4 ms. No physical speaker/fatigue acceptance claim.",
+      "Preserved 12 prior copies / 1117 payloads and 55 unrelated native items; 103 new exact Git/disk/HTTP payloads / 137 dependency edges, manifest 7054aab2c576890b1e229e52ef87fd12c45635cb087f24910569ddedf987cfc3, two cold probes pass.",
+      "Three requested native GPT-6.2 Astra Ultra helpers rotated research, implementation and independent review; root alone integrated Git and native records. No main merge, live desk deployment or contest submission."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-669395d5986c4e37c286",
   "title": "F6 - Consolidated qualification and release",
   "summary": "F6 engineering qualification passes. Exact frozen runtime is already published to isolated F target. New immutable 88-file preview serves on loopback58022; original F1/F2 preview58021 and all live entry copies remain unchanged.",
@@ -522,6 +550,34 @@ Derived from closeout results; agents write each result once.
       "All 265 Node tests pass, including 13 new registry/performer checks.",
       "Final Windows browser dispatch coverage: 200 direct controls and 27 references; nine modules and canonical variants verified.",
       "Independent source review and exact hashes recorded in evidence/polish-f/review/README.md."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-54a71ccd83b0294d670b",
+  "title": "Phase 2 - Theatrical effects and comedic variations",
+  "summary": "Engineering scope complete at b021dd4961e4768822f4d1619549cc0f617c0629. New immutable 103-file preview on port 58026; final metadata/NAV/RAM/publication sequence is recorded in PHASE2-DELIVERY.md. Confirmed rendering and source-priority defects repaired and independently re-reviewed. Dense FX timing cost, bounded whole-viewer memory growth and interrupted first soak disclosed. Independent AV16, owner visual, physical listening and subjective fatigue gates remain unchanged. No main merge or live desk deployment.",
+  "status": "completed",
+  "date": "2026-11-29",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "agent-visualizer-polish-i-phase2",
+    "why": "Rick explicitly assigned the remaining Package I work and authorized engineering/native completion on the isolated F branch while preserving real-work priority and prior deliveries.",
+    "checks": [
+      "363/363 Node tests; 240 callable Studio actions / 27 references / 12 deferred outcomes; 288 scores / 23328 half beats; 46 rendered contexts across all 16 Worker/room pairs.",
+      "14 final source-bound films / 7577 frames with independent non-author continuous ordered-frame review. Separate actual-audio writing 1138 frames and source-interruption 465 frames. All six looks plus bare office reviewed; focal depth/contact repairs passed.",
+      "11/11 effective actual-audio lifecycle gates, including trusted native Chrome hidden/visible; 28 repeated lifecycle cycles with zero detached owned theater nodes. Successful uninterrupted 360.192-second ordinary session: 8 decks / 3 natural shows.",
+      "12 matched ABBA windows / 5153 RAF intervals: idle and writing p95 8.40 ms; dense quartet mean window p95 16.75 ms vs Phase1 8.40, one 33.3 ms frame. Six-minute whole-viewer post-GC heap grew ~1.06 MB; no all-day leak/fatigue claim.",
+      "Preservation precloseout.json: 12 prior copies / 1117 payloads, all 55 unrelated native items and all57 order. New 103 Git/disk/HTTP hashes, 137 dependency edges, default source disabled; two cold probes checked89 unique resources each.",
+      "docs/campaigns/AGENT-VISUALIZER-POLISH-I/PHASE2-QUALIFICATION.md and qualification/qualification-index.json bind final evidence/driver versions. No physical speaker audition or AV16 expansion performed."
     ]
   }
 }

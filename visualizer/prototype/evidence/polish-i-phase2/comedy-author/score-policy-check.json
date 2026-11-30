@@ -1,0 +1,211 @@
+{
+  "scope": "Author deterministic structure and policy checks. This is controlled sampling, separate from independent native motion and physical owner fatigue.",
+  "source": {
+    "music-performance.mjs": {
+      "sha256": "bb969cbfb4a574c0c2245429713c6e3ecd95f0c8d791643259ec7432b4a947b1",
+      "bytes": 25567,
+      "crlf": 0
+    },
+    "office-boss.mjs": {
+      "sha256": "c3abfabd7439164560c62a7b2269a780cba3d12f8fcc90a64cc74ad6608b3025",
+      "bytes": 7062,
+      "crlf": 0
+    },
+    "performance-variations.mjs": {
+      "sha256": "2f285e149b6512996d26860429789809066bc734dea9031daf4fd2a7cc71fb00",
+      "bytes": 11150,
+      "crlf": 0
+    },
+    "performance-variations.test.mjs": {
+      "sha256": "57f653a6ec01e443d7cfa7642cc9da133c8deba1d8bee2b10b3b31f25211e82d",
+      "bytes": 11771,
+      "crlf": 0
+    },
+    "performance-effects.mjs": {
+      "sha256": "ba334820c8ad388ab53de58bd28cfd714478f5129d21e0dde2e32286edbbd132",
+      "bytes": 12161,
+      "crlf": 0
+    }
+  },
+  "policy": {
+    "seed": 37,
+    "ordinaryOccurrences": 6000,
+    "elapsedMsBetween": 140000,
+    "bpm": 120,
+    "alternateGenres": true,
+    "count": {
+      "plain": 4956,
+      "late-arrival": 281,
+      "wrong-count": 203,
+      "solo": 201,
+      "bell-investigate": 105,
+      "bell-interrupt": 66,
+      "bell-join": 13,
+      "worker-answer": 175
+    },
+    "effects": {
+      "none": 4615,
+      "prism-cross": 396,
+      "amber-arc": 377,
+      "relay-blades": 255,
+      "rose-fan": 231,
+      "velvet-mist": 65,
+      "neon-tide": 61
+    },
+    "style": {
+      "cascade / together": 940,
+      "together / together": 4381,
+      "together / cascade": 679
+    },
+    "pairedFeatures": {
+      "plain / none": 3776,
+      "late-arrival / none": 224,
+      "plain / prism-cross": 325,
+      "bell-investigate / none": 91,
+      "worker-answer / none": 135,
+      "late-arrival / amber-arc": 16,
+      "plain / relay-blades": 223,
+      "bell-join / none": 13,
+      "wrong-count / none": 155,
+      "plain / rose-fan": 199,
+      "plain / amber-arc": 307,
+      "wrong-count / prism-cross": 18,
+      "solo / none": 166,
+      "plain / velvet-mist": 65,
+      "wrong-count / rose-fan": 8,
+      "bell-interrupt / none": 55,
+      "solo / prism-cross": 10,
+      "plain / neon-tide": 61,
+      "wrong-count / amber-arc": 16,
+      "bell-investigate / prism-cross": 10,
+      "wrong-count / relay-blades": 6,
+      "late-arrival / prism-cross": 16,
+      "worker-answer / prism-cross": 11,
+      "bell-interrupt / prism-cross": 6,
+      "late-arrival / relay-blades": 13,
+      "worker-answer / relay-blades": 7,
+      "solo / amber-arc": 14,
+      "late-arrival / rose-fan": 12,
+      "solo / relay-blades": 6,
+      "solo / rose-fan": 5,
+      "bell-interrupt / amber-arc": 5,
+      "worker-answer / rose-fan": 7,
+      "worker-answer / amber-arc": 15,
+      "bell-investigate / amber-arc": 4
+    },
+    "barePlain": 3776,
+    "minFeatureOccurrenceGap": 3
+  },
+  "motion": {
+    "travelCases": 144,
+    "frameSamples": 69264,
+    "samplesPerBeat": 12,
+    "minimumHorizontalCenterGap": 57.37615740740739
+  },
+  "initialAssertionInvestigation": {
+    "variation": "plain",
+    "entrance": "left",
+    "character": "pixel",
+    "count": 2,
+    "slot": 1,
+    "foot": 1,
+    "from": 39.916666666666664,
+    "to": 40,
+    "route0": 39.908256880733944,
+    "route1": 40,
+    "worldX0": -41.61896843011257,
+    "worldX1": -70.9,
+    "opacity": 0,
+    "pathBoundaries": [
+      39.90909090909091,
+      40
+    ],
+    "inBetween": [
+      {
+        "beat": 39.916666666666664,
+        "planted": true,
+        "lift": 0
+      },
+      {
+        "beat": 39.921875,
+        "planted": false,
+        "lift": 0.1590361318066016
+      },
+      {
+        "beat": 39.92708333333333,
+        "planted": false,
+        "lift": 0.7227983155456741
+      },
+      {
+        "beat": 39.932291666666664,
+        "planted": false,
+        "lift": 1.6085482417911408
+      },
+      {
+        "beat": 39.9375,
+        "planted": false,
+        "lift": 2.6789855119768617
+      },
+      {
+        "beat": 39.94270833333333,
+        "planted": false,
+        "lift": 3.76818127927811
+      },
+      {
+        "beat": 39.947916666666664,
+        "planted": false,
+        "lift": 4.707298935830181
+      },
+      {
+        "beat": 39.953125,
+        "planted": false,
+        "lift": 5.35076553296517
+      },
+      {
+        "beat": 39.95833333333333,
+        "planted": false,
+        "lift": 5.59883709370672
+      },
+      {
+        "beat": 39.963541666666664,
+        "planted": false,
+        "lift": 5.413059960704572
+      },
+      {
+        "beat": 39.96875,
+        "planted": false,
+        "lift": 4.8222315107896065
+      },
+      {
+        "beat": 39.973958333333336,
+        "planted": false,
+        "lift": 3.9179362637623854
+      },
+      {
+        "beat": 39.979166666666664,
+        "planted": false,
+        "lift": 2.8403493346970663
+      },
+      {
+        "beat": 39.984375,
+        "planted": false,
+        "lift": 1.756507841479106
+      },
+      {
+        "beat": 39.989583333333336,
+        "planted": false,
+        "lift": 0.8344184241233279
+      },
+      {
+        "beat": 39.994791666666664,
+        "planted": false,
+        "lift": 0.21701447812301922
+      },
+      {
+        "beat": 40,
+        "planted": true,
+        "lift": 0
+      }
+    ]
+  }
+}

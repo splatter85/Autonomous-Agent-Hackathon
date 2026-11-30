@@ -1,0 +1,1 @@
+{"code":"unavailable","detail":"[Errno 2] No such file or directory: 'C:\\\\Users\\\\splat\\\\AppData\\\\Local\\\\Temp\\\\package-i2-nav-report-1.json'","message":"Local NAV I/O is unavailable.","os_error":{"errno":2},"outcome":"error","profile":"eutonos.tokenslang.nav-read.v1"}
