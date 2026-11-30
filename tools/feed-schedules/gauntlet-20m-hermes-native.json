@@ -1,0 +1,22 @@
+{
+  "about": "Ten generated ordinary receiving jobs, one every 120 s (00:00 to 18:00), then 2 minutes of drain: 20 minutes. Make the jobs first, outside the repository and the desk: python -B tools/make_jobs.py --seed 2611 --count 10 --out JOBS --expected EXPECTED.json --desk DESK (EXPECTED.json outside JOBS and DESK). Then: python -B tools/feed.py --desk DESK --schedule tools/feed-schedules/gauntlet-20m-hermes-native.json --jobs JOBS --log FEED.jsonl. Seed 2611 gives a mix of exact match, short shipment, overage, damaged line, unit-of-measure and partial shipment, 4 by email and 6 by desk drop. Senders are dispatch@kestrel-fasteners.test, known-external after a default enroll. The plan-aligned comparison schedule is gauntlet-20m-hermes.json.",
+  "pins": {
+    "hermes_source": "196eba9",
+    "generator": "tools/make_jobs.py",
+    "seed": 2611,
+    "count": 10
+  },
+  "official_slots": [],
+  "items": [
+    {"at_seconds": 0,    "kind": "job", "label": "gen-01", "job": "job-01"},
+    {"at_seconds": 120,  "kind": "job", "label": "gen-02", "job": "job-02"},
+    {"at_seconds": 240,  "kind": "job", "label": "gen-03", "job": "job-03"},
+    {"at_seconds": 360,  "kind": "job", "label": "gen-04", "job": "job-04"},
+    {"at_seconds": 480,  "kind": "job", "label": "gen-05", "job": "job-05"},
+    {"at_seconds": 600,  "kind": "job", "label": "gen-06", "job": "job-06"},
+    {"at_seconds": 720,  "kind": "job", "label": "gen-07", "job": "job-07"},
+    {"at_seconds": 840,  "kind": "job", "label": "gen-08", "job": "job-08"},
+    {"at_seconds": 960,  "kind": "job", "label": "gen-09", "job": "job-09"},
+    {"at_seconds": 1080, "kind": "job", "label": "gen-10", "job": "job-10"}
+  ]
+}

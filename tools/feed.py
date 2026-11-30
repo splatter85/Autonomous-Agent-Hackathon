@@ -1,6 +1,6 @@
 """Paced feeder: send a schedule of receiving jobs to a disposable desk, one at a time, at planned times.
 
-    python -B tools/feed.py --desk DESK --schedule SCHEDULE.json --log FEED.jsonl [--dry-run]
+    python -B tools/feed.py --desk DESK --schedule SCHEDULE.json --log FEED.jsonl [--jobs JOBS] [--dry-run]
 
 SCHEDULE.json:
     {"records": [{"source": "<folder of purchase-order.csv / dock-count.csv>", "po": "PO-..."}],
@@ -9,7 +9,7 @@ SCHEDULE.json:
 Paths are relative to the repository. Sources inside a folder with SHA256SUMS or MANIFEST.sha256 are checked
 against it. Optional header keys ("about", "pins", "slots" mapping a shared plan's offer IDs to labels or
 UNSUPPORTED, "official_slots") are carried for the record; UNSUPPORTED slots are printed and logged, never sent.
-`kind` is a free slot for later kinds; only smtp and drop are sent today.
+`kind` is a free slot for later kinds; smtp, drop and job are sent today.
 
   smtp  a .eml fixture is sent with its body untouched and fresh headers: To (the desk mailbox recorded by the
         watcher in DESK/.inbox-watch.json), Message-ID and Date. A packing-slip .csv is first composed into an
@@ -17,6 +17,9 @@ UNSUPPORTED, "official_slots") are carried for the record; UNSUPPORTED slots are
         setup/sample.py does (build_message). SMTP goes only to the loopback Mailpit in DESK/mail.json.
   drop  a folder holding ticket.md and the slip is copied byte for byte to DESK/desk-drop/<label>.ready, built
         in a .staging folder and renamed (ech8_run.drop_ready), so the watcher never sees half a drop.
+  job   {"kind": "job", "job": "job-01", ...}: a folder that tools/make_jobs.py wrote under --jobs (outside the
+        desk). Every file is checked against its SHA256SUMS; its records go to DESK/records/<po>/ with the
+        others, then its mail/message.eml is sent as smtp above, or its desk-drop/ folder dropped as above.
 
 Before the first send, each records folder is copied to DESK/records/<po>/ (identical files are kept; a file
 with other bytes is refused). The SMTP and drop code is ech8_run.py's (smtp_deliver, drop_ready); the loopback
@@ -64,7 +67,7 @@ def _load(name: str, path: Path):
 ech8 = _load('ech8_run_for_feed', ECH8_DIR / 'ech8_run.py')
 sample = _load('sample_for_feed', REPO / 'setup' / 'sample.py')
 
-KINDS = ('smtp', 'drop')
+KINDS = ('smtp', 'drop', 'job')
 COMPOSERS = ('ech5', 'sample-761')
 LABEL = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,60}')
 DONE = ('sent', 'refused', 'dropped', 'uncertain', 'pending')  # a label with any of these is never resent
@@ -148,7 +151,10 @@ def load_schedule(path: Path) -> dict:
         last = at
         if item.get('kind') not in KINDS:
             raise FeedError(f'{label}: kind {item.get("kind")!r} is not sent by this feeder (only {", ".join(KINDS)})')
-        if not isinstance(item.get('source'), str):
+        if item['kind'] == 'job':
+            if not isinstance(item.get('job'), str) or not LABEL.fullmatch(item['job']):
+                raise FeedError(f'{label}: a job item names a generated job folder in "job" (for example job-01)')
+        elif not isinstance(item.get('source'), str):
             raise FeedError(f'{label}: source must be a repository path')
         if item.get('compose') not in (None, *COMPOSERS):
             raise FeedError(f'{label}: compose must be one of {", ".join(COMPOSERS)}')
@@ -226,8 +232,12 @@ def build_email(item: dict, mailbox: str) -> tuple[str, list, bytes, str]:
         raw = sample.build_message(mailbox, data).as_bytes()
     else:
         raise FeedError(f'{item["label"]}: smtp needs a .eml, or a .csv slip with "compose"')
+    return fresh_headers(raw, item['label'], mailbox)
+
+
+def fresh_headers(raw: bytes, label: str, mailbox: str) -> tuple[str, list, bytes, str]:
     sender, _ = ech8.mail_endpoints(raw)
-    mid = message_id(item['label'], sender)
+    mid = message_id(label, sender)
     raw = with_headers(raw, {'To': mailbox, 'Message-ID': mid, 'Date': formatdate(localtime=True)})
     return sender, [mailbox], raw, mid
 
@@ -239,18 +249,62 @@ def drop_files(item: dict) -> dict:
     return {p.relative_to(folder).as_posix(): pinned(p) for p in sorted(folder.rglob('*')) if p.is_file()}
 
 
-def records_plan(desk: Path, schedule: dict) -> list[tuple[Path, bytes, bool]]:
-    """[(target, bytes, already there)] for every records file; refuses a target with other bytes."""
-    plan = []
+def load_job(jobs: Path, job_id: str) -> dict:
+    """A tools/make_jobs.py job folder: {'meta', 'records', 'mail' | 'drop'}, every file checked against its
+    SHA256SUMS; a file that is missing, changed or not listed is refused."""
+    folder = jobs / job_id
+    try:
+        listed = {}
+        for line in (folder / 'SHA256SUMS').read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                digest, rel = line.split(None, 1)
+                listed[rel.strip().lstrip('*')] = digest
+        on_disk = {p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()} - {'SHA256SUMS'}
+        if on_disk != set(listed):
+            raise FeedError(f'job {job_id}: files differ from its SHA256SUMS ({sorted(on_disk ^ set(listed))})')
+        files = {}
+        for rel, digest in listed.items():
+            data = (folder / rel).read_bytes()
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise FeedError(f'job {job_id}: {rel} does not match its SHA256SUMS')
+            files[rel] = data
+        meta = json.loads(files['job.json'])
+    except (OSError, ValueError, KeyError) as exc:
+        raise FeedError(f'job {job_id} cannot be read from the jobs folder ({type(exc).__name__}: {exc})') from None
+    if not (isinstance(meta, dict) and isinstance(meta.get('po'), str) and LABEL.fullmatch(meta['po'])
+            and meta.get('route') in ('smtp', 'drop')):
+        raise FeedError(f'job {job_id}: job.json needs a plain po and route smtp or drop')
+    job = {'meta': meta, 'records': {rel.split('/', 1)[1]: data for rel, data in files.items()
+                                     if rel.startswith('records/') and rel.count('/') == 1}}
+    if meta['route'] == 'smtp':
+        job['mail'] = files.get('mail/message.eml')
+    else:
+        job['drop'] = {rel.split('/', 1)[1]: data for rel, data in files.items() if rel.startswith('desk-drop/')}
+    if not job['records'] or not (job.get('mail') or (job.get('drop') or {}).get('ticket.md')):
+        raise FeedError(f'job {job_id}: needs records/*.csv and mail/message.eml or desk-drop/ticket.md')
+    return job
+
+
+def records_plan(desk: Path, schedule: dict, jobs: dict | None = None) -> list[tuple[Path, bytes, bool]]:
+    """[(target, bytes, already there)] for every records file (schedule records, then each generated job's);
+    refuses a target with other bytes."""
+    wanted = []
     for entry in schedule.get('records') or []:
         folder = source_path(entry['source'])
         files = [p for p in sorted(folder.iterdir()) if p.is_file() and p.suffix.lower() == '.csv']
         if not files:
             raise FeedError(f'records {entry["source"]} holds no .csv files')
-        for path in files:
-            data, target = pinned(path), desk / 'records' / entry['po'] / path.name
-            if target.exists() and target.read_bytes() != data:
-                raise FeedError(f'{shown_path(target, desk)} exists with other bytes; use a fresh desk')
+        wanted += [(entry['po'], path.name, pinned(path)) for path in files]
+    for job in (jobs or {}).values():
+        wanted += [(job['meta']['po'], name, data) for name, data in sorted(job['records'].items())]
+    plan, seen = [], {}
+    for po, name, data in wanted:
+        target = desk / 'records' / po / name
+        if seen.setdefault(target, data) != data:
+            raise FeedError(f'two sources give {shown_path(target, desk)} different bytes')
+        if target.exists() and target.read_bytes() != data:
+            raise FeedError(f'{shown_path(target, desk)} exists with other bytes; use a fresh desk')
+        if all(t != target for t, _, _ in plan):
             plan.append((target, data, target.exists()))
     return plan
 
@@ -301,12 +355,12 @@ def finished_labels(rows: list) -> dict:
 # --- run -------------------------------------------------------------------------------------------------
 
 def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, sleep=time.sleep,
-        poll: float = 5.0) -> int:
+        poll: float = 5.0, jobs: Path | None = None) -> int:
     desk, log = desk.resolve(), log.resolve()
     host, port, http, mailbox = check_targets(desk, log)
     schedule = load_schedule(schedule_path)
     items = schedule['items']
-    if any(i['kind'] == 'smtp' for i in items) and not mailbox:
+    if any(i['kind'] in ('smtp', 'job') for i in items) and not mailbox:
         if not dry:
             raise FeedError('start the desk\'s inbox watcher first (watch, with --mailpit): it records the mailbox')
         mailbox = 'receiving@agentware.test'
@@ -314,10 +368,26 @@ def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, 
     rows = read_log(log)
     done = finished_labels(rows)
     starts = [r['started_at'] for r in rows if r.get('event') == 'start' and 'started_at' in r]
-    plan = records_plan(desk, schedule)
+    job_ids = sorted({i['job'] for i in items if i['kind'] == 'job'})
+    if job_ids and jobs is None:
+        raise FeedError('the schedule names generated jobs: pass --jobs, the folder tools/make_jobs.py wrote')
+    if jobs is not None:
+        jobs = jobs.resolve()
+        if ech8.inside(jobs, desk) or ech8.inside(desk, jobs):
+            raise FeedError('refused: the jobs folder must be outside the desk')
+    loaded = {job_id: load_job(jobs, job_id) for job_id in job_ids}
+    plan = records_plan(desk, schedule, loaded)
     built = {}
     for item in items:  # build everything first: a bad fixture stops the feed before anything is sent
-        built[item['label']] = build_email(item, mailbox) if item['kind'] == 'smtp' else drop_files(item)
+        if item['kind'] == 'job':
+            job = loaded[item['job']]
+            item['source'] = f'job:{item["job"]} {job["meta"]["po"]}'
+            item['route'] = job['meta']['route']
+            built[item['label']] = (fresh_headers(job['mail'], item['label'], mailbox) if 'mail' in job
+                                    else job['drop'])
+        else:
+            item['route'] = item['kind']
+            built[item['label']] = build_email(item, mailbox) if item['kind'] == 'smtp' else drop_files(item)
     print(f'Desk {shown_path(desk)}: SMTP {host}:{port} (loopback), mailbox {mailbox or "-"}, '
           f'{len(items)} item(s) over {items[-1]["at_seconds"]:.0f}s, log {shown_path(log)}')
     unsupported = [s.get('id') for s in schedule.get('slots') or []
@@ -335,7 +405,7 @@ def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, 
             print(f'  records: {"keep" if there else "would copy"} {shown_path(target, desk)}')
         for item in items:
             what = built[item['label']]
-            detail = (f'from {what[0]}, Message-ID {what[3]}' if item['kind'] == 'smtp' else
+            detail = (f'from {what[0]}, Message-ID {what[3]}' if item['route'] == 'smtp' else
                       f'-> desk-drop/{item["label"]}.ready ({len(what)} files)')
             state = f'skip ({done[item["label"]]})' if item['label'] in done else 'would send'
             print(f'  +{item["at_seconds"]:>6.0f}s  {item["label"]:<24} {item["kind"]:<5} {state}: '
@@ -386,7 +456,7 @@ def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: flo
         timespec='seconds')
     base = dict(label=label, kind=item['kind'], source=item['source'], planned_at_seconds=item['at_seconds'],
                 planned_utc=planned)
-    if item['kind'] == 'smtp':
+    if item['route'] == 'smtp':
         sender, recipients, raw, mid = what
         append(log, result='pending', message_id=mid, **base)
         try:
@@ -415,12 +485,13 @@ def main(argv=None) -> int:
     ap.add_argument('--schedule', required=True, type=Path)
     ap.add_argument('--log', required=True, type=Path, help='append-only feed log (jsonl), outside the desk')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--jobs', type=Path, help='folder written by tools/make_jobs.py, for "kind": "job" items')
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(errors='replace')
     try:
-        return run(args.desk, args.schedule, args.log, args.dry_run)
+        return run(args.desk, args.schedule, args.log, args.dry_run, jobs=args.jobs)
     except KeyboardInterrupt:
         print('Interrupted before sending started.')
         return 130

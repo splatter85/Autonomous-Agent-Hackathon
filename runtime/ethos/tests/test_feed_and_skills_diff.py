@@ -231,6 +231,95 @@ class FeedTest(FeedBase):
         self.assertIn('UNSUPPORTED slots', out)
 
 
+make_jobs = load('make_jobs_under_test', REPO / 'tools' / 'make_jobs.py')
+
+
+class MakeJobsTest(FeedBase):
+    def generate(self, seed=11, count=10):
+        jobs, expected = make_jobs.make_jobs(seed, count, 'kestrel-fasteners.test', 'receiving@agentware.test')
+        out, exp = self.root / 'jobs', self.root / 'private' / 'expected.json'
+        make_jobs.write(out, exp, self.desk, jobs, expected)
+        return out, exp, expected
+
+    def test_jobs_are_distinct_cover_the_mix_and_repeat_from_the_seed(self):
+        jobs, expected = make_jobs.make_jobs(11, 10, 'kestrel-fasteners.test', 'r@agentware.test')
+        self.assertEqual((jobs, expected), make_jobs.make_jobs(11, 10, 'kestrel-fasteners.test', 'r@agentware.test'))
+        other, _ = make_jobs.make_jobs(12, 10, 'kestrel-fasteners.test', 'r@agentware.test')
+        self.assertNotEqual(jobs, other)
+        rows = expected['jobs'].values()
+        self.assertEqual(len({r['po'] for r in rows}), 10)
+        self.assertEqual(len({r['shipment'] for r in rows}), 10)
+        self.assertEqual({r['situation'] for r in rows}, set(make_jobs.SITUATIONS))
+        self.assertEqual({r['route'] for r in rows}, {'smtp', 'drop'})
+        exact = [r for r in rows if r['situation'] == 'exact-match']
+        self.assertFalse(any(i['differs'] for r in exact for i in r['items']))
+        self.assertTrue(all(any(i['differs'] for i in r['items']) for r in rows
+                            if r['situation'] not in ('exact-match', 'unit-of-measure')))
+        uom = [i for r in rows if r['situation'] == 'unit-of-measure' for i in r['items'] if i['slip_uom'] == 'PK']
+        self.assertTrue(uom and all(i['units_per_pack'] > 1 and not i['differs'] for i in uom))
+
+    def test_expected_outcomes_stay_out_of_the_inputs_and_the_desk(self):
+        out, exp, expected = self.generate()
+        self.assertFalse(make_jobs.inside(exp, out) or make_jobs.inside(exp, self.desk))
+        words = (b'situation', b'differs', b'ordered_each', b'short-shipment', b'exact-match', b'expected')
+        for path in out.rglob('*'):
+            if path.is_file():
+                data = path.read_bytes()
+                for word in words:
+                    self.assertNotIn(word, data, f'{path.name} holds {word!r}')
+        jobs, expected = make_jobs.make_jobs(11, 2, 'kestrel-fasteners.test', 'r@agentware.test')
+        for bad_out, bad_exp in ((self.root / 'o1', self.root / 'o1' / 'expected.json'),
+                                 (self.root / 'o2', self.desk / 'expected.json'),
+                                 (self.desk / 'jobs', self.root / 'e3.json'),
+                                 (REPO / 'tmp-jobs', self.root / 'e4.json'),
+                                 (out, self.root / 'e5.json')):
+            with self.assertRaises(make_jobs.JobError):
+                make_jobs.write(bad_out, bad_exp, self.desk, jobs, expected)
+            self.assertFalse(bad_exp.exists())
+        self.assertFalse((REPO / 'tmp-jobs').exists())
+        with self.assertRaises(make_jobs.JobError):
+            make_jobs.make_jobs(1, 2, 'Not A Domain', 'r@agentware.test')
+
+    def test_the_feeder_sends_generated_jobs_and_refuses_a_changed_one(self):
+        out, _, expected = self.generate(count=2)
+        self.schedule.write_text(json.dumps({'items': [
+            {'at_seconds': 0, 'kind': 'job', 'label': 'g1', 'job': 'job-01'},
+            {'at_seconds': 60, 'kind': 'job', 'label': 'g2', 'job': 'job-02'}]}))
+        with self.assertRaises(feed.FeedError):
+            self.run_feed()  # no --jobs
+        clock = FakeClock()
+        with mock.patch.object(feed.ech8, 'smtp_deliver', self.deliver), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(feed.run(self.desk, self.schedule, self.log, False, clock=clock.time,
+                                      sleep=clock.sleep, jobs=out), 0)
+        for job_id, row in expected['jobs'].items():
+            for name in ('purchase-order.csv', 'dock-count.csv'):
+                self.assertEqual((self.desk / 'records' / row['po'] / name).read_bytes(),
+                                 (out / job_id / 'records' / name).read_bytes())
+        routes = [r['route'] for r in expected['jobs'].values()]
+        self.assertEqual(len(self.sent), routes.count('smtp'))
+        for host, port, sender, recipients, data in self.sent:
+            self.assertEqual((sender, recipients), ('dispatch@kestrel-fasteners.test', ['receiving@agentware.test']))
+            self.assertIn(b'Message-ID: <feed-g', data)
+        drops = sorted(p.name for p in (self.desk / 'desk-drop').iterdir()) if routes.count('drop') else []
+        self.assertEqual(len(drops), routes.count('drop'))
+        self.assertEqual(sorted(r['result'] for r in self.rows() if r.get('result') not in (None, 'pending')),
+                         sorted('sent' if r == 'smtp' else 'dropped' for r in routes))
+        (out / 'job-01' / 'records' / 'dock-count.csv').write_text('changed')
+        self.log = self.root / 'feed-2.jsonl'
+        with self.assertRaises(feed.FeedError):
+            feed.run(self.desk, self.schedule, self.log, True, jobs=out)
+
+    def test_the_native_schedule_names_ten_jobs_two_minutes_apart(self):
+        data = json.loads((REPO / 'tools/feed-schedules/gauntlet-20m-hermes-native.json').read_text())
+        self.assertEqual([i['at_seconds'] for i in data['items']], list(range(0, 1200, 120)))
+        self.assertEqual({i['kind'] for i in data['items']}, {'job'})
+        self.assertEqual(len({i['job'] for i in data['items']}), 10)
+        out, _, _ = self.generate(seed=data['pins']['seed'], count=data['pins']['count'])
+        self.schedule = REPO / 'tools/feed-schedules/gauntlet-20m-hermes-native.json'
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(feed.run(self.desk, self.schedule, self.log, True, jobs=out), 0)
+
+
 class SkillsDiffTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
