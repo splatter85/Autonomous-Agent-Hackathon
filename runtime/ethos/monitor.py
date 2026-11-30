@@ -64,8 +64,9 @@ WAKE_TEXTS = {
                "run.owner_hold: if it is true or unreadable, end your turn without acting. run.enabled false with "
                "no owner hold and "
                "set_by role:worker is the Worker resting between orders, not a stop for you: decide the item. "
-               "The page is the whole message and every text attachment; its findings and verdict are advice, "
-               "so judge traps from the full page yourself. Open an original file only where the page says a "
+               "The page is the whole message and every text attachment; its screen findings and screen summary "
+               "(NO-SCREEN-FINDINGS, SCREEN-FINDINGS or NOT-A-SHIPMENT-SHAPE) say only what a script saw, so judge "
+               "traps from the full page yourself. Open an original file only where the page says a "
                "part was cut or is not text, or when there is no page. In ONE message write the slip copy, any "
                "review-pile note and order.md last, using the order skeleton in your notes; never read an "
                "earlier order and do not re-read what you wrote. If Work requested is Yes and your notes enroll "
@@ -832,6 +833,13 @@ def _spool_attention(root: Path, now: float) -> list[dict]:
             found.append({'issue': 'a write left unfinished in a complete order was moved aside and the item archived '
                                    'without it; check that the order still has every work document',
                           'item': row.get('number'), 'moved_to': row.get('moved_to')})
+    pages = record.get('no_intake_page') if isinstance(record, dict) else None
+    for row in pages if isinstance(pages, list) else []:
+        at = row.get('at') if isinstance(row, dict) else None
+        if type(at) in (int, float) and now - at < SET_ASIDE_ATTENTION_SECONDS:
+            found.append({'issue': 'an inbox item was captured without its Intake page (too large, too slow or '
+                                   'failed to build); Intake reads the original files for it, so check its order',
+                          'item': row.get('number'), 'reason': row.get('reason')})
     return found
 
 
