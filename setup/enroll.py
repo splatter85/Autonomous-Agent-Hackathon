@@ -38,12 +38,14 @@ import argparse
 import asyncio
 import hashlib
 import json
+import role_plan
 import os
 import re
 import shutil
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import uuid
 from contextlib import closing
 from pathlib import Path
@@ -156,10 +158,12 @@ class Enrollment:
         print(f'      {text}', flush=True)
 
     def hermes_cmd(self, profile, *rest):
-        return [self.hermes, *(('-p', profile) if profile and profile != 'default' else ()), *rest]
+        return [self.hermes, '-p', profile or 'default', *rest]
 
     def resume_hint(self) -> str:
-        return f'"{Path(sys.executable).as_posix()}" -B "{Path(__file__).resolve().as_posix()}" --desk "{self.desk.as_posix()}" --resume'
+        command = f'"{Path(sys.executable).as_posix()}" -B "{Path(__file__).resolve().as_posix()}" --desk "{self.desk.as_posix()}" --resume'
+        plan = getattr(self.args, 'role_plan', None)
+        return command + (f' --role-plan "{Path(plan).resolve()}"' if plan else '')
 
     def run(self, argv, *, step, check=True, quiet=False, timeout=180):
         """Run one command (or only print it under --dry-run). Returns CompletedProcess or None."""
@@ -275,10 +279,9 @@ class Enrollment:
             configured = json.loads(got.stdout) if got.returncode == 0 else None
         except ValueError:
             configured = None
-        if configured != self.args.provider:
-            self.note(f'WARNING: `hermes model` names provider {configured!r}, but the roles will use '
-                      f'{self.args.provider!r}. Enter a key for {self.args.provider!r} with `hermes model`, or pass '
-                      'the provider you have a key for with --provider and --model.')
+        requested = sorted({self.settings_for(role)['provider'] for role in ROLES})
+        self.note(f'Hermes default provider: {configured!r}; desk routes: {", ".join(requested)}. '
+                  'Native enrollment turns, not provider labels, verify access. No credentials are read.')
 
     def check_worker_python(self):
         worker_python = shutil.which('python')
@@ -350,7 +353,9 @@ class Enrollment:
         # tool results with short summaries once a session passes the trigger, keeping the newest messages whole.
         # threshold_tokens caps the session before Hermes' model-written compression, the last resort. The session
         # id never changes, so bindings and guards are untouched. Set before the gateways start, so they load it.
-        for profile in ('default', self.intake):
+        # Intake has a desk-owned profile. The user's default config may serve unrelated chats;
+        # never tune it globally from Setup. The default gateway only hosts fresh role sessions.
+        for profile in (self.intake,):
             for key, value in CONTEXT_LIMITS:
                 self.run(self.hermes_cmd(profile, 'config', 'set', key, value), step='Context limits', quiet=True)
         for profile in ('default', self.intake):
@@ -358,6 +363,11 @@ class Enrollment:
 
     def reasoning_for(self, role) -> str:
         return getattr(self.args, 'worker_reasoning', DEFAULT_WORKER_REASONING) if role == 'worker' else self.args.reasoning
+
+    def settings_for(self, role) -> dict:
+        plan = getattr(self.args, 'role_settings', None)
+        return plan[role] if plan else dict(provider=self.args.provider, model=self.args.model,
+                                            reasoning=self.reasoning_for(role))
 
     def profile_home(self, profile) -> Path | None:
         if self.dry:
@@ -388,7 +398,7 @@ class Enrollment:
         for role in ROLES:
             profile, cwd = self.profiles[role], self.cwd(role)
             params = {'title': TITLES[role], 'source': 'cli', 'cwd': cwd.as_posix(),
-                      'provider': self.args.provider, 'model': self.args.model, 'reasoning': self.reasoning_for(role),
+                      **self.settings_for(role),
                       'request_id': uuid.uuid4().hex}
             if role == 'intake':
                 params['toolsets'] = INTAKE_TOOLSETS
@@ -402,11 +412,10 @@ class Enrollment:
             if self.dry:
                 rows[role] = {'session_id': sid or f'<{role} session id from Hermes>', 'profile': profile,
                               'route': f'<route of that session in the {profile} state.db>', 'cwd': cwd.as_posix(),
-                              'title': TITLES[role], 'provider': self.args.provider, 'model': self.args.model,
-                              'reasoning': self.reasoning_for(role), 'source': 'cli', 'tools': ['<as Hermes reports>']}
+                              'title': TITLES[role], **self.settings_for(role), 'source': 'cli', 'tools': ['<as Hermes reports>']}
                 continue
             import monitor
-            gw = await monitor.Gateway.open(None if profile == 'default' else profile)
+            gw = await monitor.Gateway.open(profile)
             try:
                 count = None
                 if not sid:
@@ -427,7 +436,8 @@ class Enrollment:
         problems = []
         if not (isinstance(sid, str) and SESSION_ID.fullmatch(sid)):
             problems.append(f'session id {sid!r} is not local-<64 hex>')
-        wanted = {'model': self.args.model, 'provider': self.args.provider, 'reasoning_effort': self.reasoning_for(role),
+        spec = self.settings_for(role)
+        wanted = {'model': spec['model'], 'provider': spec['provider'], 'reasoning_effort': spec['reasoning'],
                   'source': 'cli', 'title': TITLES[role]}
         problems += [f'{key} is {info.get(key)!r}, wanted {value!r}' for key, value in wanted.items() if info.get(key) != value]
         if not same_path(info.get('cwd') or '', cwd):
@@ -465,6 +475,11 @@ class Enrollment:
                           'authority for this desk. The owner chooses the route.',
                   'roles': {role: {'profile': self.profiles[role], 'title': TITLES[role], 'model': self.args.model,
                                    'reasoning': self.reasoning_for(role)} for role in ROLES}}
+        if getattr(self.args, 'role_settings', None):
+            routes['schema'] = 'ethos.role-routes.v2'
+            routes.pop('provider')
+            for role in ROLES:
+                routes['roles'][role].update(self.settings_for(role))
         bindings = {'schema': 'ethos.role-bindings.v1',
                     'note': 'Written by setup/enroll.py from Hermes readback. Local only; never commit it.',
                     'roles': rows}
@@ -504,9 +519,18 @@ class Enrollment:
                                   'remove that plugin folder (hermes plugins remove) or reconcile it, then run again')
             self.note('same plugin files already installed; kept')
             return
-        for rel in files:
-            (target / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source / rel, target / rel)
+        # Publish the complete plugin in one rename; an interrupted copy never leaves a half-installed guard.
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='.agent-desk-plugin-', dir=target.parent) as scratch:
+            staged = Path(scratch) / target.name
+            staged.mkdir()
+            for rel in files:
+                (staged / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source / rel, staged / rel)
+            if target.exists():
+                raise EnrollError('Plugins', f'{target} appeared during installation',
+                                  'leave it untouched and rerun enrollment after verifying it belongs to this desk')
+            staged.rename(target)
 
     def role_notes(self):
         kind = 'qualified, run-governed' if self.args.qualified_notes else 'held (standby)'
@@ -560,9 +584,10 @@ class Enrollment:
         print(f"""
 {'DRY RUN complete: nothing was created or changed.' if self.dry else 'ENROLL OK: four role sessions, the Intake guard' + (' and the role guard' if self.args.role_guard else '') + ' and notes are in place. Run is still off.'}
 {notes}
-DESK/role-routes.json is the route authority for this desk ({self.args.provider} / {self.args.model}).
+DESK/role-routes.json is the route authority for the four native model/reasoning choices.
 Next:
-  1. Key for the Intake profile (same provider as above, your own key):
+  1. Verify the Intake route {self.settings_for('intake')['provider']} in the separate Intake profile.
+     Reuse a signed-in supported route where available. Do not give setup a password or key:
        hermes -p {self.intake} model
   2. Turn the desk on:
        {py} "{(ETHOS / 'objectives.py').as_posix()}" --root "{d}" run --owner-input "judge setup" --reason "Process the sandbox sample."
@@ -608,7 +633,12 @@ def main(argv=None):
     ap.add_argument('--resume', action='store_true',
                     help='finish an enrollment of this desk that stopped part way; every step is repeated safely')
     ap.add_argument('--dry-run', action='store_true', help='print every command and file; change nothing')
+    ap.add_argument('--role-plan', type=Path, help='JSON file containing exact native routes for four roles')
     args = ap.parse_args(argv)
+    try:
+        args.role_settings = role_plan.select(Path(args.desk).resolve(), args.role_plan, REASONING_LEVELS)
+    except (ValueError, OSError) as exc:
+        ap.error(f'invalid --role-plan: {exc}')
     for stream in (sys.stdout, sys.stderr):  # Hermes prints symbols a cp1252 console cannot show
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(errors='replace')

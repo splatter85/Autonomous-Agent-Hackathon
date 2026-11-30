@@ -3,8 +3,8 @@
   python -B setup/judge.py [--desk PATH] [--provider P --model M --reasoning R] [--port N]
                            [--allow-other-hermes] [--no-prompt] [--no-window]
 
-One console page, in order. Nothing here asks for, reads, prints or stores a model key: the judge enters
-keys only in Hermes.
+One console page, in order. Live qualification requires supported, signed-in native Hermes routes.
+Setup neither reads nor provisions credentials. The model-free Viewer can inspect saved results only.
   1. Hermes: the judge is told to start Hermes and choose and sign in to the model provider in Hermes
      (`hermes model`, then `hermes gateway ensure`); a first setup waits for Enter.
   2. Prerequisites, all checked before anything is created, each with its own next step: 64-bit Python
@@ -29,6 +29,7 @@ and DESK/.launch/judge-timing.json.
 from __future__ import annotations
 
 import argparse
+import role_plan
 import asyncio
 import contextlib
 import json
@@ -159,14 +160,13 @@ def mailpit_image() -> str:
 
 def hermes_steps(provider: str, model: str) -> str:
     return f"""
-STEP 1 of 4  Start Hermes and choose your model provider in Hermes (you do this yourself)
-  This window never asks for, reads or stores a model key. Enter your key only in Hermes, never here, in a chat or
-  in this repository. In a new Command Prompt run:
-      hermes model             choose {provider} and enter your own key there
-      hermes gateway ensure    starts the Hermes gateway the desk talks to
-  Hermes Desktop does the same: open it and choose the provider there.
-  This desk will use {provider} / {model} for all four roles (tested route: openrouter /
-  deepseek/deepseek-v4.1-flash). For another provider run: "{CMD_NAME}" --provider NAME --model MODEL"""
+STEP 1 of 4  Open your existing signed-in Hermes
+  This window does not ask for, read or store credentials. If the selected provider is unavailable, use
+  your existing login in Hermes itself. The console command `hermes gateway ensure` starts its gateway.
+  This desk requests {provider} / {model}. For a different supported native route run:
+      "{CMD_NAME}" --provider NAME --model MODEL
+  No signed-in native route? README.md describes a model-free Viewer preview of saved work.
+  The preview does not run agents or complete new jobs."""
 
 
 class Prerequisites:
@@ -239,27 +239,34 @@ class Prerequisites:
         """Hermes's own readback of the provider it is set to: a name. The key is never read."""
         exe = self.which('hermes') or 'hermes'
         try:
-            done = self.run([exe, 'config', 'get', 'model.provider', '--json'], timeout=120)
+            done = self.run([exe, '-p', 'default', 'config', 'get', 'model.provider', '--json'], timeout=120)
             named = json.loads(done.stdout) if done.returncode == 0 else None
         except (OSError, subprocess.SubprocessError, ValueError):
             named = None
+        plan = getattr(self.args, 'role_settings', None)
+        if plan:
+            providers = ', '.join(sorted({spec['provider'] for spec in plan.values()}))
+            return self.add('Hermes provider', bool(named),
+                            f'Hermes default is {named!r}; planned native providers: {providers}. '
+                            'Enrollment turns must prove these routes work.',
+                            'sign in through Hermes itself, then rerun setup')
         wanted = self.args.provider
         return self.add('Hermes provider', named == wanted,
                         f'Hermes is set to {named!r}' if named else 'Hermes names no model provider yet',
-                        f'run `hermes model`, choose {wanted} and enter your own key in Hermes (or run "{CMD_NAME}" '
-                        '--provider NAME --model MODEL for the provider you chose)')
+                        f'choose {wanted} in your signed-in Hermes or run "{CMD_NAME}" --provider NAME --model MODEL '
+                        'for the route already available in Hermes; otherwise use the README.md inspection preview')
 
     def gateway(self):
         exe = self.which('hermes') or 'hermes'
         action = ('run `hermes gateway ensure` (or open Hermes Desktop), wait until it reports the gateway running, '
                   'then run this again')
         try:
-            done = self.run([exe, 'gateway', 'ensure', '--json'], timeout=240)
+            done = self.run([exe, '-p', 'default', 'gateway', 'ensure', '--json'], timeout=240)
         except (OSError, subprocess.SubprocessError) as exc:
             return self.add('Hermes gateway', False, f'hermes gateway ensure could not run: {exc}', action)
         if done.returncode:
             return self.add('Hermes gateway', False, '`hermes gateway ensure` did not finish', action)
-        problem = self.gateway_probe(None)
+        problem = self.gateway_probe('default')
         return self.add('Hermes gateway', problem is None,
                         'answers (websocket attach)' if problem is None else f'does not answer: {problem}', action)
 
@@ -309,29 +316,34 @@ def judge_start_class(page: Page):
         kept in the log, not shown: this flow says READY only after the Viewer and the final checks."""
 
         async def messages(self, rows):
-            await self.intake_key()
+            await self.intake_key(rows)
             return await super().messages(rows)
 
-        async def intake_key(self):
+        async def intake_key(self, rows):
             entry = self.load_state()['roles'].get('intake') or {}
             if (self.working() or entry.get('native_outcome') == 'completed'
                     or self.progress().get('intake_key_confirmed')):
                 return
             await self.close_gateways()  # nothing held open while the judge works in Hermes
-            profile, provider = start.INTAKE_PROFILE, self.args.provider
+            profile, provider = rows['intake']['profile'], rows['intake']['provider']
+            named = self.hermes_json(profile, 'model.provider')
+            if named == provider:
+                self.note('Intake already names the chosen provider; its native enrollment turn will verify access.')
+                return
             answered = page.ask(f"""
-      One more key, for the Intake profile (you do this yourself, in Hermes)
-      Enrollment has just made the Hermes profile {profile} for the Intake role. It needs your key
-      too. In your other Command Prompt run:
-          hermes -p {profile} model     choose {provider} and enter your own key there
-      This window does not read it.""", 'intake key')
+      Verify the isolated Intake profile in Hermes itself
+      The other roles use your existing login. Intake is kept separate to enforce its file-only guard.
+      In another Command Prompt, select {provider} in the Intake profile:
+          hermes -p {profile} model
+      Use your existing Hermes sign-in if available. Do not paste credentials here.
+      Without a signed-in supported route, use the model-free Viewer preview in README.md instead.""", 'intake key')
             if not answered:
-                self.fail('the Intake profile key was not confirmed (no answer in this window)',
+                self.fail('the Intake profile route was not confirmed (no answer in this window)',
                           f'run `hermes -p {profile} model`, choose {provider}, then {self.rerun}')
             named = self.hermes_json(profile, 'model.provider')
             if named != provider:
                 self.fail(f'Hermes names provider {named!r} for the Intake profile, not {provider!r}',
-                          f'run `hermes -p {profile} model`, choose {provider} and enter your key, then {self.rerun}')
+                          f'choose {provider} and sign in through Hermes itself, then {self.rerun}')
             self.save_progress(intake_key_confirmed=time.time())
             self.note(f'Intake profile provider read back from Hermes: {named} (the key itself is not read)')
 
@@ -378,6 +390,10 @@ def check_ready(desk: Path, port: int, runner, mail_check=mail_problems) -> tupl
     report = getattr(runner, 'report', {}) or {}
     if set(report.get('readback') or {}) != set(start.ROLES):
         problems.append('the four role sessions were not read back over the gateway in this run')
+    import monitor
+    child = monitor.read_json(desk / monitor.STATE_DIR / monitor.CHILD, {})
+    if not start.fresh_monitor_record(child):
+        problems.append('the monitor heartbeat is missing or stale')
     enrollment = report.get('enrollment')
     if isinstance(enrollment, dict):
         open_roles = [r for r in start.ROLES if (enrollment.get(r) or {}).get('native_outcome') != 'completed']
@@ -421,7 +437,7 @@ def agent_prompt(desk: Path) -> str:
             '(quote its line). Stop after that answer.')
 
 
-def ready_page(desk: Path, args, run_line, hermes_rows, clock: Clock) -> str:
+def ready_page(desk: Path, args, run_line, hermes_rows, clock: Clock, *, reused=False) -> str:
     import objectives
     import owner_controls
     import start
@@ -433,10 +449,12 @@ def ready_page(desk: Path, args, run_line, hermes_rows, clock: Clock) -> str:
     d = command_path(desk)
     mail = start.read_mail(desk).get('mailpit_http')
     totals = clock.totals()
+    sessions = ('four existing routes read back and idle; no fresh enrollment claimed' if reused else
+                'four ETHOS role sessions read back; all enrollment turns confirmed')
     return f"""
 READY: Agent Desk is set up, and every check below was observed just now.
 {chr(10).join(hermes_rows)}
-  ok    Sessions         four ETHOS role sessions enrolled, read back over the gateway, each turn completed
+  ok    Sessions         {sessions}
   ok    Processes        one inbox watcher and one monitor running
   ok    Mailpit          loopback only: {mail}
   ok    Viewer           {launch.viewer_url(args.port)}
@@ -477,7 +495,7 @@ def rerun_command(args) -> str:
                         ('--port', args.port), ('--viewer', getattr(args, 'viewer', None)),
                         ('--viewer-current', getattr(args, 'viewer_current', None)),
                         ('--provider', args.provider), ('--model', args.model),
-                        ('--reasoning', args.reasoning)):
+                        ('--reasoning', args.reasoning), ('--role-plan', getattr(args, 'role_plan', None))):
         if value is not None:
             command += [flag, str(value)]
     if args.allow_other_hermes:
@@ -495,7 +513,8 @@ def setup_args(args):
     return argparse.Namespace(compose_project=getattr(args, 'compose_project', COMPOSE_PROJECT),
                               explicit_project=True, desktop_shortcut=False,
                               permissions='full', no_mailpit=False, provider=args.provider, model=args.model,
-                              reasoning=args.reasoning, timeout=args.timeout, port=args.port,
+                              reasoning=args.reasoning, role_plan=getattr(args, 'role_plan', None),
+                              timeout=args.timeout, port=args.port,
                               viewer=getattr(args, 'viewer', None), viewer_current=getattr(args, 'viewer_current', None))
 
 
@@ -530,8 +549,16 @@ def prepare(desk: Path, args, page: Page, clock: Clock, pull_image: bool, run=ru
     if not loopback_only(start.read_mail(desk)):
         raise NotReady('Mailpit', 'mail.json in the desk folder names a Mailpit that is not on loopback only',
                        f'delete mail.json in the desk folder, then {rerun_text(args)}')
+    # Save the Compose project once its loopback endpoints have been verified.
+    from local_files import write_json
+    stamp = desk / '.start' / 'judge-compose-project.json'
+    stamp.parent.mkdir(exist_ok=True)
+    write_json(stamp, {'name': getattr(args, 'compose_project', COMPOSE_PROJECT)}, replace=True)
     with clock.step('Shortcuts', 'setup'):
-        page(f'      shortcuts: {bootstrap.make_shortcuts(desk, setup_args(args))}')
+        result = bootstrap.make_shortcuts(desk, setup_args(args))
+        page(f'      shortcuts: {result}')
+        if result.startswith('WARNING:'):
+            raise NotReady('Shortcuts', result, f'check the desk folder is writable, then {rerun_text(args)}')
 
 
 def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launch.open_window,
@@ -545,11 +572,28 @@ def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launc
     if desk.name.lower() in launch.LIVE_DESK_NAMES:
         raise NotReady('Desk', 'this is the live receiving desk, which the judge setup never touches',
                        f'use the default desk, or another --desk PATH')
+    if not getattr(args, 'viewer_current', None):
+        try:
+            launch.fixed_viewer_manifest(str(Path(getattr(args, 'viewer', None) or REPO / 'visualizer').resolve()))
+        except launch.LaunchError as err:
+            raise NotReady(err.step, err.problem, err.action) from None
+    import enroll
+    try:
+        args.role_settings = role_plan.select(desk, getattr(args, 'role_plan', None), enroll.REASONING_LEVELS)
+    except (OSError, ValueError) as exc:
+        raise NotReady('Role plan', str(exc), 'use the originally enrolled choices or choose a new desk') from None
+    if args.role_settings:
+        instructions = ('STEP 1 of 4  Have your existing Hermes session signed in and running.\n'
+                        '  Setup will ask Hermes for these native role routes:\n' +
+                        '\n'.join(f'    {role}: {spec["provider"]} / {spec["model"]} / {spec["reasoning"]}'
+                                  for role, spec in args.role_settings.items()))
+    else:
+        instructions = hermes_steps(args.provider, args.model)
     if first:
-        if not page.ask(hermes_steps(args.provider, args.model), 'hermes and provider'):
+        if not page.ask(instructions, 'hermes and provider'):
             raise NotReady('Hermes', 'no answer in this window', rerun_text(args))
     else:
-        page(hermes_steps(args.provider, args.model) + '\n  (This desk is already enrolled: not waiting.)')
+        page(instructions + '\n  (This desk is already enrolled: not waiting.)')
     page('\nSTEP 2 of 4  Checking the prerequisites (nothing is created in the desk until all pass)')
     checks = checks or Prerequisites(args, run=run)
     with clock.step('Prerequisite checks', 'prerequisites'):
@@ -573,6 +617,11 @@ def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launc
         applied = launch.apply_env(desk)
         if applied:
             page('      environment from .launch/env.json: ' + ', '.join(applied))
+        if args.role_settings:
+            try:
+                args.role_plan = role_plan.remember(desk, args.role_settings, enroll.REASONING_LEVELS)
+            except (OSError, ValueError) as exc:
+                raise NotReady('Role plan', str(exc), 'verify the desk is writable or choose a new desk') from None
         prepare(desk, args, page, clock, checks.image_missing, run=run)
         import start
         runner = judge_start_class(page)(desk, bootstrap.start_args(setup_args(args)), rerun_text(args), out=page)
@@ -596,7 +645,7 @@ def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launc
     if run_line is None or problems:
         raise NotReady('Readiness', '; '.join(problems) or 'the Run state could not be read',
                        next_action(problems, desk, rerun_text(args)))
-    page(ready_page(desk, args, run_line, hermes_rows, clock))
+    page(ready_page(desk, args, run_line, hermes_rows, clock, reused=not first))
     page.log('judge setup: READY')
     return 0
 
@@ -610,25 +659,34 @@ def parse(argv=None):
     ap.add_argument('--reasoning', default=enroll.DEFAULT_REASONING, choices=enroll.REASONING_LEVELS)
     ap.add_argument('--timeout', type=float, default=900, help='seconds to wait for the enrollment turns')
     ap.add_argument('--port', type=int, default=launch.VIEWER_PORT, help='Viewer loopback port')
-    ap.add_argument('--compose-project', default=COMPOSE_PROJECT,
-                    help='Mailpit project; use a unique name for an isolated qualification desk')
+    ap.add_argument('--compose-project',
+                    help='use a specific Mailpit project; the default is isolated for each fresh desk path')
     viewers = ap.add_mutually_exclusive_group()
     viewers.add_argument('--viewer', help='fixed, commit-pinned Viewer export (default: this package visualizer/)')
     viewers.add_argument('--viewer-current', help='shared Viewer release root for normal development viewing')
     ap.add_argument('--allow-other-hermes', action='store_true', help='accept an untested Hermes version')
     ap.add_argument('--no-prompt', action='store_true', help='do not wait for Enter (scripted runs)')
     ap.add_argument('--no-window', action='store_true', help='do not open the Viewer window')
+    ap.add_argument('--role-plan', type=Path, help='JSON file containing exact native routes for four roles')
     args = ap.parse_args(argv)
+    try:
+        if args.role_plan:
+            args.role_plan = args.role_plan.resolve(strict=True)
+        args.role_settings = role_plan.load(args.role_plan, enroll.REASONING_LEVELS) if args.role_plan else None
+    except (ValueError, OSError) as exc:
+        ap.error(f'invalid --role-plan: {exc}')
     if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', args.provider):
         ap.error('--provider must be a Hermes provider name such as openrouter')
     if not 1024 <= args.port <= 65535:
         ap.error('--port must be between 1024 and 65535')
     if not (args.timeout > 0 and args.timeout != float('inf')):
         ap.error('--timeout must be a positive number of seconds')
-    if not bootstrap.PROJECT_NAME.fullmatch(args.compose_project):
-        ap.error('--compose-project must contain lowercase letters, digits, underscores or hyphens')
     args.desk_given = args.desk is not None
     args.desk = Path(args.desk or DEFAULT_DESK).resolve()
+    if args.compose_project is None:
+        args.compose_project = bootstrap.judge_compose_project(args.desk, legacy=COMPOSE_PROJECT)
+    if not bootstrap.PROJECT_NAME.fullmatch(args.compose_project):
+        ap.error('--compose-project must contain lowercase letters, digits, underscores or hyphens')
     return args
 
 

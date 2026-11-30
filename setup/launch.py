@@ -471,7 +471,7 @@ def ensure_gateways(desk: Path, log, run=subprocess.run, hermes=None):
     hermes = hermes or os.environ.get('HERMES_BIN') or shutil.which('hermes') or 'hermes'
     profiles = ['default'] + ([INTAKE_PROFILE] if (desk / 'role-bindings.json').is_file() else [])
     for profile in profiles:
-        argv = [hermes, *(('-p', profile) if profile != 'default' else ()), 'gateway', 'ensure', '--json']
+        argv = [hermes, '-p', profile, 'gateway', 'ensure', '--json']
         try:
             done = run(argv, capture_output=True, encoding='utf-8', errors='replace', timeout=240)
         except (OSError, subprocess.SubprocessError) as exc:
@@ -499,6 +499,7 @@ def start_args(args):
     return bootstrap.start_args(argparse.Namespace(
         permissions=getattr(args, 'permissions', 'full'), provider=getattr(args, 'provider', None),
         model=getattr(args, 'model', None), reasoning=getattr(args, 'reasoning', None),
+        role_plan=getattr(args, 'role_plan', None),
         timeout=getattr(args, 'timeout', None) or 900))
 
 
@@ -776,6 +777,7 @@ def parse(argv=None):
     ap.add_argument('--reasoning', default=None,
                     help='reasoning effort of a fresh enrollment for the Director, Continuity and Intake (the Setup '
                          "choice); the Worker uses enroll.py's --worker-reasoning (default medium)")
+    ap.add_argument('--role-plan', type=Path, help='verified saved per-role Hermes model and reasoning plan')
     ap.add_argument('--timeout', type=float, default=None, help='seconds start.py waits (the Setup choice, default 900)')
     ap.add_argument('--stop', action='store_true', help=f'{STOP_NAME}: ask, then sign the owner STOP')
     args = ap.parse_args(argv)
@@ -860,13 +862,14 @@ def desktop_folder() -> Path | None:
 
 def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_mailpit=False, provider=None,
                        model=None, reasoning=None, timeout=None, viewer=None, viewer_current=None,
-                       port=None) -> list[str]:
+                       port=None, role_plan=None) -> list[str]:
     """The Launch Desk arguments: Setup's own choices, so a start from the shortcut matches Setup's."""
     extra = ['--compose-project', compose_project] if compose_project else []
     extra += ['--permissions', permissions] if permissions != 'full' else []
     extra += ['--no-mailpit'] if no_mailpit else []
     for flag, value in (('--provider', provider), ('--model', model), ('--reasoning', reasoning)):
         extra += [flag, value] if value else []
+    extra += ['--role-plan', str(role_plan)] if role_plan else []
     extra += ['--timeout', f'{timeout:g}'] if timeout and timeout != 900 else []
     if viewer and viewer_current:
         raise ValueError('Choose one Viewer release selection.')

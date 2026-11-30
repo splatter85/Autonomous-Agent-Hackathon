@@ -56,6 +56,7 @@ import owner_controls  # noqa: E402
 from local_files import write_json  # noqa: E402
 
 sys.path.insert(0, str(REPO / 'setup'))
+import role_plan
 import enroll  # noqa: E402  (only its route defaults are used here)
 
 ROLES = ('worker', 'director', 'continuity', 'intake')
@@ -153,6 +154,14 @@ def setup_run_state(record) -> bool:
             or (run.get('owner_hold') is True and run.get('reason') == SETUP_HOLD))
 
 
+def fresh_monitor_record(child, now=None) -> bool:
+    """A lock alone only proves PID ownership, not current progress."""
+    at = child.get('at') if isinstance(child, dict) else None
+    now = time.time() if now is None else now
+    return bool(type(at) in (int, float) and -5 <= now - at <= 180
+                and child.get('state') == 'running' and child.get('guarded') is True)
+
+
 def same_path(a, b) -> bool:
     return os.path.normcase(os.path.normpath(str(a))) == os.path.normcase(os.path.normpath(str(b)))
 
@@ -190,7 +199,7 @@ class Start:
         raise StartError(self.current, problem, action or f'fix the problem named above, then run again: {self.rerun}')
 
     def hermes_cmd(self, profile, *rest):
-        return [self.hermes, *(('-p', profile) if profile and profile != 'default' else ()), *rest]
+        return [self.hermes, '-p', profile or 'default', *rest]
 
     def hermes_json(self, profile, key):
         """`hermes [-p P] config get KEY --json`, read only; None when the key is not set."""
@@ -204,11 +213,9 @@ class Start:
             return None
 
     def context_limits(self):
-        """A desk enrolled before enroll.py set them gets the same Hermes context limits (enroll.CONTEXT_LIMITS).
-        Read back first and set only what differs; a gateway that is already running may load them only on its
-        next start."""
+        """Keep token controls on the dedicated Intake profile; leave the owner's default config unchanged."""
         changed = []
-        for profile in ('default', INTAKE_PROFILE):
+        for profile in (INTAKE_PROFILE,):
             for key, value in enroll.CONTEXT_LIMITS:
                 if self.hermes_json(profile, key) != json.loads(value):
                     if not self.config_set(profile, key, value):
@@ -226,6 +233,7 @@ class Start:
         """enroll.py, hidden, its output shown line by line and kept in DESK/.start/enroll.log."""
         argv = [console_python(), '-B', str(REPO / 'setup' / 'enroll.py'), '--desk', str(self.desk),
                 '--provider', self.args.provider, '--model', self.args.model, '--reasoning', self.args.reasoning,
+                *(['--role-plan', str(self.args.role_plan)] if getattr(self.args, 'role_plan', None) else []),
                 '--qualified-notes', *(['--role-guard'] if self.args.permissions == 'standard' else []), *extra]
         self.note('run: ' + subprocess.list2cmdline(argv))
         logs = self.desk / REPORT_DIR
@@ -261,7 +269,7 @@ class Start:
         time.sleep(seconds)
 
     async def gateway(self, profile):
-        key = None if profile == 'default' else profile
+        key = profile or 'default'
         gw = self.gateways.get(key)
         if gw is None or gw.transport_failed:
             if gw is not None:
@@ -323,6 +331,16 @@ class Start:
         self.step('Enroll the four roles (Intake profile, sessions, guards, qualified notes)')
         bindings = (self.desk / 'role-bindings.json').exists()
         self.fresh = not bindings
+        plan_file = getattr(self.args, 'role_plan', None)
+        try:
+            requested = role_plan.select(self.desk, plan_file, enroll.REASONING_LEVELS)
+        except (OSError, ValueError) as exc:
+            self.fail(str(exc), 'use existing choices or choose a new desk; existing sessions are unchanged')
+        if requested is not None:
+            try:
+                self.args.role_plan = role_plan.remember(self.desk, requested, enroll.REASONING_LEVELS)
+            except (OSError, ValueError) as exc:
+                self.fail(str(exc), 'verify the desk is writable and rerun or choose a new desk')
         if self.fresh:
             began = self.progress().get('enroll_started')
             # enroll.py writes the owner sender policy only after its preflight (which refuses an existing
@@ -507,8 +525,8 @@ class Start:
         while True:
             supervising, watching = monitor.process_owners(directory)
             child = monitor.read_json(directory / monitor.CHILD, {})
-            cycled = isinstance(child, dict) and child.get('state') == 'running' and (
-                not started.get('monitor') or (child.get('at') or 0) >= since)
+            cycled = fresh_monitor_record(child) and (
+                not started.get('monitor') or child['at'] >= since)
             if inbox.watcher_state(self.desk)['live'] and watching and cycled:
                 break
             if time.monotonic() > deadline:
@@ -606,7 +624,7 @@ class Start:
             return 'refused'
         gw = await self.gateway(rows[role].get('profile') or 'default')
         text = enrollment_text(role, self.desk, self.desk_record()['run'].get('owner_hold') is True)
-        entry['state'] = 'submitting'  # from here the request may cross: never resent unless proven absent
+        entry.update(state='submitting', at=time.time())  # never resent unless proven absent
         self.save_state(state)
         try:
             result, error = await gw.rpc('prompt.submit', session_id=sid, text=text,
@@ -693,7 +711,14 @@ class Start:
                                      for r in ROLES}
         replies = {r: self.last_reply(r, rows) for r in ROLES}
         self.report['replies'] = {r: ' '.join(text.split()) if text else None for r, text in replies.items()}
-        problems = {r: found for r in ROLES if (found := access_problem(replies[r]))}
+        problems = {}
+        for role, reply in replies.items():
+            problem = access_problem(reply)
+            lines = [line.strip() for line in (reply or '').splitlines() if line.strip()]
+            confirmed = lines and re.fullmatch(
+                rf'(?:{role}: enrolled[.] )?No access problem[.]?', lines[-1], re.IGNORECASE)
+            if problem or not confirmed:
+                problems[role] = problem or 'missing a current enrollment reply confirming access'
         for role in ROLES:
             self.note(f'{role} replied: {(self.report["replies"][role] or "(no reply text stored)")[:300]}')
         self.report['access_problems'] = problems
@@ -710,11 +735,15 @@ class Start:
         return verdict
 
     def last_reply(self, role, rows) -> str | None:
+        entry = self.load_state()['roles'].get(role) or {}
+        sent_at = entry.get('at')
+        if entry.get('session_id') != rows[role]['session_id'] or type(sent_at) not in (int, float):
+            return None
         try:
             found = monitor.store_rows(monitor.role_db(self.desk, role, self.home),
                                        "select content from messages where session_id=? and role='assistant' "
-                                       "and content is not null and content != '' order by id desc limit 1",
-                                       (rows[role]['session_id'],))
+                                       "and timestamp>=? and content is not null and content != '' order by id desc limit 1",
+                                       (rows[role]['session_id'], sent_at))
         except RuntimeError:
             return None
         text = found[0][0] if found else None
@@ -742,8 +771,9 @@ class Start:
         record = self.desk_record()
         directory = monitor.dir_state(self.desk)
         supervising, watching = monitor.process_owners(directory)
-        if not (supervising and watching and inbox.watcher_state(self.desk)['live']):
-            self.fail('the watcher or monitor stopped during setup', f'read monitor.py --status and the logs in '
+        child = monitor.read_json(directory / monitor.CHILD, {})
+        if not (supervising and watching and inbox.watcher_state(self.desk)['live'] and fresh_monitor_record(child)):
+            self.fail('the watcher or monitor stopped or has no fresh guarded heartbeat', f'read monitor.py --status and the logs in '
                       f'{shown_path(self.desk / REPORT_DIR, self.desk)}, then run again: {self.rerun}')
         d = desk_arg(self.desk)
         self.report.update(finished_at=time.time(), run_final=record['run'], ready=not problems,

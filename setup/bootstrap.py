@@ -379,6 +379,23 @@ def write_mail_config(desk, ports):
                 'correct that file yourself')
 
 
+def judge_compose_project(desk: Path, *, legacy: str) -> str:
+    """Use a stable path-derived sandbox; do not adopt an existing shared mailbox by default."""
+    path = Path(desk).resolve()
+    stamp = path / '.start' / 'judge-compose-project.json'
+    if stamp.is_file():
+        try:
+            name = json.loads(stamp.read_bytes())['name']
+            if isinstance(name, str) and PROJECT_NAME.fullmatch(name):
+                return name
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    if (path / MAIL_CONFIG).is_file():
+        return legacy  # prior releases: the pinned endpoints in mail.json are still required
+    suffix = hashlib.sha256(os.path.normcase(str(path)).encode('utf-8')).hexdigest()[:24]
+    return f'agent-desk-judge-{suffix}'
+
+
 def next_steps(desk: Path, ports, project: str = PROJECT) -> str:
     py = py_command()
     d = desk.as_posix()
@@ -420,7 +437,8 @@ def start_args(args):
     import enroll
     return argparse.Namespace(permissions=args.permissions, provider=args.provider or enroll.DEFAULT_PROVIDER,
                               model=args.model or enroll.DEFAULT_MODEL,
-                              reasoning=args.reasoning or enroll.DEFAULT_REASONING, timeout=args.timeout)
+                              reasoning=args.reasoning or enroll.DEFAULT_REASONING, timeout=args.timeout,
+                              role_plan=getattr(args, "role_plan", None))
 
 
 def rerun_command(desk: Path, args) -> str:
@@ -430,9 +448,10 @@ def rerun_command(desk: Path, args) -> str:
     named = project != PROJECT or getattr(args, 'explicit_project', False)
     for flag, value in (('--compose-project', project if named else None),
                         ('--smtp-port', args.smtp_port), ('--http-port', getattr(args, 'http_port', None)),
-                        ('--provider', args.provider), ('--model', args.model), ('--reasoning', args.reasoning)):
+                        ('--provider', args.provider), ('--model', args.model), ('--reasoning', args.reasoning),
+                        ('--role-plan', getattr(args, 'role_plan', None))):
         if value is not None:
-            parts += [flag, str(value)]
+            parts += [flag, subprocess.list2cmdline([str(value)])]
     if args.permissions != 'full':
         parts += ['--permissions', args.permissions]
     if args.no_mailpit:
@@ -450,10 +469,11 @@ def start_desk(desk: Path, args) -> int:
 
 def start_plan(desk: Path, args) -> str:
     s = start_args(args)
+    choices = (f'per-role choices from {s.role_plan}' if s.role_plan else
+               f'{s.provider} / {s.model}; reasoning {s.reasoning} except the Worker defaults to medium')
     return f"""
 --start would then, without --dry-run (nothing below has been done):
-  enroll the four roles ({s.provider} / {s.model}; reasoning {s.reasoning} for the Director, Continuity and
-  Intake, the Worker at --worker-reasoning, default medium; qualified notes, permissions {s.permissions}),
+  enroll the four roles ({choices}; qualified notes, permissions {s.permissions}),
   create the per-desk owner key outside the repository and the desk, hold a fresh desk (Run off until you sign
   start), read every session back, start one inbox watcher and one monitor supervisor (hidden), send one enrollment
   message to each role through the Hermes gateway, and print READY once all four are consumed and completed, every
@@ -473,6 +493,7 @@ def make_shortcuts(desk: Path, args) -> str:
                                      compose_project=args.compose_project if named else None,
                                      permissions=args.permissions, no_mailpit=args.no_mailpit,
                                      provider=args.provider, model=args.model, reasoning=args.reasoning,
+                                     **({'role_plan': args.role_plan} if getattr(args, 'role_plan', None) else {}),
                                      timeout=args.timeout, port=getattr(args, 'port', None),
                                      viewer=getattr(args, 'viewer', None),
                                      viewer_current=getattr(args, 'viewer_current', None))
@@ -557,6 +578,7 @@ def main(argv=None):
     start.add_argument('--permissions', choices=('full', 'standard'), default='full',
                        help="full (default, the owner's choice): Worker, Director and Continuity unrestricted, no role "
                             'guard; standard: also the optional role guard. Intake keeps its guard either way')
+    start.add_argument('--role-plan', type=Path, help='secret-free JSON with each role route; used with --start')
     start.add_argument('--provider', default=None, help='model provider for all four roles (enroll.py default)')
     start.add_argument('--model', default=None, help='model for all four roles (enroll.py default)')
     start.add_argument('--reasoning', default=None,
@@ -576,8 +598,16 @@ def main(argv=None):
         ap.error('--compose-project must be lower-case letters, digits, - or _ (as docker compose -p accepts)')
     if not (math.isfinite(args.timeout) and args.timeout > 0):
         ap.error('--timeout must be a positive number of seconds')
-    if (args.provider or args.model or args.reasoning or args.permissions != 'full') and not args.start:
-        ap.error('--permissions, --provider, --model and --reasoning belong to --start')
+    if (args.provider or args.model or args.reasoning or args.role_plan or args.permissions != 'full') and not args.start:
+        ap.error('--permissions, --provider, --model, --reasoning and --role-plan belong to --start')
+    if args.role_plan:
+        import enroll
+        import role_plan
+        try:
+            args.role_plan = args.role_plan.resolve(strict=True)
+            role_plan.load(args.role_plan, enroll.REASONING_LEVELS)
+        except (ValueError, OSError) as exc:
+            ap.error(f'invalid --role-plan: {exc}')
     if args.start and args.verify:
         ap.error('--start and --verify are separate runs')
     for stream in (sys.stdout, sys.stderr):  # Hermes prints symbols a cp1252 console cannot show
@@ -611,7 +641,19 @@ def main(argv=None):
         step = 'Desk'
         if desk == REPO or REPO in desk.parents:
             raise SetupError('Desk', f'{desk} is inside the repository checkout', 'choose a desk outside it with --desk')
+        if args.start:
+            import enroll
+            import role_plan
+            try:
+                selected = role_plan.select(desk, args.role_plan, enroll.REASONING_LEVELS)
+            except (OSError, ValueError) as exc:
+                raise SetupError('Role plan', str(exc), 'use existing choices or choose a new desk') from None
         made = prepare_desk(desk, args.dry_run)
+        if args.start and selected is not None and not args.dry_run:
+            try:
+                args.role_plan = role_plan.remember(desk, selected, enroll.REASONING_LEVELS)
+            except (OSError, ValueError) as exc:
+                raise SetupError('Role plan', str(exc), 'check desk permissions or choose a new desk') from None
         verb = 'would create' if args.dry_run else 'created'
         print(f'[5/6] Desk {shown_path(desk)}: {verb} {len(made)} item(s); existing files, including operator/ files, are never overwritten or refreshed')
         step = 'Mailpit'

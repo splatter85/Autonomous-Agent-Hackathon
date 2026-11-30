@@ -31,10 +31,13 @@ def role_map(bindings: dict) -> dict:
 def validate_bindings(root: Path, routes: dict, bindings: dict) -> dict[str, Path]:
     # The provider is whatever the route plan names (the owner picks the route); every binding must
     # match it exactly, with no fallback. Only its form is checked here.
+    schema = routes.get('schema')
     provider = routes.get('provider')
-    if (routes.get('schema'), routes.get('source')) != ('ethos.role-routes.v1', 'cli') or not (
-            isinstance(provider, str) and re.fullmatch(r'[a-z0-9][a-z0-9_-]*', provider)):
-        raise ValueError('expected an ethos.role-routes.v1 plan with source cli and one named provider')
+    if (schema not in ('ethos.role-routes.v1', 'ethos.role-routes.v2') or routes.get('source') != 'cli'
+            or (schema == 'ethos.role-routes.v1' and not (
+                isinstance(provider, str) and re.fullmatch(r'[a-z0-9][a-z0-9_-]*', provider)))
+            or (schema == 'ethos.role-routes.v2' and provider is not None)):
+        raise ValueError('expected native role routes v1 (one provider) or v2 (per-role providers)')
     bindings = role_map(bindings)
     if set(routes['roles']) != set(ROLE_CONTRACTS) or set(bindings) != set(ROLE_CONTRACTS):
         raise ValueError('require exact bindings for the four ETHOS roles')
@@ -47,7 +50,10 @@ def validate_bindings(root: Path, routes: dict, bindings: dict) -> dict[str, Pat
         row = bindings[role]
         profile, sid = spec['profile'], row['session_id']
         cwd = local_directory(root if role == 'worker' else root / 'roles' / role)
-        expected = {**spec, 'provider': routes['provider'], 'source': routes['source']}
+        provider = spec.get('provider') if schema == 'ethos.role-routes.v2' else routes['provider']
+        if not isinstance(provider, str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', provider):
+            raise ValueError(f'{role} route names no valid provider')
+        expected = {**spec, 'provider': provider, 'source': routes['source']}
         route_names = ('main', 'default') if profile == 'default' else (profile,)
         if (not re.fullmatch(r'[a-z0-9-]+', profile) or not re.fullmatch('local-[0-9a-f]{64}', sid)
                 or sid in seen_ids
