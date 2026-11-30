@@ -536,7 +536,7 @@ class ChildProcessTest(unittest.TestCase):
 
 class IconTest(unittest.TestCase):
     def test_both_icons_are_valid_ico_files_with_every_size(self):
-        for path in (icon.START, icon.STOP):
+        for path in (icon.START, icon.LAUNCH, icon.STOP):
             data = path.read_bytes()
             reserved, kind, count = struct.unpack_from('<HHH', data)
             self.assertEqual((reserved, kind), (0, 1), path.name)
@@ -549,7 +549,7 @@ class IconTest(unittest.TestCase):
 
     def test_the_shortcuts_use_the_start_and_stop_icons(self):
         plan = launch.shortcut_plan(Path('C:/d'))
-        self.assertEqual([p['icon'] for p in plan], [f'{icon.START},0', f'{icon.STOP},0'])
+        self.assertEqual([p['icon'] for p in plan], [f'{icon.LAUNCH},0', f'{icon.STOP},0'])
 
 
 if __name__ == '__main__':

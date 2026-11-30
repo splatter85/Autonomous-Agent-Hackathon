@@ -61,7 +61,7 @@ from shown_path import command_path, shown_path  # noqa: E402
 
 DISPLAY_NAME = 'Launch Desk'  # the product name is not chosen yet: rename here only
 STOP_NAME = 'Stop Desk'
-ICON = REPO / 'tools' / 'desk.ico'
+ICON = REPO / 'tools' / 'desk-launch.ico'  # same picture as desk.ico (the Viewer favicon); see make_desk_icon.py
 STOP_ICON = REPO / 'tools' / 'desk-stop.ico'
 VIEWER_PORT = 8770  # fixed, so the window keeps one address; not desk_view's manual default 8765
 LAUNCH_DIR = '.launch'  # DESK/.launch: launch.log, launch.lock, viewer.json

@@ -13,6 +13,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 START = REPO / 'tools' / 'desk.ico'
+# The same picture under a second name: Windows caches shortcut icons by file name, and a stale
+# cached picture under desk.ico kept showing on the desktop. The Viewer favicon still uses desk.ico.
+LAUNCH = REPO / 'tools' / 'desk-launch.ico'
 STOP = REPO / 'tools' / 'desk-stop.ico'
 SIZES = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (256, 256)]
 RENDER = 1024  # master size; every icon size is downsampled from it
@@ -258,13 +261,13 @@ def build(preview=None):
     start = frame(to_image(render_case()))
     stop = start.copy()
     stop.alpha_composite(stop_sign())
-    for img, path in ((start, START), (stop, STOP)):
+    for img, path in ((start, START), (start, LAUNCH), (stop, STOP)):
         img.resize((256, 256), Image.LANCZOS).save(path, format='ICO', sizes=SIZES)
         if preview:
             Path(preview).mkdir(parents=True, exist_ok=True)
             img.resize((256, 256), Image.LANCZOS).save(Path(preview) / f'{path.stem}-256.png')
             img.resize((32, 32), Image.LANCZOS).save(Path(preview) / f'{path.stem}-32.png')
-    return [START, STOP]
+    return [START, LAUNCH, STOP]
 
 
 def main(argv=None) -> int:
