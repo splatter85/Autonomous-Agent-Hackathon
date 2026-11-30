@@ -429,7 +429,10 @@ function feedLabel(){return attachedSource.provenance==='fixture'?'Observation f
 function describeScene(){const c=observation||counters(state);const freshness=key=>observation?.quality[key]==='stale'?' (last known)':observation?.quality[key]==='unavailable'?' (unavailable)':'';$('#scene-title').textContent=`${names[character]} in the ${roomNames[room]??room}`;$('#scene-description').textContent=`${names[character]} in the ${roomNames[room]??room}. ${attachedSource?feedLabel():observation?'Imported observation file':'Authored demonstration'}: ${observation?(observation.activity||'Activity unavailable')+freshness('activity'):state.status}. Received ${c.received??'unknown'}${freshness('received')}, completed ${c.completed??'unknown'}${freshness('completed')}, needs review ${c.reviewCount??'unknown'}${freshness('reviews')}. ${motion}. Head ${pose.view}, expression ${faceLabel()}.${observation?' Director '+roleStatus(observation,'director')+'. Continuity '+roleStatus(observation,'continuity')+'.':''}`;}
 function showPose(next,updateControls=true){
  idlePerformance.cancel();clearIdlePose();
- pose={...pose,...next};renderRig();
+ pose={...pose,...next};
+ // Stop holds a composed view; a new explicit head view takes ownership of it.
+ if(Object.hasOwn(next,'view')&&!Object.hasOwn(next,'viewWeights'))delete pose.viewWeights;
+ renderRig();
  if(updateControls)syncPoseControls();
 }
 function syncPoseControls(){
@@ -658,6 +661,7 @@ function tween(duration,draw,token,{linear=false,semantic=false}={}){
 }
 function movePose(target,duration,token,draw){
  const from={...pose},to={...pose,...target},style=$('#working-personality').checked?character:null;
+ if(Object.hasOwn(target,'view')&&!Object.hasOwn(target,'viewWeights'))delete to.viewWeights;
  const precision=motion.startsWith('Writing')||motion.includes('rolling')||motion.includes('Sliding the result')||motion.includes('Closing the carrier')||Object.keys(target).every(k=>k.endsWith('Grip')||k.endsWith('GripAmount'));
  if(style&&!precision&&!$('#reduced-motion').checked)trace('motion.style',{style:MOTION_STYLES[style],character:style,phase:motion});
  return tween(duration,t=>{const q=characterProgress(style,t,{precision,reduced:$('#reduced-motion').checked});const step={...to};for(const k of Object.keys(to))if(typeof to[k]==='number')step[k]=lerp(from[k]??0,to[k],q);showPose(step,t===1);draw?.(q);},token);
