@@ -208,6 +208,11 @@ function paint(defs,id,colors,vertical=false) {
   colors.forEach(([offset,color])=>node(ramp,'stop',{offset,'stop-color':color}));
   return 'url(#'+id+')';
 }
+function enamel(defs,id,s) {
+  const ramp=node(defs,'radialGradient',{id,cx:'28%',cy:'15%',r:'92%'});
+  [['0%',s.lit],['20%',s.lit],['48%',s.body],['78%',s.body],['100%',s.dark]].forEach(([offset,color])=>node(ramp,'stop',{offset,'stop-color':color}));
+  return 'url(#'+id+')';
+}
 function fasteners(p,points) {
   for(const [x,y] of points){circle(p,x,y,1.75,'#53605a','#e3dec6',.55);path(p,'M'+(x-1)+' '+(y+.4)+'l2 -.8','none','#222c2d',.55);}
 }
@@ -254,6 +259,7 @@ function makeHead(p,c,m) {
     path(p,'M-17 -12 L-12 -17 L11 -17 L19 -11 L20 7 L13 14 L-15 13 L-19 6Z',m.shell,m.edge,1.3);
     path(p,'M-16 -13 L-11 -17 H10 L16 -12Z',m.shine);
     rect(p,-15,-9,31,17,3,m.dark,m.trim,1.2);rect(p,-12,-7,27,11,2,'#1a3437','#729b93',.7);
+    path(p,'M-10 -6 H12','none','#a9d1c3',.55);
     lens=node(p,'g');rect(lens,-6,-4,6,4,1,m.eye);rect(lens,5,-4,6,4,1,m.eye);
     vent(p,-4,8,13,1);circle(p,-17,-1,4,m.metal,m.edge);
     path(p,'M-11 -17 v-5 h9 v5','none',m.edge,2.1);fasteners(p,[[13,9],[-12,9]]);
@@ -277,6 +283,7 @@ function makeHead(p,c,m) {
     path(p,'M-5 -12 Q-9 -24 -6 -29 Q1 -22 2 -15Z',m.trim,m.edge,.9);
     path(p,'M-17 -11 Q-9 -20 5 -17 Q19 -15 21 -3 Q22 7 13 13 Q2 18 -10 12 Q-19 7 -19 -1Z',m.shell,m.edge,1.2);
     path(p,'M-14 -11 Q1 -20 13 -10 Q0 -12 -11 -5Z',m.shine);
+    path(p,'M-10 -13 Q0 -17 9 -13','none','#e8f7dc',.65);
     path(p,'M-11 -4 Q2 -9 17 -6 Q20 4 12 8 Q0 12 -9 7 Q-14 3 -11 -4Z','#203b43',m.dark,.85);
     lens=node(p,'g');path(lens,'M-7 1 q2 -5 5 -2 M5 -1 q3 -5 6 -2','none',m.eye,1.8);
     circle(p,-16,1,4.5,m.trim,m.edge,.8);circle(p,-16,1,1.8,'#dfb68b');
@@ -291,7 +298,9 @@ function makeSegment(p,width,m,far) {
   path(shaft,'M0 0 H1','none',far?m.metal:m.trim,width);
   path(shaft,'M.15 -1 H.80','none',far?m.trim:m.light,1.0);
   for(const line of shaft.children)line.setAttribute('stroke-linecap','butt');
-  circle(g,0,0,width*.68,m.metal,m.edge,.8);circle(g,-.2,-.4,width*.25,m.light);
+  circle(g,0,0,width*.72,m.dark,m.edge,.6);
+  circle(g,0,0,width*.57,m.metal);circle(g,0,0,width*.32,m.dark);
+  circle(g,-width*.08,-width*.12,width*.22,m.metal);circle(g,-width*.16,-width*.22,width*.09,m.light);
   return {g,shaft};
 }
 function segmentPose(link,a,b) {
@@ -347,7 +356,7 @@ export function mountCourier({actorLayer,handLayer=actorLayer,feederClip=null,ge
   node(shine,'stop',{offset:'48%','stop-color':s.lit,'stop-opacity':'.36'});
   node(shine,'stop',{offset:'100%','stop-color':s.lit,'stop-opacity':'0'});
   const m={edge:'#53645c',dark:s.dark,eye:s.eye,light:s.lit,shine:'url(#'+id+'-shine)',
-    shell:paint(defs,id+'-enamel',[['0%',s.dark],['17%',s.body],['40%',s.lit],['57%',s.body],['84%',s.body],['100%',s.dark]],true),
+    shell:enamel(defs,id+'-enamel',s),
     trim:paint(defs,id+'-trim',[['0%','#71837b'],['28%','#e8ddbd'],['52%','#b49f77'],['74%','#e5d8b9'],['100%','#71684f']]),
     metal:paint(defs,id+'-metal',[['0%','#4f5b58'],['30%',s.steel],['46%','#cfdbcb'],['68%',s.steel],['100%','#465855']])};
   const legs=['far','near'].map(side=>makeLeg(actor,side,courier,s,m));

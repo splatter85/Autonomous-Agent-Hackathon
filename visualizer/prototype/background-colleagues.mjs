@@ -29,17 +29,22 @@ function metal(parent,id,palette,stops) {
   palette.forEach((color,i)=>node(grad,'stop',{offset:stops[i]+'%','stop-color':color}));
   return 'url(#'+id+')';
 }
+function dome(parent,id,palette) {
+  const grad=node(parent,'radialGradient',{id,cx:'30%',cy:'18%',r:'85%'});
+  [[0,palette[0]],[20,palette[0]],[47,palette[1]],[76,palette[2]],[100,palette[3]]].forEach(([offset,color])=>node(grad,'stop',{offset:offset+'%','stop-color':color}));
+  return 'url(#'+id+')';
+}
 function materials(defs,id,s) {
   const shine=node(defs,'radialGradient',{id:id+'shine',cx:'30%',cy:'20%',r:'75%'});
   node(shine,'stop',{offset:'0%','stop-color':'#fffef0','stop-opacity':'.74'});
   node(shine,'stop',{offset:'45%','stop-color':'#fff7df','stop-opacity':'.25'});
   node(shine,'stop',{offset:'100%','stop-color':'#fff7df','stop-opacity':'0'});
   return {
-    plate:metal(defs,id+'shell',s.enamel,[0,34,69,100]),
+    plate:dome(defs,id+'shell',s.enamel),
     trim:metal(defs,id+'trim',s.trim,[0,45,100]),
     steel:metal(defs,id+'metal',['#e1e8da','#879fa1','#394e57','#23323a'],[0,33,73,100]),
     rubber:metal(defs,id+'rubber',['#566465','#2f3f43','#1f2a30'],[0,40,100]),
-    glass:metal(defs,id+'glass',['#435d5f','#1c353c','#12232b'],[0,33,100]),
+    glass:metal(defs,id+'glass',['#789393','#243f45','#101e25'],[0,36,100]),
     ink:'#536664',edge:s.enamel[0],shine:'url(#'+id+'shine)',eye:s.eye
   };
 }
@@ -48,10 +53,12 @@ function bolt(p,x,y,r,m) {
 }
 function optic(p,x,y,r,m) {
   circle(p,x,y,r,m.steel,m.ink,1.4);
-  circle(p,x,y,r*.78,m.glass);
+  circle(p,x,y,r*.82,m.rubber);
+  circle(p,x,y-r*.03,r*.71,m.glass);
   circle(p,x,y,r*.49,m.eye);
   circle(p,x+.4,y+.5,r*.28,'#24444d');
-  ellipse(p,x-r*.22,y-r*.25,r*.14,r*.11,'#fff9dc');
+  ellipse(p,x-r*.23,y-r*.29,r*.22,r*.12,'#fff9e9');
+  ellipse(p,x+r*.28,y+r*.25,r*.10,r*.055,'#8cd0cf');
 }
 function lark(parent,head,m){
   path(parent,'M-21 -99 Q-14 -109 0 -110 L16 -103 Q23 -99 21 -88 L14 -55 L5 -46 L-9 -48 L-18 -59Z',m.plate,m.ink,2.1);
@@ -83,6 +90,7 @@ function spool(parent,head,m,service){
   path(parent,'M-9 -97 L-9 -107 L10 -109 L11 -96Z',m.rubber,m.ink,1.5);
   path(head,'M-34 -122 Q-29 -134 -5 -136 Q18 -138 30 -126 L35 -114 Q32 -100 7 -98 L-16 -100 Q-30 -102 -34 -112Z',m.plate,m.ink,2.3);
   path(head,'M-30 -122 Q-21 -134 5 -132 Q19 -132 26 -126 L12 -125 Q-13 -128 -30 -120Z',m.shine);
+  path(head,'M-22 -125 Q-10 -131 7 -130 Q14 -130 19 -128','none','#f5f5df',.8);
   path(head,'M-28 -118 Q-2 -126 29 -119 L27 -109 Q1 -103 -26 -111Z',m.glass,m.ink,1.5);
   path(head,'M-18 -115 Q-2 -119 16 -115','none',m.eye,3.2);
   path(head,'M4 -118 L4 -113','none','#e6fff0',3);
@@ -103,6 +111,7 @@ function pip(parent,head,m){
   path(parent,'M-8 -97 L-8 -105 L9 -105 L10 -96Z',m.rubber,m.ink,1.4);
   path(head,'M-28 -121 Q-25 -139 -8 -145 Q2 -148 17 -143 Q29 -137 31 -124 L25 -108 Q15 -99 2 -99 Q-15 -101 -27 -110Z',m.plate,m.ink,2.2);
   path(head,'M-28 -125 Q-21 -143 -5 -147 L17 -143 L28 -132 L7 -136 L-12 -128 L-26 -119Z',m.trim,m.ink,1.4);
+  path(head,'M-21 -134 Q-10 -145 2 -145 Q12 -145 19 -140','none','#fff0d4',1.1);
   path(head,'M-20 -123 Q-10 -133 3 -132 Q17 -132 22 -121 L17 -107 L-3 -103 L-18 -111Z',m.glass);
   optic(head,1,-118,12,m);bolt(head,-23,-115,2.9,m);bolt(head,25,-119,2.9,m);
   path(head,'M-11 -105 L-3 -102 L11 -104','none',m.edge,1.6);
@@ -129,8 +138,8 @@ export function colleagueFeet(design,x,from,to,scale=1){
 }
 function beam(p,width,metal,m){
   const outline=path(p,'', 'none',m.rubber,width*.88);
-  const cap=path(p,'','none',metal,width*.70);
-  const glint=path(p,'','none',m.edge,width*.25);
+  const cap=path(p,'','none',metal,width*.74);
+  const glint=path(p,'','none',m.edge,width*.14);
   return (a,b)=>{
     const d='M'+round(a.x)+' '+round(a.y)+'L'+round(b.x)+' '+round(b.y);
     outline.setAttribute('d',d);cap.setAttribute('d',d);glint.setAttribute('d',d);
@@ -138,7 +147,7 @@ function beam(p,width,metal,m){
 }
 function bearing(p,r,m){
   const g=node(p,'g');
-  circle(g,0,0,r,m.rubber);circle(g,0,0,r*.70,m.steel);circle(g,0,0,r*.26,m.ink);
+  circle(g,0,0,r,m.rubber);circle(g,0,0,r*.78,m.steel);circle(g,0,0,r*.52,m.rubber);circle(g,-r*.08,-r*.10,r*.37,m.steel);circle(g,0,0,r*.18,m.ink);
   return pos=>g.setAttribute('transform',at(pos.x,pos.y));
 }
 function leg(p,sign,s,m){
