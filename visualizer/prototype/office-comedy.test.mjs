@@ -17,6 +17,13 @@ class Layer {
   setAttribute(key,value) { this.attrs[key]=String(value); }
   appendChild(child) { this.append(child); }
   append(child) { child.remove(); this.children.push(child); child.parentNode=this; }
+  insertBefore(child,reference) {
+    child.remove(); this.children.splice(this.children.indexOf(reference),0,child); child.parentNode=this;
+  }
+  get nextSibling() {
+    if(!this.parentNode)return null;
+    return this.parentNode.children[this.parentNode.children.indexOf(this)+1]??null;
+  }
   remove() {
     if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(child=>child!==this);
     this.parentNode=null;
@@ -28,7 +35,7 @@ function createDuck(character,variant) {
   const gripLayer=new Layer(),cues=[];
   const desk=createDeskProps({scene,onCue:(name,options)=>cues.push({name,...options})});
   assert.ok(desk.begin(DUCK_STORY,0,{id:'story',character,variant}));
-  const duck=scene.storageLayer.children[0];
+  const duck=scene.storageLayer.children[1];
   function render(time,base={}) {
     const pose=desk.sample(time,base);
     const grip=pixelContact({...base,...pose},'right');
