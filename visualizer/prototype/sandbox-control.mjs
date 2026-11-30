@@ -37,15 +37,18 @@ export function describeTestJob(work){
  else if(t.result==='pending')parts.push('send outcome not logged (never resent)');
  else if(t.result==='not-sent'||t.result==='refused')parts.push(`not delivered (${t.result})`);
  else if(!t.result)parts.push(t.batchState==='failed'||t.batchState==='stopped'?`not sent (${t.batchState})`:'sending');
- else parts.push(t.item?`item ${t.item}`:'sent, not captured yet');
+ else if(t.result==='sent'||t.result==='dropped')parts.push(t.item?`sent, captured as item ${t.item}`:'sent, not captured yet');
+ else parts.push('send not confirmed');
  if(t.inAt)parts.push(`in ${t.inAt}`);
  if(t.outAt)parts.push(`${DONE[t.outBasis]||'done'} ${t.outAt}`+(typeof t.latencySeconds==='number'?` (${secs(t.latencySeconds)} after capture)`:''));
  else if(t.item)parts.push('waiting for reply or report');
  return parts.join(' · ');
 }
 
-export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.fetch?.bind(globalThis),doc=globalThis.document,pollMs=3000}){
+export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.fetch?.bind(globalThis),doc=globalThis.document,pollMs=3000,
+ wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
  let token='',run='unknown',action='start',busy=false,disposed=false,timer=0,work={running:false,sent:0,total:0},demo=false;
+ let freshHold=false,pending='',feedback='',lastTestBatch=null;
  button.disabled=true;
  button.textContent='Start work';
  status.textContent='Desk controls not connected';
@@ -84,12 +87,16 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   // the click sends exactly what the button says; an unknown state still offers STOP
   action=run==='on'||run==='unknown'?'stop':'start';
   const running=action==='stop';
-  button.textContent=running?'Stop work':'Start work';
+  button.textContent=pending==='start'?'Starting…':pending==='stop'?'Stopping…':running?'Stop work':'Start work';
   if(button.dataset)button.dataset.running=String(running);
   button.disabled=busy||!token;
   if(more)more.disabled=busy||!token||work.running;
   if(rate){rate.hidden=!demo;rate.disabled=busy||!token||!demo||work.running;}
-  if(test){test.hidden=!demo;test.disabled=busy||!token||!demo||work.running;}
+  if(test){
+   test.hidden=!demo;test.disabled=busy||!token||!demo||work.running||run==='unknown'||(run==='held'&&!freshHold);
+   test.textContent=pending==='startTest'?'Starting…':pending==='test'?'Submitting…':
+    freshHold?'Start & send one test job':'Send test job';
+  }
   if(mix){mix.hidden=!demo||rateValue()===null;mix.disabled=mix.hidden||busy||!token||work.running;}
   if(count){
    const big=Array.from(count.options||count.children||[]).find(o=>o.value===String(RATE_ONLY));
@@ -98,51 +105,103 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   let text=STATUS[run]||STATUS.unknown;
   if(work.running)text+=` · sending ${work.sent}/${work.total}`;
   else if(work.error)text+=` · sending failed: ${work.error}`;
-  status.textContent=text;
+  status.textContent=({start:'Starting… Waiting for Run confirmation',stop:'Stopping… Waiting for owner STOP',
+   startTest:'Starting… No test job has been sent',test:'Submitting one test job…',more:'Submitting work…'})[pending]
+   ||(feedback?`${text} · ${feedback}`:text);
   if(measure){measure.textContent=describeMeasure(work);measure.hidden=!measure.textContent;}
-  if(testInfo){testInfo.textContent=describeTestJob(work);testInfo.hidden=!testInfo.textContent;}
+  if(testInfo){
+   const currentTest=work.testJob?.batch!==lastTestBatch||(!pending&&!feedback);
+   testInfo.textContent=currentTest?describeTestJob(work):'';testInfo.hidden=!testInfo.textContent;
+  }
  }
  function offline(text='Desk controls not connected'){
-  token='';run='unknown';demo=false;button.disabled=true;if(more)more.disabled=true;
+  token='';run='unknown';demo=false;freshHold=false;button.disabled=true;if(more)more.disabled=true;
   if(rate){rate.disabled=true;rate.hidden=true;}
   if(test){test.disabled=true;test.hidden=true;}
   if(mix){mix.disabled=true;mix.hidden=true;}
   for(const el of [measure,testInfo])if(el){el.textContent='';el.hidden=true;}
-  button.textContent='Start work';status.textContent=text;
+  button.textContent='Start work';status.textContent=pending?`${status.textContent} (control readback unavailable)`:text;
  }
  async function refresh(){
   if(disposed||!fetchImpl||refreshing)return;
   refreshing=true;
   try{
-   const r=await fetchImpl('/sandbox/state',{cache:'no-store',signal});
+   const r=await fetchImpl('/sandbox/state',{cache:'no-store',signal:boundedSignal(3500)});
    if(!r.ok)return offline();
    const s=await r.json();
    if(disposed)return;
    token=typeof s.token==='string'?s.token:'';run=s.run in STATUS?s.run:'unknown';
    work=s.work&&typeof s.work==='object'?s.work:{running:false,sent:0,total:0};
    demo=!!(s.demo&&s.demo.enabled===true);
+   freshHold=demo&&run==='held'&&s.demo.freshSetupHold===true;
    if(!token)return offline();
    show();
   }catch{ if(!disposed)offline(); }
   finally{refreshing=false;}
  }
- async function post(path,body){
-  busy=true;show();
-  try{
-   const r=await fetchImpl(path,{method:'POST',signal,headers:{'Content-Type':'application/json','X-Desk-Control':token},body:JSON.stringify(body)});
-   let message='';
-   try{message=(await r.json()).message||'';}catch{message=r.ok?'':'refused ('+r.status+')';}
-   busy=false;await refresh();
-   if(message&&!disposed)status.textContent=message;
-  }catch{busy=false;if(!disposed)offline();}
+ function boundedSignal(ms){
+  const deadline=AbortSignal.timeout(ms);
+  return signal?AbortSignal.any([signal,deadline]):deadline;
  }
- const onRun=()=>{if(token&&!busy)post('/sandbox/run',{action});};
+ async function request(path,body){
+  const r=await fetchImpl(path,{method:'POST',signal:boundedSignal(15000),
+   headers:{'Content-Type':'application/json','X-Desk-Control':token},body:JSON.stringify(body)});
+  let data=null;
+  try{data=await r.json();}catch{}
+  return {accepted:r.ok&&data?.ok===true,knownRefusal:!r.ok&&r.status>=400&&r.status<500,
+   message:typeof data?.message==='string'?data.message:''};
+ }
+ async function waitFor(expected){
+  const until=Date.now()+7500;
+  for(let i=0;i<16&&!disposed&&Date.now()<until;i++){
+   await refresh();
+   if(token&&run===expected)return true;
+   await wait(400);
+  }
+  return false;
+ }
+ async function post(kind,body){
+  busy=true;pending=kind;feedback='';show();
+  try{
+   if(kind==='start'||kind==='stop'||kind==='startTest'){
+    const result=await request('/sandbox/run',body);
+    if(!result.accepted){
+     feedback=result.knownRefusal?`Control refused. ${result.message}`:'Control not confirmed; check Run before trying again.';
+     if(kind==='startTest')feedback+=' No test job was sent.';
+     return;
+    }
+    if(!await waitFor(kind==='stop'?'held':'on')){
+     feedback=kind==='startTest'?'Start not confirmed. No test job was sent.':'Control submitted; state not confirmed.';
+     return;
+    }
+    if(kind!=='startTest')return;
+    pending='test';show();
+   }
+   const testJob=kind==='test'||kind==='startTest';
+   if(disposed)return;
+   const result=await request('/sandbox/work',testJob?{count:1,test:true}:body);
+   feedback=result.accepted?(testJob?'Test job accepted; waiting for delivery evidence.':result.message)
+    :result.knownRefusal?(testJob?'Test job rejected. ':'Work rejected. ')+result.message
+    :'Submission outcome unknown; nothing was automatically retried.';
+  }catch{
+   feedback=kind==='startTest'&&pending==='startTest'?'Start outcome unknown. No test job was sent.':
+    'Request outcome unknown; nothing was automatically retried.';
+  }finally{
+   pending='';busy=false;
+   if(!disposed){show();await refresh();}
+  }
+ }
+ const onRun=()=>{if(token&&!busy)post(action,{action});};
  const onMore=()=>{
   if(!token||busy)return;
   const r=rateValue();
-  post('/sandbox/work',r===null?{count:Number(count?.value||1)}:{count:Number(count?.value||1),rate:r,...(mix?.value==='mixed'?{calendar:true}:{})});
+  post('more',r===null?{count:Number(count?.value||1)}:{count:Number(count?.value||1),rate:r,...(mix?.value==='mixed'?{calendar:true}:{})});
  };
- const onTest=()=>{if(token&&!busy&&demo)post('/sandbox/work',{count:1,test:true});};
+ const onTest=()=>{
+  if(!token||busy||!demo||work.running||run==='unknown'||(run==='held'&&!freshHold))return;
+  lastTestBatch=work.testJob?.batch??null;
+  if(freshHold)post('startTest',{action:'start-demo-test'});else post('test');
+ };
  button.addEventListener?.('click',onRun,{signal});
  more?.addEventListener?.('click',onMore,{signal});
  test?.addEventListener?.('click',onTest,{signal});

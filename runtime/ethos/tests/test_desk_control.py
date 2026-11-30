@@ -458,6 +458,25 @@ class DeskBackpressureTest(ControlBase):
 
 
 class DemoDeskTest(ControlBase):
+    def test_only_the_untouched_setup_hold_can_sign_fresh_demo_start(self):
+        fresh = {'enabled':False,'owner_hold':True,'set_by':'local-operator','reason':control.SETUP_HOLD}
+        self.objectives(fresh)
+        with mock.patch.object(control,'demo_refusal',return_value=None), mock.patch(
+                'owner_controls.sign_control') as sign:
+            self.assertTrue(self.controller.state()['demo']['freshSetupHold'])
+            self.objectives(dict(fresh,set_by='owner:visualizer',owner_input={'channel':'visualizer'}))
+            with self.assertRaises(control.ControlError):
+                self.controller.start_fresh_demo_test()
+            self.assertFalse(sign.called)
+            self.objectives(fresh)
+            self.controller.start_fresh_demo_test()
+            self.assertEqual(sign.call_count,1)
+            self.assertEqual(sign.call_args.args[1],'start')
+            self.assertEqual(self.spawns,[])
+            with self.assertRaises(control.ControlError):
+                self.controller.start_fresh_demo_test()
+            self.assertEqual(sign.call_count,1)
+
     """Input-rate mode and Send test job: only on a marked isolated loopback demo desk."""
 
     def fake_jobs(self, routes=('drop', 'smtp', 'smtp', 'drop', 'smtp', 'drop')):

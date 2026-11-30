@@ -1234,9 +1234,12 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, 
             try:
                 if path == '/sandbox/run':
                     action = body.get('action')
-                    if action not in ('start', 'stop'):
+                    if action == 'start-demo-test':
+                        message = control.start_fresh_demo_test()
+                    elif action not in ('start', 'stop'):
                         return self._send(400, b'action must be start or stop')
-                    message = control.start() if action == 'start' else control.stop()
+                    else:
+                        message = control.start() if action == 'start' else control.stop()
                 else:
                     count = body.get('count')
                     if type(count) is not int:
@@ -1245,7 +1248,7 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, 
                     message = control.send_work(count, **{k: body[k] for k in ('rate', 'test', 'calendar') if k in body})
             except control_error as error:
                 status = getattr(error, 'status', 409)
-                return self._answer(status if status in (403, 409) else 409, False, str(error))
+                return self._answer(status if status in (403, 409, 503) else 409, False, str(error))
             except Exception as error:  # reported to the page, never hidden
                 return self._answer(500, False, f'{type(error).__name__}: {error}')
             return self._answer(200, True, message)

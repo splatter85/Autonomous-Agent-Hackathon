@@ -126,10 +126,62 @@ test('measurements show only reported facts, labelled input rate versus complete
  const [measure,testInfo]=group.children.slice(1);
  assert.match(measure.textContent,/^Input rate 2\/min \(planned arrivals, not throughput\) · sent 3 · completed 1 · backlog 2 · uncertain 1/);
  assert.match(measure.textContent,/median 95 s, max 95 s, n=1/);
- assert.match(testInfo.textContent,/Test job S-test-job · Message-ID <feed-s-test-job-1@supplier.test> · item 000012/);
+ assert.match(testInfo.textContent,/Test job S-test-job · Message-ID <feed-s-test-job-1@supplier.test> · sent, captured as item 000012/);
  assert.match(testInfo.textContent,/reply delivered 2026-11-30T10:01:35.000Z \(95 s after capture\)/);
  assert.match(status.textContent,/sending 3\/10/);
  c.dispose();
+});
+
+test('start and send show progress immediately, then submit exactly one job only after observed Run on',async()=>{
+ const {doc,group,button,status}=controls();
+ const posts=[];let release,sent,run='held',freshSetupHold=true,work={running:false};
+ const response=data=>({ok:true,json:async()=>data});
+ const fetchImpl=async(path,opts={})=>{
+  if(opts.method==='POST'){
+   posts.push([path,JSON.parse(opts.body)]);
+   return new Promise(resolve=>{if(path==='/sandbox/run')release=()=>resolve(response({ok:true}));
+    else sent=()=>resolve(response({ok:true}));});
+  }
+  return response({run,token:'T',work,demo:{enabled:true,freshSetupHold}});
+ };
+ const c=mountSandboxControl({button,status,doc,fetchImpl,pollMs:0,wait:async()=>{run='on';}});
+ await settle();
+ const test=group.children[0].children[3];
+ assert.equal(test.textContent,'Start & send one test job');
+ test.listeners.click();test.listeners.click();
+ assert.match(status.textContent,/Starting.*No test job has been sent/);
+ assert.deepEqual(posts,[['/sandbox/run',{action:'start-demo-test'}]]);
+ release();await settle();
+ assert.equal(test.textContent,'Submitting…');
+ assert.deepEqual(posts,[['/sandbox/run',{action:'start-demo-test'}],['/sandbox/work',{count:1,test:true}]]);
+ sent();await settle();
+ assert.match(status.textContent,/accepted; waiting for delivery evidence/);
+ work={running:false,testJob:{batch:'new',label:'test',result:'sent',item:'000001'}};
+ await c.refresh();
+ assert.match(group.children[2].textContent,/sent, captured as item 000001/);
+ run='held';freshSetupHold=false;await c.refresh();
+ assert.equal(test.disabled,true);test.listeners.click();
+ assert.equal(posts.length,2);c.dispose();
+});
+
+test('a signed start still held cannot trigger a test send; a rejected test reports rejection',async()=>{
+ const {doc,group,button,status}=controls();
+ let run='held',freshSetupHold=true;
+ const posts=[];
+ const fetchImpl=async(path,opts={})=>{
+  if(opts.method==='POST'){
+   posts.push(path);
+   return path==='/sandbox/run'?{ok:true,json:async()=>({ok:true})}:
+    {ok:false,status:409,json:async()=>({ok:false,message:'Desk is busy'})};
+  }
+  return {ok:true,json:async()=>({run,token:'T',work:{running:false},demo:{enabled:true,freshSetupHold}})};
+ };
+ const c=mountSandboxControl({button,status,doc,fetchImpl,pollMs:0,wait:async()=>{}});
+ await settle();const test=group.children[0].children[3];test.listeners.click();await settle();
+ assert.deepEqual(posts,['/sandbox/run']);assert.match(status.textContent,/No test job was sent/);
+ run='on';freshSetupHold=false;await c.refresh();test.listeners.click();await settle();
+ assert.match(status.textContent,/Test job rejected. Desk is busy/);
+ assert.deepEqual(posts,['/sandbox/run','/sandbox/work']);c.dispose();
 });
 
 test('unknown completion is never shown as a number',async()=>{

@@ -44,6 +44,7 @@ RATE_MAX_COUNT = 20
 BACKLOG_CAP = 15  # demo modes: no further send once this many desk items are waiting
 TEST_POOL = 6  # the test job is the first mail (smtp) job of a fresh pool of this many
 DEMO_MARKER = 'demo-desk.json'
+SETUP_HOLD = 'Setup.cmd --start: desk enrolled; Run stays off until the owner signs start'
 ITEM_FOLDERS = ('inbox', 'originals', 'no-work')
 TIMEOUT = 120
 HIDDEN = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
@@ -56,6 +57,11 @@ class ControlError(Exception):
 class Refused(ControlError):
     """Not available on this desk (served as 403)."""
     status = 403
+
+
+class Unconfirmed(ControlError):
+    """The submission crossed a transport boundary; never report a definite rejection."""
+    status = 503
 
 
 def demo_refusal(desk: Path) -> str | None:
@@ -194,6 +200,48 @@ class Control:
         import objectives
         return objectives.load(self.desk)['run']
 
+    def fresh_demo_hold(self) -> bool:
+        """Only setup's untouched local hold is eligible, never a later owner STOP."""
+        import objectives
+        import owner_controls
+        try:
+            record = objectives.load(self.desk)
+            run = record['run']
+            if (run.get('reason') != SETUP_HOLD or run.get('enabled') is not False
+                    or run.get('owner_hold') is not True or run.get('set_by') != 'local-operator'
+                    or 'owner_input' in run or record.get('current_task')
+                    or record.get('closed_tasks') or record.get('parked_tasks') or demo_refusal(self.desk)):
+                return False
+            if feed_state.epoch(self.desk) or any(
+                    feed_state.read(feed_state.root(self.desk) / name) is not None
+                    for name in ('start.json', 'active.json', 'test-job.json')):
+                return False
+            controls = self.desk / '.monitor' / owner_controls.CONTROLS_DIR
+            if controls.is_dir() and any(controls.iterdir()):
+                return False
+            for name in (*ITEM_FOLDERS, 'work-orders'):
+                folder = self.desk / name
+                if folder.is_dir() and any(folder.iterdir()):
+                    return False
+            return True
+        except (OSError, ValueError, TypeError, AttributeError, KeyError, feed_state.StateError):
+            return False
+
+    def start_fresh_demo_test(self) -> str:
+        import owner_controls
+        # Timestamp BEFORE the protected check: any later STOP wins the existing
+        # monitor's issue-time arbitration, including an out-of-process STOP.
+        issued = time.time()
+        with self.lock:
+            if not self.fresh_demo_hold():
+                raise ControlError('This is no longer a fresh setup hold. Nothing was sent. Check the desk and use Start work separately.')
+            try:
+                owner_controls.sign_control(self.desk, 'start', self.home, now=issued)
+                feed_state.acknowledge_start(self.desk, '')
+            except (OSError, ValueError) as exc:
+                raise ControlError(f'Start not confirmed; no test job sent ({exc})') from None
+            return 'Signed start requested; waiting for Run'
+
     def state(self) -> dict:
         try:
             run = self.run_record()
@@ -205,6 +253,8 @@ class Control:
         except Exception as exc:  # noqa: BLE001  an unreadable gate is simply off
             refusal = f'the demo desk checks failed ({type(exc).__name__})'
         demo = {'enabled': refusal is None, **({'reason': refusal} if refusal else {})}
+        if state == 'held' and not refusal and self.fresh_demo_hold():
+            demo['freshSetupHold'] = True
         return {'connected': True, 'run': state, 'reason': reason, 'demo': demo, 'work': self.work_state()}
 
     # --- observed facts: sends, captures and completions -----------------------------------------------
@@ -591,6 +641,8 @@ class Control:
             if folder is not None:
                 feed_state.status(folder, 'uncertain' if spawn_attempted else 'failed',
                                   **({} if spawn_attempted else {'exit': 1}), error=str(exc))
+            if spawn_attempted:
+                raise Unconfirmed('Submission outcome unknown after starting the feeder; nothing was automatically retried') from None
             if isinstance(exc, ControlError):
                 raise
             raise ControlError(str(exc)) from None
