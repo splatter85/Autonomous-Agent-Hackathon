@@ -90,3 +90,9 @@ The original private design-only README is preserved in Git history at commit a7
 ## Pixel writing hand
 
 `assets/continuation-20261127/pixel-grips/pixel-writing-hand.png` is an ImageGen transparent dorsal hand, guided by the owner’s tripod-grip photograph. The Pixel rig draws the supporting hand behind the scene pen and the index in front. The pen remains an independent SVG prop.
+
+## Owner attestation — November 30, 2026
+
+Rick, the owner, stated on November 30, 2026, through Mission Control (record CTP0-c66e18b8855b): "the supplied visual art is all generated and unique."
+
+This is the owner's own statement about the supplied images. It is recorded as an attestation, not as independent verification. It does not change any date, source or integrity finding above or in the [C9 provenance review](prototype/work-notes/provenance-review-c9.md): dates that were independently established stay established, and creation dates recorded there as unknown or undocumented stay unknown.
