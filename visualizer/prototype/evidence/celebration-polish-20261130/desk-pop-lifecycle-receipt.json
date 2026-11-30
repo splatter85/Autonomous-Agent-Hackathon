@@ -1,0 +1,5325 @@
+{
+  "browser": "147.0.7727.15",
+  "cases": [
+    {
+      "character": "pixel",
+      "room": "bright",
+      "event": "preview-1796021025437-0.5",
+      "witness": {
+        "time": 1856,
+        "shot": {
+          "id": "preview-1796021025437-0.5",
+          "character": "pixel",
+          "room": "bright",
+          "variant": 0,
+          "preview": true,
+          "start": 0,
+          "elapsedMs": 1856,
+          "stage": "Flash and recoil",
+          "fired": true,
+          "shotTime": 1856,
+          "shotElapsedMs": 1856,
+          "shotAge": 0,
+          "origin": {
+            "x": 908.2054212784249,
+            "y": 278.8369309110708
+          },
+          "forward": {
+            "x": 908.2331832011879,
+            "y": 277.587239305659
+          },
+          "hit": {
+            "x": 913.9999186554909,
+            "y": 18
+          },
+          "impact": false,
+          "flashOpacity": 1,
+          "casing": {
+            "visible": true,
+            "x": 915.1483324556352,
+            "y": 303.99733455588506,
+            "angle": 18
+          }
+        },
+        "screen": {
+          "x": 908.2054212784249,
+          "y": 278.8369309110708
+        },
+        "directionMark": {
+          "x": 908.2331832011879,
+          "y": 277.587239305659
+        }
+      },
+      "rows": [
+        {
+          "ms": 1880,
+          "stage": "Flash and recoil",
+          "time": 1880,
+          "shot": {
+            "id": "preview-1796021025437-0.5",
+            "character": "pixel",
+            "room": "bright",
+            "variant": 0,
+            "preview": true,
+            "start": 0,
+            "elapsedMs": 1880,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 1856,
+            "shotElapsedMs": 1856,
+            "shotAge": 24,
+            "origin": {
+              "x": 908.2054212784249,
+              "y": 278.8369309110708
+            },
+            "forward": {
+              "x": 908.2331832011879,
+              "y": 277.587239305659
+            },
+            "hit": {
+              "x": 913.9999186554909,
+              "y": 18
+            },
+            "impact": false,
+            "flashOpacity": 0.8285714285714285,
+            "casing": {
+              "visible": true,
+              "x": 917.4560247633275,
+              "y": 301.46052982215724,
+              "angle": 29.076923076923077
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": -49.769798
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -54.769798
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -54.769798
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 682,
+                "y": -54.769798278808594
+              },
+              "lug": {
+                "x": 682,
+                "y": -54.769798278808594
+              },
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            },
+            "right": {
+              "chain": {
+                "x": 754,
+                "y": -54.769798278808594
+              },
+              "lug": {
+                "x": 754,
+                "y": -54.769798278808594
+              },
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            }
+          },
+          "flash": 0.8285714285714285,
+          "impact": null,
+          "casing": {
+            "x": 917.4560546875,
+            "y": 301.4605407714844
+          },
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 1970,
+          "stage": "Flash and recoil",
+          "time": 1970,
+          "shot": {
+            "id": "preview-1796021025437-0.5",
+            "character": "pixel",
+            "room": "bright",
+            "variant": 0,
+            "preview": true,
+            "start": 0,
+            "elapsedMs": 1970,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 1856,
+            "shotElapsedMs": 1856,
+            "shotAge": 114,
+            "origin": {
+              "x": 908.2054212784249,
+              "y": 278.8369309110708
+            },
+            "forward": {
+              "x": 908.2331832011879,
+              "y": 277.587239305659
+            },
+            "hit": {
+              "x": 913.9999186554909,
+              "y": 18
+            },
+            "impact": false,
+            "flashOpacity": 0.18571428571428572,
+            "casing": {
+              "visible": true,
+              "x": 926.1098709171737,
+              "y": 294.44337005884364,
+              "angle": 70.61538461538461
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": -45.20356221875
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -50.20356221875
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -50.20356221875
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 682,
+                "y": -50.20356369018555
+              },
+              "lug": {
+                "x": 682,
+                "y": -50.20356369018555
+              },
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            },
+            "right": {
+              "chain": {
+                "x": 754,
+                "y": -50.20356369018555
+              },
+              "lug": {
+                "x": 754,
+                "y": -50.20356369018555
+              },
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            }
+          },
+          "flash": 0.18571428571428572,
+          "impact": null,
+          "casing": {
+            "x": 926.10986328125,
+            "y": 294.443359375
+          },
+          "chips": [],
+          "held": [],
+          "observation": null,
+          "casingPixels": 92
+        },
+        {
+          "ms": 2050,
+          "stage": "Recover as the ceiling flakes",
+          "time": 2050,
+          "shot": {
+            "id": "preview-1796021025437-0.5",
+            "character": "pixel",
+            "room": "bright",
+            "variant": 0,
+            "preview": true,
+            "start": 0,
+            "elapsedMs": 2050,
+            "stage": "Recover as the ceiling flakes",
+            "fired": true,
+            "shotTime": 1856,
+            "shotElapsedMs": 1856,
+            "shotAge": 194,
+            "origin": {
+              "x": 908.2054212784249,
+              "y": 278.8369309110708
+            },
+            "forward": {
+              "x": 908.2331832011879,
+              "y": 277.587239305659
+            },
+            "hit": {
+              "x": 913.9999186554909,
+              "y": 18
+            },
+            "impact": true,
+            "flashOpacity": 0,
+            "casing": {
+              "visible": true,
+              "x": 933.8021786094814,
+              "y": 291.51424448356426,
+              "angle": 107.53846153846155
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": true,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": -37.13289846875
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -42.13289846875
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -42.13289846875
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 682,
+                "y": -42.13290023803711
+              },
+              "lug": {
+                "x": 682,
+                "y": -42.13290023803711
+              },
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            },
+            "right": {
+              "chain": {
+                "x": 754,
+                "y": -42.13290023803711
+              },
+              "lug": {
+                "x": 754,
+                "y": -42.13290023803711
+              },
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            }
+          },
+          "flash": 0,
+          "impact": {
+            "x": 913.9999389648438,
+            "y": 18
+          },
+          "casing": {
+            "x": 933.8021850585938,
+            "y": 291.5142517089844
+          },
+          "chips": [
+            {
+              "p": {
+                "x": 898.5649871826172,
+                "y": 21.744530200958252
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 907.7329487800598,
+                "y": 20.167006254196167
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 918.7688708305359,
+                "y": 20.701133012771606
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 928.6057643890381,
+                "y": 21.58011221885681
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 915.9999389648438,
+                "y": 20
+              },
+              "opacity": "0"
+            }
+          ],
+          "held": [],
+          "observation": null,
+          "screenAlignment": 0.000020304343348814425
+        },
+        {
+          "ms": 3300,
+          "stage": "Lower the prop",
+          "time": 3300,
+          "shot": {
+            "id": "preview-1796021025437-0.5",
+            "character": "pixel",
+            "room": "bright",
+            "variant": 0,
+            "preview": true,
+            "start": 0,
+            "elapsedMs": 3300,
+            "stage": "Lower the prop",
+            "fired": true,
+            "shotTime": 1856,
+            "shotElapsedMs": 1856,
+            "shotAge": 1444,
+            "origin": {
+              "x": 908.2054212784249,
+              "y": 278.8369309110708
+            },
+            "forward": {
+              "x": 908.2331832011879,
+              "y": 277.587239305659
+            },
+            "hit": {
+              "x": 913.9999186554909,
+              "y": 18
+            },
+            "impact": true,
+            "flashOpacity": 0,
+            "casing": {
+              "visible": false
+            }
+          },
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": 37
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 32
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 32
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 682,
+                "y": 32
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              },
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            },
+            "right": {
+              "chain": {
+                "x": 754,
+                "y": 32
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              },
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            }
+          },
+          "flash": 0,
+          "impact": {
+            "x": 913.9999389648438,
+            "y": 18
+          },
+          "casing": null,
+          "chips": [
+            {
+              "p": {
+                "x": 862.9999389648438,
+                "y": 255
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 882.9999389648438,
+                "y": 280
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 939.9999389648438,
+                "y": 235
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 969.9999389648438,
+                "y": 264
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 911.9999389648438,
+                "y": 220
+              },
+              "opacity": "0"
+            }
+          ],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 5000,
+          "stage": "Scoreboard holds the total",
+          "time": 5000,
+          "shot": null,
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": 37
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 32
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 32
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 682,
+                "y": 32
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              },
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            },
+            "right": {
+              "chain": {
+                "x": 754,
+                "y": 32
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              },
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null,
+          "painted": {
+            "digits": 766,
+            "left": 183,
+            "right": 191
+          },
+          "png": {
+            "bytes": 2450998,
+            "variant": 0
+          }
+        },
+        {
+          "ms": 12300,
+          "stage": "Scoreboard holds the total",
+          "time": 12300,
+          "shot": null,
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": 37
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 32
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 32
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 682,
+                "y": 32
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              },
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            },
+            "right": {
+              "chain": {
+                "x": 754,
+                "y": 32
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              },
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 13000,
+          "stage": "Scoreboard retracts",
+          "time": 13000,
+          "shot": null,
+          "scoreboard": {
+            "phase": "retracting",
+            "visible": true,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": -0.33691441901152075
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -5.336914419011521
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -5.336914419011521
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 682,
+                "y": -5.336914420127869
+              },
+              "lug": {
+                "x": 682,
+                "y": -5.336914420127869
+              },
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            },
+            "right": {
+              "chain": {
+                "x": 754,
+                "y": -5.336914420127869
+              },
+              "lug": {
+                "x": 754,
+                "y": -5.336914420127869
+              },
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "error": 0,
+              "roofError": 0
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 13800,
+          "stage": "Scoreboard stowed",
+          "time": 13800,
+          "shot": null,
+          "scoreboard": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 0,
+          "board": false,
+          "tagged": {},
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        }
+      ],
+      "transitions": [
+        {
+          "phase": "absent",
+          "time": 0,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          }
+        },
+        {
+          "phase": "descending",
+          "time": 1856,
+          "board": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": -50
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -55
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -55
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "holding",
+          "time": 2658,
+          "board": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": 37
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 32
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 32
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "retracting",
+          "time": 12668,
+          "board": {
+            "phase": "retracting",
+            "visible": true,
+            "count": 1,
+            "room": "bright",
+            "started": 1856,
+            "holdUntil": 12656,
+            "position": {
+              "x": 718,
+              "y": 36.93561568741799
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 31.935615687417993
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 31.935615687417993
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "absent",
+          "time": 13416,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          }
+        }
+      ],
+      "durations": {
+        "descent": 802,
+        "hold": 10010,
+        "retract": 748
+      }
+    },
+    {
+      "character": "nexus",
+      "room": "study",
+      "event": "preview-1796021030520-0.5",
+      "witness": {
+        "time": 15800,
+        "shot": {
+          "id": "preview-1796021030520-0.5",
+          "character": "nexus",
+          "room": "study",
+          "variant": 1,
+          "preview": true,
+          "start": 13944,
+          "elapsedMs": 1856,
+          "stage": "Flash and recoil",
+          "fired": true,
+          "shotTime": 15800,
+          "shotElapsedMs": 1856,
+          "shotAge": 0,
+          "origin": {
+            "x": 934.0525432213711,
+            "y": 181.4441538922693
+          },
+          "forward": {
+            "x": 933.8994023263701,
+            "y": 180.20357021259335
+          },
+          "hit": {
+            "x": 914.0000118828639,
+            "y": 19
+          },
+          "impact": false,
+          "flashOpacity": 1,
+          "casing": {
+            "visible": true,
+            "x": 944.5588631994459,
+            "y": 205.33698211578246,
+            "angle": 18
+          }
+        },
+        "screen": {
+          "x": 934.0525432213711,
+          "y": 181.4441538922693
+        },
+        "directionMark": {
+          "x": 933.8994023263701,
+          "y": 180.20357021259335
+        }
+      },
+      "rows": [
+        {
+          "ms": 1880,
+          "stage": "Flash and recoil",
+          "time": 15824,
+          "shot": {
+            "id": "preview-1796021030520-0.5",
+            "character": "nexus",
+            "room": "study",
+            "variant": 1,
+            "preview": true,
+            "start": 13944,
+            "elapsedMs": 1880,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 15800,
+            "shotElapsedMs": 1856,
+            "shotAge": 24,
+            "origin": {
+              "x": 934.0525432213711,
+              "y": 181.4441538922693
+            },
+            "forward": {
+              "x": 933.8994023263701,
+              "y": 180.20357021259335
+            },
+            "hit": {
+              "x": 914.0000118828639,
+              "y": 19
+            },
+            "impact": false,
+            "flashOpacity": 0.8285714285714285,
+            "casing": {
+              "visible": true,
+              "x": 947.1434785840613,
+              "y": 202.80017738205464,
+              "angle": 30
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": -49.547534
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -54.547534
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -54.547534
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -54.54753494262695
+              },
+              "lug": {
+                "x": 594,
+                "y": -54.54753494262695
+              },
+              "roof": {
+                "x": 594,
+                "y": 80.0526351928711
+              },
+              "error": 0,
+              "roofError": 0.000003613923723833068
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -54.54753494262695
+              },
+              "lug": {
+                "x": 666,
+                "y": -54.54753494262695
+              },
+              "roof": {
+                "x": 666,
+                "y": 27.55172348022461
+              },
+              "error": 0,
+              "roofError": 6.577064262103249e-7
+            }
+          },
+          "flash": 0.8285714285714285,
+          "impact": null,
+          "casing": {
+            "x": 947.1434936523438,
+            "y": 202.8001708984375
+          },
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 1970,
+          "stage": "Flash and recoil",
+          "time": 15914,
+          "shot": {
+            "id": "preview-1796021030520-0.5",
+            "character": "nexus",
+            "room": "study",
+            "variant": 1,
+            "preview": true,
+            "start": 13944,
+            "elapsedMs": 1970,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 15800,
+            "shotElapsedMs": 1856,
+            "shotAge": 114,
+            "origin": {
+              "x": 934.0525432213711,
+              "y": 181.4441538922693
+            },
+            "forward": {
+              "x": 933.8994023263701,
+              "y": 180.20357021259335
+            },
+            "hit": {
+              "x": 914.0000118828639,
+              "y": 19
+            },
+            "impact": false,
+            "flashOpacity": 0.18571428571428572,
+            "casing": {
+              "visible": true,
+              "x": 956.8357862763689,
+              "y": 195.78301761874104,
+              "angle": 75
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": -40.572518843750004
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -45.572518843750004
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -45.572518843750004
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -45.57251739501953
+              },
+              "lug": {
+                "x": 594,
+                "y": -45.57251739501953
+              },
+              "roof": {
+                "x": 594,
+                "y": 80.0526351928711
+              },
+              "error": 0,
+              "roofError": 0.000003613923723833068
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -45.57251739501953
+              },
+              "lug": {
+                "x": 666,
+                "y": -45.57251739501953
+              },
+              "roof": {
+                "x": 666,
+                "y": 27.55172348022461
+              },
+              "error": 0,
+              "roofError": 6.577064262103249e-7
+            }
+          },
+          "flash": 0.18571428571428572,
+          "impact": null,
+          "casing": {
+            "x": 956.8358154296875,
+            "y": 195.78302001953125
+          },
+          "chips": [],
+          "held": [],
+          "observation": null,
+          "casingPixels": 92
+        },
+        {
+          "ms": 2050,
+          "stage": "Recover as the ceiling flakes",
+          "time": 15994,
+          "shot": {
+            "id": "preview-1796021030520-0.5",
+            "character": "nexus",
+            "room": "study",
+            "variant": 1,
+            "preview": true,
+            "start": 13944,
+            "elapsedMs": 2050,
+            "stage": "Recover as the ceiling flakes",
+            "fired": true,
+            "shotTime": 15800,
+            "shotElapsedMs": 1856,
+            "shotAge": 194,
+            "origin": {
+              "x": 934.0525432213711,
+              "y": 181.4441538922693
+            },
+            "forward": {
+              "x": 933.8994023263701,
+              "y": 180.20357021259335
+            },
+            "hit": {
+              "x": 914.0000118828639,
+              "y": 19
+            },
+            "impact": true,
+            "flashOpacity": 0,
+            "casing": {
+              "visible": true,
+              "x": 965.4511708917536,
+              "y": 192.85389204346163,
+              "angle": 115
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": -24.709490093750002
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -29.709490093750002
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -29.709490093750002
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -29.709489822387695
+              },
+              "lug": {
+                "x": 594,
+                "y": -29.709489822387695
+              },
+              "roof": {
+                "x": 594,
+                "y": 80.0526351928711
+              },
+              "error": 0,
+              "roofError": 0.000003613923723833068
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -29.709489822387695
+              },
+              "lug": {
+                "x": 666,
+                "y": -29.709489822387695
+              },
+              "roof": {
+                "x": 666,
+                "y": 27.55172348022461
+              },
+              "error": 0,
+              "roofError": 6.577064262103249e-7
+            }
+          },
+          "flash": 0,
+          "impact": {
+            "x": 914,
+            "y": 19
+          },
+          "casing": {
+            "x": 965.451171875,
+            "y": 192.85389709472656
+          },
+          "chips": [
+            {
+              "p": {
+                "x": 898.5650482177734,
+                "y": 22.744530200958252
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 907.7330098152161,
+                "y": 21.167006254196167
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 918.7689318656921,
+                "y": 21.701133012771606
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 928.6058254241943,
+                "y": 22.58011221885681
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 916,
+                "y": 21
+              },
+              "opacity": "0"
+            }
+          ],
+          "held": [],
+          "observation": null,
+          "screenAlignment": 0.000011793349636945898
+        },
+        {
+          "ms": 3300,
+          "stage": "Lower the prop",
+          "time": 17244,
+          "shot": {
+            "id": "preview-1796021030520-0.5",
+            "character": "nexus",
+            "room": "study",
+            "variant": 1,
+            "preview": true,
+            "start": 13944,
+            "elapsedMs": 3300,
+            "stage": "Lower the prop",
+            "fired": true,
+            "shotTime": 15800,
+            "shotElapsedMs": 1856,
+            "shotAge": 1444,
+            "origin": {
+              "x": 934.0525432213711,
+              "y": 181.4441538922693
+            },
+            "forward": {
+              "x": 933.8994023263701,
+              "y": 180.20357021259335
+            },
+            "hit": {
+              "x": 914.0000118828639,
+              "y": 19
+            },
+            "impact": true,
+            "flashOpacity": 0,
+            "casing": {
+              "visible": false
+            }
+          },
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": 121
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 116
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 116
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 116
+              },
+              "lug": {
+                "x": 594,
+                "y": 116
+              },
+              "roof": {
+                "x": 594,
+                "y": 80.0526351928711
+              },
+              "error": 0,
+              "roofError": 0.000003613923723833068
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 116
+              },
+              "lug": {
+                "x": 666,
+                "y": 116
+              },
+              "roof": {
+                "x": 666,
+                "y": 27.55172348022461
+              },
+              "error": 0,
+              "roofError": 6.577064262103249e-7
+            }
+          },
+          "flash": 0,
+          "impact": {
+            "x": 914,
+            "y": 19
+          },
+          "casing": null,
+          "chips": [
+            {
+              "p": {
+                "x": 863,
+                "y": 256
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 883,
+                "y": 281
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 940,
+                "y": 236
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 970,
+                "y": 265
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 912,
+                "y": 221
+              },
+              "opacity": "0"
+            }
+          ],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 5000,
+          "stage": "Scoreboard holds the total",
+          "time": 18944,
+          "shot": null,
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": 121
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 116
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 116
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 116
+              },
+              "lug": {
+                "x": 594,
+                "y": 116
+              },
+              "roof": {
+                "x": 594,
+                "y": 80.0526351928711
+              },
+              "error": 0,
+              "roofError": 0.000003613923723833068
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 116
+              },
+              "lug": {
+                "x": 666,
+                "y": 116
+              },
+              "roof": {
+                "x": 666,
+                "y": 27.55172348022461
+              },
+              "error": 0,
+              "roofError": 6.577064262103249e-7
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null,
+          "painted": {
+            "digits": 766,
+            "left": 201,
+            "right": 525
+          },
+          "png": {
+            "bytes": 2734590,
+            "variant": 1
+          }
+        },
+        {
+          "ms": 12300,
+          "stage": "Scoreboard holds the total",
+          "time": 26244,
+          "shot": null,
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": 121
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 116
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 116
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 116
+              },
+              "lug": {
+                "x": 594,
+                "y": 116
+              },
+              "roof": {
+                "x": 594,
+                "y": 80.0526351928711
+              },
+              "error": 0,
+              "roofError": 0.000003613923723833068
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 116
+              },
+              "lug": {
+                "x": 666,
+                "y": 116
+              },
+              "roof": {
+                "x": 666,
+                "y": 27.55172348022461
+              },
+              "error": 0,
+              "roofError": 6.577064262103249e-7
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 13000,
+          "stage": "Scoreboard retracts",
+          "time": 26944,
+          "shot": null,
+          "scoreboard": {
+            "phase": "retracting",
+            "visible": true,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": 47.61365096952909
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 42.61365096952909
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 42.61365096952909
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 42.613651275634766
+              },
+              "lug": {
+                "x": 594,
+                "y": 42.613651275634766
+              },
+              "roof": {
+                "x": 594,
+                "y": 80.0526351928711
+              },
+              "error": 0,
+              "roofError": 0.000003613923723833068
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 42.613651275634766
+              },
+              "lug": {
+                "x": 666,
+                "y": 42.613651275634766
+              },
+              "roof": {
+                "x": 666,
+                "y": 27.55172348022461
+              },
+              "error": 0,
+              "roofError": 6.577064262103249e-7
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 13800,
+          "stage": "Scoreboard stowed",
+          "time": 27744,
+          "shot": null,
+          "scoreboard": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 0,
+          "board": false,
+          "tagged": {},
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        }
+      ],
+      "transitions": [
+        {
+          "phase": "absent",
+          "time": 13944,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          }
+        },
+        {
+          "phase": "descending",
+          "time": 15800,
+          "board": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": -50
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -55
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -55
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "holding",
+          "time": 16602,
+          "board": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": 121
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 116
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 116
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "retracting",
+          "time": 26612,
+          "board": {
+            "phase": "retracting",
+            "visible": true,
+            "count": 1,
+            "room": "study",
+            "started": 15800,
+            "holdUntil": 26600,
+            "position": {
+              "x": 630,
+              "y": 120.87345152354571
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 80.05263157894737
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 115.87345152354571
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 27.551724137931036
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 115.87345152354571
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "absent",
+          "time": 27360,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          }
+        }
+      ],
+      "durations": {
+        "descent": 802,
+        "hold": 10010,
+        "retract": 748
+      }
+    },
+    {
+      "character": "atlas",
+      "room": "observatory",
+      "event": "preview-1796021035531-0.5",
+      "witness": {
+        "time": 29744,
+        "shot": {
+          "id": "preview-1796021035531-0.5",
+          "character": "atlas",
+          "room": "observatory",
+          "variant": 2,
+          "preview": true,
+          "start": 27888,
+          "elapsedMs": 1856,
+          "stage": "Flash and recoil",
+          "fired": true,
+          "shotTime": 29744,
+          "shotElapsedMs": 1856,
+          "shotAge": 0,
+          "origin": {
+            "x": 950.120194010062,
+            "y": 324.3551133003271
+          },
+          "forward": {
+            "x": 950.0126083056539,
+            "y": 323.1097517800419
+          },
+          "hit": {
+            "x": 923.9999973314486,
+            "y": 22
+          },
+          "impact": false,
+          "flashOpacity": 1,
+          "casing": {
+            "visible": true,
+            "x": 959.7440772199367,
+            "y": 348.6168294795815,
+            "angle": 18
+          }
+        },
+        "screen": {
+          "x": 950.120194010062,
+          "y": 324.3551133003271
+        },
+        "directionMark": {
+          "x": 950.0126083056539,
+          "y": 323.1097517800419
+        }
+      },
+      "rows": [
+        {
+          "ms": 1880,
+          "stage": "Flash and recoil",
+          "time": 29768,
+          "shot": {
+            "id": "preview-1796021035531-0.5",
+            "character": "atlas",
+            "room": "observatory",
+            "variant": 2,
+            "preview": true,
+            "start": 27888,
+            "elapsedMs": 1880,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 29744,
+            "shotElapsedMs": 1856,
+            "shotAge": 24,
+            "origin": {
+              "x": 950.120194010062,
+              "y": 324.3551133003271
+            },
+            "forward": {
+              "x": 950.0126083056539,
+              "y": 323.1097517800419
+            },
+            "hit": {
+              "x": 923.9999973314486,
+              "y": 22
+            },
+            "impact": false,
+            "flashOpacity": 0.8285714285714285,
+            "casing": {
+              "visible": true,
+              "x": 962.6671541430136,
+              "y": 346.0800247458537,
+              "angle": 30.923076923076923
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": -49.539596
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -54.539596
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -54.539596
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -54.53959655761719
+              },
+              "lug": {
+                "x": 594,
+                "y": -54.53959655761719
+              },
+              "roof": {
+                "x": 594,
+                "y": 63.84000015258789
+              },
+              "error": 0,
+              "roofError": 1.5258788721439487e-7
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -54.53959655761719
+              },
+              "lug": {
+                "x": 666,
+                "y": -54.53959655761719
+              },
+              "roof": {
+                "x": 666,
+                "y": 50.89285659790039
+              },
+              "error": 0,
+              "roofError": 5.44956755277326e-7
+            }
+          },
+          "flash": 0.8285714285714285,
+          "impact": null,
+          "casing": {
+            "x": 962.6671752929688,
+            "y": 346.08001708984375
+          },
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 1970,
+          "stage": "Flash and recoil",
+          "time": 29858,
+          "shot": {
+            "id": "preview-1796021035531-0.5",
+            "character": "atlas",
+            "room": "observatory",
+            "variant": 2,
+            "preview": true,
+            "start": 27888,
+            "elapsedMs": 1970,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 29744,
+            "shotElapsedMs": 1856,
+            "shotAge": 114,
+            "origin": {
+              "x": 950.120194010062,
+              "y": 324.3551133003271
+            },
+            "forward": {
+              "x": 950.0126083056539,
+              "y": 323.1097517800419
+            },
+            "hit": {
+              "x": 923.9999973314486,
+              "y": 22
+            },
+            "impact": false,
+            "flashOpacity": 0.18571428571428572,
+            "casing": {
+              "visible": true,
+              "x": 973.628692604552,
+              "y": 339.0628649825401,
+              "angle": 79.38461538461539
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": -40.4071244375
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -45.4071244375
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -45.4071244375
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -45.40712356567383
+              },
+              "lug": {
+                "x": 594,
+                "y": -45.40712356567383
+              },
+              "roof": {
+                "x": 594,
+                "y": 63.84000015258789
+              },
+              "error": 0,
+              "roofError": 1.5258788721439487e-7
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -45.40712356567383
+              },
+              "lug": {
+                "x": 666,
+                "y": -45.40712356567383
+              },
+              "roof": {
+                "x": 666,
+                "y": 50.89285659790039
+              },
+              "error": 0,
+              "roofError": 5.44956755277326e-7
+            }
+          },
+          "flash": 0.18571428571428572,
+          "impact": null,
+          "casing": {
+            "x": 973.628662109375,
+            "y": 339.0628662109375
+          },
+          "chips": [],
+          "held": [],
+          "observation": null,
+          "casingPixels": 94
+        },
+        {
+          "ms": 2050,
+          "stage": "Recover as the ceiling flakes",
+          "time": 29938,
+          "shot": {
+            "id": "preview-1796021035531-0.5",
+            "character": "atlas",
+            "room": "observatory",
+            "variant": 2,
+            "preview": true,
+            "start": 27888,
+            "elapsedMs": 2050,
+            "stage": "Recover as the ceiling flakes",
+            "fired": true,
+            "shotTime": 29744,
+            "shotElapsedMs": 1856,
+            "shotAge": 194,
+            "origin": {
+              "x": 950.120194010062,
+              "y": 324.3551133003271
+            },
+            "forward": {
+              "x": 950.0126083056539,
+              "y": 323.1097517800419
+            },
+            "hit": {
+              "x": 923.9999973314486,
+              "y": 22
+            },
+            "impact": true,
+            "flashOpacity": 0,
+            "casing": {
+              "visible": true,
+              "x": 983.3722823481418,
+              "y": 336.1337394072607,
+              "angle": 122.46153846153847
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": -24.265796937500003
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -29.265796937500003
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -29.265796937500003
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -29.265796661376953
+              },
+              "lug": {
+                "x": 594,
+                "y": -29.265796661376953
+              },
+              "roof": {
+                "x": 594,
+                "y": 63.84000015258789
+              },
+              "error": 0,
+              "roofError": 1.5258788721439487e-7
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -29.265796661376953
+              },
+              "lug": {
+                "x": 666,
+                "y": -29.265796661376953
+              },
+              "roof": {
+                "x": 666,
+                "y": 50.89285659790039
+              },
+              "error": 0,
+              "roofError": 5.44956755277326e-7
+            }
+          },
+          "flash": 0,
+          "impact": {
+            "x": 924,
+            "y": 22
+          },
+          "casing": {
+            "x": 983.3722534179688,
+            "y": 336.13372802734375
+          },
+          "chips": [
+            {
+              "p": {
+                "x": 908.5650482177734,
+                "y": 25.744530200958252
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 917.7330098152161,
+                "y": 24.167006254196167
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 928.7689318656921,
+                "y": 24.701133012771606
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 938.6058254241943,
+                "y": 25.58011221885681
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 926,
+                "y": 24
+              },
+              "opacity": "0"
+            }
+          ],
+          "held": [],
+          "observation": null,
+          "screenAlignment": 0.0000026586489696000508
+        },
+        {
+          "ms": 3300,
+          "stage": "Lower the prop",
+          "time": 31188,
+          "shot": {
+            "id": "preview-1796021035531-0.5",
+            "character": "atlas",
+            "room": "observatory",
+            "variant": 2,
+            "preview": true,
+            "start": 27888,
+            "elapsedMs": 3300,
+            "stage": "Lower the prop",
+            "fired": true,
+            "shotTime": 29744,
+            "shotElapsedMs": 1856,
+            "shotAge": 1444,
+            "origin": {
+              "x": 950.120194010062,
+              "y": 324.3551133003271
+            },
+            "forward": {
+              "x": 950.0126083056539,
+              "y": 323.1097517800419
+            },
+            "hit": {
+              "x": 923.9999973314486,
+              "y": 22
+            },
+            "impact": true,
+            "flashOpacity": 0,
+            "casing": {
+              "visible": false
+            }
+          },
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": 124
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 119
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 119
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 119
+              },
+              "lug": {
+                "x": 594,
+                "y": 119
+              },
+              "roof": {
+                "x": 594,
+                "y": 63.84000015258789
+              },
+              "error": 0,
+              "roofError": 1.5258788721439487e-7
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 119
+              },
+              "lug": {
+                "x": 666,
+                "y": 119
+              },
+              "roof": {
+                "x": 666,
+                "y": 50.89285659790039
+              },
+              "error": 0,
+              "roofError": 5.44956755277326e-7
+            }
+          },
+          "flash": 0,
+          "impact": {
+            "x": 924,
+            "y": 22
+          },
+          "casing": null,
+          "chips": [
+            {
+              "p": {
+                "x": 873,
+                "y": 259
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 893,
+                "y": 284
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 950,
+                "y": 239
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 980,
+                "y": 268
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 922,
+                "y": 224
+              },
+              "opacity": "0"
+            }
+          ],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 5000,
+          "stage": "Scoreboard holds the total",
+          "time": 32888,
+          "shot": null,
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": 124
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 119
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 119
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 119
+              },
+              "lug": {
+                "x": 594,
+                "y": 119
+              },
+              "roof": {
+                "x": 594,
+                "y": 63.84000015258789
+              },
+              "error": 0,
+              "roofError": 1.5258788721439487e-7
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 119
+              },
+              "lug": {
+                "x": 666,
+                "y": 119
+              },
+              "roof": {
+                "x": 666,
+                "y": 50.89285659790039
+              },
+              "error": 0,
+              "roofError": 5.44956755277326e-7
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null,
+          "painted": {
+            "digits": 766,
+            "left": 349,
+            "right": 429
+          },
+          "png": {
+            "bytes": 2417752,
+            "variant": 2
+          }
+        },
+        {
+          "ms": 12300,
+          "stage": "Scoreboard holds the total",
+          "time": 40188,
+          "shot": null,
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": 124
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 119
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 119
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 119
+              },
+              "lug": {
+                "x": 594,
+                "y": 119
+              },
+              "roof": {
+                "x": 594,
+                "y": 63.84000015258789
+              },
+              "error": 0,
+              "roofError": 1.5258788721439487e-7
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 119
+              },
+              "lug": {
+                "x": 666,
+                "y": 119
+              },
+              "roof": {
+                "x": 666,
+                "y": 50.89285659790039
+              },
+              "error": 0,
+              "roofError": 5.44956755277326e-7
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 13000,
+          "stage": "Scoreboard retracts",
+          "time": 40888,
+          "shot": null,
+          "scoreboard": {
+            "phase": "retracting",
+            "visible": true,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": 49.32617116197696
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 44.32617116197696
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 44.32617116197696
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 44.326171875
+              },
+              "lug": {
+                "x": 594,
+                "y": 44.326171875
+              },
+              "roof": {
+                "x": 594,
+                "y": 63.84000015258789
+              },
+              "error": 0,
+              "roofError": 1.5258788721439487e-7
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 44.326171875
+              },
+              "lug": {
+                "x": 666,
+                "y": 44.326171875
+              },
+              "roof": {
+                "x": 666,
+                "y": 50.89285659790039
+              },
+              "error": 0,
+              "roofError": 5.44956755277326e-7
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 13800,
+          "stage": "Scoreboard stowed",
+          "time": 41688,
+          "shot": null,
+          "scoreboard": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 0,
+          "board": false,
+          "tagged": {},
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        }
+      ],
+      "transitions": [
+        {
+          "phase": "absent",
+          "time": 27888,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          }
+        },
+        {
+          "phase": "descending",
+          "time": 29744,
+          "board": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": -50
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -55
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -55
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "holding",
+          "time": 30546,
+          "board": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": 124
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 119
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 119
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "retracting",
+          "time": 40556,
+          "board": {
+            "phase": "retracting",
+            "visible": true,
+            "count": 1,
+            "room": "observatory",
+            "started": 29744,
+            "holdUntil": 40544,
+            "position": {
+              "x": 630,
+              "y": 123.87123137483599
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 63.84
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 118.87123137483599
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 50.892857142857146
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 118.87123137483599
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "absent",
+          "time": 41304,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          }
+        }
+      ],
+      "durations": {
+        "descent": 802,
+        "hold": 10010,
+        "retract": 748
+      }
+    },
+    {
+      "character": "aureus",
+      "room": "conservatory",
+      "event": "preview-1796021041488-0.5",
+      "witness": {
+        "time": 43688,
+        "shot": {
+          "id": "preview-1796021041488-0.5",
+          "character": "aureus",
+          "room": "conservatory",
+          "variant": 0,
+          "preview": true,
+          "start": 41832,
+          "elapsedMs": 1856,
+          "stage": "Flash and recoil",
+          "fired": true,
+          "shotTime": 43688,
+          "shotElapsedMs": 1856,
+          "shotAge": 0,
+          "origin": {
+            "x": 950.8055154414885,
+            "y": 242.97064217850095
+          },
+          "forward": {
+            "x": 950.5969738370044,
+            "y": 241.73816077937187
+          },
+          "hit": {
+            "x": 919.0000055623791,
+            "y": 55
+          },
+          "impact": false,
+          "flashOpacity": 1,
+          "casing": {
+            "visible": true,
+            "x": 962.3712359259465,
+            "y": 266.3690205341774,
+            "angle": 18
+          }
+        },
+        "screen": {
+          "x": 950.8055154414885,
+          "y": 242.97064217850095
+        },
+        "directionMark": {
+          "x": 950.5969738370044,
+          "y": 241.73816077937187
+        }
+      },
+      "rows": [
+        {
+          "ms": 1880,
+          "stage": "Flash and recoil",
+          "time": 43712,
+          "shot": {
+            "id": "preview-1796021041488-0.5",
+            "character": "aureus",
+            "room": "conservatory",
+            "variant": 0,
+            "preview": true,
+            "start": 41832,
+            "elapsedMs": 1880,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 43688,
+            "shotElapsedMs": 1856,
+            "shotAge": 24,
+            "origin": {
+              "x": 950.8055154414885,
+              "y": 242.97064217850095
+            },
+            "forward": {
+              "x": 950.5969738370044,
+              "y": 241.73816077937187
+            },
+            "hit": {
+              "x": 919.0000055623791,
+              "y": 55
+            },
+            "impact": false,
+            "flashOpacity": 0.8285714285714285,
+            "casing": {
+              "visible": true,
+              "x": 964.6789282336388,
+              "y": 263.8322158004496,
+              "angle": 29.076923076923077
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": -49.544888
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -54.544888
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -54.544888
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -54.54488754272461
+              },
+              "lug": {
+                "x": 594,
+                "y": -54.54488754272461
+              },
+              "roof": {
+                "x": 594,
+                "y": 92.5882339477539
+              },
+              "error": 0,
+              "roofError": 0.0000013463637458244193
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -54.54488754272461
+              },
+              "lug": {
+                "x": 666,
+                "y": -54.54488754272461
+              },
+              "roof": {
+                "x": 666,
+                "y": 74.33333587646484
+              },
+              "error": 0,
+              "roofError": 0.0000025431315151536182
+            }
+          },
+          "flash": 0.8285714285714285,
+          "impact": null,
+          "casing": {
+            "x": 964.678955078125,
+            "y": 263.83221435546875
+          },
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 1970,
+          "stage": "Flash and recoil",
+          "time": 43802,
+          "shot": {
+            "id": "preview-1796021041488-0.5",
+            "character": "aureus",
+            "room": "conservatory",
+            "variant": 0,
+            "preview": true,
+            "start": 41832,
+            "elapsedMs": 1970,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 43688,
+            "shotElapsedMs": 1856,
+            "shotAge": 114,
+            "origin": {
+              "x": 950.8055154414885,
+              "y": 242.97064217850095
+            },
+            "forward": {
+              "x": 950.5969738370044,
+              "y": 241.73816077937187
+            },
+            "hit": {
+              "x": 919.0000055623791,
+              "y": 55
+            },
+            "impact": false,
+            "flashOpacity": 0.18571428571428572,
+            "casing": {
+              "visible": true,
+              "x": 973.332774387485,
+              "y": 256.815056037136,
+              "angle": 70.61538461538461
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": -40.517387375
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -45.517387375
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -45.517387375
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -45.51738739013672
+              },
+              "lug": {
+                "x": 594,
+                "y": -45.51738739013672
+              },
+              "roof": {
+                "x": 594,
+                "y": 92.5882339477539
+              },
+              "error": 0,
+              "roofError": 0.0000013463637458244193
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -45.51738739013672
+              },
+              "lug": {
+                "x": 666,
+                "y": -45.51738739013672
+              },
+              "roof": {
+                "x": 666,
+                "y": 74.33333587646484
+              },
+              "error": 0,
+              "roofError": 0.0000025431315151536182
+            }
+          },
+          "flash": 0.18571428571428572,
+          "impact": null,
+          "casing": {
+            "x": 973.332763671875,
+            "y": 256.8150634765625
+          },
+          "chips": [],
+          "held": [],
+          "observation": null,
+          "casingPixels": 95
+        },
+        {
+          "ms": 2050,
+          "stage": "Recover as the ceiling flakes",
+          "time": 43882,
+          "shot": {
+            "id": "preview-1796021041488-0.5",
+            "character": "aureus",
+            "room": "conservatory",
+            "variant": 0,
+            "preview": true,
+            "start": 41832,
+            "elapsedMs": 2050,
+            "stage": "Recover as the ceiling flakes",
+            "fired": true,
+            "shotTime": 43688,
+            "shotElapsedMs": 1856,
+            "shotAge": 194,
+            "origin": {
+              "x": 950.8055154414885,
+              "y": 242.97064217850095
+            },
+            "forward": {
+              "x": 950.5969738370044,
+              "y": 241.73816077937187
+            },
+            "hit": {
+              "x": 919.0000055623791,
+              "y": 55
+            },
+            "impact": true,
+            "flashOpacity": 0,
+            "casing": {
+              "visible": true,
+              "x": 981.0250820797927,
+              "y": 253.8859304618566,
+              "angle": 107.53846153846155
+            }
+          },
+          "scoreboard": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": -24.561592375
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -29.561592375
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -29.561592375
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": -29.56159210205078
+              },
+              "lug": {
+                "x": 594,
+                "y": -29.56159210205078
+              },
+              "roof": {
+                "x": 594,
+                "y": 92.5882339477539
+              },
+              "error": 0,
+              "roofError": 0.0000013463637458244193
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": -29.56159210205078
+              },
+              "lug": {
+                "x": 666,
+                "y": -29.56159210205078
+              },
+              "roof": {
+                "x": 666,
+                "y": 74.33333587646484
+              },
+              "error": 0,
+              "roofError": 0.0000025431315151536182
+            }
+          },
+          "flash": 0,
+          "impact": {
+            "x": 919,
+            "y": 55
+          },
+          "casing": {
+            "x": 981.0250854492188,
+            "y": 253.88592529296875
+          },
+          "chips": [
+            {
+              "p": {
+                "x": 903.5650482177734,
+                "y": 58.74453020095825
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 912.7330098152161,
+                "y": 57.16700625419617
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 923.7689318656921,
+                "y": 57.701133012771606
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 933.6058254241943,
+                "y": 58.58011221885681
+              },
+              "opacity": "0.94"
+            },
+            {
+              "p": {
+                "x": 921,
+                "y": 57
+              },
+              "opacity": "0"
+            }
+          ],
+          "held": [],
+          "observation": null,
+          "screenAlignment": 0.0000054844230760409005
+        },
+        {
+          "ms": 3300,
+          "stage": "Lower the prop",
+          "time": 45132,
+          "shot": {
+            "id": "preview-1796021041488-0.5",
+            "character": "aureus",
+            "room": "conservatory",
+            "variant": 0,
+            "preview": true,
+            "start": 41832,
+            "elapsedMs": 3300,
+            "stage": "Lower the prop",
+            "fired": true,
+            "shotTime": 43688,
+            "shotElapsedMs": 1856,
+            "shotAge": 1444,
+            "origin": {
+              "x": 950.8055154414885,
+              "y": 242.97064217850095
+            },
+            "forward": {
+              "x": 950.5969738370044,
+              "y": 241.73816077937187
+            },
+            "hit": {
+              "x": 919.0000055623791,
+              "y": 55
+            },
+            "impact": true,
+            "flashOpacity": 0,
+            "casing": {
+              "visible": false
+            }
+          },
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": 122
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 117
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 117
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": "desk-pop",
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 117
+              },
+              "lug": {
+                "x": 594,
+                "y": 117
+              },
+              "roof": {
+                "x": 594,
+                "y": 92.5882339477539
+              },
+              "error": 0,
+              "roofError": 0.0000013463637458244193
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 117
+              },
+              "lug": {
+                "x": 666,
+                "y": 117
+              },
+              "roof": {
+                "x": 666,
+                "y": 74.33333587646484
+              },
+              "error": 0,
+              "roofError": 0.0000025431315151536182
+            }
+          },
+          "flash": 0,
+          "impact": {
+            "x": 919,
+            "y": 55
+          },
+          "casing": null,
+          "chips": [
+            {
+              "p": {
+                "x": 868,
+                "y": 292
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 888,
+                "y": 317
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 945,
+                "y": 272
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 975,
+                "y": 301
+              },
+              "opacity": "0"
+            },
+            {
+              "p": {
+                "x": 917,
+                "y": 257
+              },
+              "opacity": "0"
+            }
+          ],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 5000,
+          "stage": "Scoreboard holds the total",
+          "time": 46832,
+          "shot": null,
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": 122
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 117
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 117
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 117
+              },
+              "lug": {
+                "x": 594,
+                "y": 117
+              },
+              "roof": {
+                "x": 594,
+                "y": 92.5882339477539
+              },
+              "error": 0,
+              "roofError": 0.0000013463637458244193
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 117
+              },
+              "lug": {
+                "x": 666,
+                "y": 117
+              },
+              "roof": {
+                "x": 666,
+                "y": 74.33333587646484
+              },
+              "error": 0,
+              "roofError": 0.0000025431315151536182
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null,
+          "painted": {
+            "digits": 767,
+            "left": 139,
+            "right": 255
+          },
+          "png": {
+            "bytes": 2888760,
+            "variant": 0
+          }
+        },
+        {
+          "ms": 12300,
+          "stage": "Scoreboard holds the total",
+          "time": 54132,
+          "shot": null,
+          "scoreboard": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": 122
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 117
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 117
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 117
+              },
+              "lug": {
+                "x": 594,
+                "y": 117
+              },
+              "roof": {
+                "x": 594,
+                "y": 92.5882339477539
+              },
+              "error": 0,
+              "roofError": 0.0000013463637458244193
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 117
+              },
+              "lug": {
+                "x": 666,
+                "y": 117
+              },
+              "roof": {
+                "x": 666,
+                "y": 74.33333587646484
+              },
+              "error": 0,
+              "roofError": 0.0000025431315151536182
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 13000,
+          "stage": "Scoreboard retracts",
+          "time": 54832,
+          "shot": null,
+          "scoreboard": {
+            "phase": "retracting",
+            "visible": true,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": 48.184491033678384
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 43.184491033678384
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 43.184491033678384
+                }
+              }
+            }
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 1,
+          "board": true,
+          "tagged": {
+            "left": {
+              "chain": {
+                "x": 594,
+                "y": 43.18449020385742
+              },
+              "lug": {
+                "x": 594,
+                "y": 43.18449020385742
+              },
+              "roof": {
+                "x": 594,
+                "y": 92.5882339477539
+              },
+              "error": 0,
+              "roofError": 0.0000013463637458244193
+            },
+            "right": {
+              "chain": {
+                "x": 666,
+                "y": 43.18449020385742
+              },
+              "lug": {
+                "x": 666,
+                "y": 43.18449020385742
+              },
+              "roof": {
+                "x": 666,
+                "y": 74.33333587646484
+              },
+              "error": 0,
+              "roofError": 0.0000025431315151536182
+            }
+          },
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        },
+        {
+          "ms": 13800,
+          "stage": "Scoreboard stowed",
+          "time": 55632,
+          "shot": null,
+          "scoreboard": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          },
+          "count": 1,
+          "foreground": null,
+          "boardCount": 0,
+          "board": false,
+          "tagged": {},
+          "flash": 0,
+          "impact": null,
+          "casing": null,
+          "chips": [],
+          "held": [],
+          "observation": null
+        }
+      ],
+      "transitions": [
+        {
+          "phase": "absent",
+          "time": 41832,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          }
+        },
+        {
+          "phase": "descending",
+          "time": 43688,
+          "board": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": -50
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": -55
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": -55
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "holding",
+          "time": 44490,
+          "board": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": 122
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 117
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 117
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "retracting",
+          "time": 54500,
+          "board": {
+            "phase": "retracting",
+            "visible": true,
+            "count": 1,
+            "room": "conservatory",
+            "started": 43688,
+            "holdUntil": 54488,
+            "position": {
+              "x": 630,
+              "y": 121.8727114739758
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 594,
+                  "y": 92.58823529411765
+                },
+                "lug": {
+                  "x": 594,
+                  "y": 116.8727114739758
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 666,
+                  "y": 74.33333333333333
+                },
+                "lug": {
+                  "x": 666,
+                  "y": 116.8727114739758
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "absent",
+          "time": 55248,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          }
+        }
+      ],
+      "durations": {
+        "descent": 802,
+        "hold": 10010,
+        "retract": 748
+      }
+    }
+  ],
+  "errors": [],
+  "normal": {
+    "samples": [
+      {
+        "delta": 16,
+        "shot": {
+          "time": 2160,
+          "shot": {
+            "id": "preview-1796021048131-0.5",
+            "character": "pixel",
+            "room": "bright",
+            "variant": 0,
+            "preview": true,
+            "start": 304,
+            "elapsedMs": 1856,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 2160,
+            "shotElapsedMs": 1856,
+            "shotAge": 0,
+            "origin": {
+              "x": 908.2054212784249,
+              "y": 278.83693091107085
+            },
+            "forward": {
+              "x": 908.2331832011879,
+              "y": 277.58723930565907
+            },
+            "hit": {
+              "x": 913.9999186554909,
+              "y": 18
+            },
+            "impact": false,
+            "flashOpacity": 1,
+            "casing": {
+              "visible": true,
+              "x": 915.1483324556352,
+              "y": 303.9973345558851,
+              "angle": 18
+            }
+          },
+          "board": {
+            "phase": "descending",
+            "visible": false,
+            "count": 1,
+            "room": "bright",
+            "started": 2160,
+            "holdUntil": 12960,
+            "position": {
+              "x": 718,
+              "y": -50
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -55
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -55
+                }
+              }
+            }
+          },
+          "count": 1,
+          "props": 3
+        },
+        "held": {
+          "time": 4304,
+          "shot": null,
+          "board": {
+            "phase": "holding",
+            "visible": true,
+            "count": 1,
+            "room": "bright",
+            "started": 2160,
+            "holdUntil": 12960,
+            "position": {
+              "x": 718,
+              "y": 37
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 32
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 32
+                }
+              }
+            }
+          },
+          "count": 1,
+          "props": 1
+        },
+        "finish": {
+          "time": 13728,
+          "shot": null,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          },
+          "count": 1,
+          "props": 0
+        }
+      },
+      {
+        "delta": 16,
+        "shot": {
+          "time": 15600,
+          "shot": {
+            "id": "preview-1796021052364-0.5",
+            "character": "pixel",
+            "room": "bright",
+            "variant": 1,
+            "preview": true,
+            "start": 13744,
+            "elapsedMs": 1856,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 15600,
+            "shotElapsedMs": 1856,
+            "shotAge": 0,
+            "origin": {
+              "x": 916.5573823874126,
+              "y": 270.67236002859664
+            },
+            "forward": {
+              "x": 916.5892445133791,
+              "y": 269.42276597029087
+            },
+            "hit": {
+              "x": 923.0000175055571,
+              "y": 18
+            },
+            "impact": false,
+            "flashOpacity": 1,
+            "casing": {
+              "visible": true,
+              "x": 923.4177042179184,
+              "y": 295.85541395051064,
+              "angle": 18
+            }
+          },
+          "board": {
+            "phase": "descending",
+            "visible": false,
+            "count": 2,
+            "room": "bright",
+            "started": 15600,
+            "holdUntil": 26400,
+            "position": {
+              "x": 718,
+              "y": -50
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -55
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -55
+                }
+              }
+            }
+          },
+          "count": 2,
+          "props": 3
+        },
+        "held": {
+          "time": 17744,
+          "shot": null,
+          "board": {
+            "phase": "holding",
+            "visible": true,
+            "count": 2,
+            "room": "bright",
+            "started": 15600,
+            "holdUntil": 26400,
+            "position": {
+              "x": 718,
+              "y": 37
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 32
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 32
+                }
+              }
+            }
+          },
+          "count": 2,
+          "props": 1
+        },
+        "finish": {
+          "time": 27168,
+          "shot": null,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          },
+          "count": 2,
+          "props": 0
+        }
+      },
+      {
+        "delta": 113,
+        "shot": {
+          "time": 29092,
+          "shot": {
+            "id": "preview-1796021056537-0.5",
+            "character": "pixel",
+            "room": "bright",
+            "variant": 2,
+            "preview": true,
+            "start": 27184,
+            "elapsedMs": 1908,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 29092,
+            "shotElapsedMs": 1908,
+            "shotAge": 0,
+            "origin": {
+              "x": 925.4537296615466,
+              "y": 281.6433025604202
+            },
+            "forward": {
+              "x": 925.4847573609112,
+              "y": 280.3936875585768
+            },
+            "hit": {
+              "x": 931.9999419903552,
+              "y": 18
+            },
+            "impact": false,
+            "flashOpacity": 1,
+            "casing": {
+              "visible": true,
+              "x": 932.330865685315,
+              "y": 306.82176879347566,
+              "angle": 18
+            }
+          },
+          "board": {
+            "phase": "descending",
+            "visible": false,
+            "count": 3,
+            "room": "bright",
+            "started": 29092,
+            "holdUntil": 39892,
+            "position": {
+              "x": 718,
+              "y": -50
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -55
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -55
+                }
+              }
+            }
+          },
+          "count": 3,
+          "props": 3
+        },
+        "held": {
+          "time": 31192,
+          "shot": null,
+          "board": {
+            "phase": "holding",
+            "visible": true,
+            "count": 3,
+            "room": "bright",
+            "started": 29092,
+            "holdUntil": 39892,
+            "position": {
+              "x": 718,
+              "y": 37
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 32
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 32
+                }
+              }
+            }
+          },
+          "count": 3,
+          "props": 1
+        },
+        "finish": {
+          "time": 40672,
+          "shot": null,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          },
+          "count": 3,
+          "props": 0
+        }
+      },
+      {
+        "delta": 16,
+        "shot": {
+          "time": 42544,
+          "shot": {
+            "id": "preview-1796021057600-0.5",
+            "character": "pixel",
+            "room": "bright",
+            "variant": 0,
+            "preview": true,
+            "start": 40688,
+            "elapsedMs": 1856,
+            "stage": "Flash and recoil",
+            "fired": true,
+            "shotTime": 42544,
+            "shotElapsedMs": 1856,
+            "shotAge": 0,
+            "origin": {
+              "x": 908.2054212784249,
+              "y": 278.83693091107085
+            },
+            "forward": {
+              "x": 908.2331832011879,
+              "y": 277.58723930565907
+            },
+            "hit": {
+              "x": 913.9999186554909,
+              "y": 18
+            },
+            "impact": false,
+            "flashOpacity": 1,
+            "casing": {
+              "visible": true,
+              "x": 915.1483324556352,
+              "y": 303.9973345558851,
+              "angle": 18
+            }
+          },
+          "board": {
+            "phase": "descending",
+            "visible": false,
+            "count": 4,
+            "room": "bright",
+            "started": 42544,
+            "holdUntil": 53344,
+            "position": {
+              "x": 718,
+              "y": -50
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": -55
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": -55
+                }
+              }
+            }
+          },
+          "count": 4,
+          "props": 3
+        },
+        "held": {
+          "time": 44688,
+          "shot": null,
+          "board": {
+            "phase": "holding",
+            "visible": true,
+            "count": 4,
+            "room": "bright",
+            "started": 42544,
+            "holdUntil": 53344,
+            "position": {
+              "x": 718,
+              "y": 37
+            },
+            "anchors": {
+              "left": {
+                "roof": {
+                  "x": 682,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 682,
+                  "y": 32
+                }
+              },
+              "right": {
+                "roof": {
+                  "x": 754,
+                  "y": 0
+                },
+                "lug": {
+                  "x": 754,
+                  "y": 32
+                }
+              }
+            }
+          },
+          "count": 4,
+          "props": 1
+        },
+        "finish": {
+          "time": 54112,
+          "shot": null,
+          "board": {
+            "phase": "absent",
+            "visible": false,
+            "count": 0,
+            "room": null,
+            "started": null,
+            "holdUntil": null,
+            "position": null,
+            "anchors": null
+          },
+          "count": 4,
+          "props": 0
+        }
+      }
+    ],
+    "before": {
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      },
+      "observation": null,
+      "discovery": {
+        "entries": {},
+        "discovered": 0,
+        "total": 26,
+        "persistent": true
+      }
+    },
+    "after": {
+      "work": {
+        "received": [],
+        "queued": [],
+        "completed": [],
+        "dispatched": [],
+        "delivered": [],
+        "departures": [],
+        "reviews": [],
+        "seen": [],
+        "history": [],
+        "phase": "idle",
+        "intake": "off",
+        "director": false,
+        "continuity": false,
+        "activeItem": null,
+        "paper": null,
+        "status": "Ready for work"
+      },
+      "observation": null,
+      "discovery": {
+        "entries": {},
+        "discovered": 0,
+        "total": 26,
+        "persistent": true
+      }
+    },
+    "stopped": {
+      "time": 55360,
+      "shot": null,
+      "board": {
+        "phase": "absent",
+        "visible": false,
+        "count": 0,
+        "room": null,
+        "started": null,
+        "holdUntil": null,
+        "position": null,
+        "anchors": null
+      },
+      "count": 4,
+      "props": 0
+    }
+  },
+  "interruptions": [
+    {
+      "action": "stop",
+      "setup": {
+        "board": {
+          "phase": "holding",
+          "visible": true,
+          "count": 1,
+          "room": "bright",
+          "started": 2160,
+          "holdUntil": 12960,
+          "position": {
+            "x": 718,
+            "y": 37
+          },
+          "anchors": {
+            "left": {
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              }
+            },
+            "right": {
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              }
+            }
+          }
+        },
+        "count": 1,
+        "facts": null
+      },
+      "result": {
+        "count": 1,
+        "board": "absent",
+        "shot": null,
+        "observation": null,
+        "residue": 0
+      }
+    },
+    {
+      "action": "stop-behind-trim",
+      "setup": {
+        "board": {
+          "phase": "retracting",
+          "visible": false,
+          "count": 1,
+          "room": "bright",
+          "started": 2160,
+          "holdUntil": 12960,
+          "position": {
+            "x": 718,
+            "y": -39.12590056859601
+          },
+          "anchors": {
+            "left": {
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "lug": {
+                "x": 682,
+                "y": -44.12590056859601
+              }
+            },
+            "right": {
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "lug": {
+                "x": 754,
+                "y": -44.12590056859601
+              }
+            }
+          }
+        },
+        "count": 1,
+        "facts": null
+      },
+      "result": {
+        "count": 1,
+        "board": "absent",
+        "shot": null,
+        "observation": null,
+        "residue": 0
+      }
+    },
+    {
+      "action": "replace",
+      "setup": {
+        "board": {
+          "phase": "holding",
+          "visible": true,
+          "count": 1,
+          "room": "bright",
+          "started": 2160,
+          "holdUntil": 12960,
+          "position": {
+            "x": 718,
+            "y": 37
+          },
+          "anchors": {
+            "left": {
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              }
+            },
+            "right": {
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              }
+            }
+          }
+        },
+        "count": 1,
+        "facts": null
+      },
+      "result": {
+        "count": 1,
+        "board": "absent",
+        "shot": null,
+        "observation": null,
+        "residue": 0
+      }
+    },
+    {
+      "action": "reduced",
+      "setup": {
+        "board": {
+          "phase": "holding",
+          "visible": true,
+          "count": 1,
+          "room": "bright",
+          "started": 2160,
+          "holdUntil": 12960,
+          "position": {
+            "x": 718,
+            "y": 37
+          },
+          "anchors": {
+            "left": {
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              }
+            },
+            "right": {
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              }
+            }
+          }
+        },
+        "count": 1,
+        "facts": null
+      },
+      "result": {
+        "count": 1,
+        "board": "absent",
+        "shot": null,
+        "observation": null,
+        "residue": 0
+      }
+    },
+    {
+      "action": "hidden",
+      "setup": {
+        "board": {
+          "phase": "holding",
+          "visible": true,
+          "count": 1,
+          "room": "bright",
+          "started": 2160,
+          "holdUntil": 12960,
+          "position": {
+            "x": 718,
+            "y": 37
+          },
+          "anchors": {
+            "left": {
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              }
+            },
+            "right": {
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              }
+            }
+          }
+        },
+        "count": 1,
+        "facts": null
+      },
+      "result": {
+        "count": 1,
+        "board": "absent",
+        "shot": null,
+        "observation": null,
+        "residue": 0
+      }
+    },
+    {
+      "action": "room",
+      "setup": {
+        "board": {
+          "phase": "holding",
+          "visible": true,
+          "count": 1,
+          "room": "bright",
+          "started": 2160,
+          "holdUntil": 12960,
+          "position": {
+            "x": 718,
+            "y": 37
+          },
+          "anchors": {
+            "left": {
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              }
+            },
+            "right": {
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              }
+            }
+          }
+        },
+        "count": 1,
+        "facts": null
+      },
+      "result": {
+        "count": 1,
+        "board": "absent",
+        "shot": null,
+        "observation": null,
+        "residue": 0
+      }
+    },
+    {
+      "action": "life-off",
+      "setup": {
+        "board": {
+          "phase": "holding",
+          "visible": true,
+          "count": 1,
+          "room": "bright",
+          "started": 2160,
+          "holdUntil": 12960,
+          "position": {
+            "x": 718,
+            "y": 37
+          },
+          "anchors": {
+            "left": {
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              }
+            },
+            "right": {
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              }
+            }
+          }
+        },
+        "count": 1,
+        "facts": null
+      },
+      "result": {
+        "count": 1,
+        "board": "absent",
+        "shot": null,
+        "observation": null,
+        "residue": 0
+      }
+    },
+    {
+      "action": "cast",
+      "setup": {
+        "board": {
+          "phase": "holding",
+          "visible": true,
+          "count": 1,
+          "room": "bright",
+          "started": 2160,
+          "holdUntil": 12960,
+          "position": {
+            "x": 718,
+            "y": 37
+          },
+          "anchors": {
+            "left": {
+              "roof": {
+                "x": 682,
+                "y": 0
+              },
+              "lug": {
+                "x": 682,
+                "y": 32
+              }
+            },
+            "right": {
+              "roof": {
+                "x": 754,
+                "y": 0
+              },
+              "lug": {
+                "x": 754,
+                "y": 32
+              }
+            }
+          }
+        },
+        "count": 1,
+        "facts": null
+      },
+      "result": {
+        "count": 1,
+        "board": "absent",
+        "shot": null,
+        "observation": null,
+        "residue": 0
+      }
+    }
+  ],
+  "attachedSource": {
+    "before": {
+      "board": {
+        "phase": "holding",
+        "visible": true,
+        "count": 1,
+        "room": "bright",
+        "started": 1984,
+        "holdUntil": 12784,
+        "position": {
+          "x": 718,
+          "y": 37
+        },
+        "anchors": {
+          "left": {
+            "roof": {
+              "x": 682,
+              "y": 0
+            },
+            "lug": {
+              "x": 682,
+              "y": 32
+            }
+          },
+          "right": {
+            "roof": {
+              "x": 754,
+              "y": 0
+            },
+            "lug": {
+              "x": 754,
+              "y": 32
+            }
+          }
+        }
+      },
+      "count": 1,
+      "observation": null
+    },
+    "after": {
+      "count": 1,
+      "board": {
+        "phase": "absent",
+        "visible": false,
+        "count": 0,
+        "room": null,
+        "started": null,
+        "holdUntil": null,
+        "position": null,
+        "anchors": null
+      },
+      "shot": null,
+      "witness": null,
+      "work": {
+        "phase": "working",
+        "item": "g6-task",
+        "director": false,
+        "continuity": false
+      },
+      "nodes": 0
+    }
+  },
+  "passed": true,
+  "driverSha256": "f224e4b38ce88d80c0ef07db29adbde1e3030f3b5f7f24e57b5a849f380a40bf",
+  "sources": {
+    "visualizer/prototype/index.html": "ad38a6bf5205eccd9a8d078cd386a48f1c5144abbf25bfd52d1f88cdf68ae5e2",
+    "visualizer/prototype/styles.css": "d1d4f4d25ecaf2b14101a286d72cead5e48869ccd5efc996a44ad597deb7b1d0",
+    "visualizer/prototype/c18-ledger.css": "e6369775253251d2bf03e6f14bec2e7d592261defd2248cd9ffe270b40219d97",
+    "visualizer/prototype/c18-controls.css": "b985f6cbb88d378f1806a68ae670cc022a1adbb4596f93c50a498e1c8b298eb0",
+    "visualizer/prototype/polish.css": "89211fe1d733344b410d6361c95e1d7d4b0e470df3ebacc7901568638f4751b6",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-portrait.png": "af2d55e7e593f955115bc4948e2ea132df88b6284a0e93d926bc3c19f509a85c",
+    "visualizer/prototype/app.js": "d0990887ed8c115a49bd207f41dd47ae9da5aa9ec7f9507af96a05e0ade35689",
+    "visualizer/assets/recovered-20261127/pixel-head-selector-happy.jpeg": "37007858b0f0e36d354ac445a2b4fc9e5947586a6bab405c5f12906eb2bdb260",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-portrait.png": "dee9899ddaff9d29508afbff26ab0188030f75279517062899a769e845ccccf8",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-portrait.png": "667e356ae5de76f8930555f7642e8fb45392ee745389c59b691718368d610602",
+    "visualizer/assets/recovered-20261127/bright-room-intake-role-panels.jpeg": "b907612aa28c3250a91790ffc324681e897fb3bce7ea6a79fe16d2dd60af7495",
+    "visualizer/assets/continuation-20261127/cast-and-room/study-registered.png": "d96df1b2865fddd1baae6c87cdcfc156165e4a883a3a069ee7e8344a3534e775",
+    "visualizer/prototype/receiving-equipment.mjs": "ef204cd773910675f543e16c93074ab86bd0da467b9a8877e63ead90f893774d",
+    "visualizer/prototype/receiving-delivery.mjs": "3f9505f626874e2e216d06bb8d623d92ef1c2f51a44412c54682788624475e6a",
+    "visualizer/prototype/receiving-arrivals.mjs": "08562a2f260b66d3db0ea073c3a53b6f401216e440663bcd4628f107ae057c58",
+    "visualizer/prototype/receiving-couriers.mjs": "33daa318efcccee27bee1d910f17dde79d0d0d812ae3b07ef896244b6a86f2ef",
+    "visualizer/prototype/entertainment-director.mjs": "82e1a31b9a5e43175843063bab5f7dc1fab0f946e36761cb7c6d15d3094c55c1",
+    "visualizer/prototype/desk-props.mjs": "59db17ab824ed8e778b5238761dedfa2b3134e826db3eff734c2511472182a74",
+    "visualizer/prototype/presentation-camera.mjs": "fdad4ed7e36b722dd6b3734ccd994bbb154c64a8a549f7d1e8b760b8cfc099f3",
+    "visualizer/prototype/physical-status.mjs": "d24f0d33db336cf2e808b5e72f92e7bc7b27bb08f98bc919985b1ef61c5ea412",
+    "visualizer/prototype/presentation-shots.mjs": "818b669d1cdcad361610b8c7bd4d8f2566fac661ea86a602882c14effdbb1b14",
+    "visualizer/prototype/desk-gestures.mjs": "4f2f94e17526b2bdd62a9756bdedf79945e88e1ae9d8014a9f6713959e784e9d",
+    "visualizer/prototype/desk-policy.mjs": "25eeedb5ee3a2055d2998aff71fe1adfbf953fbb493458d9dd9dd35264aaa260",
+    "visualizer/prototype/character-audio-polish.mjs": "db6a7e2a55889fcfe384d9905c1ef7e1e22cf41d06ca6e765ebb86d57a6ebcfc",
+    "visualizer/prototype/atmosphere.mjs": "6203764c217f7720ce3d3fb29cb0e312712d24600ed9441c3cf146ba7fa34402",
+    "visualizer/prototype/mechanical-polish.mjs": "5e40f9ce3e13ad2aeb329ccbd787b596c1144530ecacafc8c40975ec5a6221eb",
+    "visualizer/prototype/polish.mjs": "3338dcff45771c54d1e72d6b83729d2f4a5a48a75a3b914081c4d27cbb14746b",
+    "visualizer/prototype/sandbox-control.mjs": "ac29502f5a003a8d69041bc001c7c03edb59875c6106ea9c99552c44f540e416",
+    "visualizer/prototype/scene.js": "622edc6ff767573e8752720ea5de5178b3bfb3ec702e87703024ab777d631c37",
+    "visualizer/prototype/pixel-rig.js": "798ebab1e7fc03c1c7fed650bc1874b6a99f8efa73d178d55f0c2d92f748bd68",
+    "visualizer/prototype/pixel-head.js": "964e3ef820a4cdbe2bff31f45deeda55cede2ae1fc34cf78deb6619338077305",
+    "visualizer/prototype/preview-state.js": "a1377c4e9982aab27f2b22c16ce6b0c0838cd1b163ee9b1fd1be4f90598e2fa4",
+    "visualizer/prototype/motion.js": "ed18690b6702232b155842d23938532ae2bf340ac5a2115874bde79b73148cf0",
+    "visualizer/prototype/observations.js": "12359961cd6e3a15856dcc6bb28bc70b1e6e7304a169123a122a3024cc7832e0",
+    "visualizer/prototype/c18-idle.mjs": "16723e31bcda8c37d3a713882d674c768614b09e88760de06b7991ab09fb3da8",
+    "visualizer/prototype/work-list.js": "4d5a463aaaec82de5c545cc5629232ebcd460eda492b0efe4fd07307c88f9867",
+    "visualizer/prototype/sound.js": "6e99bea8e23bb943e1a6594ad506e01b3ff190f688898102b82add8b9a1f7da5",
+    "visualizer/prototype/appearance.js": "a1d63b7119f29aa0fffda2edc46ce518629a2c22b29edcb0f0162bead9594782",
+    "visualizer/prototype/awareness.js": "43e40ea375c6f378613ba46eccd9f087f51cf2883ecde85cbeb7f53a90bbb541",
+    "visualizer/prototype/environment.js": "5ca045e6632875fa12df5aa5867773b9060e456f28ac1525bc20bf7ea3e37702",
+    "visualizer/prototype/country-wardrobe.mjs": "36f2d2ecfbcef0ad94f8fee626b5be9497e83f65d33aea72c602bf58744db02e",
+    "visualizer/prototype/living-workshop.mjs": "a8c7813fa2d8011a88b24cd3c94c4e4e3933344f3d35595f2f281233c89efc9a",
+    "visualizer/prototype/automatic-dj.mjs": "22716a58d395f9003d30558ea4f7ef6c21b502ab1c6b77bb3879a46f673ff235",
+    "visualizer/prototype/music-performance.mjs": "8549941fa3e34b6ec5bb96895bead655c32a149f581b61287a429c804423efee",
+    "visualizer/prototype/worker-groove.mjs": "cbd067093d12b75ce8282de0d5fa6f61693817214b318a5ecd8996098f4ad691",
+    "visualizer/prototype/worker-attachments.mjs": "2601ba422ead1ffae63c0aac305b83b118d97f862b33c0a5728f7da9c9b53432",
+    "visualizer/prototype/observation-feed.mjs": "6da8772c84637e7874b97c2ccccea7deb67aec53ead41aacf54518b6dbc0a351",
+    "visualizer/prototype/office-comedy.mjs": "235aa21d90e2e9dba623b289cf00a455247bb7004c8e146372c31df55c761ec4",
+    "visualizer/prototype/scene-finishing.js": "d8f306b10af3f3e4d8e4b9c595a387db855d9e35e046b0f3c4c33e5412204ce5",
+    "visualizer/prototype/office-story-audio.mjs": "db579ad33a5bbff54cc48bc35ab3d7a560c527b680fa167f8d584c5696a6095e",
+    "visualizer/prototype/personality.js": "f720e6b83cac30c24237280c8ca4164566eea296ff503652e5f48b1709ef8e68",
+    "visualizer/prototype/grips.js": "f6b4408f7481f55a7cf2e53517fb467fc24df310f2b047594536f7e5cfbdf094",
+    "visualizer/prototype/cowboy-hats.mjs": "a25477d0302168945dc6b28590b9c6f1fda2e272aa2ab406f3ea6552b4d03ef2",
+    "visualizer/prototype/hat-dressing.mjs": "23525be3b25fb27cbe62df6cf2e73ba5110bf7499528f3ec57d9328c1c8354a6",
+    "visualizer/prototype/automatic-dj-core.mjs": "5d0e325c0d748008b9d8959e66036e4dc4517d384b7ec8803202a50997a3e48c",
+    "visualizer/prototype/music-motion.mjs": "03467f90a8a2b4ab30def3c794f9330ca8dbcf95096652b74a07e49dbdae5991",
+    "visualizer/prototype/performance-beat-grid.mjs": "547366d5af5654521018d87420bfac0c55e2fc3b902929ee667a0346663314e1",
+    "visualizer/prototype/music-tags.mjs": "be444871036843b9f39807275192790c394ae0572d20d2f486b248a2302c37fd",
+    "visualizer/prototype/c18-dj-library.mjs": "f3a04339e98298111fad25503f02e3a8a361777e13ea02add66355c2251aec78",
+    "visualizer/prototype/background-colleagues.mjs": "2df57b98b5235489ff3fd449f57233839ff4cb2e9e7a251ed1d0e0f567f7ffcd",
+    "visualizer/prototype/office-boss.mjs": "c3abfabd7439164560c62a7b2269a780cba3d12f8fcc90a64cc74ad6608b3025",
+    "visualizer/prototype/performance-effects.mjs": "2b1041d4a7c99df3ed399771ea0d0e62f3fa3a123fbe20fffa951e0308eac3a4",
+    "visualizer/prototype/performance-variations.mjs": "7b3b10c56c20e037607b0a91713a70fa2b6dbb939b96595f1924a0e2ecc70ff8",
+    "visualizer/prototype/colleague-exchange.mjs": "18c69722d546e14481a2345825dd4c9bbcd4301449cba84903f4b66fd07f9697",
+    "visualizer/prototype/office-vehicles.mjs": "734349a2e6ef132eed973135299e311779f111c86e8dd98c2ba05bac1eee6d31",
+    "visualizer/prototype/office-stories.mjs": "d05595925412c76a60490d9ac181931dcdede281dac0af9733208d34637e3931",
+    "visualizer/prototype/desk-pop-shot.mjs": "ac3869672fcacdce7a89c7ec164d519be8b6497d983fc7343d5484330427602e",
+    "visualizer/prototype/desk-pop-board.mjs": "f12e0fbedc62eaec5c1038aaa798b7609b6b8204573db400155c084b012aa150",
+    "visualizer/prototype/rocket-performance.mjs": "acf6091c2ff60ae155039da2896fa8253a38e5cac0016c876794d19fbfdc2aeb",
+    "visualizer/prototype/ceiling-impact.mjs": "aa869271b3c5657459c8aee886d3930c13065adead02476f5a47bb7200a7a3c2",
+    "visualizer/prototype/observation-source.json": "3875b81e90b636147cc5bce5f247b71ad25877c165f4773c98d5c2ad61db515e",
+    "visualizer/assets/recovered-20261127/pixel-armless-body-with-head.jpeg": "3604581b82be629799e0c212685472a920ffa1a3b24e224378cca194d649e9df",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-right.png": "ca3bcd08ff47c57b3fb74ac4013757015d201f7ae9b37cb54dd2289236261793",
+    "visualizer/assets/recovered-20261127/pixel-arm-viewer-left.png": "3d4e5c65d9d708cd02d3375abcb791d6091858de30369924947010a850e242ad",
+    "visualizer/assets/recovered-20261127/shared-chair-brown-brass.png": "4de5eed93e13c081d090036dc3629d4e2ae0e2a61b3a5bdc528162d758eacd31",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-left-neutral-v2.png": "602f74cbaa99d31900fde944689c68670679f3929cf732fabec39d3576cb77c8",
+    "visualizer/assets/generated-20261127/pixel-front-expression-study-v1.png": "7c909f869336b3947e0ee03195f4c9ca2d1489e65a0bebbe76413025c4c5c991",
+    "visualizer/assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png": "c949e0868ca369909d9d06911ce68cee62169ad057f657013c9a1514a98e9ef6",
+    "visualizer/assets/generated-20261127/pixel-head-down-working-v1.png": "cfbdaf40fd1a31207af854e5565d2ddecab4f325a3c63c81c4d8f740eac210ef",
+    "visualizer/assets/generated-20261127/pixel-head-down-thinking-hard-v1.png": "e41b7e989dd7b411fb2d3fa14d988d5c2a86382b77faeca9f0102b344ebe7db6",
+    "visualizer/assets/c18-environments/observatory.webp": "44b64d0e09eac0a5bda3d28358e710aa9a2ab380125555cab0cc7db6c6d0ce95",
+    "visualizer/assets/c18-environments/conservatory.webp": "8eda962797984c8649e928561df8705a82fb9afdc586a7580b2b13fc73a8a40d",
+    "visualizer/prototype/automatic-dj.config.json": "ded9d360cb1dae86a1c381fe69cd2afbd19cbdd47153bb5cf9347c7d2f36ba2f",
+    "visualizer/prototype/test-studio-runtime.mjs": "d7dc19a70de54c81e8663662a59566b5377de5e7b66191927a632f0c6fc4980b",
+    "visualizer/prototype/test-studio-inspector.mjs": "4b40d3e5d4eb111172f8c154e57bfe8fe2a358a338a413dd2edf862ac49399b0",
+    "visualizer/prototype/test-studio-performers.mjs": "d6f09b89abd95ee6bb5eeb3d2f9a12fa6f23b05113a738008d274662a9540e29",
+    "visualizer/prototype/test-studio-catalog.mjs": "3e79b10e604c149d7161542260e3fa7cdc7433a011c3e012fb5acb491a984f18",
+    "visualizer/prototype/cast-rig.js": "70bbcd3e075f80a3080a6c8ede8cc95e0f68b8cc65463aa6ba0593839fb0f49b",
+    "visualizer/prototype/cast-registration.json": "36b93bbe0d59b73dd6e291b58f80f5bca1d2df74742c61ba6a70b2ae4ab83a26",
+    "visualizer/prototype/cinematic-rig.js": "8e022764284ae43ad5ad9e86f5fe85f7ca496104a50c5722516b03c8ef10c8ab",
+    "visualizer/assets/continuation-20261127/cast-and-room/nexus-parts.png": "af5fb03ea5f86182701ffea25c8f873f18828e7422c54f85f466557183866049",
+    "visualizer/assets/continuation-20261127/cast-and-room/atlas-parts.png": "fd70a72ecd14afa82a22473d6a5e529f398f156e451e6267285cd0f0ed1faf85",
+    "visualizer/assets/continuation-20261127/cast-and-room/aureus-parts.png": "9b0a8e1b1e9bdb809fe8ded714673969947f8ac2e4b7a237d1d0d505a53b7ad8"
+  }
+}

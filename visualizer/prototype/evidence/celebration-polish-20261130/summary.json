@@ -1,0 +1,80 @@
+{
+  "runtime": "c9f2317acf565452ce9cb2bd76a75adc6a354e2e",
+  "contactFrames": 100,
+  "witnessFrames": 21,
+  "browserErrors": [],
+  "cases": [
+    {
+      "character": "pixel",
+      "kind": "fireworks",
+      "frames": 14,
+      "maxReportedStretch": null,
+      "finished": true,
+      "noRemainingProps": true,
+      "effectObserved": true
+    },
+    {
+      "character": "pixel",
+      "kind": "desk-pop",
+      "frames": 11,
+      "maxReportedStretch": null,
+      "finished": true,
+      "noRemainingProps": true,
+      "effectObserved": true
+    },
+    {
+      "character": "nexus",
+      "kind": "fireworks",
+      "frames": 14,
+      "maxReportedStretch": 1.002,
+      "finished": true,
+      "noRemainingProps": true,
+      "effectObserved": true
+    },
+    {
+      "character": "nexus",
+      "kind": "desk-pop",
+      "frames": 11,
+      "maxReportedStretch": 1.002,
+      "finished": true,
+      "noRemainingProps": true,
+      "effectObserved": true
+    },
+    {
+      "character": "atlas",
+      "kind": "fireworks",
+      "frames": 14,
+      "maxReportedStretch": 1.0,
+      "finished": true,
+      "noRemainingProps": true,
+      "effectObserved": true
+    },
+    {
+      "character": "atlas",
+      "kind": "desk-pop",
+      "frames": 11,
+      "maxReportedStretch": 1.0,
+      "finished": true,
+      "noRemainingProps": true,
+      "effectObserved": true
+    },
+    {
+      "character": "aureus",
+      "kind": "fireworks",
+      "frames": 14,
+      "maxReportedStretch": 1.03,
+      "finished": true,
+      "noRemainingProps": true,
+      "effectObserved": true
+    },
+    {
+      "character": "aureus",
+      "kind": "desk-pop",
+      "frames": 11,
+      "maxReportedStretch": 1.0,
+      "finished": true,
+      "noRemainingProps": true,
+      "effectObserved": true
+    }
+  ]
+}
