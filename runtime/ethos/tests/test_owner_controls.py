@@ -480,6 +480,30 @@ class VisualizerControls(OwnerControlsBase):
             self.assertFalse(result['applied'])
             self.assertTrue((self.folder / 'rejected' / path.name).is_file())
 
+    def test_ill_formed_commands_do_not_hide_a_valid_stop_in_same_batch(self):
+        for change in ({'mac': chr(233)}, {'issued_at': 10**350}):
+            path = owner_controls.sign_control(self.root, 'stop', self.home)
+            path.write_text(json.dumps(dict(json.loads(path.read_text()), **change)))
+        stop = owner_controls.sign_control(self.root, 'stop', self.home)
+        result = self.apply()
+        self.assertEqual([r['action'] for r in result['applied']], ['stop'])
+        self.assertEqual(len(result['refused']), 2)
+        self.assertTrue(self.run_state()['owner_hold'])
+        self.assertTrue((self.folder / 'processed' / stop.name).is_file())
+
+    def test_pending_start_does_not_transiently_release_before_already_waiting_stop(self):
+        self.held()
+        self.desktop('start')
+        with patch.object(owner_controls.objectives, 'owner_release', side_effect=OSError('crash')):
+            with self.assertRaises(OSError):
+                self.apply()
+        owner_controls.sign_control(self.root, 'stop', self.home)
+        with patch.object(owner_controls.objectives, 'owner_release', side_effect=AssertionError('released')):
+            summary = self.apply()
+        self.assertEqual([r['action'] for r in summary['applied']], ['stop'])
+        self.assertTrue(self.run_state()['owner_hold'])
+        self.assertNotIn('pending_start', self.ledger())
+
     def test_no_partial_file_and_no_clobber_during_publication(self):
         # deterministic collision with an existing filename, and a poll while the scratch is open
         self.folder.mkdir(parents=True, exist_ok=True)

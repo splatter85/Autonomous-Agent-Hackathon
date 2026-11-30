@@ -360,12 +360,14 @@ def verify_control(data, key: bytes | None, desk: str, ledger: dict, now: float)
         if action != 'start':
             return 'a run duration is only valid on a start'
     if (action not in COMMANDS or data['desk_id'] != desk or type(issued) not in (int, float)
-            or not math.isfinite(issued) or not isinstance(nonce, str) or not re.fullmatch(r'[0-9a-f]{32}', nonce)
+            or (type(issued) is int and issued.bit_length() > 63) or not math.isfinite(issued)
+            or not isinstance(nonce, str) or not re.fullmatch(r'[0-9a-f]{32}', nonce)
             or not isinstance(mac, str)):
         return 'not an owner control for this desk'
     if key is None:
         return 'no usable owner key'
-    if not hmac.compare_digest(control_mac(key, action, desk, issued, nonce, duration), mac):
+    if not re.fullmatch(r'[0-9a-f]{64}', mac) or not hmac.compare_digest(
+            control_mac(key, action, desk, issued, nonce, duration), mac):
         return 'bad signature'
     if now - issued > STALE_SECONDS:
         return 'stale control'
@@ -541,15 +543,22 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
         chat = []
         summary['reason'] = 'Worker owner chat unavailable; START and admissions are closed'
     dirty = dirty or ledger['cursors'] != cursors_before
+    files = visualizer_events(root, hermes_home, ledger_dir, ledger, now, key_path)
 
     # A start interrupted between the ledger and the desk finishes before anything else reads the
     # desk, so its still-present hold is never adopted as a new STOP or re-asserted.
     # A newer STOP placed after the crash (the desk revision moved while still held) wins: the old
     # start is abandoned and recorded, never replayed over it.
     pending = ledger.get('pending_start')
-    if isinstance(pending, dict) and 'reason' in summary:
-        # An interrupted release is not permission to start when the chat may hide a later STOP.
-        entry = dict(pending, refused_at=now, reason=summary['reason'])
+    pending_block = summary.get('reason')
+    if isinstance(pending, dict) and not pending_block:
+        given_at = owner_time(pending)
+        if any(event['action'] == 'stop' and (given_at is None or event['time'] >= given_at)
+               for stream in (chat, files) for event in stream):
+            pending_block = 'superseded: a later owner STOP is already waiting'
+    if isinstance(pending, dict) and pending_block:
+        # Never transiently release if a later STOP exists or the chat may conceal one.
+        entry = dict(pending, refused_at=now, reason=pending_block)
         ledger['refused'].append(entry)
         summary['refused'].append(entry)
         ledger.pop('pending_start')
@@ -572,7 +581,6 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
         if not isinstance(issued, (int, float)) or now - issued > NONCE_KEEP:
             del ledger['nonces'][nonce]
             dirty = True
-    files = visualizer_events(root, hermes_home, ledger_dir, ledger, now, key_path)
     done = {(r.get('channel'), r.get('admission_id') or r.get('message_id') or r.get('nonce'))
             for r in ledger['applied']}
 
