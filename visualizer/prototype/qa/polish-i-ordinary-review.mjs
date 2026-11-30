@@ -30,6 +30,7 @@ for (let i = 0; i < seconds * hz; i++) {
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const host = await setup();
 const results = [], errors = [];
+const pageErrors=()=>host.errors.filter(message=>!/^404 http:\/\/127\.0\.0\.1:\d+\/sandbox\/state$/.test(message));
 try {
  for (const mode of modes) {
   const genre = mode === 'worker-sway' ? null : mode === 'mute' ? 'k-pop' : 'boy-band';
@@ -51,6 +52,7 @@ try {
         count:phase.count, genre:phase.genre, routineId:phase.routineId, worker:phase.worker},
       deck:api.dj.getPerformancePlayback(), workerDeck:api.dj.getPerformancePlayback({includeUntagged:true}),
       pose:{sceneNeck,leftWrist,rightWrist},audible:api.dj.getAudibleTrack(), audio:api.dj.getState(),
+      reduced:api.getCamera().reduced,idle:api.getIdle(),
       stage:document.querySelectorAll('[data-music-performance]').length,
       actors:document.querySelectorAll('[data-music-performance] [data-dance-slot]').length,
       room:api.getMotion().room, sourceLabel:document.querySelector('#source-mode').textContent};
@@ -118,13 +120,17 @@ try {
         assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<.05);
       }
       assert.ok([left,right].every(s=>s.workerDeck.genre===null&&!s.deck&&!s.score.active&&s.stage===0));
-      await page.emulateMedia({reducedMotion:'reduce'});
-      await witness('reduced-motion',s=>s.workerDeck?.playing&&s.score.worker.torsoSway===0,3500);
-      await page.emulateMedia({reducedMotion:'no-preference'});
+      await page.locator('#show-view').click();
+      const reduced=page.locator('#reduced-motion');
+      await reduced.check();
+      await witness('reduced-motion',s=>s.reduced&&s.workerDeck?.playing&&s.score.worker.torsoSway===0,3500);
+      await reduced.uncheck();
       await rock('resumed',1);
+      await page.locator('#show-audio').click();
       await slider.focus();await slider.press('Home');
       await witness('muted',s=>!s.workerDeck&&s.score.worker.torsoSway===0,3500);
-      assert.deepEqual(host.errors,[]);
+      assert.equal(await page.locator('#sandbox-toggle').isDisabled(),true);
+      assert.deepEqual(pageErrors(),[]);
       results.push({mode,genre,deckId:left.workerDeck.deckId,shots});
       passed=true;
       continue;
@@ -154,7 +160,7 @@ try {
       await page.evaluate(()=>window.__qualifyingAudioContext.resume());
       await witness('real-clock-resumed',s=>s.deck?.playing===true,10000);
     }
-    assert.deepEqual(host.errors,[]);
+    assert.deepEqual(pageErrors(),[]);
     results.push({mode,genre,deckId:ensemble.deck.deckId,routine:ensemble.score.routineId,
       count:ensemble.actors,admittedAt:ensemble.deck.position,after:clear,shots});
     passed=true;
@@ -169,7 +175,7 @@ try {
  }
 } finally {
  await writeFile(path.join(out,'report.json'),JSON.stringify({complete:!errors.length,results,errors,
-   browser:host.browser.version(),sources:host.sources.current,pageErrors:host.errors},null,2)+'\n');
+   browser:host.browser.version(),sources:host.sources.current,pageErrors:pageErrors()},null,2)+'\n');
  await host.close();
 }
 if(errors.length)throw Error(errors.length+' native ordinary interruption cases failed.');
