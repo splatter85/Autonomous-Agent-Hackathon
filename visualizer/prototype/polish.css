@@ -406,9 +406,12 @@ main.workshop {
 .workshop .page-header select option { color:var(--metal-ink); background:var(--metal-bottom); }
 .workshop [data-intake-phase] > ellipse:first-child { fill: #f3c97a; opacity: .23; }
 .workshop [data-intake-phase] > ellipse:nth-child(2) { fill: #d9ad60; }
-.workshop [data-intake-phase="reading"] > ellipse:first-child { fill: #88ef9e; opacity: .33; }
-.workshop [data-intake-phase="reading"] > ellipse:nth-child(2) { fill: #9aefa6; }
-.workshop [data-intake-phase="reading"][data-intake-steady="false"] > ellipse:first-child { animation: intake-reading 1.35s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.workshop :is([data-intake-phase="reading"],[data-intake-phase="checked"],[data-intake-phase="flagged"]) > ellipse:first-child { fill: #88ef9e; opacity: .33; }
+.workshop :is([data-intake-phase="reading"],[data-intake-phase="checked"],[data-intake-phase="flagged"]) > ellipse:nth-child(2) { fill: #9aefa6; }
+.workshop :is([data-intake-phase="reading"],[data-intake-phase="checked"],[data-intake-phase="flagged"])[data-intake-steady="false"] > ellipse:first-child { animation: intake-reading 1.35s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 .workshop [data-intake-phase-label] { fill: #fff1ce; stroke: #211c16; stroke-width: 3px; paint-order: stroke; font: 700 12px system-ui; pointer-events: none; }
 @keyframes intake-reading { 0%,100% {opacity:.22;transform:scale(1)} 50% {opacity:.68;transform:scale(1.26)} }
-@media (prefers-reduced-motion: reduce) { .workshop [data-intake-phase="reading"][data-intake-steady="false"] > ellipse:first-child { animation:none; } }
+@media (prefers-reduced-motion: reduce) { .workshop :is([data-intake-phase="reading"],[data-intake-phase="checked"],[data-intake-phase="flagged"])[data-intake-steady="false"] > ellipse:first-child { animation:none; } }
+
+.workshop [data-intake-phase="flagged"] > ellipse:first-child { fill:#ff7673; }
+.workshop [data-intake-phase="flagged"] > ellipse:nth-child(2) { fill:#ff514b; }

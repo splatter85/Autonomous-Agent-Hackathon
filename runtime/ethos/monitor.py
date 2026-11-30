@@ -1044,6 +1044,16 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         pending_known = isinstance(head, str) and bool(head)
     approval = (bool(prompts or open_requests)
                 if isinstance(prompts, list) and isinstance(open_requests, list) else None)
+    # Native live resume may omit empty request fields. Inspect the current wire shape as
+    # well as the legacy lists, only for the lamp; this does not authorize a scheduler action.
+    intake_view_approval = None
+    if role == 'intake' and readable:
+        pending_approval = info.get('pending_approval')
+        if (pending_approval or prompts or open_requests):
+            intake_view_approval = True
+        elif (all(value is None or isinstance(value, list) for value in (prompts, open_requests))
+              and pending_approval in (None, False)):
+            intake_view_approval = False
     delivery_unknown = outstanding_wakes(state, role, binding)
     scope = input_seq = quiet_origin = None
     if role == 'worker' and readable:
@@ -1073,6 +1083,7 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         idle_pause=paused, work_id=work, retry_in=retry_in, passed_over=passed_over,
         task_waiting=task_waiting and trigger is not None,
         timer_draining=no_new_work and run.get('enabled') is True,
+        intake_view_approval=intake_view_approval,
     )
 
 
@@ -1131,9 +1142,10 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     record = {'role': role, 'identity': identity, 'execution': observation.execution,
               'turn_end': observation.turn_end, 'action': decision.action, 'reason': decision.reason,
               'reference': decision.reference, 'submitted': False}
-    if (role == 'intake' and binding and observation.route_verified
-            and observation.owner_hold is False and observation.approval_open is False):
-        if observation.execution == 'active':
+    if (role == 'intake' and binding and observation.route_verified and observation.owner_hold is False
+            and (observation.intake_view_approval is False or
+                 (observation.intake_view_approval is None and observation.approval_open is False))):
+        if observation.execution in ('active', 'unknown'):
             # The next eligible item is not necessarily the item the native turn
             # is reading. Join the sole started admission to its original wake.
             try:
@@ -1154,6 +1166,19 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
         elif (observation.execution == 'idle' and not observation.delivery_unknown
               and isinstance(observation.trigger_id, str) and re.fullmatch(r'[0-9]{6,12}', observation.trigger_id)):
             record['intake_activity'] = {'item': observation.trigger_id, 'phase': 'waiting', 'at': time.time()}
+        if observation.execution == 'idle' and observation.turn_end == 'completed':
+            # Fast real turns can finish before the capsule presentation does. Show the
+            # exact completed admission as checked, never as still reading.
+            matching = [(key[7:], wake['settled_at']) for key, wake in state['receipts'].items()
+                        if re.fullmatch(r'intake:[0-9]{6,12}', key) and isinstance(wake, dict)
+                        and wake.get('session_id') == binding['session_id'] and wake.get('input_id')
+                        and wake.get('admission_id') == observation.turn_id and wake.get('started') is True
+                        and wake.get('settled') is True and wake.get('native_outcome') == 'completed'
+                        and type(wake.get('settled_at')) in (int, float)
+                        and 0 <= time.time() - wake['settled_at'] < 22]
+            if len(matching) == 1:
+                item, seen = matching[0]
+                record['intake_activity'] = {'item': item, 'phase': 'checked', 'at': seen}
     timer = settle_run_timer(root, role, observation, dry_run)
     if timer['state'] != 'none':
         record['run_timer'] = timer

@@ -39,6 +39,7 @@ class Observation:
     passed_over: tuple[str, ...] = ()  # older items or orders the monitor parked; the wake names them
     task_waiting: bool = False  # the Worker's current task waits on a dependency while a new order is offered
     timer_draining: bool = False  # the owner's run timer passed its deadline: only work already taken continues
+    intake_view_approval: bool | None = None  # visual evidence only; never changes the wake policy
 
 
 @dataclass(frozen=True)

@@ -251,6 +251,7 @@ function drawIntakeActivity(){
  if(!attachedSource||STUDIO_MODE)return;
  const reading=feedStatus==='current'&&observation?.intakeActivity;
  const phase=reading&&reading.deadline>Date.now()&&observation.receivedItems?.includes(reading.item)&&
+  !document.hidden&&!$('#hide-art').checked&&!['stopped','stopped.owner'].includes(observation.phase)&&
   !presentingIntake.has(reading.item)?reading.phase:'';
  intakeLamp??=svg.querySelector('[data-indicator="intake-lamp"]');
  if(!intakeLamp)return;
@@ -264,7 +265,7 @@ function drawIntakeActivity(){
   intakeLabel.setAttribute('data-intake-phase-label','');intakeLabel.setAttribute('text-anchor','middle');
   intakeLabel.setAttribute('x','0');intakeLabel.setAttribute('y','27');intakeLamp.append(intakeLabel);
  }
- intakeLabel.textContent=phase==='reading'?'Intake reading':phase==='waiting'?'Awaiting Intake':'';
+ intakeLabel.textContent={reading:'Intake reading',waiting:'Awaiting Intake',checked:'Intake checked',flagged:'Intake flagged'}[phase]??'';
 }
 const receivingEquipment=installReceivingEquipment(svg);
 const receiving=createReceivingDelivery({scene,equipment:receivingEquipment,

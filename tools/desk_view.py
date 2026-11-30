@@ -449,7 +449,7 @@ def _mailpit(mailpit, facts, state):
             state['mail']['repliesFound'] = len(delivered)
 
 
-def _monitor(desk, state):
+def _monitor(desk, state, facts):
     monitor = _json(desk, '.monitor/monitor.json')
     supervisor = _json(desk, '.monitor/supervisor.json')
     receipts = _dict(_json(desk, '.monitor/state.json')).get('receipts')
@@ -471,13 +471,16 @@ def _monitor(desk, state):
         phase, item, seen = activity.get('phase'), activity.get('item'), activity.get('at')
         now = time.time()
         if (monitor.get('state') == 'running' and monitor.get('guarded') is True
-                and phase in ('reading', 'waiting') and isinstance(item, str) and NUMBER.fullmatch(item)
-                and intake.get('execution') == ('active' if phase == 'reading' else 'idle')
+                and phase in ('reading', 'waiting', 'checked') and isinstance(item, str) and NUMBER.fullmatch(item)
+                and intake.get('execution') in (('active', 'unknown') if phase == 'reading' else ('idle',))
                 and type(seen) in (int, float) and math.isfinite(seen) and 0 <= now-seen < 22
                 and state['run'][0] not in ('owner-stop', 'unknown')
-                and item in (_names(desk, 'inbox', dirs=True) or ())
-                and _capture(desk, item) is not None and complete_order(desk, item) not in ('yes', 'no')):
-            state['intake_activity'] = {'phase': phase, 'item': item, 'observedUntil': utc_stamp(int((seen+22)*1000))}
+                and _capture(desk, item) is not None
+                and (phase != 'waiting' or item in (_names(desk, 'inbox', dirs=True) or ())
+                     and complete_order(desk, item) not in ('yes', 'no'))):
+            flagged = any(review.startswith(f'r-{item}-') for review in facts.get('reviews', []))
+            state['intake_activity'] = {'phase': 'flagged' if flagged else phase, 'item': item,
+                                        'observedUntil': utc_stamp(int((seen+22)*1000))}
     if isinstance(supervisor, dict):
         out['supervisor'] = _word(supervisor.get('state'), 'process')
     if isinstance(receipts, dict):
@@ -505,7 +508,7 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
              ('reviews', lambda: _reviews(desk, facts, counts, state)),
              ('ledger', lambda: _ledger(desk, facts, counts, state)),
              ('mailpit', lambda: mailpit and _mailpit(mailpit, facts, state)),
-             ('monitor', lambda: _monitor(desk, state))]
+             ('monitor', lambda: _monitor(desk, state, facts))]
     for name, step in steps:
         kept_facts, kept_counts = json.dumps(facts), dict(counts)
         try:

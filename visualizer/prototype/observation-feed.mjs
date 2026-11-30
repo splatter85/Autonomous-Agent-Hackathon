@@ -160,7 +160,7 @@ function decodePublication(text, source, now) {
     exactFields(a, ['phase','item','observedUntil'], 'Intake activity');
     const deadline = utcMillis(a.observedUntil);
     if (source.producer!=='hermes-desk-view' || source.provenance!=='producer' ||
-        !['reading','waiting'].includes(a.phase) || typeof a.item!=='string' || !/^[0-9]{6,12}$/.test(a.item) ||
+        !['reading','waiting','checked','flagged'].includes(a.phase) || typeof a.item!=='string' || !/^[0-9]{6,12}$/.test(a.item) ||
         deadline > generated + 22001) throw new TypeError('Invalid Intake activity');
     if(deadline > now) intakeActivity={phase:a.phase,item:a.item,deadline};
   }
