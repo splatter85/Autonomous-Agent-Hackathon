@@ -426,13 +426,40 @@ def quarantine(item: Path, root: Path) -> str:
     return f'{QUARANTINE}/{target.name}'
 
 
+ARCHIVE_SETTLE_SECONDS = 4.0
+SETTLE_ENV = 'ETHOS_ARCHIVE_SETTLE_SECONDS'  # test hook: suites that archive at once set it to 0
+
+
+def archive_settle_seconds() -> float:
+    """Read at call time, so a test (or the subprocess it starts) can set it; a bad value keeps 4 s."""
+    try:
+        value = float(os.environ.get(SETTLE_ENV, ARCHIVE_SETTLE_SECONDS))
+    except ValueError:
+        return ARCHIVE_SETTLE_SECONDS
+    return value if value >= 0 else ARCHIVE_SETTLE_SECONDS
+
+
+def newest_write_age(folder: Path) -> float:
+    """Seconds since the newest file under folder was last written (negative if its clock is ahead)."""
+    newest = None
+    for parent, _, names in os.walk(folder, followlinks=False):
+        for name in names:
+            mtime = os.lstat(os.path.join(parent, name)).st_mtime
+            newest = mtime if newest is None or mtime > newest else newest
+    return float('inf') if newest is None else time.time() - newest
+
+
 def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
     """Archive items whose order is complete and was written after the item was captured.
 
     An order whose header reads "Work requested: No" sends the item to no-work/ instead of
     originals/; any other complete order (Yes, or a header the monitor will flag) goes to originals/.
     A move that fails (a file held open) is reported under held and retried next scan.
+    The package is sealed only once its newest file is ARCHIVE_SETTLE_SECONDS old: Intake writes
+    the slip and the order in one turn, and the order can land before the slip's temp file exists
+    (2026-11-30: order 000030 0.32 s ahead of it), so a temp-file check alone can seal too early.
     """
+    settle = archive_settle_seconds()
     moved, no_work_moved, held = [], [], []
     for item in numbered_items(inbox):
         order = orders / item.name / 'order.md'
@@ -458,6 +485,10 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
             unsettled = publication.package_unsettled(record['files'])
             if unsettled:  # not a hold: retried every scan, archived once the temp file is gone
                 held.append({'number': item.name, 'reason': f'{unsettled}; not archived yet'})
+                continue
+            if settle and newest_write_age(orders / item.name) < settle:  # not a hold: retried every scan
+                held.append({'number': item.name, 'reason': 'work-order folder was written in the last '
+                                                            f'{settle:g} s; archived once it settles'})
                 continue
             write_json(item / publication.MANIFEST, record, replace=True)
             item.rename((no_work if answer == 'no' else originals) / item.name)

@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'inbox.py'
+os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '0'  # these suites archive right after writing; settle tests set their own
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'senders'
 
 
@@ -483,6 +484,53 @@ class InboxTest(unittest.TestCase):
         self.assertEqual([row['path'] for row in manifest['files']],
                          ['work-orders/000001/order.md', 'work-orders/000001/packing-slip.csv'])
         self.assertEqual(manifest['files'][1]['sha256'], hashlib.sha256(b'sku,qty\nA,1\n').hexdigest())
+
+    def test_a_just_written_work_order_folder_waits_to_settle_then_archives(self):
+        # 2026-11-30: order 000030 landed 0.32 s before its slip's temp file existed, so a temp-file
+        # check alone sealed order.md by itself. The archive also waits until the folder is quiet.
+        import time
+        from unittest import mock
+        inbox = load_inbox()
+        with mock.patch.dict(os.environ):
+            os.environ.pop('ETHOS_ARCHIVE_SETTLE_SECONDS', None)
+            self.assertEqual(inbox.archive_settle_seconds(), 4.0)  # the live default
+            os.environ['ETHOS_ARCHIVE_SETTLE_SECONDS'] = '-1'
+            self.assertEqual(inbox.archive_settle_seconds(), 4.0)  # a bad value never shortens it
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '1.5'}):
+            result = self.run_inbox('scan')
+            self.assertEqual(result['archived'], [])
+            self.assertIn('archived once it settles', result['held'][0]['reason'])
+            self.assertTrue((self.root / 'inbox' / '000001').is_dir())
+            (folder / 'packing-slip.csv').write_bytes(b'sku,qty\nA,1\n')  # the slip lands late
+            time.sleep(1.6)
+            result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']],
+                         ['work-orders/000001/order.md', 'work-orders/000001/packing-slip.csv'])
+
+    def test_a_temp_file_waits_even_in_a_settled_folder(self):
+        import time
+        from unittest import mock
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        (folder / '.hermes-tmp.AbCdEf').write_bytes(b'partial')
+        time.sleep(1.1)
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '1'}):
+            result = self.run_inbox('scan')
+            self.assertEqual(result['archived'], [])
+            self.assertIn('still in progress', result['held'][0]['reason'])
+            (folder / '.hermes-tmp.AbCdEf').rename(folder / 'packing-slip.csv')  # a rename keeps its mtime
+            result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
 
     def test_the_owner_binds_a_legacy_archive_once(self):
         self.ticket('wanted.ready', 100)
