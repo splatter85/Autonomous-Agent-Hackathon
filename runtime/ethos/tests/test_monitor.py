@@ -1196,7 +1196,7 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(self.once('intake')[0].submits, [])
         self.assertFalse(objectives.load(self.root)['run']['enabled'])
 
-    # --- Run switch: Worker rest is not Intake's stop (CTP0-67421a90bc6f) --------
+    # A Worker rest leaves Intake eligible to receive new work.
 
     def test_intake_wake_names_the_exact_item_and_the_owner_hold_field_without_content(self):
         self.desk()
