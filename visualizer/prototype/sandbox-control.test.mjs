@@ -82,3 +82,61 @@ test('an unknown Run state still offers STOP, and a failed feeder is shown',asyn
  assert.deepEqual(posts,[{action:'stop'}]);
  c.dispose();
 });
+
+test('a standard desk hides Send test job and the input rate; demo controls post exactly one test job',async()=>{
+ const {doc,group,button,status}=controls();
+ const posts=[];let demo={enabled:false,reason:'this is not a marked demo desk'};
+ const fetchImpl=async(path,opts={})=>{
+  if(opts.method==='POST'){posts.push({path,body:JSON.parse(opts.body)});return {ok:true,json:async()=>({ok:true,message:'Sending one test job'})};}
+  return {ok:true,json:async()=>({run:'on',token:'T',demo,work:{running:false,sent:0,total:0}})};
+ };
+ const c=mountSandboxControl({button,status,doc,pollMs:0,fetchImpl});
+ await settle();
+ const [more,count,rate,test]=group.children[0].children;
+ assert.equal(test.textContent,'Send test job');
+ assert.equal(test.hidden,true);assert.equal(test.disabled,true);
+ assert.equal(rate.hidden,true);assert.equal(rate.disabled,true);
+ test.listeners.click();await settle();
+ assert.deepEqual(posts,[]);
+ assert.equal(count.children.at(-1).disabled,true);  // x20 only with an input rate
+ demo={enabled:true};
+ await c.refresh();await settle();
+ assert.equal(test.hidden,false);assert.equal(test.disabled,false);
+ assert.equal(rate.hidden,false);
+ test.listeners.click();await settle();
+ assert.deepEqual(posts,[{path:'/sandbox/work',body:{count:1,test:true}}]);
+ rate.value='3';rate.listeners.change();
+ assert.equal(count.children.at(-1).disabled,false);
+ count.value='20';more.listeners.click();await settle();
+ assert.deepEqual(posts[1],{path:'/sandbox/work',body:{count:20,rate:3}});
+ rate.value='';count.value='5';more.listeners.click();await settle();
+ assert.deepEqual(posts[2],{path:'/sandbox/work',body:{count:5}});
+ c.dispose();
+});
+
+test('measurements show only reported facts, labelled input rate versus completed',async()=>{
+ const {doc,group,button,status}=controls();
+ const work={running:true,sent:3,total:10,measure:{mode:'rate',inputPerMinute:2,sent:3,completed:1,backlog:2,uncertain:1,
+  latency:{count:1,medianSeconds:95,maxSeconds:95}},
+  testJob:{label:'S-test-job',batch:'batch-S',messageId:'<feed-s-test-job-1@supplier.test>',result:'sent',item:'000012',
+   inAt:'2026-11-30T10:00:00.000Z',outAt:'2026-11-30T10:01:35.000Z',outBasis:'reply-delivered',latencySeconds:95}};
+ const fetchImpl=async()=>({ok:true,json:async()=>({run:'on',token:'T',demo:{enabled:true},work})});
+ const c=mountSandboxControl({button,status,doc,pollMs:0,fetchImpl});
+ await settle();
+ const [measure,testInfo]=group.children.slice(1);
+ assert.match(measure.textContent,/^Input rate 2\/min \(planned arrivals, not throughput\) · sent 3 · completed 1 · backlog 2 · uncertain 1/);
+ assert.match(measure.textContent,/median 95 s, max 95 s, n=1/);
+ assert.match(testInfo.textContent,/Test job S-test-job · Message-ID <feed-s-test-job-1@supplier.test> · item 000012/);
+ assert.match(testInfo.textContent,/reply delivered 2026-11-30T10:01:35.000Z \(95 s after capture\)/);
+ assert.match(status.textContent,/sending 3\/10/);
+ c.dispose();
+});
+
+test('unknown completion is never shown as a number',async()=>{
+ const {describeMeasure,describeTestJob}=await import('./sandbox-control.mjs');
+ const text=describeMeasure({measure:{mode:'count',sent:2,completionUnknown:'x'}});
+ assert.equal(text,'sent 2 · completed unknown');
+ assert.doesNotMatch(text,/backlog|median/);
+ assert.equal(describeTestJob({testJob:{label:'L',result:'uncertain',messageId:'<m>'}}),'Test job L · Message-ID <m> · send uncertain (never resent)');
+ assert.equal(describeMeasure({}),'');
+});

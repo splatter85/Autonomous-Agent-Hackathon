@@ -38,6 +38,9 @@ HTTP in mail.json). STOP: before each send and while waiting, DESK/current-objec
 if Run is not on or an ordinary role idle pause, the owner hold is not false, the timer has ended, or the
 file cannot be read, the feeder exits 2. Viewer-managed batches also check their persistent STOP epoch,
 use one feeder lock per desk, and wait for --max-pending capacity with --min-spacing between actual sends.
+--backlog-cap N (the Viewer's demo input-rate mode and test job): the schedule is a fixed input timeline, never
+delayed for queue pressure; instead, before each send, if N or more desk items are waiting (the same count as
+--max-pending uses) the feeder sends nothing more, logs a "backlog-capped" event and exits 3.
 Explicit scheduled qualification runs retain their original timing unless those options are supplied. Ctrl+C stops
 it (exit 130). --dry-run checks everything, builds every message and prints the timeline; it sends, copies
 and logs nothing.
@@ -90,6 +93,13 @@ class FeedError(Exception):
 
 class Stopped(Exception):
     pass
+
+
+class BacklogCapped(Exception):
+    pass
+
+
+CAPPED = 3  # exit code: the --backlog-cap was reached; nothing more was sent
 
 
 def utc() -> str:
@@ -441,14 +451,17 @@ def feed_lock(log: Path):
 
 def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, sleep=time.sleep,
         poll: float = 5.0, jobs: Path | None = None, max_pending: int | None = None,
-        min_spacing: float = 0, managed: bool = False) -> int:
+        min_spacing: float = 0, managed: bool = False, backlog_cap: int | None = None) -> int:
     desk, log = desk.resolve(), log.resolve()
     if max_pending is not None and (type(max_pending) is not int or max_pending < 1):
         raise FeedError('max_pending must be a positive whole number')
+    if backlog_cap is not None and (type(backlog_cap) is not int or backlog_cap < 1):
+        raise FeedError('backlog_cap must be a positive whole number')
     if type(min_spacing) not in (int, float) or not math.isfinite(min_spacing) or min_spacing < 0:
         raise FeedError('min_spacing must be finite and non-negative')
     if not managed or dry:
-        return _run(desk, schedule_path, log, dry, clock, sleep, poll, jobs, max_pending, min_spacing)
+        return _run(desk, schedule_path, log, dry, clock, sleep, poll, jobs, max_pending, min_spacing,
+                    backlog_cap=backlog_cap)
     # Validate the target before writing any coordination/status file.
     check_targets(desk, log)
     active = feed_state.active(desk)
@@ -458,18 +471,22 @@ def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, 
         feed_state.status(log.parent, 'running')
         try:
             code = _run(desk, schedule_path, log, False, clock, sleep, min(poll, 1.0), jobs,
-                        max_pending, min_spacing, active['epoch'])
+                        max_pending, min_spacing, active['epoch'], backlog_cap=backlog_cap)
         except BaseException as exc:
             feed_state.status(log.parent, 'failed', exit=130 if isinstance(exc, KeyboardInterrupt) else 1,
                               error=f'{type(exc).__name__}: {exc}')
             raise
-        feed_state.status(log.parent, 'finished' if code == 0 else 'stopped', exit=code)
+        extra = {}
+        if code == CAPPED:
+            capped = [r for r in read_log(log) if r.get('event') == 'backlog-capped']
+            extra = {'capped': True, 'error': capped[-1]['reason'] if capped else 'backlog-capped'}
+        feed_state.status(log.parent, 'finished' if code == 0 else 'stopped', exit=code, **extra)
         return code
 
 
 def _run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock, sleep, poll,
          jobs: Path | None, max_pending: int | None, min_spacing: float,
-         admitted_epoch: str | None = None) -> int:
+         admitted_epoch: str | None = None, backlog_cap: int | None = None) -> int:
     desk, log = desk.resolve(), log.resolve()
     host, port, http, mailbox = check_targets(desk, log)
     schedule = load_schedule(schedule_path)
@@ -529,11 +546,11 @@ def _run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock, sleep, po
     log.parent.mkdir(parents=True, exist_ok=True)
     with feed_lock(log):
         return feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host, port, clock, sleep,
-                           poll, max_pending, min_spacing, admitted_epoch)
+                           poll, max_pending, min_spacing, admitted_epoch, backlog_cap)
 
 
 def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host, port, clock, sleep, poll,
-                max_pending=None, min_spacing=0, admitted_epoch=None) -> int:
+                max_pending=None, min_spacing=0, admitted_epoch=None, backlog_cap=None) -> int:
     rows = read_log(log)  # again, under the lock
     done = finished_labels(rows)
     starts = [r['started_at'] for r in rows if r.get('event') == 'start' and 'started_at' in r]
@@ -596,6 +613,12 @@ def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host,
                         sleep(min(poll, 1.0))
                         continue
                 break
+            if backlog_cap is not None:
+                # A fixed input timeline is never delayed for queue pressure; it ends at the cap instead.
+                pending, _ = feed_state.workload(desk)
+                if pending >= backlog_cap:
+                    raise BacklogCapped(f'backlog-capped: {pending} desk items waiting (cap {backlog_cap}); '
+                                        'no further item is sent')
             if waiting_reason and admitted_epoch is not None:
                 feed_state.status(log.parent, 'running')
             blocked = finished_labels(read_log(log)).get(label)
@@ -612,6 +635,10 @@ def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host,
         append(log, event='stopped', reason=str(exc))
         print(f'STOPPED: {exc}; no further item is sent.')
         return 2
+    except BacklogCapped as exc:
+        append(log, event='backlog-capped', reason=str(exc))
+        print(f'STOPPED: {exc}.')
+        return CAPPED
     except KeyboardInterrupt:
         append(log, event='interrupted')
         print('Interrupted (Ctrl+C); items already logged are never resent.')
@@ -677,13 +704,15 @@ def main(argv=None) -> int:
     ap.add_argument('--managed', action='store_true', help='use the Viewers durable batch and cancellation records')
     ap.add_argument('--max-pending', type=int, help='wait while this many desk items are pending')
     ap.add_argument('--min-spacing', type=float, default=0, help='minimum seconds between actual sends')
+    ap.add_argument('--backlog-cap', type=int, help='send nothing more once this many desk items are waiting (exit 3)')
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(errors='replace')
     try:
         return run(args.desk, args.schedule, args.log, args.dry_run, jobs=args.jobs,
-                   max_pending=args.max_pending, min_spacing=args.min_spacing, managed=args.managed)
+                   max_pending=args.max_pending, min_spacing=args.min_spacing, managed=args.managed,
+                   backlog_cap=args.backlog_cap)
     except KeyboardInterrupt:
         print('Interrupted before sending started.')
         return 130

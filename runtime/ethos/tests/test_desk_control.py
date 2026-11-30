@@ -457,5 +457,205 @@ class DeskBackpressureTest(ControlBase):
         self.assertIn('refused', [row.get('result') for row in self.rows()])
 
 
+class DemoDeskTest(ControlBase):
+    """Input-rate mode and Send test job: only on a marked isolated loopback demo desk."""
+
+    def fake_jobs(self, routes=('drop', 'smtp', 'smtp', 'drop', 'smtp', 'drop')):
+        def make(argv):
+            if Path(argv[2]).name == 'make_jobs.py':
+                jobs = Path(argv[argv.index('--out') + 1])
+                count = int(argv[argv.index('--count') + 1])
+                for number in range(1, count + 1):
+                    folder = jobs / f'job-{number:02d}'
+                    folder.mkdir(parents=True)
+                    (folder / 'job.json').write_text(json.dumps({'po': f'PO-{number}', 'route': routes[number - 1]}))
+        self.on_tool = make
+
+    def schedule_of(self):
+        return json.loads((state.active(self.desk)['folder'] / 'schedule.json').read_text(encoding='utf-8'))['items']
+
+    def test_a_desk_without_the_marker_refuses_both_with_403_and_says_why(self):
+        self.assertFalse(self.controller.state()['demo']['enabled'])
+        self.assertIn('not a marked demo desk', self.controller.state()['demo']['reason'])
+        for call in (lambda: self.controller.send_work(1, test=True), lambda: self.controller.send_work(5, rate=2)):
+            with self.assertRaises(control.Refused) as caught:
+                call()
+            self.assertEqual(caught.exception.status, 403)
+        self.assertEqual((self.tools, self.spawns), ([], []))
+        self.assertIsNone(state.active(self.desk))
+
+    def test_marking_requires_the_feeder_checks_and_binds_to_this_desk(self):
+        self.mail({'smtp_host': '127.0.0.1', 'smtp_port': 57394, 'mailpit_http': 'http://127.0.0.1:28025'})
+        with self.assertRaisesRegex(control.Refused, 'live Mailpit port'):
+            control.mark_demo(self.desk)
+        self.mail({'smtp_host': '127.0.0.1', 'smtp_port': 21025, 'mailpit_http': 'http://192.0.2.7:28025'})
+        with self.assertRaisesRegex(control.Refused, 'not loopback'):
+            control.mark_demo(self.desk)
+        self.assertFalse((state.root(self.desk) / control.DEMO_MARKER).exists())
+        self.mail({'smtp_host': '127.0.0.1', 'smtp_port': 21025, 'mailpit_http': 'http://127.0.0.1:28025'})
+        control.mark_demo(self.desk)
+        self.assertEqual(self.controller.state()['demo'], {'enabled': True})
+        state.write(state.root(self.desk) / control.DEMO_MARKER, {'demo': True, 'desk': str(self.root / 'other')})
+        self.assertIn('another desk', control.demo_refusal(self.desk))
+        control.mark_demo(self.desk, on=False)
+        self.assertIn('not a marked demo desk', control.demo_refusal(self.desk))
+
+    def test_live_desk_name_is_never_a_demo_desk_even_with_a_marker(self):
+        live = self.root / 'agentware-v15-receiving'
+        live.mkdir()
+        (live / 'mail.json').write_text((self.desk / 'mail.json').read_text())
+        state.write(state.root(live) / control.DEMO_MARKER, {'demo': True, 'desk': str(live.resolve())})
+        self.assertIn('live desk', control.demo_refusal(live))
+
+    def test_rate_mode_is_a_fixed_input_schedule_with_a_backlog_cap_not_queue_pacing(self):
+        control.mark_demo(self.desk)
+        self.fake_jobs()
+        for bad in (dict(count=21, rate=2), dict(count=5, rate=5), dict(count=5, rate=True), dict(count=20)):
+            with self.subTest(bad=bad), self.assertRaises(control.ControlError):
+                self.controller.send_work(**bad)
+        message = self.controller.send_work(3, rate=2)
+        self.assertIn('input rate of 2 a minute', message)
+        self.assertEqual([item['at_seconds'] for item in self.schedule_of()], [0, 30, 60])
+        argv = self.spawns[0]
+        self.assertEqual(argv[argv.index('--backlog-cap') + 1], str(control.BACKLOG_CAP))
+        self.assertNotIn('--max-pending', argv)
+        self.assertEqual(state.read(state.active(self.desk)['folder'] / 'batch.json')['mode'], 'rate')
+
+    def test_count_mode_is_unchanged(self):
+        self.fake_jobs()
+        self.controller.send_work(5)
+        argv = self.spawns[0]
+        self.assertEqual(argv[argv.index('--max-pending') + 1], str(control.MAX_PENDING))
+        self.assertNotIn('--backlog-cap', argv)
+        self.assertEqual([item['at_seconds'] for item in self.schedule_of()], [0, 15, 30, 45, 60])
+
+    def sent_row(self, folder, label, result='sent', mid='<feed-t-1@supplier.test>'):
+        feed.append(folder / 'feed.jsonl', label=label, result=result, message_id=mid, attempt='a1')
+
+    def capture(self, number, mid, folder='inbox'):
+        item = self.desk / folder / number
+        item.mkdir(parents=True)
+        (item / 'source.json').write_text(json.dumps({'number': number, 'source': 'mailpit', 'source_id': 'mp1',
+                                                      'received_utc': '2026-11-30T10:00:00+00:00'}))
+        (item / 'message.eml').write_bytes(f'From: a@supplier.test\r\nMessage-ID: {mid}\r\n\r\nbody'.encode())
+
+    def test_send_test_job_sends_one_mail_fixture_and_refuses_a_repeat_until_resolved(self):
+        control.mark_demo(self.desk)
+        self.fake_jobs()
+        self.assertIn('one test job', self.controller.send_work(1, test=True))
+        items = self.schedule_of()
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['job'], 'job-02')  # the first smtp job, never a desk drop
+        self.assertTrue(items[0]['label'].endswith('-test-job'))
+        argv = self.spawns[0]
+        self.assertIn('--backlog-cap', argv)
+        self.assertNotIn('--max-pending', argv)
+        folder = state.active(self.desk)['folder']
+        record = state.read(state.root(self.desk) / 'test-job.json')
+        self.assertEqual((record['batch'], record['label']), (folder.name, items[0]['label']))
+        with self.assertRaisesRegex(control.ControlError, 'still being sent'):
+            self.controller.send_work(1, test=True)
+        for bad in (dict(count=5, test=True), dict(count=1, test=True, rate=2), dict(count=1, test='yes')):
+            with self.subTest(bad=bad), self.assertRaises(control.ControlError):
+                self.controller.send_work(**bad)
+        # The feeder finished; an uncertain send, then a sent one without a reply: a second click is refused.
+        state.status(folder, 'finished', exit=0)
+        self.sent_row(folder, items[0]['label'], 'uncertain')
+        with self.assertRaisesRegex(control.ControlError, 'uncertain.*Nothing is resent'):
+            self.new_control().send_work(1, test=True)
+        (folder / 'feed.jsonl').unlink()
+        self.sent_row(folder, items[0]['label'])
+        observer = self.new_control()
+        with self.assertRaisesRegex(control.ControlError, r'no reply or report yet \(not captured'):
+            observer.send_work(1, test=True)
+        self.capture('000012', '<feed-t-1@supplier.test>')
+        rows = [{'number': '000012', 'inAt': '2026-11-30T10:00:00.000Z'}]
+        with mock.patch('desk_view.read_work_list', return_value=(rows, {})):
+            with self.assertRaisesRegex(control.ControlError, r'item 000012'):
+                observer.send_work(1, test=True)
+            job = observer.state()['work']['testJob']
+        self.assertEqual((job['label'], job['messageId'], job['item'], job['batch']),
+                         (items[0]['label'], '<feed-t-1@supplier.test>', '000012', folder.name))
+        rows[0].update(outAt='2026-11-30T10:01:35.000Z', outBasis='reply-delivered')
+        self.assertEqual(len(self.spawns), 1)
+        with mock.patch('desk_view.read_work_list', return_value=(rows, {})):
+            observer.send_work(1, test=True)
+        self.assertEqual(len(self.spawns), 2)
+
+    def test_stop_then_start_clears_an_unresolved_test_job_with_a_fresh_fixture(self):
+        control.mark_demo(self.desk)
+        self.fake_jobs()
+        self.controller.send_work(1, test=True)
+        folder = state.active(self.desk)['folder']
+        state.status(folder, 'finished', exit=0)
+        self.sent_row(folder, self.schedule_of()[0]['label'], 'uncertain')
+        other = self.new_control()
+        other.stop()
+        other.start()
+        other.send_work(1, test=True)
+        self.assertEqual(len(self.spawns), 2)
+        self.assertNotEqual(state.active(self.desk)['folder'], folder)
+
+    def test_measure_reports_only_observed_sends_completions_and_latency(self):
+        folder = self.batch(count=3)
+        state.write(folder / 'batch.json', {'mode': 'rate', 'rate': 2, 'count': 3})
+        state.status(folder, 'finished', exit=0)
+        self.sent_row(folder, 'j1', mid='<m1@supplier.test>')
+        self.sent_row(folder, 'j2', mid='<m2@supplier.test>')
+        feed.append(folder / 'feed.jsonl', label='j3', result='dropped', drop='j3.ready', attempt='a3')
+        self.capture('000001', '<m1@supplier.test>', folder='originals')
+        self.capture('000002', '<m2@supplier.test>')
+        rows = [{'number': '000001', 'inAt': '2026-11-30T10:00:00.000Z', 'outAt': '2026-11-30T10:02:00.000Z',
+                 'outBasis': 'reply-delivered'}, {'number': '000002', 'inAt': '2026-11-30T10:00:30.000Z'}]
+        with mock.patch('desk_view.read_work_list', return_value=(rows, {})):
+            measure = self.new_control().work_state()['measure']
+        self.assertEqual({k: measure[k] for k in ('mode', 'inputPerMinute', 'sent', 'completed', 'backlog')},
+                         {'mode': 'rate', 'inputPerMinute': 2, 'sent': 3, 'completed': 1, 'backlog': 2})
+        self.assertEqual((measure['latency']['medianSeconds'], measure['latency']['count']), (120.0, 1))
+        self.assertIn('not completed throughput', measure['inputNote'])
+        self.assertEqual([job.get('item') for job in measure['jobs']], ['000001', '000002', None])
+        with mock.patch('desk_view.read_work_list', side_effect=OSError('locked')):
+            unknown = self.new_control().work_state()['measure']
+        self.assertEqual(unknown['sent'], 3)
+        self.assertNotIn('completed', unknown)
+        self.assertNotIn('backlog', unknown)
+        self.assertIn('completionUnknown', unknown)
+
+    def test_feeder_backlog_cap_ends_the_fixed_timeline_without_waiting(self):
+        self.schedule.write_text(json.dumps({'items': [
+            {'at_seconds': at, 'kind': 'smtp', 'label': f'item-{i + 1}', 'source': SCHEDULE['items'][0]['source']}
+            for i, at in enumerate((0, 30, 60))]}), encoding='utf-8')
+        times = []
+        clock = FakeClock()
+
+        def deliver(*args):
+            times.append(clock.time())
+            (self.desk / 'inbox' / f'{len(times):06d}').mkdir()  # each arrival waits on the desk
+            return self.deliver(*args)
+        with (mock.patch.object(feed.ech8, 'smtp_deliver', deliver), contextlib.redirect_stdout(io.StringIO())):
+            code = feed.run(self.desk, self.schedule, self.log, False, clock=clock.time, sleep=clock.sleep,
+                            poll=1, backlog_cap=2)
+        self.assertEqual(code, feed.CAPPED)
+        self.assertEqual(times, [1000, 1030])  # on the input schedule, never delayed for pressure
+        capped = [row for row in self.rows() if row.get('event') == 'backlog-capped']
+        self.assertEqual(len(capped), 1)
+        self.assertIn('backlog-capped: 2 desk items waiting (cap 2)', capped[0]['reason'])
+
+    def test_managed_capped_batch_status_names_the_cap(self):
+        folder = self.batch(count=1)
+        self.smtp_schedule(1)
+        (self.desk / 'inbox/000001').mkdir()
+        clock = FakeClock()
+        with (mock.patch.object(feed.ech8, 'smtp_deliver', self.deliver), contextlib.redirect_stdout(io.StringIO())):
+            code = feed.run(self.desk, self.schedule, self.log, False, clock=clock.time,
+                            sleep=clock.sleep, poll=1, managed=True, backlog_cap=1)
+        self.assertEqual((code, self.sent), (feed.CAPPED, []))
+        status = state.read(folder / 'status.json')
+        self.assertEqual((status['state'], status['exit'], status['capped']), ('stopped', 3, True))
+        work = self.new_control().work_state()
+        self.assertTrue(work['capped'])
+        self.assertIn('backlog-capped', work['error'])
+
+
 if __name__ == '__main__':
     unittest.main()

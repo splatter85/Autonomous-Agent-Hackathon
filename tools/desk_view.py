@@ -1048,9 +1048,11 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, 
                     count = body.get('count')
                     if type(count) is not int:
                         return self._send(400, b'count must be a whole number')
-                    message = control.send_work(count)
+                    # demo desks only (desk_control checks): {"rate": 1-4} input-rate mode, {"test": true} test job
+                    message = control.send_work(count, **{k: body[k] for k in ('rate', 'test') if k in body})
             except control_error as error:
-                return self._answer(409, False, str(error))
+                status = getattr(error, 'status', 409)
+                return self._answer(status if status in (403, 409) else 409, False, str(error))
             except Exception as error:  # reported to the page, never hidden
                 return self._answer(500, False, f'{type(error).__name__}: {error}')
             return self._answer(200, True, message)
