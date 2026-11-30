@@ -174,6 +174,7 @@ button.primary:hover:not(:disabled) { background: #204e39; border-color: #204e39
 .work-status, .work-detail, .work-empty { font-size: 12px; color: var(--muted); }
 .work-detail { margin: 0 0 12px 34px; padding: 2px 0 0; }
 .work-detail p + p { margin-top: 6px; }
+.work-artifact { color: inherit; text-decoration: underline; }
 .work-detail dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; margin: 4px 0; }
 .work-detail dt { font-weight: 600; }
 .work-detail dd { margin: 0; }

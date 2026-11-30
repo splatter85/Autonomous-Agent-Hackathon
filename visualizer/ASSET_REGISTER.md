@@ -86,3 +86,7 @@ Use the candidates below for fit and registration trials.
 A requested four-character cast composite and a separate seated gold-robot image each returned an output-stage safety rejection with only the category “other.” No image was produced in either attempt. The cause is unknown; these failures do not establish a rule against multiple panels or any particular character. The successful two-room Pixel concept was the single generated concept in the original seven-image packet.
 
 The original private design-only README is preserved in Git history at commit a775c40d6b2cb54ff57975a2b953fab78055cb39. This register tracks the original seven images and the subsequent 25-image recovery and recreation pass. It supplies no application code or production rig.
+
+## Pixel writing hand
+
+`assets/continuation-20261127/pixel-grips/pixel-writing-hand.png` is an ImageGen transparent dorsal hand, guided by the owner’s tripod-grip photograph. The Pixel rig draws the supporting hand behind the scene pen and the index in front. The pen remains an independent SVG prop.

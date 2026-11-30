@@ -26,7 +26,7 @@ import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep,
  PEN_PINCH as penPinch,writingPenAngles} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,ambientEvidence as idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
-import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails} from './work-list.js';
+import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails,workRecordDetails} from './work-list.js';
 import {projectDeskOrders,WORK_LIST_PATH} from './desk-orders.mjs';
 import {createWorkshopSound} from './sound.js';
 import {createAwareness} from './awareness.js';
@@ -255,7 +255,10 @@ function clearReceiving(reason,{forget=false}={}){
 async function demonstrateReceipt(item,route,token){
  const request=receiving.offer({id:'demo-'+demoGeneration+'-'+item,item,route,mode:'demo'});
  const result=await request.done;
- if(token!==epoch||!result.completed)throw cancelled;
+ // Room and motion preference changes may dismiss the cosmetic arrival while
+ // the same demonstration remains valid. Stop, reset and stale epochs must
+ // still cancel the work rather than manufacture a receipt.
+ if(token!==epoch||(!result.completed&&!['room-change','reduced-motion','appearance-hidden','hidden','pagehide'].includes(result.reason)))throw cancelled;
 }
 function trace(kind,detail={}){visualTrace.push({kind,epoch,visualMs:performance.now(),animationMs:animationTime,...detail});if(visualTrace.length>5000)visualTrace.splice(0,1000);}
 function cue(name,options={}){
@@ -620,7 +623,7 @@ function syncPoseControls(){
 function choosePreset(name){for(const b of all('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===name));}
 function statusSourceText(){
  if(!observation)return 'Demonstration · No live connection';
- const mode=attachedSource?feedLabel()+' · '+feedLabels[feedStatus]:'Saved observations · Not live';
+ const mode=attachedSource?feedLabel()+' · '+feedLabels[observation.workRecordsQuality==='current'?'current':feedStatus]:'Saved observations · Not live';
  const scope=observation.scope;
  return mode+' · Source '+scope.source+' · Run '+scope.run+' · Worker '+scope.worker+' · Queue '+scope.queue+' · Position '+(observation.cursor??'unknown')+(workFacet==='all'?' · Director: '+roleStatus(observation,'director')+' · Continuity: '+roleStatus(observation,'continuity'):'');
 }
@@ -782,9 +785,29 @@ function renderWorkList(){
   row.el.querySelector('summary').setAttribute('aria-label',row.title.textContent+', '+entry.status);
   row.el.dataset.showStatus=String(entry.status.includes('(last known)') || (entry.completed && !['Completed','Completed · Needs review'].includes(entry.status)));
   row.status.textContent=entry.status;
-  row.detail.replaceChildren();
   const details=expandedWorkDetails(entry,{demoTitle});
-  for(const line of details){const p=document.createElement('p');p.textContent=line;row.detail.append(p);}
+  const record=workRecordDetails(entry);
+  const detailKey=JSON.stringify([details,record]);
+  if(detailKey!==row.detailKey){
+   row.detailKey=detailKey;
+   row.detail.replaceChildren();
+   for(const {label,value} of record.times){
+    const line=document.createElement('p');
+    line.append(label+(value?' · ':' time unavailable'));
+    if(value){
+     const time=document.createElement('time');time.dateTime=value;
+     time.textContent=value.replace('T',' ').replace(/(?:Z|\+00:00)$/,' UTC');line.append(time);
+     if(!record.current)line.append(' (last known)');
+    }
+    row.detail.append(line);
+   }
+   for(const {label,href} of record.links){
+    const line=document.createElement('p'),link=document.createElement('a');
+    link.className='work-artifact';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;
+    line.append(link);row.detail.append(line);
+   }
+   for(const line of details){const p=document.createElement('p');p.textContent=line;row.detail.append(p);}
+  }
   if(list.children[i]!==row.el)list.insertBefore(row.el,list.children[i]||null);
  }
 }
@@ -1028,7 +1051,7 @@ function intakeBendPoint(pinch,amount){
  return {x:intakePinch.x+dx,y:pinch.y+Math.tan(-8*amount*Math.PI/180)*dx};
 }
 function gripIntakePaper(side,pinch){
- hold('paper',side,projectIntakePoint(pinch),0,1,{tray:1});
+ hold('paper',side,projectIntakePoint(pinch,1),0,1,{tray:1});
 }
 function bendIntakePaper(pinch,amount,tray=0){
  scene.setPaperBend(amount);
