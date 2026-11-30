@@ -439,17 +439,60 @@ def archive_settle_seconds() -> float:
     return value if value >= 0 else ARCHIVE_SETTLE_SECONDS
 
 
+FUTURE_MTIME_TOLERANCE = 1.0
+
+
 def newest_write_age(folder: Path) -> float:
-    """Seconds since the newest file under folder was last written (negative if its clock is ahead)."""
-    newest = None
+    """Seconds since the newest file under folder was last written (never negative).
+
+    A file dated more than FUTURE_MTIME_TOLERANCE s ahead of this clock (copied with its time, or written
+    by a skewed clock) says nothing about a write in progress and would hold the item until the clock
+    caught up: it is left out, settled-unknown. One just ahead counts as written now, so an item is held
+    at most the settle time (plus the tolerance) past first sight. inf when no file counts.
+    """
+    now, newest = time.time(), None
     for parent, _, names in os.walk(folder, followlinks=False):
         for name in names:
             mtime = os.lstat(os.path.join(parent, name)).st_mtime
+            if mtime > now + FUTURE_MTIME_TOLERANCE:
+                continue
             newest = mtime if newest is None or mtime > newest else newest
-    return float('inf') if newest is None else time.time() - newest
+    return float('inf') if newest is None else max(0.0, now - newest)
 
 
-def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
+STALE_TEMP_SECONDS = 60.0  # a Hermes temp file this old in a complete order's folder was left by a crash
+
+
+def set_aside_stale_temps(root: Path, number: str, files: list) -> list[dict]:
+    """Move crash-orphaned Hermes temp files (older than STALE_TEMP_SECONDS) out of work-orders/N.
+
+    Only for a complete order, whose writer has finished. A temp file that never goes would keep the item
+    unarchived for good, and every later item waits behind it (PUB-01). It is moved, never deleted, to
+    QUARANTINE/N/<name>.<stamp> and logged in the scan result; a younger one still waits.
+    """
+    aside = []
+    for row in files:
+        name = Path(row['path']).name
+        if not name.startswith(publication.PENDING_WRITE):
+            continue
+        path = root / row['path']
+        try:
+            age = time.time() - os.lstat(path).st_mtime
+            if age < STALE_TEMP_SECONDS:
+                continue
+            folder = local_directory(root / QUARANTINE / number, create=True)
+            stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+            target = folder / f'{name}.{stamp}'
+            path.rename(target)
+        except (OSError, ValueError):  # left in place: the item stays visibly held, retried next scan
+            continue
+        aside.append({'number': number, 'reason': f'write-in-progress file {row["path"]} was {int(age)} s old in a '
+                                                  'complete order (left by a crash); moved aside, not deleted',
+                      'moved_to': f'{QUARANTINE}/{number}/{target.name}'})
+    return aside
+
+
+def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path, aside: list | None = None):
     """Archive items whose order is complete and was written after the item was captured.
 
     An order whose header reads "Work requested: No" sends the item to no-work/ instead of
@@ -458,6 +501,8 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
     The package is sealed only once its newest file is ARCHIVE_SETTLE_SECONDS old: Intake writes
     the slip and the order in one turn, and the order can land before the slip's temp file exists
     (2026-11-30: order 000030 0.32 s ahead of it), so a temp-file check alone can seal too early.
+    A temp file older than STALE_TEMP_SECONDS is a crash leftover: it is moved aside (set_aside_stale_temps,
+    listed in ASIDE when given) and the package is sealed without it.
     """
     settle = archive_settle_seconds()
     moved, no_work_moved, held = [], [], []
@@ -483,6 +528,18 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
                                                             'non-regular entry; not archived'})
                 continue
             unsettled = publication.package_unsettled(record['files'])
+            if unsettled:
+                moved_aside = set_aside_stale_temps(orders.parent, item.name, record['files'])
+                if moved_aside:
+                    if aside is not None:
+                        aside.extend(moved_aside)
+                    try:
+                        record = publication.package_record(orders.parent, item.name)
+                    except ValueError:
+                        held.append({'number': item.name, 'reason': 'work-order package changed while a stale '
+                                                                    'temp file was moved aside; retried'})
+                        continue
+                    unsettled = publication.package_unsettled(record['files'])
             if unsettled:  # not a hold: retried every scan, archived once the temp file is gone
                 held.append({'number': item.name, 'reason': f'{unsettled}; not archived yet'})
                 continue
@@ -518,7 +575,7 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                                         'moved_to': quarantine(item, root)})
                 except OSError as exc:
                     skipped.append({'number': item.name, 'reason': f'could not set aside ({type(exc).__name__})'})
-        moved, no_work_moved, held = complete_orders(inbox, orders, originals, no_work)
+        moved, no_work_moved, held = complete_orders(inbox, orders, originals, no_work, quarantined)
         known = set()
         for item in numbered_items(inbox) + numbered_items(originals) + numbered_items(no_work):
             data = read_manifest(item)

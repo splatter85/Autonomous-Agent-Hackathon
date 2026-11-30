@@ -532,6 +532,60 @@ class InboxTest(unittest.TestCase):
             result = self.run_inbox('scan')
         self.assertEqual(result['archived'], ['000001'])
 
+    def test_a_crash_orphaned_temp_file_is_moved_aside_and_the_item_archives_without_it(self):
+        import time
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        temp = folder / '.hermes-tmp.Orphan'
+        temp.write_bytes(b'partial')
+        old = time.time() - 59  # young: a write may still be in progress, so it waits
+        os.utime(temp, (old, old))
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertIn('still in progress', result['held'][0]['reason'])
+        self.assertNotIn('quarantined', result)
+        old = time.time() - 61  # older than a minute in a complete order: left by a crash
+        os.utime(temp, (old, old))
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        (aside,) = result['quarantined']
+        self.assertEqual(aside['number'], '000001')
+        self.assertTrue(aside['moved_to'].startswith('.inbox-quarantine/000001/.hermes-tmp.Orphan.'))
+        self.assertEqual((self.root / aside['moved_to']).read_bytes(), b'partial')  # moved, never deleted
+        self.assertFalse(temp.exists())
+        manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
+        self.assertEqual([row['path'] for row in manifest['files']], ['work-orders/000001/order.md'])
+        self.assertEqual(self.run_inbox('scan')['saved'], [])  # the aside folder spends no number
+
+    def test_a_future_dated_file_does_not_hold_the_archive_until_the_clock_catches_up(self):
+        import time
+        from unittest import mock
+        inbox = load_inbox()
+        folder = self.root / 'work-orders' / '000009'
+        folder.mkdir(parents=True)
+        path = folder / 'order.md'
+        path.write_text('x')
+        ahead = time.time() + 3600  # copied with its time, or a skewed clock: settled-unknown
+        os.utime(path, (ahead, ahead))
+        self.assertEqual(inbox.newest_write_age(folder), float('inf'))
+        (folder / 'slip.csv').write_text('y')  # a real recent write still counts
+        self.assertLess(inbox.newest_write_age(folder), 4)
+        (folder / 'slip.csv').unlink()
+        near = time.time() + 0.5  # just ahead: counts as written now, never a negative age
+        os.utime(path, (near, near))
+        self.assertEqual(inbox.newest_write_age(folder), 0.0)
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.parent.mkdir(parents=True)
+        order.write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        os.utime(order, (ahead, ahead))
+        with mock.patch.dict(os.environ, {'ETHOS_ARCHIVE_SETTLE_SECONDS': '4'}):
+            self.assertEqual(self.run_inbox('scan')['archived'], ['000001'])
+
     def test_the_watcher_survives_an_unexpected_fault_and_records_its_held_list(self):
         import io
         from contextlib import redirect_stderr, redirect_stdout
