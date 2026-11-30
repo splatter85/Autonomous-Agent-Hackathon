@@ -34,6 +34,14 @@ const CLOSED = {
   'thumbs-up': [[-97, -23, -132, -39], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
 };
 const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2], 'thumbs-up': [0, 1, 2] };
+// Right writing hand, in source pixels. The thumb supports the back of the
+// barrel, the index crosses in front, and the other plates curl into the palm.
+const WRITING_DIGITS = [
+  [[767, 845], [733, 844]],
+  [[739, 829], [714, 838]],
+  [[745, 829], [751, 839]],
+  [[721, 824], [730, 832]]
+];
 
 function clamp01(value) {
   return Math.min(1, Math.max(0, value));
@@ -142,6 +150,15 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
     if (targetMode === 'open') t = 0;
     if (targetMode === mode && t === amount) return;
     const visible = t > 0;
+    const writing = side === 'right' && targetMode === 'pen';
+    // Turn the palm away from the shaft around the existing wrist socket.
+    // The prop layer and its world contact do not turn with the palm.
+    const [wx, wy] = spec.wrist;
+    const handRoll = new DOMMatrix().translate(wx, wy).rotate(writing ? -34*t : 0).translate(-wx, -wy);
+    for (const layer of [back, nearFingers]) setMatrix(layer, handRoll);
+    const contact = handRoll.inverse().transformPoint({x:gripX,y:gripY});
+    nearFingers.setAttribute('data-grip-x', contact.x);
+    nearFingers.setAttribute('data-grip-y', contact.y);
     contactTip = null;
     // At the start of a pickup, ease from the intact photo into the matched
     // segmented plates. Small differences in their antialiased edges stay quiet.
@@ -163,16 +180,20 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
       }
     }
     if (visible) {
-      const near = NEAR_DIGITS[targetMode];
+      const near = writing ? [1] : NEAR_DIGITS[targetMode];
       const inward = side === 'left' ? 1 : -1;
       for (const [i, digit] of digits.entries()) {
         const parent = near.includes(i) ? nearFingers : farFingers;
         if (digit.group.parentNode !== parent) parent.append(digit.group);
         const [mx, my, tx, ty] = CLOSED[targetMode][i];
         const [gx, gy] = spec.grip;
-        const joint = between(digit.joint, [gx + inward*mx, gy + my], t);
-        const tip = between(digit.tip, [gx + inward*tx, gy + ty], t);
-        if (i === 2) contactTip = tip;
+        const [closedJoint, closedTip] = writing ? WRITING_DIGITS[i] : [[gx + inward*mx, gy + my], [gx + inward*tx, gy + ty]];
+        const joint = between(digit.joint, closedJoint, t);
+        const tip = between(digit.tip, closedTip, t);
+        if (i === (writing ? 1 : 2)) {
+          const point = handRoll.transformPoint({x:tip[0],y:tip[1]});
+          contactTip = [point.x,point.y];
+        }
         const points = [digit.base, joint, tip];
         if (visibleThumb && digit === thumbDigit) drawUprightThumb(thumb, points);
         digit.segments.forEach((segment, j) => {
