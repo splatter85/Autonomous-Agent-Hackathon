@@ -125,13 +125,15 @@ def run_blocked(run: dict) -> str | None:
 
 
 def workload(desk: Path) -> tuple[int, int]:
-    """(pending actionable items, released items), using existing fixed-field readers.
+    """(pending actionable items, released items), using canonical queue and admission checks.
 
     The pending set joins inbox and approved Worker orders by item ID, so Intake
     moving an item does not make the backlog disappear or count it twice.
-    Waiting/parked tasks do not prevent a fresh order from reaching the Worker.
+    Waiting/parked tasks and confirmed archived admission holds release capacity
+    without changing their source records or the Worker's admission rules.
     """
     import objectives
+    from local_files import is_redirected, publication
     from desk_view import complete_order, order_number
     desk = Path(desk).resolve()
     data = objectives.load(desk)
@@ -152,7 +154,8 @@ def workload(desk: Path) -> tuple[int, int]:
               if isinstance(task, dict) and (number := order_number(task.get('order')))}
     parked = {number for task in data.get('parked_tasks', [])
               if isinstance(task, dict) and (number := order_number(task.get('order')))}
-    waiting = ids('inbox')
+    inbox_items = ids('inbox')
+    waiting = set(inbox_items)
     for number in ids('work-orders'):
         disposition = complete_order(desk, number)
         if disposition == 'unreadable':
@@ -160,10 +163,33 @@ def workload(desk: Path) -> tuple[int, int]:
         if disposition == 'yes':
             waiting.add(number)
     task = data.get('current_task')
-    if isinstance(task, dict) and (number := order_number(task.get('order'))):
+    current = order_number(task.get('order')) if isinstance(task, dict) else None
+    if current:
         if task.get('state') == 'open':
-            waiting.add(number)
+            waiting.add(current)
         elif task.get('state') == 'waiting':
-            parked.add(number)
+            parked.add(current)
     terminal = closed | ids('no-work')
-    return len(waiting - terminal - parked), len(terminal | parked)
+    held = set()
+    originals = desk / 'originals'
+    candidates = waiting - terminal - parked - inbox_items - {current}
+    for number in candidates:
+        archive = originals / number
+        if (is_redirected(originals) or is_redirected(archive)
+                or originals.exists() and (not originals.is_dir() or originals.resolve().parent != desk)):
+            raise StateError('the archived order source cannot be verified; waiting before sending more work')
+        if not archive.exists():
+            continue  # an unpublished order still reserves capacity; unarchived is not a release
+        if not archive.is_dir() or archive.resolve().parent != originals.resolve():
+            raise StateError('the archived order source cannot be verified; waiting before sending more work')
+        try:
+            hold, _ = publication.admission_hold(desk, number)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            raise StateError('an archived order cannot be qualified; waiting before sending more work') from None
+        if hold is None:
+            continue
+        # Match the monitor's explicit admission holds, only after confirming this archive exists.
+        if hold == publication.HOLD_UNARCHIVED or not isinstance(hold, str) or not hold.startswith(('held:', 'unbound')):
+            raise StateError('an archived order cannot be qualified; waiting before sending more work')
+        held.add(number)
+    return len(waiting - terminal - parked - held), len(terminal | parked | held)

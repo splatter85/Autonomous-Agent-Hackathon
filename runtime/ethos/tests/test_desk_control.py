@@ -237,6 +237,100 @@ class DeskControlTest(ControlBase):
 
 
 class DeskBackpressureTest(ControlBase):
+    def archived_order(self, number):
+        import inbox
+        item = self.desk / 'inbox' / number
+        item.mkdir()
+        (item / 'source.json').write_text(json.dumps({'number': number, 'source': 'desk-drop',
+                                                     'source_id': number}), encoding='utf-8')
+        (item / 'ticket.md').write_text('Synthetic receiving fixture', encoding='utf-8')
+        self.order(number)
+        attachment = self.desk / 'work-orders' / number / 'packing-slip.csv'
+        attachment.write_text('part,quantity\nfixture,10\n', encoding='utf-8')
+        (self.desk / 'originals').mkdir(exist_ok=True)
+        moved, _, held = inbox.complete_orders(self.desk / 'inbox', self.desk / 'work-orders',
+                                               self.desk / 'originals', self.desk / 'no-work')
+        self.assertEqual((moved, held), ([number], []))
+        return attachment
+
+    def test_archived_integrity_hold_releases_capacity_but_ready_inbox_and_unarchived_work_stay_counted(self):
+        from local_files import publication
+        changed = self.archived_order('000101')
+        self.archived_order('000102')
+        (self.desk / 'inbox/000103').mkdir()
+        self.order('000104')  # not yet archived: this must not be classified as a hold that releases capacity
+        self.assertEqual(state.workload(self.desk), (4, 0))
+        manifest = self.desk / 'originals/000101/package.json'
+        saved_manifest = manifest.read_bytes()
+        changed.write_text('part,quantity\nfixture,99\n', encoding='utf-8')
+        hold, _ = publication.admission_hold(self.desk, '000101')
+        self.assertTrue(hold.startswith(publication.HOLD_CHANGED))
+        self.assertEqual(state.workload(self.desk), (3, 1))
+        self.assertEqual(manifest.read_bytes(), saved_manifest)
+        self.assertEqual(changed.read_text(), 'part,quantity\nfixture,99\n')
+        self.assertEqual(publication.admission_hold(self.desk, '000101')[0], hold)
+
+    def test_only_unrecorded_noninbox_candidates_are_checked_for_archive_holds(self):
+        from local_files import publication
+        for number in ('000101', '000102', '000103', '000104', '000105'):
+            attachment = self.archived_order(number)
+            attachment.write_text('changed after publication\n', encoding='utf-8')
+        (self.desk / 'inbox/000104').mkdir()  # an inbox presence keeps its capacity despite an archive collision
+        self.objectives(closed_tasks=[{'order': '000101'}],
+                        parked_tasks=[{'order': '000102', 'state': 'waiting'}],
+                        current_task={'order': '000103', 'state': 'open'})
+        with mock.patch.object(publication, 'admission_hold', wraps=publication.admission_hold) as check:
+            self.assertEqual(state.workload(self.desk), (2, 3))
+        self.assertEqual(check.call_args_list, [mock.call(self.desk.resolve(), '000105')])
+
+    def test_archive_qualification_uncertainty_does_not_create_free_capacity(self):
+        from local_files import publication
+        self.archived_order('000101')
+        self.assertEqual(state.workload(self.desk), (1, 0))
+        with mock.patch.object(publication, 'admission_hold', side_effect=OSError('fixture read failure')):
+            with self.assertRaisesRegex(state.StateError, 'cannot be qualified'):
+                state.workload(self.desk)
+        for hold in (publication.HOLD_UNARCHIVED, 'unknown qualification result', False):
+            with self.subTest(hold=hold), mock.patch.object(publication, 'admission_hold', return_value=(hold, None)):
+                with self.assertRaisesRegex(state.StateError, 'cannot be qualified'):
+                    state.workload(self.desk)
+        self.assertEqual(state.workload(self.desk), (1, 0))
+
+    def test_redirected_archive_is_not_used_to_release_capacity(self):
+        import local_files
+        self.archived_order('000101')
+        original_check = local_files.is_redirected
+        for redirected in (self.desk / 'originals', self.desk / 'originals/000101'):
+            with (self.subTest(path=redirected.name),
+                  mock.patch.object(local_files, 'is_redirected',
+                                    side_effect=lambda path: path == redirected or original_check(path)),
+                  mock.patch.object(local_files.publication, 'admission_hold') as qualify):
+                with self.assertRaisesRegex(state.StateError, 'source cannot be verified'):
+                    state.workload(self.desk)
+                qualify.assert_not_called()
+        self.assertEqual(state.workload(self.desk), (1, 0))
+
+    def test_existing_capacity_reservation_is_released_when_published_archives_become_held(self):
+        from local_files import publication
+        attachments = [self.archived_order(number) for number in ('000101', '000102', '000103')]
+        self.assertEqual(state.workload(self.desk), (3, 0))
+        self.batch(count=1)
+        self.smtp_schedule(1)
+        feed.append(self.log, event='start', started_at=1000.0, schedule='fixture')
+        feed.append(self.log, event='capacity', pending=3, terminal=0, previous_labels=[])
+        self.assertEqual(feed.finished_labels(self.rows()), {})
+        for attachment in attachments:
+            (attachment.parent / '.temporary-fixture').write_text('extra package member', encoding='utf-8')
+        self.assertEqual(state.workload(self.desk), (0, 3))
+        clock = FakeClock(lambda timer: self.hold(True) if timer.now > 1005 else None)
+        self.assertEqual(self.paced(clock, managed=True, max_pending=2), 0)
+        self.assertEqual(len(self.sent), 1)
+        capacity = [row for row in self.rows() if row.get('event') == 'capacity']
+        self.assertEqual([(row['pending'], row['terminal']) for row in capacity], [(3, 0)])
+        self.assertIn('restart', [row.get('event') for row in self.rows()])
+        for number in ('000101', '000102', '000103'):
+            self.assertTrue(publication.admission_hold(self.desk, number)[0].startswith(publication.HOLD_CHANGED))
+
     def test_backlog_unions_inbox_orders_and_current_task_without_double_counting(self):
         for number in ('000001', '000002'):
             (self.desk / 'inbox' / number).mkdir()
