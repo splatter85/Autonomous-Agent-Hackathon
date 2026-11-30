@@ -247,6 +247,18 @@ test('two completed orders in one cut traverse the physical output in original o
  assert.deepEqual(model.sample(21000),{stage:'empty'});
 });
 
+test('a proven result with an inbound carrier displaces optional queue art at capacity',()=>{
+ const model=createObservedPaper(anchors), ids=Array.from({length:8},(_,i)=>'queued'+i), id='urgent';
+ accept(model,workCut(1,'idle',null,[],[]));
+ accept(model,workCut(2,'idle',null,ids,[]));
+ const token=model.deliveryStarted(id);
+ accept(model,workCut(3,'idle',null,ids,[id]));
+ model.deliveryEnded(id,token,true);
+ const seen=new Set();
+ for(let t=0;t<90000;t+=50){const s=model.sample(t);if(s.item===id)seen.add(s.stage);}
+ assert.ok(seen.has('print')&&seen.has('dispatch'),[...seen].join(','));
+});
+
 test('a confirmed order keeps its identity and its receipt through a same-batch wait and close',()=>{
  const model=createObservedPaper(anchors),id='wait';
  const base=workCut(1,'idle',null,[],[]),ready=workCut(2,'idle',null,[id],[]);

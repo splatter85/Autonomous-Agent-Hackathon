@@ -248,7 +248,9 @@ class Control:
             items = self._items()
             try:
                 import desk_view
-                rows, _ = desk_view.read_work_list(self.desk.resolve())
+                batch_numbers = {items.get(('mail', job['messageId']) if 'messageId' in job
+                                           else ('drop', job.get('drop'))) for job in jobs}
+                rows, _ = desk_view.read_work_list(self.desk.resolve(), item_numbers=batch_numbers - {None})
                 rows = {row['number']: row for row in rows if isinstance(row, dict) and 'number' in row}
             except Exception as exc:  # noqa: BLE001  completion stays unknown, never guessed
                 rows = None

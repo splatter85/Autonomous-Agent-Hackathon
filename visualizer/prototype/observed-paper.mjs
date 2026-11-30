@@ -60,14 +60,14 @@ export function createObservedPaper(anchors){
    job.working=view.phase==='working';job.witnessed=false;
   }
  }
- function admit(item,stage,index=0){
+ function admit(item,stage,index=0,required=false){
   let job=jobs.get(item);
   if(job)return job;
   if(jobs.size>=MAX_PRESENTATIONS){
    // Coalesce optional queued printing before a witnessed active or completed
    // sheet. Source counts and the complete Work listing are unaffected.
    const spare=[...jobs.values()].find(other=>other.item!==front&&!other.working&&!other.complete);
-   if(!spare||stage==='print')return null;
+   if(!spare||(stage==='print'&&!required))return null;
    jobs.delete(spare.item);
   }
   job={item,stage,index,at:null,working:false,complete:false,completedAt:null,witnessed:true,cues:new Set()};
@@ -108,7 +108,7 @@ export function createObservedPaper(anchors){
    // A closure can be the first positive order evidence for a captured
    // input. Let its own carrier arrive and print; a missed working interval
    // supplies no pen strokes. A bare newly witnessed closure starts at the mat.
-   const job=jobs.get(id)??admit(id,receipts.has(id)?'print':'dispatch');
+   const job=jobs.get(id)??admit(id,receipts.has(id)?'print':'dispatch',0,true);
    if(job&&!job.complete){job.complete=true;job.waiting=false;job.completedAt=time;}
   }
   if(active!==null&&!nowDone?.includes(active)){
@@ -117,7 +117,7 @@ export function createObservedPaper(anchors){
    let job=jobs.get(active);
    if(!job){
     const stage=!working?'settled':receipts.has(active)?'print':pickup?'handoff':'writing';
-    job=admit(active,stage,pickup?oldPending.length-1:0);
+    job=admit(active,stage,pickup?oldPending.length-1:0,true);
    }
    if(job){
     job.waiting=false;

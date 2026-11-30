@@ -269,6 +269,7 @@ def _capture(desk: Path, number: str) -> dict | None:
 
 def _items(desk, facts, counts, state):
     folders = {name: _names(desk, name, dirs=True) for name in ITEM_FOLDERS}
+    state['no_work'] = set(folders.get('no-work') or [])
     if any(v is not None for v in folders.values()):
         received = sorted({n for names in folders.values() if names for n in names if NUMBER.fullmatch(n)})
         facts['received'] = received
@@ -323,7 +324,8 @@ def _objectives(desk, facts, counts, state):
     state['timer'] = {'state': timer['state'] if timer['state'] in TIMER_WORDS else 'unknown',
                       'minutesRemaining': (math.ceil(left / 60) if type(left) is int
                                            and timer['state'] in ('running', 'draining') else None)}
-    facts['completed'] = sorted(closed_orders)
+    # Business closure is authoritative for the queue and summary, NOT for
+    # the paper going out. The projection joins it to an actual outcome below.
     if phase:
         facts['activity'] = phase
     counts.update(completed=len(closed_orders), closedTasks=len(closed), parkedTasks=len(parked))
@@ -365,10 +367,19 @@ def _unique_proof(desk, number, destination) -> bool:
     path = f'output/replies/{number}-destination.eml'
     if destination.get('unique') is not True or destination.get('copy') != path:
         return False
-    try:
-        return hashlib.sha256((desk / path).read_bytes()).hexdigest() == destination.get('sha256')
-    except OSError:
-        return False
+    body = _bounded_file_bytes(desk, desk / path, MAX_DESK_FILE_BYTES)
+    return body is not None and hashlib.sha256(body).hexdigest() == destination.get('sha256')
+
+
+def _registered_report(desk, number, entry):
+    """Exact ledger submission. A report alone cannot stand in for a required email."""
+    reply_state = _dict(entry.get('reply')).get('state')
+    local_only = (entry.get('route') == 'desk-drop' and reply_state in (None, 'none', 'not-requested')
+                  or entry.get('route') == 'email' and reply_state in ('not-requested', 'not-possible'))
+    stamp = _iso(entry.get('report_registered_at'))
+    if local_only and stamp and desk_file(desk, 'report', number, entry.get('report')):
+        return stamp
+    return None
 
 
 def _ledger(desk, facts, counts, state):
@@ -383,8 +394,8 @@ def _ledger(desk, facts, counts, state):
             continue
         matched += 1
         shipment = _dict(shipments.get(key)) if isinstance(key, str) else {}
-        entry = next((e for e in _list(shipment.get('submissions'))
-                      if isinstance(e, dict) and e.get('order') == number), {})
+        matches = [e for e in _list(shipment.get('submissions')) if isinstance(e, dict) and e.get('order') == number]
+        entry = matches[0] if len(matches) == 1 else {}
         reply = _dict(entry.get('reply'))
         receipt = reply.get('reply_message_id')
         receipt = receipt.strip().strip('<>').strip() if isinstance(receipt, str) else ''
@@ -398,6 +409,8 @@ def _ledger(desk, facts, counts, state):
             states[reply['state']] += 1
         else:
             states['none'] += 1
+        if number in state['closed'] and (number in replies or _registered_report(desk, number, entry)):
+            state['outcomes'].add(number)
     facts['dispatched'] = sorted(f't-{n}' for n in replies)
     state['replies'] = replies
     counts.update(ledgerOrders=matched, ledgerUnmatched=len(orders_map) - matched, shipments=len(shipments),
@@ -446,6 +459,7 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
     in summary['unreadable']); nothing is guessed."""
     facts, counts, unreadable = {}, {}, []
     state = {'known': set(), 'orders': None, 'objectives': False, 'closed': set(), 'held': set(),
+             'outcomes': set(), 'no_work': set(),
              'run': ('unknown', 'unknown'), 'current': 'unknown', 'replies': None,
              'timer': {'state': 'unknown', 'minutesRemaining': None},
              'mail': {'checked': bool(mailpit), 'reachable': None, 'total': None, 'unread': None,
@@ -470,6 +484,11 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
             counts.clear()
             counts.update(kept_counts)
             unreadable.append(name)
+    if state['objectives']:
+        eligible = (state['closed'] & state['known']) - state['held'] - state['no_work']
+        calendar = read_desk_calendar(desk)
+        bookings = {event['order_id'] for event in calendar['events']}
+        facts['completed'] = sorted(eligible & (state['outcomes'] | bookings))
     run_state, set_by = state['run']
     summary = {
         'profile': SUMMARY_PROFILE, 'controls': CONTROLS_NOTE,
@@ -651,10 +670,14 @@ def _ledger_entries(desk: Path) -> dict:
     entries = {}
     if not isinstance(ledger, dict):
         return entries
-    for shipment in _dict(ledger.get('shipments')).values():
-        for entry in _list(_dict(shipment).get('submissions')):
-            if isinstance(entry, dict) and isinstance(entry.get('order'), str) and NUMBER.fullmatch(entry['order']):
-                entries.setdefault(entry['order'], entry)
+    shipments = _dict(ledger.get('shipments'))
+    for number, key in _dict(ledger.get('orders')).items():
+        if not (isinstance(number, str) and NUMBER.fullmatch(number) and isinstance(key, str)):
+            continue
+        matches = [entry for entry in _list(_dict(shipments.get(key)).get('submissions'))
+                   if isinstance(entry, dict) and entry.get('order') == number]
+        if len(matches) == 1:
+            entries[number] = matches[0]
     return entries
 
 
@@ -692,7 +715,7 @@ def _files(desk: Path, number: str, folder: str | None, entry: dict) -> dict:
     return files
 
 
-def read_work_list(desk: Path, captures: dict | None = None) -> tuple[list, dict]:
+def read_work_list(desk: Path, captures: dict | None = None, *, item_numbers=None) -> tuple[list, dict]:
     """(rows, files). One row per item number (newest first): only source-backed stamps and fixed words.
     files maps number -> {kind: desk-relative path} for the /desk-file route; it is never published."""
     captures = {} if captures is None else captures
@@ -707,7 +730,15 @@ def read_work_list(desk: Path, captures: dict | None = None) -> tuple[list, dict
     parked = {order_number(_dict(t).get('order')) for t in _list(objectives.get('parked_tasks'))}
     current = order_number(_dict(objectives.get('current_task')).get('order'))
     rows, files = [], {}
-    for number in sorted(numbers, reverse=True)[:MAX_WORK_ROWS]:
+    # Batch accounting requests its exact (bounded) item numbers; the human UI
+    # retains held and active items before filling the remaining newest rows.
+    if item_numbers is not None:
+        selected = numbers.intersection(item_numbers)
+    else:
+        priority = numbers & (parked | {current})
+        selected = sorted(priority, reverse=True)[:MAX_WORK_ROWS]
+        selected += sorted(numbers - priority, reverse=True)[:MAX_WORK_ROWS - len(selected)]
+    for number in sorted(selected, reverse=True):
         folder = next((name for name in ('originals', 'no-work', 'inbox') if number in folders[name]), None)
         row = {'number': number}
         if number not in captures:
@@ -728,10 +759,12 @@ def read_work_list(desk: Path, captures: dict | None = None) -> tuple[list, dict
         if (reply.get('state') == 'sent' and _unique_proof(desk, number, reply.get('destination'))
                 and type(delivered.get('proven')) is int and delivered['proven'] >= 1 and _iso(delivered.get('at'))):
             row['outAt'], row['outBasis'] = _iso(delivered['at']), 'reply-delivered'
-        elif reply.get('state') in (None, 'not-possible', 'not-requested') and 'report' in item_files:
-            report_at = _iso(entry.get('report_registered_at'))
-            if report_at:
-                row['outAt'], row['outBasis'] = report_at, 'report-registered'
+        elif (report_at := _registered_report(desk, number, entry)) is not None:
+            row['outAt'], row['outBasis'] = report_at, 'report-registered'
+        # Never display an impossible OUT-before-IN after a system clock rollback.
+        if 'outAt' in row and 'inAt' in row and row['outAt'] < row['inAt']:
+            row.pop('outAt')
+            row.pop('outBasis')
         if folder == 'no-work':
             row['state'] = 'no-work'
         elif number in closed:

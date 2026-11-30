@@ -281,7 +281,8 @@ class DeskFacts(DeskViewBase):
         edit_objectives(self.desk, resting)
         facts, summary = desk_view.read_desk(self.desk)
         self.assertEqual(facts['activity'], {'phase':'idle', 'item':None})
-        self.assertEqual(facts['completed'], ['000003'])
+        self.assertEqual(facts['completed'], [])  # closure alone is not a paper leaving the desk
+        self.assertEqual(summary['counts']['completed'], 1)
         self.assertEqual(summary['run'], {'state':'off', 'setBy':'role'})
         edit_objectives(self.desk, lambda data: data.update(current_task={
             'order':'work-orders/000004/order.md', 'state':'open'}))
@@ -731,6 +732,53 @@ def proof_desk(d: Path, outside: Path) -> None:
 
 
 class WorkList(DeskViewBase):
+    def test_closed_work_and_verified_outcomes_are_separate(self):
+        proof_desk(self.desk, self.outside)
+        read = lambda: desk_view.read_desk(self.desk)
+        self.assertEqual(read()[0]['completed'], ['000001', '000002'])
+        report = self.desk / 'output/receiving-report-PO-G1-02.md'
+        renamed = report.with_suffix('.hold')
+        report.rename(renamed)
+        facts, summary = read()
+        self.assertEqual(summary['counts']['closedTasks'], 2)
+        self.assertEqual(facts['completed'], ['000001'])
+        renamed.rename(report)
+        self.assertEqual(read()[0]['completed'], ['000001', '000002'])
+        # A report for an email still awaiting its reply is not outbound proof.
+        ledger = self.desk / 'output/receiving-ledger.json'
+        data = json.loads(ledger.read_bytes())
+        sub = data['shipments'][data['orders']['000002']]['submissions'][0]
+        sub.update(route='email', reply={'state': 'none'})
+        put(ledger, json.dumps(data))
+        self.assertEqual(read()[0]['completed'], ['000001'])
+        sub['reply']['state'] = 'not-requested'
+        put(ledger, json.dumps(data))
+        self.assertEqual(read()[0]['completed'], ['000001', '000002'])
+
+    def test_only_exact_closed_booking_adds_a_calendar_outcome(self):
+        proof_desk(self.desk, self.outside)
+        edit_objectives(self.desk, lambda d: d['closed_tasks'].extend([
+            {'order': 'work-orders/000003/order.md'}, {'order':'work-orders/000004/order.md'}]))
+        self.assertNotIn('000004', desk_view.read_desk(self.desk)[0]['completed'])
+        def booking(number):
+            return {'id': 'evt-' + number, 'order_id': number, 'title': 'Demo', 'timezone': 'UTC',
+                    'start_utc': '2026-12-01T09:00:00Z', 'end_utc': '2026-12-01T10:00:00Z'}
+        put(self.desk / 'output/calendar/calendar.json', json.dumps(
+            {'version': 1, 'events': list(map(booking, ['000003','000004','000088']))}))
+        self.assertEqual(desk_view.read_desk(self.desk)[0]['completed'], ['000001','000002','000004'])
+
+    def test_exact_batch_beyond_work_page_and_held_item_in_work_page(self):
+        proof_desk(self.desk, self.outside)
+        for n in range(5, 110):
+            (self.desk / 'inbox' / f'{n:06d}').mkdir(parents=True)
+        edit_objectives(self.desk, lambda d: d.update(parked_tasks=[{'order':'work-orders/000004/order.md'}]))
+        rows, _ = desk_view.read_work_list(self.desk)
+        self.assertEqual(len(rows), 100)
+        self.assertIn('000004', {r['number'] for r in rows})
+        self.assertNotIn('000001', {r['number'] for r in rows})
+        exact, _ = desk_view.read_work_list(self.desk, item_numbers={'000001'})
+        self.assertEqual((len(exact), exact[0]['outBasis']), (1, 'reply-delivered'))
+
     def test_rows_carry_only_source_backed_stamps_words_and_file_kinds(self):
         proof_desk(self.desk, self.outside)
         rows, files = desk_view.read_work_list(self.desk)
@@ -1136,7 +1184,7 @@ class ReaderAcceptance(DeskViewBase):
         self.assertEqual((first['dispatched'], first['delivered']), (['t-000001'], ['t-000001']))
         self.assertIsNone(first['director'])
         self.assertEqual(first['quality']['director'], 'unavailable')
-        self.assertEqual((third['received'], third['completed'], third['reviewCount']), (7, 2, 2))
+        self.assertEqual((third['received'], third['completed'], third['reviewCount']), (7, 1, 2))
         self.assertEqual((third['activeItem'], third['pending']), ('000003', []))
         self.assertEqual((last['activity'], last['activeItem']), ('Stopped by owner', None))
         self.assertNotIn(MARK, json.dumps(result))
