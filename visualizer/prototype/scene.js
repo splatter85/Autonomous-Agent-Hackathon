@@ -319,7 +319,8 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   for(const [x,name] of [[457,'DIRECTOR'],[1078,'CONTINUITY']]){
     node(labels,'text',{x,y:71,'text-anchor':'middle','font-family':'Georgia, serif','font-size':20,'letter-spacing':2,fill:'#b6aa8c',opacity:.9,'pointer-events':'none','data-status-engraving':name.toLowerCase()},name);
   }
-  const dispatchPlate=node(labels,'g',{'data-status-engraving':'dispatch','pointer-events':'none'});
+  // The plate lives on the tube's stand, so it is drawn under hands that reach into the tube.
+  const dispatchPlate=node(rims,'g',{'data-status-engraving':'dispatch','pointer-events':'none'});
   node(dispatchPlate,'rect',{x:1061,y:490,width:112,height:23,rx:3,fill:'#283731',stroke:'#ab8956','stroke-width':1.1,opacity:.94});
   node(dispatchPlate,'text',{x:1117,y:506,'text-anchor':'middle','font-size':11,'font-weight':650,'letter-spacing':1.1,fill:'#eadbbe'},'DISPATCH');
   const director=sign(labels,457,64,'DIRECTOR');
