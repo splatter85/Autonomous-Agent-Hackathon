@@ -271,6 +271,7 @@ def _capture(desk: Path, number: str) -> dict | None:
 def _items(desk, facts, counts, state):
     folders = {name: _names(desk, name, dirs=True) for name in ITEM_FOLDERS}
     state['no_work'] = set(folders.get('no-work') or [])
+    state['unsealed'] = set(folders.get('inbox') or []) - set(folders.get('originals') or [])
     if any(v is not None for v in folders.values()):
         received = sorted({n for names in folders.values() if names for n in names if NUMBER.fullmatch(n)})
         facts['received'] = received
@@ -341,7 +342,10 @@ def _queue(desk, facts, counts, state):
     counts.update(ordersWritten=len(state['orders']), ordersReady=len(ready),
                   ordersUnreadable=sum(1 for r in results.values() if r == 'unreadable'))
     if state['objectives']:
-        pending = [n for n in ready if n not in state['closed'] and n not in state['held']]
+        # Intake may finish writing order.md while its native turn still owns the
+        # capture. Don't print a tray sheet until the collector seals that handoff.
+        pending = [n for n in ready if n not in state['closed'] and n not in state['held']
+                   and n not in state['unsealed']]
         facts['workerQueue'] = {'queueId': QUEUE,
                                 'pending': [{'submission': n, 'item': n, 'revision': 1} for n in pending]}
         counts['pending'] = len(pending)
