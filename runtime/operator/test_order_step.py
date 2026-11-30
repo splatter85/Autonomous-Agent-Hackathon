@@ -104,6 +104,12 @@ class OrderStepCase(DeskCase):
     def reply_state(self, number='000001'):
         return ledger.find(ledger.load(self.root), number)[1]['reply']
 
+    def owner_stop(self):
+        run = subprocess.run([sys.executable, '-B', str(OBJECTIVES), '--root', str(self.root), 'stop',
+                              '--reason', 'synthetic owner STOP'], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIs(self.status()['run']['owner_hold'], True)
+
 
 class PrepareTest(OrderStepCase):
     def test_desk_drop_happy_path_through_the_command_line(self):
@@ -258,6 +264,85 @@ class PrepareTest(OrderStepCase):
         self.assertIn('reply_to', out['needs_judgment'][0])
         self.assertTrue((self.root / REPORT).is_file())
 
+    def test_an_email_with_no_reply_target_is_worked_and_closed_without_a_send(self):
+        """ledger.NoReplyTarget: a null From and/or Message-ID is a note, the reply is not-possible, finish closes."""
+        for sender, message_id in ((None, ORIGINAL_ID), (SENDER, None), (None, None)):
+            with self.subTest(sender=sender, message_id=message_id):
+                self.tearDown()
+                self.setUp()
+                self.arrive('000001', email=True)
+                self.sender_record('000001', sender=sender, message_id=message_id)
+                code, out = self.prepare()
+                self.assertEqual((code, out['class'], out['route']), (3, 'needs-judgment', 'email'), out)
+                self.assertIn('never answered', out['needs_judgment'][0])
+                self.assertTrue((self.root / REPORT).is_file())
+                self.assertEqual(self.reply_state()['state'], ledger.NOT_POSSIBLE)
+                self.add_prose()
+                code, done = self.finish()
+                self.assertEqual((code, done['class'], done['reply_state']), (0, 'done', 'not-possible'), done)
+                self.assertEqual(done['evidence'], [REPORT, 'output/receiving-ledger.json'])
+                self.assertEqual(self.smtp.connections, 0)
+                self.assertIsNone(self.status()['current_task'])
+
+    def test_a_second_shipment_of_the_same_po_replaces_the_report_and_closes(self):
+        """The report is per PO; a new shipment's order rewrites it (old one backed up) instead of dead-ending."""
+        dock = self.root / 'records' / 'PO-OP2-731' / 'dock-count.csv'
+        dock.write_bytes(dock.read_bytes() + b'PO-OP2-731,SH-OP2-732,TAG-02,Tag,1\n')
+        self.arrive('000001')
+        self.assertEqual(self.prepare()[0], 0)
+        first = self.add_prose()
+        self.assertEqual(self.finish()[0], 0)
+        slip = b'purchase_order,shipment,sku,shipped_units\nPO-OP2-731,SH-OP2-732,TAG-02,1\n'
+        self.arrive('000002', slip=slip)
+        code, out = self.prepare('000002')
+        self.assertEqual((code, out['class'], out['shipment']), (0, 'ready', 'SH-OP2-732'), out)
+        self.assertEqual((out['report_state']['state'], out['report_state']['earlier_orders']),
+                         ('new-shipment', ['000001']))
+        self.assertEqual((self.root / out['report_state']['backup']).read_text(encoding='utf-8'), first)
+        self.assertEqual(out['reconcile']['orders'], ['000001', '000002'])
+        # A hand edit of the rewritten report (it names this order's slip) is never replaced without --rebuild;
+        # --rebuild is allowed, as the ledger records the report only for the other shipment.
+        path = self.root / REPORT
+        path.write_text('My prose.\n\n' + path.read_text(encoding='utf-8').replace('SH-OP2-732', 'SH-X'),
+                        encoding='utf-8')
+        code, out = self.prepare('000002')
+        self.assertEqual((code, out['class']), (2, 'report-exists'), out)
+        code, out = self.prepare('000002', rebuild=True)
+        self.assertEqual((code, out['report_state']['state']), (0, 'rebuilt'), out)
+        self.add_prose()
+        code, done = self.finish('000002')
+        self.assertEqual((code, done['class'], done['verify']), (0, 'done', []), done)
+        self.assertEqual([t['order'] for t in self.status()['closed_tasks']],
+                         ['work-orders/000001/order.md', 'work-orders/000002/order.md'])
+        # Now recorded for this shipment too: a broken report is never rebuilt, even with --rebuild.
+        self.assertTrue(order_step._recorded_for_current(self.root, 'PO-OP2-731', REPORT, '000002'))
+
+    def test_a_report_recorded_for_another_shipment_but_naming_this_slip_is_not_replaced(self):
+        dock = self.root / 'records' / 'PO-OP2-731' / 'dock-count.csv'
+        dock.write_bytes(dock.read_bytes() + b'PO-OP2-731,SH-OP2-732,TAG-02,Tag,1\n')
+        self.arrive('000001')
+        self.prepare()
+        self.add_prose()
+        self.assertEqual(self.finish()[0], 0)
+        self.arrive('000002', slip=b'purchase_order,shipment,sku,shipped_units\nPO-OP2-731,SH-OP2-732,TAG-02,1\n')
+        self.assertEqual(self.prepare('000002')[0], 0)
+        broken = (self.root / REPORT).read_text(encoding='utf-8').replace('| TAG-02 |', '| TAG-02X |')
+        (self.root / REPORT).write_text(broken, encoding='utf-8')
+        self.assertEqual(order_step._superseded_by_new_shipment(self.root, 'PO-OP2-731', REPORT, '000002'), [])
+        code, out = self.prepare('000002')
+        self.assertEqual((code, out['class']), (2, 'report-exists'))
+        self.assertEqual((self.root / REPORT).read_text(encoding='utf-8'), broken)
+
+    def test_desk_drop_closes_under_owner_stop(self):
+        """ECH-7 lets the admitted task close on its own order; a desk drop sends nothing, so STOP does not hold it."""
+        self.arrive('000001')
+        self.assertEqual(self.prepare()[0], 0)
+        self.add_prose()
+        self.owner_stop()
+        code, done = self.finish()
+        self.assertEqual((code, done['class']), (0, 'done'), done)
+        self.assertEqual(self.smtp.connections, 0)
+
 
 class FinishTest(OrderStepCase):
     def setUp(self):
@@ -331,6 +416,14 @@ class FinishTest(OrderStepCase):
         self.assertEqual((code, out['class']), (3, 'report-problems'))
         self.assertTrue(out['verify'])
         self.assertEqual(self.smtp.connections, 0)
+
+    def test_owner_stop_sends_nothing_and_keeps_the_task_open(self):
+        self.owner_stop()
+        code, out = self.finish()
+        self.assertEqual((code, out['class']), (2, 'stopped'), out)
+        self.assertEqual(self.smtp.connections, 0)
+        self.assertEqual(self.reply_state()['state'], 'none')
+        self.assertEqual(self.status()['current_task']['state'], 'open')
 
     def test_finish_refuses_an_order_that_is_not_the_current_task(self):
         self.arrive('000002', slip=(CASE / 'desk-drop' / 'packing-slip.csv').read_bytes())

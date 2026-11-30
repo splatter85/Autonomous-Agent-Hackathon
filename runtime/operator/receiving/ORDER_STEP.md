@@ -21,6 +21,8 @@ A terminal with Python 3.12 or later, the desk scripts at `DESK/operator/receivi
 
    It admits the task (`task-000012`), reads the purchase order, shipment, slip and route from the order's own labelled lines and its folder, registers the slip, reconciles from the ledger and writes `output/receiving-report-PO.md`. It prints one JSON object: `class`, `po`, `shipment`, `route`, `report`, `register`, `reconcile` (flagged items with their check texts, matching items, data notes) and `needs_judgment`.
 
+   The report is one per purchase order and covers every shipment in the ledger. When an earlier shipment's report is already on disk, a new shipment's order replaces it: `report_state` is `new-shipment`, and the old report, with its prose, is kept at `report_state.backup`. Write the prose again for the whole purchase order (`Shipments compared` lists each shipment and its order).
+
 2. **Write the prose** around the reconciler's section in the report, with your file tools. Keep the section's table rows and Sources lines exactly as written. Use the fixed wording below, filled from the table and the order; add nothing else.
 
    - Before the section:
@@ -53,14 +55,15 @@ Read `class` and `reason`; every refusal is in the JSON.
 - **Exit 2, refused.** Nothing further was done.
   - `no-work`: the order says Work requested: No. Do nothing with it.
   - `incomplete`: wait for Intake's `END OF ORDER`.
-  - `held`: the task was not admitted (another task is open, the order is not archived, already closed, owner STOP). Nothing was registered, written or sent. Do not work round it.
+  - `held`: the task was not admitted (another task is open, the order is not archived, already closed, owner STOP). Nothing was registered, written or sent. Do not work round it. "Not archived" right after Intake wrote the order is normal: the spool archives it once the folder settles, so run `prepare` again in about 10 seconds.
   - `report-exists`: the report on disk does not verify and differs from a fresh reconciliation. Read it. Rerun `prepare` with `--rebuild` only when its content is stale (a revision, a changed record); the old file is kept under `output/report-backups/`.
-  - `report-recorded`: the ledger records that report for a current order; it is never rebuilt. Ask the Director.
+  - `report-recorded`: the ledger records that report for this shipment's current order; it is never rebuilt. Ask the Director.
+  - `stopped` (from `finish`): the owner's STOP is in force (or unknown). No reply was sent and the task stays open; wait for the owner to start the run again, then run `finish`. A desk drop, or an email whose reply is not possible, sends nothing and still closes under STOP.
   - `not-current`: this order is not the current task (finished already, or another task is open). Never send by hand.
   - `send-refused`, `close-refused`, `session`, `setup`, `refused`, `error`: record what it says as a dependency for the Director; report a script defect to the Builder.
 - **Exit 3, needs judgment.** Each point is in `needs_judgment`.
   - From `prepare` before anything was registered (the order is ambiguous, the owner's records are missing, the order and sender record disagree, a purchase order that cannot name a file): use [Ambiguity](../resilience/AMBIGUITY.md), set the task waiting with the dependency, and keep other work moving.
-  - From `prepare` after the report is written (a revision, a `reply_to` or Reply-To left out, unreadable quantities): handle each point in the prose or the review pile, then run `finish`.
+  - From `prepare` after the report is written (a revision, a `reply_to` or Reply-To left out, unreadable quantities, an email with no single From or Message-ID): handle each point in the prose or the review pile, then run `finish`. An email with no single From or Message-ID is worked but never answered: `finish` closes it with `reply_state` `not-possible` and sends nothing.
   - A duplicate, stale or superseded order: follow [Match the shipment](MATCH_SHIPMENT.md) for its status.
   - `report-problems`: fix the report so it verifies, then run `finish` again. Nothing was sent.
   - `reply-uncertain`: the reply is not proven delivered. **Never resend.** Running `finish` again only checks; it never sends a second time. Set the task waiting with a dependency for the Director or the owner, as in [Deliver the result](DELIVER_RESULT.md).

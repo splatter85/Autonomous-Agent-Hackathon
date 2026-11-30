@@ -672,7 +672,7 @@ def raw_identity(raw: bytes | None, wanted: str) -> str | None:
         return None
     if wanted.strip('<>').encode('utf-8', 'replace') not in raw:
         return 'other'
-    head =re.split(rb'\r?\n\r?\n', raw, maxsplit=1)[0]
+    head = re.split(rb'\r?\n\r?\n', raw, maxsplit=1)[0]
     lines = re.split(rb'\r?\n', head)
     if not lines or not all(HEADER_LINE.fullmatch(line) for line in lines) or lines[0][:1] in (b' ', b'\t'):
         return None

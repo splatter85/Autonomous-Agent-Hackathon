@@ -20,13 +20,21 @@ prepare:
     kept as it is (the Worker's prose survives a rerun); one that does not is refused (report-exists)
     unless --rebuild is given, and even then a report the ledger records for a current order is never
     rebuilt. A rebuild first keeps the old report under output/report-backups/.
+    The report is per purchase order: when the ledger records it for another shipment's current order
+    and it does not name this order's slip yet, a new shipment of the same purchase order replaces it
+    without --rebuild (report_state new-shipment, the old one backed up the same way);
+  - an email whose sender record holds no single From or Message-ID is registered and worked (the ledger
+    records its reply as not-possible); prepare notes it for the Director.
 finish:
   - refuses unless this order's task is the current task;
   - verifies the report (and records it in the ledger, as reconcile.py --verify-report does);
   - email: sends the reply once, only to sender-records/N.json `from`, and only when no reply was ever
     attempted for the order; any earlier attempt (pending, accepted, sent, not-sent...) is reported and
     never sent again; an unproven delivery is checked, and stops with exit 3 instead of closing;
-  - desk drop: sends nothing;
+    under an owner STOP (objectives run.owner_hold not false, read just before the send) nothing is
+    sent and the task stays open (class stopped);
+  - email with reply not-possible, and desk drop: sends nothing and closes, also under STOP (ECH-7 lets
+    the admitted task close on its own order);
   - closes the task with the evidence and names the next waiting order, if any.
 
 Exit codes: 0 done, 2 refused or stop (reason in the JSON), 3 needs judgment (listed in the JSON).
@@ -242,6 +250,8 @@ def _sender_judgment(root: Path, number: str, text: str) -> tuple[list, list]:
     """(blocking, notes) for an email order: the order must agree with the sender record."""
     try:
         target = ledger.reply_target(root, text, number)
+    except ledger.NoReplyTarget as error:   # registered and worked; the ledger records the reply as not-possible
+        return [], [f'no single From/Message-ID: worked, never answered; note it for the Director ({error})']
     except DeskError as error:
         return [f'sender record mismatch: {error}'], []
     notes = []
@@ -255,14 +265,55 @@ def _sender_judgment(root: Path, number: str, text: str) -> tuple[list, list]:
     return [], notes
 
 
-def _recorded_for_current(root: Path, po: str, report: str) -> bool:
+def _recorded_for_current(root: Path, po: str, report: str, number: str | None = None) -> bool:
+    """True when the ledger records REPORT for the current order of order NUMBER's shipment (any shipment of
+    PO when NUMBER is not registered). Another shipment's record does not block: the report is per purchase
+    order, and a rebuild keeps the old one in output/report-backups/."""
     data = ledger.load(root)
+    records = [record for record in data['shipments'].values() if record['po'] == norm_id(po)]
+    try:
+        mine = ledger.find(data, number)[0] if number is not None else None
+    except DeskError:
+        mine = None
     return any(entry.get('report') == report and entry['order'] == record['current']
-               for record in data['shipments'].values() if record['po'] == norm_id(po)
+               for record in records if mine is None or record is mine
                for entry in record['submissions'])
 
 
-def write_report(root: Path, po: str, report: str, section: str, rebuild: bool) -> dict:
+def _superseded_by_new_shipment(root: Path, po: str, report: str, number: str | None) -> list[str]:
+    """Orders of OTHER shipments of PO whose verified report REPORT is, when order NUMBER's shipment is new to it.
+
+    The report is per purchase order and reconcile --from-ledger covers every shipment, so a new shipment's
+    order must replace it. That is safe only when (a) the ledger records REPORT for the current order of
+    another shipment of the PO, (b) not for the current order of NUMBER's shipment, and (c) the report's own
+    Sources lines do not name NUMBER's slip, so it was written before this shipment existed (a report that
+    already names it was written for this order: a hand edit there is never replaced without --rebuild).
+    Empty when any of these fails; the normal guard then applies."""
+    if number is None:
+        return []
+    data = ledger.load(root)
+    try:
+        mine, entry = ledger.find(data, number)
+    except DeskError:
+        return []
+    owners, this_shipment = [], False
+    for record in data['shipments'].values():
+        if record['po'] != norm_id(po):
+            continue
+        recorded = any(e.get('report') == report and e['order'] == record['current'] for e in record['submissions'])
+        if record is mine:
+            this_shipment = recorded
+        elif recorded:
+            owners.append(record['current'])
+    if this_shipment or not owners:
+        return []
+    text = desk.inside(root, report, write=True).read_text(encoding='utf-8-sig')
+    named = {m[2] for line in text.splitlines() if (m := reconcile.SOURCE_LINE.fullmatch(line.strip()))
+             and m[1] == 'Slip'}
+    return [] if entry['slip'] in named else sorted(owners)
+
+
+def write_report(root: Path, po: str, report: str, section: str, rebuild: bool, number: str | None = None) -> dict:
     """The overwrite guard. Returns {'state', ...}; raises Stop on a refusal."""
     path = desk.inside(root, report, write=True)
     if not path.exists():
@@ -273,18 +324,32 @@ def write_report(root: Path, po: str, report: str, section: str, rebuild: bool) 
     problems = reconcile.verify_report(root, report, po=po)
     if not problems:
         return {'state': 'kept', 'note': 'the report differs from the bare section but verifies; your text is kept'}
+    earlier = _superseded_by_new_shipment(root, po, report, number)
+    if earlier:
+        backup = _backup(root, path)
+        desk.write_text(path, section)
+        return {'state': 'new-shipment', 'backup': backup, 'old_problems': problems, 'earlier_orders': earlier,
+                'note': f'the report covered order(s) {", ".join(earlier)} of other shipments of this purchase order; '
+                        'it now covers every shipment. The old report, with its prose, is kept at ' + backup
+                        + '; write the prose again for the whole purchase order'}
     if not rebuild:
         raise Stop(REFUSED, 'report-exists', f'{report} exists, differs from a fresh reconciliation and does not '
                    'verify; nothing was overwritten. Read it, then rerun with --rebuild to replace it (the old '
                    'one is kept in output/report-backups/)', report=report, verify_problems=problems)
-    if _recorded_for_current(root, po, report):
-        raise Stop(REFUSED, 'report-recorded', f'{report} is recorded in the ledger as the verified report of a '
-                   'current order; it is never rebuilt. Ask the Director', report=report, verify_problems=problems)
+    if _recorded_for_current(root, po, report, number):
+        raise Stop(REFUSED, 'report-recorded', f'{report} is recorded in the ledger as the verified report of this '
+                   "shipment's current order; it is never rebuilt. Ask the Director", report=report, verify_problems=problems)
+    backup = _backup(root, path)
+    desk.write_text(path, section)
+    return {'state': 'rebuilt', 'backup': backup, 'old_problems': problems}
+
+
+def _backup(root: Path, path: Path) -> str:
+    """Keep the old report under output/report-backups/ before it is replaced (never deleted)."""
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     backup = f'output/report-backups/{path.stem}.{stamp}.md'
     desk.write_bytes(desk.inside(root, backup, write=True), path.read_bytes())
-    desk.write_text(path, section)
-    return {'state': 'rebuilt', 'backup': backup, 'old_problems': problems}
+    return backup
 
 
 def _stopped(step: str, number: str, body) -> tuple[int, dict]:
@@ -373,7 +438,7 @@ def _prepare(out: dict, root: Path, number: str, *, session=None, objectives=Non
     except DeskError as error:
         return JUDGMENT, dict(out, **{'class': 'needs-judgment', 'needs_judgment': [f'reconcile refused: {error}'],
                                       'reason': 'reconcile.py refused; no report was written'})
-    out['report_state'] = write_report(root, info['po'], info['report'], reconcile.markdown(result), rebuild)
+    out['report_state'] = write_report(root, info['po'], info['report'], reconcile.markdown(result), rebuild, number)
     flagged = {line['sku']: {check: line[check]['text'] for check in reconcile.CHECK_NAMES if line[check]}
                for line in result['lines'] if line['flagged']}
     unreadable = [line['sku'] for line in result['lines']
@@ -447,15 +512,25 @@ def _finish(out: dict, root: Path, number: str, *, session=None, objectives=None
                                       'and run finish again. Nothing was sent or closed'})
     ledger.record_report(root, po, desk.inside(root, report, write=True).relative_to(root).as_posix())
     evidence = [report, 'output/receiving-ledger.json']
-    if route == 'email':
-        to = ledger.sender_record(root, number)['from']
-        state = _reply_state(root, number)
+    state = _reply_state(root, number) if route == 'email' else {}
+    if state.get('state') == ledger.NOT_POSSIBLE:
+        # The capture recorded no single From or Message-ID: the order is worked and closed, never answered.
+        out['send'] = {'status': 'not-possible', 'reason': state.get('reason')}
+        out['reply_state'] = ledger.NOT_POSSIBLE
+    elif route == 'email':
+        to = ledger.sender_record(root, number)['from'] or ''
         if to.casefold() != (state.get('to') or '').casefold():
             return REFUSED, dict(out, **{'class': 'send-refused', 'reason': f'the sender record `from` {to} is not '
                                          f'the ledger recipient {state.get("to")}; nothing was sent'})
         never_tried = (state.get('state') == 'none' and not state.get('reply_message_id')
                        and not state.get('previous_attempts') and not state.get('proven_delivery'))
         if never_tried:
+            # CTRL-01/02: read the owner's STOP fresh, just before the one send; under STOP nothing is sent.
+            run = tasks.status().get('run')
+            if not isinstance(run, dict) or run.get('owner_hold') is not False:
+                return REFUSED, dict(out, **{'class': 'stopped', 'reason': 'owner STOP: the owner hold is in force or '
+                                             'unknown; no reply was sent and the task was not closed. Wait for '
+                                             'the owner to start the run again'})
             args = dict(order=number, to=to, mailpit=mailpit, get=get)
             if transport:
                 args['transport'] = transport
