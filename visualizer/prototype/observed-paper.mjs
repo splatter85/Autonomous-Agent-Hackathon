@@ -31,7 +31,7 @@ export function createObservedPaper(anchors){
   previous=current&&currentQueue(view)?view:null;
  }
 
- function sample(time,{animate=true}={}){
+ function sample(time,{animate=true,penRotation=WRITING_PEN_ROTATION}={}){
   if(!animate){handoff=null;writingAt=null;}
   if(item===null)return {stage:'empty'};
   const mat={...anchors.writing,rotation:0};
@@ -55,7 +55,7 @@ export function createObservedPaper(anchors){
   const tipX=mat.x-26+50*(stroke-lift);
   const tipY=mat.y-22+8*row+2.5*Math.sin(stroke*8*Math.PI)-9*Math.sin(lift*Math.PI);
   const pen={x:mix(anchors.restingPen.x,tipX,pickup),y:mix(anchors.restingPen.y,tipY,pickup),
-   rotation:mix(anchors.restingPen.rotation,WRITING_PEN_ROTATION,pickup)};
+   rotation:mix(anchors.restingPen.rotation,penRotation,pickup)};
   return {stage:'writing',paper:mat,pen,pickup};
  }
 

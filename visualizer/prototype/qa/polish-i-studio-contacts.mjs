@@ -107,12 +107,13 @@ try{
      }
     }else{
      const strokes=sequence.filter(f=>f.penDown&&f.held.includes('pen')&&f.phase.startsWith('Writing'));
+     const penRotation=cast==='pixel'?75:140;
      const outward=(f,side)=>(f.physical[side].elbow.x-f.physical[side].shoulder.x)*(side==='left'?-1:1);
      const min = read => Math.min(...strokes.map(read)), max = read => Math.max(...strokes.map(read));
      writingStance={samples:strokes.length,leftElbowOut:min(f=>outward(f,'left')),rightElbowOut:min(f=>outward(f,'right')),
       minSupportClearance:min(f=>f.nib.x-f.physical.left.grip.x),leftGripRange:[min(f=>f.sheetGrip.x),max(f=>f.sheetGrip.x)],
       leftFingertipRange:[min(f=>f.sheetFinger.x),max(f=>f.sheetFinger.x)],
-      maxRotationError:max(f=>Math.abs(f.penRotation-140))};
+      maxRotationError:max(f=>Math.abs(f.penRotation-penRotation))};
      assert.ok(writingStance.samples>16,JSON.stringify(writingStance));
      assert.ok(writingStance.leftElbowOut>2&&writingStance.rightElbowOut>2,JSON.stringify(writingStance));
      assert.ok(writingStance.minSupportClearance>55&&writingStance.leftGripRange.every(x=>x>-83&&x<-68),JSON.stringify(writingStance));
