@@ -3,13 +3,29 @@ import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'setup'))
 import guided_setup as wizard
 
 
 class GuidedSetupTests(unittest.TestCase):
+    def test_windows_setup_uses_the_packaged_briefcase_for_all_dialogs(self):
+        root = Mock()
+        with patch.object(wizard, 'os', SimpleNamespace(name='nt', fspath=str)):
+            wizard.apply_setup_icon(root)
+        self.assertEqual(wizard.SETUP_ICON.name, 'desk.ico')
+        root.iconbitmap.assert_called_once_with(default=str(wizard.SETUP_ICON))
+
+    def test_missing_or_unreadable_icon_does_not_prevent_setup(self):
+        root = Mock()
+        root.iconbitmap.side_effect = wizard.tk.TclError('bad icon')
+        with patch.object(wizard, 'os', SimpleNamespace(name='nt', fspath=str)):
+            wizard.apply_setup_icon(root)
+            with patch.object(wizard, 'SETUP_ICON', Mock(**{'is_file.return_value': False})):
+                wizard.apply_setup_icon(root)
+        self.assertEqual(root.iconbitmap.call_count, 1)
+
     def payload(self):
         return dict(provider='openrouter', model='deepseek/deepseek-v4.1-flash', providers=[
             dict(slug='openrouter', authenticated=True,

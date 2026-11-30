@@ -45,6 +45,30 @@ FAMILIES = {
 }
 NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
 DESK = judge.DEFAULT_DESK
+SETUP_APP_ID = 'AgentDesk.GuidedSetup'
+SETUP_ICON = Path(__file__).resolve().parent.parent / 'tools' / 'desk.ico'
+
+
+def identify_windows_setup():
+    if os.name == 'nt':
+        import ctypes
+        try:
+            # Set this before creating any Tk windows so the setup app is not
+            # grouped with other pythonw apps using the stock Tk leaf icon.
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(SETUP_APP_ID)
+        except (AttributeError, OSError):
+            pass  # Window branding and setup still work on their own.
+
+
+def apply_setup_icon(root):
+    if os.name != 'nt' or not SETUP_ICON.is_file():
+        return
+    try:
+        # For the current window and subsequent dialogs; Tk passes the large
+        # and small icon to the native wrapper used by the shell/title bar.
+        root.iconbitmap(default=os.fspath(SETUP_ICON))
+    except tk.TclError:
+        pass  # A missing or unreadable icon must not prevent setup.
 
 
 class Blocked(Exception):
@@ -596,6 +620,8 @@ class Wizard:
 
 
 if __name__ == '__main__':
+    identify_windows_setup()
     root = tk.Tk()
+    apply_setup_icon(root)
     Wizard(root, hermes_only=os.environ.get('AGENT_DESK_SETUP_MODE') != 'choose')
     root.mainloop()
