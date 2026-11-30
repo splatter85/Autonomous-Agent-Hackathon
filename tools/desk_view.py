@@ -50,6 +50,7 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -606,14 +607,18 @@ def read_desk_calendar(desk: Path) -> dict:
             for field, limit in (('id', 128), ('title', 120), ('timezone', 128), ('order_id', 9),
                                  ('start_utc', 20), ('end_utc', 20)):
                 value = row.get(field)
-                if not isinstance(value, str) or not 0 < len(value) <= limit or not value.strip() or not value.isprintable():
+                if (not isinstance(value, str) or not 0 < len(value) <= limit or not value.strip()
+                        or (field != 'title' and not value.isprintable())):
                     return unavailable
+            title = ''.join(c for c in row['title']
+                            if c in '\u200c\u200d' or unicodedata.category(c) not in ('Cc', 'Cf', 'Cs')).strip()
             start, end = row['start_utc'], row['end_utc']
             if not NUMBER.fullmatch(row['order_id']) or not all(len(t) == 20 and STAMP.fullmatch(t) for t in (start, end)):
                 return unavailable
             if datetime.fromisoformat(end[:-1]) <= datetime.fromisoformat(start[:-1]):
                 return unavailable
-            events.append({k: row[k] for k in ('title', 'start_utc', 'end_utc', 'timezone', 'order_id')})
+            events.append({**{k: row[k] for k in ('start_utc', 'end_utc', 'timezone', 'order_id')},
+                           'title': title or 'Untitled event'})
         return {'status': 'ready', 'events': sorted(events, key=lambda e: (e['start_utc'], e['order_id']))}
     except (OSError, ValueError, RecursionError):
         return unavailable

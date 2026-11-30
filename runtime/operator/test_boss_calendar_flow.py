@@ -78,6 +78,13 @@ class BossCalendarFlow(CalendarDesk):
                          (self.root / 'work-orders' / original / 'order.md').read_bytes())
         self.assertEqual(calendar.read_bytes(), stored, 'reading the desk must not rewrite the calendar')
 
+        data = json.loads(stored)
+        data['events'][0]['title'] = 'Team \U0001f469\u200d\U0001f4bb\u202e review'
+        calendar.write_text(json.dumps(data), encoding='utf-8')
+        after = json.loads(self.get('/api/desk-calendar'))
+        self.assertEqual(after['status'], 'ready')
+        self.assertEqual(after['events'][0]['title'], 'Team \U0001f469\u200d\U0001f4bb review')
+
 
 if __name__ == '__main__':
     import unittest
