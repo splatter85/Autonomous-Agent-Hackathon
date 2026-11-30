@@ -3,7 +3,6 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 
 
@@ -27,28 +26,87 @@ def appx_executables():
     return [str(Path(x) / "app/resources/codex.exe") for x in result.stdout.splitlines() if Path(x).is_absolute()]
 
 
+def _absolute_local(value):
+    """No implicit cwd entries, relative environment paths, UNC shares, or shell wrappers."""
+    if not value:
+        return None
+    path = Path(value)
+    if not path.is_absolute() or (os.name == "nt" and not re.fullmatch(r"[A-Za-z]:", path.drive)):
+        return None
+    return path
+
+
+def _managed_standalone(home):
+    """Follow only the selected standalone CLI release, never the daemon or any stale release."""
+    if not home:
+        return
+    # The upstream installer creates this junction into releases/<version-target>. Its
+    # historical platform package put codex.exe next to codex-resources, without bin/.
+    root = home / "packages" / "standalone"
+    try:
+        base = root.resolve(strict=True)
+        current = (root / "current").resolve(strict=True)
+    except (OSError, RuntimeError, ValueError):
+        return
+    if current.parent != base / "releases":
+        return
+    for binary in (current / "bin" / "codex.exe", current / "codex.exe"):
+        try:
+            if binary.resolve(strict=True) == binary:
+                yield binary
+        except (OSError, RuntimeError, ValueError):
+            continue
+
+
+def _installed_candidates():
+    yield from appx_executables()
+    if os.name == "nt":
+        # Source: https://github.com/openai/codex/blob/main/scripts/install/install.ps1
+        custom = _absolute_local(os.environ.get("CODEX_INSTALL_DIR"))
+        if custom:
+            yield custom / "codex.exe"
+    # Do not use shutil.which on Windows: the implicit current-directory search
+    # can turn an arbitrary file in the extracted project into the next probe.
+    for raw in os.get_exec_path():
+        location = _absolute_local(raw.strip('"'))
+        if location:
+            yield location / "codex.exe"
+    if os.name == "nt":
+        local = _absolute_local(os.environ.get("LOCALAPPDATA"))
+        if local:
+            yield local / "Programs" / "OpenAI" / "Codex" / "bin" / "codex.exe"
+        configured_home = os.environ.get("CODEX_HOME")
+        home = (_absolute_local(configured_home) if configured_home and configured_home.strip()
+                else _absolute_local(str(Path.home() / ".codex")))
+        yield from _managed_standalone(home)
+
+
 def find_cli():
     override = os.environ.get("AGENTWARE_CODEX_EXE")
-    if override:
-        candidates = [override]
-    else:
-        candidates = [*appx_executables(), shutil.which("codex.exe")]
-    for name in dict.fromkeys(filter(None, candidates)):
-        exe = Path(name)
-        if not exe.is_absolute() or exe.suffix.lower() != ".exe" or not exe.is_file():
+    seen = set()
+    for name in (override,) if override else _installed_candidates():
+        exe = _absolute_local(name)
+        if not exe or exe.suffix.lower() != ".exe":
             continue
+        key = os.path.normcase(os.path.normpath(str(exe)))
+        if key in seen:
+            continue
+        seen.add(key)
         try:
+            if not exe.is_file():
+                continue
             proc = subprocess.run([str(exe), "--version"], capture_output=True, encoding="utf-8",
                                   errors="replace", timeout=10, check=True, **hidden())
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, subprocess.SubprocessError, ValueError):
             continue
         hit = re.fullmatch(r"codex-cli\s+([0-9][A-Za-z0-9.+-]*)", proc.stdout.strip())
         if hit:
             return str(exe), hit[1]
     if override:
         raise ValueError("AGENTWARE_CODEX_EXE is set but is not a working native CLI. Correct or unset it for this window; no sign-in or reinstall is needed.")
-    raise ValueError("Native Codex CLI not found in this user's registered Desktop package or PATH. Open or install OpenAI Codex Desktop and retry. Advanced: set AGENTWARE_CODEX_EXE to the absolute native codex.exe for this window.")
-
+    raise ValueError("Native Codex CLI not found in the registered Desktop package, PATH, or official Windows CLI locations. "
+                     "If you just installed Codex, reopen Setup. For a custom installation, set AGENTWARE_CODEX_EXE "
+                     "to the absolute local codex.exe for this window.")
 
 
 def process_started(pid):

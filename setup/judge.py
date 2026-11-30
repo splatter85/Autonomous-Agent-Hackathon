@@ -567,11 +567,6 @@ def prepare(desk: Path, args, page: Page, clock: Clock, pull_image: bool, run=ru
     stamp = desk / '.start' / 'judge-compose-project.json'
     stamp.parent.mkdir(exist_ok=True)
     write_json(stamp, {'name': getattr(args, 'compose_project', COMPOSE_PROJECT)}, replace=True)
-    with clock.step('Shortcuts', 'setup'):
-        result = bootstrap.make_shortcuts(desk, setup_args(args))
-        page(f'      shortcuts: {result}')
-        if result.startswith('WARNING:'):
-            raise NotReady('Shortcuts', result, f'check the desk folder is writable, then {rerun_text(args)}')
 
 
 def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launch.open_window,
@@ -645,19 +640,28 @@ def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launc
                 raise NotReady(err.step, err.problem, err.action) from None
         with clock.step('Viewer', 'setup'):
             mailpit = start.read_mail(desk).get('mailpit_http')
-            state = viewer(desk, args.port, mailpit, page.log, viewer=getattr(args, 'viewer', None),
-                           viewer_current=getattr(args, 'viewer_current', None))
+            try:
+                state = viewer(desk, args.port, mailpit, page.log, viewer=getattr(args, 'viewer', None),
+                               viewer_current=getattr(args, 'viewer_current', None))
+            except launch.LaunchError as err:
+                raise NotReady(err.step, err.problem, err.action) from None
             page(f'      Viewer {state} on {launch.viewer_url(args.port)}')
-            if not args.no_window:
-                how = opener(launch.viewer_url(args.port), desk)
-                page('      Viewer window opened' + ('' if how == 'edge' else ' in your default browser'))
         with clock.step('Readiness check', 'setup'):
             run_line, problems = check_ready(desk, args.port, runner, mail_check=mail_check)
+        if run_line is None or problems:
+            raise NotReady('Readiness', '; '.join(problems) or 'the Run state could not be read',
+                           next_action(problems, desk, rerun_text(args)))
+        # Never repoint the user's working shortcuts to an unverified Viewer/build.
+        with clock.step('Shortcuts', 'setup'):
+            result = bootstrap.make_shortcuts(desk, setup_args(args))
+            page(f'      shortcuts: {result}')
+            if result.startswith('WARNING:'):
+                raise NotReady('Shortcuts', result, f'check the desk folder is writable, then {rerun_text(args)}')
+        if not args.no_window:
+            how = opener(launch.viewer_url(args.port), desk)
+            page('      Viewer window opened' + ('' if how == 'edge' else ' in your default browser'))
     finally:
         lock.close()
-    if run_line is None or problems:
-        raise NotReady('Readiness', '; '.join(problems) or 'the Run state could not be read',
-                       next_action(problems, desk, rerun_text(args)))
     page(ready_page(desk, args, run_line, hermes_rows, clock, reused=not first))
     page.log('judge setup: READY')
     return 0

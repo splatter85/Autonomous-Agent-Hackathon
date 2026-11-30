@@ -557,10 +557,13 @@ class Wizard:
         else:
             problem = next((line for line in reversed(self.log) if line.startswith('NOT READY')), '')
             guidance = next((line for line in reversed(self.log) if line.startswith('NEXT STEP:')), '')
-            mismatch = 'viewer' in problem.lower() and (
-                'different' in problem.lower() or 'unrecorded' in problem.lower())
+            issue = problem.lower()
+            mismatch = 'viewer' in issue and any(reason in issue for reason in (
+                'different', 'unrecorded', 'listener does not belong', 'this exact desk',
+                'already has a viewer process', 'already serves a viewer', 'is in use by another program',
+            ))
             action = ('Open updated Viewer (read-only)', self.open_preview) if mismatch else None
-            body = ('Your existing Viewer stayed open. This option shows the new Viewer on a separate local port '
+            body = ('Setup did not replace or stop the other listener. This option shows the new Viewer on a separate local port '
                     'without replacing your old window or changing live work. It cannot start jobs.' if mismatch else
                     '\n\n'.join(x for x in (problem, guidance) if x)
                     or 'Another instance may be running. Open Show details before retrying.')

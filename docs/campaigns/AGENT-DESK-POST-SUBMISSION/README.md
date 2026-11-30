@@ -1,6 +1,6 @@
 # Agent Desk post-submission campaign
 
-Native work ID: `agent-desk-post-submission`. Created 2026-11-30. Local target: `post-submission/guided-installer`. Planning only; implementation stages remain open.
+Native work ID: `agent-desk-post-submission`. Created 2026-11-30. Local target: `post-submission/guided-installer`. PS-01 to PS-03 in progress. Stop before the PS-04 viewing session. No publishing in this pass.
 
 ## Goal and boundaries
 

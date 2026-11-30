@@ -167,6 +167,7 @@ class JudgeFlowTest(unittest.TestCase):
                                               'READY:', 'STEP 4 of 4')]
         self.assertEqual(order, sorted(order))
         self.assertEqual(out.count('READY:'), 1)
+        self.assertLess(out.index('Viewer started'), out.index('shortcuts:'))
         self.assertNotIn('READY: four roles enrolled', out)  # start.py's own page is not shown
         self.assertNotIn('NOT READY', out)
         self.assertEqual(len(self.prompts), 1)  # use the ready Intake profile without asking for credentials
@@ -243,6 +244,7 @@ class JudgeFlowTest(unittest.TestCase):
         self.assertEqual(error.step, 'Readiness')
         self.assertIn('the Viewer does not answer', error.problem)
         self.assertIn('viewer.log', error.action)
+        self.assertNotIn('shortcuts:', out, 'do not replace a working shortcut on failed verification')
 
     def test_failed_prerequisites_stop_before_the_desk_exists(self):
         class Missing(Checks):

@@ -40,7 +40,11 @@ if errorlevel 1 (
 )
 set "PYW="
 for /f "usebackq delims=" %%P in (`%PY% -c "import sys; from pathlib import Path; print(Path(sys.executable).with_name('pythonw.exe'))"`) do set "PYW=%%P"
-if not defined PYW exit /b 1
-if not exist "%PYW%" exit /b 1
+if not defined PYW goto guided_no_launcher
+if not exist "%PYW%" goto guided_no_launcher
 start "" "%PYW%" -B "%~dp0setup\guided_setup.py"
 exit /b %errorlevel%
+
+:guided_no_launcher
+powershell.exe -NoProfile -STA -Command "Add-Type -AssemblyName PresentationFramework; [void][System.Windows.MessageBox]::Show('Python was found, but its Windows windowed launcher is missing. Repair or reinstall 64-bit Python with Tcl/Tk, then reopen Agent Desk Setup.', 'Agent Desk Setup')"
+exit /b 1
