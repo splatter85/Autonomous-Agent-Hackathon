@@ -43,6 +43,7 @@ WATCH_GUARD, SUPERVISOR_GUARD = 'watch.sqlite', 'supervisor.sqlite'
 SUPERVISOR_LOCK = 'supervisor.lock'  # pre-upgrade metadata; never use it to terminate a process
 SUPERVISOR, CHILD = 'supervisor.json', 'monitor.json'
 POLL_SECONDS, MAX_RESTARTS, BACKOFF_BASE = 15, 5, 10
+INTAKE_ACTIVE_POLL_SECONDS = 1.5  # Native status only; no new agent turns are requested.
 FAIL_BACKOFF_SECONDS, FAIL_BACKOFF_MAX = 60, 1800
 HEALTHY_SECONDS = 600  # a child up this long has recovered: its restart count starts again
 UNKNOWN_GRACE_SECONDS = 600  # after this, a wake absent from the store never arrived  # spacing between retries of a failed turn
@@ -1401,7 +1402,9 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
             write_json(directory / CHILD, {'state': 'running', 'guarded': True, 'pid': os.getpid(),
                                            'watched': list(WATCHED), 'at': time.time(), 'records': records,
                                            'owner_controls': owner}, replace=True)
-            deadline = time.monotonic() + POLL_SECONDS
+            intake_record = records.get('intake') or {}
+            intake_busy = intake_record.get('submitted') is True or intake_record.get('execution') == 'active'
+            deadline = time.monotonic() + (INTAKE_ACTIVE_POLL_SECONDS if intake_busy else POLL_SECONDS)
             next_owner_check = time.monotonic() + OWNER_POLL_SECONDS
             while not stop_flag.exists() and time.monotonic() < deadline:
                 await asyncio.sleep(min(0.5, max(0, deadline - time.monotonic())))
