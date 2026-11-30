@@ -4,6 +4,103 @@
 {
   "items": [
     {
+      "id": "agent-desk-post-submission",
+      "type": "campaign",
+      "status": "active",
+      "title": "Agent Desk post-submission release",
+      "summary": "Finish the guided dual-harness installer and Viewer without changing the frozen Agentware submission.",
+      "next_action": "PS-01: complete and verify one native Codex sample from the guided ZIP.",
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ]
+    },
+    {
+      "id": "agent-desk-post-submission-01",
+      "type": "stage",
+      "parent_id": "agent-desk-post-submission",
+      "status": "planned",
+      "title": "PS-01: Finish the native Codex run",
+      "summary": "The exact new ZIP opened the wizard. An earlier guided ZIP reached Codex handoff with the exact native project, existing sign-in, and verified Mailpit. No native job is proven for the guided release.",
+      "next_action": "From the release ZIP, enroll all four roles with approved scopes; confirm the selected model and effort per role; sign Run, send one synthetic shipment, verify the report and exactly one reply, then verify signed Stop and relaunch. Keep handoff a distinct state.",
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ]
+    },
+    {
+      "id": "agent-desk-post-submission-02",
+      "type": "stage",
+      "parent_id": "agent-desk-post-submission",
+      "status": "planned",
+      "title": "PS-02: Qualify setup and upgrades on clean Windows",
+      "summary": "Hermes v0.23.5 passed on a new isolated desk on LivingRoom; the PC already had its prerequisites. A truly clean Windows user or VM has not run the complete setup.",
+      "next_action": "Run Hermes-only, Codex-only and both from the extracted ZIP with no dev checkout or inherited environment. Cover missing Python/Docker, Docker installed but stopped, Hermes absent/stopped/current/newer/unsupported, Codex Store install off PATH, project confirmation, missing Mailpit and interrupted or repeated setup. Verify clear recovery, no credential copies, no duplicate desks, and no unsupported hard version lock. Verify an existing desk upgrades to a pinned Viewer without disrupting work, or explicitly report that only read-only preview is safe.",
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ]
+    },
+    {
+      "id": "agent-desk-post-submission-03",
+      "type": "stage",
+      "parent_id": "agent-desk-post-submission",
+      "status": "planned",
+      "title": "PS-03: Connect Codex to the live Viewer",
+      "summary": "The Hermes Viewer opened the input, report and reply from a real completed sample. The guided Codex path has no portable, verified live Viewer binding.",
+      "next_action": "Use the real Codex observation source and a new desk-specific binding with source and Viewer pins, exact project, freshness and current signed Run. Confirm input and output links throughout restart and Stop; stale/cross-desk bindings must fail closed. If safe parity is not possible, label Codex clearly as headless and keep its report/reply path independent.",
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ]
+    },
+    {
+      "id": "agent-desk-post-submission-04",
+      "type": "stage",
+      "parent_id": "agent-desk-post-submission",
+      "status": "planned",
+      "title": "PS-04: Finish the Viewer and demo experience",
+      "summary": "Exact packaged Viewer passed nine rendered print-to-dispatch runs at three sizes and audio reset checks. Simulated 20-minute coverage exercised eight cameos, six celebrations and four desk moments; not a live visual soak or owner acceptance.",
+      "next_action": "Run a real 20-minute idle/busy/hold/resume soak and save clips for the important beats. Demo shows email, courier, calendar, review and rare scenes; live animations follow work and never fabricate results. Verify room/track gates, DJ, background cadence, normal window placement and pause/resume. If K-pop is wanted, use an approved tagged track, not a fallback. Get Rick’s visual/audio sign-off.",
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ]
+    },
+    {
+      "id": "agent-desk-post-submission-05",
+      "type": "stage",
+      "parent_id": "agent-desk-post-submission",
+      "status": "planned",
+      "title": "PS-05: Prove and package the release someone actually downloads",
+      "summary": "2618336 was verified as a 403-file ZIP; its actual launcher opened, and the exact Hermes path ran one isolated job with Viewer links and signed Stop. Do not carry that proof to a later commit.",
+      "next_action": "Build the immutable candidate; verify archive contents and hashes, then have a second operator follow only the packaged quick-start from download through output and Stop. Save commit, SHA, environment, elapsed time, and separate pass/fail receipts for every route. Block broad readiness wording if any claimed route fails.",
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ]
+    },
+    {
+      "id": "agent-desk-post-submission-06",
+      "type": "stage",
+      "parent_id": "agent-desk-post-submission",
+      "status": "planned",
+      "title": "PS-06: Publish separately and tell the story",
+      "summary": "The README-only setup amendment and guided work already have separate local branches. The contest entry remains unchanged.",
+      "next_action": "After Rick approves the exact release and destination, publish a clearly labeled post-submission preview or release. Keep the official tag, assets and contest submission unchanged. The walkthrough, dashboard tour and buzzer-beater write-up are optional follow-ons, not blockers for a working installer.",
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ]
+    },
+    {
       "extensions": {
         "attribution": {
           "creator": {
