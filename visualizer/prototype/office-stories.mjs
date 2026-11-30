@@ -1,5 +1,6 @@
 // One optional, finite office performance. The application owns time, work facts and the rig.
 import {smoothstep} from './motion.js';
+let storyPaintSerial=0;
 
 export const SMOKE_STORY='smoke-break';
 export const SMOKE_DURATION_MS=19600;
@@ -148,9 +149,18 @@ function place(n,layer,p,angle=0){
 function buildArt(scene,mountBoss,id,country){
   const group=(where,tag)=>el(where,'g',{'data-office-story-part':tag,'data-story-id':id,'pointer-events':'none'});
   const tray=group(scene.storageLayer,'ashtray');
+    const idForArt=++storyPaintSerial;
+    const finish=(parent,name,colors,vertical=false)=>{
+      const defs=el(parent,'defs',{}),id='office-story-'+idForArt+'-'+name;
+      const grad=el(defs,'linearGradient',{id,x1:0,y1:0,x2:vertical?0:1,y2:vertical?1:0});
+      colors.forEach((color,index)=>el(grad,'stop',{offset:index/(colors.length-1),'stop-color':color}));
+      return 'url(#'+id+')';
+    };
+    const ceramic=finish(tray,'glaze',['#405759','#9db2a6','#667f76','#3a5351']);
+    const lip=finish(tray,'lip',['#dcdac4','#9ba99c','#e3dbc1'],true);
   el(tray,'ellipse',{cx:0,cy:4,rx:20,ry:5,fill:'#513d32',opacity:'.32'});
-  path(tray,'M-20 -2 Q-18 9 0 10 Q17 9 20 -2Z','#526968','#334648',1.2);
-  el(tray,'ellipse',{cx:0,cy:-1,rx:20,ry:6.4,fill:'#b4b4a5',stroke:'#425a5a','stroke-width':1.5});
+    path(tray,'M-20 -2 Q-18 9 0 10 Q17 9 20 -2Z',ceramic,'#334648',1.2);
+    el(tray,'ellipse',{cx:0,cy:-1,rx:20,ry:6.4,fill:lip,stroke:'#425a5a','stroke-width':1.5});
   el(tray,'ellipse',{'data-story-anchor':'ash-well',cx:0,cy:0,rx:14.6,ry:3.7,fill:'#626f69'});
   path(tray,'M-19 -2 Q-16 0 -13 -1 M12 -5 Q16 -3 19 -3','none','#e6dfc5',1.8);
   const cigarette=group(scene.storageLayer,'cigarette');
@@ -160,12 +170,15 @@ function buildArt(scene,mountBoss,id,country){
   const ember=el(cigarette,'g',{'data-story-anchor':'ember'});
   el(ember,'ellipse',{cx:0,cy:0,rx:2.4,ry:2.6,fill:'#736962'});
   const glow=el(ember,'ellipse',{cx:0,cy:0,rx:2.6,ry:2.45,fill:'#f68c46',stroke:'#b04d32','stroke-width':.75});
-  const lighter=group(scene.storageLayer,'lighter');
-  el(lighter,'rect',{x:-9.25,y:-28,width:18.5,height:38,rx:3,fill:'#526f74',stroke:'#273d42','stroke-width':1.5});
-  path(lighter,'M-7 6 V-20 Q-2 -24 4 -22','none','#b1c1b5',1.35);
+    const lighter=group(scene.storageLayer,'lighter');
+    const enamel=finish(lighter,'enamel',['#355157','#8da9a6','#526f74','#293f47']);
+    const nickel=finish(lighter,'nickel',['#807961','#e0d7b6','#898c7c','#515d56']);
+    el(lighter,'rect',{x:-9.25,y:-28,width:18.5,height:38,rx:3,fill:enamel,stroke:'#273d42','stroke-width':1.25});
+    path(lighter,'M-7 6 V-20 Q-2 -24 4 -22 M-6 5 h10','none','#c9d0bd',.9);
   const lid=el(lighter,'g',{'data-story-part':'lid'});
-  path(lid,'M-9 -27 V-36 Q-8 -40 -5 -40 H6 Q9 -40 9 -35 V-27Z','#a99d7e','#444b46',1.2);
-  const chimney=el(lighter,'g',{});path(chimney,'M-5 -27 V-36 H6 V-27Z','#a4aba1','#394545',1);
+    path(lid,'M-9 -27 V-36 Q-8 -40 -5 -40 H6 Q9 -40 9 -35 V-27Z',nickel,'#444b46',1.2);
+    path(lid,'M-6 -36 Q-5 -38 1 -38 H5','none','#efe7c5',.7);
+    const chimney=el(lighter,'g',{});path(chimney,'M-5 -27 V-36 H6 V-27Z',nickel,'#394545',1);
   el(chimney,'circle',{cx:-3,cy:-35,r:2.6,fill:'#5b5e56'});el(chimney,'circle',{cx:3.5,cy:-31,r:.9,fill:'#384844'});
   const flame=el(lighter,'g',{'data-story-anchor':'flame'});
   path(flame,'M1 -35 Q-1 -41 4 -48 Q3 -43 6 -41 Q10 -36 5 -33Z','#ef9a49','#b8693c',.6);

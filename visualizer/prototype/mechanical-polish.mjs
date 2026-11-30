@@ -112,27 +112,38 @@ function add(parent,tag,attrs={},text){
  if(text!==undefined)el.textContent=text;
  parent.append(el);return el;
 }
-export function drawStamp(parent){
+export function drawStamp(parent,{wood="#a36f3c",pad="#43352e",base="#997654"}={}){
  // Local origin is the centre of the pad on the desk/paper; pinch is on its handle.
  add(parent,'ellipse',{cx:1,cy:2,rx:21,ry:6,fill:'#30291f',opacity:.27});
- add(parent,'rect',{x:-20,y:-9,width:40,height:10,rx:3,fill:'#43352e',stroke:'#271d17','stroke-width':1});
- add(parent,'ellipse',{cx:0,cy:-9,rx:19.5,ry:4.8,fill:'#997654',stroke:'#523c2a','stroke-width':.9});
- add(parent,'path',{d:'M-8 -9 L-7 -33 Q-8 -40 0 -42 Q8 -40 7 -33 L8 -9Z',fill:'#a36f3c',stroke:'#55351d','stroke-width':1});
- add(parent,'rect',{x:-13,y:-39,width:26,height:10,rx:4.5,fill:'#6f4b31',stroke:'#49301e','stroke-width':1});
- add(parent,'path',{d:'M-10 -37 H8 M-16 -10 H14',fill:'none',stroke:'#e6bb83','stroke-width':1,opacity:.75});
+ add(parent,'rect',{x:-20,y:-9,width:40,height:10,rx:3,fill:pad,stroke:'#271d17','stroke-width':1});
+ add(parent,'path',{d:'M-17 -2.1 H17 M-16 -4.9 H16',fill:'none',stroke:'#c6a681','stroke-width':.63,
+  opacity:.52,'stroke-linecap':'round'});
+ add(parent,'ellipse',{cx:0,cy:-9,rx:19.5,ry:4.8,fill:base,stroke:'#523c2a','stroke-width':.9});
+ add(parent,'path',{d:'M-8 -9 L-7 -33 Q-8 -40 0 -42 Q8 -40 7 -33 L8 -9Z',fill:wood,stroke:'#55351d','stroke-width':1});
+ add(parent,'path',{d:'M-5.3 -29 Q-4.7 -17 -6 -11 M-1.2 -28 Q1 -19 -.8 -14 M3.8 -28 Q5.5 -22 4.6 -14',
+  fill:'none',stroke:'#d4a879','stroke-width':.6,opacity:.62,'stroke-linecap':'round'});
+ add(parent,'rect',{x:-13,y:-39,width:26,height:10,rx:4.5,fill:wood,stroke:'#49301e','stroke-width':1});
+ add(parent,'path',{d:'M-10 -37 H8 M-10 -31 Q0 -29 10 -31 M-16 -10 H-9 M10 -10 H15',fill:'none',
+  stroke:'#efd19a','stroke-width':.82,opacity:.76,'stroke-linecap':'round'});
 }
 export function drawGenericForm(parent){
  const g=add(parent,'g',{'data-document-form':'generic'});
- add(g,'path',{d:'M-49 -9 H-17 M-51 4 H-17 M-53 14 H-16',stroke:'#86817a','stroke-width':1.6,fill:'none'});
- add(g,'path',{d:'M-8 -24 H11 V-10 H-8Z M12 -24 H30 V-10 H12Z',stroke:'#88918a','stroke-width':.9,fill:'none'});
- add(g,'path',{d:'M-8 -9 V2 H28 M-8 -4 H28',stroke:'#aca99c','stroke-width':.7,fill:'none'});
- add(g,'text',{x:-44,y:-22,fill:'#5c645e','font-size':4.8,'letter-spacing':.45},'WORK SHEET');
+ add(g,'path',{d:'M-47 -16 H-16 M-50 -1 H-19 M-52 18 H-18',fill:'none',
+  stroke:'#85765e','stroke-width':.78,opacity:.65});
+ add(g,'path',{d:'M-49 -9 H-17 M-51 4 H-17 M-53 14 H-16',stroke:'#6f6f61','stroke-width':1.1,
+  'stroke-linecap':'round',opacity:.75,fill:'none'});
+ add(g,'path',{d:'M-8 -24 H11 V-10 H-8Z M12 -24 H30 V-10 H12Z',stroke:'#6d877b','stroke-width':.9,
+  fill:'#8cac98','fill-opacity':.09});
+ add(g,'path',{d:'M-8 -9 V2 H28 M-8 -4 H28 M-8 15 H28',stroke:'#8d927f','stroke-width':.7,
+  opacity:.58,fill:'none'});
+ add(g,'text',{x:-46,y:-22,fill:'#495c55','font-size':5.1,'font-weight':650,'letter-spacing':.39},'WORK SHEET');
  return g;
 }
 export function createImpression(parent){
  const g=add(parent,'g',{'data-document-stamp':'none',display:'none','pointer-events':'none'});
  const outline=add(g,'rect',{x:-18,y:-5,width:36,height:10,rx:1.3,fill:'none','stroke-width':1.15});
- const word=add(g,'text',{x:0,y:2.5,'font-size':7,'font-family':'Arial, sans-serif','font-weight':700,'text-anchor':'middle','letter-spacing':.8});
+ const inkBreak=add(g,'path',{d:'M-15.1 -3.1 H-11.8 M11.7 2.9 H14.9',fill:'none','stroke-width':.7,opacity:.63});
+ const word=add(g,'text',{x:0,y:2.65,'font-size':7.25,'font-family':'Arial, sans-serif','font-weight':750,'text-anchor':'middle','letter-spacing':.65});
  return (type,position=STAMP_MARK)=>{
   const valid=type==='done'||type==='review';
   g.setAttribute('data-document-stamp',valid?type:'none');
@@ -140,7 +151,7 @@ export function createImpression(parent){
   if(!valid)return;
   const color=type==='done'?'#3e7560':'#a44e40';
   g.setAttribute('transform','translate('+position.x+' '+position.y+')');
-  outline.setAttribute('stroke',color);word.setAttribute('fill',color);
+  outline.setAttribute('stroke',color);inkBreak.setAttribute('stroke',color);word.setAttribute('fill',color);
   word.textContent=type==='done'?'DONE':'REVIEW';
  };
 }

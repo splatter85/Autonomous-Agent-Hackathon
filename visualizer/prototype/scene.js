@@ -148,44 +148,72 @@ function sign(parent, x, y, name) {
 }
 
 function paperFace(parent, parchment, generic=false) {
-  node(parent,'path',{d:'M-56 -31 L50 -31 L65 27 Q65 30 62 30 L-67 30Z',fill:'#543c29',opacity:.21,transform:'translate(1 2)'});
-  node(parent,'path',{d:'M-56 -31 L50 -31 L65 27 L-66 29Z',fill:parchment,stroke:'#bca885','stroke-width':1.3});
+  node(parent,'path',{d:'M-56 -31 L50 -31 L65 27 Q65 30 62 30 L-67 30Z',fill:'#493827',opacity:.24,transform:'translate(1 2)'});
+  node(parent,'path',{d:'M-56 -31 L50 -31 L65 27 L-66 29Z',fill:parchment,stroke:'#ac9978','stroke-width':1.3});
+  // The edges receive a warm reflected bounce. These details are wholly within
+  // the existing sheet and leave the pinch and packed roll envelope unchanged.
+  node(parent,'path',{d:'M-55 -30 H49 M-55 -27 L-64 27 M-62 28 L53 26',fill:'none',
+    stroke:'#fffff0','stroke-width':.9,opacity:.76,'stroke-linecap':'round'});
+  node(parent,'path',{d:'M55 19 L64 26 L53 27 Q56 24 55 19Z',fill:'#b6a37e',opacity:.21});
+  node(parent,'path',{d:'M54.8 19.2 Q57 23 63 26.2',fill:'none',stroke:'#fff9de','stroke-width':.75,opacity:.85});
   if(generic)drawGenericForm(parent);
-  else node(parent,'path',{d:'M-47 -21 H-21 M-49 -9 H30 M-51 -3 H45 M-52 3 H38 M-54 10 H16',fill:'none',stroke:'#7b7971','stroke-width':1.7,opacity:.68});
-  node(parent,'path',{d:generic?'M-47 -17 H-17':'M-47 -17 H13',stroke:'#aa8d69','stroke-width':1.2});
-  node(parent,'circle',{cx:38,cy:-19,r:5.3,fill:'none',stroke:'#558b79','stroke-width':1.7});
-  node(parent,'circle',{cx:38,cy:-19,r:2.4,fill:'#558b79',opacity:.6});
+  else {
+    node(parent,'path',{d:'M-47 -22 H-20 M-46 -17 H11',fill:'none',stroke:'#556463',
+      'stroke-width':1.65,opacity:.67,'stroke-linecap':'round'});
+    node(parent,'path',{d:'M-49 -9 H31 M-50 -2 H45 M-52 5 H38 M-53 12 H14 M-55 19 H-28',
+      fill:'none',stroke:'#726f65','stroke-width':1.2,opacity:.59,'stroke-linecap':'round'});
+    node(parent,'path',{d:'M-13 19 H4 M11 19 H21',stroke:'#726f65','stroke-width':.9,opacity:.43});
+  }
+  node(parent,'circle',{cx:38,cy:-19,r:5.3,fill:'#4a786f','fill-opacity':.13,stroke:'#517b70','stroke-width':1.0});
+  node(parent,'path',{d:'M35.7 -19 H40.3 M38 -21.3 V-16.7',fill:'none',stroke:'#577d71','stroke-width':1.02,
+    'stroke-linecap':'round'});
 }
 
-function penFace(parent, metal) {
-  // Local origin is the nib tip for an exact grip-to-paper registration.
-  node(parent,'path',{d:'M-69 -2.9 L-19 -3.5 L-10 -2.45 L0 0 L-10 2.45 L-19 3.5 L-69 2.9 Q-73 0 -69 -2.9Z',fill:'#17312f',stroke:'#4b3930','stroke-width':.9});
+function penFace(parent, metal, barrel) {
+  // Local origin is the nib tip; every added mark is inside the old silhouette.
+  node(parent,'path',{d:'M-69 -2.9 L-19 -3.5 L-10 -2.45 L0 0 L-10 2.45 L-19 3.5 L-69 2.9 Q-73 0 -69 -2.9Z',
+    fill:barrel,stroke:'#292922','stroke-width':.9});
   node(parent,'path',{d:'M-71 -2.4 Q-72 -4 -67 -4 L-49 -4 L-45 -2.7 L-65 -2.8 L-67 -1Z',fill:metal});
   node(parent,'path',{d:'M-16 -3.15 L-10 -2.33 L0 0 L-10 2.33 L-16 3.15Z',fill:metal});
-  node(parent,'path',{d:'M-68 -1.5 L-21 -2 M-10 0 H-1',stroke:'#d4d2b8','stroke-width':.7,opacity:.83});
+  node(parent,'path',{d:'M-62 -1.6 H-23 M-67 -3.3 H-51',fill:'none',stroke:'#c8e0d2',
+    'stroke-width':.66,opacity:.71,'stroke-linecap':'round'});
+  node(parent,'path',{d:'M-20 -2.9 V2.9 M-18.3 -2.8 V2.8',stroke:'#ca9e64','stroke-width':.72,opacity:.88});
+  node(parent,'path',{d:'M-8.7 .1 H-.8',stroke:'#332a1f','stroke-width':.62,'stroke-linecap':'round'});
 }
 
 function capsuleFace(parent, metal, glass) {
-  node(parent,'rect',{x:-34,y:-13,width:68,height:26,rx:12.5,fill:metal,stroke:'#503425','stroke-width':1.9});
-  node(parent,'rect',{x:-23,y:-11,width:47,height:22,rx:5,fill:glass,stroke:'#816238','stroke-width':1.2});
+  node(parent,'rect',{x:-34,y:-13,width:68,height:26,rx:12.5,fill:metal,stroke:'#4c382a','stroke-width':1.9});
+  node(parent,'path',{d:'M-32 -3 Q-32 -10 -24 -11 H23 M-32 4 Q-31 10 -25 11 H23',
+    fill:'none',stroke:'#f6d594','stroke-width':.85,opacity:.68});
+  node(parent,'rect',{x:-23,y:-11,width:47,height:22,rx:5,fill:glass,stroke:'#624e37','stroke-width':1.2});
   const contents=node(parent,'g',{'data-capsule-contents':true});
-  node(contents,'path',{d:'M-19 -5 Q-17 -9 -12 -8 L17 -6 L18 6 L-17 6Z',fill:'#f0e1be',stroke:'#b5a17f','stroke-width':1});
-  node(contents,'path',{d:'M-14 -3 H13 M-13 1 H9',stroke:'#a18a66','stroke-width':1});
-  node(parent,'path',{d:'M-20 -7 L16 -7 M-21 -4 L-14 -4',fill:'none',stroke:'#fafbff','stroke-width':1.5,opacity:.87});
-  node(parent,'path',{d:'M-24 -12 v24',stroke:'#6e4c2c','stroke-width':2.1});
-  const rim=node(parent,'ellipse',{cx:30,cy:0,rx:4,ry:10,fill:'#1b3432',stroke:'#d1a878','stroke-width':2});
+  node(contents,'path',{d:'M-19 -5 Q-17 -9 -12 -8 L17 -6 L18 6 L-17 6Z',fill:'#f0e0bc',stroke:'#b5a17f','stroke-width':1});
+  node(contents,'path',{d:'M-14 -3 H13 M-13 1 H9 M15 -4 Q11 0 15 4',fill:'none',
+    stroke:'#9c8966','stroke-width':.85,opacity:.77});
+  // A thin upper reflection and deeper glass bounce read at normal room scale
+  // without obscuring the sheet under the lens.
+  node(parent,'path',{d:'M-19 -7 H15 M-20 -4 H-15',fill:'none',stroke:'#f8fff4','stroke-width':1.1,
+    opacity:.74,'stroke-linecap':'round'});
+  node(parent,'path',{d:'M-17 8 H19 M21 5 V-5',fill:'none',stroke:'#9bd4c0','stroke-width':.8,
+    opacity:.61,'stroke-linecap':'round'});
+  node(parent,'path',{d:'M-24 -12 v24 M24 -11 v22',stroke:'#725135','stroke-width':1.5});
+  node(parent,'path',{d:'M-29 -6 v12 M-27 -9 v18',stroke:'#f3d49b','stroke-width':.7,opacity:.7});
+  const rim=node(parent,'ellipse',{cx:30,cy:0,rx:4,ry:10,fill:'#102727',stroke:'#d1a878','stroke-width':2});
+  node(parent,'path',{d:'M29.5 -6.9 Q32 -1 29.5 7',fill:'none',stroke:'#538982','stroke-width':.8,opacity:.76});
   const closedCap=node(parent,'g',{'data-capsule-lid':true});
   capFace(closedCap,metal);
   closedCap.setAttribute('transform','translate(30 0)');
   const catchTab=node(closedCap,'g',{'data-capsule-catch':'locked'});
-  node(catchTab,'rect',{x:-5,y:-4,width:7,height:8,rx:1.5,fill:'#805d38',stroke:'#f6d7a3','stroke-width':.8});
-  node(catchTab,'path',{d:'M-3 0 H0',stroke:'#9be8c4','stroke-width':1.3,'stroke-linecap':'round'});
+  node(catchTab,'rect',{x:-5,y:-4,width:7,height:8,rx:1.5,fill:'#735239',stroke:'#f5d4a0','stroke-width':.8});
+  node(catchTab,'path',{d:'M-3 0 H0',stroke:'#a7e3c2','stroke-width':1.35,'stroke-linecap':'round'});
   const glint=node(parent,'path',{d:'M-17 -8 L-9 -8 M-17 -6 L-13 -6',stroke:'#fffbe9','stroke-width':1.7,'stroke-linecap':'round',opacity:.25});
   return {contents,rim,closedCap,catchTab,glint};
 }
 function capFace(parent,metal){
   node(parent,'path',{d:'M-4 -12 Q8 -13 9 0 Q8 13 -4 12Z',fill:metal,stroke:'#60432b','stroke-width':1.4});
-  node(parent,'path',{d:'M-3 -10 V10 M1 -10 Q5 0 1 10',stroke:'#f7d69a','stroke-width':1,opacity:.8});
+  node(parent,'path',{d:'M-3 -10 V10 M1 -10 Q5 0 1 10 M3.4 -8 Q7.2 0 3.4 8',
+    fill:'none',stroke:'#f7d69a','stroke-width':.8,opacity:.78});
+  node(parent,'path',{d:'M6.2 -6 Q8.9 0 6.2 6',fill:'none',stroke:'#553f31','stroke-width':.72,opacity:.87});
 }
 
 export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}) {
@@ -196,8 +224,12 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const id=name=>idPrefix+'-'+name;
   const brass=[['0%','#ead3a6'],['26%','#ab7a49'],['55%','#fae3af'],['78%','#b1885c'],['100%','#765330']];
   gradient(defs,id('brass'),brass,{x2:'0%',y2:'100%'});
-  gradient(defs,id('paper'),[['0%','#fffae9'],['65%','#f2e9d4'],['100%','#d9c7a4']],{x2:'35%',y2:'100%'});
-  gradient(defs,id('glass'),[['0%','#93c4bd'],['36%','#d4e9d9'],['77%','#54938a'],['100%','#25564e']],{x2:'0%',y2:'100%'});
+  gradient(defs,id('paper'),[['0%','#fcf8e7'],['29%','#fff9e6'],['78%','#f1e6ca'],['100%','#e5d1a7']],{x1:'9%',y1:'0%',x2:'85%',y2:'100%'});
+  gradient(defs,id('glass'),[['0%','#577f75'],['17%','#a2cfc2'],['38%','#c0d9c5'],['68%','#5b9588'],['100%','#2d5a57']],{x2:'0%',y2:'100%'});
+  gradient(defs,id('pen-barrel'),[['0%','#223d37'],['31%','#446961'],['62%','#294842'],['100%','#142623']],{x2:'0%',y2:'100%'});
+  gradient(defs,id('stamp-wood'),[['0%','#745039'],['29%','#b68b5b'],['58%','#9b653e'],['100%','#64452d']],{x1:'0%',x2:'100%',y2:'13%'});
+  gradient(defs,id('stamp-pad'),[['0%','#574a3c'],['58%','#302a23'],['100%','#24201c']],{x2:'0%',y2:'100%'});
+  gradient(defs,id('stamp-base'),[['0%','#d0ae7b'],['44%','#a9855a'],['100%','#6d5539']],{x2:'0%',y2:'100%'});
   const intakeClip=node(defs,'clipPath',{id:id('intake-tray'),clipPathUnits:'userSpaceOnUse'});
   node(intakeClip,'path',{d:INTAKE_TRAY.surfacePath});
   const deskClip=node(defs,'clipPath',{id:id('desk')});
@@ -269,6 +301,8 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   const markPaper=createImpression(flatPaper);
   const rolledPaper=node(paper,'g',{'data-paper-shape':'rolled',display:'none'});
   node(rolledPaper,'rect',{x:-31,y:-5,width:62,height:10,rx:4,fill:url('paper-curl'),stroke:'#ac9570','stroke-width':1});
+  node(rolledPaper,'path',{d:'M-27 -2.9 H26 M-24 3.1 H26',fill:'none',stroke:'#fff0cf',
+    'stroke-width':.7,'stroke-linecap':'round',opacity:.85});
   node(rolledPaper,'ellipse',{cx:30,cy:0,rx:3,ry:5,fill:'#cdbb96',stroke:'#917c5a','stroke-width':1});
   node(rolledPaper,'path',{d:'M30 -3.5 C32.4 -3.7 32.4 3.8 30.2 3.8 C28.3 3.8 28.2 -2.1 29.9 -2.1 C31.2 -2.1 31.4 1.5 30.2 1.5',
     fill:'none',stroke:'#fff0cf','stroke-width':.9,'stroke-linecap':'round'});
@@ -315,11 +349,12 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     rolledPaper.setAttribute('transform',`translate(${centerX} ${centerY}) rotate(${angle}) scale(${Math.hypot(dx,dy)/62} ${diameter})`);
   }
   let inkPoints=[];
-  const ink=node(flatPaper,'path',{d:'',stroke:'#365c61','stroke-width':1.5,fill:'none'});
+  const ink=node(flatPaper,'path',{d:'',stroke:'#254953','stroke-width':1.62,fill:'none',
+    'stroke-linecap':'round','stroke-linejoin':'round'});
   const pen=node(deskPropsLayer,'g',{'data-prop':'pen'});
-  penFace(pen,url('brass'));
+  penFace(pen,url('brass'),url('pen-barrel'));
   const stamp=node(deskPropsLayer,'g',{'data-prop':'rubber-stamp',display:'none'});
-  drawStamp(stamp);
+  drawStamp(stamp,{wood:url('stamp-wood'),pad:url('stamp-pad'),base:url('stamp-base')});
   const capsule=node(deskPropsLayer,'g',{'data-prop':'capsule',display:'none'});
   // The left hand can work the open rim while the right hand supports the
   // far end. Give the detached cap exactly the same native orientation.

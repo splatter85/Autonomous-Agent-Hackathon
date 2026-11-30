@@ -13,6 +13,17 @@ import {createRocketPerformance,ROCKET_MS} from './rocket-performance.mjs';
 import {BIRTHDAY_DISCOVERY_PROGRESS} from './entertainment-director.mjs';
 
 const NS='http://www.w3.org/2000/svg';
+let partyPaintSerial=0;
+function partyPaint(parent){
+ const defs=node(parent,'defs'),prefix='party-paint-'+(++partyPaintSerial)+'-';
+ return (name,colors,direction='horizontal')=>{
+  const id=prefix+name;
+  const g=node(defs,'linearGradient',{id,x1:'0%',y1:'0%',
+   x2:direction==='vertical'?'0%':'100%',y2:direction==='vertical'?'100%':'0%'});
+  colors.forEach((color,index)=>node(g,'stop',{offset:index/(colors.length-1),'stop-color':color}));
+  return 'url(#'+id+')';
+ };
+}
 const clamp=x=>Math.min(1,Math.max(0,x));
 const POPPER_RELEASE=.4, CONFETTI_END=.92;
 const POPPER_GRASP=.16, POPPER_SETDOWN=.82;
@@ -266,18 +277,43 @@ function sceneBackground(parent,task,onCue){
   ['lark','spool','pip','spool'].forEach((design,i)=>actors.push(mountColleague(parent,design,{service:i===3})));
   table=node(parent,'g',{'data-office-prop':'birthday-table'});
   node(table,'path',{d:'M-48 0 V47 M48 0 V47',stroke:'#4c695b','stroke-width':7});
-  for(const x of [-48,48])node(table,'circle',{cx:x,cy:47,r:4,fill:'#33463c'});
+  node(table,'path',{d:'M-49 9 V41 M47 9 V41 M-45 34 H45',stroke:'#a6b59b','stroke-width':1.1});
+  for(const x of [-48,48]){
+   node(table,'circle',{cx:x,cy:47,r:4,fill:'#263a33'});
+   node(table,'circle',{cx:x,cy:47,r:1.6,fill:'#bdc1a4'});
+  }
   node(table,'path',{'data-table-handle':true,d:'M-48 0 V-34 H-72',stroke:'#4c695b','stroke-width':4,fill:'none','stroke-linecap':'round'});
-  node(table,'ellipse',{cx:0,cy:0,rx:62,ry:12,fill:'#778f77',stroke:'#385547','stroke-width':2});
+  const tablePaint=partyPaint(table);
+  node(table,'path',{d:'M-61 0 Q-59 10 0 13 Q58 11 61 0 V4 Q54 15 0 16 Q-56 14 -61 4Z',fill:'#445e53'});
+  node(table,'ellipse',{cx:0,cy:0,rx:62,ry:12,fill:tablePaint('laminate',['#b5bba0','#7b9b82','#526f62'],'vertical'),stroke:'#385547','stroke-width':2});
+  node(table,'path',{d:'M-55 0 Q0 -15 55 0',fill:'none',stroke:'#e0ddae','stroke-width':.9,opacity:.76});
   cake=node(parent,'g',{'data-office-prop':'cake'});
-  node(cake,'ellipse',{cx:0,cy:0,rx:32,ry:8,fill:'#e7d6b4'});
-  node(cake,'path',{d:'M-27 -4 V-26 Q0 -38 27 -26 V-4 Q0 10 -27 -4Z',fill:'#ebc6b6',stroke:'#957a66','stroke-width':1.5});
-  node(cake,'ellipse',{cx:0,cy:-26,rx:27,ry:7,fill:'#fff0d4'});
-  for(const x of [-12,0,12]){node(cake,'path',{d:`M${x} -29 V-43`,stroke:'#67998d','stroke-width':3});node(cake,'ellipse',{cx:x,cy:-47,rx:2,ry:4,fill:'#e4bc74'});}
+  const cakePaint=partyPaint(cake);
+  const sponge=cakePaint('sponge',['#b07c68','#f4c5a3','#dea38c','#946453']);
+  const cream=cakePaint('icing',['#fff5dd','#f1dbc1','#d9a88b'],'vertical');
+  const wax=cakePaint('wax',['#2c625a','#9bd3a9','#4a8273']);
+  node(cake,'ellipse',{cx:0,cy:1,rx:32,ry:7,fill:'#9c8469'});
+  node(cake,'ellipse',{cx:0,cy:0,rx:32,ry:7,fill:'#ebe2bc',stroke:'#c3ac85','stroke-width':.9});
+  node(cake,'path',{d:'M-27 -4 V-26 Q0 -38 27 -26 V-4 Q0 10 -27 -4Z',fill:sponge,stroke:'#957a66','stroke-width':1.1});
+  node(cake,'path',{d:'M-26 -12 Q0 -2 26 -12 V-9 Q0 1 -26 -9Z',fill:'#f5d9bd',opacity:.86});
+  node(cake,'path',{d:'M-27 -26 Q0 -35 27 -26 V-19 Q22 -20 19 -16 Q15 -14 11 -20 Q7 -14 2 -14 Q-4 -14 -7 -19 Q-11 -14 -16 -17 Q-22 -16 -27 -22Z',fill:cream});
+  node(cake,'ellipse',{cx:0,cy:-26,rx:27,ry:7,fill:cream,stroke:'#fdf0cf','stroke-width':.6});
+  for(const [x,y,c] of [[-21,-27,'#a55e50'],[-9,-24,'#6c9681'],[0,-22,'#b77b56'],[10,-24,'#a55e50'],[20,-27,'#6c9681']])
+   node(cake,'ellipse',{cx:x,cy:y,rx:1.8,ry:.95,fill:c});
+  for(const x of [-12,0,12]){
+   node(cake,'rect',{x:x-1.5,y:-43,width:3,height:15,rx:.85,fill:wax});
+   node(cake,'path',{d:`M${x-1.3} -38 l2.6 -2 m-2.6 7 l2.6 -2`,stroke:'#f1e4a9','stroke-width':.64});
+   node(cake,'path',{d:`M${x} -43 v-2`,stroke:'#6c5b43','stroke-width':.64});
+   node(cake,'path',{d:`M${x} -51 q4 5 1.1 7 q-3 1 -3.2 -2 q.2 -2 2.1 -5Z`,fill:'#e5a858'});
+   node(cake,'ellipse',{cx:x,cy:-46,rx:.75,ry:1.45,fill:'#fff1b4'});
+  }
   node(banner,'path',{'data-banner-poles':true,d:`M${bannerSet.left} 531 V259 M${bannerSet.right} 531 V259`,stroke:'#7d977e','stroke-width':4});
   const cloth=node(banner,'g',{'data-banner-cloth':true});
-  node(cloth,'path',{d:`M${bannerSet.left} 259 Q767 283 ${bannerSet.right} 259 L${bannerSet.right-4} 291 Q767 321 ${bannerSet.left+4} 291Z`,fill:'#d6dfc5',stroke:'#7f977d','stroke-width':1.5});
-  for(const [x,text]of [[553,'HAPPY'],[974,'BIRTHDAY']])node(cloth,'text',{x,y:292,'text-anchor':'middle','font-family':'Georgia,serif','font-size':19,fill:'#355346','letter-spacing':2},text);
+  const linen=partyPaint(cloth)('linen',['#f0e7be','#d7dec0','#a6b394'],'vertical');
+  node(cloth,'path',{d:`M${bannerSet.left} 259 Q767 283 ${bannerSet.right} 259 L${bannerSet.right-4} 291 Q767 321 ${bannerSet.left+4} 291Z`,fill:linen,stroke:'#7f977d','stroke-width':1.5});
+  node(cloth,'path',{d:`M${bannerSet.left+7} 264 Q767 287 ${bannerSet.right-7} 264 M${bannerSet.left+8} 287 Q767 316 ${bannerSet.right-8} 287`,fill:'none',stroke:'#617c64','stroke-width':.8,'stroke-dasharray':'3 2'});
+  for(const x of [bannerSet.left+5,bannerSet.right-5])node(cloth,'circle',{cx:x,cy:273,r:1.6,fill:'#8b865f',stroke:'#f3e2a7','stroke-width':.7});
+  for(const [x,text]of [[553,'HAPPY'],[974,'BIRTHDAY']])node(cloth,'text',{x,y:292,'text-anchor':'middle','font-family':'Georgia,serif','font-size':19,'font-weight':700,fill:'#355346','letter-spacing':2},text);
  }
  return {actors,machine,banner,cake,table};
 }
@@ -448,18 +484,26 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  }
  function foregroundProp(kind){
   const g=node(front,'g',{'data-celebration':kind});
+    const paint=partyPaint(g);
   if(kind==='hat'){
-   node(g,'path',{d:'M-34 0 L0 -74 L34 0 Q0 14 -34 0Z',fill:'#d4b165',stroke:'#78633e','stroke-width':2});
-   node(g,'path',{d:'M-19 -31 L18 -36 M-25 -16 L25 -22',stroke:'#517b6c','stroke-width':8});
-   node(g,'circle',{cx:0,cy:-76,r:6,fill:'#d4e0c2'});
+     const paper=paint('cone',['#9f7340','#e1be73','#fff0ae','#d6aa5d','#916840']);
+     const ribbon=paint('band',['#334f4b','#588976','#90b08e','#476d64','#2e524b']);
+     node(g,'path',{d:'M-34 0 L0 -74 L34 0 Q0 14 -34 0Z',fill:paper,stroke:'#78633e','stroke-width':1.35});
+     node(g,'path',{d:'M-16 -35 Q0 -32 13 -44 L18 -34 Q0 -23 -20 -27Z M-24 -19 Q1 -13 22 -26 L27 -17 Q0 -4 -28 -11Z',fill:ribbon});
+     node(g,'path',{d:'M-28 -1 Q0 8 28 -1 M-24 -11 L-3 -61',fill:'none',stroke:'#fff1bd','stroke-width':.85,opacity:.8});
+     node(g,'circle',{cx:0,cy:-76,r:6,fill:paint('pom',['#8eae97','#e7efc9','#a5c2a3'],'vertical'),stroke:'#7c9c85','stroke-width':.65});
+     node(g,'path',{d:'M-3 -77 Q0 -80 2.5 -78 m-5 3 q2 -2 4 -1',fill:'none',stroke:'#f1f4d1','stroke-width':.7});
   }else if(kind==='blower'){
    // The fixed lower jaw rests in the palm. Its outlet turns up to the paper ribbon.
-   node(g,'path',{d:'M-12 8 Q-14 13 -8 15 L31 15 Q35 15 35 11 V4 Q35 -2 40 -2 H44 V-7 H39 Q29 -7 29 3 V8Z',fill:'#d3ab65',stroke:'#654a2b','stroke-width':2});
+     const alloy=paint('alloy',['#f5dc9f','#c79758','#92703f'],'vertical');
+     const rubber=paint('rubber',['#246256','#73bfa3','#488e83','#264e47']);
+     node(g,'path',{d:'M-12 8 Q-14 13 -8 15 L31 15 Q35 15 35 11 V4 Q35 -2 40 -2 H44 V-7 H39 Q29 -7 29 3 V8Z',fill:alloy,stroke:'#654a2b','stroke-width':1.4});
+     node(g,'path',{d:'M-8 12 H30 Q32 12 32 9',fill:'none',stroke:'#fae1ae','stroke-width':.85});
    const folds=node(g,'g',{'data-pump-folds':true});
-   node(folds,'path',{d:'M12 8 L8 4 L12 1 L8 -3 L12 -6 L8 -10 L12 -13 H27 L31 -10 L27 -6 L31 -3 L27 1 L31 4 L27 8Z',fill:'#51b7a3',stroke:'#29524a','stroke-width':2});
-   node(folds,'path',{d:'M12 4 H27 M12 -3 H27 M12 -10 H27',fill:'none',stroke:'#c1eed2','stroke-width':2});
+     node(folds,'path',{d:'M12 8 L8 4 L12 1 L8 -3 L12 -6 L8 -10 L12 -13 H27 L31 -10 L27 -6 L31 -3 L27 1 L31 4 L27 8Z',fill:rubber,stroke:'#29524a','stroke-width':1.35});
+     node(folds,'path',{d:'M11 4 H27 M11 -3 H27 M11 -10 H27',fill:'none',stroke:'#c1eed2','stroke-width':1});
    const press=node(g,'g',{'data-pump-press':true});
-   node(press,'path',{d:'M-14 -16 Q-16 -13 -13 -10 H29 V-15Z',fill:'#d5b172',stroke:'#62492e','stroke-width':2});
+     node(press,'path',{d:'M-14 -16 Q-16 -13 -13 -10 H29 V-15Z',fill:alloy,stroke:'#62492e','stroke-width':1.35});
    node(press,'path',{d:'M-11 -15 H4',fill:'none',stroke:'#f9deb0','stroke-width':2});
    for(const [stroke,width] of [['#5c3b34',11],['#f4c38d',7.5],['#fff0c9',2]]){
     node(g,'path',{'data-blower-ribbon':true,...(width===7.5?{'data-blower':true}:{}),d:'M0 0 Q12 -4 25 -9',fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round'});
@@ -468,8 +512,11 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   }else if(kind==='popper'){
    // The pinch mark (local origin) is on the lower wrapper, not the
    // tube's bottom edge. The body extends through the drawn fingers.
-   node(g,'path',{d:'M-7 12 L-9 -36 Q0 -41 9 -36 L7 12 Q0 16 -7 12Z',fill:'#d6b982',stroke:'#65523b','stroke-width':1.45});
-   node(g,'path',{d:'M-7.9 -15 L8.5 -24 L8.1 -19 L-7.7 -10Z M-8.4 -26 L9 -35 L8.8 -30 L-8.1 -21Z',fill:'#5e8175'});
+     const wrapper=paint('wrapper',['#9b784c','#ddbf81','#f6e2ab','#bf9d68','#8c6948']);
+     const foil=paint('foil',['#35554f','#5f8e78','#9dbaa0','#446d60','#35554f']);
+     node(g,'path',{d:'M-7 12 L-9 -36 Q0 -41 9 -36 L7 12 Q0 16 -7 12Z',fill:wrapper,stroke:'#65523b','stroke-width':1.25});
+     node(g,'path',{d:'M-7.9 -15 L8.5 -24 L8.1 -19 L-7.7 -10Z M-8.4 -26 L9 -35 L8.8 -30 L-8.1 -21Z',fill:foil});
+     node(g,'path',{d:'M-3 -4 L3 -7 M-2 -1 L2 -3 M-2 2 L2 0',fill:'none',stroke:'#856245','stroke-width':.65});
    node(g,'path',{d:'M-4.9 8 L-6.5 -29',fill:'none',stroke:'#f9deb1','stroke-width':1,'stroke-linecap':'round'});
    node(g,'path',{d:'M-7 8 Q0 11 7 8 L7 12 Q0 16 -7 12 Z',fill:'#966848',stroke:'#65523b','stroke-width':1});
    const rim=node(g,'g',{'data-popper-rim':true,transform:'translate(0 -37.6)'});

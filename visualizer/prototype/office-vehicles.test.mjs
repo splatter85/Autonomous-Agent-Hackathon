@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {vehicleFrame,VEHICLE_DURATION,VEHICLE_KINDS} from './office-vehicles.mjs';
+import {vehicleFrame,mountOfficeVehicle,VEHICLE_DURATION,VEHICLE_KINDS} from './office-vehicles.mjs';
 import {createLifePolicy} from './living-workshop.mjs';
 import {createEntertainmentDirector,createDiscoveryJournal,createEncounterTracker} from './entertainment-director.mjs';
 import {synthesizeCue} from './sound.js';
@@ -18,6 +18,23 @@ test('cart has continuous traversal and stationary stop, then exits offscreen',(
  for(let i=1;i<f.length;i++)assert.ok(f[i].x>=f[i-1].x&&f[i].x-f[i-1].x<5);
  for(let i=430;i<570;i++){assert.equal(f[i].x,515);assert.equal(f[i].phase,'stop');assert.equal(f[i].visible,true);}
  assert.equal(f[0].visible,false);assert.equal(f.at(-1).visible,false);
+});
+test('vehicle finish gradients stay local during overlapping or retiring actors',()=>{
+ const document={createElementNS(_ns,tag){
+  return {ownerDocument:document,tag,children:[],attrs:{},append(child){this.children.push(child);},
+   setAttribute(k,v){this.attrs[k]=v;}};
+ }};
+ const parent=document.createElementNS(null,'g');
+ const mounted=VEHICLE_KINDS.flatMap(kind=>[mountOfficeVehicle(parent,kind),mountOfficeVehicle(parent,kind)]);
+ const walk=n=>[n,...n.children.flatMap(walk)];
+ const all=walk(parent),defs=all.filter(n=>n.attrs['data-vehicle-finish']);
+ assert.equal(defs.length,4);
+ const ids=defs.flatMap(n=>n.children.map(n=>n.attrs.id));
+ assert.equal(new Set(ids).size,ids.length);
+ assert.equal(all.filter(n=>n.tag==='filter').length,0);
+ mounted.forEach((actor,i)=>actor.sample({id:String(i),progress:.45}));
+ assert.equal(all.filter(n=>n.attrs['data-vehicle-phase']==='cleaning').length,2);
+ assert.equal(all.filter(n=>n.attrs['data-vehicle-phase']==='stop').length,2);
 });
 test('vehicles share bounded admission and work cancels all phases',()=>{
  const calm={enabled:true,automatic:false,handsFree:true,fresh:true,room:'bright',character:'pixel',scope:'fixture'};

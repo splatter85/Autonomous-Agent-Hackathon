@@ -260,8 +260,18 @@ export function createAtmosphereRenderer(svg){
  const halo=el(sunSet,'circle',{r:65,fill:sunGlow,opacity:0});
  const sun=el(sunSet,'circle',{r:17,fill:'#fff1b9',opacity:0});
  const weather=el(outside,'g',{'data-weather-particles':true});
- const rain=Array.from({length:150},(_,i)=>el(weather,'path',{stroke:i%4===0?'#f0f9ff':'#d4e9f6','stroke-width':i%4===0?2.1:1.3,'stroke-linecap':'round',opacity:0}));
- const snow=Array.from({length:48},(_,i)=>el(weather,'circle',{r:1.5+(i%4)*.62,fill:'#f4f8fa',opacity:0}));
+ // Shared paint adds depth without filters or extra moving elements. The far
+ // rain dissolves into the pane, while the near ribbons catch light at the tip.
+ const slant={x1:'100%',y1:'0%',x2:'0%',y2:'100%'};
+ const nearRain=makeGradient(defs,uid+'-near-rain','linearGradient',slant,
+  [['0%','#d3e7ed',.05],['44%','#d8edf4',.52],['90%','#edf8fb',.96],['100%','#edf8fb',.52]]);
+ const farRain=makeGradient(defs,uid+'-far-rain','linearGradient',slant,
+  [['0%','#ccdfe8',.03],['48%','#dceef4',.46],['88%','#dceef4',.70],['100%','#e6f4f8',.36]]);
+ const snowLight=makeGradient(defs,uid+'-snow-light','radialGradient',{cx:'41%',cy:'38%',r:'62%'},
+  [['0%','#fffdf4',1],['44%','#f5f8f4',.83],['78%','#dae8ed',.44],['100%','#dae8ed',0]]);
+ const rain=Array.from({length:150},(_,i)=>el(weather,'path',{stroke:i%4===0?nearRain:farRain,
+  'stroke-width':i%4===0?2.1:1.3,'stroke-linecap':'round',opacity:0}));
+ const snow=Array.from({length:48},(_,i)=>el(weather,'circle',{r:1.5+(i%4)*.62,fill:snowLight,opacity:0}));
  // An optically blended radial spectrum, not colored outlines. Brightness
  // tapers into sky on both edges and the horizon hides the lower legs.
  const spectrum=[['0%','#877ade',0],['83%','#a085e4',0],['86.2%','#ad91e6',.32],

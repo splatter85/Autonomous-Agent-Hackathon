@@ -118,9 +118,14 @@ function drawProp(scene, kind) {
     // Origin is the pinched knob. The single supporting tip is (0,27).
     element(art,'path',{d:'M-2 18 L0 27 L2 18Z',fill:'#9c7852',stroke:'#5b4839','stroke-width':1.2});
     element(art,'path',{d:'M-16 9 Q-14 16 -4 21 Q0 24 4 21 Q14 16 16 9Z',fill:'#be7545',stroke:'#5b4534','stroke-width':1.2});
+    element(art,'path',{d:'M-11 16 Q0 22 11 16 Q8 19 4 21 Q0 23 -4 21Z',fill:'#70492d',opacity:.68});
     element(art,'path',{d:'M-14 13 Q0 19 14 13 L11 16 Q0 20 -11 16Z',fill:'#4b8e88'});
+    element(art,'path',{d:'M-12 14 Q-5 18 4 17',fill:'none',stroke:'#9ac6b0','stroke-width':.7,
+      'stroke-linecap':'round'});
     element(art,'ellipse',{cx:0,cy:9,rx:16.2,ry:5.5,fill:'#deaa70',stroke:'#6f503a','stroke-width':1.3});
-    element(art,'ellipse',{cx:0,cy:8.4,rx:10.8,ry:3.1,fill:'none',stroke:'#628a7c','stroke-width':1.8});
+    element(art,'ellipse',{cx:0,cy:8.4,rx:10.8,ry:3.1,fill:'none',stroke:'#628a7c','stroke-width':1.55});
+    element(art,'path',{d:'M-14.6 7.6 C-11 4.8 -4 4.3 0 4.4 M6.6 11.7 Q11.9 10.9 13.7 9.7',
+      fill:'none',stroke:'#f8d399','stroke-width':.72,'stroke-linecap':'round'});
     const inlay = element(art,'ellipse',{cx:-7,cy:8,rx:2.1,ry:1.05,fill:'#fff0bd'});
     element(art,'path',{d:'M-2.3 8 L-2.6 -2 Q0 -4 2.6 -2 L2.3 8 Q0 10 -2.3 8Z',fill:'#e8c994',stroke:'#765a3d','stroke-width':1});
     element(art,'ellipse',{cx:0,cy:-2.2,rx:3.2,ry:1.4,fill:'#f3dbab'});
@@ -130,8 +135,13 @@ function drawProp(scene, kind) {
   // near flank. The beak and face project clear of the front fingers.
   const body=element(art,'path',{d:DUCK_BODY,fill:'#d9af4c',stroke:'#785c34','stroke-width':1.45});
   element(art,'path',{d:'M-24 -10 Q-28 -9 -34 -10 Q-33 -5 -24 -5Z',fill:'#c77942',stroke:'#825338','stroke-width':1.1});
-  const wing=element(art,'path',{d:'M-14 0 Q-6 -3 1 -4 Q-1 4 -10 5 Q-15 5 -15 3',fill:'#e8c667',stroke:'#b68a3f','stroke-width':1.1});
-  element(art,'path',{d:'M-22 -13 Q-21 -15 -18 -15',fill:'none',stroke:'#f7df85','stroke-linecap':'round','stroke-width':1.4});
+  const wing=element(art,'g', {});
+  element(wing,'path',{d:'M-14 0 Q-6 -3 1 -4 Q-1 4 -10 5 Q-15 5 -15 3',fill:'#e8c667',stroke:'#a67939','stroke-width':1.06});
+  element(wing,'path',{d:'M-12 1.1 Q-8 1 -3 -1.7 M-11 3 Q-8.2 3.3 -6 1.8',fill:'none',
+    stroke:'#ffe59a','stroke-width':.68,'stroke-linecap':'round',opacity:.87});
+  element(art,'path',{d:'M-22 -13 Q-21 -15 -18 -15 M-31 -8.6 Q-29 -7.25 -25.6 -7.1',
+    fill:'none',stroke:'#f7df85','stroke-linecap':'round','stroke-width':1.05});
+  element(art,'ellipse',{cx:-17.5,cy:-8.3,rx:2.05,ry:1.12,fill:'#d08344',opacity:.48});
   element(art,'circle',{cx:-21,cy:-11.1,r:1.65,fill:'#453e31'});
   element(art,'circle',{cx:-21.4,cy:-11.6,r:.45,fill:'#fff6da'});
   return {prop, art, shadow, body, wing};

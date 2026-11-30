@@ -24,7 +24,21 @@ test('Bell rolls from actual travel, points, reprimands, wears an optional hat a
     assert.equal(bell.node.attrs['data-boss-facing'],'right');
     assert.equal(profile.attrs.transform,'scale(-1 1)');
     assert.match(wheel.attrs.transform,/rotate\(-/,'reflection compensates rolling direction');
+    const tireTread=cast.filter(n=>n.attrs['stroke-dasharray']==='2 2.8');
+    assert.equal(tireTread.length,2);
+    assert.ok(tireTread.every(n=>n.attrs['stroke-dashoffset']==='48'),'tread follows the same mirrored distance as the wheels');
     assert.equal(cast.length,all(bell.node).length);
     bell.remove();assert.equal(root.children.length,0);
   }
+  const first=mountBoss(root),second=mountBoss(root);
+  const ids=all(root).filter(n=>n.attrs.id).map(n=>n.attrs.id);
+  assert.equal(new Set(ids).size,ids.length,'simultaneous Bell instances never share paint IDs');
+  for(const bell of [first,second]){
+    const local=new Set(all(bell.node).filter(n=>n.attrs.id).map(n=>n.attrs.id));
+    for(const n of all(bell.node))for(const val of Object.values(n.attrs)){
+      const ref=/^url\(#([^)]+)\)$/.exec(val);
+      if(ref)assert.ok(local.has(ref[1]),'paint resolves inside its owning Bell');
+    }
+  }
+  first.remove();second.remove();assert.equal(root.children.length,0);
 });
