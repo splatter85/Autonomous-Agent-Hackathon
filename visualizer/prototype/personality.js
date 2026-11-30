@@ -64,5 +64,16 @@ export function idlePose({character, elapsedSeconds, eligible, reducedMotion} = 
     pose.gazeY = .1*relax+.46*drowsy;
     pose.expression = asleep || fallingAsleep ? 'sleepy' : waking ? 'wake' : 'neutral';
   }
+  if (character === 'pixel') {
+    // Two brief, softened saccades between the larger authored glances.
+    // Their direction varies with the existing deterministic glance cycle.
+    const local=t%p.glance, active=awake*still;
+    const first=envelope(local,.55,.12,.40,.25)*active;
+    const second=envelope(local,1.55,.12,.42,.25)*active;
+    const vertical=[-.18,.14,.19,-.13][(pass+glanceNumber)%4];
+    pose.gazeX+=direction*(.22*first-.16*second);
+    pose.gazeY+=vertical*first-vertical*.7*second;
+    pose.tilt+=direction*(.65*first-.45*second);
+  }
   return {label,pose};
 }

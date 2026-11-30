@@ -78,6 +78,21 @@ test('idle glances recur at the character cadence and reverse direction',()=>{
   }
 });
 
+test('Pixel makes small alternating eye and head movements between larger idle glances',()=>{
+  const resting=sample('pixel',10).pose,first=sample('pixel',10.3).pose,second=sample('pixel',11.3).pose;
+  assert.equal(resting.gazeX,0);
+  assert.ok(first.gazeX>.2&&second.gazeX<-.15);
+  assert.ok(first.gazeY>0&&second.gazeY<0);
+  assert.ok(first.tilt>0&&second.tilt<0);
+  assert.deepEqual(sample('pixel',10.3),sample('pixel',10.3));
+  assert.equal(sample('pixel',10.3,{eligible:false}),null);
+  assert.equal(sample('pixel',10.3,{reducedMotion:true}),null);
+  for(const t of [10.05,10.17,10.57,10.82,11.05,11.17,11.59,11.84]){
+    const before=sample('pixel',t-.0001).pose,after=sample('pixel',t+.0001).pose;
+    for(const key of ['gazeX','gazeY','tilt'])assert.ok(Math.abs(before[key]-after[key])<.003);
+  }
+});
+
 test('Atlas scans both sides of the room and varies elevation more frequently during awake idle',()=>{
  const samples=Array.from({length:640},(_,i)=>sample('atlas',2+i*.1)?.pose).filter(Boolean);
  assert.ok(samples.some(p=>p.gazeX>.95&&p.gazeY<-.2));
