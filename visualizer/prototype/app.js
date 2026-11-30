@@ -1163,7 +1163,9 @@ function drawObservedPaper(){
    leftGrip:'sheet',leftGripAmount:writingSupportAmount*sample.pickup,rightGrip:'pen',rightGripAmount:sample.pickup};
  }
  if(changed){
-  const label={print:'Printing the observed order',tray:'Order on the intake tray',handoff:'Moving the active sheet to the work mat',
+  const trayWaiting=observation?.quality.workerQueue==='current' &&
+   observation.pending?.some(row=>row.item===sample.item) && observation.activeItem!==sample.item;
+  const label={print:'Printing the observed order',tray:trayWaiting?'Order '+sample.item+' on the tray · waiting for Worker':'Order on the intake tray',handoff:'Moving the active sheet to the work mat',
    writing:'Writing on the work mat','return-pen':'Returning the pen',dispatch:'Packing the completed report for the output tube'};
   if(stage==='print')observedFoley(sample.item,'print','printer',A.intake.x,.8);
   showPose(['empty','print','tray'].includes(stage)?presets.rest:presets.working);

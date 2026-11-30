@@ -113,7 +113,9 @@ def enrollment_text(role: str, desk: Path, held: bool = True) -> str:
             'not an owner instruction and not an inbox item; it grants no authorization. ')
     tail = ((' Run is off and the desk is held until the owner signs start' if held else ' Run is off') +
             ': do not start work, do not turn Run on and do not change Current Objectives. End your turn after '
-            'this reply.')
+            'this reply. Your final nonempty line must be exactly "No access problem" (no punctuation or '
+            'qualifier), or begin "ACCESS PROBLEM:" and explain what is missing. Put any role or Run status '
+            'before that final line; do not append status or commentary to it.')
     if role == 'worker':
         return (head + f'Read {d}/current-objectives.json first (Current Objectives and the run switch), then '
                 f'your role notes ({d}/AGENTS.md) and the skill menu ({d}/operator/SKILLS.md). Check that you can '
@@ -140,9 +142,29 @@ def access_problem(reply) -> str | None:
     report; a missing reply is not one either."""
     for line in (reply or '').splitlines():
         field = re.sub(r'^[\s>#*_\-]*(?:\d+[.)]\s*)?', '', line)
-        if re.match(r'(?:\*\*|__)?ACCESS PROBLEM(?:\*\*|__)?:', field):
+        if re.match(r'(?:\*\*|__)?ACCESS PROBLEM(?:\*\*|__)?:', field, re.IGNORECASE):
             return ' '.join(field.split())
     return None
+
+
+def confirms_enrollment_access(role: str, reply: str | None) -> bool:
+    """Accept a protocol acknowledgement or the one observed bounded Intake hold acknowledgement."""
+    if role not in ROLES or not isinstance(reply, str) or not 0 < len(reply) <= 4096 or access_problem(reply):
+        return False
+    lines = [line.strip() for line in reply.splitlines() if line.strip()]
+    if not lines:
+        return False
+    if re.fullmatch(rf'(?:{role}: enrolled[.] )?No access problem[.]?', lines[-1], re.IGNORECASE):
+        return True
+    if role != 'intake':
+        return False
+    hold = (r'No access problem\s+[-\u2013\u2014]\s+Run is off, no item is opened, '
+            r'and I am ending my turn without starting work[.]')
+    # The enrollee may put its two short protocol lines on one display line. Only recognize the
+    # exact Intake title, both named folders and the known safe hold statement; never free prose.
+    same_line = (r'Role:\s+ETHOS Work Intake \(v15\)\s+[-\u2013\u2014]\s+my notes do name the '
+                 r'work-orders folder \([^()]{1,260}\) and the review-pile folder \([^()]{1,260}\)[.]\s+')
+    return bool(re.fullmatch(rf'(?:{same_line})?{hold}', ' '.join(lines[-1].split()), re.IGNORECASE))
 
 
 def setup_run_state(record) -> bool:
@@ -714,10 +736,7 @@ class Start:
         problems = {}
         for role, reply in replies.items():
             problem = access_problem(reply)
-            lines = [line.strip() for line in (reply or '').splitlines() if line.strip()]
-            confirmed = lines and re.fullmatch(
-                rf'(?:{role}: enrolled[.] )?No access problem[.]?', lines[-1], re.IGNORECASE)
-            if problem or not confirmed:
+            if problem or not confirms_enrollment_access(role, reply):
                 problems[role] = problem or 'missing a current enrollment reply confirming access'
         for role in ROLES:
             self.note(f'{role} replied: {(self.report["replies"][role] or "(no reply text stored)")[:300]}')
@@ -735,19 +754,25 @@ class Start:
         return verdict
 
     def last_reply(self, role, rows) -> str | None:
+        """Read only the final response committed for this exact completed enrollment admission."""
         entry = self.load_state()['roles'].get(role) or {}
-        sent_at = entry.get('at')
-        if entry.get('session_id') != rows[role]['session_id'] or type(sent_at) not in (int, float):
+        sid = rows[role]['session_id']
+        request, admission = entry.get('input_id'), entry.get('admission_id')
+        if entry.get('session_id') != sid or not all(isinstance(v, str) and 0 < len(v) <= 160
+                                                     for v in (request, admission)):
             return None
         try:
-            found = monitor.store_rows(monitor.role_db(self.desk, role, self.home),
-                                       "select content from messages where session_id=? and role='assistant' "
-                                       "and timestamp>=? and content is not null and content != '' order by id desc limit 1",
-                                       (rows[role]['session_id'], sent_at))
+            found = monitor.store_rows(
+                monitor.role_db(self.desk, role, self.home),
+                "select json_extract(r.value, '$.result.final_response') from session_admissions a "
+                "join state_meta r on r.key='gateway.admission.result.v1.' || a.admission_id "
+                "where a.target_session_id=? and a.request_id=? and a.admission_id=? "
+                "and a.status='terminal' and a.outcome='completed'",
+                (sid, request, admission))
         except RuntimeError:
             return None
-        text = found[0][0] if found else None
-        return text if isinstance(text, str) else None
+        text = found[0][0] if len(found) == 1 else None
+        return text if isinstance(text, str) and 0 < len(text) <= 4096 else None
 
     async def wait_idle(self, rows, problems):
         deadline = time.monotonic() + self.args.timeout

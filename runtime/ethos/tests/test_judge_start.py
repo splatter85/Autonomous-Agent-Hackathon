@@ -53,6 +53,7 @@ class FakeHermes:
             db.parent.mkdir(parents=True, exist_ok=True)
             with contextlib.closing(sqlite3.connect(db)) as con, con:
                 con.execute('create table sessions (id text, last_activity_at real, user_id text)')
+                con.execute('create table state_meta (key text primary key, value text)')
                 con.execute('create table session_admissions (seq integer primary key, admission_id text, '
                             'target_session_id text, request_id text, status text, outcome text, generation int, '
                             'principal_id text, payload_json text)')
@@ -100,8 +101,12 @@ class FakeHermes:
                     con.execute('insert into session_admissions (admission_id, target_session_id, request_id, status, '
                                 'outcome, generation) values (?, ?, ?, ?, ?, ?)',
                                 (f'adm-{len(fake.submits)}', sid, params['input_id'], 'terminal', outcome, 1))
+                    con.execute('insert into state_meta (key, value) values (?, ?)',
+                                (f'gateway.admission.result.v1.adm-{len(fake.submits)}',
+                                 json.dumps({'result': {'final_response': f'{role}: enrolled. No access problem.'}})))
+                    # A different transcript line must not count for this admission.
                     con.execute('insert into messages (session_id, role, content, timestamp) values (?, ?, ?, ?)',
-                                (sid, 'assistant', f'{role}: enrolled. No access problem.', time.time()))
+                                (sid, 'assistant', 'An unrelated later transcript message.', time.time()))
                 return {'admission_id': f'adm-{len(fake.submits)}'}, None
 
             async def close(self):
@@ -253,6 +258,41 @@ class StartTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(key_path.read_bytes(), key)
         self.assertIn('kept the existing key', out)
+
+    def test_enrollment_ack_supports_exact_intake_hold_and_rejects_ambiguity(self):
+        hold = ('No access problem - Run is off, no item is opened, and I am ending my turn '
+                'without starting work.')
+        header = ('Role: ETHOS Work Intake (v15) - my notes do name the work-orders folder (desk/work-orders) '
+                  'and the review-pile folder (desk/review-pile).')
+        for reply in (header + '\n' + hold, header + ' ' + hold, 'No access problem'):
+            self.assertTrue(start.confirms_enrollment_access('intake', reply), reply)
+        for reply in ('Not confirmed: ' + hold, hold + ' or so I hope.',
+                      'ACCESS PROBLEM: missing notes\n' + hold, 'access problem: missing notes\n' + hold,
+                      'Task instruction says there is "No access problem"', header.replace('Intake', 'Director') + ' ' + hold):
+            self.assertFalse(start.confirms_enrollment_access('intake', reply), reply)
+        self.assertFalse(start.confirms_enrollment_access('director', hold))
+
+    def test_only_matching_completed_native_result_qualifies_not_transcript_or_other_admission(self):
+        self.assertEqual(self.run_start()[0], 0)
+        runner = start.Start(self.desk, self.args(), 'retry')
+        rows = runner.bindings()
+        state = runner.load_state()
+        sid = rows['intake']['session_id']
+        aid = state['roles']['intake']['admission_id']
+        req = state['roles']['intake']['input_id']
+        self.assertIn('No access problem', runner.last_reply('intake', rows))
+        db = self.hermes.db(start.INTAKE_PROFILE)
+        with contextlib.closing(sqlite3.connect(db)) as con, con:
+            con.execute("update session_admissions set outcome='failed' where admission_id=?", (aid,))
+        self.assertIsNone(runner.last_reply('intake', rows))
+        with contextlib.closing(sqlite3.connect(db)) as con, con:
+            con.execute("update session_admissions set outcome='completed', request_id=? where admission_id=?",
+                        ('different-request', aid))
+        self.assertIsNone(runner.last_reply('intake', rows))
+        with contextlib.closing(sqlite3.connect(db)) as con, con:
+            con.execute("update session_admissions set request_id=?, target_session_id=? where admission_id=?",
+                        (req, sid + '-different', aid))
+        self.assertIsNone(runner.last_reply('intake', rows))
 
     def test_a_second_run_resumes_without_a_second_monitor_watcher_enrollment_or_message(self):
         self.assertEqual(self.run_start()[0], 0)

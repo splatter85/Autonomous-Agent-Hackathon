@@ -241,6 +241,37 @@ def sealed_viewer(base, package, digest):
     return viewer
 
 
+def branded_handler(base, bridge, package=None):
+    upstream = base.handler_for(bridge)
+    icon = None
+    if package:
+        manifest, _ = base.read_object(package / "contest-release.json")
+        expected = manifest.get("files", {}).get("tools/desk.ico", {})
+        raw = base.read_bytes(package / "tools" / "desk.ico", 1_000_000)
+        if (expected.get("bytes") != len(raw)
+                or expected.get("sha256") != hashlib.sha256(raw).hexdigest()
+                or not raw.startswith(b"\x00\x00\x01\x00")):
+            raise base.Hold("The packaged briefcase icon differs from its pin")
+        icon = raw
+
+    class Handler(upstream):
+        def do_GET(self):
+            if self.path != "/favicon.ico" or icon is None:
+                return super().do_GET()
+            if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
+                self.send_error(421)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "image/x-icon")
+            self.send_header("Content-Length", str(len(icon)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(icon)
+
+    return Handler
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codex-source", type=Path, required=True)
@@ -272,7 +303,7 @@ def main():
                                latest.root, latest=latest)
     if bridge.repo != base.ordinary(args.codex_source):
         parser.error("The binding must identify the same verified Codex checkout")
-    with ThreadingHTTPServer(("127.0.0.1", args.port), base.handler_for(bridge)) as server:
+    with ThreadingHTTPServer(("127.0.0.1", args.port), branded_handler(base, bridge, args.package)) as server:
         server.serve_forever()
 
 
