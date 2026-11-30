@@ -732,7 +732,7 @@ def smtp_deliver(host: str, port: int, sender: str, recipients: list, data: byte
     """Send DATA once to HOST:PORT; returns the refused recipients. Shared with tools/feed.py."""
     where = f'{host}:{port}'
     try:
-        client = smtplib.SMTP(host, port, timeout=30)
+        client = smtplib.SMTP(host, port, timeout=30, local_hostname='localhost')
     except (OSError, smtplib.SMTPException) as exc:
         raise SmtpNotSent(f'could not connect to {where} ({exc}); nothing was sent') from None
     try:

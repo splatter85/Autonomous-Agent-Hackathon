@@ -41,7 +41,7 @@ class FakeSMTP:
     """A loopback SMTP sink that records each accepted message, enough for smtplib."""
 
     def __init__(self):
-        self.messages, self.connections = [], 0
+        self.messages, self.connections, self.greetings = [], 0, []
         self.sock = socket.socket()
         self.sock.bind(('127.0.0.1', 0))
         self.sock.listen()
@@ -69,6 +69,8 @@ class FakeSMTP:
                         envelope = {'from': line, 'rcpt': []}
                     elif verb == b'RCPT':
                         envelope['rcpt'].append(line)
+                    elif verb in (b'EHLO', b'HELO'):
+                        self.greetings.append(line.split()[1] if len(line.split()) > 1 else b'')
                     if verb == b'DATA':
                         conn.sendall(b'354 go\r\n')
                         data = []

@@ -208,7 +208,7 @@ def main(argv=None) -> int:
         print(f'{"would send" if args.dry_run else "sending"}: {message["Subject"]!r} from {SENDER} to {mailbox} '
               f'via {host}:{port}, Message-ID {message["Message-ID"]}')
         if not args.dry_run:
-            with smtplib.SMTP(host, port, timeout=30) as smtp:
+            with smtplib.SMTP(host, port, timeout=30, local_hostname='localhost') as smtp:
                 smtp.send_message(message)
         py = f'"{command_path(sys.executable)}" -B'
         d = command_path(desk)

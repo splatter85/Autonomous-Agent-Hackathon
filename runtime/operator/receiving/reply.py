@@ -167,7 +167,7 @@ def smtp_endpoint(root: Path, host=None, port=None) -> tuple[str, int]:
 
 
 def smtp_transport(host: str, port: int, sender: str, recipients: list, data: bytes) -> None:
-    with smtplib.SMTP(host, port, timeout=10) as smtp:
+    with smtplib.SMTP(host, port, timeout=10, local_hostname='localhost') as smtp:
         refused = smtp.sendmail(sender, recipients, data)
     if refused:
         raise smtplib.SMTPRecipientsRefused(refused)

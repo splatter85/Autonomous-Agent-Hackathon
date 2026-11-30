@@ -385,6 +385,7 @@ class FinishTest(OrderStepCase):
         (message,) = self.smtp.messages
         parsed = message_from_bytes(message['data'], policy=policy.default)
         self.assertEqual((parsed['To'], parsed['In-Reply-To']), (SENDER, ORIGINAL_ID))
+        self.assertEqual(set(self.smtp.greetings), {b'localhost'})  # never this machine's host name
         self.assertEqual(out['evidence'], [REPORT, 'output/replies/000001.eml', 'output/receiving-ledger.json'])
         self.assertEqual(out['next_order'], '000002')
         self.assertIsNone(self.status()['current_task'])
