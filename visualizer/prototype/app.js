@@ -252,7 +252,10 @@ function clearReceiving(reason,{forget=false}={}){
 async function demonstrateReceipt(item,route,token){
  const request=receiving.offer({id:'demo-'+demoGeneration+'-'+item,item,route,mode:'demo'});
  const result=await request.done;
- if(token!==epoch||!result.completed)throw cancelled;
+ // Room and motion preference changes may dismiss the cosmetic arrival while
+ // the same demonstration remains valid. Stop, reset and stale epochs must
+ // still cancel the work rather than manufacture a receipt.
+ if(token!==epoch||(!result.completed&&!['room-change','reduced-motion'].includes(result.reason)))throw cancelled;
 }
 function trace(kind,detail={}){visualTrace.push({kind,epoch,visualMs:performance.now(),animationMs:animationTime,...detail});if(visualTrace.length>5000)visualTrace.splice(0,1000);}
 function cue(name,options={}){
