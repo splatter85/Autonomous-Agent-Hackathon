@@ -137,3 +137,27 @@ test('light follows visible tube travel and shadows stay on the desk under their
   update('incoming',{...pose,x:150,y:250});assert.equal(tube.children[0].attrs.display,'inline');
   update('incoming',{...pose,x:150,y:250},'left');assert.equal(tube.children[0].attrs.display,'none');
 });
+
+test('cast contact shadows follow visible arm depth and clear stale anchors',()=>{
+  const deskPropsLayer=new Node(),propsLayer=new Node(),defs=new Node();
+  const props={incoming:new Node()};
+  for(const name of ['paper','note','pen','cap','capsule','stamp']){
+    props[name]=new Node();deskPropsLayer.append(props[name]);
+  }
+  propsLayer.append(props.incoming);
+  const {setCastContact}=installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id:n=>'test-'+n});
+  const [body,left,right]=deskPropsLayer.children[0].children[0].children;
+  const anchors={seat:{x:768},leftGrip:{x:650,y:610},rightGrip:{x:890,y:606},rightFingertip:{x:900,y:610}};
+  setCastContact(anchors,{leftArmDepth:'front',rightArmDepth:'front'});
+  assert.deepEqual([body,left,right].map(n=>n.attrs.display),['inline','inline','inline']);
+  setCastContact(anchors,{leftArmDepth:'front',rightArmDepth:'behind'});
+  assert.deepEqual([body,left,right].map(n=>n.attrs.display),['inline','inline','none']);
+  setCastContact(anchors,{armDepth:'behind',rightArmDepth:'front'});
+  assert.deepEqual([body,left,right].map(n=>n.attrs.display),['inline','none','inline']);
+  setCastContact(anchors,{},true);
+  assert.deepEqual([body,left,right].map(n=>n.attrs.display),['none','none','none']);
+  setCastContact(anchors,{});
+  assert.deepEqual([body,left,right].map(n=>n.attrs.display),['inline','inline','inline']);
+  setCastContact({});
+  assert.deepEqual([body,left,right].map(n=>n.attrs.display),['none','none','none']);
+});

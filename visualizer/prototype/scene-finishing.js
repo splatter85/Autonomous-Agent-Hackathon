@@ -37,15 +37,17 @@ export function installSceneFinishing({defs,deskPropsLayer,propsLayer,props,id})
   for(const side of ['left','right']){
     hands[side]=add(cast,'ellipse',{'data-shadow-hand':side,fill:shadow,display:'none'});
   }
-  function setCastContact(anchors={}){
+  function setCastContact(anchors={},pose={},hidden=false){
     const seat=anchors.seat;
-    if(Number.isFinite(seat?.x)){
-      bodyShadow.setAttribute('display','inline');
+    const bodyVisible=!hidden&&Number.isFinite(seat?.x);
+    bodyShadow.setAttribute('display',bodyVisible?'inline':'none');
+    if(bodyVisible){
       bodyShadow.setAttribute('cx',seat.x+6);bodyShadow.setAttribute('cy',535);
     }
     for(const side of ['left','right']){
       const point=anchors[side+'Grip'],finger=anchors[side+'Fingertip'];
-      const valid=Number.isFinite(point?.x)&&Number.isFinite(point?.y)&&point.y>=465&&point.y<790;
+      const depth=pose[side+'ArmDepth']??pose.armDepth;
+      const valid=!hidden&&depth!=='behind'&&Number.isFinite(point?.x)&&Number.isFinite(point?.y)&&point.y>=465&&point.y<790;
       const pool=hands[side];
       pool.setAttribute('display',valid?'inline':'none');
       if(!valid)continue;
