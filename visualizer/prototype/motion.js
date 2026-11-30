@@ -1,5 +1,14 @@
 /** Shared contact solver and deterministic cosmetic motion; no operational state. */
 const rad = Math.PI / 180;
+export const WRITING_PEN_ROTATION=140;
+// Keep the same barrel angle relative to the opposed pads as the hand rolls.
+export const WRITING_HAND_ROTATION=WRITING_PEN_ROTATION-99;
+export const PEN_PINCH=Object.freeze({x:-26,y:0});
+
+export function penGripAtNib(nib,rotation=WRITING_PEN_ROTATION,angle=WRITING_HAND_ROTATION){
+  return {x:nib.x+PEN_PINCH.x*Math.cos(rotation*rad),y:nib.y+PEN_PINCH.x*Math.sin(rotation*rad),angle};
+}
+
 const clamp = (n,a,b)=>Math.max(a,Math.min(b,n));
 const specs = {
   left:{shoulder:[395,582],elbow:[281,724],wrist:[325,819],grip:[356,867]},

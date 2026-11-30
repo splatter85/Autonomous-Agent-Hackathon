@@ -1,4 +1,4 @@
-import {smoothstep} from './motion.js';
+import {smoothstep,WRITING_PEN_ROTATION} from './motion.js';
 
 const HANDOFF_MS=1800;
 const PEN_PICKUP_MS=620;
@@ -55,7 +55,7 @@ export function createObservedPaper(anchors){
   const tipX=mat.x-26+50*(stroke-lift);
   const tipY=mat.y-22+8*row+2.5*Math.sin(stroke*8*Math.PI)-9*Math.sin(lift*Math.PI);
   const pen={x:mix(anchors.restingPen.x,tipX,pickup),y:mix(anchors.restingPen.y,tipY,pickup),
-   rotation:mix(anchors.restingPen.rotation,117,pickup)};
+   rotation:mix(anchors.restingPen.rotation,WRITING_PEN_ROTATION,pickup)};
   return {stage:'writing',paper:mat,pen,pickup};
  }
 
