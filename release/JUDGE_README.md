@@ -23,7 +23,9 @@ Look for 20 washers short on the dock and four extra brackets. To inspect the bu
 
 **Boss’s Calendar** is a read-only view of the desk’s local synthetic bookings (`output/calendar/calendar.json` inside the desk folder). No account or external calendar is connected. On a marked loopback demo desk, select an input rate and **Receiving + calendar** to mix synthetic invites into arrivals. **Send Test Job** remains a single receiving email.
 
-**STOP** in an enabled Viewer, or the generated **Stop Desk** shortcut, signs the existing owner STOP. The live owner hold takes priority over queued work. Closing the window alone does not stop the desk. Use the generated **Launch Desk** shortcut in this desk folder to reopen the same selection.
+**STOP** in an enabled Viewer, or the generated **Stop Desk** shortcut, signs the existing owner STOP. The hold blocks new admissions; an operation already accepted by a harness or local transport can still finish. Closing the window alone does not stop the desk. Use the generated **Launch Desk** shortcut in this desk folder to reopen the same selection.
+
+In **Scene**, the equipment preset selects matched photographic intake, tube and desk equipment. Independent design choices can be mixed without moving any paper or capsule contact points. **Tube finish** is separate from the shapes.
 
 ## Exact release identity
 
@@ -49,6 +51,6 @@ The release handoff supplied with this build names the exact tests, isolated rea
 
 ### Optional Codex Viewer connection
 
-This package's one-click setup is for Hermes. An existing, independently enrolled local Codex test desk can use the same exported Viewer with `tools/codex_desk_live.py`. The adapter reads the pinned Codex runtime's native evidence to animate receipts and completed work. It does not enroll Codex roles, arm a desk, send mail, or install credentials. It needs the exact clean Codex bridge checkout, a binding verified for its project, worker and current signed Run, and the packaged Viewer release pointer. Run `python -B tools/codex_desk_live.py --help` for the local binding options. The Boss's Calendar demo is supported by the Hermes desk; this adapter does not expose a Codex calendar.
+This package's setup is for Hermes. An existing, independently enrolled local Codex test desk can use the same exported Viewer with `tools/codex_desk_live.py`. The adapter reads the pinned Codex runtime's native evidence to animate receipts and completed work. It does not enroll Codex roles, arm a desk, send mail, or install credentials. It needs the exact clean Codex bridge checkout, a binding verified for its project, worker and current signed Run, and this package's manifest digest. Run `python -B tools/codex_desk_live.py --help` for the local binding options. The Boss's Calendar demo is supported by the Hermes desk; this adapter does not expose a Codex calendar.
 
 Read `AGENT.md` for role scope, `SAFETY.md` for the actual controls and their limits, and `THIRD_PARTY_NOTICES.md` for the runtime and test-material attribution. Hermes and Mailpit are supplied separately. No model key or commercial soundtrack is included.

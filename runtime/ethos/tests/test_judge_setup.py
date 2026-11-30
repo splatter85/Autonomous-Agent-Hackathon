@@ -192,11 +192,12 @@ class EnrollDryRunTest(Scratch):
         self.assertEqual(code, 0, out)
         self.assertEqual(before, sorted(p.relative_to(self.desk) for p in self.desk.rglob('*')))
         for argv in fake.calls:  # only read-only Hermes queries ran
-            self.assertTrue(argv[1:] == ['--version'] or argv[1:3] in (['profile', 'show'], ['config', 'get']), argv)
-        self.assertIn(['hermes', 'profile', 'show', enroll.INTAKE_PROFILE], fake.calls)
-        for needed in ('hermes profile create agentware-v15-work-intake --no-alias',
+            self.assertTrue(argv[1:] == ['--version'] or (argv[1:3] == ['-p', 'default'] and
+                            argv[3:5] in (['profile', 'show'], ['config', 'get'])), argv)
+        self.assertIn(['hermes', '-p', 'default', 'profile', 'show', enroll.INTAKE_PROFILE], fake.calls)
+        self.assertNotIn('hermes -p default config set compression.', out)
+        for needed in ('hermes -p default profile create agentware-v15-work-intake --no-alias',
                        'config set approvals.mode smart', 'config set agent.max_turns unlimited',
-                       'hermes config set compression.proactive_prune_tokens 40000',
                        '-p agentware-v15-work-intake config set compression.proactive_prune_tokens 40000',
                        'config set compression.proactive_prune_min_result_chars 1500',
                        'config set compression.threshold_tokens 200000',
@@ -204,7 +205,7 @@ class EnrollDryRunTest(Scratch):
                        'config set auxiliary.background_review.enabled false',
                        '"title": "ETHOS Worker (v15)", "source": "cli"', '"reasoning": "medium"}',
                        'would write: operator/runtime.json',
-                       'hermes gateway ensure --json', 'hermes -p agentware-v15-work-intake gateway ensure --json',
+                       'hermes -p default gateway ensure --json', 'hermes -p agentware-v15-work-intake gateway ensure --json',
                        'session.create {"title": "ETHOS Worker (v15)", "source": "cli"',
                        '"provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "reasoning": "high"',
                        '"toolsets": ["file"]', 'role_notes.py', 'held (standby)', 'TASK_BOUNDARY.md',
@@ -229,7 +230,7 @@ class EnrollDryRunTest(Scratch):
         self.prepared_desk()
         code, out, fake = self.dry_run('--role-guard')
         self.assertEqual(code, 0, out)
-        self.assertIn(['hermes', 'config', 'get', 'plugins.entries.ethos-role-scope.settings', '--json'], fake.calls)
+        self.assertIn(['hermes', '-p', 'default', 'config', 'get', 'plugins.entries.ethos-role-scope.settings', '--json'], fake.calls)
         for needed in ('plugins.entries.ethos-role-scope.settings.ethos_runtime',
                        'plugins.entries.ethos-role-scope.settings.continuity_session_id',
                        'plugins enable ethos-role-scope --no-allow-tool-override',
@@ -272,10 +273,10 @@ class EnrollDryRunTest(Scratch):
         code, out, _ = self.dry_run('--provider', 'openai-api', '--model', 'gpt-x', '--reasoning', 'xhigh')
         self.assertEqual(code, 0)
         self.assertIn('"provider": "openai-api", "model": "gpt-x", "reasoning": "xhigh"', out)
-        self.assertIn("WARNING: `hermes model` names provider 'openrouter'", out)
+        self.assertIn("Hermes default provider: 'openrouter'; desk routes: openai-api.", out)
         code, out, _ = self.dry_run(fake=FakeHermes(provider=None))
         self.assertEqual(code, 0)
-        self.assertIn('names provider None', out)
+        self.assertIn('Hermes default provider: None', out)
 
     def test_intake_profile_is_not_a_choice(self):
         self.prepared_desk()
@@ -405,7 +406,7 @@ class EnrollReadbackTest(EnrollHomes):
         (self.desk / 'role-routes.json').write_text('{}', encoding='utf-8')
         done = self.role_notes('--qualified')
         self.assertEqual(done.returncode, 1)
-        self.assertIn('ethos.role-routes.v1', done.stderr)
+        self.assertIn('native role routes v1', done.stderr)
         (self.desk / 'role-routes.json').write_bytes(good)
         done = self.role_notes('--qualified')
         self.assertEqual(done.returncode, 0, done.stderr)
@@ -459,7 +460,7 @@ class EnrollRunTest(EnrollHomes):
         code, out = self.enroll(fake, '--resume')
         self.assertEqual(code, 0, out)
         self.assertIn('ENROLL OK', out)
-        self.assertEqual(sum(argv[1:3] == ['profile', 'create'] for argv in fake.calls), 1)
+        self.assertEqual(sum(argv[1:5] == ['-p', 'default', 'profile', 'create'] for argv in fake.calls), 1)
         for role in enroll.ROLES:
             note = (self.desk if role == 'worker' else self.desk / 'roles' / role) / 'AGENTS.md'
             self.assertIn('Remain in standby', note.read_text(encoding='utf-8'))
@@ -498,7 +499,7 @@ class EnrollRunTest(EnrollHomes):
         self.assertEqual(role_scope['worker_session_id'], SIDS['worker'])
         self.assertEqual(role_scope['continuity_session_id'], SIDS['continuity'])
         self.assertTrue((self.homes['default'] / 'plugins' / 'ethos-role-scope').is_dir())
-        self.assertIn(['hermes', 'plugins', 'enable', 'ethos-role-scope', '--no-allow-tool-override'], fake.calls)
+        self.assertIn(['hermes', '-p', 'default', 'plugins', 'enable', 'ethos-role-scope', '--no-allow-tool-override'], fake.calls)
         self.assertTrue((self.homes[enroll.INTAKE_PROFILE] / 'plugins' / 'ethos-intake-scope').is_dir())
 
     def test_gateway_and_json_errors_end_with_the_step_and_resume_not_a_traceback(self):

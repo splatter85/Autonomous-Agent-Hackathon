@@ -123,7 +123,7 @@ class Processes:
             owner = owner_controls.apply_safely(self.desk, Path(os.environ['HERMES_HOME']))
             start.write_json(directory / monitor.SUPERVISOR, {'supervisor_pid': 4242, 'child_pid': 4343,
                                                                'state': 'running'}, replace=True)
-            start.write_json(directory / monitor.CHILD, {'state': 'running', 'at': time.time(), 'records': {},
+            start.write_json(directory / monitor.CHILD, {'state': 'running', 'guarded': True, 'at': time.time(), 'records': {},
                                                           'owner_controls': owner}, replace=True)
         else:
             self.watcher_live = True
@@ -265,11 +265,11 @@ class StartTest(unittest.TestCase):
         self.assertIn('existing enrollment reused', out)
         self.assertEqual(len(self.hermes.submits), 4)
         self.assertIn('READY', out)
-        # A desk enrolled before the context limits existed gets them; a third start finds them in place.
-        for profile in ('default', start.INTAKE_PROFILE):
-            for key, value in start.enroll.CONTEXT_LIMITS:
-                self.assertEqual(self.settings[(profile, key)], json.loads(value))
-        self.assertIn('context limits set: default compression.proactive_prune_tokens', out)
+        # The dedicated Intake profile gets token controls; the user's default stays as found.
+        for key, value in start.enroll.CONTEXT_LIMITS:
+            self.assertEqual(self.settings[(start.INTAKE_PROFILE, key)], json.loads(value))
+            self.assertNotIn(('default', key), self.settings)
+        self.assertIn(f'context limits set: {start.INTAKE_PROFILE} compression.proactive_prune_tokens', out)
         code, out = self.run_start()
         self.assertEqual(code, 0, out)
         self.assertIn('context limits already in place', out)

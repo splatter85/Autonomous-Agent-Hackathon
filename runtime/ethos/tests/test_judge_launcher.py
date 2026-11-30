@@ -169,9 +169,9 @@ class JudgeFlowTest(unittest.TestCase):
         self.assertEqual(out.count('READY:'), 1)
         self.assertNotIn('READY: four roles enrolled', out)  # start.py's own page is not shown
         self.assertNotIn('NOT READY', out)
-        self.assertEqual(len(self.prompts), 2)  # Hermes and the provider, then the Intake key
-        for text in ('hermes model', 'hermes gateway ensure', 'never asks for, reads or stores a model key',
-                     f'hermes -p {INTAKE} model'):
+        self.assertEqual(len(self.prompts), 1)  # use the ready Intake profile without asking for credentials
+        for text in ('hermes gateway ensure', 'does not ask for, read or store credentials',
+                     'model-free Viewer preview of saved work'):
             self.assertIn(text, out)
         self.assertEqual(self.enroll_calls, [[]])
         self.assertEqual([role for role, _, _ in self.hermes.submits], list(ROLES))
@@ -202,7 +202,7 @@ class JudgeFlowTest(unittest.TestCase):
         code, out, error = self.run_judge()
         self.assertIsNone(error, out)
         self.assertEqual(code, 0)
-        self.assertEqual(len(self.prompts), 2)  # no new wait: enrolled, and the Intake key was confirmed
+        self.assertEqual(len(self.prompts), 1)  # no new wait: both existing routes are ready
         self.assertIn('already enrolled: not waiting', out)
         self.assertEqual(self.enroll_calls, [[]])  # no second enrollment, so no second set of sessions
         self.assertEqual((self.desk / 'role-bindings.json').read_bytes(), bindings)
@@ -263,7 +263,7 @@ class JudgeFlowTest(unittest.TestCase):
         self.settings[(INTAKE, 'model.provider')] = None
         code, out, error = self.run_judge()
         self.assertEqual(code, 1)
-        self.assertIn(f'hermes -p {INTAKE} model', error.action)
+        self.assertIn('sign in through Hermes itself', error.action)
         self.assertEqual(self.hermes.submits, [])
         self.assertNotIn('READY:', out)
         # Fixed in Hermes, the same double click goes on from there and asks again.
@@ -291,14 +291,9 @@ class JudgeFlowTest(unittest.TestCase):
         for name in ('setup/Desk folders', 'setup/Mailpit', 'setup/Start steps', 'setup/Viewer', 'setup/Readiness'):
             self.assertRegex(log, rf'time {name}[^:]*: \d+\.\d s ok')
         run = json.loads((self.desk / launch.LAUNCH_DIR / judge.TIMING_FILE).read_bytes())['runs'][-1]
-        self.assertEqual([w['what'] for w in run['judge_waits']], ['hermes and provider', 'intake key'])
-        self.assertGreaterEqual(run['totals']['judge'], 0.1)
+        self.assertEqual([w['what'] for w in run['judge_waits']], ['hermes and provider'])
+        self.assertGreaterEqual(run['totals']['judge'], 0.05)
         self.assertEqual(set(run['totals']), {'prerequisites', 'setup', 'judge', 'wall'})
-        start_steps = sum(r['seconds'] for r in run['steps'] if r['step'].startswith('Start steps'))
-        intake_wait = run['judge_waits'][1]['seconds']
-        self.assertLessEqual(run['totals']['setup'], round(sum(r['seconds'] for r in run['steps']
-                                                                if r['group'] == 'setup'), 1))
-        self.assertGreaterEqual(start_steps, intake_wait)  # the Intake wait sits inside the start steps
 
     def test_the_agent_prompt_is_bounded_and_read_only(self):
         prompt = judge.agent_prompt(self.desk)
@@ -316,7 +311,7 @@ class PrerequisitesTest(unittest.TestCase):
 
         def run(argv, timeout=60):
             calls.append(list(argv))
-            tail = argv[1:]
+            tail = argv[3:] if argv[1:3] == ['-p', 'default'] else argv[1:]
             if tail == ['--version']:
                 return argparse.Namespace(returncode=0, stdout=version, stderr='')
             if tail[:3] == ['config', 'get', 'model.provider']:
@@ -341,8 +336,8 @@ class PrerequisitesTest(unittest.TestCase):
         flat = ' '.join(' '.join(c) for c in calls)
         for never in ('auth', '.env', 'api_key', 'model --'):
             self.assertNotIn(never, flat)
-        self.assertIn(['C:/bin/hermes.exe', 'config', 'get', 'model.provider', '--json'], calls)
-        self.assertIn(['C:/bin/hermes.exe', 'gateway', 'ensure', '--json'], calls)
+        self.assertIn(['C:/bin/hermes.exe', '-p', 'default', 'config', 'get', 'model.provider', '--json'], calls)
+        self.assertIn(['C:/bin/hermes.exe', '-p', 'default', 'gateway', 'ensure', '--json'], calls)
 
     def test_no_provider_names_hermes_model_and_skips_the_gateway(self):
         calls, run = self.fake(provider=None, image=1)
@@ -351,8 +346,8 @@ class PrerequisitesTest(unittest.TestCase):
         self.assertTrue(checks.image_missing)
         name, detail, action = checks.first_gap()
         self.assertEqual(name, 'Hermes provider')
-        self.assertIn('`hermes model`', action)
-        self.assertNotIn(['C:/bin/hermes.exe', 'gateway', 'ensure', '--json'], calls)
+        self.assertIn('signed-in Hermes', action)
+        self.assertNotIn(['C:/bin/hermes.exe', '-p', 'default', 'gateway', 'ensure', '--json'], calls)
         self.assertTrue(any('MISS' in line and 'gateway' in line for line in checks.lines()))
 
     def test_an_untested_hermes_version_stops_unless_allowed(self):

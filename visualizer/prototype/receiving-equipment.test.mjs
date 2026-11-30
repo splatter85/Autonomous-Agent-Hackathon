@@ -7,6 +7,7 @@ import {RECEIVING_GEOMETRY as G,MACHINE_CHOICES,PIPE_CHOICES,DEFAULT_RECEIVING_S
 class Element {
   constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.attrs={};this.children=[];}
   setAttribute(name,value){this.attrs[name]=String(value);}
+  getAttribute(name){return this.attrs[name]??null;}
   append(el){el.remove();el.parent=this;this.children.push(el);}
   remove(){
     if(this.parent){this.parent.children=this.parent.children.filter(node=>node!==this);this.parent=null;}
@@ -120,4 +121,28 @@ test('selection validation is atomic, lifecycle is idempotent, and style switche
   assert.deepEqual(tree.children,original);
   assert.equal(pending.parent,pendingParent);
   assert.equal(pending.nextSibling,pendingNext);
+});
+test('matched presets point at registered packaged artwork while mixed styling restores vectors',()=>{
+  const {svg,tree}=workstation(),photo=svg.ownerDocument.createElementNS(null,'image');
+  photo.setAttribute('data-equipment-photo','');
+  photo.setAttribute('data-equipment-photo-base','../assets/equipment-photographic/');
+  tree.append(photo);
+  const ui=installReceivingEquipment(svg),paper=svg.ownerDocument.createElementNS(null,'g');
+  ui.paperLayer.append(paper);
+  const manifest=readFileSync(new URL('../release-files.txt',import.meta.url),'utf8').split(/\r?\n/);
+  for(const {id,machine,inbound,outlet} of RECEIVING_STYLE_PRESETS){
+    ui.setStyles({machine,inbound,outlet});
+    assert.equal(photo.getAttribute('href'),'../assets/equipment-photographic/'+id+'.webp');
+    assert.equal(photo.getAttribute('display'),'inline');
+    assert.equal(svg.querySelector('[data-pipe-shell="inbound"]').getAttribute('data-pipe-style'),inbound);
+    assert.equal(svg.querySelector('[data-pipe-shell="outlet"]').getAttribute('data-pipe-style'),outlet);
+    assert.ok(manifest.includes('assets/equipment-photographic/'+id+'.webp'));
+    assert.equal(readFileSync(new URL('../assets/equipment-photographic/'+id+'.webp',import.meta.url)).subarray(8,12).toString(),'WEBP');
+    assert.equal(paper.parentNode,ui.paperLayer);
+  }
+  ui.setStyles({inbound:'classic'});
+  assert.equal(photo.getAttribute('display'),'none');
+  assert.equal(svg.querySelector('[data-pipe-shell="inbound"]').getAttribute('data-pipe-style'),'classic');
+  ui.dispose();
+  assert.equal(photo.getAttribute('display'),'none');
 });

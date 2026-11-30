@@ -1701,7 +1701,7 @@ async function connectObservationSource(){
   }
   observedPaper.observe(view,{status,animate:canAnimateObservedPaper(),time:animationTime,continuedFrom,paperCuts});
   drawObservedPaper();
-  const sourceScope=source.scope;
+  const sourceScope=observation.scope??source.scope;
   $('#source-status').textContent=`${feedLabel()} ${sourceScope.source} / ${sourceScope.run}. ${feedLabels[status]}. Worker ${sourceScope.worker}, queue ${sourceScope.queue}. Facets have separate availability.`;
   renderState();updateWorkload();
  }});
