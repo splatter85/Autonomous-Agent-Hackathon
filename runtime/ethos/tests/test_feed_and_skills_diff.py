@@ -71,7 +71,7 @@ class FeedBase(unittest.TestCase):
         (self.desk / 'mail.json').write_text(json.dumps(data))
 
     def hold(self, value):
-        (self.desk / 'current-objectives.json').write_text(json.dumps({'run': {'owner_hold': value}}))
+        (self.desk / 'current-objectives.json').write_text(json.dumps({'run': {'enabled': True, 'owner_hold': value}}))
 
     def deliver(self, host, port, sender, recipients, data):
         self.sent.append((host, port, sender, recipients, data))
