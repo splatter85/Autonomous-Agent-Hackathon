@@ -2,18 +2,16 @@
 
 A receiving desk run by four Hermes Agent chats. Supplier email (through a local Mailpit sandbox) and desk drops land in one inbox. **Intake**, which can only read and write files, turns each item into a work order. The **Worker** reconciles the packing slip, purchase order and dock count, writes a receiving report and replies in the same email thread. The **Director** advises and **Continuity** watches for stalls. A model-free monitor wakes the roles. An owner STOP halts the desk.
 
-## Judge quick start (Windows, double click)
+## Guided setup (Windows, Hermes)
 
-Status: run on the builder's prepared Windows PC with a real model on 2026-11-30: READY in about 3.5 minutes, and a second launch reused everything in 73 s ([measured times](docs/JUDGE_SETUP_TIMING.md#measured-results)). Not yet run on a clean machine.
+This is a **post-submission** branch. The original entry and ZIP are unchanged. See [what happened and how to run the original judge ZIP](docs/POST-SUBMISSION-INSTALLER.md).
 
-Double-click **`Start Agent Desk (Hermes).cmd`** in the repository folder. It uses the same setup pieces as `Setup.cmd --start` below, in one console page, and the window stays open at the end:
+1. Extract the files and double-click **Start Agent Desk (Hermes).cmd**. If Docker is missing, click **Get Docker Desktop**. Install it, open it, and click **Check again** when the engine is running.
+2. Setup starts the Hermes gateway if it is not already running. If sign-in is needed, finish it in Hermes itself and then click **Check again**. Agent Desk never asks for your password or API key.
+3. Choose **Model** and **Requested thinking** for Intake, Worker, Director, and Continuity. Cheap, Regular and Expensive presets appear when their model families are available from the connected provider. Click **Set up Agent Desk**. Hermes verifies each role during setup.
+4. When the Viewer opens, the new desk is stopped. In the Viewer, use **Start Work**, then send a test job. On repeat launches, setup reuses the desk's existing choices.
 
-1. **Hermes (you).** The page asks you to start Hermes and choose your model provider in Hermes yourself: `hermes model` (choose OpenRouter, the tested route, and enter your own key there), then `hermes gateway ensure`, or the same in Hermes Desktop. The page never asks for, reads or stores a key. Press Enter when done.
-2. **Checks.** 64-bit Python 3.12+, the pinned packages (installed if missing), Docker running and the pinned Mailpit image (pulled if missing), Hermes v0.23.4, the provider Hermes names (`hermes config get model.provider`, a name only), and a gateway that answers. Every gap is listed with its fix, and nothing is set up until all pass.
-3. **Setup.** The desk at `%USERPROFILE%\AgentDesk\judge-desk` (outside the repository; `--desk PATH` for another), Mailpit on loopback only (Compose project `agentware-judge`), the four role sessions, the per-desk owner key, one inbox watcher and one monitor, and one enrollment message per role. Midway it asks you once to enter your key for the new Intake profile: `hermes -p agentware-v15-work-intake model`.
-4. **READY** appears only after the Viewer answers and a final check has seen the sessions read back, every enrollment turn completed, the watcher and monitor running and Mailpit answering on loopback. The page then gives the three commands to run the sample (sign start, send, check) and one bounded, read-only agent prompt with where to paste it. If anything is missing it prints `NOT READY` with one `NEXT STEP` and starts nothing more.
-
-Double-clicking it again is safe: it reuses the desk, the sessions, the processes and the Viewer, and sends no enrollment message twice. Step times are in `<desk>\.launch\judge-timing.json`; see [judge setup timing](docs/JUDGE_SETUP_TIMING.md). Options: `--provider NAME --model MODEL` for another provider, `--allow-other-hermes` to try an untested Hermes version.
+64-bit Python 3.12+ with Tcl/Tk, Docker Desktop, Hermes, and internet access for dependency and image downloads are required. The guided flow is Hermes-only; it does not configure the optional Codex build. **Show details** reveals the underlying setup output if needed. Advanced users can still pass explicit flags to launch directly in Command Prompt.
 
 ## Quick start (Windows)
 

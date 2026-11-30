@@ -198,12 +198,19 @@ class Prerequisites:
         if not self.which('docker'):
             return self.add('Docker', False, 'docker is not on PATH',
                             'install Docker Desktop, start it and wait until it says it is running')
+        action = 'open Docker Desktop as your normal Windows user, wait for it to be ready'
         try:
-            ok = self.run(['docker', 'info', '--format', '{{.ServerVersion}}'], timeout=30).returncode == 0
-        except (OSError, subprocess.SubprocessError):
-            ok = False
-        if not self.add('Docker', ok, 'running' if ok else 'the Docker engine does not answer',
-                        'start Docker Desktop and wait until it says the engine is running'):
+            reply = self.run(['docker', 'info', '--format', '{{.ServerVersion}}'], timeout=30)
+            ok = reply.returncode == 0
+            lines = [line.strip() for line in (reply.stderr or '').splitlines() if line.strip()]
+            detail = lines[-1][:300] if lines else f'Docker CLI exit code {reply.returncode}'
+            if 'permission denied' in detail.lower() or 'access is denied' in detail.lower():
+                action = 'open Docker Desktop and Agent Desk from the same Windows account'
+        except subprocess.TimeoutExpired:
+            ok, detail = False, 'Docker did not respond within 30 seconds'
+        except (OSError, subprocess.SubprocessError) as exc:
+            ok, detail = False, str(exc)[:300]
+        if not self.add('Docker', ok, 'running' if ok else detail, action):
             return False
         image = mailpit_image()
         try:
@@ -228,6 +235,12 @@ class Prerequisites:
         version = found.group(1) if found else 'unknown'
         if version == bootstrap.TESTED_HERMES:
             return self.add('Hermes', True, f'v{version} (the tested version)')
+        if found:
+            candidate = tuple(map(int, version.split('.')))
+            tested = tuple(map(int, bootstrap.TESTED_HERMES.split('.')))
+            if candidate > tested:
+                return self.add('Hermes', True, f'v{version}: newer Hermes release; continuing to live checks '
+                                f'(release tested on v{bootstrap.TESTED_HERMES})')
         if self.args.allow_other_hermes:
             return self.add('Hermes', True, f'v{version}: UNVERIFIED (tested v{bootstrap.TESTED_HERMES}; allowed by '
                             '--allow-other-hermes)')
