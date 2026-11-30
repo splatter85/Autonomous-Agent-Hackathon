@@ -258,7 +258,7 @@ const audioNames = {
   'cart-roll':'Cart wheels','cart-chime':'Cart chime','top-contact':'Spinning top contact',
   'keepsake-contact':'Keepsake contact','joint-check':'Wrist check','duck-squeak':'Duck squeak',
   'pen-tap':'Pen tap','wake-soft':'Soft wake voice','wake-alarm':'Alarm clock','wake-bird':'Wake bird',
-  hat:'Party hat',fireworks:'Fireworks','desk-pop':'Fictional desk pop','desk-pop-impact':'Ceiling plaster and grit',popper:'Party popper',blower:'Paper blower',
+  hat:'Party hat',fireworks:'Fireworks (combined audition)','rocket-flight':'Rocket whistle','rocket-report':'Rocket report','desk-pop':'Fictional desk pop','desk-pop-impact':'Ceiling plaster and grit',popper:'Party popper',blower:'Paper blower',
   'office-lighter':'Lighter strike','office-drag':'Quiet drag','office-boss':'Bell’s reprimand','office-extinguish':'Stub extinguishes',
   'motif-success':'Success motif','motif-wonder':'Wonder motif','motif-rhythm':'Rhythm motif',
   director:'Director cue',continuity:'Continuity cue'

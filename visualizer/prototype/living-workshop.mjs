@@ -378,14 +378,19 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     const elapsed=lastTime-task.start;
     if(!witnessActor){witnessActor=mountColleague(rear,task.variant===1?'lark':'spool');witnessActor.g.setAttribute('data-desk-pop-witness',String(task.variant));}
     const shot=deskPop.snapshot(),age=shot?.fired?lastTime-shot.shotTime:-1;
-    const flinch=age>=0?Math.max(0,1-Math.abs(age-100)/350):0;
+    const flinch=age>=0?smoothstep(clamp(age/80))*(1-smoothstep(clamp((age-110)/440))):0;
+    const stare=age>=0?smoothstep(clamp((age-240)/240))*(1-smoothstep(clamp((age-1320)/350))):0;
     const enter=smoothstep(clamp(elapsed/900)),leave=smoothstep(clamp((elapsed-2950)/900));
     const left=task.variant===1,mark=left?530:1030,entry=left?-80:1616;
     const x=mark+(entry-mark)*(1-enter+leave),direction=left?-1:1;
     move(witnessActor.g,x,550+8*flinch,.83);witnessActor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.83,flinch*12*direction);
-    witnessActor.tiltHead(direction*(flinch*25-(age>350&&age<1500?11:0)));
-    const side=left?'right':'left';
-    witnessActor.arm(side,flinch>.2?{x:left?35:-35,y:-105}:undefined,flinch>.2?'wave':'relax');
+    witnessActor.tiltHead(direction*(flinch*25-stare*11+(left?0:stare*5*Math.sin(age*.021))));
+    for(const side of ['left','right']){
+      const home=witnessActor.restHand(side),sign=side==='right'?1:-1;
+      const weight=left?flinch:(side==='left'?Math.max(flinch,stare*.5):0);
+      if(home&&weight>0)witnessActor.arm(side,{x:home.x+(sign*35-home.x)*weight,y:home.y+(-105-home.y)*weight},'wave');
+      else witnessActor.arm(side);
+    }
    }
    const frame=deskPop.sample(lastTime);task.phase=frame.stage??'Preparing the prop';
    task.payoff=!!deskPop.snapshot()?.fired;task.visible=task.payoff;

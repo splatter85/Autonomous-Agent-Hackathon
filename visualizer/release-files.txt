@@ -95,6 +95,7 @@ prototype/music-tags.mjs
 prototype/office-story-audio.mjs
 prototype/country-wardrobe.mjs
 prototype/desk-pop-shot.mjs
+prototype/celebration-reach.mjs
 prototype/rocket-performance.mjs
 prototype/desk-pop-board.mjs
 prototype/worker-groove.mjs

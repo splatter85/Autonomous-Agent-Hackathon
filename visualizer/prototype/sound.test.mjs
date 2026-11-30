@@ -300,3 +300,17 @@ test('decorative contact cues use actual source position, occurrence identity an
   assert.equal(event('director','signal'),true);
   assert.equal(sources.at(-2).stopTime,1.013);
 });
+
+
+test('rocket report may replace only its own played whistle, and cannot revive a cancelled episode',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  assert.ok(event('rocket-flight','r-flight',{decorative:true}));advance(140);
+  assert.equal(event('rocket-report','foreign-report',{decorative:true,follows:'r-flight'}),false);
+  assert.ok(event('rocket-report','r-report',{decorative:true,follows:'r-flight'}));
+  assert.ok(sources[0].stopTime>1);assert.equal(sound.snapshot().active,1);
+  sound.cancelByPrefix('r-');advance(3100);
+  assert.ok(event('rocket-flight','cut-flight',{decorative:true}));advance(140);sound.cancelByPrefix('cut-');
+  assert.equal(event('rocket-report','cut-report',{decorative:true,follows:'cut-flight'}),false);
+  advance(3100);assert.ok(event('rocket-flight','slow-flight',{decorative:true}));advance(1000);
+  assert.ok(event('rocket-report','slow-report',{decorative:true,follows:'slow-flight'}));
+});

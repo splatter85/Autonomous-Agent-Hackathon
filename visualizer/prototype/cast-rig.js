@@ -50,18 +50,18 @@ function placeLink(node, a, b, from, to, thickness) {
   transform(node,m);
 }
 
-function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0) {
+function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0, exactBranch = null) {
   const dx=wrist.x-shoulder.x, dy=wrist.y-shoulder.y;
   const d=Math.max(.0001,Math.hypot(dx,dy));
   // A fixed-view source cannot articulate perspective and depth. Long reaches
   // extend the links just enough to retain actual grip registration. Short
   // reaches foreshorten the longer bone and keep the joint inside both ends.
-  const stretch=Math.max(1,d/(upper+lower)*1.001);
+  const stretch=Math.max(1,d/(upper+lower)*(exactBranch===null?1.001:1));
   const a=Math.min(upper*stretch,lower*stretch+d*.97);
   const b=Math.min(lower*stretch,a+d*.97);
   const along=(a*a-b*b+d*d)/(2*d);
   // Turning the elbow through depth foreshortens its projected bend.
-  const swivel=Math.cos(Math.PI*inwardAmount);
+  const swivel=exactBranch===null?Math.cos(Math.PI*inwardAmount):exactBranch;
   const across=Math.sqrt(Math.max(0,a*a-along*along))*(side==='left'?1:-1)*swivel;
   return { x:shoulder.x+(along*dx-across*dy)/d, y:shoulder.y+(along*dy+across*dx)/d, stretch };
 }
@@ -359,11 +359,14 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       // to bend outward while the palms stay registered to the desk.
       // Ease it away with the resting pose; all held-object reaches retain
       // the original calibrated links and exact grip coordinates.
-      const relaxedLength=character==='aureus'&&!decorative?1+.15*restWeight:1;
+      const requestedScale=next[side+'CelebrationLinkScale']??(mode==='pistol'?next[side+'PistolLinkScale']:null);
+      const celebrationScale=decorative&&Number.isFinite(requestedScale)?Math.min(1.15,Math.max(1,requestedScale)):null;
+      const relaxedLength=celebrationScale??(character==='aureus'&&!decorative?1+.15*restWeight:1);
       const requestedInward=next[side+'ElbowInward'];
       const inwardAmount=(character==='atlas'||mode==='pistol')&&Number.isFinite(requestedInward)
         ?Math.max(0,Math.min(1,requestedInward)):0;
-      let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount);
+      const branch=mode==='pistol'&&decorative&&[1,-1].includes(next[side+'PistolBranch'])?next[side+'PistolBranch']:null;
+      let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount,branch);
       const restDrop=character==='nexus'?Math.max(0,Math.min(8,next.shoulderRestDrop??0)):0;
       const lifted=liftShoulderKeepingWrist(shoulder,elbow,wrist,(next[side+'ShoulderLift']??0)-restDrop);
       shoulder=lifted.shoulder;elbow={...elbow,...lifted.elbow};
@@ -403,6 +406,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
     setPose,getGazeFrame:()=>({...gazeFrame}),getGripPose:side=>visibleGrips[side]?{...visibleGrips[side]}:undefined,getGripLayer:side=>arms[side]?.propLayer,
     solveDecorativeContact:supportsDecorativeReach?solveDecorativeContact:undefined,
     getAttachments:()=>attachment.read(),
+    getDecorativeArmGeometry:side=>supportsDecorativeReach?{lengths:armLengths(side),shoulder:{...world[side+'Shoulder']}}:null,
     getAnchors:()=>({neck:{x:spec.neck[0],y:spec.neck[1]},...structuredClone(world)}),
     destroy(){driver.destroy();body.remove();front.remove();}
   };

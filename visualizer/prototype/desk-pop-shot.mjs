@@ -1,5 +1,6 @@
 import {propAtGrip,smoothstep} from './motion.js';
 import {ceilingAim,ceilingHit,CEILING_IMPACT_DELAY_MS,mountCeilingImpact} from './ceiling-impact.mjs';
+import {planPistolReach,samplePistolReach} from './celebration-reach.mjs';
 
 export const DESK_POP_DURATION_MS=4000;
 export const DESK_POP_SHOT_MS=1850;
@@ -21,10 +22,19 @@ function artFor(scene,id,character){
   const prop=add(scene.storageLayer,'g',{'data-celebration':'desk-pop','data-hand-owned':'right',display:'none','pointer-events':'none'});
   // A stylized underside hand view uses the actual wrist-to-grip vector.
   const finish={pixel:['#edf0ed','#aab1af','#34393c'],nexus:['#ccd2d4','#889399','#3b4347'],atlas:['#9caeaf','#637b80','#263b3e'],aureus:['#c8a35e','#876734','#473623']}[character]??['#edf0ed','#aab1af','#34393c'];
+  const palette={pixel:['#fffdf5','#bdc8c9','#778386'],nexus:['#ecf2f4','#9baab0','#536069'],atlas:['#d1e0db','#8aabae','#354b54'],aureus:['#e8cb83','#a47b3e','#574023']}[character]??['#fffdf5','#bdc8c9','#778386'];
+  const handDefs=add(prop,'defs',{}),handId='palm-finish-'+id;
+  const handGrad=add(handDefs,'linearGradient',{id:handId,x1:'0%',x2:'100%',y1:'15%',y2:'85%'});
+  for(const [offset,color] of [[0,palette[2]],[.25,palette[0]],[.55,palette[1]],[1,palette[2]]])add(handGrad,'stop',{offset,'stop-color':color});
+  const surface='url(#'+handId+')';
   const rearHand=add(prop,'g',{'data-pistol-palm':'',opacity:0});
-  const palm=add(rearHand,'path',{fill:finish[0],stroke:finish[2],'stroke-width':2,'stroke-linejoin':'round'});
+  const palm=add(rearHand,'path',{fill:surface,stroke:finish[2],'stroke-width':2,'stroke-linejoin':'round'});
   const palmInset=add(rearHand,'path',{fill:'none',stroke:finish[1],'stroke-width':2.2,'stroke-linecap':'round'});
-  const wristRing=add(rearHand,'circle',{r:10,fill:finish[1],stroke:finish[2],'stroke-width':3});
+  const wristRing=add(rearHand,'g',{'data-pistol-wrist-anchor':''});
+  add(wristRing,'circle',{r:9.8,fill:finish[2],stroke:palette[1],'stroke-width':1.2});
+  add(wristRing,'circle',{r:6.7,fill:surface,stroke:finish[2],'stroke-width':1.1});
+  add(wristRing,'circle',{r:2.7,fill:finish[2],stroke:palette[0],'stroke-width':.8});
+  const palmPanel=add(rearHand,'path',{fill:'none',stroke:palette[0],'stroke-width':1.2,'stroke-linecap':'round',opacity:.8});
   // Original silhouette artwork; long straight slide and a distinct wooden handle.
   const body=add(prop,'path',{d:'M-14 -61 H5 Q8 -61 8 -58 V-12 L11 -8 V0 L16 5 L43 14 L38 36 L9 27 L-2 14 L-10 14 L-10 8 L-15 8Z',fill:'#30363a',stroke:'#15191b','stroke-width':1.8,'stroke-linejoin':'round'});
   add(prop,'path',{d:'M-12 -59 H1 V7 H-12Z',fill:'#596269',stroke:'#171a1d','stroke-width':1});
@@ -37,11 +47,19 @@ function artFor(scene,id,character){
   add(prop,'circle',{cx:32,cy:25,r:1.7,fill:'#c6a67c',stroke:'#58412c','stroke-width':.7});
   const fingers=add(prop,'g',{'data-pistol-underside-digits':'',opacity:0});
   // Short projected knuckle plates, separated by dark hinge gaps.
+  const digits=[];
   for(const [i,x,y] of [[0,9,11],[1,15,16],[2,21,21],[3,27,26]]){
     if(character==='atlas'&&i===3)continue;
-    add(fingers,'path',{d:'M'+(x-5)+' '+(y-2)+' q-5 1 -3 5 l10 4 q5 0 5 -4 l-1 -3Z',fill:finish[0],stroke:finish[2],'stroke-width':1.4});
-    add(fingers,'path',{d:'M'+(x-4)+' '+(y+1)+' l8 3',fill:'none',stroke:finish[1],'stroke-width':1.4});
+    const digit=add(fingers,'g',{'data-pistol-digit':i}),w=character==='pixel'?5:4.5;
+    add(digit,'path',{d:'M-'+w+' -3 Q-8 -1 -6 3 L2 6 Q6 5 6 1 L2 -2Z',fill:surface,stroke:finish[2],'stroke-width':1.15});
+    add(digit,'circle',{cx:3,cy:2,r:2,fill:finish[2],stroke:palette[1],'stroke-width':.7});
+    add(digit,'path',{d:'M4 0 Q7 -1 9 2 L11 5 Q8 8 5 5Z',fill:surface,stroke:finish[2],'stroke-width':.85});
+    add(digit,'path',{d:'M-4 -1 L0 1',fill:'none',stroke:palette[0],'stroke-width':1.1,'stroke-linecap':'round'});
+    digits.push({node:digit,x,y,i});
   }
+  const thumb=add(fingers,'g',{'data-pistol-thumb':''});
+  add(thumb,'path',{d:'M-6 2 Q-8 -4 -3 -6 L6 -4 Q10 -1 8 3 L2 7Z',fill:surface,stroke:finish[2],'stroke-width':1.1});
+  add(thumb,'circle',{cx:-2,cy:0,r:2.3,fill:finish[2],stroke:palette[1],'stroke-width':.8});
   const tip=add(prop,'g',{'data-desk-pop-muzzle':'',transform:'translate(-2 -61)'});
   const flash=add(tip,'g',{'data-pop-puff':'',opacity:0});
   const defs=add(group,'defs',{}),grad=add(defs,'radialGradient',{id:'desk-pop-light-'+id});
@@ -54,7 +72,7 @@ function artFor(scene,id,character){
   const casing=add(scene.armLayer,'g',{'data-desk-pop-casing':'',display:'none','pointer-events':'none','aria-hidden':'true'});
   add(casing,'rect',{x:-6,y:-2.7,width:12,height:5.4,rx:1.7,fill:'#ddbd70',stroke:'#705730','stroke-width':1.1});
   add(casing,'path',{d:'M-3.8 -2.4 V2.4 M-1 -1.4 H3.7',fill:'none',stroke:'#f6dea0','stroke-width':1.0});
-  return {group,prop,body,tip,flash,casing,rearHand,palm,palmInset,wristRing,fingers,remove(){prop.remove();casing.remove();group.remove();}};
+  return {group,prop,body,tip,flash,casing,rearHand,palm,palmInset,palmPanel,wristRing,fingers,digits,thumb,remove(){prop.remove();casing.remove();group.remove();}};
 }
 function solvePose(side,target,base,resolve){
   let best=null;
@@ -89,7 +107,7 @@ function sampleArm({side,key,idle,ready,rebound},lift,kick){
   }));
 }
 function stage(t,shotAge){
-  if(t<760)return 'Raise the prop';
+  if(t<1100)return 'Raise the prop';
   if(shotAge===null)return t<2800?'Hold the pose':'Lower the prop';
   if(shotAge<115)return 'Flash and recoil';
   if(shotAge<380)return 'Recover as the ceiling flakes';
@@ -127,7 +145,7 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     if(!right||!left)return false;
     const edge=ceilingAim(room);
     active={id,character,room,start,preview:!!preview,variant:v,cut,right,left,edge,target:{x:edge.x+cut.trimX,y:edge.y},
-      elapsedMs:0,shot:null,impact:false,fallout:null,flashOpacity:0,casing:null,art:artFor(scene,id,character),prefix:'desk-pop-'+id+'-'};
+      nativeReach:planPistolReach(right,attachments.right,character),elapsedMs:0,shot:null,impact:false,fallout:null,flashOpacity:0,casing:null,art:artFor(scene,id,character),prefix:'desk-pop-'+id+'-'};
     return true;
   }
   function snapshot(){
@@ -143,11 +161,11 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     const s=active;if(Number.isFinite(time))s.elapsedMs=Math.max(s.elapsedMs,time-s.start);
     const t=s.elapsedMs;if(t>=DESK_POP_DURATION_MS){cancel();return {pose:{},stage:null};}
     const age=s.shot?t-s.shot.elapsedMs:null;
-    const lift=ramp(t,0,850)*(1-ramp(t,2780,3840));
+    const lift=ramp(t,0,1100)*(1-ramp(t,2780,3840));
     const kick=age===null?0:ramp(age,0,44)*(1-ramp(age,68,290));
-    return {stage:stage(t,age),pose:{...sampleArm(s.right,lift,kick),...sampleArm(s.left,lift,kick),
+    return {stage:stage(t,age),pose:{...(s.nativeReach?samplePistolReach(s.nativeReach,lift,kick):sampleArm(s.right,lift,kick)),...sampleArm(s.left,lift,kick),
       rightGrip:'pistol',rightGripAmount:lift,leftGrip:'open',leftGripAmount:0,
-      ...(['nexus','aureus'].includes(s.character)?{rightElbowInward:lift}:{}),
+      ...(s.character==='aureus'?{leftCelebrationLinkScale:1+.15*(1-lift)}:{}),
       rightArmDepth:'front',leftArmDepth:'front',gazeX:.27*lift,gazeY:-.50*lift,
       ...(s.character==='aureus'?{}:{expression:age===null?'focused':'surprised'})}};
   }
@@ -157,14 +175,15 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     if(!point(right?.grip)||!right.layer||!point(attachments?.left?.grip)||!attachments.left.layer){cancel();return;}
     const {art,elapsedMs:t,target}=s;
     if(art.prop.parentNode!==right.layer)right.layer.append(art.prop);
-    const visible=t>=180&&t<3700;
+    const visible=t>=180&&t<3840;
     art.prop.setAttribute('display',visible?'inline':'none');
+    art.prop.setAttribute('opacity',ramp(t,180,340)*(1-ramp(t,3550,3840)));
     const dx=target.x-right.grip.x,dy=right.grip.y-target.y;
     const size=1.25;
     const angle=(Math.atan2(dx,dy)+Math.asin(16*size/Math.hypot(dx,dy)))*180/Math.PI;
     const at=propAtGrip(right.grip,{point:{x:14*size,y:18*size},rotation:angle});
     art.prop.setAttribute('transform','translate('+at.x+' '+at.y+') rotate('+at.rotation+') scale('+size+')');
-    const lift=ramp(t,0,850)*(1-ramp(t,2780,3840));
+    const lift=ramp(t,0,1100)*(1-ramp(t,2780,3840));
     const handBlend=clamp((lift-.25)/.5);
     if(point(right.wrist)){
       const a=-at.rotation*Math.PI/180,dx=right.wrist.x-at.x,dy=right.wrist.y-at.y;
@@ -173,7 +192,13 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
       const p=(x,y)=>x+' '+y, w=10,g=13;
       art.palm.setAttribute('d','M'+p(wx+nx*w,wy+ny*w)+' Q'+p(gx+nx*g,gy+ny*g)+' '+p(gx+nx*8,gy+ny*8)+' L'+p(gx-nx*8,gy-ny*8)+' Q'+p(gx-nx*g,gy-ny*g)+' '+p(wx-nx*w,wy-ny*w)+'Z');
       art.palmInset.setAttribute('d','M'+p(wx+nx*5,wy+ny*5)+' L'+p(gx+nx*5,gy+ny*5));
-      art.wristRing.setAttribute('cx',wx);art.wristRing.setAttribute('cy',wy);
+      art.wristRing.setAttribute('transform','translate('+wx+' '+wy+')');
+      art.palmPanel.setAttribute('d','M'+p(wx+nx*7,wy+ny*7)+' Q'+p((wx+gx)/2+nx*9,(wy+gy)/2+ny*9)+' '+p(gx+nx*5,gy+ny*5));
+      for(const digit of art.digits){
+        const curl=clamp((handBlend-.07*digit.i)/.72);
+        digit.node.setAttribute('transform','translate('+(digit.x+3*(1-curl))+' '+(digit.y+5*(1-curl))+') rotate('+(-12+24*curl+digit.i*2)+')');
+      }
+      art.thumb.setAttribute('transform','translate('+(gx-8-3*(1-handBlend))+' '+(gy+2)+') rotate('+(-40+18*handBlend)+')');
       art.rearHand.setAttribute('opacity',handBlend);art.fingers.setAttribute('opacity',handBlend);
     }
     if(!s.shot&&visible&&t>=DESK_POP_SHOT_MS&&t<2780){
