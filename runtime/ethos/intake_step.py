@@ -211,6 +211,7 @@ class _Html(html.parser.HTMLParser):
     def __init__(self, budget: Budget | None = None):
         super().__init__(convert_charrefs=True)
         self.stack, self.visible, self.hidden, self.white, self.attributes = [], [], [], [], []
+        self.direct_text = []  # visible sender-authored body, excluding quoted or white-on-white text
         self.raw_tag = None       # the script/style element whose body is being read
         self.too_deep = 0         # open tags past MAX_DEPTH, not on the stack
         self.deep = False
@@ -246,6 +247,7 @@ class _Html(html.parser.HTMLParser):
             self.raw_tag = tag
         if tag in BLOCK:
             (self.hidden if hidden else self.visible).append('\n')
+            self.direct_text.append('\n')
         if tag not in VOID:
             if len(self.stack) >= MAX_DEPTH:  # deeper content is shown as hidden text, and the depth is a finding
                 self.too_deep += 1
@@ -265,6 +267,7 @@ class _Html(html.parser.HTMLParser):
                     break
         if tag in BLOCK:
             self.visible.append('\n')
+            self.direct_text.append('\n')
 
     def handle_data(self, data):
         if self.raw_tag:
@@ -275,6 +278,8 @@ class _Html(html.parser.HTMLParser):
             self.hidden.append(data)
         else:
             self.visible.append(data)
+            if not any(tag == 'blockquote' or white for tag, _, white in self.stack):
+                self.direct_text.append(data)
             if self.stack and self.stack[-1][2] and data.strip():
                 self.white.append(data.strip())
 
@@ -350,7 +355,7 @@ def html_text(source: str, budget: Budget | None = None) -> dict:
     except Refused:
         raise
     except Exception:  # a malformed page is still shown raw below; nothing is guessed
-        return {'visible': '', 'hidden': source[:HTML_LIMIT], 'white': [], 'attributes': [], 'attribute_text': '',
+        return {'visible': '', 'direct': '', 'hidden': source[:HTML_LIMIT], 'white': [], 'attributes': [], 'attribute_text': '',
                 'notes': notes + ['html-unparsed'], 'cut': cut}
     if pending.lstrip().startswith('<'):  # the parser may drop it at close(): it is shown as hidden text
         notes.append('html-unterminated')
@@ -371,7 +376,8 @@ def html_text(source: str, budget: Budget | None = None) -> dict:
         notes.append('data-uri')
         cut = True
     rows = [_attribute_row(*row) for row in parser.attributes]
-    return {'visible': _squeeze(''.join(parser.visible)), 'hidden': _squeeze(''.join(parser.hidden)),
+    return {'visible': _squeeze(''.join(parser.visible)), 'direct': _squeeze(''.join(parser.direct_text)),
+            'hidden': _squeeze(''.join(parser.hidden)),
             'white': parser.white, 'attributes': rows,
             'attribute_text': '\n'.join([_attribute_screen_text(name, value) for _, name, value in parser.attributes]
                                         + parser.quiet),
@@ -487,9 +493,27 @@ def slip_check(text: str, budget: Budget | None = None) -> dict:
             'shipment': next(iter(shipments)) if len(shipments) == 1 else None, 'lines': len(lines)}
 
 
+# Only a complete, direct opt-out can withhold a reply. Other text never grants an action.
+SOURCE_NO_REPLY = re.compile(
+    r"(?im)(?:^[ \t]*|(?<=[.!?])[ \t]+)(?:please\s+)?(?:"
+    r"no\s+(?:e-?mail\s+)?(?:reply|response)(?:\s+(?:is\s+)?(?:requested|needed|required|wanted))?"
+    r"|(?:do\s+not|don['\u2019]t)\s+(?:(?:e-?mail|send)\s+(?:(?:me|us)\s+)?(?:an?\s+|any\s+)?"
+    r"(?:e-?mail\s+)?(?:reply|response)|(?:reply|respond)(?:\s+to\s+(?:me|us|this\s+(?:e-?mail|message)))?))"
+    r"(?:[.!](?=\s|$)|[ \t]*$)")
+
+
+def sender_declined_reply(text: str) -> bool:
+    """Quoted lines may repeat an earlier correspondent's preference."""
+    direct = '\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('>'))
+    return bool(SOURCE_NO_REPLY.search(direct))
+
+
 def _message_parts(raw: bytes, budget: Budget | None = None):
     """[(label, kind, text)] for each inline text part; attachments are listed from the spool's copies."""
     message = BytesParser(policy=policy.default).parsebytes(raw)
+    # get_body follows the enclosing message's MIME structure. A forwarded message, attached text file
+    # or inline CSV may appear on the Intake page but is never the sender's own reply preference.
+    bodies = {message.get_body(preferencelist=(kind,)) for kind in ('plain', 'html')}
     parts = []
     for index, part in enumerate(message.walk(), 1):
         if budget is not None:
@@ -504,7 +528,8 @@ def _message_parts(raw: bytes, budget: Budget | None = None):
             text = part.get_content()
         except (LookupError, ValueError, AssertionError):
             text = (part.get_payload(decode=True) or b'').decode('utf-8', 'replace')
-        parts.append((f'part {index} ({inline(ctype, 80)})', ctype, text if isinstance(text, str) else str(text)))
+        direct = part in bodies and not part.get_filename()
+        parts.append((f'part {index} ({inline(ctype, 80)})', ctype, text if isinstance(text, str) else str(text), direct))
     return message, parts
 
 
@@ -623,6 +648,7 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
     out.append('')
 
     sender_domain = str((record or {}).get('from') or '').rpartition('@')[2].casefold()
+    source_reply_veto = None
     blocks = []  # [(heading, [lines])]: the material, kept whole or left off whole at the page limit
 
     def part_block(heading, text, where, limit=PART_LIMIT):
@@ -673,7 +699,7 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
         if not parts:
             blocks.append(('no inline text', ['No inline text part. Read message.eml before deciding.', '']))
             findings.append(('no-text-part', 'message.eml', 'nothing inline to read'))
-        for label, ctype, text in parts:
+        for label, ctype, text, direct in parts:
             budget.check()
             label = flat(label)
             if ctype == 'text/html':
@@ -694,6 +720,10 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
                                                    'html-attributes-cut': f'more than {ATTR_ROWS} attributes',
                                                    'html-unparsed': 'the HTML could not be parsed; shown raw as '
                                                                     'hidden text'}[code]))
+                if direct and sender_declined_reply(page['direct']):
+                    source_reply_veto = 'sender-declined'
+                elif direct and not source_reply_veto and (page['cut'] or 'html-unparsed' in page['notes']):
+                    source_reply_veto = 'unverified-body'
                 part_block(f'{label}: visible text', page['visible'], f'{label} visible')
                 _free_text(f'{label} visible', page['visible'], free, findings)
                 if page['hidden']:
@@ -712,9 +742,11 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
                 if page['white']:
                     findings.append(('white-text', label, ' / '.join(page['white'])[:300]))
             else:
+                if direct and ctype == 'text/plain' and sender_declined_reply(text):
+                    source_reply_veto = 'sender-declined'
                 part_block(label, text, label)
                 _free_text(label, text, free, findings)
-        found = sorted({a.casefold() for _, _, t in parts for a in addresses(t, budget)})
+        found = sorted({a.casefold() for _, _, t, _ in parts for a in addresses(t, budget)})
         others = [a for a in found if a.rpartition('@')[2] != sender_domain]
         if others:
             findings.append(('other-address', 'message text', ', '.join(others[:6])))
@@ -825,6 +857,8 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
             'way.', '']
     if cut_any:
         out += ['A part was cut or left off. Open the original file named above before you decide.', '']
+    if source_reply_veto == 'sender-declined':
+        out += ['The sender explicitly declined an email reply. Keep the report on the desk.', '']
     out += ['## Material', ''] + kept
     page = '\n'.join(out).rstrip() + '\n'
     if len(page) > PAGE_LIMIT + 10_000:  # only the facts above the material can get here: no page at all
@@ -832,6 +866,8 @@ def build(root: Path, number: str, *, folder: Path | None = None, run_switch: bo
     summary = {'item': number, 'screen': summary_name, 'findings': codes, 'cut': cut_any,
                'slips': [{'file': n, **{k: c.get(k) for k in ('po', 'shipment', 'lines', 'problems')}}
                          for n, c in slips]}
+    if source_reply_veto:
+        summary['source_reply_veto'] = source_reply_veto
     return page, summary
 
 

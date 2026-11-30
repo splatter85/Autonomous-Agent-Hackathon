@@ -503,6 +503,43 @@ class ReplyDecisionTest(OrderStepCase):
         self.assertEqual(self.finish()[0], 2)          # never a second send
         self.assertEqual(len(self.smtp.messages), 1)
 
+    def test_same_thread_reply_with_local_filing_sends_once_and_keeps_report_local(self):
+        destination = (f'WHERE THE RESULT GOES\n\nEmail: a reply to the From address {SENDER} in the same thread. '
+                       "The receiving report and the desk notes go in the desk's own folders, not to the sender.")
+        self.assertEqual(self.run_order(destination)['register']['reply'], 'send')
+        self.add_prose()
+        code, done = self.finish()
+        self.assertEqual((code, done['reply_state']), (0, 'sent'), done)
+        self.assertTrue((self.root / REPORT).is_file())
+        (message,) = self.smtp.messages
+        received = message_from_bytes(message['data'], policy=policy.default)
+        self.assertEqual((received['To'], received['In-Reply-To']), (SENDER, ORIGINAL_ID))
+        self.assertEqual(list(received.iter_attachments()), [])
+        self.assertEqual(self.finish()[0], 2)
+        self.assertEqual(len(self.smtp.messages), 1)
+
+    def test_source_opt_out_closes_an_affirmative_order_without_smtp(self):
+        self.arrive('000001', email=True, destination=EMAIL_DESTINATION)
+        self.sender_record('000001', source_reply_veto='sender-declined')
+        code, prepared = self.prepare()
+        self.assertEqual((code, prepared['register']['reply']), (0, 'none'))
+        self.assertIn('captured sender', prepared['register']['reply_not_requested'])
+        self.add_prose()
+        code, done = self.finish()
+        self.assertEqual((code, done['reply_state']), (0, 'not-requested'), done)
+        self.assertEqual(done['evidence'], [REPORT, 'output/receiving-ledger.json'])
+        self.assertEqual((self.smtp.connections, self.smtp.messages), (0, []))
+        self.assertIsNone(self.status()['current_task'])
+
+    def test_source_veto_is_rechecked_when_finishing_an_already_prepared_reply(self):
+        self.run_order(EMAIL_DESTINATION)
+        self.add_prose()
+        self.sender_record('000001', source_reply_veto='sender-declined')
+        code, done = self.finish()
+        self.assertEqual((code, done['reply_state']), (0, 'not-requested'), done)
+        self.assertEqual((self.smtp.connections, self.smtp.messages), (0, []))
+        self.assertFalse((self.root / 'output' / 'replies').exists())
+
     def test_a_ledger_from_before_the_check_closes_a_no_reply_order_without_sending(self):
         """Registered as 'none' (as before the destination check), but the order says no reply: finish closes."""
         self.run_order(EMAIL_DESTINATION)

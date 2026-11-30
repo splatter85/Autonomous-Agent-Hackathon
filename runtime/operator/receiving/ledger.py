@@ -146,7 +146,17 @@ def sender_record(root: Path, order: str) -> dict:
     return {'from': None if data.get('from') in (None, '') else _single_line('recorded sender', data['from']),
             'message_id': (None if data.get('message_id') in (None, '')
                            else _single_line('recorded Message-ID', data['message_id'])),
-            'subject': _folded_subject(data.get('subject'))}
+            'subject': _folded_subject(data.get('subject')), 'source_reply_veto': data.get('source_reply_veto')}
+
+
+def reply_destination(root: Path, order: str, text: str) -> tuple[str, str]:
+    """An original sender may decline a reply, never grant one. Older capture records carry no veto."""
+    veto = sender_record(root, order)['source_reply_veto']
+    if veto == 'sender-declined':
+        return 'no-reply', 'the captured sender explicitly requested no email reply'
+    if veto is not None:
+        return 'no-reply', 'the captured sender body could not be verified for reply restrictions'
+    return result_destination(text)
 
 
 def _folded_subject(value) -> str | None:
@@ -229,7 +239,7 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
     if route == 'email':
         try:
             reply = dict(reply_target(root, text, order), state='none')
-            destination, why = result_destination(text)
+            destination, why = reply_destination(root, order, text)
             if destination != 'reply':
                 # Intake decided no reply (or did not say one is due): worked, closed, never answered.
                 reply.update(state=NOT_REQUESTED, reason=why)
@@ -306,13 +316,17 @@ def mark_not_requested(root: Path, order: str, reason: str) -> dict:
 
 
 def record_report(root: Path, po: str, report: str) -> None:
-    """Note on each current submission of PO that REPORT verified for it (called after verification)."""
+    """Record the verified report and the time it is first recorded for each current submission."""
     with locked(root):
         ledger = load(root)
+        verified_at = datetime.now(timezone.utc).isoformat()
         for record in ledger['shipments'].values():
             if record['po'] == norm_id(po):
                 for entry in record['submissions']:
                     if entry['order'] == record['current']:
+                        if not entry.get('report'):
+                            entry['report_registered_at'] = verified_at
+                        # Previously recorded reports retain their first stamp, including unknown legacy times.
                         entry['report'] = report
         save(root, ledger)
 

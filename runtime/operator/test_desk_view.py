@@ -713,6 +713,7 @@ def proof_desk(d: Path, outside: Path) -> None:
                    'slip': 'work-orders/000001/packing-slip-SH-G1-01.csv', 'reply': reply}]},
             key2: {'po': 'PO-G1-02', 'submissions': [{'order': '000002', 'route': 'desk-drop',
                    'registered_at': '2026-11-30T06:06:36.416583+00:00', 'report': 'output/receiving-report-PO-G1-02.md',
+                   'report_registered_at': '2026-11-30T06:08:20.123000+00:00',
                    'slip': 'work-orders/000002/packing-slip.csv', 'reply': {}}]}}}))
     receipts = {'intake:000001': {'at': 1796004960.6545599, 'started': True, 'settled': True,
                                   'settled_at': 1796005006.8061411, 'session_id': f'local-{MARK}'},
@@ -744,7 +745,7 @@ class WorkList(DeskViewBase):
             'outAt': '2026-11-30T02:20:18.000Z', 'outBasis': 'reply-delivered', 'state': 'done',
             'files': ['attachment-1', 'message', 'order', 'reply', 'report', 'slip']})
         self.assertEqual((by['000002']['outAt'], by['000002']['outBasis'], by['000002']['source']),
-                         ('2026-11-30T06:06:36.417Z', 'report-registered', 'desk-drop'))
+                         ('2026-11-30T06:08:20.123Z', 'report-registered', 'desk-drop'))
         self.assertEqual(by['000002']['files'], ['attachment-1', 'order', 'report', 'slip', 'ticket'])
         self.assertEqual((by['000003']['state'], by['000003']['files']), ('no-work', ['message']))
         self.assertNotIn('outAt', by['000003'])
@@ -757,6 +758,24 @@ class WorkList(DeskViewBase):
         text = json.dumps(rows)
         for needle in (MARK, '@', 'PO-', 'SH-', 'output/', 'local-', CANARY):
             self.assertNotIn(needle, text)
+
+    def test_legacy_report_has_no_guessed_out_time(self):
+        proof_desk(self.desk, self.outside)
+        path = self.desk / 'output' / 'receiving-ledger.json'
+        book = json.loads(path.read_bytes())
+        entry = book['shipments'][book['orders']['000002']]['submissions'][0]
+        for value in (None, 'not-a-time'):
+            if value is None:
+                entry.pop('report_registered_at')
+            else:
+                entry['report_registered_at'] = value
+            put(path, json.dumps(book))
+            rows, _ = desk_view.read_work_list(self.desk)
+            physical = next(row for row in rows if row['number'] == '000002')
+            self.assertNotIn('outAt', physical)
+            self.assertNotIn('outBasis', physical)
+            self.assertIn('report', physical['files'])
+            self.assertEqual(physical['state'], 'done')
 
     def test_unproven_reply_has_no_out_time(self):
         proof_desk(self.desk, self.outside)

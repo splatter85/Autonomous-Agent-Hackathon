@@ -68,8 +68,7 @@ from urllib.parse import quote, urlencode, urlsplit
 
 import ledger as ledger_module
 import reconcile
-from desk import (DeskError, complete_order_text, desk_root, inside, result_destination, unit_set, write_bytes,
-                  write_text)
+from desk import DeskError, complete_order_text, desk_root, inside, unit_set, write_bytes, write_text
 
 # .local is special-use (RFC 6762): never resolved by global DNS. The desk's own Mailpit mailbox uses it.
 TEST_SUFFIXES = ('.test', '.invalid', '.localhost', '.local', '.example', '.example.com', '.example.net',
@@ -299,7 +298,7 @@ def send(root: Path, *, order: str, to: str, from_address: str | None = None, sm
     target = ledger_module.reply_target(root, text, order)  # order + sender record
     if (target['to'], target['message_id']) != (reply['to'], reply['message_id']):
         raise DeskError(f'order {order} From:/Message-ID: no longer match the ledger; check the order and record')
-    destination, why = result_destination(text)   # read again here: a ledger from before this check never bypasses it
+    destination, why = ledger_module.reply_destination(root, order, text)  # recheck the captured veto before SMTP
     if destination != 'reply':
         raise DeskError(f'order {order} gets no reply: {why}. Its result stays in the output folder; nothing was sent')
     from_address = resolve_from(root, from_address)

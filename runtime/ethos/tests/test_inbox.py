@@ -284,6 +284,15 @@ class InboxTest(unittest.TestCase):
                                   'source': 'mailpit', 'source_id': 'msg1',
                                   'sender_kind': 'unknown', 'domain_mismatch': None})  # no owner policy
 
+    def test_sender_opt_out_survives_quoted_printable_capture(self):
+        raw = (b'From: Sam@Supplier.Example\r\nTo: r@x\r\nMessage-ID: <captured@supplier.example>\r\n'
+               b'Content-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n'
+               b'File the report locally. No email reply is reque=\r\nsted. Please do not email a response.\r\n')
+        record = self.capture_raw(raw)
+        self.assertEqual(record.get('source_reply_veto'), 'sender-declined')
+        page = (self.root / 'inbox/000001/intake-page.md').read_text(encoding='utf-8')
+        self.assertIn('The sender explicitly declined an email reply', page)
+
     def test_sender_record_strips_a_display_name_and_keeps_reply_to_separate(self):
         record = self.capture_raw(b'From: "Sam at Supplier" <SAM@supplier.example>\r\n'
                                   b'Reply-To: Billing <billing@elsewhere.example>\r\nTo: r@x\r\n\r\nbody\r\n')

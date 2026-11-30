@@ -654,7 +654,7 @@ def _finish(out: dict, root: Path, number: str, *, session=None, objectives=None
     state = _reply_state(root, number) if route == 'email' else {}
     if route == 'email' and state.get('state') == 'none':
         # A ledger entry registered before the destination check: the order still decides (fail-closed).
-        destination, why = desk.result_destination(desk.complete_order_text(root, number))
+        destination, why = ledger.reply_destination(root, number, desk.complete_order_text(root, number))
         if destination != 'reply':
             state = ledger.mark_not_requested(root, number, why)
     if state.get('state') in ledger.NO_REPLY_STATES:

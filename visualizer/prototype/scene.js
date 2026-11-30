@@ -237,7 +237,6 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   // the empty carrier, cap and worker move independently.
   const dock=SCENE_ANCHORS.capsuleDock, recess=SCENE_ANCHORS.capRest;
   node(deskPropsLayer,'ellipse',{cx:dock.x,cy:dock.y+11,rx:37,ry:4.2,fill:'#312820',opacity:.43});
-  node(deskPropsLayer,'path',{d:`M${dock.x-32} ${dock.y+7} q1 7 8 7 h47 q7 0 8 -7`,fill:'none',stroke:'#77583f','stroke-width':3.4});
   node(deskPropsLayer,'ellipse',{cx:recess.x,cy:recess.y+7,rx:12,ry:4.4,fill:'#514434',stroke:'#ad936b','stroke-width':1.4});
   const intakePaperLayer=layer('intake-paper');
   intakePaperLayer.setAttribute('clip-path',url('intake-tray'));

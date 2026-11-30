@@ -123,18 +123,21 @@ NO_REPLY = re.compile(
 _ADDRESS = r'<?[A-Za-z0-9.!#$%&\'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+>?'
 _TARGET = (rf'(?:{_ADDRESS}|the (?:original )?(?:From address|sender)(?: \(?{_ADDRESS}\)?)?'
            rf'|(?:the )?sender {_ADDRESS})')
+# This complete second sentence specifies where the documents stay. The reply itself is still unconditional.
+_LOCAL_FILING = r"the receiving report and the desk notes go in the desk['\u2019]s own folders,\s*not to the sender"
 EMAIL_REPLY = re.compile(
     rf'(?i)(?:[-*]\s*)?(?:\*\*)?\s*e-?mail\s*(?:\*\*)?\s*:\s*(?:\*\*)?\s*'
     rf'(?:an? (?:same[- ]thread )?reply to {_TARGET} in the same thread|(?:a )?same[- ]thread reply to {_TARGET})'
-    r'(?:\s*[(,;]?\s*(?:Message-ID:?\s*)?<[^<>\s]+@[^<>\s]+>\)?)?\s*\.?\s*')
+    r'(?:\s*[(,;]?\s*(?:Message-ID:?\s*)?<[^<>\s]+@[^<>\s]+>\)?)?\s*'
+    rf'(?:\.\s+{_LOCAL_FILING})?\.?\s*')
 
 
 def result_destination(text: str) -> tuple[str, str]:
     """('reply' | 'no-reply', why) from the order's WHERE THE RESULT GOES section. Model-free and fail-closed.
 
-    A reply is allowed only when each such section's first paragraph is exactly the skeleton's reply line
-    ("Email: a reply to ... in the same thread", optionally with the Message-ID) and no no-reply wording appears
-    anywhere in the section. Anything else, including a missing, empty or unclear section, is no reply."""
+    Each destination must contain the complete unconditional reply line. Its optional second sentence may
+    say the receiving report and desk notes stay in the desk's folders. No-reply wording anywhere wins,
+    and missing, ambiguous, qualified or additional instructions fail closed."""
     sections, current = [], None
     for line in text.splitlines():
         heading = DESTINATION_HEADING.fullmatch(line)
@@ -156,7 +159,8 @@ def result_destination(text: str) -> tuple[str, str]:
     if any(NO_REPLY.search(' '.join(lines)) for lines in sections):
         return 'no-reply', 'the order says no reply (WHERE THE RESULT GOES)'
     only_the_line = all(len([line for line in lines if line]) == len(first) for lines, first in zip(sections, firsts))
-    if only_the_line and all(EMAIL_REPLY.fullmatch(' '.join(first)) for first in firsts):
+    paragraphs = (re.sub(r'\s+', ' ', ' '.join(first)) for first in firsts)
+    if only_the_line and all(EMAIL_REPLY.fullmatch(text) for text in paragraphs):
         return 'reply', 'the order says the result goes by reply (WHERE THE RESULT GOES)'
     return 'no-reply', ('the order\'s WHERE THE RESULT GOES section is not the plain reply line "Email: a reply to '
                         '... in the same thread", so no reply is in scope')

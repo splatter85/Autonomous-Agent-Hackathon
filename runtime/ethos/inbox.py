@@ -606,7 +606,7 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path, a
     return moved, no_work_moved, held
 
 
-def write_intake_page(root: Path, number: str, folder: Path) -> str | None:
+def write_intake_page(root: Path, number: str, folder: Path, capture_facts: dict | None = None) -> str | None:
     """The model-free Intake page (intake_step.py) written into the item's staging folder; None when written,
     else the reason there is no page.
 
@@ -619,7 +619,9 @@ def write_intake_page(root: Path, number: str, folder: Path) -> str | None:
     """
     try:
         import intake_step
-        page, _ = intake_step.build_in_time(root, number, folder=folder, run_switch=False)
+        page, summary = intake_step.build_in_time(root, number, folder=folder, run_switch=False)
+        if capture_facts is not None and summary.get('source_reply_veto'):
+            capture_facts['source_reply_veto'] = summary['source_reply_veto']
         intake_step.write_page(root, number, page, folder=folder)
         return None
     except Exception as exc:  # noqa: BLE001 - a page is an aid; the item must still be captured
@@ -721,8 +723,14 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 write_json(root / HIGH_WATER, {'last': number}, replace=True)  # before the number is visible
                 counter = int(number)  # spent even if publishing fails below
                 published = publish_sender_record(root, record) if record else None  # just before the item
-                page_problem = write_intake_page(root, number, scratch)
+                capture_facts = {}
                 try:
+                    page_problem = write_intake_page(root, number, scratch, capture_facts)
+                    if published is not None and (capture_facts or page_problem):
+                        # The sender record starts with the headers needed to build the page. Complete its
+                        # one-way restriction atomically under the capture lock, before Intake sees this item.
+                        record['source_reply_veto'] = capture_facts.get('source_reply_veto', 'unverified-body')
+                        write_json(published, record, replace=True)
                     scratch.rename(inbox / number)
                 except OSError:
                     if published is not None:

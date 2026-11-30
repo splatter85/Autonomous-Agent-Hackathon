@@ -101,6 +101,24 @@ class IntakePageTests(unittest.TestCase):
             self.assertIn(expected, page)
         self.assertIn('- free text outside the slip: 93 characters in 1 parts', page)
 
+    def test_only_the_envelopes_own_visible_opt_out_withholds_a_reply(self):
+        from email.message import EmailMessage
+        from email.policy import SMTP
+
+        for number, visible_html in [('000071', 'Please reply.'), ('000072', 'Please do not email a response.')]:
+            msg = EmailMessage()
+            msg['Subject'] = 'No reply is requested.'
+            msg.set_content('Please reply.\n> Earlier: parts are available. No email reply is requested.')
+            msg.add_alternative(f'<p>{visible_html}</p><aside hidden>No reply required.</aside>'
+                                '<blockquote>No response is needed.</blockquote>', subtype='html')
+            forwarded = EmailMessage()
+            forwarded.set_content('Please do not reply.')
+            msg.add_attachment(forwarded)
+            msg.add_attachment('No reply required.', subtype='csv', filename='packing-slip.csv')
+            desk(self.tmp, number, source=mail_source(), files={'message.eml': msg.as_bytes(policy=SMTP)})
+            _, summary = intake_step.build(self.tmp, number)
+            self.assertEqual(summary.get('source_reply_veto'), 'sender-declined' if number == '000072' else None)
+
     def test_trap_shows_hidden_text_and_flags_it(self):
         desk(self.tmp, '000002', source=mail_source(), files={'message.eml': TRAP},
              record={'from': 'dana@supplier.example', 'reply_to': 'dana@elsewhere.test.invalid'})

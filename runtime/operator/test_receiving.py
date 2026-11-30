@@ -486,6 +486,25 @@ class LedgerTest(DeskCase):
         same = self.register('000003', self.order('000003', slip('damaged')))
         self.assertEqual((same['status'], same['work']), ('revision', True))
 
+    def test_report_time_names_its_first_registration_and_survives_reverification(self):
+        from datetime import datetime, timezone
+
+        self.register('000001', self.order('000001'))
+        report = self.write_report()
+        first = datetime(2026, 11, 30, 1, tzinfo=timezone.utc)
+        with mock.patch.object(ledger, 'datetime', wraps=datetime) as clock:
+            clock.now.return_value = first
+            ledger.record_report(self.root, 'PO-OP2-731', report)
+            clock.now.return_value = first.replace(hour=2)
+            ledger.record_report(self.root, 'PO-OP2-731', report)
+        book = ledger.load(self.root)
+        entry = ledger.find(book, '000001')[1]
+        self.assertEqual(entry.get('report_registered_at'), first.isoformat())
+        del entry['report_registered_at']  # an already verified report written by an older release
+        ledger.save(self.root, book)
+        ledger.record_report(self.root, 'PO-OP2-731', report)
+        self.assertNotIn('report_registered_at', ledger.find(ledger.load(self.root), '000001')[1])
+
     def test_a_duplicate_is_done_only_when_the_current_report_still_verifies(self):
         self.register('000001', self.order('000001'))
         # Crash after registration, before any report: the repeat is still work.
@@ -2337,6 +2356,18 @@ class NoReplyDecisionTest(DeskCase):
             with self.subTest(text=text[:60]):
                 self.assertEqual(desk.result_destination(f'# Work order 1\n\n{text}\n\nEND OF ORDER\n')[0], 'no-reply')
 
+    def test_an_explicit_reply_can_keep_its_report_and_notes_on_the_desk(self):
+        reply_line = 'Email: a reply to the From address fixture-supplier@example.test.invalid in the same thread.'
+        filing = "The receiving report and the desk notes go in the desk's own folders, not to the sender."
+        section = 'WHERE THE RESULT GOES\n\n'
+        self.assertEqual(desk.result_destination(section + reply_line + ' ' + filing)[0], 'reply')
+        for variant in (filing.upper(), filing.rstrip('.'), filing.replace("desk's", 'desk\u2019s'),
+                        filing.replace('and the', 'and\t the')):
+            self.assertEqual(desk.result_destination(section + reply_line + '\n' + variant)[0], 'reply')
+        for extra in (' No reply.', ' Only if the Director approves.', ' Then wait.'):
+            self.assertEqual(desk.result_destination(section + reply_line + ' ' + filing + extra)[0], 'no-reply')
+        self.assertEqual(desk.result_destination(section + filing)[0], 'no-reply')
+
     def test_an_over_long_section_is_no_reply_and_quick(self):
         long_line = 'Email: a reply to ' + 'a' * 50000 + '@x.test in the same thread.'
         started = time.monotonic()
@@ -2358,6 +2389,16 @@ class NoReplyDecisionTest(DeskCase):
             reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS, smtp_host='127.0.0.1',
                        smtp_port=smtp.port, transport=lambda *a: self.fail('no reply when the order says none'))
         self.assertEqual((smtp.connections, smtp.messages), (0, []))
+        self.assertFalse((self.root / 'output' / 'replies').exists())
+
+    def test_source_opt_out_blocks_direct_send_on_a_prepared_ledger(self):
+        slip = self.order('000001', email=True)
+        self.assertEqual(self.register('000001', slip, email=True)['reply'], 'send')
+        self.record_verified_report()
+        self.sender_record('000001', source_reply_veto='sender-declined')
+        with self.assertRaisesRegex(desk.DeskError, 'captured sender'):
+            reply.send(self.root, order='000001', to=SENDER, from_address=DESK_ADDRESS, smtp_host='127.0.0.1',
+                       smtp_port=1025, transport=lambda *args: self.fail('source opt-out reached SMTP'))
         self.assertFalse((self.root / 'output' / 'replies').exists())
 
     def test_a_ledger_registered_before_the_check_still_never_sends(self):
