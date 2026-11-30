@@ -10,21 +10,21 @@ const out=path.resolve(destination);await mkdir(out,{recursive:true});assert.dee
 const host=await setup(), results=[], errors=[];
 function installContactWitness(){
  const point=(n,x=0,y=0)=>{if(!n)return null;const m=n.getScreenCTM();return {x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f};};
- const pixel={left:{shoulder:[395,582],elbow:[281,724],grip:[356,867]},right:{shoulder:[689,582],elbow:[803,724],grip:[743,867]}};
+ const pixel={left:{shoulder:[395,582],elbow:[281,724]},right:{shoulder:[689,582],elbow:[803,724]}};
  window.__readCastContact=()=>{
   const api=pixelPreview,motion=api.getMotion(),s=api.getMusicPerformance(),svg=document.querySelector('#workstation');
   const physical={};
   for(const side of ['left','right']){
+   const hand=svg.querySelector('[data-grip-origin="'+side+'"]');
+   const grip=point(hand,Number(hand?.dataset.gripX),Number(hand?.dataset.gripY));
    if(motion.character==='pixel'){
-    const nodes=['upper-arm','forearm','hand'].map(id=>svg.querySelector('[data-pixel-part="'+side+'-'+id+'"]'));
+    const nodes=['upper-arm','forearm'].map(id=>svg.querySelector('[data-pixel-part="'+side+'-'+id+'"]'));
     physical[side]={shoulder:point(nodes[0],...pixel[side].shoulder),elbow:point(nodes[1],...pixel[side].elbow),
-     grip:point(nodes[2],...pixel[side].grip)};
+     grip};
    }else{
     const joint=part=>{const c=svg.querySelector('[data-cast-link="'+side+'-'+part+'"] > circle');
      return c?point(c,c.cx.baseVal.value,c.cy.baseVal.value):null;};
-    const hand=svg.querySelector('[data-grip-origin="'+side+'"]');
-    physical[side]={shoulder:joint('upper'),elbow:joint('fore'),
-      grip:point(hand,Number(hand?.dataset.gripX),Number(hand?.dataset.gripY))};
+    physical[side]={shoulder:joint('upper'),elbow:joint('fore'),grip};
    }
   }
   const hand=motion.held.pen,pen=svg.querySelector('[data-prop="pen"]'),paper=svg.querySelector('[data-prop="active-paper"]');

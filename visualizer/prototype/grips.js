@@ -34,14 +34,15 @@ const CLOSED = {
   'thumbs-up': [[-97, -23, -132, -39], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
 };
 const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2], 'thumbs-up': [0, 1, 2] };
-// Right writing hand, in source pixels. The thumb supports the back of the
-// barrel, the index crosses in front, and the other plates curl into the palm.
+// Right writing hand in side projection, in source pixels. The thumb opposes
+// the index tip while the middle finger props up the barrel from below.
 const WRITING_DIGITS = [
-  [[767, 845], [733, 844]],
-  [[739, 829], [714, 838]],
-  [[745, 829], [751, 839]],
-  [[721, 824], [730, 832]]
+  [[758, 815], [727, 815], [709, 838], .83],
+  [[764, 829], [743, 817], [737, 836], .77],
+  [[766, 841], [744, 849], [720, 854], .75],
+  [[774, 846], [763, 860], [750, 862], .85]
 ];
+const WRITING_WRIST = [26,-5];
 
 function clamp01(value) {
   return Math.min(1, Math.max(0, value));
@@ -121,7 +122,7 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
       const bearing = node('ellipse', {cx: a[0], cy: a[1], rx: w*.83, ry: w*.85, fill: jointFill}, layer);
       const plate = node('g', {}, layer);
       use(plate, pathClip(side + '-digit-' + i + '-' + index, path));
-      return {layer, bearing, plate, length, inverseBasis: basis.inverse()};
+      return {layer, bearing, plate, length, width:w, inverseBasis: basis.inverse()};
     });
     let uprightThumb = null;
     if (side === 'right' && i === 0) {
@@ -142,6 +143,7 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
   let mode = 'open';
   let amount = 0;
   let contactTip = null;
+  let wristOffset = null;
 
   function update(nextMode, nextAmount) {
     const targetMode = GRIP_MODES.includes(nextMode) ? nextMode : mode;
@@ -156,7 +158,17 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
     const [wx, wy] = spec.wrist;
     const handRoll = new DOMMatrix().translate(wx, wy).rotate(writing ? -34*t : 0).translate(-wx, -wy);
     for (const layer of [back, nearFingers]) setMatrix(layer, handRoll);
-    const contact = handRoll.inverse().transformPoint({x:gripX,y:gripY});
+    wristOffset = writing && visible ? WRITING_WRIST.map(value=>value*t) : null;
+    const [dx,dy] = wristOffset ?? [0,0];
+    const inverseRoll = handRoll.inverse();
+    const wristInHand = inverseRoll.transformPoint({x:wx+dx,y:wy+dy});
+    if (side === 'right') {
+      const turn = writing ? t : 0;
+      const palmDepth = new DOMMatrix().translate(wx, wy).scale(1-.28*turn, 1-.31*turn).translate(-wx,-wy);
+      setMatrix(palm, palmDepth);
+      setMatrix(knuckles, palmDepth.translate(1113,0).scale(-1,1));
+    }
+    const contact = inverseRoll.transformPoint({x:gripX-dx,y:gripY-dy});
     nearFingers.setAttribute('data-grip-x', contact.x);
     nearFingers.setAttribute('data-grip-y', contact.y);
     contactTip = null;
@@ -179,6 +191,13 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
         segment.layer.setAttribute('display', visibleThumb ? 'none' : 'inline');
       }
     }
+    // The thumb crosses the shaft in depth. Its distal pad stays visible on
+    // the near side even though its base runs behind the pen.
+    if (side === 'right') {
+      const pad = thumbDigit.segments[1].layer;
+      const layer = writing && visible ? nearFingers : thumbDigit.group;
+      if (pad.parentNode !== layer) layer.append(pad);
+    }
     if (visible) {
       const near = writing ? [1] : NEAR_DIGITS[targetMode];
       const inward = side === 'left' ? 1 : -1;
@@ -187,24 +206,35 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
         if (digit.group.parentNode !== parent) parent.append(digit.group);
         const [mx, my, tx, ty] = CLOSED[targetMode][i];
         const [gx, gy] = spec.grip;
-        const [closedJoint, closedTip] = writing ? WRITING_DIGITS[i] : [[gx + inward*mx, gy + my], [gx + inward*tx, gy + ty]];
+        const [closedBase, closedJoint, closedTip, width] = writing ? WRITING_DIGITS[i] :
+          [digit.base,[gx + inward*mx, gy + my], [gx + inward*tx, gy + ty],1];
+        const base = between(digit.base, closedBase, t);
+        const depth = 1+(width-1)*t;
         const joint = between(digit.joint, closedJoint, t);
         const tip = between(digit.tip, closedTip, t);
+        if (writing) {
+          joint[0]-=(wristInHand.x-wx)*.58;
+          joint[1]-=(wristInHand.y-wy)*.58;
+          tip[0]-=wristInHand.x-wx;
+          tip[1]-=wristInHand.y-wy;
+        }
         if (i === (writing ? 1 : 2)) {
           const point = handRoll.transformPoint({x:tip[0],y:tip[1]});
           contactTip = [point.x,point.y];
         }
-        const points = [digit.base, joint, tip];
+        const points = [base, joint, tip];
         if (visibleThumb && digit === thumbDigit) drawUprightThumb(thumb, points);
         digit.segments.forEach((segment, j) => {
           const a = points[j], b = points[j+1];
           const distance = Math.hypot(b[0]-a[0], b[1]-a[1]);
-          // The bone rolls toward camera as it flexes. Shortening applies
-          // along the bone only; the shell and the ball retain their width.
-          const placed = frame(a, b).scale(distance / segment.length, 1);
+          // Rotate each photographed plate about its hinge. The writing view
+          // foreshortens its width as the palm turns edge-on.
+          const placed = frame(a, b).scale(distance / segment.length, depth);
           setMatrix(segment.plate, placed.multiply(segment.inverseBasis));
           segment.bearing.setAttribute('cx', a[0]);
           segment.bearing.setAttribute('cy', a[1]);
+          segment.bearing.setAttribute('rx', segment.width*.83*depth);
+          segment.bearing.setAttribute('ry', segment.width*.85*depth);
         });
       }
     }
@@ -213,5 +243,5 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
   }
 
   wrist.setAttribute('data-grip', mode);
-  return {propLayer, update, get amount() { return amount; }, get contactTip() { return contactTip; }};
+  return {propLayer, update, get amount() { return amount; }, get contactTip() { return contactTip; }, get wristOffset() { return wristOffset; }};
 }

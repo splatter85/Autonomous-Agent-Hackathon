@@ -67,6 +67,20 @@ function setMatrix(layer, m) {
   layer.setAttribute("transform", `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);
 }
 
+function turnForearmForHand(lower, hand, spec, offset) {
+  const hinge = project(lower, spec.elbow);
+  const start = project(hand, spec.wrist);
+  const fittedHand = hand.translate(...offset);
+  const end = project(fittedHand, spec.wrist);
+  const angle = point => Math.atan2(point.y-hinge.y,point.x-hinge.x)*180/Math.PI;
+  const length = point => Math.hypot(point.x-hinge.x,point.y-hinge.y);
+  // The narrower writing view projects the cuff farther from the fingertips.
+  // Pivot on the same elbow and foreshorten only along the lower link.
+  const fittedLower = new DOMMatrix().translate(hinge.x,hinge.y).rotate(angle(end))
+    .scale(length(end)/length(start),1).rotate(-angle(start)).translate(-hinge.x,-hinge.y).multiply(lower);
+  return {lower:fittedLower, hand:fittedHand};
+}
+
 const rotationLimits = { Shoulder: 150, Elbow: 155, Wrist: 110 };
 
 export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idPrefix = "pixel" }) {
@@ -244,6 +258,13 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
         wrist=raisedElbow.inverse().multiply(originalHand);
         chain.shoulder.setAttribute("data-shoulder-lift",raised.lift.toFixed(4));
       }else chain.shoulder.setAttribute("data-shoulder-lift","0");
+      chain.hand.update(next[side + "Grip"], next[side + "GripAmount"]);
+      const canonicalHand = shoulder.multiply(elbow).multiply(wrist);
+      if (chain.hand.wristOffset) {
+        const fitted = turnForearmForHand(shoulder.multiply(elbow),canonicalHand,spec,chain.hand.wristOffset);
+        elbow = shoulder.inverse().multiply(fitted.lower);
+        wrist = fitted.lower.inverse().multiply(fitted.hand);
+      }
       setMatrix(chain.shoulder, shoulder);
       setMatrix(chain.elbow, elbow);
       setMatrix(chain.wrist, wrist);
@@ -253,14 +274,13 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
       chain.upperImage.setAttribute("opacity", 1 - elbowBlend);
       chain.roundedUpper.setAttribute("visibility", elbowBlend ? "visible" : "hidden");
       chain.wristBearing.setAttribute("opacity", wristBlend);
-      chain.hand.update(next[side + "Grip"], next[side + "GripAmount"]);
       chain.wristSocket.setAttribute("opacity", Math.max(wristBlend, chain.hand.amount));
       const elbowScene = shoulder.multiply(elbow);
       const handScene = elbowScene.multiply(wrist);
       scene[side + "Shoulder"] = project(shoulder, spec.shoulder);
       scene[side + "Elbow"] = project(elbowScene, spec.elbow);
       scene[side + "Wrist"] = project(handScene, spec.wrist);
-      scene[side + "Grip"] = project(handScene, spec.grip);
+      scene[side + "Grip"] = project(canonicalHand, spec.grip);
       scene[side + "Fingertip"] = project(handScene, chain.hand.contactTip || spec.fingertip);
       gripPoses[side] = {...scene[side + "Grip"], angle: Math.atan2(handScene.b, handScene.a) * 180 / Math.PI};
       setMatrix(chain.hand.propLayer, handScene.inverse());
