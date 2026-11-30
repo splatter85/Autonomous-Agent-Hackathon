@@ -152,7 +152,7 @@ export function createObservationFeed(settings, {
   onUpdate = () => {}, origin = globalThis.location?.origin, fetchImpl = globalThis.fetch,
   now = Date.now, setTimer = setTimeout, clearTimer = clearTimeout, intervalMs = 2_000, timeoutMs = 4_000
 } = {}) {
-  const source = validateSource(settings, origin);
+  let source = validateSource(settings, origin);
   if (![intervalMs, timeoutMs].every(value => Number.isFinite(value) && value > 0)) {
     throw new RangeError('Observation feed requires positive polling and timeout durations');
   }
@@ -214,7 +214,37 @@ export function createObservationFeed(settings, {
       if (response.url && response.url !== url.href) throw new TypeError('Observation response location changed');
       const text = await readBody(response, MAX_OBSERVATION_BYTES);
       if (!running || generation !== id || controller.signal.aborted) return;
-      const data = decodePublication(text, source, now());
+      let data;
+      try {
+        data = decodePublication(text, source, now());
+      } catch (error) {
+        // An explicitly pinned Hermes live desk may rotate its run on a
+        // requeue or server restart. Re-read the current same-origin settings:
+        // a similar name or a newer timestamp in a publication is not proof.
+        const deskKey = run => /^hd-([0-9a-f]{24})-g[0-9a-f]{16}(?:-r[0-9]{1,20})?$/.exec(run)?.[1];
+        const candidate = JSON.parse(text);
+        const key = deskKey(source.scope.run);
+        if (!key || source.producer !== 'hermes-desk-view' || source.provenance !== 'producer' ||
+            source.endpoint !== '/observations.json' || candidate.scope?.run === source.scope.run ||
+            deskKey(candidate.scope?.run) !== key) throw error;
+        const configUrl = new URL('/prototype/observation-source.json', url.origin);
+        const response = await fetchImpl(configUrl.href, getOptions(controller.signal));
+        if (response.url && response.url !== configUrl.href) throw error;
+        const config = validateSource(JSON.parse(await readBody(response, 4096)), origin);
+        if (!running || generation !== id || controller.signal.aborted) return;
+        if (config.endpoint !== source.endpoint || config.provenance !== source.provenance ||
+            config.producer !== source.producer || config.version !== source.version ||
+            scopeKeys.some(k => k !== 'run' && source.scope[k] !== config.scope[k])) throw error;
+        data = decodePublication(text, config, now());
+        if (!data.recheckpoint || data.packets.at(-1)?.kind !== 'snapshot' ||
+            (accepted && data.generated <= accepted.generated)) throw error;
+        const fresh = createObservationState(config.scope, config.version);
+        const verified = applyObservationBatch(fresh, data.packets, {collectCues:false});
+        if (!verified.synchronized || verified.cursor !== data.packets.at(-1).seq) throw error;
+        clearTimer(expiryTimer);
+        source = config; observation = fresh; accepted = null; workRecordsCurrent = false;
+        publish('connecting'); // discard old desk props and callbacks before the quiet new checkpoint
+      }
       if (accepted && (data.generated < accepted.generated ||
           (data.generated === accepted.generated && text !== accepted.text))) {
         throw new RangeError('Observation publication moved backward or changed a retained heartbeat');
@@ -241,7 +271,11 @@ export function createObservationFeed(settings, {
       let paperCuts = [];
       next = applyObservationBatch(next, packets, {collectCues,
         onPaperCuts:source.provenance === 'producer' ? cuts => {paperCuts = cuts;} : undefined});
-      const cues = collectCues ? next.cues : [];
+      // Late capture for an already completed item may establish a count but
+      // must not play an arrival after the sheet has already gone out. A first
+      // receipt + completion in one publication still animates both in order.
+      const priorDone = collectCues ? new Set(observationView(observation).completedItems ?? []) : null;
+      const cues = collectCues ? next.cues.filter(cue => !priorDone.has(cue.item)) : [];
       const continuedFrom = next.continuedFrom;
       const lastPacket = packets.at(-1);
       if (data.recheckpoint && lastPacket.kind === 'snapshot' && lastPacket.seq === next.cursor) {
@@ -259,7 +293,7 @@ export function createObservationFeed(settings, {
       scheduleExpiry(id);
       const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&
         !Object.values(next.quality).includes('current') ? 'stale' : 'current';
-      publish(nextStatus, nextStatus === 'current' ? (cues[0] ?? next.cue) : null,
+      publish(nextStatus, nextStatus === 'current' ? (cues[0] ?? null) : null,
         nextStatus === 'current' ? cues : [], nextStatus === 'current' ? continuedFrom : null,
         nextStatus === 'current' ? paperCuts : []);
     } catch {

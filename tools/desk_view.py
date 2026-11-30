@@ -977,7 +977,13 @@ class DeskView:
 
     def __init__(self, desk: Path, mailpit: str | None, run: str):
         self.desk, self.mailpit = desk, mailpit
-        self.publisher = Publisher(run)
+        # A reconnect must distinguish replacing the desk from restarting its
+        # server. Never expose its filesystem path; a replacement directory at
+        # the same pathname is a different desk. CLI file exports keep --run.
+        info = desk.stat()
+        identity = f'{os.path.normcase(str(desk.resolve()))}|{info.st_dev}|{info.st_ino}|{getattr(info, "st_birthtime_ns", "")}'
+        stable = hashlib.sha256(identity.encode()).hexdigest()[:24]
+        self.publisher = Publisher(f'hd-{stable}-g{secrets.token_hex(8)}')
         self.lock = threading.Lock()
         self.built_at, self.texts = 0.0, None
         self.files, self.work_captures, self.work_at, self.work_text = {}, {}, 0.0, None

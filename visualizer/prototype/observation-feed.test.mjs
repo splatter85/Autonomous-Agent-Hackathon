@@ -415,3 +415,36 @@ test('the terminal paper cut includes a same-watermark covering snapshot',async(
  assert.deepEqual(h.updates.at(-1).paperCuts.map(c=>[c.cursor,c.completedItems]),[[2,['quick']]]);
  h.feed.stop();
 });
+
+test('a pinned live desk quietly reattaches after restart; foreign desks and stale setup are refused',async()=>{
+ const desk='a'.repeat(24), run=g=>'hd-'+desk+'-g'+g.repeat(16);
+ const settings={...source,version:2,endpoint:'/observations.json',provenance:'producer',producer:'hermes-desk-view',
+  scope:{...source.scope,run:run('1')}};
+ const fresh={...settings,scope:{...settings.scope,run:run('2')}};
+ const foreign={...settings,scope:{...settings.scope,run:'hd-'+'b'.repeat(24)+'-g'+'3'.repeat(16)}};
+ const snap=(seq,received)=>({kind:'snapshot',seq,facts:{received,completed:[],activity:{phase:'idle',item:null}}});
+ const packet=(n,s,ps)=>report(n*100,ps,{scope:s.scope,producer:s.producer,provenance:s.provenance,version:2,recheckpoint:true});
+ const responses=[packet(0,settings,[snap(55,['old'])]),packet(1,fresh,[snap(1,[])]),settings,
+                  packet(2,fresh,[snap(1,[])]),fresh,packet(3,foreign,[snap(2,['wrong'])])];
+ const h=harness(n=>json(responses[n-1]),settings);
+ h.feed.start();await settle();assert.equal(h.feed.getState().view.cursor,55);
+ await h.advance(100);assert.equal(h.feed.getState().status,'stale');
+ await h.advance(100);assert.equal(h.feed.getState().status,'current');assert.equal(h.feed.getState().view.cursor,1);
+ assert.equal(h.updates.flatMap(s=>s.cues??[]).length,0);
+ assert.equal(h.updates.filter(s=>s.status==='connecting').length,2);
+ await h.advance(100);assert.equal(h.feed.getState().status,'stale');assert.equal(h.feed.getState().view.received,0);
+ assert.equal(h.calls.length,6);
+ h.feed.stop();
+});
+
+test('a delayed capture for a job already proven complete cannot produce an arrival',async()=>{
+ const settings={...source,version:2,provenance:'producer'};
+ const snap=(seq,received)=>({kind:'snapshot',seq,facts:{received,completed:['late'],activity:{phase:'idle',item:null}}});
+ const base=snap(1,[]), late={kind:'event',seq:2,type:'received',item:'late',
+  capture:{source:'mailpit',receivedAt:'2026-11-29T12:00:00Z'}};
+ const records=[[base],[base,late,snap(3,['late'])]];
+ const h=harness(n=>json(report((n-1)*100,records[n-1],{version:2,provenance:'producer',recheckpoint:true})),settings);
+ h.feed.start();await settle();await h.advance(100);
+ assert.equal(h.feed.getState().status,'current');assert.equal(h.feed.getState().view.received,1);
+ assert.deepEqual(h.updates.at(-1).cues,[]);assert.equal(h.updates.at(-1).cue,null);h.feed.stop();
+});
