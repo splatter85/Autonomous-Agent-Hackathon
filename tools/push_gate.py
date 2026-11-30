@@ -6,6 +6,7 @@ Scans every blob added or changed by the commits in BASE..HEAD (history a push m
 in HEAD's final tree, for:
   secrets      provider keys, tokens, private keys, assigned credential values
   user-path    this machine's user folder (the Windows username is read from the environment, never stored here)
+  host-name    this machine's full network name (read at run time, never stored here)
   held-file    files that must stay outside Git: env files, Hermes config/auth, owner keys, answer keys
 Prints one line per finding: rule, path, commit (or "tree"), line number. Exit 0 = clean, 1 = findings, 2 = error.
 User-folder paths are reported as warnings (new vs already published), since only a history rewrite removes them.
@@ -54,6 +55,18 @@ def user_path_pattern() -> re.Pattern[bytes] | None:
     return re.compile(rb'(?i)(?:[a-z]:)?(?:\\\\|\\|/)+Users(?:\\\\|\\|/)+' + n + rb'(?![A-Za-z0-9])')
 
 
+def host_pattern() -> re.Pattern[bytes] | None:
+    """This machine's full network name (e.g. what smtplib announced in EHLO before it was pinned to localhost)."""
+    import socket
+    try:
+        fqdn = socket.getfqdn().strip().lower()
+    except OSError:
+        return None
+    if '.' not in fqdn or fqdn.startswith('localhost') or len(fqdn) < 6:
+        return None
+    return re.compile(rb'(?i)(?<![A-Za-z0-9.-])' + re.escape(fqdn.encode()) + rb'(?![A-Za-z0-9-])')
+
+
 def new_blobs(base: str, head: str) -> dict[str, tuple[str, str]]:
     """blob id -> (path, first commit that adds it) for every blob added/modified in base..head."""
     out: dict[str, tuple[str, str]] = {}
@@ -95,12 +108,13 @@ def read_blobs(shas: list[str]):
     proc.wait()
 
 
-def scan(data: bytes, user: re.Pattern[bytes] | None) -> list[tuple[str, int]]:
+def scan(data: bytes, user: re.Pattern[bytes] | None, host: re.Pattern[bytes] | None = None) -> list[tuple[str, int]]:
     hits: list[tuple[str, int]] = []
-    if b'\x00' in data[:8192]:          # binary: only the user path is meaningful (e.g. embedded metadata)
-        rules = [('user-path', user)] if user else []
+    local = ([('user-path', user)] if user else []) + ([('host-name', host)] if host else [])
+    if b'\x00' in data[:8192]:          # binary: only machine identity is meaningful (e.g. embedded metadata)
+        rules = local
     else:
-        rules = SECRETS + ([('user-path', user)] if user else [])
+        rules = SECRETS + local
     for name, pattern in rules:
         for m in pattern.finditer(data):
             if name == 'assigned-credential' and PLACEHOLDER.search(m.group(0)):
@@ -122,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     targets = {**tree, **history}       # history wins: name the commit that introduced it
     user = user_path_pattern()
+    host = host_pattern()
     findings: list[str] = []
     for sha, (path, where) in sorted(targets.items(), key=lambda kv: kv[1]):
         posix = str(PurePosixPath(path))
@@ -131,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     user_old = 0                        # hits in tree blobs BASE already publishes
     for sha, data in read_blobs(list(targets)):
         path, where = targets[sha]
-        for rule, line in scan(data, user):
+        for rule, line in scan(data, user, host):
             if rule != 'user-path':
                 findings.append(f'{rule}  {path}:{line}  {where}')
             elif where == 'tree':

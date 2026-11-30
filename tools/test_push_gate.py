@@ -61,6 +61,17 @@ class PushGateTest(unittest.TestCase):
         self.assertNotIn(FAKE_KEY, out)
         self.assertNotIn('0123456789abcdef', out)
 
+    def test_this_machines_network_name_blocks(self):
+        from unittest import mock
+        (self.repo / 'mail.eml').write_text('Received: from box7.example-home.test (unknown [10.0.0.2])\n')
+        git(self.repo, 'add', '.')
+        git(self.repo, 'commit', '-q', '-m', 'mail')
+        with mock.patch('socket.getfqdn', return_value='box7.example-home.test'):
+            code, out = self.gate()
+        self.assertEqual(code, 1)
+        self.assertIn('host-name  mail.eml:1', out)
+        self.assertNotIn('box7', out)
+
     def test_held_files_block(self):
         (self.repo / '.env').write_text('X=1\n')
         (self.repo / 'EXPECTED.json').write_text('{}\n')
