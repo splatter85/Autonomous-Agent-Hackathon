@@ -96,6 +96,8 @@ Every command must use the same desk path (`C:\aw-desk`); a different path reads
 6. `python -B tools\desk_view.py --root C:\aw-desk --mailpit http://127.0.0.1:PORT` (PORT is `mailpit_http` in `C:\aw-desk\mail.json`; `--serve` adds the live viewer).
 7. Stop: `python -B runtime\ethos\objectives.py --root C:\aw-desk stop --reason "owner stop"`, then `python -B runtime\ethos\monitor.py --root C:\aw-desk --stop` and `python -B runtime\ethos\inbox.py --root C:\aw-desk stop`. To run again, sign `start` as in step 2.
 
+After the run (or after any failure): `python -B setup\diagnose.py --desk C:\aw-desk --out C:\aw-diag`, then copy `C:\aw-diag` back.
+
 The standalone routes above are unchanged and keep their `..\agentware-desk` default.
 
 ## How this was built
