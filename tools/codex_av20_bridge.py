@@ -463,6 +463,57 @@ class Bridge:
             raise Hold("objective sequence regressed or changed at the same revision")
         return digest
 
+    @staticmethod
+    def _native_worker_start(receipts, action, turn, *, states=("started", "consumed")):
+        key, submission = action.get("receipt_key"), action.get("submission_id")
+        if (not isinstance(key, str) or not IDENT.fullmatch(key) or not isinstance(submission, str)
+                or not IDENT.fullmatch(submission) or not isinstance(receipts, dict)):
+            return False
+        receipt = receipts.get(key)
+        return (isinstance(receipt, dict) and receipt.get("sender") == "monitor" and receipt.get("role") == "worker"
+                and receipt.get("identity_source") == "native-client-submit" and receipt.get("method") == "turn/start"
+                and receipt.get("state") in states and receipt.get("turn_id") == turn
+                and receipt.get("submission_id") == submission)
+
+    def _recovered_order_witnessed(self, order, turn, action, prior_turn, actions, native):
+        # Recovery is not a new source of work facts. Require both exact
+        # monitor attempts and the previously consumed native start, then
+        # prove this recovered turn is working on an actually admitted order.
+        original_key = f"wake:worker:order:{order}:{self.epoch}"
+        original = actions.get(original_key)
+        revision = action.get("order_revision")
+        sessions = native.get("sessions")
+        worker = sessions.get("worker") if isinstance(sessions, dict) else None
+        receipts = native.get("receipts")
+        if (not isinstance(original, dict) or original.get("kind") != "wake" or original.get("role") != "worker"
+                or original.get("order") != order or original.get("outcome") != "started"
+                or original.get("order_result") != "unclaimed-read-only-once" or original.get("turn_id") != prior_turn
+                or type(original.get("order_attempt")) is not int or original["order_attempt"] != 0
+                or type(action.get("order_attempt")) is not int or action["order_attempt"] != 1
+                or any(type(entry.get("order_owner_epoch")) is not int or entry["order_owner_epoch"] != self.epoch
+                       for entry in (original, action))
+                or type(revision) is not int or not self.epoch <= revision < MAX_SEQ
+                or type(original.get("order_revision")) is not int or original["order_revision"] != revision
+                or prior_turn == turn or action.get("covered_turn") != prior_turn
+                or original.get("submission_id") == action.get("submission_id")
+                or original.get("receipt_key") == action.get("receipt_key")
+                or native.get("version") != 1 or native.get("project_id") != self.project
+                or not isinstance(worker, dict) or worker.get("id") != self.worker
+                or not self._native_worker_start(receipts, original, prior_turn, states=("consumed",))
+                or not self._native_worker_start(receipts, action, turn)):
+            return False
+        try:
+            state, _ = read_object(self.desk / "current-objectives.json")
+        except (OSError, ValueError):
+            return False
+        task, run, current = state.get("task"), state.get("run"), state.get("revision")
+        return (state.get("schema") == "ethos.current-objectives.v1"
+                and isinstance(task, dict) and task.get("order_id") == order and task.get("state") == "active"
+                and isinstance(run, dict) and type(current) is int and revision < current <= MAX_SEQ
+                and type(run.get("generation")) is int and run["generation"] == current
+                and type(run.get("owner_run_generation")) is int and run["owner_run_generation"] == self.epoch
+                and run.get("on") is True and run.get("owner_stop") is False)
+
     def working_until(self, order, now_ms):
         """Join the monitor's current native turn to its exact order offer and owner Run."""
         try:
@@ -489,26 +540,27 @@ class Bridge:
                 or ledger.get("version") != 1 or not isinstance(actions, dict)
                 or not isinstance(started, dict) or started.get("worker") != turn):
             return None
-        offer_key = re.compile(rf"wake:worker:(?:order|wait-evidence):{order}:{self.epoch}"
+        offer_key = re.compile(rf"wake:worker:(?:order|wait-evidence):{re.escape(order)}:{self.epoch}"
                                r"(?::retry:[A-Za-z0-9][A-Za-z0-9_.:-]{0,127})?")
-        matches = [action for key, action in actions.items()
-                   if offer_key.fullmatch(key) and isinstance(action, dict)
-                   and action.get("kind") == "wake" and action.get("role") == "worker"
-                   and action.get("order") == order and action.get("turn_id") == turn
-                   and action.get("outcome") == "started" and not action.get("order_result")]
+        recovered_key = re.compile(rf"wake:worker:order:{re.escape(order)}:{self.epoch}"
+                                   r":unclaimed-reoffer:([A-Za-z0-9][A-Za-z0-9_.:-]{0,127})")
+        matches = []
+        for key, action in actions.items():
+            if (not isinstance(action, dict) or action.get("kind") != "wake" or action.get("role") != "worker"
+                    or action.get("order") != order or action.get("turn_id") != turn
+                    or action.get("outcome") != "started" or action.get("order_result")):
+                continue
+            if offer_key.fullmatch(key):
+                matches.append((action, None))
+            elif prior := recovered_key.fullmatch(key):
+                matches.append((action, prior[1]))
         if len(matches) != 1:
             return None
-        action = matches[0]
-        key, submission = action.get("receipt_key"), action.get("submission_id")
-        receipts = native.get("receipts")
-        if (not isinstance(key, str) or not IDENT.fullmatch(key) or not isinstance(submission, str)
-                or not IDENT.fullmatch(submission) or not isinstance(receipts, dict)):
-            return None
-        receipt = receipts.get(key)
-        if (not isinstance(receipt, dict) or receipt.get("sender") != "monitor" or receipt.get("role") != "worker"
-                or receipt.get("identity_source") != "native-client-submit" or receipt.get("method") != "turn/start"
-                or receipt.get("state") not in ("started", "consumed") or receipt.get("turn_id") != turn
-                or receipt.get("submission_id") != submission):
+        action, prior_turn = matches[0]
+        witnessed = (self._native_worker_start(native.get("receipts"), action, turn)
+                     if prior_turn is None else
+                     self._recovered_order_witnessed(order, turn, action, prior_turn, actions, native))
+        if not witnessed:
             return None
         return int(observed_at * 1000) + MONITOR_FRESH_MS
 

@@ -82,3 +82,12 @@ The historical Splatter bridge and recordings establish provenance for the
 implementation only. They are not an authority or acceptance receipt for any
 new extraction. Keep live Codex support labeled unqualified until the exact
 release passes the independent native run, STOP, and rebind checks above.
+
+## Recovered orders
+
+During the same signed owner Run, the monitor may reoffer a still-unclaimed
+order once after it verifies that the original completed turn only inspected
+data. A reoffer is not itself evidence of work or completion. The Viewer still
+needs the current admitted order, active Worker turn and its matching native submission evidence before
+it shows `working`. A stopped, stale or superseded turn does not animate.
+Replayed, mismatched, or incomplete receipt evidence never enables Work links.

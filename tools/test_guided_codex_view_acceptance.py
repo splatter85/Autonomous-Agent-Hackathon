@@ -1,6 +1,7 @@
 """Disposable, independent PS-03 Viewer acceptance; no live desk or native turns."""
 from __future__ import annotations
 
+from copy import deepcopy
 import hashlib
 import io
 import json
@@ -232,7 +233,7 @@ class LocalBridgeAcceptance(unittest.TestCase):
 
 
 class GuidedPackageFixture:
-    def prepare(self, route):
+    def prepare(self, route, *, close=True):
         import guided_codex_view as guided
         self.guided = guided
         self.base = guided.base
@@ -279,9 +280,10 @@ class GuidedPackageFixture:
         self.authority = OwnerAuthority.initialize(self.desk, self.desk.parent / "owner.key")
         self.store = ObjectiveStore(self.desk)
         initial = self.control("start",0)
-        self.store.admit("stock-sample", {"fixture":"stock sample"}, order_id="000001")
-        evidence = [f"Saved runtime/{self.report_path}."] + ([f"Sent {self.outgoing}"] if route == "email" else [])
-        self.store.close("stock-sample",1,evidence)
+        if close:
+            self.store.admit("stock-sample", {"fixture":"stock sample"}, order_id="000001")
+            evidence = [f"Saved runtime/{self.report_path}."] + ([f"Sent {self.outgoing}"] if route == "email" else [])
+            self.store.close("stock-sample",1,evidence)
         self.epoch = initial["run"]["owner_run_generation"]
         self.ns = time.time_ns()
         clock_ns = patch.object(self.base.time, "time_ns", side_effect=lambda:self.ns)
@@ -419,6 +421,112 @@ class EmailResultAcceptance(GuidedPackageFixture, unittest.TestCase):
         self.assertTrue(data["workRecords"][0]["complete"])
         self.assertEqual(self.response(bridge,"/work-artifacts/000001/output")[2],REPORT)
         json_file(receipt,witness)
+        self.assert_held(bridge)
+
+
+class RecoveredViewerAcceptance(GuidedPackageFixture, unittest.TestCase):
+    def setUp(self):
+        self.prepare("drop", close=False)
+        self.order_id = "000001"
+        self.prior, self.turn = "native-completed-before-recovery", "native-current-recovered-order"
+        self.offer_key = f"wake:worker:order:{self.order_id}:{self.epoch}"
+        self.reoffer_key = f"{self.offer_key}:unclaimed-reoffer:{self.prior}"
+        self.prior_receipt = "monitor-0e4abdf4-fbd2-4452-800b-ecd87dd4e132"
+        self.new_receipt = "monitor-a29ba1c1-e3a4-4fd5-9784-64077924c16a"
+        self.ledger = {"version":1, "started_turns":{"worker":self.turn}, "actions":{}}
+        self.native = deepcopy(self.roles)
+        self.native["receipts"] = {}
+        for key, receipt, turn, submission, attempt, state in (
+            (self.offer_key,self.prior_receipt,self.prior,"previous-native-submission",0,"consumed"),
+            (self.reoffer_key,self.new_receipt,self.turn,"recovered-native-submission",1,"started"),
+        ):
+            entry = {"kind":"wake","role":"worker","order":self.order_id,"receipt_key":receipt,
+                     "outcome":"started","turn_id":turn,"submission_id":submission,"order_attempt":attempt,
+                     "order_owner_epoch":self.epoch,"order_revision":self.epoch}
+            if attempt == 0:
+                entry["order_result"] = "unclaimed-read-only-once"
+            else:
+                entry["covered_turn"] = self.prior
+            self.ledger["actions"][key] = entry
+            self.native["receipts"][receipt] = {"sender":"monitor","role":"worker","method":"turn/start",
+                                           "identity_source":"native-client-submit","state":state,
+                                           "turn_id":turn,"submission_id":submission}
+        self.status, _ = read_object(self.desk / "monitor-status.json")
+        self.status["roles"]["worker"].update(status="active", active_turn=self.turn, approval_open=False,
+            last_turn={"id":self.turn,"status":"inProgress"}, open_requests=[], unverified_turns=[])
+        self.witness()
+
+    def witness(self, *, ledger=None, native=None, status=None):
+        json_file(self.desk / "monitor.json", self.ledger if ledger is None else ledger)
+        json_file(self.desk / "native-roles.json", self.native if native is None else native)
+        json_file(self.desk / "monitor-status.json", self.status if status is None else status)
+
+    def assert_phase(self, bridge, expected):
+        code, _, raw = self.response(bridge, "/observations.json")
+        self.assertEqual(code,200)
+        payload = json.loads(raw)
+        facts = payload["packets"][-1]["facts"]
+        self.assertEqual(facts["activity"]["phase"],expected)
+        self.assertFalse(facts["completed"])
+        self.assertEqual(self.response(bridge,"/work-artifacts/000001/output")[0],404)
+        return payload
+
+    def test_exact_recovered_turn_goes_idle_assigned_working_then_signed_stop(self):
+        bridge = self.open()
+        self.assert_phase(bridge,"idle")  # native receipt exists; no Worker admission yet
+        self.store.admit("active-stock", {"fixture":"stock order"}, order_id=self.order_id)
+        self.witness(native={**self.native,"receipts":{self.prior_receipt:self.native["receipts"][self.prior_receipt]}})
+        self.assert_phase(bridge,"assigned")  # task admitted; no matching new native start receipt
+        self.witness()
+        working = self.assert_phase(bridge,"working")
+        self.assertEqual(working["expiresAt"],self.base.timestamp(
+            int(self.status["at"]*1000)+self.base.MONITOR_FRESH_MS))
+        self.assertEqual(self.response(bridge,"/work-artifacts/000001/input")[2],self.order)
+        self.control("stop",self.epoch)
+        self.assert_phase(bridge,"stopped.owner")
+
+    def test_bad_or_ambiguous_recovery_evidence_remains_assigned(self):
+        self.store.admit("active-stock", {"fixture":"stock order"}, order_id=self.order_id)
+        bridge = self.open()
+        # A partial or cross-linked local read is allowed to stay assigned, never to imply motion.
+        corrupt = (
+            ("ledger",self.offer_key,"order_result","unclaimed"),
+            ("ledger",self.offer_key,"order_attempt",1),
+            ("ledger",self.reoffer_key,"order_attempt",True),
+            ("ledger",self.reoffer_key,"covered_turn","different-prior"),
+            ("ledger",self.reoffer_key,"order", "000002"),
+            ("ledger",self.reoffer_key,"order_owner_epoch",self.epoch+1),
+            ("ledger",self.reoffer_key,"order_revision",self.epoch+1),
+            ("ledger",self.reoffer_key,"turn_id","some-other-current-turn"),
+            ("ledger",self.reoffer_key,"receipt_key",self.prior_receipt),
+            ("ledger",self.reoffer_key,"submission_id","unknown-submission"),
+            ("native",self.prior_receipt,"state","started"),
+            ("native",self.prior_receipt,"turn_id","foreign-prior-turn"),
+            ("native",self.new_receipt,"identity_source","unknown-origin"),
+            ("native",self.new_receipt,"state","unknown"),
+            ("native",self.new_receipt,"submission_id","foreign-submission"),
+        )
+        for owner, key, field, value in corrupt:
+            with self.subTest(owner=owner,key=key,field=field):
+                ledger, native = deepcopy(self.ledger), deepcopy(self.native)
+                (ledger["actions"] if owner=="ledger" else native["receipts"])[key][field] = value
+                self.witness(ledger=ledger,native=native)
+                self.assert_phase(bridge,"assigned")
+        ledger = deepcopy(self.ledger)
+        ledger["actions"][self.offer_key+":retry:another-turn"] = deepcopy(ledger["actions"][self.reoffer_key])
+        self.witness(ledger=ledger)
+        self.assert_phase(bridge,"assigned")
+
+    def test_foreign_worker_or_stale_monitor_do_not_continue_motion(self):
+        self.store.admit("active-stock", {"fixture":"stock order"}, order_id=self.order_id)
+        bridge = self.open()
+        self.assert_phase(bridge,"working")
+        status = deepcopy(self.status)
+        status["roles"]["worker"]["thread_id"] = "unrelated-worker"
+        self.witness(status=status)
+        self.assert_held(bridge)
+        self.witness()
+        self.ns += (self.base.MONITOR_FRESH_MS+1)*1_000_000
         self.assert_held(bridge)
 
 

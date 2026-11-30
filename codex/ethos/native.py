@@ -505,6 +505,41 @@ class NativeRoles:
     def turn_status(self, role, turn_id):
         return self._turn_status[role].get(turn_id)
 
+    def completed_read_only_turn(self, role, turn_id, submission_id):
+        """Affirmative native readback, not the model's summary or absence of a task."""
+        if role != "worker" or role not in self.sessions or not turn_id or not submission_id:
+            return False
+        with self._role_locks[role]:
+            thread_id = self.sessions[role]["id"]
+            try:
+                response = self.server.request(
+                    "thread/read", {"threadId": thread_id, "includeTurns": True}, timeout=10)
+                thread = response["thread"]
+                if (thread.get("id") != thread_id or thread.get("projectId") != self.project_id
+                        or not self._same_path(thread.get("cwd"), self.repo)):
+                    return False
+                turns = thread["turns"]
+                if not turns or turns[-1].get("id") != turn_id or turns[-1].get("status") != "completed":
+                    return False
+                items = turns[-1].get("items")
+                if (not isinstance(items, list) or not 1 <= len(items) <= 512
+                        or not all(isinstance(item, dict) for item in items)
+                        or any(value.get("nextCursor") is not None or value.get("truncated") is True
+                               for value in (response, thread, turns[-1]))):
+                    return False
+                inputs = [item.get("clientId") for item in items if item.get("type") == "userMessage"]
+                if inputs != [submission_id]:
+                    return False
+                read_tools = {"ethos_task", "ethos_read", "ethos_list", "ethos_hash",
+                              "ethos_calendar_check", "ethos_peer_status", "ethos_peer_receipt"}
+                return all(item.get("type") in ("userMessage", "agentMessage", "reasoning", "plan")
+                           or (item.get("type") == "dynamicToolCall" and item.get("tool") in read_tools
+                               and item.get("namespace") in (None, "")
+                               and item.get("status") in ("completed", "failed"))
+                           for item in items)
+            except (AttributeError, KeyError, TypeError, ValueError, OSError, RuntimeError):
+                return False
+
     def unverified_turns(self, role):
         return sorted(turn_id for turn_id in self._reattached_turns[role]
                       if self.turn_status(role, turn_id) not in ("completed", "failed")

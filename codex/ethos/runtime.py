@@ -324,7 +324,8 @@ class Desk:
 
         def needs_offer(order):
             return order not in tracked and self.monitor.order_offer_outcome(
-                order, run, now, wait_evidence=bool(objective_wait_for)) not in (
+                order, run, now, wait_evidence=bool(objective_wait_for),
+                worker_turn=(roles.get("worker", {}).get("last_turn") or {}).get("id")) not in (
                     "started", "denied", "exhausted", "backoff")
 
         return {"run": run, "objective": current["objective"], "roles": roles, "tracked_orders": tracked,
@@ -365,6 +366,8 @@ class Desk:
         self.monitor.record(action, "intent", receipt_key=receipt_key)
 
         def still_allowed():
+            if ":unclaimed-reoffer:" in action["key"] and not self.monitor.confirm_reoffer(action, self.native):
+                return False
             current = self.state.read()
             run = current["run"]
             subject = action.get("subject", role)
@@ -386,15 +389,23 @@ class Desk:
         subject = action.get("subject") or role
         text = f"[ETHOS monitor] {reason} for {subject}. Check the current objective, role rules and eligible work."
         if action.get("order"):
-            text += f"\nCompleted work order: runtime/work-orders/{action['order']}/order.md."
+            text += (f"\nNEW, UNCLAIMED order {action['order']}: "
+                     f"read runtime/work-orders/{action['order']}/order.md with ethos_read now. "
+                     "Intake finished the paperwork only. This order is not done, and prior turn outputs are not "
+                     "proof for this order.")
             if "wait_dependency" in action:
                 dependency = json.dumps(action["wait_dependency"], ensure_ascii=False)
                 text += (f" Inspect this order as evidence for the current objective wait {dependency}."
                          " Call ethos_resume with the exact dependency and current generation only if the order"
                          " satisfies the wait. Otherwise preserve the wait and end the turn without admitting work.")
             elif snapshot.get("rolling_order_ready"):
-                text += (" Inspect the order first. Use ethos_admit to resume Run for independent work."
+                text += (" Use ethos_admit with this exact order_id to claim independent work and resume Run."
                          " A related wait still requires its exact resolved dependency.")
+            else:
+                text += " If it is eligible, use ethos_admit with this exact order_id to claim it before working."
+            if "wait_dependency" not in action:
+                text += (" After a successful claim, do the approved work and verify this order's exact output "
+                         "and disposition before reporting completion. If you cannot claim it, report the specific blocker.")
         elif kind == "wake" and role == "intake":
             text += (f"\nIntake is enabled for eligible inbox item {snapshot['oldest_unordered']}. "
                      "Check `run.intake_on` from ethos_task. When it is true and owner STOP is clear, "
@@ -600,7 +611,8 @@ class Desk:
         current = self.state.read()
         tracked = self.tracked_orders(current)
         unclaimed = sorted({entry["order"] for entry in self.monitor.state["actions"].values()
-                            if entry.get("order_result") == "unclaimed" and entry["order"] not in tracked})
+                            if entry.get("order_result") in ("unclaimed", "unclaimed-read-only-once")
+                            and entry["order"] not in tracked})
         held_intake = {item: reason for item in inbox_items(self.runtime)
                        if (reason := self.monitor.intake_hold(item, current["run"]))
                        and order_decision(self.runtime, item) is None}

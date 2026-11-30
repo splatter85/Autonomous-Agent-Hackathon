@@ -13,6 +13,7 @@ from pathlib import Path
 import tempfile
 import time
 
+from .file_scope import item_number, safe_path
 from .state import intake_enabled, replace_state_file, run_window_ended
 
 
@@ -117,25 +118,104 @@ class Monitor:
         route = "wait-evidence" if wait_evidence else "order"
         return f"wake:worker:{route}:{order}{suffix}"
 
-    def _order_offer(self, order, run, now, *, wait_evidence=False):
+    def _reply_receipt_absent(self, order):
+        try:
+            path = safe_path(self.runtime, ("records", "inbox-replies", f"{item_number(order)}.json"))
+            path.lstat()
+        except FileNotFoundError:
+            return True
+        except (OSError, ValueError):
+            return False
+        return False
+
+    def _order_offer(self, order, run, now, *, wait_evidence=False, worker_turn=None):
         base = key = self.order_key(order, run, wait_evidence=wait_evidence)
         actions = self.state["actions"]
         attempt = 0
         while key in actions:
             entry = actions[key]
+            if entry.get("order_result") == "unclaimed-read-only-once":
+                same_owner = run.get("owner_run_generation")
+                if (not wait_evidence and attempt == 0 and type(same_owner) is int
+                        and run.get("owner_stop") is False and run.get("on") is True
+                        and not run_window_ended(run) and not run.get("wait_for")
+                        and worker_turn == entry.get("turn_id")
+                        and self._reply_receipt_absent(order)
+                        and entry.get("order_owner_epoch") == same_owner
+                        and entry.get("order_revision") == run.get("generation")
+                        and now >= entry["retry_at"]):
+                    key = f"{base}:unclaimed-reoffer:{entry['turn_id']}"
+                    attempt += 1
+                    continue
+                return key, entry, attempt
+            if ":unclaimed-reoffer:" in key:
+                return key, entry, attempt   # exactly one fresh offer, regardless of result
             if entry.get("order_result") != "failed" or now < entry["retry_at"]:
                 return key, entry, attempt
             key = f"{base}:retry:{entry['turn_id']}"
             attempt += 1
         return key, {}, attempt
 
-    def order_offer_outcome(self, order, run, now, *, wait_evidence=False):
-        _, entry, _ = self._order_offer(order, run, now, wait_evidence=wait_evidence)
+    def order_offer_outcome(self, order, run, now, *, wait_evidence=False, worker_turn=None):
+        key, entry, _ = self._order_offer(order, run, now, wait_evidence=wait_evidence, worker_turn=worker_turn)
+        # The caller's final safety recheck happens after persisting intent.
+        # An intent must still match this job until native submission settles.
+        if entry and ":unclaimed-reoffer:" in key and entry.get("outcome") != "intent":
+            return "exhausted"
         if entry.get("order_result") == "failed":
             return "backoff"
         if entry.get("outcome") == "refused" and entry["attempts"] >= 10:
             return "exhausted"
         return entry.get("outcome")
+
+    def _awaiting_read_only_reoffer(self, run, now, turn, tracked):
+        if not turn:
+            return False
+        for entry in self.state["actions"].values():
+            order = entry.get("order")
+            if (order and order not in tracked and entry.get("order_result") == "unclaimed-read-only-once"
+                    and entry.get("turn_id") == turn and now < entry["retry_at"]):
+                key, previous, _ = self._order_offer(order, run, entry["retry_at"], worker_turn=turn)
+                if not previous and ":unclaimed-reoffer:" in key:
+                    return True
+        return False
+
+    def _native_read_only_offer(self, entry, native):
+        """Require the original consumed fresh Worker submission, not a steer or queue."""
+        receipt = native.receipts.get(entry.get("receipt_key"), {})
+        verify = getattr(native, "completed_read_only_turn", None)
+        return (entry.get("kind") == "wake" and entry.get("role") == "worker"
+                and receipt.get("method") == "turn/start"
+                and receipt.get("identity_source") == "native-client-submit"
+                and receipt.get("queue_id") is None
+                and self._wake_result(entry, native) == "completed"
+                and callable(verify) and verify("worker", entry["turn_id"], entry["submission_id"]))
+
+    def confirm_reoffer(self, action, native):
+        """Re-read exact native evidence after persisting intent, before delivery."""
+        key = action["key"]
+        if ":unclaimed-reoffer:" not in key:
+            return True
+        found = self.state["actions"]
+        order, epoch = action.get("order"), action.get("order_owner_epoch")
+        prior_turn, revision = action.get("covered_turn"), action.get("generation")
+        if (not order or type(epoch) is not int or not prior_turn
+                or action.get("kind") != "wake" or action.get("role") != "worker"
+                or action.get("order_attempt") != 1):
+            return False
+        first = self.order_key(order, {"owner_run_generation": epoch})
+        if key != f"{first}:unclaimed-reoffer:{prior_turn}":
+            return False
+        original, intent = found.get(first, {}), found.get(key, {})
+        if (original.get("outcome") != "started" or original.get("order") != order
+                or original.get("order_result") != "unclaimed-read-only-once"
+                or original.get("order_attempt") != 0 or original.get("order_owner_epoch") != epoch
+                or original.get("order_revision") != revision or original.get("turn_id") != prior_turn
+                or intent.get("outcome") != "intent" or intent.get("order") != order
+                or intent.get("covered_turn") != prior_turn or intent.get("order_owner_epoch") != epoch
+                or intent.get("order_attempt") != 1 or intent.get("order_revision") != revision):
+            return False
+        return self._native_read_only_offer(original, native) and self._reply_receipt_absent(order)
 
     def intake_key(self, item, run):
         base = f"wake:intake:inbox:{item}"
@@ -187,7 +267,7 @@ class Monitor:
         return changed
 
     def settle_order_offers(self, tracked, native):
-        """Recover a failed offer only after exact native consumption and result."""
+        """Correlate native completion; no unclaimed wake is replayed without read-only proof."""
         changed = False
         for entry in self.state["actions"].values():
             order = entry.get("order")
@@ -199,6 +279,13 @@ class Monitor:
             entry["order_result"] = ("admitted" if order in tracked else
                                      "evidence_failed" if result == "failed" and entry.get("wait_evidence") else
                                      "failed" if result == "failed" else "unclaimed")
+            if (entry["order_result"] == "unclaimed" and not entry.get("wait_evidence")
+                    and entry.get("order_attempt") == 0 and type(entry.get("order_owner_epoch")) is int
+                    and not any(other is not entry and other.get("order") == order
+                                for other in self.state["actions"].values())
+                    and self._native_read_only_offer(entry, native)):
+                entry["order_result"] = "unclaimed-read-only-once"
+                entry["retry_at"] = time.time() + 8
             if entry["order_result"] == "failed":
                 entry["retry_at"] = time.time() + min(300, 15 * 2 ** min(entry["order_attempt"], 5))
             changed = True
@@ -296,11 +383,16 @@ class Monitor:
             elif name == "intake" and snapshot.get("oldest_unordered"):
                 trigger = "inbox:" + str(snapshot["oldest_unordered"])
             elif name == "worker" and turn_id and not timed_rolling_idle:
+                # An unrelated post-turn wake would change native turn identity
+                # during the backoff and strand this exact safe reoffer.
+                if self._awaiting_read_only_reoffer(run, now, turn_id, snapshot.get("tracked_orders") or set()):
+                    continue
                 trigger = "turn:" + str(turn_id)
             if not trigger:
                 continue
             if order:
-                key, _, order_attempt = self._order_offer(order, run, now, wait_evidence=wait_evidence)
+                key, _, order_attempt = self._order_offer(order, run, now, wait_evidence=wait_evidence,
+                                                         worker_turn=turn_id)
             elif name == "intake":
                 key = self.intake_key(snapshot["oldest_unordered"], run)
             else:
@@ -310,6 +402,8 @@ class Monitor:
             if order:
                 action["order"] = order
                 action["order_attempt"] = order_attempt
+                if type(run.get("owner_run_generation")) is int:
+                    action["order_owner_epoch"] = run["owner_run_generation"]
                 if wait_evidence:
                     action["wait_dependency"] = snapshot["objective_wait_for"]
             if name == "intake":
@@ -322,6 +416,8 @@ class Monitor:
                         continue
                     action["prior_failures"] = streak
             entry = self.state["actions"].get(key)
+            if entry and ":unclaimed-reoffer:" in key:
+                continue
             if entry and entry["outcome"] == "refused" and entry["attempts"] >= 10:
                 if wait_evidence:
                     continue
@@ -395,6 +491,8 @@ class Monitor:
                     entry["prior_failures"] = action["prior_failures"]
             if "order" in action:
                 entry.update(order=action["order"], order_attempt=action["order_attempt"])
+                if "order_owner_epoch" in action:
+                    entry.update(order_owner_epoch=action["order_owner_epoch"], order_revision=action["generation"])
                 if "wait_dependency" in action:
                     entry["wait_evidence"] = True
             if "intake_epoch" in action:

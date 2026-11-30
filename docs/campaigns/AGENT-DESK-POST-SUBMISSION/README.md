@@ -15,6 +15,8 @@ Ship the Agent Desk Rick wanted: one easy Windows installer, two real harness pa
 
 See [LivingRoom install evidence](../../GUIDED-LIVINGROOM-VERIFICATION.md), [qualification checklist](../../GUIDED-SETUP-QUALIFICATION.md), [Viewer reachability](../../GUIDED-VIEWER-FEATURES.md), and [render soak](../../GUIDED-VIEWER-SOAK.md).
 
+See [branch reconciliation](RECONCILIATION.md) for the old worktree inventory, the intentionally deferred branches, and the selected Codex recovery work.
+
 ## Remaining work in order
 
 Start PS-01 first. PS-02 and PS-04 can begin independently; PS-03 depends on a real Codex run and its evidence. PS-05 qualifies the integrated scope before any PS-06 action.
@@ -63,5 +65,5 @@ The code review did not replace trying the exact delivered archive on a clean en
 
 - PS-01: the exact 2618336 extraction on LivingRoom reached Ready for handoff. It verified the local Codex project, existing sign-in, four Luna Medium selections and portable Mailpit; no roles enrolled and no input was sent. Rick chose Hermes Full parity for the next Codex build: native Full for Worker, Director and Continuity, with Intake still operating through scoped reads and writes. The exact 2618336 archive predates this choice and does not implement parity. Rebuild the private candidate and verify the four exact roles before a separate owner-signed Start for one synthetic localhost email.
 - PS-02: fifteen process-isolated cases passed against the exact ZIP. A separate clean, offline Windows Sandbox also verified the exact launcher's missing-Python exit and guidance. Neither establishes a clean native install with real signed-in harnesses. The branch adds off-PATH official Windows discovery, a missing-window-launcher explanation and a safeguard against replacing shortcuts before Viewer verification. See [review](PS-02-REVIEW.md).
-- PS-03: a read-only stock-sample Codex Viewer adapter is implemented with explicit release, project and signed-run binding. Eleven disposable acceptance cases passed. The real Codex sample and independent binding are prerequisites for native acceptance. Do not market it as automatic or general support.
+- PS-03: a read-only stock-sample Codex Viewer adapter is implemented with explicit release, project and signed-run binding. The recovered-order port and its Viewer share the same native receipt contract. The real Codex sample and independent binding are prerequisites for native acceptance. Do not market it as automatic or general support.
 - PS-04: do not start the 20-minute watch in this pass. PS-05 and PS-06 remain outside this pass. No release or contest changes.
