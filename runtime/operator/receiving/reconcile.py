@@ -32,8 +32,9 @@ import sys
 from pathlib import Path
 
 import ledger as ledger_module
+import receiving_core
 from desk import (DeskError, add_line, desk_root, fingerprint, inside, norm_id, parse_columns, read_table,
-                  sha256_file, slip_lines, unit_set, units_agree, write_text)
+                  sha256_file, sku_key, slip_lines, unit_set, units_agree, write_text)
 
 TABLE_HEADER = ['Item', 'Ordered (PO)', 'Shipped (slip)', 'Counted (dock)', 'Slip vs PO (paperwork)',
                 'Dock vs slip (physical)', 'Dock vs PO']
@@ -41,7 +42,7 @@ SOURCE_LINE = re.compile(r'- (Slip|Purchase order|Dock count) (\S+) \(sha256 ([0
 
 
 def _totals(table: dict, po: str, shipments: set | None, label: str,
-            units: dict | None = None) -> tuple[dict, list[str]]:
+            units: dict | None = None, rows: dict | None = None) -> tuple[dict, list[str]]:
     totals, issues, other = {}, list(table['issues']), set()
     for row in table['rows']:
         if row['po'] and norm_id(row['po']) != norm_id(po):
@@ -50,6 +51,8 @@ def _totals(table: dict, po: str, shipments: set | None, label: str,
         if shipments is not None and row['shipment'] and norm_id(row['shipment']) not in shipments:
             other.add(row['shipment'])
             continue
+        if rows is not None:
+            rows[sku_key(row['sku'])] = rows.get(sku_key(row['sku']), 0) + 1
         add_line(totals, issues, label, row, units)
     for shipment in sorted(other):
         issues.append(f'{label} has rows for shipment {shipment}, which has no current slip; not compared')
@@ -85,6 +88,62 @@ def _compare(left, right, has_left: bool, has_right: bool, names: tuple, same_un
     return None
 
 
+# Hermes wording per check: (over text, short text, left-only flag, left-only text, right-only text)
+CHECK_NAMES = {
+    'slip_vs_po': ('over-shipped', 'short-shipped', 'wrong-item', 'wrong item: on slip, not on PO', 'not on slip'),
+    'dock_vs_slip': ('dock over slip', 'dock short of slip', 'unlisted', 'received but not on slip',
+                     'not in dock count'),
+    'dock_vs_po': ('over-received', 'short-received', 'wrong-item', 'wrong item received: not on PO',
+                   'not in dock count'),
+}
+
+
+def _old_checks(o, s, c, in_po, in_slip, in_dock, given) -> dict:
+    """The original comparisons; kept for items the shared core does not cover (see receiving_core.in_scope)."""
+    return {
+        'slip_vs_po': _compare(s, o, in_slip, in_po, CHECK_NAMES['slip_vs_po'],
+                               units_agree(given['slip'], given['po'])),
+        'dock_vs_slip': _compare(c, s, in_dock, in_slip, CHECK_NAMES['dock_vs_slip'],
+                                 units_agree(given['dock'], given['slip'])),
+        'dock_vs_po': _compare(c, o, in_dock, in_po, CHECK_NAMES['dock_vs_po'],
+                               units_agree(given['dock'], given['po'])),
+    }
+
+
+def _core_scope(o, s, c, present, given, rows) -> bool:
+    """First slice of the ECH-9 core: one row per present source with a readable quantity, and either every
+    source wholly unitless (missing rows allowed) or all three rows present with the unit 'each'.
+    Anything else (unreadable, partial or mixed units, UNKNOWN, other units, duplicates) stays on _compare."""
+    sources = [(q, source) for q, source, here in zip((o, s, c), ('po', 'slip', 'dock'), present) if here]
+    if any(q is None or rows[source] != 1 for q, source in sources):
+        return False
+    kinds = [tuple(u.strip().upper() for u in given[source]) for _, source in sources]
+    if not any(kinds):
+        return True
+    return len(sources) == 3 and all(kind == ('EACH',) for kind in kinds)
+
+
+def _core_checks(o, s, c, present) -> dict:
+    """The three comparisons through receiving_core.compare_pair, mapped to Hermes flags and wording."""
+    q = [value if here else None for value, here in zip((o, s, c), present)]
+    pairs = {'slip_vs_po': (q[1], q[0]), 'dock_vs_slip': (q[2], q[1]), 'dock_vs_po': (q[2], q[0])}
+    out = {}
+    for check, (left, right) in pairs.items():
+        over, short, left_flag, left_text, right_text = CHECK_NAMES[check]
+        result = receiving_core.compare_pair(left, right)
+        if result is None:
+            out[check] = None
+            continue
+        flag, by = result
+        if flag == 'left-only':
+            out[check] = {'flag': left_flag, 'text': left_text}
+        elif flag == 'right-only':
+            out[check] = {'flag': 'not-listed', 'text': right_text}
+        else:
+            out[check] = {'flag': flag, 'by': by, 'text': f"{over if flag == 'over' else short} by {by}"}
+    return out
+
+
 def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, from_ledger: bool = False,
               columns: dict | None = None) -> dict:
     columns, po = columns or {}, norm_id(po)
@@ -110,6 +169,7 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
                         '(the ledger knows which) so the shipment is not counted twice')
     shipped, issues, used = {}, [], []
     units = {'slip': {}, 'po': {}, 'dock': {}}  # {source: {sku: [unit as written]}}; never converted
+    rows = {'slip': {}, 'po': {}, 'dock': {}}  # {source: {sku: rows the source has}}; scope for the core
     for shipment, path, order, expected, with_units in sources:
         slip_path = inside(root, path)
         slip_units = {}
@@ -118,6 +178,8 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
         if expected and fingerprint(po, shipment, lines, raw, slip_units if with_units else None) != expected:
             raise DeskError(f'{path} changed since order {order} was registered; register the change instead')
         issues += slip_issues
+        for key, cells in raw.items():
+            rows['slip'][key] = rows['slip'].get(key, 0) + len(cells)
         for key, found in slip_units.items():
             known = units['slip'].setdefault(key, [])
             known += [unit for unit in found if unit not in known]
@@ -133,26 +195,20 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
                      'sha256': sha256_file(slip_path)})
     po_path, dock_path = inside(root, purchase_order), inside(root, dock_count)
     ordered, po_issues = _totals(read_table(po_path, 'po', columns.get('po')), po, None, po_path.name,
-                                 units['po'])
+                                 units['po'], rows['po'])
     counted, dock_issues = _totals(read_table(dock_path, 'dock', columns.get('dock')), po, set(names),
-                                   dock_path.name, units['dock'])
+                                   dock_path.name, units['dock'], rows['dock'])
     issues += po_issues + dock_issues
     lines = []
     for sku in sorted(set(ordered) | set(shipped) | set(counted)):
         o, s, c = ordered.get(sku), shipped.get(sku), counted.get(sku)
         in_po, in_slip, in_dock = sku in ordered, sku in shipped, sku in counted
         given = {source: found.get(sku, []) for source, found in units.items()}
-        checks = {
-            'slip_vs_po': _compare(s, o, in_slip, in_po, ('over-shipped', 'short-shipped', 'wrong-item',
-                                                          'wrong item: on slip, not on PO', 'not on slip'),
-                                   units_agree(given['slip'], given['po'])),
-            'dock_vs_slip': _compare(c, s, in_dock, in_slip, ('dock over slip', 'dock short of slip', 'unlisted',
-                                                               'received but not on slip', 'not in dock count'),
-                                     units_agree(given['dock'], given['slip'])),
-            'dock_vs_po': _compare(c, o, in_dock, in_po, ('over-received', 'short-received', 'wrong-item',
-                                                           'wrong item received: not on PO', 'not in dock count'),
-                                   units_agree(given['dock'], given['po'])),
-        }
+        rows_here = {k: v.get(sku, 0) for k, v in rows.items()}
+        if _core_scope(o, s, c, (in_po, in_slip, in_dock), given, rows_here):
+            checks = _core_checks(o, s, c, (in_po, in_slip, in_dock))
+        else:
+            checks = _old_checks(o, s, c, in_po, in_slip, in_dock, given)
         lines.append({'sku': sku, 'ordered': o if in_po else None, 'shipped': s if in_slip else None,
                       'counted': c if in_dock else None, 'on_po': in_po, 'on_slip': in_slip, 'counted_at_dock': in_dock,
                       'units': given, **checks, 'flagged': any(checks.values())})
