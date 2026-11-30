@@ -42,10 +42,11 @@ test('rendered grip controls pen ownership and each contact fires once per rig',
   for(const character of Object.keys(necks)) {
     const s=stage();
     s.frame(0,character);
-    for(const ms of [32000,33400,34870,34920,35600,35640,36570,36600]) s.frame(ms,character);
+    for(let ms=32000;ms<=37600;ms+=10) s.frame(ms,character);
     assert.equal(s.scene.owner,s.gripLayer);
-    assert.equal(s.events.length,3);
-    assert.equal(new Set(s.events.map(e=>e.id)).size,3);
+    assert.equal(s.events.length,15);
+    assert.equal(new Set(s.events.map(e=>e.id)).size,15);
+    for(let i=1;i<s.events.length;i++) assert.ok(Math.abs(s.events[i].at-s.events[i-1].at-130)<=10);
     for(const event of s.events) {
       assert.equal(event.robotId,character);assert.equal(event.decorative,true);
       assert.equal(event.cue,'pen-tap');
@@ -58,13 +59,16 @@ test('rendered grip controls pen ownership and each contact fires once per rig',
 });
 
 test('interruptions park a borrowed pen and suppress the remainder of the interrupted phrase',()=>{
-  const s=stage();s.frame(0);s.frame(33600);assert.equal(s.act.ownsPen,true);
-  assert.equal(s.frame(34000,'pixel',{quiet:false}),null);assert.equal(s.act.ownsPen,false);
-  s.frame(34880);assert.equal(s.events.length,0);assert.equal(s.act.ownsPen,false);
-  s.frame(40000,'pixel',{eligible:false});s.frame(80000);
-  assert.equal(s.act.ownsPen,false);assert.equal(s.events.length,0);
-  s.frame(113600);assert.equal(s.act.ownsPen,true);
-  s.act.cancel();assert.equal(s.scene.owner,s.scene.deskPropsLayer);
+  for(const flags of [{quiet:false},{eligible:false}]) {
+    const s=stage();s.frame(0);
+    for(let ms=32000;ms<=35000;ms+=10) s.frame(ms);
+    assert.equal(s.act.ownsPen,true);
+    const before=s.events.length;assert.ok(before>0 && before<15);
+    assert.equal(s.frame(35010,'pixel',flags),null);assert.equal(s.act.ownsPen,false);
+    for(let ms=35020;ms<=38000;ms+=10) s.frame(ms);
+    assert.equal(s.events.length,before);assert.equal(s.act.ownsPen,false);
+    assert.equal(s.scene.owner,s.scene.deskPropsLayer);
+  }
 });
 
 test('support uses registered reach and a shuffled rotation never immediately repeats',()=>{

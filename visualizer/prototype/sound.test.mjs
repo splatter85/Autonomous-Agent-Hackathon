@@ -303,6 +303,23 @@ test('temporary interruptions, restored output and terminal closure update subsc
   assert.equal(sound.cue('paper',{id:'fresh',epoch:0}),true);
 });
 
+test('quick pen contacts play as one quiet phrase and stop for other activity',async()=>{
+  const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
+  for(let i=0;i<15;i++) {
+    assert.equal(event('pen-tap','burst-'+i),true,`contact ${i}`);
+    advance(130);
+    sources.at(-1).onended();
+  }
+  assert.equal(event('hum','other-decoration'),false);
+  assert.equal(event('intake','work'),true);
+  assert.equal(sound.snapshot().active,1);
+  sound.setPaused(true);
+  assert.equal(event('pen-tap','paused'),false);
+  sound.setPaused(false);
+  assert.equal(event('pen-tap','reduced',{reduced:true}),false);
+  assert.equal(sound.trace().filter(row=>row.name==='pen-tap'&&row.disposition==='played').length,15);
+});
+
 test('a replacement graph with the same panner failure stays unavailable on the retry gesture',async()=>{
   const first=mockAudio().ctx, second=mockAudio().ctx;
   const failPanner=()=>{throw new DOMException('Stereo output unavailable','NotSupportedError');};

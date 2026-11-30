@@ -14,7 +14,7 @@ const windowWeight = (t,start,hold,end) => ease((t-start)/hold)*ease((end-t)/hol
 const joints = ['rightShoulder','rightElbow','rightWrist','lean','recline','shiftX'];
 const penPinch = {x:-26,y:0};
 const idlePenStart = 32;
-const taps = [2.85, 3.58, 4.55];
+const taps = Array.from({length:15},(_,index)=>2.62+index*.13);
 const scenePoint = (x,y) => ({x,y});
 // The viewer-right elbow stays low while the forearm folds upward. The
 // tabletop and the lower corner of the visor define the two contact points.
@@ -130,10 +130,10 @@ function penFrame(t,base,plan,restingPen) {
     pose=mixPose(up,up,0);
     rotation=tapAngle;
     for(const [index,at] of taps.entries()) {
-      if(t<at-.2 || t>at+.42) continue;
-      const depth=ease((t-at+.2)/.2)*ease((at+.42-t)/.31);
+      if(t<at-.045 || t>at+.085) continue;
+      const depth=ease((t-at+.045)/.045)*ease((at+.085-t)/.05);
       pose=mixPose(up,down,depth);
-      if(t>=at && t<=at+.11) tap=index;
+      if(t>=at && t<=at+.035) tap=index;
       break;
     }
   } else if(t<6.5) {

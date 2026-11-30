@@ -49,7 +49,7 @@ const quietFamily = {
   'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
   'top-contact':['desk-personality',750], 'keepsake-contact':['desk-personality',750], 'joint-check':['desk-personality',750],
   'duck-squeak':['desk-personality',750],
-  thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',260],
+  thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',110],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
   'office-lighter':['office-story',250], 'office-drag':['office-story',250],
   'office-boss':['office-story',250], 'office-extinguish':['office-story',250],
@@ -554,7 +554,11 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       // A quick rehearsal can reach the trim while this occurrence's first
       // voice is still sounding. Both contacts belong to one quiet effect.
       const paired=name==='desk-pop-impact'&&live.length===1&&live[0].name==='desk-pop'&&live[0].id===follows;
-      if (!paired&&(live.length||now-(last.get('decoration')??-Infinity)<230)) return note('coalesced');
+      // Consecutive pen contacts form one bounded visual phrase; they may
+      // follow each other quickly, but cannot interrupt another decoration.
+      const penPhrase=name==='pen-tap' && last.get('decoration')===last.get('pen-decoration') &&
+        now-(last.get('pen-decoration')??-Infinity)<200 && live.every(voice=>voice.name==='pen-tap');
+      if (!paired&&!penPhrase&&(live.length||now-(last.get('decoration')??-Infinity)<230)) return note('coalesced');
     }
     if (name==='intake'||name==='scanner'||category==='roles') cancelDecorative();
     const cast = cueCast(name,category,character);
@@ -601,7 +605,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       }};
       source.onended = voice.cleanup;
       source.start(start); active.add(voice); last.set(cohort,now);
-      if(optional){last.set('decoration',now);optionalCount++;}
+      if(optional){last.set('decoration',now);if(name==='pen-tap')last.set('pen-decoration',now);optionalCount++;}
       addTrace({...row, appliedIntensity:appliedLevel,pitchCents:variation.cents,scheduledMs:clock(), audioTime:start, disposition:'played'});
       return true;
     } catch (error) {
