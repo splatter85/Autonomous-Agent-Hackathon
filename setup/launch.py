@@ -183,10 +183,11 @@ def viewer_url(port: int) -> str:
     return viewer_base(port) + '/prototype/'
 
 
-def viewer_argv(desk: Path, port: int, mailpit: str | None) -> list[str]:
+def viewer_argv(desk: Path, port: int, mailpit: str | None, viewer: str | None = None) -> list[str]:
     import start
     return ([start.console_python(), '-B', str(REPO / 'tools' / 'desk_view.py'), '--root', str(desk), '--serve',
-             '--port', str(port)] + (['--mailpit', mailpit] if mailpit else []))
+             '--port', str(port)] + (['--mailpit', mailpit] if mailpit else [])
+            + (['--viewer', str(viewer)] if viewer else []))
 
 
 def window_argv(edge: str, url: str, desk: Path) -> list[str]:
@@ -309,7 +310,8 @@ def spawn_hidden(desk: Path, name: str, argv: list[str]) -> int:
 
 
 def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, answers=viewer_answers,
-                  free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep) -> str:
+                  free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep,
+                  viewer: str | None = None) -> str:
     """'reused' or 'started'. Never a second server for this desk; never another program's port.
 
     The Viewer is this desk's only when DESK/.launch/viewer.json names its port, its pid and that pid's
@@ -331,7 +333,7 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, a
         raise LaunchError('Viewer', f'loopback port {port} is in use by another program',
                           f'close that program, or give this shortcut another port (--port N), then double-click '
                           f'{DISPLAY_NAME} again')
-    pid = spawn('viewer', viewer_argv(desk, port, mailpit))
+    pid = spawn('viewer', viewer_argv(desk, port, mailpit, viewer))
     record_path(desk).parent.mkdir(parents=True, exist_ok=True)
     record_path(desk).write_text(json.dumps({'pid': pid, 'port': port, 'started': started(pid), 'at': time.time()}),
                                  encoding='utf-8')
@@ -532,7 +534,7 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
         refuse_live_desk(desk)
         mailpit = ensure_mailpit(desk, args, log)
         ensure_gateways(desk, log)
-        ensure_viewer(desk, args.port, mailpit, log)
+        ensure_viewer(desk, args.port, mailpit, log, viewer=getattr(args, 'viewer', None))
         how = opener(viewer_url(args.port), desk)
         log(f'Viewer opened ({"its own Edge window" if how == "edge" else "default browser"})')
         if how != 'edge':
@@ -625,6 +627,8 @@ def parse(argv=None):
     ap.add_argument('--permissions', choices=('full', 'standard'), default='full')
     ap.add_argument('--no-mailpit', action='store_true', help='no email sandbox for this desk')
     ap.add_argument('--port', type=int, default=VIEWER_PORT, help=f'Viewer loopback port (default {VIEWER_PORT})')
+    ap.add_argument('--viewer', default=None,
+                    help='viewer folder holding prototype/ (a built bundle); default: the repo visualizer/')
     ap.add_argument('--provider', default=None, help='model provider for a fresh enrollment (the Setup choice)')
     ap.add_argument('--model', default=None, help='model for a fresh enrollment (the Setup choice)')
     ap.add_argument('--reasoning', default=None, help='reasoning effort for a fresh enrollment (the Setup choice)')
@@ -711,7 +715,7 @@ def desktop_folder() -> Path | None:
 
 
 def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_mailpit=False, provider=None,
-                       model=None, reasoning=None, timeout=None) -> list[str]:
+                       model=None, reasoning=None, timeout=None, viewer=None) -> list[str]:
     """The Start Desk arguments: Setup's own choices, so a start from the shortcut matches Setup's."""
     extra = ['--compose-project', compose_project] if compose_project else []
     extra += ['--permissions', permissions] if permissions != 'full' else []
@@ -719,6 +723,7 @@ def launcher_arguments(desk: Path, compose_project=None, permissions='full', no_
     for flag, value in (('--provider', provider), ('--model', model), ('--reasoning', reasoning)):
         extra += [flag, value] if value else []
     extra += ['--timeout', f'{timeout:g}'] if timeout and timeout != 900 else []
+    extra += ['--viewer', str(viewer)] if viewer else []
     return ['-B', str(REPO / 'setup' / 'launch.py'), '--desk', str(desk), *extra]
 
 
