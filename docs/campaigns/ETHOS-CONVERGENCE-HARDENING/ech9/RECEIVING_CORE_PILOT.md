@@ -25,11 +25,14 @@ Left is the measured side. Call order: slip vs PO (shipped, ordered), dock vs sl
 
 ## Hermes adapter (reconcile.py), first slice
 
-`_core_scope` admits an item only when each present source has exactly one row and a readable quantity, and either
-every source is wholly unitless (missing rows allowed) or all three rows are present with the unit `each`
-(case-insensitive, outer spaces stripped). Unreadable quantities, partial units, UNKNOWN, mixed or other units,
-duplicates (including a SKU on two slips) and multi-shipment revisions stay on `_compare` (`_old_checks`).
-In scope, `_core_checks` calls `compare_pair` for the three pairs and maps flags to the existing Hermes flags and
+`_core_scope` admits an item only when all of these hold: (1) the reconcile has exactly one shipment source;
+(2) with `--from-ledger`, the ledger shows no superseded entry for the PO (`ledger.current` exposes `superseded`);
+(3) each present source has one row, and the stored units are either omitted in every source (missing rows
+allowed) or all three rows are present and each unit is exactly the literal `each`, compared literally with no
+strip or case normalisation; (4) no quantity is unreadable. Everything else stays on `_compare` (`_old_checks`):
+multiple shipments, known revisions, duplicates (including a SKU on two slips), partial, non-literal (`EACH`,
+` each`), other or UNKNOWN units, and unreadable values. Direct `--slip` input has no revision history, so it
+cannot detect revisions. In scope, `_core_checks` calls `compare_pair` for the three pairs and maps flags to the existing Hermes flags and
 texts locally. Report text and JSON are unchanged. Each host keeps its own parsing, wording, state and receipts;
 no durable schema or service.
 

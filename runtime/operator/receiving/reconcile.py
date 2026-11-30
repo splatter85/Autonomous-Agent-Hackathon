@@ -110,17 +110,21 @@ def _old_checks(o, s, c, in_po, in_slip, in_dock, given) -> dict:
     }
 
 
-def _core_scope(o, s, c, present, given, rows) -> bool:
-    """First slice of the ECH-9 core: one row per present source with a readable quantity, and either every
-    source wholly unitless (missing rows allowed) or all three rows present with the unit 'each'.
-    Anything else (unreadable, partial or mixed units, UNKNOWN, other units, duplicates) stays on _compare."""
+def _core_scope(o, s, c, present, given, rows, single: bool = False) -> bool:
+    """First slice of the ECH-9 core. SINGLE: exactly one shipment source and no known superseded entry for
+    the PO (direct --slip input has no revision history, so it cannot detect revisions). Each present source has
+    one row and a readable quantity, and the stored units are either omitted everywhere, or all three rows are
+    present and each unit is exactly the literal 'each' (no case or space normalisation). Anything else stays on
+    _compare."""
+    if not single:
+        return False
     sources = [(q, source) for q, source, here in zip((o, s, c), ('po', 'slip', 'dock'), present) if here]
     if any(q is None or rows[source] != 1 for q, source in sources):
         return False
-    kinds = [tuple(u.strip().upper() for u in given[source]) for _, source in sources]
+    kinds = [tuple(given[source]) for _, source in sources]
     if not any(kinds):
         return True
-    return len(sources) == 3 and all(kind == ('EACH',) for kind in kinds)
+    return len(sources) == 3 and all(kind == ('each',) for kind in kinds)
 
 
 def _core_checks(o, s, c, present) -> dict:
@@ -149,9 +153,11 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
     columns, po = columns or {}, norm_id(po)
     if from_ledger == bool(slips):
         raise DeskError('give either --from-ledger or one or more --slip SHIPMENT=PATH')
-    sources = []
+    sources, known_revision = [], False   # only --from-ledger has revision history
     if from_ledger:
-        for item in ledger_module.current(root, po):
+        current = ledger_module.current(root, po)
+        known_revision = any(item['superseded'] for item in current)
+        for item in current:
             sources.append((item['shipment'], item['slip'], item['order'], item['fingerprint'],
                             item['fingerprint_has_units']))
         if not sources:
@@ -205,7 +211,8 @@ def reconcile(root: Path, *, po: str, purchase_order, dock_count, slips=None, fr
         in_po, in_slip, in_dock = sku in ordered, sku in shipped, sku in counted
         given = {source: found.get(sku, []) for source, found in units.items()}
         rows_here = {k: v.get(sku, 0) for k, v in rows.items()}
-        if _core_scope(o, s, c, (in_po, in_slip, in_dock), given, rows_here):
+        if _core_scope(o, s, c, (in_po, in_slip, in_dock), given, rows_here,
+                       single=len(sources) == 1 and not known_revision):
             checks = _core_checks(o, s, c, (in_po, in_slip, in_dock))
         else:
             checks = _old_checks(o, s, c, in_po, in_slip, in_dock, given)
