@@ -20,6 +20,7 @@ UNSUPPORTED, "official_slots") are carried for the record; UNSUPPORTED slots are
   job   {"kind": "job", "job": "job-01", ...}: a folder that tools/make_jobs.py wrote under --jobs (outside the
         desk). Every file is checked against its SHA256SUMS; its records go to DESK/records/<po>/ with the
         others, then its mail/message.eml is sent as smtp above, or its desk-drop/ folder dropped as above.
+        A generated calendar job is email only: no synthetic purchase order, no desk records to copy.
 
 Before the first send, each records folder is copied to DESK/records/<po>/ (identical files are kept; a file
 with other bytes is refused). The SMTP and drop code is feed_transport.py's (smtp_deliver, drop_ready); the loopback
@@ -303,6 +304,10 @@ def load_job(jobs: Path, job_id: str) -> dict:
         meta = json.loads(files['job.json'])
     except (OSError, ValueError, KeyError) as exc:
         raise FeedError(f'job {job_id} cannot be read from the jobs folder ({type(exc).__name__}: {exc})') from None
+    if isinstance(meta, dict) and meta.get('kind') == 'calendar':
+        if meta.get('route') != 'smtp' or set(files) != {'job.json', 'mail/message.eml'} or not files['mail/message.eml']:
+            raise FeedError(f'job {job_id}: calendar job requires only a local SMTP message and no desk records')
+        return {'meta': meta, 'records': {}, 'mail': files['mail/message.eml']}
     if not (isinstance(meta, dict) and isinstance(meta.get('po'), str) and LABEL.fullmatch(meta['po'])
             and meta.get('route') in ('smtp', 'drop')):
         raise FeedError(f'job {job_id}: job.json needs a plain po and route smtp or drop')
@@ -519,7 +524,7 @@ def _run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock, sleep, po
     for item in items:  # build everything first: a bad fixture stops the feed before anything is sent
         if item['kind'] == 'job':
             job = loaded[item['job']]
-            item['source'] = f'job:{item["job"]} {job["meta"]["po"]}'
+            item['source'] = f'job:{item["job"]} {job["meta"].get("po", "calendar-invite")}'
             item['route'] = job['meta']['route']
             built[item['label']] = (fresh_headers(job['mail'], item['label'], mailbox) if 'mail' in job
                                     else job['drop'])

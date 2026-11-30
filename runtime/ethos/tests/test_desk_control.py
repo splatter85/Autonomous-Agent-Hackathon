@@ -521,6 +521,24 @@ class DemoDeskTest(ControlBase):
         self.assertNotIn('--max-pending', argv)
         self.assertEqual(state.read(state.active(self.desk)['folder'] / 'batch.json')['mode'], 'rate')
 
+    def test_mixed_calendar_is_opt_in_to_marked_rate_batches_only(self):
+        with self.assertRaises(control.Refused):
+            self.controller.send_work(3, rate=2, calendar=True)
+        control.mark_demo(self.desk)
+        self.fake_jobs()
+        for args in (dict(count=1, test=True, calendar=True), dict(count=5, calendar=True),
+                     dict(count=3, rate=2, calendar='yes')):
+            with self.assertRaises(control.ControlError):
+                self.controller.send_work(**args)
+        self.assertEqual(self.tools, [])
+        self.controller.send_work(3, rate=2, calendar=True)
+        maker = next(argv for argv in self.tools if any(str(v).endswith('make_jobs.py') for v in argv))
+        self.assertEqual(maker[-2:], ['--job-mix', 'mixed'])
+        folder = state.active(self.desk)['folder']
+        self.assertTrue(state.read(folder / 'batch.json')['calendarMixed'])
+        self.assertTrue(self.controller.measure(folder)['calendarMixed'])
+        self.assertEqual([item['at_seconds'] for item in self.schedule_of()], [0, 30, 60])
+
     def test_count_mode_is_unchanged(self):
         self.fake_jobs()
         self.controller.send_work(5)

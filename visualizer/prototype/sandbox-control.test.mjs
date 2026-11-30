@@ -140,3 +140,23 @@ test('unknown completion is never shown as a number',async()=>{
  assert.equal(describeTestJob({testJob:{label:'L',result:'uncertain',messageId:'<m>'}}),'Test job L · Message-ID <m> · send uncertain (never resent)');
  assert.equal(describeMeasure({}),'');
 });
+
+test('mixed calendar is limited to marked input-rate batches; the single demo job stays receiving',async()=>{
+ const {doc,group,button,status}=controls();
+ const posts=[];
+ const fetchImpl=async(path,opts={})=>{
+  if(opts.method==='POST'){posts.push(JSON.parse(opts.body));return {ok:true,json:async()=>({})};}
+  return {ok:true,json:async()=>({token:'T',run:'on',work:{running:false},demo:{enabled:true}})};
+ };
+ const c=mountSandboxControl({button,status,doc,pollMs:0,fetchImpl});
+ await settle();
+ const [more,count,rate,testJob,mix]=group.children[0].children;
+ assert.equal(mix.hidden,true);
+ count.value='5';rate.value='3';rate.listeners.change();
+ assert.equal(mix.hidden,false);
+ mix.value='mixed';
+ more.listeners.click();await settle();
+ testJob.listeners.click();await settle();
+ assert.deepEqual(posts,[{count:5,rate:3,calendar:true},{count:1,test:true}]);
+ c.dispose();
+});

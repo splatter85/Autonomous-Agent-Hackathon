@@ -241,7 +241,10 @@ class Control:
         uncertain = sum(job['result'] in ('uncertain', 'pending') for job in jobs)
         if uncertain:
             out['uncertain'] = uncertain
-        if sent:
+        if meta.get('calendarMixed') is True:
+            out['calendarMixed'] = True
+            out['completionUnknown'] = 'Use Work and Boss’s Calendar for mixed-job outcomes'
+        elif sent:
             items = self._items()
             try:
                 import desk_view
@@ -488,8 +491,12 @@ class Control:
             return f'{name} was sent and has no reply or report yet ({where}).{clear}'
         return None
 
-    def send_work(self, count: int, rate: int | None = None, test: bool = False) -> str:
+    def send_work(self, count: int, rate: int | None = None, test: bool = False, calendar: bool = False) -> str:
         import feed
+        if type(calendar) is not bool:
+            raise ControlError('calendar must be true or false')
+        if calendar and (test or rate is None):
+            raise ControlError('Mixed calendar jobs require a demo input rate')
         if type(test) is not bool:
             raise ControlError('test must be true or false')
         if test:
@@ -532,7 +539,8 @@ class Control:
                 self._tool([str(REPO / 'tools' / 'make_jobs.py'), '--seed', str(secrets.randbelow(10 ** 6)),
                             '--count', str(TEST_POOL if test else count), '--out', str(jobs),
                             '--expected', str(folder / 'EXPECTED.json'),
-                            '--desk', str(self.desk), '--sender-domain', domain])
+                            '--desk', str(self.desk), '--sender-domain', domain,
+                            *(['--job-mix', 'mixed'] if calendar else [])])
                 if test:
                     items = [{'at_seconds': 0, 'kind': 'job', 'job': self._mail_job(jobs),
                               'label': f'{stamp}-test-job'}]
@@ -548,7 +556,8 @@ class Control:
                 schedule = folder / 'schedule.json'
                 schedule.write_text(json.dumps({'about': about, 'items': items}, indent=1), encoding='utf-8')
                 feed_state.write(folder / 'batch.json', {'mode': mode, 'count': count, 'rate': rate,
-                                                         'labels': [item['label'] for item in items]})
+                                                         'labels': [item['label'] for item in items],
+                                                         **({'calendarMixed': True} if calendar else {})})
                 reason = feed_state.cancelled(self.desk, admitted_epoch)
                 if reason:
                     raise ControlError(reason)

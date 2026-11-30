@@ -133,33 +133,59 @@ let copierSerial=0;
 function copier(parent){
  const g=node(parent,'g',{'data-office-prop':'copier'});
  const defs=node(g,'defs'),prefix='office-copier-'+(++copierSerial)+'-';
- function finish(id,colors){
-  const key=prefix+id,grad=node(defs,'linearGradient',{id:key,x1:'8%',y1:'0%',x2:'82%',y2:'100%'});
+ function finish(id,colors,x2='82%'){
+  const key=prefix+id,grad=node(defs,'linearGradient',{id:key,x1:'8%',y1:'0%',x2,y2:'100%'});
   colors.forEach((c,i)=>node(grad,'stop',{offset:100*i/(colors.length-1)+'%','stop-color':c}));
   return 'url(#'+key+')';
  }
- const panel=finish('enamel',['#cbd3c4','#a2b5a8','#748e82','#5d746b']);
- const side=finish('side',['#8c9e93','#62776d','#485c55']);
- const rim=finish('rim',['#e7e9d8','#b5bfb2','#7d9085']);
- const glass=finish('glass',['#758c84','#4e6761','#334b47']);
- const ink='#4b6057';
+ const shell=finish('shell',['#dcd6be','#c5c2a9','#969e8c','#777f76']);
+ const side=finish('side',['#a29e8a','#7e877a','#626d65'],'35%');
+ const fascia=finish('fascia',['#5e7168','#384e47','#293e39'],'61%');
+ const rim=finish('rim',['#f4e8ca','#d9d5bb','#aeb29c']);
+ const hood=finish('hood',['#9aab9e','#6d8578','#50695e','#40564e']);
+ const recess=finish('recess',['#1c2b27','#30463d','#647568'],'45%');
+ const paper=finish('paper',['#efe6c9','#e1dec7','#faf0d7']);
+ const edge='#59675b';
  const skin=(d,fill,stroke='none',width=1)=>node(g,'path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
- skin('M-49 -79 L-28 -64 L-27 -1 L-49 -13Z',side,ink,1.5);
- skin('M-28 -65 L52 -79 L52 -15 Q51 -11 47 -10 L-24 1 L-28 -2Z',panel,ink,1.7);
- skin('M-26 -61 L49 -74','none','#d3dccd',1.5);
- skin('M-49 -82 L32 -96 L54 -80 L-29 -65Z',rim,ink,1.7);
- skin('M-51 -87 L31 -101 Q34 -102 37 -99 L53 -86 L52 -81 L-29 -67 L-51 -82Z',rim,ink,1.6);
- skin('M-47 -86 L32 -99 L50 -86 L-29 -72Z','#d7decf');
- skin('M-37 -87 L26 -97 L39 -87 L-26 -77Z',glass,ink,1);
- skin('M-26 -86 L15 -94 L22 -94 L-21 -84Z','#94a89a');
- skin('M-47 -82 L-30 -70 L50 -83','none','#edf0de',1.25);
- skin('M-19 -54 L39 -64 L39 -49 L-19 -39Z','#334b44',ink,1.5);
- skin('M-15 -50 L33 -58 L33 -53 L-12 -45 L-16 -46Z','#e6e5d3');
- skin('M-20 -36 L41 -46 M-20 -32 L41 -42','none','#81968b',1);
- skin('M-39 -67 L-33 -63 V-47 L-39 -51Z','#546b62');
- skin('M13 -69 L35 -73 L37 -69 L14 -65Z','#314c44');
- for(const x of [18,24,30])node(g,'ellipse',{cx:x,cy:-67.3-(x-14)*.18,rx:1.5,ry:1,fill:x===18?'#bddfb9':'#9cab97'});
- coffeeSet.pads.forEach(([cx,cy],i)=>node(g,'ellipse',{'data-copier-pad':i?'right':'left',cx,cy,rx:4.7,ry:2.0,fill:'#70867a',stroke:'#a6b4a6','stroke-width':.85}));
+ // Small material edges and enclosed, shaded openings instead of flat graphics.
+ skin('M-49 -79 L-28 -65 L-27 -2 -48 -13 Q-50 -15 -50 -19Z',side,edge,1.05);
+ skin('M-28 -65 L51 -79 L52 -18 Q52 -14 48 -12 L-25 1 Q-28 1 -28 -3Z',shell,edge,1.2);
+ skin('M-47 -73 L-31 -62 M-47 -19 L-31 -10','none','#bdbaa1',.64);
+ skin('M-44 -64 L-36 -58 -36 -44 -44 -50Z','#687970','#637265',.55);
+ for(let row=0;row<5;row++)skin(`M-42 ${-61+row*2} l4 3`,'none','#394a43',.7);
+ // An inset finished paper bay with a return lip and a sheet lying on its tray.
+ skin('M-24 -57 Q-24 -61 -20 -62 L43 -73 Q47 -74 47 -70 L47 -46 -23 -34Z',fascia,'#637065',.8);
+ skin('M-18 -53 L39 -63 L39 -49 -19 -39Z',recess,'#263a34',.85);
+ skin('M-19 -43 L39 -53 42 -49 -18 -38Z','#778879');
+ skin('M-9 -44 L30 -51 38 -46 Q35 -44 30 -43 L-5 -37 -12 -41Z',paper,'#9b9e87',.55);
+ skin('M-8 -42 L-4 -39 28 -45 M-4 -43 L28 -49','none','#b0ae9a',.48);
+ skin('M-22 -36 L47 -48 47 -44 -21 -31Z',hood,'#455a50',.65);
+ skin('M-21 -35 L45 -47','none','#9fae99',.6);
+ // Two paper cassettes have independent gaps, beveled pulls and recessed labels.
+ for(const y of [-29,-17]){
+  skin(`M-23 ${y} L47 ${y-12} L47 ${y-2} -23 ${y+10}Z`,shell,'#788478',.7);
+  skin(`M-20 ${y+1.5} L43 ${y-9.4}`,'none','#dfdbc0',.56);
+  skin(`M3 ${y-.7} L23 ${y-4.1} L22 ${y+.6} 4 ${y+3.8}Z`,fascia,edge,.45);
+  skin(`M6 ${y+2.1} L20 ${y-.3}`,'none','#8d9c8b',.45);
+  skin(`M34 ${y-5.7} l7 -1.2 v2.6 l-7 1.2Z`,'#ded8bb');
+ }
+ // Flatbed bevel and hinged automatic document feeder. Fingers still rest on the old contact pads.
+ skin('M-50 -83 L31 -97 L54 -81 L53 -76 -28 -62 -50 -78Z',rim,edge,1.1);
+ skin('M-49 -82 L33 -96 51 -83 L-29 -69Z','#e7e1c9','#a8ac95',.7);
+ skin('M-48 -81 L-29 -67 L52 -81','none','#faf1d5',1.1);
+ skin('M-35 -84 L31 -95 42 -88 L-24 -76Z','#859589','#61756a',.68);
+ skin('M-44 -87 L28 -100 Q33 -101 36 -98 L44 -91 44 -87 -27 -74 -44 -84Z',hood,edge,1.02);
+ skin('M-41 -87 L30 -99 40 -91 -27 -80Z','#92a290','#adbaaa',.6);
+ skin('M-37 -87 L24 -97 33 -91 -28 -80Z','#464f46');
+ skin('M-31 -87 L21 -96 28 -92 -24 -83Z','#637a6d');
+ skin('M-25 -87 L15 -94 22 -91 -19 -84Z',paper,'#b6b49b',.52);
+ skin('M-27 -78 L42 -90 M-44 -83 L-29 -73 M-33 -82 L-27 -78','none','#bcc4ae',.62);
+ // Angled display glass, hardware keys, and a single quiet ready indicator.
+ skin('M5 -68 L45 -75 L48 -71 L8 -63Z',fascia,'#455b51',.68);
+ skin('M10 -67 L22 -69 L24 -67 L12 -65Z','#94bfb1','#74928a',.48);
+ skin('M12 -66.45 l8 -1.4','none','#c5ddc3',.42);
+ for(const x of [28,32,36,42])node(g,'ellipse',{cx:x,cy:-67.6-(x-28)*.17,rx:x===42?1.9:1.02,ry:x===42?1.16:.74,fill:x===42?'#aacaa0':'#b3b49d'});
+ coffeeSet.pads.forEach(([cx,cy],i)=>node(g,'ellipse',{'data-copier-pad':i?'right':'left',cx,cy,rx:4.7,ry:2.0,fill:'#68786d',stroke:'#a9ad99','stroke-width':.72}));
  return g;
 }
 function sceneBackground(parent,task,onCue){

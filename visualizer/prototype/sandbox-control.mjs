@@ -20,6 +20,7 @@ export function describeMeasure(work){
  if(m.mode==='rate'&&m.inputPerMinute)parts.push(`Input rate ${m.inputPerMinute}/min (planned arrivals, not throughput)`);
  parts.push(`sent ${m.sent|0}`);
  if(typeof m.completed==='number')parts.push(`completed ${m.completed}`,`backlog ${m.backlog}`);
+ else if(m.calendarMixed)parts.push('mixed jobs: see Work and Boss’s Calendar for outcomes');
  else if(m.sent)parts.push('completed unknown');
  if(m.uncertain)parts.push(`uncertain ${m.uncertain} (never resent)`);
  if(m.latency&&m.latency.count)parts.push(`completion time (capture to reply/report) median ${secs(m.latency.medianSeconds)}, max ${secs(m.latency.maxSeconds)}, n=${m.latency.count}`);
@@ -48,7 +49,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
  button.disabled=true;
  button.textContent='Start work';
  status.textContent='Desk controls not connected';
- let more=null,count=null,rate=null,test=null,measure=null,testInfo=null,refreshing=false;
+ let more=null,count=null,rate=null,mix=null,test=null,measure=null,testInfo=null,refreshing=false;
  const group=button.parentElement;
  if(doc?.createElement&&group?.append){
   count=doc.createElement('select');
@@ -58,10 +59,12 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   more.type='button';more.disabled=true;more.textContent='Send more work';
   more.className='sandbox-more';
   rate=doc.createElement('select');
-  rate.setAttribute('aria-label','Input rate (demo desk only)');
+  rate.setAttribute('aria-label','Arrival speed: 1× to 4× (1 to 4 jobs per minute)');
   rate.className='sandbox-rate';rate.hidden=true;rate.disabled=true;
   const paced=doc.createElement('option');paced.value='';paced.textContent='as the desk has room';rate.append(paced);
-  for(const n of RATES){const o=doc.createElement('option');o.value=String(n);o.textContent=`input ${n}/min`;rate.append(o);}
+  for(const n of RATES){const o=doc.createElement('option');o.value=String(n);o.textContent=`${n}×`;o.title=`${n} planned arrival${n===1?'':'s'} per minute`;rate.append(o);}
+  mix=doc.createElement('select');mix.setAttribute('aria-label','Demo input mix');mix.hidden=true;mix.disabled=true;
+  for(const [value,label] of [['receiving','Receiving only'],['mixed','Receiving + calendar']]){const o=doc.createElement('option');o.value=value;o.textContent=label;mix.append(o);}
   test=doc.createElement('button');
   test.type='button';test.disabled=true;test.hidden=true;test.textContent='Send test job';
   test.className='sandbox-test';
@@ -69,7 +72,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   measure=doc.createElement('span');measure.className='sandbox-measure';measure.textContent='';measure.hidden=true;
   testInfo=doc.createElement('span');testInfo.className='sandbox-testjob';testInfo.textContent='';testInfo.hidden=true;
   testInfo.setAttribute('aria-live','polite');
-  const row=doc.createElement('span');row.className='sandbox-work';row.append(more,count,rate,test);
+  const row=doc.createElement('span');row.className='sandbox-work';row.append(more,count,rate,test,mix);
   if(row.style)row.style.flexWrap='wrap';
   group.append(row);
   // the facts lines sit right under the status line (CSSOM styles: no stylesheet or markup change needed)
@@ -87,6 +90,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   if(more)more.disabled=busy||!token||work.running;
   if(rate){rate.hidden=!demo;rate.disabled=busy||!token||!demo||work.running;}
   if(test){test.hidden=!demo;test.disabled=busy||!token||!demo||work.running;}
+  if(mix){mix.hidden=!demo||rateValue()===null;mix.disabled=mix.hidden||busy||!token||work.running;}
   if(count){
    const big=Array.from(count.options||count.children||[]).find(o=>o.value===String(RATE_ONLY));
    if(big){big.disabled=rateValue()===null;if(big.disabled&&count.value===String(RATE_ONLY))count.value='10';}
@@ -102,6 +106,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   token='';run='unknown';demo=false;button.disabled=true;if(more)more.disabled=true;
   if(rate){rate.disabled=true;rate.hidden=true;}
   if(test){test.disabled=true;test.hidden=true;}
+  if(mix){mix.disabled=true;mix.hidden=true;}
   for(const el of [measure,testInfo])if(el){el.textContent='';el.hidden=true;}
   button.textContent='Start work';status.textContent=text;
  }
@@ -135,7 +140,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
  const onMore=()=>{
   if(!token||busy)return;
   const r=rateValue();
-  post('/sandbox/work',r===null?{count:Number(count?.value||1)}:{count:Number(count?.value||1),rate:r});
+  post('/sandbox/work',r===null?{count:Number(count?.value||1)}:{count:Number(count?.value||1),rate:r,...(mix?.value==='mixed'?{calendar:true}:{})});
  };
  const onTest=()=>{if(token&&!busy&&demo)post('/sandbox/work',{count:1,test:true});};
  button.addEventListener?.('click',onRun,{signal});

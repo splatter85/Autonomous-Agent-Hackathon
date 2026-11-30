@@ -9,6 +9,8 @@ Agent Desk is a receiving desk run by four Hermes Agent roles: Intake, Worker, D
 3. Follow the printed signed-start command, then send one sample with the printed `setup/sample.py --desk ...` command. Use its `--check` command after the order closes. For a disposable judge desk, enable its controls with `python -B tools/desk_control.py demo-desk --desk <the desk path printed by setup>`. The Viewer then provides **Send Test Job** and bounded demo arrivals from one to four jobs per minute. Do this only for the isolated judge desk.
 4. Open the Work row to inspect the source-backed times and actual local order, report and reply files. Email enters through the tube and prints from the machine front. Physical drops use a courier and side feeder. The same work sheet continues through writing and completion into the completed tube. This physical output animation represents completed work; an email reply is a separately evidenced action.
 
+**Boss’s Calendar** is a read-only view of the desk’s local synthetic bookings (`output/calendar/calendar.json` inside the desk folder). No account or external calendar is connected. On a marked loopback demo desk, select an input rate and **Receiving + calendar** to mix synthetic invites into arrivals. **Send Test Job** remains a single receiving email.
+
 **STOP** in an enabled Viewer, or the generated **Stop Desk** shortcut, signs the existing owner STOP. The live owner hold takes priority over queued work. Closing the window alone does not stop the desk. Use the generated **Launch Desk** shortcut in this desk folder to reopen the same selection.
 
 ## Exact release identity

@@ -26,6 +26,8 @@ the owner's own loopback browser: <kind> is a fixed word (message, ticket, attac
 report, reply) and the server alone maps it to a path from the item folders and the ledger, then checks
 it against a strict pattern, desk containment, no symlink or junction, one hard link and a size cap.
 owner/, .monitor/, mail.json, sender-records/, roles/ and everything else are never served.
+GET /api/desk-calendar is an owner-only loopback view of confirmed bookings from this desk's local
+calendar, not a feed of invitations: only title, UTC interval, source timezone and item number are returned.
 
 The default server is read-only. With --control, the local Viewer offers Start and Stop through the
 same signed owner commands and can submit bounded test work. The server checks its loopback Host,
@@ -69,6 +71,8 @@ SOURCE, WORKER, QUEUE = 'hermes-desk', 'worker', 'receiving'
 DEFAULT_RUN = 'desk-view'
 ENDPOINT, SUMMARY_ENDPOINT = '/observations.json', '/desk-summary.json'
 WORK_LIST_ENDPOINT, WORK_LIST_PROFILE = '/work-list.json', 'hermes-desk-view.work-list.v1'
+CALENDAR_ENDPOINT = '/api/desk-calendar'
+MAX_CALENDAR_BYTES, MAX_CALENDAR_EVENTS = 1_000_000, 2_000
 DESK_FILE_ROUTE = re.compile(r'/desk-file/([0-9]{6,9})/(message|ticket|order|slip|report|reply|attachment-[1-9])')
 MAX_DESK_FILE_BYTES = 2_000_000
 MAX_WORK_ROWS = 100
@@ -540,17 +544,26 @@ def read_desk_file(desk: Path, kind: str, number: str, relative) -> bytes | None
     path = desk_file(desk, kind, number, relative)
     if path is None:
         return None
+    return _bounded_file_bytes(desk, path, MAX_DESK_FILE_BYTES)
+
+
+def _bounded_file_bytes(desk: Path, path: Path, limit: int) -> bytes | None:
+    """Guard both path and opened handle; refuse redirected components and multiple links."""
     try:
         seen = path.lstat()
-        fd = os.open(path, os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0))
+        if (not _contained(desk, path) or not stat.S_ISREG(seen.st_mode)
+                or seen.st_nlink != 1 or seen.st_size > limit):
+            return None
+        flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+        fd = os.open(path, flags)
     except OSError:
         return None
     try:
         info = os.fstat(fd)
-        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_DESK_FILE_BYTES
+        if (not _contained(desk, path) or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > limit
                 or (info.st_ino, info.st_dev) != (seen.st_ino, seen.st_dev)):
             return None
-        chunks, left = [], MAX_DESK_FILE_BYTES + 1
+        chunks, left = [], limit + 1
         while left > 0:
             chunk = os.read(fd, min(left, 1 << 16))
             if not chunk:
@@ -558,11 +571,52 @@ def read_desk_file(desk: Path, kind: str, number: str, relative) -> bytes | None
             chunks.append(chunk)
             left -= len(chunk)
         body = b''.join(chunks)
-        return body if len(body) <= MAX_DESK_FILE_BYTES else None
+        return body if len(body) <= limit else None
     except OSError:
         return None
     finally:
         os.close(fd)
+
+
+def read_desk_calendar(desk: Path) -> dict:
+    """Project calendar/invite.py's version-1 store. Never substitute booked-looking rows from jobs or mail."""
+    unavailable = {'status': 'unavailable', 'events': []}
+    path = desk / 'output' / 'calendar' / 'calendar.json'
+    try:
+        if not desk.is_dir() or is_redirected(desk) or not _contained(desk, path):
+            return unavailable
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            # No calendar is written until the first booking. A non-directory ancestor is not an empty desk.
+            if any(p.exists() and not p.is_dir() for p in (path.parent, path.parent.parent)):
+                return unavailable
+            return {'status': 'ready', 'events': []}
+        body = _bounded_file_bytes(desk, path, MAX_CALENDAR_BYTES)
+        if body is None:
+            return unavailable
+        data = json.loads(body.decode('utf-8-sig'))
+        if (not isinstance(data, dict) or type(data.get('version')) is not int or data['version'] != 1
+                or not isinstance(data.get('events'), list) or len(data['events']) > MAX_CALENDAR_EVENTS):
+            return unavailable
+        events = []
+        for row in data['events']:
+            if not isinstance(row, dict):
+                return unavailable
+            for field, limit in (('id', 128), ('title', 120), ('timezone', 128), ('order_id', 9),
+                                 ('start_utc', 20), ('end_utc', 20)):
+                value = row.get(field)
+                if not isinstance(value, str) or not 0 < len(value) <= limit or not value.strip() or not value.isprintable():
+                    return unavailable
+            start, end = row['start_utc'], row['end_utc']
+            if not NUMBER.fullmatch(row['order_id']) or not all(len(t) == 20 and STAMP.fullmatch(t) for t in (start, end)):
+                return unavailable
+            if datetime.fromisoformat(end[:-1]) <= datetime.fromisoformat(start[:-1]):
+                return unavailable
+            events.append({k: row[k] for k in ('title', 'start_utc', 'end_utc', 'timezone', 'order_id')})
+        return {'status': 'ready', 'events': sorted(events, key=lambda e: (e['start_utc'], e['order_id']))}
+    except (OSError, ValueError, RecursionError):
+        return unavailable
 
 
 def _receipt(receipt) -> dict:
@@ -963,6 +1017,10 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, 
             if host not in (f'127.0.0.1:{port_ref[0]}', f'[::1]:{port_ref[0]}'):
                 return self._send(421, b'loopback host only')
             path = urllib.parse.urlsplit(self.path).path
+            if path == CALENDAR_ENDPOINT:
+                calendar = read_desk_calendar(view.desk)
+                return self._send(200, json.dumps(calendar).encode(), 'application/json',
+                                  extra=[('Cross-Origin-Resource-Policy', 'same-origin')])
             if path == '/':
                 return self._send(302, extra=[('Location', '/prototype/')])
             if path == '/favicon.ico':  # the desk icon, so the Viewer window is not shown with a globe
@@ -1059,7 +1117,7 @@ def make_handler(view: DeskView, viewer: Path, port_ref: list, control=None, *, 
                     if type(count) is not int:
                         return self._send(400, b'count must be a whole number')
                     # demo desks only (desk_control checks): {"rate": 1-4} input-rate mode, {"test": true} test job
-                    message = control.send_work(count, **{k: body[k] for k in ('rate', 'test') if k in body})
+                    message = control.send_work(count, **{k: body[k] for k in ('rate', 'test', 'calendar') if k in body})
             except control_error as error:
                 status = getattr(error, 'status', 409)
                 return self._answer(status if status in (403, 409) else 409, False, str(error))

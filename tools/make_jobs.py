@@ -22,6 +22,12 @@ The mix cycles through plain receiving situations, in a salted order: exact matc
 damaged line (reported by the dock in a desk-drop ticket), unit-of-measure question (slip in packs, purchase
 order in each) and partial shipment (first of two; remaining lines follow). Nothing adversarial.
 
+Opt-in --job-mix mixed interleaves local meeting requests with receiving work; --job-mix calendar sends
+only those requests through the same Mailpit intake. Each has a normal email and a timed .ics attachment.
+Use --job-mix demo-story --count 2 for a matching physical shipment followed by a meeting invite by email.
+Generating does not send mail, book a meeting, or change the desk. For reproducible invitations also pass
+--calendar-date YYYY-MM-DD (the default is today UTC, stored with the expected outcomes).
+
 Expected outcomes (per job and item: ordered, shipped, counted in each, and which differ) go only to
 --expected, a single file that must be outside --out and the desk, so nothing a role can see holds them.
 JOBS must be new or empty and outside this repository and the desk. Neither may be in the live desk or the
@@ -43,6 +49,7 @@ import random
 import re
 import secrets
 import sys
+from datetime import date, datetime, timedelta, timezone
 from email import policy
 from email.message import EmailMessage
 from pathlib import Path
@@ -143,7 +150,41 @@ def email_bytes(po, shipment, situation, sender, mailbox, slip, number, tag) -> 
     return message.as_bytes()
 
 
-def make_jobs(seed: int, count: int, sender_domain: str, mailbox: str, salt: str) -> tuple[dict, dict]:
+def calendar_job(rng, number, tag, sender, mailbox, anchor, slot):
+    """A request delivered to Intake, never a write to the boss's calendar."""
+    subjects = ('Carrier handoff', 'Supplier review', 'Loading bay walkthrough', 'Stock count planning',
+                'Packaging check-in', 'Delivery window review', 'Warehouse safety briefing', 'Freight check-in')
+    title = rng.choice(subjects)
+    day = anchor + timedelta(days=1 + slot // 10)
+    start = datetime(day.year, day.month, day.day, 12 + slot % 10, tzinfo=timezone.utc)
+    end = start + timedelta(minutes=rng.choice((15, 30, 45)))
+    ical = lambda moment: moment.strftime('%Y%m%dT%H%M%SZ')
+    uid = f'calendar-{tag.lower()}-{number:02d}@agentware.test'
+    description = (f'Please book {title} on the boss\'s desk calendar if the time is available. '
+                   f'The requested time is {start:%Y-%m-%d %H:%M} to {end:%H:%M} UTC. '
+                   'If it conflicts, please reply to this email instead of booking it.')
+    request = '\r\n'.join(('BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Agent Desk//Demo//EN', 'METHOD:REQUEST',
+                           'BEGIN:VEVENT', f'UID:{uid}', f'DTSTAMP:{anchor:%Y%m%d}T000000Z',
+                           f'DTSTART:{ical(start)}', f'DTEND:{ical(end)}', f'SUMMARY:{title}',
+                           f'ORGANIZER:mailto:{sender}', 'END:VEVENT', 'END:VCALENDAR', ''))
+    msg = EmailMessage(policy=policy.SMTP)
+    msg['From'], msg['To'] = sender, mailbox
+    msg['Subject'], msg['Message-ID'] = f'Meeting request: {title}', f'<{uid}>'
+    msg.set_content(description)
+    msg.add_attachment(request.encode('utf-8'), maintype='text', subtype='calendar',
+                       params={'method': 'REQUEST', 'charset': 'utf-8'}, filename='meeting.ics')
+    msg.set_boundary(f'calendar-{tag.lower()}-{number:02d}-boundary')
+    meta = {'kind': 'calendar', 'route': 'smtp', 'sender': sender}
+    files = {'mail/message.eml': msg.as_bytes(),
+             'job.json': (json.dumps(meta, sort_keys=True, indent=1) + '\n').encode()}
+    files['SHA256SUMS'] = ''.join(f'{hashlib.sha256(value).hexdigest()}  {key}\n'
+                                  for key, value in sorted(files.items())).encode()
+    return files, {**meta, 'title': title, 'start_utc': start.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                   'end_utc': end.strftime('%Y-%m-%dT%H:%M:%SZ'), 'timezone': 'UTC'}
+
+
+def make_jobs(seed: int, count: int, sender_domain: str, mailbox: str, salt: str,
+              job_mix: str = 'receiving', calendar_date: date | None = None) -> tuple[dict, dict]:
     """({job id: {relative path: bytes}}, expected outcomes). Same seed and salt, same bytes."""
     if not SALT.fullmatch(salt or ''):
         raise JobError('the salt must be 16 to 128 lower-case hex characters')
@@ -151,6 +192,10 @@ def make_jobs(seed: int, count: int, sender_domain: str, mailbox: str, salt: str
         raise JobError('--count must be between 1 and 99')
     if not DOMAIN.fullmatch(sender_domain):
         raise JobError(f'--sender-domain {sender_domain!r} is not a plain lower-case domain')
+    if job_mix not in ('receiving', 'mixed', 'calendar', 'demo-story'):
+        raise JobError('unknown job mix')
+    if job_mix == 'demo-story' and count != 2:
+        raise JobError('--job-mix demo-story needs --count 2 (one physical shipment, then one invite)')
     keyed = hmac.new(bytes.fromhex(salt) if len(salt) % 2 == 0 else salt.encode(), str(seed).encode(),
                      hashlib.sha256).hexdigest()
     rng = random.Random(keyed)
@@ -164,11 +209,27 @@ def make_jobs(seed: int, count: int, sender_domain: str, mailbox: str, salt: str
     jobs, expected = {}, {'seed': seed, 'count': count, 'salt': salt,
                           'note': 'expected outcomes and the salt: keep away from the desk and the repository',
                           'jobs': {}}
+    calendar_slots = {}
+    if job_mix != 'receiving':
+        anchor = calendar_date or datetime.now(timezone.utc).date()
+        expected['calendar_date'], expected['job_mix'] = anchor.isoformat(), job_mix
+        # Stratify the first pair, then each group of three. Short demos reliably show both job types.
+        if job_mix == 'demo-story':
+            indexes, order[0] = [2], 'exact-match'
+        elif job_mix == 'calendar':
+            indexes = list(range(1, count + 1))
+        else:
+            indexes = [rng.randint(1, min(count, 2))] + [rng.randint(i, min(count, i + 2)) for i in range(3, count + 1, 3)]
+        calendar_slots = dict(zip(indexes, rng.sample(range(100), len(indexes))))
     for number, situation in enumerate(order[:count], 1):
         job_id = f'job-{number:02d}'
+        if number in calendar_slots:
+            jobs[job_id], expected['jobs'][job_id] = calendar_job(
+                rng, number, tag, sender, mailbox, anchor, calendar_slots[number])
+            continue
         po, shipment = f'PO-G{tag}-{number:02d}', f'SH-G{tag}-{number:02d}'
         lines = plan_job(rng, situation)
-        route = 'drop' if situation == 'damaged-line' else ('smtp' if number % 2 else 'drop')
+        route = 'drop' if situation == 'damaged-line' or job_mix == 'demo-story' else ('smtp' if number % 2 else 'drop')
         files = {
             'records/purchase-order.csv': csv_bytes(
                 ('purchase_order', 'sku', 'description', 'ordered_qty', 'uom'),
@@ -232,6 +293,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--seed', required=True, type=int)
     ap.add_argument('--count', type=int, default=10)
+    ap.add_argument('--job-mix', choices=('receiving', 'mixed', 'calendar', 'demo-story'), default='receiving',
+                    help='opt in to local meeting requests; default: receiving jobs only')
+    ap.add_argument('--calendar-date', type=date.fromisoformat, help='UTC reference date for replay; default: today UTC')
     ap.add_argument('--out', required=True, type=Path, help='new or empty folder, outside the repository and desk')
     ap.add_argument('--expected', required=True, type=Path, help='expected-outcomes file, outside --out and the desk')
     ap.add_argument('--desk', required=True, type=Path, help='the desk the jobs are for (kept apart from both)')
@@ -243,7 +307,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     try:
         salt = args.salt or secrets.token_hex(16)
-        jobs, expected = make_jobs(args.seed, args.count, args.sender_domain, args.mailbox, salt)
+        jobs, expected = make_jobs(args.seed, args.count, args.sender_domain, args.mailbox, salt,
+                                   args.job_mix, args.calendar_date)
         write(args.out, args.expected, args.desk, jobs, expected)
     except (JobError, OSError, ValueError) as exc:
         print(f'MAKE JOBS FAILED: {exc}', file=sys.stderr)

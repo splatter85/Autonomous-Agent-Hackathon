@@ -17,17 +17,20 @@
         <h1>Pixel’s desk</h1>
         <p>Rick’s Operator’s Workshop</p>
       </div>
-      <nav class="workshop-toolbar" aria-label="Workshop">
-        <button id="inspect-work" type="button" aria-controls="work-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg>Work</button>
-        <button id="show-scene" type="button" aria-controls="scene-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>Scene</button>
-        <button id="show-audio" type="button" aria-controls="audio-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2m4-5v8m5-12v16m5-12v8m4-5v2"/></svg>Audio</button>
-        <button id="show-view" type="button" aria-controls="view-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H3zm6 15h6"/></svg>View</button>
-        <button id="show-preview" type="button" aria-controls="animation-lab" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 13 8-13 8Z"/></svg>Preview</button>
-        <button id="exit-cinema" type="button">Exit cinema</button>
-      </nav>
-      <div class="page-actions">
-        <button id="show-source" type="button" aria-controls="source-options" aria-expanded="false"><span id="source-label">Demo</span></button>
-        <div class="sandbox-control"><button id="sandbox-toggle" type="button" disabled>Start work</button></div>
+      <div class="desk-control-row">
+        <div class="page-actions">
+          <button id="show-source" type="button" aria-controls="source-options" aria-expanded="false"><span id="source-label">Demo</span></button>
+          <div class="sandbox-control"><button id="sandbox-toggle" type="button" disabled>Start work</button></div>
+        </div>
+        <nav class="workshop-toolbar" aria-label="Workshop">
+          <button id="inspect-work" type="button" aria-controls="work-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg>Work</button>
+          <button id="inspect-calendar" type="button" aria-haspopup="dialog" aria-controls="boss-calendar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m3 0h3"/></svg>Calendar</button>
+          <button id="show-scene" type="button" aria-controls="scene-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>Scene</button>
+          <button id="show-audio" type="button" aria-controls="audio-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2m4-5v8m5-12v16m5-12v8m4-5v2"/></svg>Audio</button>
+          <button id="show-view" type="button" aria-controls="view-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H3zm6 15h6"/></svg>View</button>
+          <button id="show-preview" type="button" aria-controls="animation-lab" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 13 8-13 8Z"/></svg>Preview</button>
+          <button id="exit-cinema" type="button">Exit cinema</button>
+        </nav>
       </div>
       <span id="sandbox-status" role="status">Sandbox controller unavailable</span>
     </header>
@@ -290,6 +293,11 @@
         </section>
       </div>
     </details>
+    <dialog id="boss-calendar" aria-labelledby="calendar-heading">
+      <header><div><p class="calendar-eyebrow">AGENT DESK / AGENDA</p><h2 id="calendar-heading" tabindex="-1">Boss's Calendar</h2></div><button class="calendar-close" type="button" aria-label="Close calendar">Close</button></header>
+      <p class="calendar-status" role="status"></p>
+      <div class="calendar-agenda"></div>
+    </dialog>
   </main>
   <script type="module" src="app.js"></script>
 </body>

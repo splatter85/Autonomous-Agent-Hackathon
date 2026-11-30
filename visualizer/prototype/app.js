@@ -29,6 +29,7 @@ import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,obser
 import {createIdlePerformance,ambientEvidence as idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails,workRecordDetails} from './work-list.js';
 import {projectDeskOrders,WORK_LIST_PATH} from './desk-orders.mjs';
+import {mountDeskCalendar} from './desk-calendar.mjs';
 import {createWorkshopSound} from './sound.js';
 import {createAwareness} from './awareness.js';
 import {stageCharacter,preloadArtwork,CHARACTER_DISPLAY_NAMES as names} from './appearance.js';
@@ -177,7 +178,7 @@ listen(cinemaButton,'click',()=>{
 });
 listen(exitCinema,'click',leaveCinema);
 listen(document,'keydown',event=>{
- if(event.key!=='Escape'||event.target.closest?.('#work-panel'))return;
+ if(event.key!=='Escape'||event.target.closest?.('#work-panel, #boss-calendar'))return;
  if(openShellButton)closeShellOptions({restoreFocus:true});
  else if(workshop.classList.contains('workshop-cinema'))leaveCinema();
  else return;
@@ -732,6 +733,17 @@ async function pollDeskOrders(){
  if(workInspectOpen)deskOrdersTimer=setTimeout(()=>void pollDeskOrders(),DESK_ORDERS_POLL_MS);
 }
 function deskTime(text,iso){const node=document.createElement(iso?'time':'span');node.textContent=text;if(iso){node.dateTime=iso;node.title=iso;}return node;}
+mountDeskCalendar({
+ button:$('#inspect-calendar'), dialog:$('#boss-calendar'), source:()=>attachedSource,
+ lifetime:uiLifetime.signal, studio:STUDIO_MODE,
+ openOrder(number,orders){
+  deskOrders=orders;deskOrdersFailures=0;
+  openWorkInspection('all',$('#inspect-calendar'),{focusHeading:false});
+  const card=deskCards.get(number)?.el;
+  if(card){card.tabIndex=-1;card.focus();card.scrollIntoView({block:'nearest'});}
+  else $('#work-heading').focus();
+ }
+});
 function deskOrderCard(row){
  const card=document.createElement('article');card.className='desk-order';card.dataset.state=row.state;card.dataset.waiting=String(row.waiting);card.dataset.number=row.number;
  const head=document.createElement('header'),number=document.createElement('strong'),state=document.createElement('span');
