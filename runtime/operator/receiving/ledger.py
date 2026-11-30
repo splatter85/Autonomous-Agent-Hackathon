@@ -292,6 +292,19 @@ def register(root: Path, *, order: str, slip, po: str, shipment: str, route: str
     return _result(record, entry)
 
 
+def mark_not_requested(root: Path, order: str, reason: str) -> dict:
+    """Record that ORDER gets no reply because its order says so. Only a reply never attempted (state none, no
+    Message-ID, no earlier attempt or proof) changes; anything else is returned as it is."""
+    with locked(root):
+        ledger = load(root)
+        reply = find(ledger, order)[1].get('reply')
+        if (isinstance(reply, dict) and reply.get('state') == 'none' and not reply.get('reply_message_id')
+                and not reply.get('previous_attempts') and not reply.get('proven_delivery')):
+            reply.update(state=NOT_REQUESTED, reason=reason)
+            save(root, ledger)
+        return dict(reply or {})
+
+
 def record_report(root: Path, po: str, report: str) -> None:
     """Note on each current submission of PO that REPORT verified for it (called after verification)."""
     with locked(root):

@@ -503,6 +503,19 @@ class ReplyDecisionTest(OrderStepCase):
         self.assertEqual(self.finish()[0], 2)          # never a second send
         self.assertEqual(len(self.smtp.messages), 1)
 
+    def test_a_ledger_from_before_the_check_closes_a_no_reply_order_without_sending(self):
+        """Registered as 'none' (as before the destination check), but the order says no reply: finish closes."""
+        self.run_order(EMAIL_DESTINATION)
+        self.add_prose()
+        order = self.root / 'work-orders' / '000001' / 'order.md'
+        order.write_text(order.read_text(encoding='utf-8').replace(EMAIL_DESTINATION, NO_REPLY_DESTINATION),
+                         encoding='utf-8')
+        self.assertEqual(self.reply_state()['state'], 'none')
+        code, done = self.finish()
+        self.assertEqual((code, done['class'], done['reply_state']), (0, 'done', 'not-requested'), done)
+        self.assertEqual(self.smtp.connections, 0)
+        self.assertEqual(self.reply_state()['state'], ledger.NOT_REQUESTED)
+
     def test_a_normal_reply_order_under_stop_sends_nothing_and_stays_open(self):
         self.run_order(EMAIL_DESTINATION)
         self.add_prose()

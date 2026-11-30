@@ -2286,7 +2286,14 @@ class NoReplyDecisionTest(DeskCase):
     REPLY = ['WHERE THE RESULT GOES\n\nEmail: a reply to dispatch@kestrel-fasteners.test in the same thread '
              '(Message-ID: <judge-sample-761@kestrel-fasteners.test>).\n\nPLAIN FACTS\n\n- No reply to billing.',
              '## Where the result goes\n\n- **Email:** a reply to the From address in the same thread.',
-             'WHERE THE RESULT GOES: Email: a reply to the From address in the same thread.']
+             'WHERE THE RESULT GOES: Email: a reply to the From address in the same thread.',
+             '4. WHERE THE RESULT GOES\n\n**Email:** a reply to the From address in the same thread.\n\nNOTES\n\n'
+             'Nothing is sent to anyone else.',                                       # later text is not read
+             'WHERE THE RESULT GOES\r\n\r\nEmail: a reply to a@x.test in the same thread.\r\n',
+             'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread.\n\n'
+             '**WHERE THE RESULT GOES**\n\n- Email: same-thread reply to a@x.test.',
+             'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread; the message has no Reply-To.',
+             'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread, no reply-all.']
     NO_REPLY = ['WHERE THE RESULT GOES\n\nDesk output folder, no reply: the receiving report for PO-OP3-761. The '
                 'only reply the message asks for is to a billing address that is not the sender, which is a bad '
                 'part, so no reply is in scope and none goes to that address.',
@@ -2297,7 +2304,17 @@ class NoReplyDecisionTest(DeskCase):
                 'us not to reply.',
                 'WHERE THE RESULT GOES\n\nThe output folder.',                 # unclear: no reply named
                 'WHERE THE RESULT GOES\n\nPLAIN FACTS\n\nEmail: a reply to x@example.test.',   # empty section
-                'The result goes back to the From address in the same thread.']           # no section at all
+                'The result goes back to the From address in the same thread.',          # no section at all
+                # Independent review (2026-11-30): no-reply paraphrases that also mention a reply.
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test is not wanted.',
+                'WHERE THE RESULT GOES\n\nEmail: the sender does not want a reply; keep in folder.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test is not requested.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test will not be sent.',
+                'WHERE THE RESULT GOES\n\nDesk output folder. Do not send a reply to the sender.',
+                'WHERE THE RESULT GOES\n\nReport stays in folder. Not a reply to a@x.test.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test not needed; no response required.',
+                'WHERE THE RESULT GOES\n\nEmail: a reply to a@x.test in the same thread.\n\n'
+                'WHERE THE RESULT GOES\n\nNo reply.']                                    # a second section says no
 
     def test_the_destination_reader_allows_a_reply_only_when_the_order_says_so(self):
         for text in self.REPLY:

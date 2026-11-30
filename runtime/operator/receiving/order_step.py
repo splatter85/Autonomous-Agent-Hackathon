@@ -652,6 +652,11 @@ def _finish(out: dict, root: Path, number: str, *, session=None, objectives=None
     ledger.record_report(root, po, desk.inside(root, report, write=True).relative_to(root).as_posix())
     evidence = [report, 'output/receiving-ledger.json']
     state = _reply_state(root, number) if route == 'email' else {}
+    if route == 'email' and state.get('state') == 'none':
+        # A ledger entry registered before the destination check: the order still decides (fail-closed).
+        destination, why = desk.result_destination(desk.complete_order_text(root, number))
+        if destination != 'reply':
+            state = ledger.mark_not_requested(root, number, why)
     if state.get('state') in ledger.NO_REPLY_STATES:
         # No single From or Message-ID (not-possible), or Intake's order says no reply (not-requested): the order
         # is worked and closed, never answered. Like a desk drop, this sends nothing and closes, also under STOP.
