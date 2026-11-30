@@ -1,9 +1,14 @@
 """One receiving order in two steps: prepare (admit, register, reconcile, write the report) and finish
 (verify, reply once for email, close). Model-free, stdlib only, JSON on stdout.
 
-  python -B order_step.py prepare --root DESK --order 000012 [--session S] [--objectives PATH] [--rebuild]
-      [--po PO --shipment SH]          (only when the order names them in prose; they must agree with it)
-  python -B order_step.py finish  --root DESK --order 000012 [--session S] [--objectives PATH]
+  python -B operator/receiving/order_step.py prepare --order 000012 [--rebuild] [--po PO --shipment SH]
+  python -B operator/receiving/order_step.py finish  --order 000012
+
+From the desk root (the Worker's working folder) nothing else is needed: --root defaults to the desk this
+copy is installed in (DESK/operator/receiving/), else the current folder; --objectives to the checkout's
+objectives.py named in DESK/operator/runtime.json (written by setup), else the one beside this checkout;
+--session to the Worker row of DESK/role-bindings.json. --po/--shipment only when the order names them in
+prose; they must agree with it.
 
 It reuses the desk's own scripts (desk.py, ledger.py, reconcile.py, reply.py beside it) and the
 Current Objectives command (objectives.py, from the checkout). Everything comes from the order's own
@@ -16,6 +21,11 @@ prepare:
     a rerun while the order's task is already current admits nothing new;
   - derives the purchase order, shipment, route, slip and report path (output/receiving-report-PO.md),
     registers the slip in the ledger, reconciles from the ledger and writes the report;
+  - writes the report's fixed wording itself (heading, flagged-item bullets, "What could not be
+    determined") when one slip covers the purchase order, there are no data notes and every flagged item
+    is a plain short receipt, over-shipment or missing line (`prose` written); otherwise the bare
+    reconciler section, and the Worker writes the prose (`prose` needed);
+  - prints the order's text and the sender record in its JSON, so the Worker need not open them;
   - never overwrites a report that differs from the reconciler's section: one that still verifies is
     kept as it is (the Worker's prose survives a rerun); one that does not is refused (report-exists)
     unless --rebuild is given, and even then a report the ledger records for a current order is never
@@ -67,6 +77,7 @@ SLIP_SUFFIXES = ('.csv', '.md', '.txt')
 # reconcile.py's Sources lines (one path without spaces), or the report could never verify.
 SAFE_NAME = re.compile(r'(?!\.{1,2}$)[A-Za-z0-9_.-]*[A-Za-z0-9_-]')
 DEFAULT_OBJECTIVES = Path(__file__).resolve().parents[2] / 'ethos' / 'objectives.py'
+RUNTIME_POINTER = Path('operator') / 'runtime.json'  # {"ethos_runtime": CHECKOUT/runtime/ethos}, written by setup
 REPLY_STATES_DONE = ('sent',)
 
 
@@ -113,7 +124,7 @@ class Objectives:
 
     def __init__(self, root: Path, script):
         self.root = root
-        self.script = Path(script) if script else DEFAULT_OBJECTIVES
+        self.script = Path(script) if script else default_objectives(root)
         if not self.script.is_file():
             raise Stop(REFUSED, 'setup', f'objectives.py not found at {self.script}; pass --objectives '
                                          'CHECKOUT/runtime/ethos/objectives.py')
@@ -133,6 +144,23 @@ class Objectives:
         if not ok:
             raise Stop(REFUSED, 'objectives', f'objectives.py status failed: {data}')
         return data
+
+
+def default_objectives(root: Path) -> Path:
+    """objectives.py from the checkout setup recorded in DESK/operator/runtime.json, else beside this checkout."""
+    try:
+        runtime = json.loads((root / RUNTIME_POINTER).read_text(encoding='utf-8-sig')).get('ethos_runtime')
+        if isinstance(runtime, str) and runtime and (Path(runtime) / 'objectives.py').is_file():
+            return Path(runtime) / 'objectives.py'
+    except (OSError, ValueError, AttributeError):
+        pass
+    return DEFAULT_OBJECTIVES
+
+
+def default_root() -> Path:
+    """The desk this copy is installed in (DESK/operator/receiving/order_step.py), else the current folder."""
+    installed = Path(__file__).resolve().parents[2]
+    return installed if (installed / 'current-objectives.json').is_file() else Path.cwd()
 
 
 def current_task_for(status: dict, number: str) -> dict | None:
@@ -352,6 +380,82 @@ def _backup(root: Path, path: Path) -> str:
     return backup
 
 
+# --- fixed report wording (the Worker's own wording across ~75 verified reports) ------------------------
+
+NO_SUPERSEDE = 'No earlier order is superseded by this one; this is the first slip recorded for the shipment.'
+
+
+def _unit(line: dict) -> str:
+    units = {u.strip() for u in line['units'].get('po') or [] if u and u.strip()}
+    return f' {units.pop()}' if len(units) == 1 else ''
+
+
+def _flag_text(line: dict, po: str) -> tuple[str, str] | None:
+    """(bullet, what-could-not-be-determined line) for a plain flag, or None when the Worker must word it."""
+    checks = {name: line[name] for name in reconcile.CHECK_NAMES}
+    if any(check and check['flag'] in ('units', 'unreadable') for check in checks.values()):
+        return None
+    sku, o, s, c = line['sku'], line['ordered'], line['shipped'], line['counted']
+    present = (line['on_po'], line['on_slip'], line['counted_at_dock'])
+    sp, ds, dp = checks['slip_vs_po'], checks['dock_vs_slip'], checks['dock_vs_po']
+    if present == (True, True, True) and None not in (o, s, c):
+        if sp is None and ds and dp and ds['flag'] == dp['flag'] == 'short' and ds.get('by') == dp.get('by'):
+            n = ds['by']
+            return (f"- {sku}: the supplier's slip claims {s} and the purchase order ordered {o}, but the dock "
+                    f'counted {c} - the shipment is short-received by {n} units against both the slip and the '
+                    'purchase order. Cause of the difference is not known.',
+                    f'- Why {n} fewer {sku} units were counted at the dock than the slip and the purchase order '
+                    "show: nothing in the owner's records explains it, and cause is not known.")
+        if ds is None and sp and dp and sp['flag'] == dp['flag'] == 'over' and sp.get('by') == dp.get('by'):
+            n = sp['by']
+            return (f"- {sku}: the purchase order ordered {o}, but the supplier's slip claims {s} and the dock "
+                    f'counted {c} - the shipment is over-shipped against the purchase order by {n} units, and '
+                    f'over-received by {n} units against the ordered quantity. Cause of the difference is not known.',
+                    f'- Why {n} more {sku} units were shipped and received than the purchase order ordered: '
+                    "nothing in the owner's records explains it, and cause is not known.")
+        return None
+    if present == (True, False, False) and o is not None and ds is None:
+        return (f'- {sku}: the purchase order ordered {o}{_unit(line)}, but the item is not on the packing slip and '
+                f"not in the dock count. On the desk's own evidence this is a short shipment against {po}. Cause of "
+                'the absence is not known.',
+                f'- Whether the {o}{_unit(line)} of {sku} missing from this shipment will still arrive: no owner '
+                'record says so.')
+    return None
+
+
+def fixed_report(result: dict, section: str, *, po: str, shipment: str, number: str, route: str,
+                 supersedes: str | None) -> str | None:
+    """The whole report in the fixed wording, or None when any part needs the Worker's own words."""
+    if len(result['slips']) != 1 or result['issues']:
+        return None
+    flagged = [line for line in result['lines'] if line['flagged']]
+    texts = [_flag_text(line, po) for line in flagged]
+    if any(text is None for text in texts):
+        return None
+    lead = (f"This order's slip replaces order {supersedes}; the shipment is counted once." if supersedes
+            else NO_SUPERSEDE)
+    drop = ' (desk drop)' if route == 'desk-drop' else ''
+    head = [f'# Receiving report for {po}', '',
+            f'Purchase order {po}. Shipment {shipment} against order {number}{drop}. {lead}', '']
+    if not flagged:
+        tail = ['', '## Result', '', 'No differences. Every item on the packing slip matches the purchase order and '
+                'the dock count. Nothing is flagged.', '', '## What could not be determined', '',
+                '- Nothing: every quantity on the slip, the purchase order and the dock count was readable, and no '
+                'item is missing from any source.']
+    else:
+        others = [line['sku'] for line in result['lines'] if not line['flagged']]
+        tail = ['', '## Flagged items', ''] + [bullet for bullet, _ in texts]
+        if len(others) == 1:
+            tail += ['', f'The other item ({others[0]}) matches across the purchase order, the packing slip and the '
+                         'dock count.']
+        elif others:
+            tail += ['', f'The other {len(others)} items ({", ".join(others)}) match across the purchase order, the '
+                         'packing slip and the dock count.']
+        tail += ['', '## What could not be determined', ''] + [line for _, line in texts]
+        tail.append('- Every quantity the slip, the purchase order and the dock count list was readable.')
+    return '\n'.join(head) + '\n' + section + '\n'.join(tail) + '\n'
+
+
 def _stopped(step: str, number: str, body) -> tuple[int, dict]:
     """Run BODY(out); a Stop or a desk refusal becomes its exit code and JSON, never a silent skip."""
     out = {'step': step, 'order': number}
@@ -438,7 +542,12 @@ def _prepare(out: dict, root: Path, number: str, *, session=None, objectives=Non
     except DeskError as error:
         return JUDGMENT, dict(out, **{'class': 'needs-judgment', 'needs_judgment': [f'reconcile refused: {error}'],
                                       'reason': 'reconcile.py refused; no report was written'})
-    out['report_state'] = write_report(root, info['po'], info['report'], reconcile.markdown(result), rebuild, number)
+    section = reconcile.markdown(result)
+    full = fixed_report(result, section, po=info['po'], shipment=info['shipment'], number=number,
+                        route=info['route'], supersedes=entry.get('supersedes'))
+    out['report_state'] = write_report(root, info['po'], info['report'], full or section, rebuild, number)
+    state = out['report_state']['state']
+    out['prose'] = 'kept' if state == 'kept' else 'written' if full else 'needed'
     flagged = {line['sku']: {check: line[check]['text'] for check in reconcile.CHECK_NAMES if line[check]}
                for line in result['lines'] if line['flagged']}
     unreadable = [line['sku'] for line in result['lines']
@@ -450,8 +559,21 @@ def _prepare(out: dict, root: Path, number: str, *, session=None, objectives=Non
                         'data_notes': result['issues'], 'shipments': [s['shipment'] for s in result['slips']],
                         'orders': [s['order'] for s in result['slips']]}
     out['needs_judgment'] = notes
-    out['next'] = ('write one sentence per flagged item and "What could not be determined" around the section '
-                   '(keep its table and Sources lines), then run finish') if flagged else 'run finish'
+    out['order_text'] = text
+    if info['route'] == 'email':
+        try:
+            out['sender'] = {k: v for k, v in ledger.sender_record(root, number).items()
+                             if k in ('from', 'reply_to', 'message_id', 'subject')}
+        except DeskError as error:
+            out['sender'] = {'unreadable': str(error)}
+    if out['prose'] == 'needed' and flagged:
+        out['next'] = ('write one sentence per flagged item and "What could not be determined" around the section '
+                       '(keep its table and Sources lines), then run finish')
+    elif out['prose'] == 'written' and flagged:
+        out['next'] = ('the report is complete in the fixed wording; add a sentence only for a sender claim in the '
+                       'order about a flagged item (ORDER_STEP.md), then run finish')
+    else:
+        out['next'] = 'run finish'
     if notes:
         return JUDGMENT, dict(out, **{'class': 'needs-judgment',
                                       'reason': 'the report is written; settle the listed points before finish'})
@@ -577,17 +699,19 @@ def main(argv=None) -> int:
     steps = parser.add_subparsers(dest='step', required=True)
     for name in ('prepare', 'finish'):
         step = steps.add_parser(name)
-        step.add_argument('--root', required=True, help='desk root')
+        step.add_argument('--root', help='desk root (default: the desk this copy is installed in, else the '
+                                         'current folder)')
         step.add_argument('--order', required=True, help='work order number, e.g. 000012')
         step.add_argument('--session', help="enrolled Worker session (default: role-bindings.json's worker row)")
-        step.add_argument('--objectives', help='CHECKOUT/runtime/ethos/objectives.py (default: beside this checkout)')
+        step.add_argument('--objectives', help='CHECKOUT/runtime/ethos/objectives.py (default: DESK/operator/'
+                                               'runtime.json, else beside this checkout)')
         if name == 'prepare':
             step.add_argument('--rebuild', action='store_true', help='replace a report that no longer verifies')
             step.add_argument('--po', help='only when the order names the purchase order in prose')
             step.add_argument('--shipment', help='only when the order names the shipment in prose')
     args = parser.parse_args(argv)
     try:
-        root = desk.desk_root(args.root)
+        root = desk.desk_root(args.root or default_root())
         desk.order_folder(root, args.order)
         if args.step == 'prepare':
             code, result = prepare(root, args.order, session=args.session, objectives=args.objectives,
