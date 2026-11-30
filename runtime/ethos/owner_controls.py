@@ -317,12 +317,33 @@ def sign_control(root: Path, action: str, hermes_home: Path, key_path: Path | No
     if duration_minutes is not None:
         record['duration_minutes'] = duration_minutes
     folder = local_directory(root / '.monitor' / CONTROLS_DIR, create=True)
-    target = folder / f'{time.time_ns()}.json'
-    with target.open('xb') as stream:
-        stream.write(canonical(record) + b'\n')
-        stream.flush()
-        os.fsync(stream.fileno())
-    return target
+    # Never expose a half-written command to the monitor. Stage on the same volume but
+    # outside its inbox; publish without replacing a simultaneous owner's command.
+    stage = local_directory(folder.parent / 'owner-control-staging', create=True)
+    scratch = stage / f'{nonce}.tmp'
+    with scratch.open('xb') as stream:
+        try:
+            stream.write(canonical(record) + b'\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        except BaseException:
+            stream.close()
+            scratch.unlink(missing_ok=True)
+            raise
+    try:
+        for _ in range(8):
+            target = folder / f'{secrets.randbits(64):020d}.json'
+            try:
+                if os.name == 'nt':
+                    os.rename(scratch, target)  # Windows rename never replaces an existing name
+                else:
+                    os.link(scratch, target)  # POSIX no-clobber atomic publication
+                return target
+            except FileExistsError:
+                continue
+        raise FileExistsError('could not allocate a unique owner control filename')
+    finally:
+        scratch.unlink(missing_ok=True)
 
 
 def verify_control(data, key: bytes | None, desk: str, ledger: dict, now: float) -> str | None:
@@ -389,7 +410,7 @@ def visualizer_events(root: Path, hermes_home: Path, ledger_dir: Path, ledger: d
                 if 'duration_minutes' in data:
                     receipt['duration_minutes'] = data['duration_minutes']
         events.append(event)
-    return events
+    return sorted(events, key=lambda e: e['time'])
 
 
 def settle_file(item: Path, outcome: str, reason: str | None = None) -> None:
@@ -495,7 +516,8 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
                        key_path: Path | None = None, now: float | None = None) -> dict:
     """Read owner STOP/start inputs, apply them in order and keep the external ledger authoritative.
 
-    Raises on anything it cannot read; the caller must then fail closed for the cycle.
+    An unreadable Worker store closes admission and START, not independently signed STOP.
+    Other read failures raise; the caller must fail closed for the cycle.
     """
     root = root.absolute()
     ledger_dir = Path(ledger_dir or default_ledger_dir(root)).absolute()
@@ -509,13 +531,30 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
                   'cursors': {}, 'applied': [], 'refused': [], 'nonces': {}}
     summary = {'applied': [], 'refused': [], 'stopped': None, 'reasserted': False}
     dirty = fresh
+    cursors_before = dict(ledger['cursors'])
+    try:
+        chat = chat_events(root, hermes_home, ledger, now)
+    except (OSError, RuntimeError, ValueError, sqlite3.Error):
+        # Never skip a potentially unseen owner STOP, nor let a broken chat store disable
+        # the independent signed STOP route. Leave the cursor unchanged for recovery.
+        ledger['cursors'] = cursors_before
+        chat = []
+        summary['reason'] = 'Worker owner chat unavailable; START and admissions are closed'
+    dirty = dirty or ledger['cursors'] != cursors_before
 
     # A start interrupted between the ledger and the desk finishes before anything else reads the
     # desk, so its still-present hold is never adopted as a new STOP or re-asserted.
     # A newer STOP placed after the crash (the desk revision moved while still held) wins: the old
     # start is abandoned and recorded, never replayed over it.
     pending = ledger.get('pending_start')
-    if isinstance(pending, dict):
+    if isinstance(pending, dict) and 'reason' in summary:
+        # An interrupted release is not permission to start when the chat may hide a later STOP.
+        entry = dict(pending, refused_at=now, reason=summary['reason'])
+        ledger['refused'].append(entry)
+        summary['refused'].append(entry)
+        ledger.pop('pending_start')
+        save_ledger(ledger_dir, ledger)
+    elif isinstance(pending, dict):
         recover = start_unheld_pending if pending.get('unheld') is True else release_pending
         superseded = recover(root, ledger, ledger_dir, pending, now)
         if superseded:
@@ -533,9 +572,6 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
         if not isinstance(issued, (int, float)) or now - issued > NONCE_KEEP:
             del ledger['nonces'][nonce]
             dirty = True
-    cursors_before = dict(ledger['cursors'])
-    chat = chat_events(root, hermes_home, ledger, now)
-    dirty = dirty or ledger['cursors'] != cursors_before
     files = visualizer_events(root, hermes_home, ledger_dir, ledger, now, key_path)
     done = {(r.get('channel'), r.get('admission_id') or r.get('message_id') or r.get('nonce'))
             for r in ledger['applied']}
@@ -549,6 +585,8 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
                     or receipt.get('nonce'))
         if action and identity in done:
             action, refusal = None, None  # never apply one admission twice; nothing new to record
+        if action == 'start' and 'reason' in summary:
+            action, refusal = None, summary['reason']  # spent, not silently re-played on recovery
         unheld_start = action == 'start' and not ledger['stopped']
         if unheld_start and not timed_start_allowed(root, receipt):
             action, refusal = None, 'no owner hold in force'
@@ -616,7 +654,8 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
 def apply_safely(root: Path, hermes_home: Path, ledger_dir: Path | None = None) -> dict:
     """Monitor entry point: never raises; `ok` False means the cycle must fail closed."""
     try:
-        return dict(apply_owner_inputs(root, hermes_home, ledger_dir), ok=True)
+        summary = apply_owner_inputs(root, hermes_home, ledger_dir)
+        return dict(summary, ok='reason' not in summary)
     except Exception as exc:  # noqa: BLE001 - any failure here closes the controls for this cycle
         reason = str(exc) if isinstance(exc, (ValueError, RuntimeError)) else type(exc).__name__
         return {'ok': False, 'reason': f'owner controls unavailable: {reason}'}

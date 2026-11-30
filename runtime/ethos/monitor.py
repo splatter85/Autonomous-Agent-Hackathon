@@ -537,12 +537,26 @@ def run_open(run) -> bool:
             and (run.get('enabled') is True or objectives.idle_pause(run)))
 
 
+def control_file_waiting(directory: Path) -> bool:
+    # Conservatively defer a new admission until the monitor verifies any just-published
+    # control. No filename, text, or unchecked signature can release a hold.
+    folder = directory / owner_controls.CONTROLS_DIR
+    try:
+        if is_redirected(folder):
+            return True
+        return any(re.fullmatch(r'[0-9]{1,20}\.json', p.name) for p in folder.iterdir())
+    except FileNotFoundError:
+        return False
+    except OSError:
+        return True
+
+
 def controls_open(root: Path, directory: Path, ledger_dir: Path | None = None) -> bool:
     """Closed if the desk record or the owner's external ledger says stopped; a desk hand-edit cannot open it."""
     desk = read_json(root / 'current-objectives.json', {})
     run = desk.get('run') if isinstance(desk, dict) else None
     return (run_open(run) and not (directory / STOP).exists()
-            and not owner_controls.ledger_stopped(root, ledger_dir))
+            and not control_file_waiting(directory) and not owner_controls.ledger_stopped(root, ledger_dir))
 
 
 async def notify_companions(root, role, identity, receipt, state, path, directory, gw, gateway_for,
@@ -1206,7 +1220,7 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     state['receipts'][identity] = receipt
     write_json(path, state, replace=True)  # must land before any request can cross the gateway
     owner = read_json(root / 'current-objectives.json', {})
-    if ((directory / STOP).exists() or owner_controls.ledger_stopped(root)
+    if ((directory / STOP).exists() or control_file_waiting(directory) or owner_controls.ledger_stopped(root)
             or not isinstance(owner, dict) or type(expected_revision) is not int
             or owner.get('revision') != expected_revision or role_binding(root, role) != binding
             or not isinstance(owner.get('run'), dict) or owner['run'].get('enabled') is not True
@@ -1295,6 +1309,25 @@ def archive_stamp(originals: Path) -> tuple[int, int, int] | None:
     return info.st_dev, info.st_ino, info.st_mtime_ns
 
 
+async def await_with_owner_controls(operation, root: Path, home: Path):
+    # A slow gateway acknowledgement must not hide an independently signed STOP for the
+    # entire RPC. There is still only one synchronous ledger writer on this event loop.
+    # No gateway cancellation is attempted: a wake already accepted by the harness may finish.
+    task = asyncio.create_task(operation)
+    try:
+        while True:
+            done, _ = await asyncio.wait((task,), timeout=OWNER_POLL_SECONDS)
+            if done:
+                return task.result()
+            if control_file_waiting(root / STATE_DIR):
+                owner_controls.apply_safely(root, home)
+    finally:
+        if not task.done():
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
+
+
 async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> int:
     gateways: dict[str | None, Gateway] = {}
     stop_flag = directory / STOP
@@ -1320,14 +1353,14 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                 profile = binding.get('profile')
                 try:
                     if profile not in gateways:
-                        gateways[profile] = await Gateway.open(profile)
+                        gateways[profile] = await await_with_owner_controls(Gateway.open(profile), root, home)
                     gw = gateways[profile]
                     async def gateway_for(other):
                         if other not in gateways:
                             gateways[other] = await Gateway.open(other)
                         return gateways[other]
-                    records[watched] = await run_once(root, watched, gw, home, dry_run=False,
-                                                      gateway_for=gateway_for)
+                    records[watched] = await await_with_owner_controls(
+                        run_once(root, watched, gw, home, dry_run=False, gateway_for=gateway_for), root, home)
                     if gw.transport_failed:
                         records[watched]['route_health'] = 'transport degraded; will reconnect'
                         await gateways.pop(profile).close()

@@ -444,6 +444,77 @@ class VisualizerControls(OwnerControlsBase):
         self.assertTrue((self.folder / 'rejected' / path.name).exists())
         self.assertIn(reason, (self.folder / 'rejected' / f'{path.name}.reason').read_text())
 
+    def test_signed_stop_survives_missing_database_and_old_chat_start_on_recovery(self):
+        self.desktop('start')  # not yet read; predates the independent signed STOP
+        before = dict(self.ledger()['cursors'])
+        signed = owner_controls.sign_control(self.root, 'stop', self.home)
+        backup = self.db.with_suffix('.offline')
+        self.db.rename(backup)
+        try:
+            result = owner_controls.apply_safely(self.root, self.home, self.ledger_dir)
+            self.assertFalse(result['ok'])  # no other admission during the outage
+            self.assertEqual([r['action'] for r in result['applied']], ['stop'])
+            self.assertTrue(self.ledger()['stopped'])
+            self.assertTrue(self.run_state()['owner_hold'])
+            self.assertEqual(self.ledger()['cursors'], before)
+            self.assertTrue((self.folder / 'processed' / signed.name).is_file())
+            start = owner_controls.sign_control(self.root, 'start', self.home)
+            self.assertFalse(owner_controls.apply_safely(self.root, self.home, self.ledger_dir)['ok'])
+            self.assertTrue((self.folder / 'rejected' / start.name).is_file())
+        finally:
+            backup.rename(self.db)
+        self.assertFalse(self.apply()['applied'])
+        self.assertTrue(self.run_state()['owner_hold'])
+        self.desktop('start')  # a genuinely new command can now release it
+        self.assertEqual([r['action'] for r in self.apply()['applied']], ['start'])
+
+    def test_unreadable_store_with_bad_signature_and_wrong_desk_cannot_stop(self):
+        for change in ({'mac': '0' * 64}, {'desk_id': '0' * 32}):
+            path = owner_controls.sign_control(self.root, 'stop', self.home)
+            data = json.loads(path.read_text())
+            path.write_text(json.dumps(dict(data, **change)))
+            with patch.object(owner_controls, 'read_rows', side_effect=RuntimeError('unreadable')):
+                result = owner_controls.apply_safely(self.root, self.home, self.ledger_dir)
+            self.assertFalse(result['ok'])
+            self.assertFalse(self.run_state()['owner_hold'])
+            self.assertFalse(result['applied'])
+            self.assertTrue((self.folder / 'rejected' / path.name).is_file())
+
+    def test_no_partial_file_and_no_clobber_during_publication(self):
+        # deterministic collision with an existing filename, and a poll while the scratch is open
+        self.folder.mkdir(parents=True, exist_ok=True)
+        collision = self.folder / ('%020d.json' % 7)
+        real_fsync = os.fsync
+        opened = []
+        def observe_before_publish(fd):
+            real_fsync(fd)
+            opened.extend(p.name for p in self.folder.glob('*.json'))
+        with patch.object(owner_controls.os, 'fsync', side_effect=observe_before_publish):
+            owner_controls.sign_control(self.root, 'stop', self.home)
+        self.assertEqual(opened, [])
+        collision.write_bytes(b'an earlier control')
+        with patch.object(owner_controls.secrets, 'randbits', side_effect=[7, 8]):
+            target = owner_controls.sign_control(self.root, 'stop', self.home)
+        self.assertNotEqual(target, collision)
+        self.assertEqual(collision.read_bytes(), b'an earlier control')
+        self.assertEqual(json.loads(target.read_text())['action'], 'stop')
+
+    def test_stop_applies_while_gateway_waits_without_cancelling_admitted_work(self):
+        async def exercise():
+            async def held_gateway():
+                owner_controls.sign_control(self.root, 'stop', self.home)
+                self.assertTrue(monitor.control_file_waiting(self.root / '.monitor'))
+                self.assertFalse(monitor.controls_open(self.root, self.root / '.monitor'))
+                for _ in range(100):
+                    await asyncio.sleep(.01)
+                    if self.run_state()['owner_hold']:
+                        return 'already-admitted work completed'
+                self.fail('slow gateway operation masked the pending signed STOP')
+            return await monitor.await_with_owner_controls(held_gateway(), self.root, self.home)
+        with patch.object(monitor, 'OWNER_POLL_SECONDS', .02):
+            self.assertEqual(asyncio.run(exercise()), 'already-admitted work completed')
+        self.assertTrue(self.ledger()['stopped'])
+
     def test_bad_signature_is_rejected(self):
         path = owner_controls.sign_control(self.root, 'start', self.home)
         data = json.loads(path.read_text())
