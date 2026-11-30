@@ -56,6 +56,7 @@ main.workshop {
   --shell-ink: #f4f5f3;
   --shell-muted: #c3caca;
   --shell-accent: #71e6ce;
+  --toolbar-control-height: 40px;
   min-height: 100dvh;
   max-width: none;
   padding: 10px clamp(8px, 1.2vw, 20px) 16px;
@@ -104,6 +105,11 @@ main.workshop {
   padding: 5px 9px;
   font-size: 13px;
 }
+.workshop .page-header :is(button, select),
+.workshop #inspect-work {
+  height: var(--toolbar-control-height);
+  min-height: var(--toolbar-control-height);
+}
 .workshop :is(.page-header, .workshop-options, .work-panel) :is(button:hover:not(:disabled), select:hover) {
   background: #303a3d;
   border-color: #758486;
@@ -129,7 +135,7 @@ main.workshop {
 .workshop #show-source[data-mode="live"][data-freshness="current"]::before { background: #47df9c; }
 .workshop .sandbox-control {
   display: grid;
-  grid-template-areas: "send run" "status status";
+  grid-template-areas: "send run";
   grid-template-columns: auto auto;
   gap: 2px 5px;
   align-items: center;
@@ -146,11 +152,12 @@ main.workshop {
 .workshop #sandbox-toggle[data-running="true"] { color: #fff; background: #873f3b; border-color: #b6625b; }
 .workshop .sandbox-work { grid-area: send; }
 .workshop #sandbox-status {
-  grid-area: status;
-  align-self: start;
-  justify-self: end;
+  flex: 0 0 100%;
+  margin-block-start: -6px;
   color: var(--shell-muted);
   font-size: 10px;
+  line-height: 1.2;
+  text-align: end;
 }
 .workshop .workspace { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .workshop[data-inspecting-work="true"] .workspace { grid-template-columns: minmax(0, 1fr) minmax(240px, 21%); }
@@ -237,6 +244,7 @@ main.workshop {
   justify-content: center;
   width: var(--portrait-size);
   height: var(--portrait-size);
+  min-height: var(--portrait-size);
   padding: 2px;
   border: 2px solid var(--shell-accent);
   border-radius: 50%;
