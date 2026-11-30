@@ -721,9 +721,13 @@ async function pollDeskOrders(){
  const request=++deskOrdersRequest;
  let next=null,missing=false;
  try{
-  const response=await fetch(WORK_LIST_PATH,{cache:'no-store',signal:uiLifetime.signal});
+  const deadline=AbortSignal.any([uiLifetime.signal,AbortSignal.timeout(4000)]);
+  const response=await fetch(WORK_LIST_PATH,{cache:'no-store',signal:deadline});
   if(response.status===404)missing=true;
-  else if(response.ok)next=await response.json();
+  else if(response.ok){
+   const candidate=await response.json(),stamp=Date.parse(candidate?.generatedAt??'');
+   if(Number.isFinite(stamp)&&stamp<=Date.now()+3000&&Date.now()-stamp<=15000)next=candidate;
+  }
  }catch{}
  if(disposed||request!==deskOrdersRequest)return;
  if(missing){deskOrders=null;deskOrdersFailures=0;renderWorkList();return;} // not served by the desk view: nothing to poll
