@@ -24,7 +24,7 @@ export function lightAt(hour,room='bright'){
  return {hour,label,rgb,night,warmth,daylight:1-night};
 }
 export const ROOM_EVENTS=Object.freeze({
- bright:[{id:'balloon',label:'Distant hot-air balloon',ms:15000,light:'day'},{id:'birds',label:'Passing flock of birds',ms:7500,light:'day'}],
+ bright:[{id:'balloon',label:'Distant hot-air balloon',ms:15000,light:'day'},{id:'birds',label:'Passing flock of birds',ms:7500,light:'day'},{id:'solo-bird',label:'A passing bird',ms:7500,light:'day'},{id:'airplane',label:'Distant airplane',ms:11000,light:'day'}],
  study:[{id:'leaf',label:'Drifting golden leaves',ms:10000},{id:'fireflies',label:'Fireflies among the trees',ms:14000,light:'night'}],
  observatory:[{id:'satellite',label:'Passing satellite',ms:14000},{id:'meteor',label:'Shooting star',ms:5200,light:'night'}],
  conservatory:[{id:'butterfly',label:'Fluttering butterfly',ms:10000,light:'day'},{id:'dragonfly',label:'Dragonfly by the glass',ms:7500,light:'day'}]
@@ -112,16 +112,16 @@ export function createAtmosphereDirector({random=Math.random}={}){
     const requested=manualEvent,available=requested?.preview?ROOM_EVENTS[room]:choices;
     const spec=requested?available.find(e=>e.id===requested.id):choices[Math.min(choices.length-1,Math.floor(clamp(random(),0,.999999)*choices.length))];
     manualEvent=null;
-    if(spec){event={spec,age:0,id:++serial,cued:false,preview:requested?.preview===true};}
+    if(spec){event={spec,age:0,id:++serial,cued:false,preview:requested?.preview===true,variant:['birds','solo-bird','airplane'].includes(spec.id)?Math.floor(clamp(random(),0,.999999)*6):0};}
     else cancelEvent(false);
    }
    if(event&&!event.cued&&event.age>=event.spec.ms*.26){
     event.cued=true;
-    if(event.spec.id==='birds')cues.push({name:'weather-birds',id:'room-birds-'+event.id,x:820,intensity:.27});
+    if(event.spec.id==='birds'||event.spec.id==='solo-bird')cues.push({name:'weather-birds',id:'room-birds-'+event.id,x:820,intensity:.27});
    }
   }
   return {elapsed,roomElapsed,room,light,weather,preview:timePreview!=='auto'||weatherPreview!=='auto',
-   event:event?{id:event.spec.id,label:event.spec.label,progress:clamp(event.age/event.spec.ms),serial:event.id,preview:event.preview}:null,cues};
+   event:event?{id:event.spec.id,label:event.spec.label,progress:clamp(event.age/event.spec.ms),serial:event.id,preview:event.preview,variant:event.variant}:null,cues};
  }
  return {step,setPreview,requestEvent,suspend,cancelEvent,getPreview:()=>({time:timePreview,weather:weatherPreview})};
 }
@@ -183,6 +183,22 @@ function makeGradient(defs,id,tag,attrs,stops){
 }
 const lerp=(a,b,t)=>a+(b-a)*t;
 const hex=rgb=>'rgb('+rgb.map(x=>Math.round(clamp(x,0,255))).join(',')+')';
+// Six stable routes per occurrence. The flock's local negative X axis is
+// behind its leader; rotating that basis by the actual velocity keeps the V
+// pointed forward on both horizontal and diagonal routes.
+export function skyTrafficGeometry(kind,variant,t,extent){
+ const [x0,y0,x1,y1]=extent, v=((variant||0)%6+6)%6;
+ const right=v%2===0, diagonal=v>=2, slope=diagonal?(v<4?-.14:.14):0;
+ const dx=(right?1:-1)*(x1-x0+100),dy=dx*slope;
+ const startX=right?x0-50:x1+50, centerY=y0+(y1-y0)*.32;
+ const x=startX+dx*t,y=centerY+dy*(t-.5);
+ if(kind==='airplane'&&v>=4){
+  // A head-on or tail-on view moves subtly toward the viewer or away,
+  // while its changing apparent size conveys depth.
+  return {x:lerp(x0+(x1-x0)*.38,x0+(x1-x0)*.62,t),y:centerY+(v===4?18:-18)*(t-.5),angle:0,scale:v===4?lerp(.32,1.05,t):lerp(1.05,.32,t),headOn:true};
+ }
+ return {x,y,angle:Math.atan2(dy,dx)*180/Math.PI,scale:1,headOn:false};
+}
 export function createAtmosphereRenderer(svg){
  const tree=svg.querySelector('[data-scene]'),roomLayer=tree.querySelector('[data-layer="room"]'),desk=tree.querySelector('[data-layer="desk-foreground"]');
  const defs=el(tree,'defs',{'data-atmosphere-defs':true}),uid='workshop-atmosphere';
@@ -265,8 +281,15 @@ export function createAtmosphereRenderer(svg){
   if(event.id==='balloon'){
    const g=make();el(g,'path',{d:'M0 12 C-16 3 -19 -20 -8 -28 C2 -37 18 -26 16 -12 Q14 3 0 12Z',fill:'#b66d4b',stroke:'#744938','stroke-width':.8});
    el(g,'path',{d:'M0 12 C-10 -4 -8 -24 0 -32 C8 -23 10 -5 0 12Z',fill:'#efc481'});el(g,'path',{d:'M-6 9 L-4 18 M6 9 L4 18',stroke:'#735840','stroke-width':1});el(g,'rect',{x:-4,y:18,width:8,height:5,rx:1,fill:'#765435'});
-  }else if(event.id==='birds'){
-   for(let i=0;i<7;i++){const g=make();el(g,'path',{d:'M-7 1 Q-4 -5 0 0 Q4 -5 7 1',stroke:'#424d55','stroke-width':1.8,fill:'none','stroke-linecap':'round'});}
+  }else if(event.id==='birds'||event.id==='solo-bird'){
+   for(let i=0;i<(event.id==='birds'?7:1);i++){const g=make();el(g,'path',{d:'M-7 1 Q-4 -5 0 0 Q4 -5 7 1',stroke:'#424d55','stroke-width':1.8,fill:'none','stroke-linecap':'round'});}
+  }else if(event.id==='airplane'){
+   const g=make();
+   if((event.variant||0)>=4){
+    el(g,'path',{d:'M0 -12 Q3 -12 3 -5 L5 0 L18 5 L18 7 L4 5 L3 11 L8 14 L8 15 L0 13 L-8 15 L-8 14 L-3 11 L-4 5 L-18 7 L-18 5 L-5 0 L-3 -5 Q-3 -12 0 -12Z',fill:'#687982',stroke:'#dce5e5','stroke-width':.8});
+   }else{
+    el(g,'path',{d:'M-19 2 L-13 1 L-16 -5 L-13 -5 L-7 0 L2 0 L-2 -8 L1 -8 L8 0 L16 0 Q21 0 22 2 Q20 4 15 4 L7 4 L2 9 L-1 9 L1 4 L-11 4 L-15 6 L-18 6Z',fill:'#697b84',stroke:'#e4eceb','stroke-width':.7});
+   }
   }else if(event.id==='leaf'){
    for(let i=0;i<6;i++){const g=make();el(g,'path',{d:'M-6 0 Q-3 -9 8 -6 Q6 5 -6 0Z',fill:i%2?'#d9a05b':'#b97b42',opacity:.85});el(g,'path',{d:'M-6 1L6 -5',stroke:'#765437','stroke-width':.7});}
   }else if(event.id==='fireflies'){
@@ -292,7 +315,16 @@ export function createAtmosphereRenderer(svg){
   parts.forEach((g,i)=>{
    let x=across,y=top,angle=0,scale=1;
    if(event.id==='balloon'){y=top+26*Math.sin(Math.PI*t);scale=.86;}
-   if(event.id==='birds'){x-=i*18;y+=Math.abs(i-3)*8+6*Math.sin(t*15+i);scale=.78+.16*Math.sin(t*35+i);}
+   if(event.id==='birds'||event.id==='solo-bird'){
+    const route=skyTrafficGeometry(event.id,event.variant,t,w.extent),r=route.angle*Math.PI/180;
+    const rank=Math.ceil(i/2),side=i===0?0:(i%2?1:-1),back=-rank*18,lateral=side*rank*11;
+    x=route.x+back*Math.cos(r)-lateral*Math.sin(r);y=route.y+back*Math.sin(r)+lateral*Math.cos(r)+2*Math.sin(t*15+i);
+    scale=.78+.16*Math.sin(t*35+i);
+   }
+   if(event.id==='airplane'){
+    const route=skyTrafficGeometry(event.id,event.variant,t,w.extent);
+    x=route.x;y=route.y;angle=route.angle;scale=route.scale*.8;
+   }
    if(event.id==='leaf'){x=x0+40+mod(t*170+i*57,x1-x0-65);y=y0+35+mod(t*220+i*39,y1-y0-45);angle=t*270+i*41;scale=.7;}
    if(event.id==='fireflies'){x=x0+25+mod(i*67+Math.sin(t*5+i)*26,x1-x0-50);y=y0+40+mod(i*43+Math.cos(t*4+i)*18,y1-y0-60);scale=.45+.45*Math.sin(t*24+i)**2;}
    if(event.id==='satellite'){y=top+20*Math.sin(t*2);angle=-13;scale=.7;}
