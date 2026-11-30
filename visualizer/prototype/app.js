@@ -16,7 +16,7 @@ import {STAMP_REST,STAMP_GRIP,stampContact,stampImpression,documentStroke,capsul
  SONNY_PEN_ROTATION,SONNY_WRIST_ROTATION,SONNY_WRITING_DURATION,sonnyWriting} from './mechanical-polish.mjs';
 import {createCountTracker,createScenePolish,createMicroActing,createPreferences,createCinema,duckDuration} from './polish.mjs';
 import {mountSandboxControl} from './sandbox-control.mjs';
-import {createScene,SCENE_ANCHORS as A} from './scene.js';
+import {createScene,intakeSheetPose,projectIntakePoint,SCENE_ANCHORS as A} from './scene.js';
 import {createPixelRig} from './pixel-rig.js';
 import {createPixelHead} from './pixel-head.js';
 import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js';
@@ -589,7 +589,7 @@ function syncHeld(){for(const [name,h]of Object.entries(held)){
  const contact=name==='pen'&&penClear?{...h,rotation:h.rotation+cosmeticPenAngle}:h;
  put(name,{visible:true,...propAtGrip(g,contact),...h.render});
 }}
-function hold(name,side,point,rotation=0,scale=1){idlePerformance.cancel();held[name]={side,point,rotation,scale,followAngle:false};syncHeld();trace('contact',{name,side});cue(name==='pen'?'pen':name==='paper'||name==='note'?'paper':'impact',{x:propPoses[name]?.x});}
+function hold(name,side,point,rotation=0,scale=1,render){idlePerformance.cancel();held[name]={side,point,rotation,scale,followAngle:false,...(render?{render}:{})};syncHeld();trace('contact',{name,side});cue(name==='pen'?'pen':name==='paper'||name==='note'?'paper':'impact',{x:propPoses[name]?.x});}
 function hide(name){detach(name);put(name,{visible:false});if(name==='incoming'||name==='capsule')polish.clearTravel();}
 function phase(text,prop=null){focusProp=prop;const leftWriting=motion.startsWith('Writing')&&!text.startsWith('Writing');motion=text;if(leftWriting)clearMusicMotion();svg.dataset.motion=text;$('#motion-phase').textContent=text;trace('phase',{phase:text});describeScene();}
 function roleStatus(view,key){const q=view.quality[key];return q==='current'?(view[key]?'active':'inactive'):q==='stale'?'last known '+(view[key]?'active':'inactive'):'unavailable';}
@@ -918,15 +918,17 @@ function drawObservedPaper(){
  observedPen=pen??null;
  scene.setInkStrokes(sample.ink??[],sample.inkMark==null?undefined:`observed-sonny-${sample.inkMark}`);
  if(stage==='empty')hide('paper');
- else put('paper',{visible:true,...paper,scale:1});
+ else {
+  scene.placeProp('paper',stage==='handoff'&&sample.travel===0?scene.intakePaperLayer:scene.deskPropsLayer);
+  put('paper',{visible:true,...paper,scale:1});
+ }
  if(changed&&!pen){
   scene.placeProp('pen',scene.deskPropsLayer);
   put('pen',{visible:true,...A.restingPen,scale:1});
  }
  if(stage==='handoff'){
   const side=['pixel','nexus'].includes(character)?'right':'left';
-  const angle=paper.rotation*Math.PI/180;
-  const x=paper.x+49*Math.cos(angle),y=paper.y+49*Math.sin(angle)-12;
+  const {x,y}=pointOnProp('paper',{x:49,y:-12});
   const shift=side==='right'?-248:-172;
   const body={...presets.working,shiftX:shift*sample.reach*(1-sample.travel),view:sample.travel<.38?'left':'working'};
   const target={x:lerp(side==='right'?805:635,x,sample.reach),y:lerp(578,y,sample.reach),angle:lerp(30,6,sample.travel)};
@@ -949,9 +951,13 @@ function drawObservedPaper(){
     stage==='writing'?'Writing on the work mat':'Settled source observations');
  }else renderRig();
 }
-function pointOnProp(name,point){const p=propPoses[name],r=p.rotation*Math.PI/180;return{x:p.x+p.scale*(point.x*Math.cos(r)-point.y*Math.sin(r)),y:p.y+p.scale*(point.x*Math.sin(r)+point.y*Math.cos(r))};}
+function pointOnProp(name,point){
+ const p=propPoses[name],r=p.rotation*Math.PI/180;
+ const {x,y}=p.tray?projectIntakePoint(point,p.tray):point;
+ return {x:p.x+p.scale*(x*Math.cos(r)-y*Math.sin(r)),y:p.y+p.scale*(x*Math.sin(r)+y*Math.cos(r))};
+}
 // All side IDs are viewer-relative: the robot's left arm is 'right'.
-const intakePinch={x:-58,y:-18},nearIntakePinch={x:50,y:-15},rightIntakePinch={x:50,y:-31};
+const intakePinch={x:-58,y:-18},nearIntakePinch={x:50,y:-15},rightIntakePinch={x:55,y:-12};
 const rightPinch={x:30,y:-31},reviewPinch={x:-40,y:-31};
 const outletClearance={x:930,y:470,angle:-15};
 const clearOutletBody={shiftX:60,lean:0};
@@ -961,9 +967,13 @@ function intakeBendPoint(pinch,amount){
  const dx=(pinch.x-intakePinch.x)*(1-.08*amount);
  return {x:intakePinch.x+dx,y:pinch.y+Math.tan(-8*amount*Math.PI/180)*dx};
 }
-function bendIntakePaper(pinch,amount){
+function gripIntakePaper(side,pinch){
+ hold('paper',side,projectIntakePoint(pinch),0,1,{tray:1});
+}
+function bendIntakePaper(pinch,amount,tray=0){
  scene.setPaperBend(amount);
- held.paper.point=intakeBendPoint(pinch,amount);
+ held.paper.point=projectIntakePoint(intakeBendPoint(pinch,amount),tray);
+ held.paper.render={tray};
 }
 // The spare hand stays on the far side of the desk during the cross-body reach.
 const sparePaperHand=(shiftX,y)=>({x:703+shiftX,y,angle:0});
@@ -975,11 +985,11 @@ async function retrievePaperWithRightHand(token){
   reach({right,left:sparePaperHand(shiftX,625)},rightPaperBody(shiftX,lean,view),duration,token,draw);
  await reachWithSpare({x:583,y:548,angle:35},-126,-3,'left',520);
  await reachWithSpare({x:481,y:539,angle:45},-225,-6,'left',440);
- await reachWithSpare({...pointOnProp('paper',rightIntakePinch),angle:39},-268,-10,'left',430);
+ await reachWithSpare({...pointOnProp('paper',rightIntakePinch),angle:39},-286,-10,'left',430);
  await closeGrip('right','sheet',token);
- hold('paper','right',rightIntakePinch,A.intake.rotation);
+ gripIntakePaper('right',rightIntakePinch);
  await reachWithSpare({x:467,y:520,angle:56},-245,-6,'working',430,t=>{
-  bendIntakePaper(rightIntakePinch,.7*t);syncHeld();
+  bendIntakePaper(rightIntakePinch,.7*t,1-t);syncHeld();
  });
  await reachWithSpare({x:587,y:536,angle:55},-139,-3,'working',520);
 }
@@ -1276,7 +1286,7 @@ async function playCycle(){
   hide('incoming');if(arrivalRoute==='email')vent('intake','vent-'+item);phase('The intake prints a new assignment','paper');record('intake',{item,flagged:outcome==='review',reviewRoute:outcome==='review',reviewId,label:outcome==='review'?'Flagged intake observed with an established review route':'New assignment received at INTAKE'});
   const atlas=character==='atlas',aureus=character==='aureus',rightIntake=!atlas&&!aureus;
   scene.placeProp('paper',scene.intakePaperLayer);
-  await tween(1100,t=>{put('paper',{visible:true,x:A.intake.x-62*(1-t)+(rightIntake?20*t:0),y:A.intake.y-46*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
+  await tween(1100,t=>{put('paper',{visible:true,...intakeSheetPose(A.intake,0,t),scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);
   phase('Reaching for the edge of the sheet','paper');
   const pinch=rightIntake?rightIntakePinch:nearIntakePinch;
   if(rightIntake){
@@ -1288,13 +1298,14 @@ async function playCycle(){
     {shiftX:-130,lean:0,view:'left',leftElbowInward:atlas?1:0},690,token);
    await reach({left:{...pointOnProp('paper',pinch),angle:atlas?140:120}},
     {...intakeBody,view:'left'},610,token);
-   await closeGrip('left','sheet',token);hold('paper','left',pinch,A.intake.rotation);
-   bendIntakePaper(pinch,.7);syncHeld();
+   await closeGrip('left','sheet',token);gripIntakePaper('left',pinch);
    await reach({left:{x:490,y:568,angle:atlas?20:65}},
-    {shiftX:-130,lean:0,view:'working'},400,token);
+    {shiftX:-130,lean:0,view:'working'},400,token,t=>{
+     bendIntakePaper(pinch,.7*t,1-t);syncHeld();
+    });
   }
   if(outcome==='review'){
-   held.paper.startRotation=A.intake.rotation;await layPaper(token,pinch);const stamped=await stampPaper('paper','review',token);await fileReview('paper',reviewId,item,token,false,stamped);record('role',{role:'director',active:true,label:'Director independently reviewing the flagged note'});await movePose(presets.rest,900,token);await tween(900,()=>{},token,{semantic:true});record('role',{role:'director',active:false,label:'Director activity ended; the review note remains unresolved'});
+   held.paper.startRotation=0;await layPaper(token,pinch);const stamped=await stampPaper('paper','review',token);await fileReview('paper',reviewId,item,token,false,stamped);record('role',{role:'director',active:true,label:'Director independently reviewing the flagged note'});await movePose(presets.rest,900,token);await tween(900,()=>{},token,{semantic:true});record('role',{role:'director',active:false,label:'Director activity ended; the review note remains unresolved'});
   }else{
    const readingGrip=atlas
     ? {x:A.reading.x-98,y:A.reading.y+40,angle:10}
@@ -1306,7 +1317,7 @@ async function playCycle(){
    phase('Lifting and reading the assignment','paper');
    const readTargets=rightIntake?{right:{...readingGrip,angle:72}}:{left:readingGrip,right:{x:788,y:564}};
    const readBody=rightIntake?rightPaperBody(-35,-3,'working'):{shiftX:-64,lean:-2,view:'working',leftElbowInward:0};
-   await reach(readTargets,readBody,rightIntake?1050:1500,token,t=>{held.paper.rotation=lerp(A.intake.rotation,-12,t);bendIntakePaper(pinch,.7);syncHeld();});
+   await reach(readTargets,readBody,rightIntake?1050:1500,token,t=>{held.paper.rotation=lerp(0,-12,t);bendIntakePaper(pinch,.7);syncHeld();});
    record('work.started',{item,label:'Worker started reading the assignment'});
    const readingBase={...pose};let paperRustled=false,inspectionVariant;
    await tween(850,p=>{
@@ -1710,7 +1721,8 @@ async function demoIncoming(){
   demoTitles.set('work:'+item,'Incoming assignment '+extraIntakeNumber);
   record('intake',{item,queued:true,label:'Additional demonstration assignment received while the current paper remains in progress'});
   scene.placeProp('queued',scene.intakePaperLayer);
-  await tween(650,t=>{put('queued',{visible:true,x:A.intake.x-14*(1-t),y:A.intake.y-22*(1-t),rotation:A.intake.rotation,scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);hide('queued');
+  const stackIndex=state.queued.length-1;
+  await tween(650,t=>{put('queued',{visible:true,...intakeSheetPose(A.intake,stackIndex,t),scale:1});if(!printerSound){printerSound=true;cue('printer',{id:`printer-${item}`,x:A.intake.x});}},token);hide('queued');
  }catch(error){if(error!==cancelled)console.error(error);}finally{if(token===epoch){extraIntakeBusy=false;updateDemoEventControls();}}
 }
 function changeWorkPage(nextPage){

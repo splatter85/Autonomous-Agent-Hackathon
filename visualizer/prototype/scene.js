@@ -28,6 +28,27 @@ export const SCENE_ANCHORS = Object.freeze({
   outboundRoute: [[1134,480],[1160,459],[1175,427],[1202,386],[1250,353],[1312,322],[1371,286],[1407,241],[1427,192],[1434,141],[1434,-55]],
 });
 
+// Projection of page width and feed depth onto the shared output tray.
+const TRAY_WIDTH = {x: .99, y: -.99 * 34 / 157};
+const TRAY_DEPTH = {x: 1.02, y: .63};
+const TRAY_FEED = 105;
+const TRAY_STACK_LIMIT = 8;
+
+export function intakeSheetPose(anchor, index=0, feed=1) {
+  const layer=Math.min(index,TRAY_STACK_LIMIT-1);
+  const depth=(feed-1)*TRAY_FEED;
+  return {x:anchor.x+14+TRAY_DEPTH.x*depth+(layer%2)*.7,
+    y:anchor.y-1+TRAY_DEPTH.y*depth-layer*1.15,rotation:0,tray:1};
+}
+
+function intakeSheetAxes(amount) {
+  return [1+(TRAY_WIDTH.x-1)*amount,TRAY_WIDTH.y*amount,TRAY_DEPTH.x*amount,1+(TRAY_DEPTH.y-1)*amount];
+}
+export function projectIntakePoint({x,y}, amount=0) {
+  const [a,b,c,d]=intakeSheetAxes(amount);
+  return {x:a*x+c*y,y:b*x+d*y};
+}
+
 const ROOM_RASTER = 'recovered-20261127/bright-room-intake-role-panels.jpeg';
 const DESK_PATH = 'M0 544 L126 529 L133 528 L133 509 Q134 451 171 441 L208 435 L211 423 L342 420 L350 428 Q421 427 440 470 Q449 490 451 530 L1039 530 L1038 482 Q1039 468 1057 460 L1100 441 Q1097 400 1113 374 Q1129 345 1152 342 Q1194 335 1227 364 Q1252 390 1248 434 L1264 428 L1269 439 L1265 457 Q1287 482 1301 533 L1455 531 L1536 542 L1536 865 L0 865 Z';
 // Only the near-facing lips of these supports cross above supported objects.
@@ -66,10 +87,13 @@ function countText(value) {
   return Number.isSafeInteger(value) && value >= 0 ? String(value) : '—';
 }
 
-function positionProp(el, {visible, x, y, rotation = 0, scale = 1} = {}) {
+function positionProp(el, {visible, x, y, rotation = 0, scale = 1, tray = 0} = {}) {
   const show = visible && [x, y, rotation, scale].every(Number.isFinite) && scale > 0;
   el.setAttribute('display', show ? 'inline' : 'none');
-  if (show) el.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + rotation + ') scale(' + scale + ')');
+  if (show) {
+    const projection=tray? ` matrix(${intakeSheetAxes(tray).join(' ')} 0 0)`:'';
+    el.setAttribute('transform', `translate(${x} ${y}) rotate(${rotation}) scale(${scale})${projection}`);
+  }
 }
 
 /** Counter text is duplicated in the host's accessible text summary. */
@@ -290,11 +314,20 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   node(note,'path',{d:'M34 -25 h9 v10 h-9Z',fill:'#ae604b'});
   const queued=node(deskPropsLayer,'g',{'data-prop':'queued-paper',display:'none'});
   paperFace(queued,url('paper'));
-  const pendingStack=node(intakePaperLayer,'g',{'data-prop':'pending-stack',transform:'translate(364 577) rotate('+SCENE_ANCHORS.intake.rotation+')'});
-  const pendingSheets=Array.from({length:8},(_,i)=>{
-    const sheet=node(pendingStack,'g',{transform:`translate(${(i%2)*3.5} ${-i*3.6})`,display:'none'});
-    paperFace(sheet,url('paper'));return sheet;
+  const pendingStack=node(intakePaperLayer,'g',{'data-prop':'pending-stack'});
+  const pendingSheets=Array.from({length:TRAY_STACK_LIMIT},(_,i)=>{
+    const sheet=node(pendingStack,'g');
+    paperFace(sheet,url('paper'));
+    positionProp(sheet,{visible:true,...intakeSheetPose(SCENE_ANCHORS.intake,i)});
+    sheet.setAttribute('display','none');
+    return sheet;
   });
+  let pendingCount=0, queuedVisible=false;
+  function paintPendingSheets() {
+    // The incoming page takes the top layer's place while feeding into the tray.
+    const stackHeight=Math.min(pendingCount,pendingSheets.length)-(queuedVisible?1:0);
+    pendingSheets.forEach((sheet,index)=>sheet.setAttribute('display',index<stackHeight?'inline':'none'));
+  }
   const incoming=node(propsLayer,'g',{'data-prop':'incoming-capsule',display:'none'});
   const incomingParts=capsuleFace(incoming,url('brass'),url('glass'));
   const props={paper,pen,capsule,cap,note,incoming,queued,stamp};
@@ -413,10 +446,17 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     setIncoming: pose=>positionProp(incoming,pose),
     setCap: pose=>positionProp(cap,pose),
     setNote: pose=>positionProp(note,pose),
-    setQueued: pose=>positionProp(queued,pose),
+    setQueued(pose){
+      positionProp(queued,pose);
+      if(queuedVisible!==!!pose.visible){
+        queuedVisible=!!pose.visible;
+        paintPendingSheets();
+      }
+    },
     setPending({count=null,quality='unavailable'}={}){
       const known=Number.isSafeInteger(count)&&count>=0&&quality!=='unavailable';
-      pendingSheets.forEach((sheet,index)=>sheet.setAttribute('display',known&&index<count?'inline':'none'));
+      pendingCount=known?count:0;
+      paintPendingSheets();
       pendingText.textContent=known?`PENDING ${count}${quality==='stale'?' · last known':''}`:'PENDING —';
       pendingText.setAttribute('data-quality',quality);
       pendingText.setAttribute('fill',quality==='stale'?'#f2c173':'#fff4da');

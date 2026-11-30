@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {intakeSheetPose,projectIntakePoint,SCENE_ANCHORS} from './scene.js';
 import {createObservedPaper} from './observed-paper.mjs';
 import {WRITING_PEN_ROTATION} from './motion.js';
 import {SONNY_PEN_ROTATION, SONNY_WRITING_DURATION, sonnyWriting} from './mechanical-polish.mjs';
 
-const anchors={intake:{x:364,y:577,rotation:9},writing:{x:716,y:630},
- restingPen:{x:816,y:634,rotation:131}};
+const anchors=SCENE_ANCHORS;
 const mat={...anchors.writing,rotation:0};
 const cut=(cursor,phase,activeItem,pending,quality={})=>({cursor,phase,activeItem,
  pending:pending.map(item=>({item})),quality:{activity:'current',workerQueue:'current',...quality}});
@@ -21,7 +21,9 @@ test('the same item leaves a multi-sheet queue and starts active work once',()=>
  accept(paper,active);
  const pickup=paper.sample(0),carry=paper.sample(1100);
  assert.equal(pickup.stage,'handoff');
- assert.ok(pickup.paper.y<anchors.intake.y);
+ assert.deepEqual(pickup.paper,intakeSheetPose(anchors.intake,2));
+ assert.deepEqual(paper.sample(460).paper,pickup.paper);
+ assert.ok(carry.paper.tray>0&&carry.paper.tray<1);
  assert.ok(carry.paper.x>pickup.paper.x&&carry.paper.x<mat.x);
  assert.ok(carry.paper.y<mat.y);
  const writing=paper.sample(2900);
@@ -33,6 +35,21 @@ test('the same item leaves a multi-sheet queue and starts active work once',()=>
  assert.equal(paper.sample(4000).stage,'writing');
  assert.notDeepEqual(paper.sample(12000).pen,writing.pen);
  assert.deepEqual([pending,active],before);
+});
+
+test('the output sheet feeds and rests on the same tray plane',()=>{
+ const atSlot=intakeSheetPose(anchors.intake,0,0);
+ const rest=intakeSheetPose(anchors.intake);
+ const top=intakeSheetPose(anchors.intake,7);
+ assert.equal(rest.tray,1);
+ assert.deepEqual(intakeSheetPose(anchors.intake,100),top);
+ assert.ok(top.y<rest.y&&rest.y-top.y<9);
+ const width=projectIntakePoint({x:100,y:0},1);
+ const depth=projectIntakePoint({x:0,y:100},1);
+ assert.ok(Math.abs(width.y/width.x+34/157)<1e-9);
+ assert.ok(depth.x>0&&depth.y>0);
+ assert.ok(Math.abs((rest.y-atSlot.y)/(rest.x-atSlot.x)-depth.y/depth.x)<1e-9);
+ assert.deepEqual(projectIntakePoint({x:50,y:-31}),{x:50,y:-31});
 });
 
 test('attach, reconnect, and skipped cuts put the sheet straight on the mat and write',()=>{

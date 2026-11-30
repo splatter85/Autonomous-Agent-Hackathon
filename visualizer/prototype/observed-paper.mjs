@@ -1,3 +1,4 @@
+import {intakeSheetPose} from './scene.js';
 import {smoothstep,WRITING_PEN_ROTATION} from './motion.js';
 import {SONNY_PEN_ROTATION,sonnyWriting} from './mechanical-polish.mjs';
 
@@ -20,11 +21,8 @@ export function createObservedPaper(anchors){
   if(next!==null&&animate&&view.phase==='working'&&currentQueue(view)&&previous&&
      previous.activeItem!==next&&view.cursor===previous.cursor+1&&
      previous.pending.some(entry=>entry.item===next)&&!view.pending.some(entry=>entry.item===next)){
-   const top=Math.min(7,previous.pending.length-1);
-   const rotation=anchors.intake.rotation;
-   const angle=rotation*Math.PI/180,x=(top%2)*3.5,y=-top*3.6;
-   handoff={time,start:{x:anchors.intake.x+x*Math.cos(angle)-y*Math.sin(angle),
-     y:anchors.intake.y+x*Math.sin(angle)+y*Math.cos(angle),rotation}};
+   const top=previous.pending.length-1;
+   handoff={time,start:intakeSheetPose(anchors.intake,top)};
    writingAt=time+HANDOFF_MS;
   }
   item=next;
@@ -42,8 +40,8 @@ export function createObservedPaper(anchors){
    const reach=smoothstep(Math.min(1,elapsed/460));
    const travel=smoothstep(Math.max(0,(elapsed-460)/(HANDOFF_MS-460)));
    const {start}=handoff;
-   const paper={x:mix(start.x,mat.x,travel),y:mix(start.y,mat.y,travel)-76*Math.sin(Math.PI*travel),
-    rotation:mix(start.rotation,0,travel)-14*Math.sin(Math.PI*travel)};
+   const paper=travel===0?start:{x:mix(start.x,mat.x,travel),y:mix(start.y,mat.y,travel)-76*Math.sin(Math.PI*travel),
+    rotation:-14*Math.sin(Math.PI*travel),tray:1-travel};
    return {stage:'handoff',paper,reach,travel};
   }
   handoff=null;
