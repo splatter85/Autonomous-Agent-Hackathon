@@ -84,6 +84,23 @@ class SetupOutputTest(Scratch):
         self.assertEqual(len(made), len([p for p in self.desk.rglob('*') if p.is_file()]) + len(bootstrap.DESK_DIRS))
         self.assertEqual(bootstrap.prepare_desk(self.desk, dry_run=False), [])
 
+    def test_preflight_lists_every_missing_prerequisite_before_the_first_failure(self):
+        out = io.StringIO()
+        with mock.patch.object(bootstrap.shutil, 'which', return_value=None),                 mock.patch.object(bootstrap, 'missing_packages', return_value=['tzdata']),                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = bootstrap.main(['--desk', str(self.desk), '--dry-run'])
+        text = out.getvalue()
+        self.assertNotEqual(code, 0)
+        self.assertIn('Preflight: 3 prerequisites are missing', text)
+        for needed in ('packages tzdata', 'Hermes: install Hermes Agent', 'Docker: install Docker Desktop'):
+            self.assertIn(needed, text)
+        self.assertLess(text.index('Preflight'), text.index('[1/6]'))
+        self.assertIn('the hermes command was not found on PATH', text)  # the per-step failure is unchanged
+
+    def test_preflight_is_quiet_for_one_gap_or_none(self):
+        with mock.patch.object(bootstrap, 'missing_packages', return_value=[]),                 mock.patch.object(bootstrap.shutil, 'which', side_effect=lambda n: None if n == 'docker' else n):
+            self.assertEqual(len(bootstrap.preflight(False)), 1)
+            self.assertEqual(bootstrap.preflight(True), [])
+
     def test_repository_pieces_and_fixture_hashes(self):
         self.assertGreater(bootstrap.check_repo_pieces(), 20)
 
@@ -220,6 +237,27 @@ class EnrollDryRunTest(Scratch):
         (notes_line,) = [line for line in out.splitlines() if 'role_notes.py' in line]
         self.assertTrue(notes_line.endswith('--qualified'), notes_line)
         self.assertIn('no guard dispatch probe', out)
+
+    def test_worker_python_missing_packages_are_named_in_one_warning(self):
+        self.prepared_desk()
+        fake = FakeHermes()
+
+        def probing(reported):
+            def run(argv, **kwargs):
+                if any('find_spec' in str(a) for a in argv):
+                    self.assertEqual([str(a) for a in argv[-2:]], ['websockets', 'tzdata'])  # the requirements.txt pins
+                    return subprocess.CompletedProcess(argv, 0, reported + '\n', '')
+                return fake(argv, **kwargs)
+            return run
+        for reported, named in (('tzdata', 'lacks tzdata;'), ('websockets,tzdata', 'lacks websockets, tzdata;')):
+            out, err = io.StringIO(), io.StringIO()
+            with mock.patch.object(enroll.shutil, 'which', side_effect=which),                     mock.patch.object(enroll.subprocess, 'run', side_effect=probing(reported)),                     contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = enroll.main(['--desk', str(self.desk), '--dry-run'])
+            text = out.getvalue() + err.getvalue()
+            self.assertEqual(code, 0, text)  # a warning, never a failure
+            self.assertEqual(text.count('WARNING: `python` on PATH'), 1, text)
+            self.assertIn(named, text)
+            self.assertIn('Install requirements.txt into that Python too.', text)
 
     def test_route_is_a_parameter_and_an_unseen_provider_is_warned(self):
         self.prepared_desk()
