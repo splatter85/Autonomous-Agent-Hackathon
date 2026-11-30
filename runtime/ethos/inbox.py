@@ -456,8 +456,8 @@ def complete_orders(inbox: Path, orders: Path, originals: Path, no_work: Path):
                                                             'non-regular entry; not archived'})
                 continue
             unsettled = publication.package_unsettled(record['files'])
-            if unsettled:  # not a hold: retried next scan, once the folder has settled
-                held.append({'number': item.name, 'reason': f'{unsettled}; archived on a later scan'})
+            if unsettled:  # not a hold: retried every scan, archived once the temp file is gone
+                held.append({'number': item.name, 'reason': f'{unsettled}; not archived yet'})
                 continue
             write_json(item / publication.MANIFEST, record, replace=True)
             item.rename((no_work if answer == 'no' else originals) / item.name)
@@ -654,6 +654,9 @@ def bind_legacy(root: Path, number: str) -> dict:
         if manifest.exists() or is_redirected(manifest):
             raise ValueError(f'originals/{number} already has a manifest; nothing bound')
         record = publication.package_record(root, number)
+        unsettled = publication.package_unsettled(record['files'])
+        if unsettled:
+            raise ValueError(f'{unsettled}; nothing bound')
         scratch = archive / f'.{publication.MANIFEST}.{os.getpid()}.tmp'
         try:
             write_json(scratch, record)

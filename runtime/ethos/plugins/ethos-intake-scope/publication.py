@@ -204,7 +204,7 @@ def package_unsettled(files: list) -> str | None:
     """
     for row in files:
         if Path(row['path']).name.startswith(PENDING_WRITE):
-            return 'a write into the work-order folder is still in progress'
+            return f'a write into the work-order folder is still in progress ({row["path"]}; if it stays, remove it)'
     return None
 
 
