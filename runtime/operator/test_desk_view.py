@@ -611,6 +611,90 @@ class Serve(DeskViewBase):
             self.assertEqual(self.get('/observations.json', method=method)[0], 405)
         self.assertEqual(self.get('/observations.json', host='evil.test')[0], 421)
         self.assertEqual(self.get('/observations.json', host=f'localhost:{self.port}')[0], 421)
+        self.assertEqual(self.get('/sandbox/state')[0], 404)  # no --control: no controls
+        self.assertEqual(self.get('/sandbox/run', method='POST')[0], 405)
+
+
+class FakeControl:
+    Error = type('ControlError', (Exception,), {})
+
+    def __init__(self):
+        self.token, self.calls = 'tok-123', []
+
+    def state(self):
+        return {'connected': True, 'run': 'off', 'reason': '', 'work': {'running': False, 'sent': 0, 'total': 0}}
+
+    def start(self):
+        self.calls.append('start')
+        return 'Run is on'
+
+    def stop(self):
+        self.calls.append('stop')
+        return 'STOP signed'
+
+    def send_work(self, count):
+        if count == 7:
+            raise self.Error('count must be one of (1, 5, 10)')
+        self.calls.append(('work', count))
+        return f'Sending {count} job(s)'
+
+
+class ServeControl(DeskViewBase):
+    """desk_view --control: the Viewer's Start, Stop and Send more work, behind the token and origin checks."""
+
+    def setUp(self):
+        super().setUp()
+        init_desk(self.desk)
+        self.viewer = self.tmp / 'viewer'
+        put(self.viewer / 'prototype' / 'index.html', '<html>viewer</html>')
+        self.control = FakeControl()
+        self.server, _ = desk_view.make_server(self.desk, self.viewer, '127.0.0.1', 0, None, self.control)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        self.port = self.server.server_address[1]
+
+    def post(self, path, body, token='tok-123', origin='same', host=None):
+        headers = {'Host': host or f'127.0.0.1:{self.port}', 'Content-Type': 'application/json'}
+        if token is not None:
+            headers['X-Desk-Control'] = token
+        if origin:
+            headers['Origin'] = f'http://127.0.0.1:{self.port}' if origin == 'same' else origin
+        conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+        conn.request('POST', path, body=json.dumps(body) if not isinstance(body, bytes) else body, headers=headers)
+        response = conn.getresponse()
+        data = response.read()
+        conn.close()
+        return response.status, data
+
+    def test_state_carries_the_token(self):
+        conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+        conn.request('GET', '/sandbox/state', headers={'Host': f'127.0.0.1:{self.port}'})
+        state = json.loads(conn.getresponse().read())
+        conn.close()
+        self.assertEqual((state['run'], state['token']), ('off', 'tok-123'))
+
+    def test_start_stop_and_work_reach_the_control(self):
+        self.assertEqual(self.post('/sandbox/run', {'action': 'start'})[0], 200)
+        self.assertEqual(self.post('/sandbox/run', {'action': 'stop'}, origin=None)[0], 200)  # no Origin sent: ok
+        status, body = self.post('/sandbox/work', {'count': 5})
+        self.assertEqual((status, json.loads(body)['message']), (200, 'Sending 5 job(s)'))
+        self.assertEqual(self.control.calls, ['start', 'stop', ('work', 5)])
+
+    def test_refusals(self):
+        self.assertEqual(self.post('/sandbox/run', {'action': 'start'}, token=None)[0], 403)
+        self.assertEqual(self.post('/sandbox/run', {'action': 'start'}, token='wrong')[0], 403)
+        self.assertEqual(self.post('/sandbox/run', {'action': 'start'}, origin='http://evil.test')[0], 421)
+        self.assertEqual(self.post('/sandbox/run', {'action': 'start'}, host='evil.test')[0], 421)
+        self.assertEqual(self.post('/sandbox/run', {'action': 'launch'})[0], 400)
+        self.assertEqual(self.post('/sandbox/work', {'count': '5'})[0], 400)
+        self.assertEqual(self.post('/sandbox/work', {'count': True})[0], 400)
+        self.assertEqual(self.post('/sandbox/work', b'[1]')[0], 400)
+        self.assertEqual(self.post('/sandbox/work', b'x' * 2000)[0], 400)
+        self.assertEqual(self.post('/sandbox/elsewhere', {'action': 'start'})[0], 405)
+        status, body = self.post('/sandbox/work', {'count': 7})
+        self.assertEqual((status, json.loads(body)['ok']), (409, False))
+        self.assertEqual(self.control.calls, [])
 
 
 @unittest.skipUnless(NODE, 'node is not installed')

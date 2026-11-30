@@ -56,7 +56,7 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(launch.viewer_url(8770), 'http://127.0.0.1:8770/prototype/')
         argv = launch.viewer_argv(self.desk, 8770, 'http://127.0.0.1:57395')
         self.assertEqual(argv[1:], ['-B', str(REPO / 'tools' / 'desk_view.py'), '--root', str(self.desk), '--serve',
-                                    '--port', '8770', '--mailpit', 'http://127.0.0.1:57395'])
+                                    '--control', '--port', '8770', '--mailpit', 'http://127.0.0.1:57395'])
         self.assertNotIn('--mailpit', launch.viewer_argv(self.desk, 8770, None))
         window = launch.window_argv('msedge.exe', launch.viewer_url(8770), self.desk)
         self.assertEqual(window[:2], ['msedge.exe', '--app=http://127.0.0.1:8770/prototype/'])
@@ -335,26 +335,16 @@ class LauncherTest(unittest.TestCase):
         self.assertIn(f'double-click {launch.DISPLAY_NAME} again', refused.exception.action)
         self.assertNotIn('Setup.cmd again', refused.exception.action)
 
-    def test_desk_ready_gives_the_run_state_and_a_runnable_sign_start(self):
+    def test_desk_ready_only_logs_the_run_state(self):
         import objectives
-        notify = mock.Mock()
-        with mock.patch.object(objectives, 'load', return_value={'run': {'enabled': False, 'owner_hold': True}}):
-            launch.ready(self.desk, self.log, notify)
-        command = notify.call_args.kwargs['command']
-        self.assertIn('sign-control --action start', command)  # a hold in force: the signed start releases it
-        self.assertNotIn('~', command)
-        self.assertIn('Run is OFF', notify.call_args.args[0])
-        off = {'run': {'enabled': False, 'owner_hold': False, 'set_by': 'setup'}}
-        with mock.patch.object(objectives, 'load', return_value=off):
-            launch.ready(self.desk, self.log, notify)
-        command = notify.call_args.kwargs['command']  # off by setup, not held: a signed start would be refused
-        self.assertIn('objectives.py', command)
-        self.assertIn(' run --owner-input ', command)
-        self.assertNotIn('sign-control', command)
-        self.assertNotIn('~', command)
-        with mock.patch.object(objectives, 'load', return_value={'run': {'enabled': True, 'owner_hold': False}}):
-            launch.ready(self.desk, self.log, notify)
-        self.assertIn('Run is ON', notify.call_args.args[0])
+        notify, lines = mock.Mock(), []
+        for run, said in (({'enabled': False, 'owner_hold': True}, 'OFF (press Start work in the Viewer)'),
+                          ({'enabled': False, 'owner_hold': False}, 'OFF (press Start work in the Viewer)'),
+                          ({'enabled': True, 'owner_hold': False}, 'ON')):
+            with mock.patch.object(objectives, 'load', return_value={'run': run}):
+                launch.ready(self.desk, lines.append, notify)
+            self.assertEqual(lines[-1], 'Desk ready: Run is ' + said)
+        notify.assert_not_called()  # the Viewer shows the state; no box to dismiss
 
     def test_a_log_that_cannot_be_written_still_gives_a_box(self):
         cwd = os.getcwd()

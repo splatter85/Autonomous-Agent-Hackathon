@@ -191,7 +191,7 @@ def viewer_url(port: int) -> str:
 def viewer_argv(desk: Path, port: int, mailpit: str | None, viewer: str | None = None) -> list[str]:
     import start
     return ([start.console_python(), '-B', str(REPO / 'tools' / 'desk_view.py'), '--root', str(desk), '--serve',
-             '--port', str(port)] + (['--mailpit', mailpit] if mailpit else [])
+             '--control', '--port', str(port)] + (['--mailpit', mailpit] if mailpit else [])
             + (['--viewer', str(viewer)] if viewer else []))
 
 
@@ -554,25 +554,15 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
 
 
 def ready(desk: Path, log, notify=message):
-    """The closing "Desk ready" box: the Run state, and the owner's sign-start command when Run is off."""
+    """Log the Run state at the end of a launch. No box: the Viewer shows the state and has Start work."""
     import objectives
-    import owner_controls
-    import start
     try:
         run = objectives.load(desk)['run']
     except (OSError, ValueError, KeyError):
+        log('Desk ready: the Run state could not be read')
         return
-    if run.get('enabled') is True and run.get('owner_hold') is not True:
-        log('Desk ready: Run is ON')
-        notify('Desk ready. Run is ON: the roles work, and the Viewer shows them.')
-        return
-    home = Path(owner_controls.default_hermes_home()).absolute()
-    held = {True: 'held by an owner STOP or setup hold', False: 'off, not held'}.get(run.get('owner_hold'),
-                                                                                    'hold state unknown')
-    label, command = start.run_on_step(desk, home, run)
-    log(f'Desk ready: Run is OFF ({held}); next: {label}')
-    notify(f'Desk ready. Run is OFF ({held}), so the roles wait.\n\n{label}. In a Command Prompt in the '
-           f'repository folder ({shown_path(REPO)}):', command=command)
+    on = run.get('enabled') is True and run.get('owner_hold') is not True
+    log('Desk ready: Run is ' + ('ON' if on else 'OFF (press Start work in the Viewer)'))
 
 
 def stop_applied(desk: Path) -> bool:
