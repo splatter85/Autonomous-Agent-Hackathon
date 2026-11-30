@@ -181,7 +181,8 @@ class PrepareSubmitTest(Base):
         sent = []
 
         class FakeSMTP:
-            def __init__(self, host, port, timeout):
+            def __init__(self, host, port, timeout, local_hostname=None):
+                assert local_hostname == 'localhost', local_hostname  # never this machine's host name
                 sent.append((host, port))
 
             def __enter__(self):
@@ -556,7 +557,7 @@ class SubmitFailureTest(Base):
 
     def smtp(self, connect_error=None, send_error=None):
         class FakeSMTP:
-            def __init__(self, host, port, timeout):
+            def __init__(self, host, port, timeout, local_hostname=None):
                 if connect_error:
                     raise connect_error
 
