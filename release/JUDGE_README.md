@@ -47,4 +47,8 @@ The printed retry command and generated shortcuts retain the chosen mailbox, por
 
 The release handoff supplied with this build names the exact tests, isolated real-job evidence and any remaining acceptance limits. Prior prepared-PC timing is documented in `docs/JUDGE_SETUP_TIMING.md`; it is not a clean-machine setup guarantee. `Setup.cmd --verify` is the full development-checkout verification command and is not the minimal package's acceptance command.
 
+### Optional Codex Viewer connection
+
+This package's one-click setup is for Hermes. An existing, independently enrolled local Codex test desk can use the same exported Viewer with `tools/codex_desk_live.py`. The adapter reads the pinned Codex runtime's native evidence to animate receipts and completed work. It does not enroll Codex roles, arm a desk, send mail, or install credentials. It needs the exact clean Codex bridge checkout, a binding verified for its project, worker and current signed Run, and the packaged Viewer release pointer. Run `python -B tools/codex_desk_live.py --help` for the local binding options. The Boss's Calendar demo is supported by the Hermes desk; this adapter does not expose a Codex calendar.
+
 Read `AGENT.md` for role scope, `SAFETY.md` for the actual controls and their limits, and `THIRD_PARTY_NOTICES.md` for the runtime and test-material attribution. Hermes and Mailpit are supplied separately. No model key or commercial soundtrack is included.

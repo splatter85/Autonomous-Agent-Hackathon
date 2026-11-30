@@ -9,6 +9,7 @@
     "THIRD_PARTY_NOTICES.md",
     "requirements.txt",
     "docs/JUDGE_SETUP_TIMING.md",
+    "tools/codex_desk_live.py",
     "tools/desk-launch.ico",
     "tools/desk-stop.ico",
     "tools/desk.ico",

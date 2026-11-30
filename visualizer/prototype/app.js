@@ -1715,6 +1715,11 @@ for(const choice of ROOM_CHOICES){
 }
 const materialNames={};
 const receivingStyle=$('#receiving-style');
+const equipmentOptions=[
+ ['machine','intake','intakeStyle',MACHINE_CHOICES],
+ ['inbound','inbound','inboundStyle',PIPE_CHOICES],
+ ['outlet','outlet','outletStyle',PIPE_CHOICES],
+];
 const defaultStyle=RECEIVING_STYLE_PRESETS.find(({id})=>id===DEFAULT_RECEIVING_STYLE_PRESET);
 receiving.setStyles({machine:savedAppearance.intakeStyle??defaultStyle.machine,
  inbound:savedAppearance.inboundStyle??defaultStyle.inbound,outlet:savedAppearance.outletStyle??defaultStyle.outlet});
@@ -1726,6 +1731,20 @@ function syncReceivingStyle(){
  const preset=RECEIVING_STYLE_PRESETS.find(style=>style.machine===machine&&style.inbound===inbound&&style.outlet===outlet);
  $('#receiving-style-custom').hidden=!!preset;
  receivingStyle.value=preset?.id??'custom';
+ for(const [part,id] of equipmentOptions)$('#'+id+'-style').value={machine,inbound,outlet}[part];
+}
+for(const [part,id,key,choices] of equipmentOptions){
+ const select=$('#'+id+'-style');
+ for(const {id:value,label} of choices){
+  const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);
+ }
+ listen(select,'change',()=>{
+  if(!choices.some(choice=>choice.id===select.value))return;
+  receiving.setStyles({[part]:select.value});
+  preferences.save({[key]:select.value});
+  syncReceivingStyle();
+  trace('receiving.style',{part,value:select.value});
+ });
 }
 syncReceivingStyle();
 listen(receivingStyle,'change',()=>{
