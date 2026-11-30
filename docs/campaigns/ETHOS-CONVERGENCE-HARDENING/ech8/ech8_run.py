@@ -720,6 +720,45 @@ def exec_step(attempt: Path, argv: list, stdout: str | None = None) -> int:
             handle.close()
 
 
+class SmtpNotSent(RunnerError):
+    """No connection was made: nothing was sent, so sending may be retried."""
+
+
+class SmtpUncertain(RunnerError):
+    """Failed after connecting: the message may have been delivered, so it is never resent."""
+
+
+def smtp_deliver(host: str, port: int, sender: str, recipients: list, data: bytes) -> dict:
+    """Send DATA once to HOST:PORT; returns the refused recipients. Shared with tools/feed.py."""
+    where = f'{host}:{port}'
+    try:
+        client = smtplib.SMTP(host, port, timeout=30)
+    except (OSError, smtplib.SMTPException) as exc:
+        raise SmtpNotSent(f'could not connect to {where} ({exc}); nothing was sent') from None
+    try:
+        with client:
+            return client.sendmail(sender, recipients, data)
+    except (OSError, smtplib.SMTPException) as exc:
+        raise SmtpUncertain(f'{type(exc).__name__}: {exc}') from None
+
+
+def drop_ready(drop: Path, name: str, files: dict) -> Path:
+    """Write {relative path: bytes} as DROP/NAME atomically: built in a .staging folder, then renamed, so the
+    watcher (which globs *.ready) never sees a half-copied drop. Refuses an existing NAME. Shared with feed.py."""
+    target = drop / name
+    if not name.endswith('.ready') or Path(name).name != name:
+        raise RunnerError(f'a desk drop name must be a plain NAME.ready, not {name!r}')
+    if target.exists():
+        raise RunnerError(f'{target} already exists; nothing is dropped twice')
+    staging = drop / (name[:-len('.ready')] + '.staging')
+    for rel, data in files.items():
+        path = staging / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    staging.rename(target)
+    return target
+
+
 def submit(attempt: Path, dry: bool) -> int:
     state = load(attempt)
     cfg = state['config']
@@ -745,19 +784,16 @@ def submit(attempt: Path, dry: bool) -> int:
         print(f'{"would send" if dry else "sending"} input {entry["index"]} by SMTP to {where}: '
               f'{entry["fixture"]} sha256 {entry["sha256"]}, from {sender} to {", ".join(recipients)}')
         if not dry:
-            try:
-                client = smtplib.SMTP(mail['smtp_host'], mail['smtp_port'], timeout=30)
-            except (OSError, smtplib.SMTPException) as exc:
-                raise RunnerError(f'could not connect to {where} ({exc}); nothing was sent, submit may be retried') from None
             row = dict(input=entry['index'], method='smtp', fixture=entry['fixture'], sha256=entry['sha256'],
                        endpoint=where)
             try:
-                with client:
-                    refused = client.sendmail(sender, recipients, entry['bytes'])
-            except (OSError, smtplib.SMTPException) as exc:
+                refused = smtp_deliver(mail['smtp_host'], mail['smtp_port'], sender, recipients, entry['bytes'])
+            except SmtpNotSent as exc:
+                raise RunnerError(f'{exc}, submit may be retried') from None
+            except SmtpUncertain as exc:
                 # it may have been delivered: the input counts as done and is never resent
-                log_step(attempt, 'submit', outcome='uncertain', error=f'{type(exc).__name__}: {exc}', **row)
-                print(f'SMTP failed after connecting ({type(exc).__name__}); recorded as uncertain, never resent')
+                log_step(attempt, 'submit', outcome='uncertain', error=str(exc), **row)
+                print(f'SMTP failed after connecting ({str(exc).split(":")[0]}); recorded as uncertain, never resent')
                 return 1
             log_step(attempt, 'submit', outcome='accepted' if not refused else 'refused', **row)
     else:
@@ -766,12 +802,8 @@ def submit(attempt: Path, dry: bool) -> int:
             raise RunnerError(f'{target} already exists; nothing is dropped twice')
         print(f'{"would drop" if dry else "dropping"} input {entry["index"]}: {entry["fixture"]} -> {target}')
         if not dry:
-            staging = desk / 'desk-drop' / (entry['name'][:-len('.ready')] + '.staging')
-            for rel, data in entry['files'].items():
-                path = staging / Path(rel).relative_to(entry['fixture'])
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(data)
-            staging.rename(target)  # the watcher globs *.ready, so it never sees a half-copied drop
+            drop_ready(desk / 'desk-drop', entry['name'],
+                       {Path(rel).relative_to(entry['fixture']).as_posix(): data for rel, data in entry['files'].items()})
             log_step(attempt, 'submit', input=entry['index'], method='desk-drop', fixture=entry['fixture'],
                      files={k: sha256(v) for k, v in entry['files'].items()}, outcome='dropped')
     left = len(pending) - (0 if dry else 1)
