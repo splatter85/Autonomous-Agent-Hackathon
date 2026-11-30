@@ -562,15 +562,62 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
 
 
 def ready(desk: Path, log, notify=message):
-    """Log the Run state at the end of a launch. No box: the Viewer shows the state and has Start work."""
+    """Log observed readiness and Run state without a box or changing any process or control."""
+    import inbox
+    import monitor
     import objectives
+    import sqlite3
     try:
-        run = objectives.load(desk)['run']
-    except (OSError, ValueError, KeyError):
-        log('Desk ready: the Run state could not be read')
+        current = objectives.load(desk)
+        run = current['run']
+        if not isinstance(run, dict) or type(run.get('enabled')) is not bool or type(run.get('owner_hold')) is not bool:
+            raise ValueError('unknown Run state')
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        log('Desk not ready: the Run state could not be read; check the Viewer and .launch/launch.log')
         return
-    on = run.get('enabled') is True and run.get('owner_hold') is not True
-    log('Desk ready: Run is ' + ('ON' if on else 'OFF (press Start work in the Viewer)'))
+    problems = []
+    task = current.get('current_task')
+    if run['owner_hold']:
+        run_line = 'Run is OFF (stopped by owner; press Start work in the Viewer)'
+    elif objectives.timer_expired_by_timer(run):
+        run_line = 'Run is OFF (timer expired; press Start work in the Viewer)'
+    elif objectives.timer_blocks_new_work(run):
+        run_line = ('Run is finishing existing work (timer elapsed; no new orders)' if run['enabled'] else
+                    'Run is OFF (timer elapsed; awaiting monitor expiry)')
+    elif objectives.idle_pause(run):
+        if task is None or (isinstance(task, dict) and task.get('state') == 'waiting'):
+            run_line = 'resting between orders (new work resumes automatically)'
+        else:
+            run_line = 'Run is OFF (paused with an unfinished task; check the Worker)'
+            problems.append('the current task is not in a confirmed waiting state')
+    else:
+        run_line = 'Run is ' + ('ON' if run['enabled'] else 'OFF (press Start work in the Viewer)')
+    directory = desk / monitor.STATE_DIR  # read-only: readiness must not create a monitor directory
+    try:
+        supervising, watching = monitor.process_owners(directory)
+        child = monitor.read_json(directory / monitor.CHILD, {})
+        if (directory / monitor.STOP).exists():
+            problems.append('monitor stop requested')
+        elif not watching:
+            problems.append('monitor not running' + (' (supervisor is starting or restarting it)' if supervising else ''))
+        elif not monitor.guard_held(directory, monitor.WATCH_GUARD):
+            problems.append('monitor presence is unverified (no active process guard)')
+        elif not isinstance(child, dict) or child.get('state') != 'running' or child.get('guarded') is not True:
+            problems.append('monitor has not recorded a guarded running cycle')
+        elif not isinstance(child.get('owner_controls'), dict) or child['owner_controls'].get('ok') is not True:
+            problems.append('monitor cannot verify owner controls')
+        watcher = inbox.watcher_state(desk)
+        if not watcher['live']:
+            problems.append('inbox watcher not running')
+        elif not inbox.lock_held(desk / inbox.WATCH_GUARD):
+            problems.append('inbox watcher presence is unverified (no active process guard)')
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error, subprocess.SubprocessError):
+        problems.append('monitor or inbox watcher status could not be verified')
+    if problems:
+        log('Desk not ready: ' + '; '.join(problems) + '. ' + run_line
+            + f'. Check .start/*.log and double-click {DISPLAY_NAME} again.')
+    else:
+        log('Desk ready: ' + run_line)
 
 
 def stop_applied(desk: Path) -> bool:
