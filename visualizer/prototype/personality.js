@@ -4,10 +4,10 @@
  * pose to restore when this returns null. No samples need to be replayed.
  */
 const profiles = {
-  pixel:  {cycle:112, relax:19, doze:74, asleep:8,  blink:4.9, glance:11.3, gaze:.67, tilt:2.1, recline:7},
-  nexus:  {cycle:130, relax:26, doze:88, asleep:9,  blink:6.1, glance:14.1, gaze:.52, tilt:1.5, recline:9},
-  atlas:  {cycle:108, relax:23, doze:67, asleep:15, blink:8.3, glance:7.8, gaze:1},
-  aureus: {cycle:146, relax:22, doze:99, asleep:7,  blink:9.7, glance:17.3, tilt:1.1, recline:11}
+  pixel:  {cycle:112, relax:19, doze:74, asleep:8,  blink:4.9, glance:9.5, gaze:.67, tilt:2.1, recline:7},
+  nexus:  {cycle:130, relax:26, doze:88, asleep:9,  blink:6.1, glance:12, gaze:.52, tilt:1.5, recline:9},
+  atlas:  {cycle:108, relax:23, doze:67, asleep:15, blink:8.3, glance:6.8, gaze:1},
+  aureus: {cycle:146, relax:22, doze:99, asleep:7,  blink:9.7, glance:14.7, tilt:1.1, recline:11}
 };
 
 function ease(value) {

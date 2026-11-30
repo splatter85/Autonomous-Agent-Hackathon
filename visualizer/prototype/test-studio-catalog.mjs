@@ -106,7 +106,7 @@ for (const [kind,label,phases,extra] of [
   ['fidget','Idle wrist and shoulder fidget',['Small wrist movement','Shoulder settles'],[]],
   ['chin','Hand-supported rest',['Reach for support','Settle into the rest','Return'],['Pixel leans on his hand, Sonny rests his palm on the desk, and Atlas rests his forearm. C-3PO has no hand-supported rest.']],
   ['relax','Settle into the backrest',['Shoulder roll','Relax','Return to base pose'],['Atlas keeps its rigid shell planted.']],
-  ['pen','Idle pen taps',['Reach for pen','Grip and lift','Three contact-timed taps','Lower and return pen'],[]],
+  ['pen','Idle pen taps',['Reach for pen','Grip and lift','Fifteen quick contact-timed taps','Lower and return pen'],[]],
   ['doze','Fall asleep',['Lower gaze','Close eyes over three seconds'],[]],
   ['sleep','Sleeping pose',['Eyes closed','Hold until scheduled wake'],[]]
 ]) add('worker','idle-'+kind,label,'idle',{kind},phases,[...free,...extra],idleSource);

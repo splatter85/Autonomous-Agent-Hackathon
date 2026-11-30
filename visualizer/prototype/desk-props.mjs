@@ -108,7 +108,7 @@ function moveTo(node, parent) {
 
 function drawProp(scene, kind) {
   // The prop and its contact shadow exist only for the current occurrence.
-  const shadow = element(scene.deskPropsLayer, 'ellipse', {
+  const shadow = element(scene.storageLayer, 'ellipse', {
     'data-desk-prop-shadow':kind, fill:'#46311e', 'pointer-events':'none', display:'none'
   });
   const prop = element(scene.storageLayer, 'g', {'data-desk-prop':kind,'pointer-events':'none'});
@@ -226,7 +226,12 @@ export function createDeskProps({scene, onCue = () => {}}) {
     const isTop = kind === 'desk-top', inHand = frame.owner === 'hand';
     const anchor = inHand ? grip : frame.owner === 'desk' ? SURFACE : STOWED;
     const behind = frame.owner === 'storage' || (inHand && frame.depth === 'behind');
-    moveTo(art.prop, inHand ? gripLayer : frame.owner === 'desk' ? scene.deskPropsLayer : scene.storageLayer);
+    const layer = inHand ? gripLayer : frame.owner === 'desk' ? scene.deskPropsLayer : scene.storageLayer;
+    moveTo(art.prop, layer);
+    // All three layers use scene coordinates. Keep the shadow immediately
+    // below its toy so a depth change cannot leave it above the desk edge.
+    if (art.shadow.parentNode !== layer || art.shadow.nextSibling !== art.prop)
+      layer.insertBefore(art.shadow, art.prop);
     art.prop.setAttribute('transform',`translate(${anchor.x} ${anchor.y})`);
     active.position = {x:anchor.x, y:anchor.y};
     active.visible = !behind || anchor.y - (isTop ? 4 : 19) < RIM_Y;

@@ -15,6 +15,13 @@ class Layer {
   }
   setAttribute(name,value) { this.attrs[name]=String(value); }
   appendChild(child) { child.remove(); this.children.push(child); child.parentNode=this; }
+  insertBefore(child,reference) {
+    child.remove(); this.children.splice(this.children.indexOf(reference),0,child); child.parentNode=this;
+  }
+  get nextSibling() {
+    if (!this.parentNode) return null;
+    return this.parentNode.children[this.parentNode.children.indexOf(this)+1]??null;
+  }
   remove() {
     if (this.parentNode) this.parentNode.children=this.parentNode.children.filter(node=>node!==this);
     this.parentNode=null;
@@ -26,14 +33,14 @@ function fixture(kind, character='pixel') {
   const gripLayer=new Layer(), cues=[];
   const desk=createDeskProps({scene,onCue:(name,options)=>cues.push({name,...options})});
   assert.ok(desk.begin(kind,0,{id:'occurrence',character}));
-  const art=scene.storageLayer.children[0];
+  const art=scene.storageLayer.children[1], shadow=scene.storageLayer.children[0];
   function frame(now,base={}) {
     const pose=desk.sample(now,base);
     const grip=pixelContact({...base,...pose},'right');
     desk.updateContact(grip,gripLayer);
     return {state:desk.snapshot(),pose,grip};
   }
-  return {scene,gripLayer,cues,desk,frame,art};
+  return {scene,gripLayer,cues,desk,frame,art,shadow};
 }
 
 function linkReach(character,grip) {
@@ -57,7 +64,7 @@ function linkReach(character,grip) {
 
 test('registered cast paths acquire behind the opaque edge, keep exact pinch/support and leave no prop at rest',()=>{
   for (const character of cast) for (const kind of props) {
-    const {scene,desk,gripLayer,cues,frame,art}=fixture(kind,character);
+    const {scene,desk,gripLayer,cues,frame,art,shadow}=fixture(kind,character);
     assert.equal(desk.begin(kind,200,{id:'duplicate',character}),false);
     const visited=new Set();
     let previous=null;
@@ -69,6 +76,10 @@ test('registered cast paths acquire behind the opaque edge, keep exact pinch/sup
         assert.equal(art.parentNode,gripLayer);
         assert.ok(Math.hypot(grip.x-state.position.x,grip.y-state.position.y)<.01);
       } else assert.equal(art.parentNode,owner==='desk'?scene.deskPropsLayer:scene.storageLayer);
+      assert.equal(shadow.parentNode,art.parentNode);
+      assert.equal(shadow.nextSibling,art);
+      if (owner==='storage' || (owner==='hand' && state.depth==='behind'))
+        assert.equal(shadow.attrs.display,'none');
       assert.ok(linkReach(character,grip)<2,character+' path exceeds native reach at '+now);
       if (owner==='storage') {
         assert.equal(state.visible,false);
@@ -96,7 +107,7 @@ test('registered cast paths acquire behind the opaque edge, keep exact pinch/sup
 
 test('a work interruption from every ownership phase stows before the hand is needed, with no further play or sound',()=>{
   for (const kind of props) for (const start of [240,1100,1680,2280,3100,4100,4500,5750,7000,7500,8150,8760,9460,9920,10600]) {
-    const {desk,frame,cues}=fixture(kind);
+    const {desk,frame,cues,art,shadow}=fixture(kind);
     const initial=frame(start).state;
     const n=cues.length;
     assert.ok(desk.interrupt(start));
@@ -108,6 +119,8 @@ test('a work interruption from every ownership phase stows before the hand is ne
     for (let elapsed=0;elapsed<=750;elapsed+=2) {
       const {state,pose}=frame(start+elapsed,currentWorkPose);
       if (!state) { ended=true; break; }
+      assert.equal(shadow.parentNode,art.parentNode);
+      assert.equal(shadow.nextSibling,art);
       for (const key of ['shiftX','lean','recline','gazeX']) assert.equal(key in pose,false);
       assert.ok(state.interrupted && !state.canInteract);
       assert.ok(Math.hypot(state.position.x-previous.position.x,state.position.y-previous.position.y)<5,

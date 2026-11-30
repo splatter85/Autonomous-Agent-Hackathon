@@ -108,12 +108,12 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
   };
 }
 
-export function installSeatedSupport({character,trunk,defs,sprite,uid}) {
+export function installSeatedSupport({character,trunk,lapParent=trunk,defs,sprite,uid}) {
   if(character!=='aureus'){sprite(trunk,'torso');return;}
   // Use the existing hip shell and short inner-thigh panels. Bring the thighs
   // forward about the two hip bearings and foreshorten them in the desk view.
   // The desk itself continues to occlude the lap; its edge/seat are untouched.
-  const lap=add(trunk,'g',{'data-cast-part':'seated-lap'});
+  const lap=add(lapParent,'g',{'data-cast-part':'seated-lap'});
   for(const [key,pivot,path,angle] of [
     ['left',193,'M148 603 Q170 601 205 614 L235 648 225 720 147 720Z',33],
     ['right',350,'M318 623 Q345 592 377 603 L377 720 313 720Z',-33]

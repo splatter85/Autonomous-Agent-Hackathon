@@ -160,14 +160,17 @@ function buildArt(scene,mountBoss,id,country){
   path(flame,'M1 -35 Q-1 -41 4 -48 Q3 -43 6 -41 Q10 -36 5 -33Z','#ef9a49','#b8693c',.6);
   path(flame,'M2 -34 Q1 -38 4 -42 Q7 -38 5 -34Z','#fff0b1','none');
   const smoke=group(scene.propsLayer,'smoke');
-  const wisps=[0,1,2].map((_,i)=>path(smoke,'M0 0 C-5 -7 8 -10 4 -18 S-2 -29 5 -34','none',i===1?'#a6aaa4':'#d8d8cb',2.1-i*.25));
+  smoke.setAttribute('style','filter: blur(2px)');
+  const puffs=[0,1,2,3].map((_,i)=>el(smoke,'ellipse',{cx:0,cy:0,rx:9+i*1.2,ry:6+i*.9,fill:'#d8d8cb',opacity:0}));
+  const idleSmoke=group(scene.propsLayer,'cigarette-smoke');
+  const wisps=[0,1,2].map((_,i)=>path(idleSmoke,'M0 0 C-3 -7 5 -11 1 -18 S-3 -27 2 -34','none','#d8d8cb',1.2-i*.2));
   const bossHost=group(scene.officeLayer,'bell');
   const boss=mountBoss(bossHost,{country});
   const caption=group(scene.propsLayer,'caption');
   path(caption,'M-65 -19 Q-65 -26 -55 -26 H48 Q59 -26 59 -17 V6 Q59 13 50 13 H27 L13 23 L17 13 H-55 Q-65 13 -65 5Z','#f5ead4','#475950',2);
   el(caption,'text',{x:-4,y:-1,'text-anchor':'middle','font-family':'system-ui, sans-serif','font-weight':700,'font-size':16,fill:'#3f4845'},'Put it out!');
-  const nodes=[tray,cigarette,lighter,smoke,bossHost,caption];for(const n of nodes)show(n,false);
-  return {tray,cigarette,lighter,paper,ember,glow,lid,chimney,flame,smoke,wisps,boss,bossHost,caption,
+  const nodes=[tray,cigarette,lighter,smoke,idleSmoke,bossHost,caption];for(const n of nodes)show(n,false);
+  return {tray,cigarette,lighter,paper,ember,glow,lid,chimney,flame,smoke,puffs,idleSmoke,wisps,boss,bossHost,caption,
     remove(){boss.remove();for(const n of nodes)n.remove();}};
 }
 export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=>{}}){
@@ -228,15 +231,27 @@ export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=
     if(firing&&flameGap<3&&!s.lit){s.lit=true;cue(s,'office-lighter',tipWorld.x);}
     if(s.lit&&t>=7210&&t<8020&&mouthGap<3&&!s.dragged){s.dragged=true;cue(s,'office-drag',butt.x);}
     if(s.lit&&t>=14750&&trayGap<3&&owners.tray==='desk'){s.lit=false;s.extinguished=true;cue(s,'office-extinguish',tipWorld.x);}
-    show(art.glow,s.lit);art.glow.setAttribute('opacity',s.dragged&&t<8090?'1':'.75');
+    const inhaling=s.dragged&&t<8090;
+    show(art.glow,s.lit);art.glow.setAttribute('opacity',inhaling?'1':'.58');
+    art.glow.setAttribute('fill',inhaling?'#ffb455':'#d66c3e');
+    const idleStrength=s.lit&&!inhaling?(1-ease(t,6800,7210))+ease(t,8090,8500):0;
+    show(art.idleSmoke,idleStrength>.01);
+    if(idleStrength>.01){
+      place(art.idleSmoke,scene.propsLayer,tipWorld);
+      art.wisps.forEach((w,i)=>{
+        const u=((t/2200+i/3)%1);
+        w.setAttribute('transform','translate('+(Math.sin(u*5+i)*2)+' '+(-u*17)+') scale('+(0.55+u*.5)+')');
+        w.setAttribute('opacity',idleStrength*Math.sin(Math.PI*u)*.36);
+      });
+    }
     const breathing=s.dragged&&t>=8110&&t<9560;
     show(art.smoke,breathing);
     if(breathing){
       const u=clamp((t-8110)/1450);place(art.smoke,scene.propsLayer,attachments.mouth);
-      art.wisps.forEach((w,i)=>{
-        const progress=clamp((u-i*.13)/(.72+i*.05));
-        w.setAttribute('transform','translate('+(-40*progress-i*2)+' '+(-24*progress)+') scale('+(.22+progress*.8)+')');
-        w.setAttribute('opacity',Math.sin(Math.PI*progress)*.72);
+      art.puffs.forEach((w,i)=>{
+        const progress=clamp((u-i*.11)/(.68+i*.05));
+        w.setAttribute('transform','translate('+(-42*progress-i*2)+' '+(-22*progress-i*1.5)+') rotate('+(progress*(i%2?18:-15))+') scale('+(.25+progress*1.35)+')');
+        w.setAttribute('opacity',Math.sin(Math.PI*progress)*.24);
       });
     }
     const enter=ease(t,8930,11130),exit=ease(t,16400,19000),bellX=mix(1630,1009,enter)+621*exit;

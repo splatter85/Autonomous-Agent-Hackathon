@@ -200,12 +200,17 @@ function node(parent,tag,attrs={}) {
   for(const [key,value] of Object.entries(attrs))e.setAttribute(key,String(value));
   parent.append(e);return e;
 }
-const path=(p,d,fill,stroke,width=1)=>node(p,'path',{d,fill,stroke:stroke??'none','stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});
-const circle=(p,x,y,r,fill,stroke='none',sw=1)=>node(p,'circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':sw});
-const rect=(p,x,y,w,h,rx,fill,stroke='none',sw=1)=>node(p,'rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':sw});
+const path=(p,d,fill,stroke,width=1)=>node(p,'path',{d,fill,stroke:stroke??'none','stroke-width':stroke==='#53645c'?width*.72:width,'stroke-linecap':'round','stroke-linejoin':'round'});
+const circle=(p,x,y,r,fill,stroke='none',sw=1)=>node(p,'circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':stroke==='#53645c'?sw*.72:sw});
+const rect=(p,x,y,w,h,rx,fill,stroke='none',sw=1)=>node(p,'rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':stroke==='#53645c'?sw*.72:sw});
 function paint(defs,id,colors,vertical=false) {
   const ramp=node(defs,'linearGradient',{id,x1:'0%',x2:vertical?'12%':'100%',y1:'0%',y2:vertical?'100%':'35%'});
   colors.forEach(([offset,color])=>node(ramp,'stop',{offset,'stop-color':color}));
+  return 'url(#'+id+')';
+}
+function enamel(defs,id,s) {
+  const ramp=node(defs,'radialGradient',{id,cx:'28%',cy:'15%',r:'92%'});
+  [['0%',s.lit],['20%',s.lit],['48%',s.body],['78%',s.body],['100%',s.dark]].forEach(([offset,color])=>node(ramp,'stop',{offset,'stop-color':color}));
   return 'url(#'+id+')';
 }
 function fasteners(p,points) {
@@ -220,7 +225,7 @@ function makeHull(p,c,m) {
   if(c==='bolt'){
     path(p,'M-16 -38 L12 -39 L20 -32 L18 -7 L10 2 L-15 -1 L-21 -9 L-21 -29Z',m.shell,m.edge,1.5);
     path(p,'M-21 -28 L-15 -33 L-14 -5 L-20 -10Z',m.dark);
-    path(p,'M-15 -35 L12 -36 L18 -31 H-11Z',m.light);
+    path(p,'M-15 -35 L12 -36 L18 -31 H-11Z',m.shine);
     rect(p,-11,-28,25,17,2.4,m.trim,m.edge,.9);
     rect(p,-8,-25,11,4,1,'#354951');circle(p,9,-22,2.1,'#f2d77b');
     vent(p,-8,-17,16,2);path(p,'M-12 -6 h24','none',m.light,1.4);
@@ -241,7 +246,7 @@ function makeHull(p,c,m) {
     path(p,'M-16 -11 L15 -12 L12 -3 H-13Z',m.metal,m.edge,.9);fasteners(p,[[-21,-30],[19,-29],[-12,-8],[10,-8]]);
   } else {
     path(p,'M-16 -31 Q-7 -38 6 -34 Q17 -31 17 -22 Q18 -12 6 -4 L1 1 L-9 -3 Q-16 -7 -19 -19Z',m.shell,m.edge,1.25);
-    path(p,'M-16 -25 Q-8 -33 4 -32 Q10 -32 13 -28 Q4 -29 -9 -21Z',m.light);
+    path(p,'M-16 -25 Q-8 -33 4 -32 Q10 -32 13 -28 Q4 -29 -9 -21Z',m.shine);
     path(p,'M-14 -14 Q0 -20 15 -21 L14 -16 Q-1 -15 -12 -9Z',m.trim,m.edge,.75);
     rect(p,-3,-18,6,6,1.8,'#e5c47e',m.edge,.65);
     path(p,'M-17 -27 Q-24 -26 -22 -13 L-18 -8 L-13 -13Z','#ae6646',m.edge,.8);
@@ -252,8 +257,9 @@ function makeHead(p,c,m) {
   let lens;
   if(c==='bolt') {
     path(p,'M-17 -12 L-12 -17 L11 -17 L19 -11 L20 7 L13 14 L-15 13 L-19 6Z',m.shell,m.edge,1.3);
-    path(p,'M-16 -13 L-11 -17 H10 L16 -12Z',m.light);
+    path(p,'M-16 -13 L-11 -17 H10 L16 -12Z',m.shine);
     rect(p,-15,-9,31,17,3,m.dark,m.trim,1.2);rect(p,-12,-7,27,11,2,'#1a3437','#729b93',.7);
+    path(p,'M-10 -6 H12','none','#a9d1c3',.55);
     lens=node(p,'g');rect(lens,-6,-4,6,4,1,m.eye);rect(lens,5,-4,6,4,1,m.eye);
     vent(p,-4,8,13,1);circle(p,-17,-1,4,m.metal,m.edge);
     path(p,'M-11 -17 v-5 h9 v5','none',m.edge,2.1);fasteners(p,[[13,9],[-12,9]]);
@@ -276,7 +282,8 @@ function makeHead(p,c,m) {
     path(p,'M-11 -10 Q-20 -15 -25 -27 Q-16 -25 -7 -18Z',m.shell,m.edge,.9);
     path(p,'M-5 -12 Q-9 -24 -6 -29 Q1 -22 2 -15Z',m.trim,m.edge,.9);
     path(p,'M-17 -11 Q-9 -20 5 -17 Q19 -15 21 -3 Q22 7 13 13 Q2 18 -10 12 Q-19 7 -19 -1Z',m.shell,m.edge,1.2);
-    path(p,'M-14 -11 Q1 -20 13 -10 Q0 -12 -11 -5Z',m.light);
+    path(p,'M-14 -11 Q1 -20 13 -10 Q0 -12 -11 -5Z',m.shine);
+    path(p,'M-10 -13 Q0 -17 9 -13','none','#e8f7dc',.65);
     path(p,'M-11 -4 Q2 -9 17 -6 Q20 4 12 8 Q0 12 -9 7 Q-14 3 -11 -4Z','#203b43',m.dark,.85);
     lens=node(p,'g');path(lens,'M-7 1 q2 -5 5 -2 M5 -1 q3 -5 6 -2','none',m.eye,1.8);
     circle(p,-16,1,4.5,m.trim,m.edge,.8);circle(p,-16,1,1.8,'#dfb68b');
@@ -287,11 +294,13 @@ function makeHead(p,c,m) {
 function makeSegment(p,width,m,far) {
   // A rotating telescopic strut: the shaft scales only along its axis.
   const g=node(p,'g'),shaft=node(g,'g');
-  path(shaft,'M0 0 H1','none',far?m.dark:m.edge,width+2);
+  path(shaft,'M0 0 H1','none',far?m.dark:m.edge,width+1.2);
   path(shaft,'M0 0 H1','none',far?m.metal:m.trim,width);
   path(shaft,'M.15 -1 H.80','none',far?m.trim:m.light,1.0);
   for(const line of shaft.children)line.setAttribute('stroke-linecap','butt');
-  circle(g,0,0,width*.68,m.metal,m.edge,.8);circle(g,-.2,-.4,width*.25,m.light);
+  circle(g,0,0,width*.72,m.dark,m.edge,.6);
+  circle(g,0,0,width*.57,m.metal);circle(g,0,0,width*.32,m.dark);
+  circle(g,-width*.08,-width*.12,width*.22,m.metal);circle(g,-width*.16,-width*.22,width*.09,m.light);
   return {g,shaft};
 }
 function segmentPose(link,a,b) {
@@ -342,8 +351,12 @@ export function mountCourier({actorLayer,handLayer=actorLayer,feederClip=null,ge
   const id='av20-courier-'+(++nextCourierId),actor=node(actorLayer,'g',{'data-courier-actor':courier,'pointer-events':'none','aria-hidden':true,display:'none'});
   const overlay=node(handLayer,'g',{'data-courier-overlay':courier,'pointer-events':'none','aria-hidden':true,display:'none'});
   const defs=node(actor,'defs');
-  const m={edge:'#2f3631',dark:s.dark,eye:s.eye,light:s.lit,
-    shell:paint(defs,id+'-enamel',[['0%',s.dark],['17%',s.body],['40%',s.lit],['57%',s.body],['84%',s.body],['100%',s.dark]],true),
+  const shine=node(defs,'radialGradient',{id:id+'-shine',cx:'28%',cy:'18%',r:'80%'});
+  node(shine,'stop',{offset:'0%','stop-color':'#fffbea','stop-opacity':'.8'});
+  node(shine,'stop',{offset:'48%','stop-color':s.lit,'stop-opacity':'.36'});
+  node(shine,'stop',{offset:'100%','stop-color':s.lit,'stop-opacity':'0'});
+  const m={edge:'#53645c',dark:s.dark,eye:s.eye,light:s.lit,shine:'url(#'+id+'-shine)',
+    shell:enamel(defs,id+'-enamel',s),
     trim:paint(defs,id+'-trim',[['0%','#71837b'],['28%','#e8ddbd'],['52%','#b49f77'],['74%','#e5d8b9'],['100%','#71684f']]),
     metal:paint(defs,id+'-metal',[['0%','#4f5b58'],['30%',s.steel],['46%','#cfdbcb'],['68%',s.steel],['100%','#465855']])};
   const legs=['far','near'].map(side=>makeLeg(actor,side,courier,s,m));

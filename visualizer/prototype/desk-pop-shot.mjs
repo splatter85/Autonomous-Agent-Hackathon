@@ -25,11 +25,14 @@ function artFor(scene,id){
   const flash=add(tip,'g',{'data-pop-puff':'',opacity:0});
   add(flash,'path',{d:'M0 0 L-13 -12 L-7 -14 L-12 -31 L-3 -24 L1 -42 L6 -24 L16 -31 L11 -14 L19 -14 L9 -5Z',fill:'#ffad50',stroke:'#9d6337','stroke-width':1.35,'stroke-linejoin':'round'});
   add(flash,'path',{d:'M0 -1 L-6 -13 L-2 -12 L1 -29 L5 -16 L10 -20 L6 -7Z',fill:'#fff3bd'});
+  // Independent of the recoiling prop: the smoke begins at the witnessed muzzle.
+  const smoke=add(group,'g',{'data-desk-pop-smoke':'',display:'none',style:'filter: blur(1.5px)'});
+  const smokePuffs=[0,1,2].map((_,i)=>add(smoke,'ellipse',{cx:0,cy:0,rx:4+i,ry:3+i*.6,fill:'#d8d8cb',opacity:0}));
   // The loose casing crosses the foreground wrist, below the scene's status labels.
   const casing=add(scene.armLayer,'g',{'data-desk-pop-casing':'',display:'none','pointer-events':'none','aria-hidden':'true'});
   add(casing,'rect',{x:-6,y:-2.7,width:12,height:5.4,rx:1.7,fill:'#ddbd70',stroke:'#705730','stroke-width':1.1});
   add(casing,'path',{d:'M-3.8 -2.4 V2.4 M-1 -1.4 H3.7',fill:'none',stroke:'#f6dea0','stroke-width':1.0});
-  return {group,prop,body,tip,flash,casing,remove(){prop.remove();casing.remove();group.remove();}};
+  return {group,prop,body,tip,flash,smoke,smokePuffs,casing,remove(){prop.remove();casing.remove();group.remove();}};
 }
 function solvePose(side,target,base,resolve){
   let best=null;
@@ -151,6 +154,15 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     const p=s.shot,age=t-p.elapsedMs;
     s.flashOpacity=1-clamp(age/140);art.flash.setAttribute('opacity',s.flashOpacity);
     art.flash.setAttribute('transform','scale('+(1+.22*ramp(age,0,140))+')');
+    art.smoke.setAttribute('display',age<1050?'inline':'none');
+    if(age<1050){
+      art.smoke.setAttribute('transform','translate('+p.origin.x+' '+p.origin.y+')');
+      art.smokePuffs.forEach((node,i)=>{
+        const u=clamp((age-i*85)/850);
+        node.setAttribute('transform','translate('+(i*2+Math.sin(u*4+i)*3)+' '+(-u*30)+') rotate('+(u*(i%2?20:-16))+') scale('+(.35+u*1.25)+')');
+        node.setAttribute('opacity',Math.sin(Math.PI*u)*.28);
+      });
+    }
     if(age<780){
       const u=clamp(age/780),x=p.casingStart.x+s.cut.drift*u,y=p.casingStart.y-87*u+148*u*u;
       s.casing={visible:true,x,y,angle:18+(360+30*s.variant)*u};

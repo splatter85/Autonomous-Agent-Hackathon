@@ -15,6 +15,9 @@ export const INTAKE_TRAY = Object.freeze({
   outlinePath:polygon([trayPoints[0],trayPoints[1],trayPoints[2],...trayLip.slice(3)]),
   rotation:Math.round(Math.atan2(trayPoints[1][1]-trayPoints[0][1],trayPoints[1][0]-trayPoints[0][0])*180/Math.PI*1e6)/1e6,
 });
+// The front lip rises 34 scene units over the tray's 157-unit width.
+export const PENDING_PLATE = Object.freeze({ x: 351, y: 618, width: 141, height: 14, slope: -34 / 157 });
+export const DISPATCH_PLATE = Object.freeze({ x: 1190, y: 522, width: 112, height: 23 });
 
 export const SCENE_ANCHORS = Object.freeze({
   viewBox: [0, 0, 1536, 865],
@@ -47,7 +50,6 @@ const GLASS_SHELLS = [
 const RIM_PATHS = [
   INTAKE_TRAY.lipPath,
   'M918 607 L929 604 L949 657 L951 692 L1136 692 L1138 653 L1146 646 L1154 657 L1153 710 L935 712 L928 673Z',
-  'M552 776 Q563 784 576 784 L963 782 L980 775 L980 786 Q977 796 956 796 L569 796 Q556 794 552 790Z',
   // Near-facing brass lip of the outlet mouth. Repaint only the lip,
   // not the complete terminal or the opening that receives the capsule.
   'M1100 441 Q1097 400 1113 374 Q1129 345 1152 342 Q1194 335 1227 364 Q1252 390 1248 434 L1234 455 L1225 446 Q1239 410 1223 383 Q1205 354 1174 355 Q1146 354 1129 381 Q1112 406 1117 435Z',
@@ -179,6 +181,9 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   `);
   const plate=node(defs,'g',{id:id('plate')});
   const imageDef=node(plate,'image',{'data-environment-plate':'room',...roomImage});
+  // All rooms inherit the same walnut foreground. Slate and maple cover this patch.
+  node(plate,'image',{x:512,y:716,width:512,height:95,preserveAspectRatio:'none',
+    href:assetBase.replace(/\/?$/,'/')+'c18-environments/walnut-front-surface.png'});
   for(const [kind,y,height] of [['desk',521,344],['tube',0,641]]){
     node(plate,'image',{'data-environment-plate':kind,x:0,y,width:1536,height,preserveAspectRatio:'none',display:'none'});
   }
@@ -324,9 +329,12 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   completed.setAttribute("data-polish-count","completed");
   const review=counter(labels,957,668,'NEEDS REVIEW',158,'#37403a',url('brass'));
   review.setAttribute("data-polish-count","reviewCount");
-  const pendingLabel=node(labels,'g',{'data-indicator':'pending-label'});
-  node(pendingLabel,'rect',{x:303,y:620,width:166,height:29,rx:5,fill:'#253730',opacity:.94});
-  const pendingText=node(pendingLabel,'text',{x:386,y:639,'text-anchor':'middle','font-size':13,fill:'#fff4da'},'PENDING —');
+  const badge=PENDING_PLATE;
+  const pendingLabel=node(rims,'g',{'data-indicator':'pending-label','pointer-events':'none',
+    transform:`matrix(1 ${badge.slope} 0 1 ${badge.x} ${badge.y})`});
+  node(pendingLabel,'rect',{width:badge.width,height:badge.height,rx:2,fill:'#253730',stroke:'#aa8b61','stroke-width':.85});
+  const pendingText=node(pendingLabel,'text',{x:badge.width/2,y:10.5,'text-anchor':'middle','font-size':10,
+    'font-weight':650,'letter-spacing':.55,fill:'#fff4da'},'PENDING —');
   // Neutral engraved names identify the physical plates even while unlit.
   // Only the pre-existing source-controlled sign layers express active roles.
   for(const [x,name] of [[457,'DIRECTOR'],[1078,'CONTINUITY']]){
@@ -334,7 +342,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   }
   // The plate lives on the tube's stand, so it is drawn under hands that reach into the tube.
   const dispatchPlate=node(rims,'g',{'data-status-engraving':'dispatch','pointer-events':'none'});
-  node(dispatchPlate,'rect',{x:1190,y:522,width:112,height:23,rx:3,fill:'#283731',stroke:'#ab8956','stroke-width':1.1,opacity:.94});
+  node(dispatchPlate,'rect',{...DISPATCH_PLATE,rx:3,fill:'#283731',stroke:'#ab8956','stroke-width':1.1,opacity:.94});
   node(dispatchPlate,'text',{x:1246,y:538,'text-anchor':'middle','font-size':11,'font-weight':650,'letter-spacing':1.1,fill:'#eadbbe'},'DISPATCH');
   const director=sign(labels,457,64,'DIRECTOR');
   const continuity=sign(labels,1078,64,'CONTINUITY');
@@ -355,7 +363,13 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     setPhysicalPresentation: finishing.update,
     setCastContact: finishing.setCastContact,
     getProp: name=>props[name],
-    placeProp(name,parent=deskPropsLayer){const prop=props[name];if(prop&&prop.parentNode!==parent)parent.append(prop);},
+    placeProp(name,parent=deskPropsLayer){
+      const prop=props[name];
+      if(prop&&prop.parentNode!==parent){
+        parent.append(prop);
+        finishing.placeShadow(name);
+      }
+    },
     setPaperShape,getPaperRollContact,setPaperBend,
     setInk(){inkPoints=[];ink.setAttribute('d','');ink.removeAttribute('data-stroke-id');},
     addInkPoint(x,y,row=0,strokeId){

@@ -5,7 +5,11 @@ import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
 import {officeStorySamples} from './office-story-audio.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
 // Durations are seconds. Gains are linear. No sampled recordings or network assets.
-export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85});
+export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85, weather:.5});
+const weatherCategories = ['machinery', 'foley'];
+const weatherBus = category => 'weather-' + category;
+// Movement shares the robot slider with voices, but has its own quieter mix.
+const robotMovementGain = .5;
 const definitions = {
   intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
   'counter-click':['machinery',.075,.25],
@@ -16,10 +20,10 @@ const definitions = {
   'valve-hiss':['machinery',.53,.33], 'latch-click':['machinery',.13,.36], 'stamp-thunk':['foley',.23,.58],
   scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
-  servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
+  servo: ['robot', .30, .34 * robotMovementGain], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
   affirmation:['robot',.42,.32],surprise:['robot',.38,.27],
   'cleaner-motor':['machinery',3.5,.16], 'cleaner-dock':['foley',.19,.19], 'cart-roll':['foley',4.6,.18], 'cart-chime':['foley',.48,.21],
-  'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26],
+  'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26 * robotMovementGain],
   'duck-squeak':['foley',.27,.18],
   'pen-tap':['foley',.105,.31], 'wake-soft':['robot',.34,.24],
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
@@ -45,7 +49,7 @@ const quietFamily = {
   'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
   'top-contact':['desk-personality',750], 'keepsake-contact':['desk-personality',750], 'joint-check':['desk-personality',750],
   'duck-squeak':['desk-personality',750],
-  thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',260],
+  thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',60],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
   'office-lighter':['office-story',250], 'office-drag':['office-story',250],
   'office-boss':['office-story',250], 'office-extinguish':['office-story',250],
@@ -343,7 +347,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
         let buffer=weatherBuffers.get(kind);
         if(!buffer){const data=synthesizeWeatherBed(kind);buffer=ctx.createBuffer(1,data.length,12000);buffer.copyToChannel(data,0);weatherBuffers.set(kind,buffer);}
         source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;gain=ctx.createGain();gain.gain.value=0;
-        source.connect(gain);gain.connect(buses.get('machinery'));source.start(ctx.currentTime);
+        source.connect(gain);gain.connect(buses.get(weatherBus('machinery')));source.start(ctx.currentTime);
         weatherVoice={kind,source,gain,level:-1};
       }catch{try{source?.disconnect();gain?.disconnect();}catch{}return false;}
     }
@@ -440,8 +444,15 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       bounded.curve = Float32Array.from({length:1025}, (_,i) => clamp(2*i/1024-1, -.89, .89));
       mix.connect(limiter); limiter.connect(bounded); bounded.connect(candidate.destination);
       const connected = new Map();
-      for (const key of Object.keys(gains).filter(key => key !== 'master')) {
+      for (const key of Object.keys(gains).filter(key => key !== 'master' && key !== 'weather')) {
         const bus = candidate.createGain(); bus.gain.value = gains[key]; bus.connect(mix); connected.set(key,bus);
+      }
+      // Keep the original category mix and let one control trim all weather.
+      for (const category of weatherCategories) {
+        const bus = candidate.createGain();
+        bus.gain.value = gains.weather;
+        bus.connect(connected.get(category));
+        connected.set(weatherBus(category), bus);
       }
       const listener = () => onStateChange(candidate);
       candidate.addEventListener?.('statechange', listener);
@@ -502,11 +513,11 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   function setGain(key, value) {
     if (!Object.hasOwn(gains,key) || !Number.isFinite(value)) return;
     gains[key] = clamp(value,0,1);
-    const node = key === 'master' ? master : buses.get(key);
-    if (node) {
-      try { node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012); }
-      catch (error) { fail(error); }
-    }
+    if (!ctx) return;
+    const nodes = key === 'weather' ? weatherCategories.map(category=>buses.get(weatherBus(category))) :
+      [key === 'master' ? master : buses.get(key)];
+    try { for (const node of nodes) node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012); }
+    catch (error) { fail(error); }
   }
   function reset(nextEpoch,{preserveWeather=false}={}) { if(preserveWeather){cancelVoices(false);stopAmbient();}else cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
   function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute, easedTravel=false,
@@ -535,14 +546,19 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     const cohort = budget?'quiet-'+budget[0]:reduced?'reduced-role':name;
     const fatigue=optional&&(['desk-personality','courier-foot','receiving-feed','office-story'].includes(budget?.[0])||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
     const spacing = budget?budget[1]*fatigue.spacing:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
-    if (level===0 || gains.master===0 || gains[category]===0) return note('muted');
+    const weather = budget?.[0] === 'weather';
+    if (level===0 || gains.master===0 || gains[category]===0 || (weather && gains.weather===0)) return note('muted');
     if (now-(last.get(cohort)??-Infinity)<spacing || active.size>=12) return note('coalesced');
     if (optional) {
       const live=[...active].filter(voice=>voice.decorative&&voice.until>now);
       // A quick rehearsal can reach the trim while this occurrence's first
       // voice is still sounding. Both contacts belong to one quiet effect.
       const paired=name==='desk-pop-impact'&&live.length===1&&live[0].name==='desk-pop'&&live[0].id===follows;
-      if (!paired&&(live.length||now-(last.get('decoration')??-Infinity)<230)) return note('coalesced');
+      // Consecutive pen contacts form one bounded visual phrase; they may
+      // follow each other quickly, but cannot interrupt another decoration.
+      const penPhrase=name==='pen-tap' && last.get('decoration')===last.get('pen-decoration') &&
+        now-(last.get('pen-decoration')??-Infinity)<200 && live.every(voice=>voice.name==='pen-tap');
+      if (!paired&&!penPhrase&&(live.length||now-(last.get('decoration')??-Infinity)<230)) return note('coalesced');
     }
     if (name==='intake'||name==='scanner'||category==='roles') cancelDecorative();
     const cast = cueCast(name,category,character);
@@ -582,14 +598,14 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       } else {
         pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
       }
-      source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
+      source.connect(pan); pan.connect(gate); gate.connect(buses.get(weather ? weatherBus(category) : category));
       const voice = {id,name,source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
         active.delete(voice); releasing.delete(voice); source.onended = null;
         source.disconnect(); pan.disconnect(); gate.disconnect();
       }};
       source.onended = voice.cleanup;
       source.start(start); active.add(voice); last.set(cohort,now);
-      if(optional){last.set('decoration',now);optionalCount++;}
+      if(optional){last.set('decoration',now);if(name==='pen-tap')last.set('pen-decoration',now);optionalCount++;}
       addTrace({...row, appliedIntensity:appliedLevel,pitchCents:variation.cents,scheduledMs:clock(), audioTime:start, disposition:'played'});
       return true;
     } catch (error) {

@@ -67,6 +67,20 @@ function setMatrix(layer, m) {
   layer.setAttribute("transform", `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);
 }
 
+function turnForearmForHand(lower, hand, spec, offset) {
+  const hinge = project(lower, spec.elbow);
+  const start = project(hand, spec.wrist);
+  const fittedHand = hand.translate(...offset);
+  const end = project(fittedHand, spec.wrist);
+  const angle = point => Math.atan2(point.y-hinge.y,point.x-hinge.x)*180/Math.PI;
+  const length = point => Math.hypot(point.x-hinge.x,point.y-hinge.y);
+  // The narrower writing view projects the cuff farther from the fingertips.
+  // Pivot on the same elbow and foreshorten only along the lower link.
+  const fittedLower = new DOMMatrix().translate(hinge.x,hinge.y).rotate(angle(end))
+    .scale(length(end)/length(start),1).rotate(-angle(start)).translate(-hinge.x,-hinge.y).multiply(lower);
+  return {lower:fittedLower, hand:fittedHand};
+}
+
 const rotationLimits = { Shoulder: 150, Elbow: 155, Wrist: 110 };
 
 export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idPrefix = "pixel" }) {
@@ -215,12 +229,15 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     const pelvis = roll.multiply(base).translate(0, seatDrop);
     const trunk = pivot(identity, [HINGE.x, HINGE.y], pose.lean)
       .translate(SEAT.x, SEAT.y).scale(1 - .026 * recline, 1 - .095 * recline).translate(-SEAT.x, -SEAT.y);
+    const sway = Number.isFinite(next.torsoSway) ? next.torsoSway : 0;
+    const swayedTrunk = sway ? pivot(identity, [HINGE.x, HINGE.y], sway).multiply(trunk) : trunk;
     setMatrix(movingSeat, pelvis);
-    setMatrix(upperBody, trunk);
+    setMatrix(upperBody, swayedTrunk);
     const trunkScene = pelvis.multiply(trunk);
-    physicalHeadFrame=trunkScene;
+    const swayedScene = sway ? pelvis.multiply(swayedTrunk) : trunkScene;
+    physicalHeadFrame=swayedScene;
     scene.seat = project(pelvis, [SEAT.x, SEAT.y]);
-    scene.neck = project(trunkScene, [NECK.x, NECK.y]);
+    scene.neck = project(swayedScene, [NECK.x, NECK.y]);
     for (const [side, spec] of Object.entries(ARMS)) {
       for (const [joint, limit] of Object.entries(rotationLimits)) setNumber(side + joint, -limit, limit);
       const chain = armGroups[side];
@@ -229,11 +246,20 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
       let shoulder = pivot(trunkScene, spec.shoulder, pose[side + "Shoulder"]);
       let elbow = pivot(identity, spec.elbow, pose[side + "Elbow"]);
       let wrist = pivot(identity, spec.wrist, pose[side + "Wrist"]);
+      chain.hand.update(next[side + "Grip"], next[side + "GripAmount"]);
+      const canonicalHand = shoulder.multiply(elbow).multiply(wrist);
+      if (chain.hand.wristOffset) {
+        const fitted = turnForearmForHand(shoulder.multiply(elbow),canonicalHand,spec,chain.hand.wristOffset);
+        elbow = shoulder.inverse().multiply(fitted.lower);
+        wrist = fitted.lower.inverse().multiply(fitted.hand);
+      }
       const lift=Number.isFinite(next[side+"ShoulderLift"])?next[side+"ShoulderLift"]:0;
-      if(lift>0){
+      // Solve from the already fitted cuff and preserve the authored hand matrix.
+      if(lift>0||sway){
         const originalElbow=shoulder.multiply(elbow),originalHand=originalElbow.multiply(wrist);
         const s=project(shoulder,spec.shoulder),e=project(originalElbow,spec.elbow),w=project(originalHand,spec.wrist);
-        const raised=liftShoulderKeepingWrist(s,e,w,lift);
+        const socket=project(swayedScene,spec.shoulder);
+        const raised=liftShoulderKeepingWrist(s,e,w,lift+s.y-socket.y,socket.x-s.x);
         const upperShift=identity.translate(raised.shoulder.x,raised.shoulder.y)
           .rotate(linkRotation(s,e,raised.shoulder,raised.elbow)).translate(-s.x,-s.y);
         const lowerShift=identity.translate(raised.elbow.x,raised.elbow.y)
@@ -253,14 +279,13 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
       chain.upperImage.setAttribute("opacity", 1 - elbowBlend);
       chain.roundedUpper.setAttribute("visibility", elbowBlend ? "visible" : "hidden");
       chain.wristBearing.setAttribute("opacity", wristBlend);
-      chain.hand.update(next[side + "Grip"], next[side + "GripAmount"]);
       chain.wristSocket.setAttribute("opacity", Math.max(wristBlend, chain.hand.amount));
       const elbowScene = shoulder.multiply(elbow);
       const handScene = elbowScene.multiply(wrist);
       scene[side + "Shoulder"] = project(shoulder, spec.shoulder);
       scene[side + "Elbow"] = project(elbowScene, spec.elbow);
       scene[side + "Wrist"] = project(handScene, spec.wrist);
-      scene[side + "Grip"] = project(handScene, spec.grip);
+      scene[side + "Grip"] = project(canonicalHand, spec.grip);
       scene[side + "Fingertip"] = project(handScene, chain.hand.contactTip || spec.fingertip);
       gripPoses[side] = {...scene[side + "Grip"], angle: Math.atan2(handScene.b, handScene.a) * 180 / Math.PI};
       setMatrix(chain.hand.propLayer, handScene.inverse());

@@ -75,3 +75,16 @@ test('the rendered contact is required before a light, puff or discovery can be 
   const state=f.controller.snapshot();
   assert.equal(state.lit,false);assert.equal(state.dragged,false);assert.equal(state.payoff,false);assert.deepEqual(f.cues,[]);
 });
+test('lit tip smoulders, pauses for the drag, exhales, and clears on interruption',()=>{
+  const f=fixture('nexus');f.controller.begin(f.options);
+  const part=name=>rootOf(f.root).find(n=>n.attrs['data-office-story-part']===name);
+  for(let t=0;t<=6000;t+=16)f.frame(t);
+  assert.equal(part('cigarette-smoke').attrs.display,'inline');
+  assert.ok(part('cigarette-smoke').children.some(n=>Number(n.attrs.opacity)>0));
+  for(let t=6016;t<=7584;t+=16)f.frame(t);
+  assert.equal(part('cigarette-smoke').attrs.display,'none');
+  for(let t=7600;t<=8624;t+=16)f.frame(t);
+  assert.equal(part('smoke').attrs.display,'inline');
+  assert.ok(part('smoke').children.filter(n=>Number(n.attrs.opacity)>0).length>=2);
+  f.controller.cancel();assert.equal(part('smoke'),undefined);assert.equal(part('cigarette-smoke'),undefined);
+});
