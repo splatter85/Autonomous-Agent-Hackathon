@@ -31,6 +31,12 @@ test('every published recipe has repeatable finite PCM, edge fades, and distinct
     assert.equal(Math.abs(samples[0]),0,name);assert.ok(Math.abs(samples.at(-1))<.003,name);
   }
 });
+test('robot movement is half its previous signal while voice recipes retain their levels',()=>{
+  for(const [name,previous,factor] of [
+    ['servo',.08556459384308182,.5], ['joint-check',.02567864734714782,.5],
+    ['thought',.12086248928245569,1], ['hum',.09983009296161566,1]
+  ]) assert.ok(Math.abs(rms(synthesizeCue(name).samples)-previous*factor)<1e-8,name);
+});
 test('the painted trim can overlap only its own active report in a fast rehearsal',async()=>{
   const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
   assert.equal(event('desk-pop','one-flash',{decorative:true}),true);advance(65);

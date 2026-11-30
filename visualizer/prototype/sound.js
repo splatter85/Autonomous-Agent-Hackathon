@@ -8,6 +8,8 @@ import {officeStorySamples} from './office-story-audio.mjs';
 export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85, weather:.5});
 const weatherCategories = ['machinery', 'foley'];
 const weatherBus = category => 'weather-' + category;
+// Movement shares the robot slider with voices, but has its own quieter mix.
+const robotMovementGain = .5;
 const definitions = {
   intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
   'counter-click':['machinery',.075,.25],
@@ -18,10 +20,10 @@ const definitions = {
   'valve-hiss':['machinery',.53,.33], 'latch-click':['machinery',.13,.36], 'stamp-thunk':['foley',.23,.58],
   scanner: ['machinery', .19, .29], printer: ['machinery', .63, .50],
   paper: ['foley', .17, .48], roll: ['foley', .80, .50], nib: ['foley', .095, .39], pen: ['foley', .09, .38],
-  servo: ['robot', .30, .34], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
+  servo: ['robot', .30, .34 * robotMovementGain], thought: ['robot', .65, .51], hum: ['robot', .79, .44],
   affirmation:['robot',.42,.32],surprise:['robot',.38,.27],
   'cleaner-motor':['machinery',3.5,.16], 'cleaner-dock':['foley',.19,.19], 'cart-roll':['foley',4.6,.18], 'cart-chime':['foley',.48,.21],
-  'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26],
+  'top-contact':['foley',.15,.28], 'keepsake-contact':['foley',.12,.27], 'joint-check':['robot',.14,.26 * robotMovementGain],
   'duck-squeak':['foley',.27,.18],
   'pen-tap':['foley',.105,.31], 'wake-soft':['robot',.34,.24],
   'wake-alarm':['machinery',.42,.25], 'wake-bird':['foley',.24,.26],
