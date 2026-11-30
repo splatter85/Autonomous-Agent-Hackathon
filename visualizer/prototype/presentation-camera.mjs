@@ -5,8 +5,9 @@ const HEIGHT = 865;
 const FIRST_WIDE = 20000;
 const COOLDOWN = 55000;
 const DESK_TIMING = {enter:1300, hold:3150, release:1500};
-// Approach during the demo's reach and hold across the writing strokes.
-const WRITING_TIMING = {enter:1050, hold:1550, release:1500};
+// Approach during the demo's reach. Let the writing cue end the hold, with
+// room for each stroke to start on its own animation frame.
+const WRITING_TIMING = {enter:1050, hold:2600, release:1500};
 // A courier takes longer to reach the feeder than an email sheet. The live
 // visual cue ends the hold earlier for shorter movements or preemption.
 const RECEIVING_TIMING = {enter:1300, hold:4700, release:1500};

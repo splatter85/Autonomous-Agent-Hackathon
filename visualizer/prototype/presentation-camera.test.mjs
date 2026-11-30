@@ -147,11 +147,11 @@ test('a pen shot approaches before contact, holds through the demo writing pass 
   assert.deepEqual(coords(middle).slice(0,3), [95, 35.5, 1312]);
   const hold = sample(camera, 21050, shot);
   assert.equal(hold.phase, 'hold');
-  assert.strictEqual(sample(camera, 22549, shot), hold);
-  assert.equal(sample(camera, 22550, null).phase, 'return');
-  assert.equal(sample(camera, 23300, null).viewBox, middle.viewBox);
-  assert.equal(sample(camera, 24050, null).viewBox, wide);
-  assert.equal(sample(camera, 79049, cue('cooling')).phase, 'wide');
-  assert.equal(sample(camera, 79050, shot).phase, 'wide');
-  assert.equal(sample(camera, 79051, cue('new')).phase, 'enter');
+  assert.strictEqual(sample(camera, 23150, shot), hold);
+  assert.equal(sample(camera, 23151, null).phase, 'return');
+  assert.equal(sample(camera, 23901, null).viewBox, middle.viewBox);
+  assert.equal(sample(camera, 24651, null).viewBox, wide);
+  assert.equal(sample(camera, 79650, cue('cooling')).phase, 'wide');
+  assert.equal(sample(camera, 79651, shot).phase, 'wide');
+  assert.equal(sample(camera, 79652, cue('new')).phase, 'enter');
 });
