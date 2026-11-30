@@ -15,6 +15,7 @@ import tempfile
 import threading
 import time
 import unittest
+import unittest.mock
 import urllib.request
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
@@ -768,6 +769,16 @@ class WorkList(DeskViewBase):
             self.assertFalse(desk_view.desk_file_pattern(kind, number).fullmatch(path), path)
         self.assertIsNone(desk_view.desk_file_pattern('mail', '000001'))
 
+    def test_settled_needs_its_own_time_and_stamps_before_2020_are_refused(self):
+        at = 1796004960.655
+        self.assertEqual(desk_view._receipt({'at': at, 'settled': True}),
+                         {'wokenAt': desk_view.utc_stamp(1796004960655), 'state': 'woken'})
+        self.assertEqual(desk_view._receipt({'settled': True, 'settled_at': 'not a time'}), {})
+        self.assertEqual(desk_view._receipt({'at': at, 'settled': True, 'settled_at': at + 1})['state'], 'settled')
+        for value in (0, 1, 1000, 1_577_836_799, '2019-12-31T23:59:59Z', '1970-01-01T00:00:01Z'):
+            self.assertIsNone(desk_view._iso(value), value)
+        self.assertEqual(desk_view._iso(1_577_836_800), '2020-01-01T00:00:00.000Z')
+
 
 class ServeDeskFiles(DeskViewBase):
     def setUp(self):
@@ -884,6 +895,39 @@ class ServeDeskFiles(DeskViewBase):
             self.assertEqual(self.get(route)[0], 404, route)
         if len(refused) < 3:
             self.skipTest('junctions, symlinks or hard links cannot be created here')
+
+    def test_a_pdf_is_served_as_a_download(self):
+        pdf = b'%PDF-1.4' + bytes([10]) + b'% test' + bytes([10])
+        (self.desk / 'originals' / '000001' / 'attachments' / '002.pdf').write_bytes(pdf)
+        self.fresh()
+        status, headers, body = self.get('/desk-file/000001/attachment-2')
+        self.assertEqual((status, body), (200, pdf))
+        self.assertEqual(headers['Content-Type'], 'application/pdf')
+        self.assertEqual(headers['Content-Disposition'], 'attachment; filename="attachment.pdf"')
+        self.assertEqual(headers['X-Content-Type-Options'], 'nosniff')
+
+    def test_the_served_bytes_come_from_one_checked_handle(self):
+        relative = 'work-orders/000001/order.md'
+        expected = (self.desk / relative).read_bytes()
+        self.assertEqual(desk_view.read_desk_file(self.desk, 'order', '000001', relative), expected)
+        real = os.fstat
+
+        def changed(**fields):
+            def fstat(fd):
+                info = list(real(fd))
+                for index, value in fields.items():
+                    info[int(index[1:])] = value
+                return os.stat_result(info)
+            return fstat
+        # stat_result order: mode, ino, dev, nlink, uid, gid, size, ...
+        for label, fields in (('another file swapped in', {'i1': os.lstat(self.desk / relative).st_ino + 1}),
+                              ('a second hard link', {'i3': 2}),
+                              ('grown past the cap', {'i6': desk_view.MAX_DESK_FILE_BYTES + 1}),
+                              ('not a regular file', {'i0': 0o040000})):
+            with self.subTest(label), unittest.mock.patch.object(desk_view.os, 'fstat', changed(**fields)):
+                self.assertIsNone(desk_view.read_desk_file(self.desk, 'order', '000001', relative))
+        status, _, body = self.get('/desk-file/000001/order')
+        self.assertEqual((status, body), (200, expected))
 
     def test_a_file_swapped_after_listing_is_checked_again_when_served(self):
         self.assertEqual(self.get('/desk-file/000001/order')[0], 200)
