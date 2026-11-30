@@ -19,6 +19,25 @@ test('moving targets are projected onto the current local eye axes',()=>{
   assert.equal(r.pose.gazeY,0);
 });
 
+test('Pixel and Sonny follow painted tube travel and pitch down over the review sheet',()=>{
+  for(const character of ['pixel','nexus']){
+    const a=createAwareness({character});
+    const follow=(x,y,contact)=>steps(a,40,{target:{x,y,contact}}).pose;
+    const high=follow(100,70,'left'),low=follow(270,465,'left');
+    assert.equal(high.viewWeights.left,1);
+    assert.ok(high.gazeY<-.65&&high.tilt>6);
+    assert.ok(low.gazeY>.5&&low.tilt< -5);
+    a.observe({id:'role',kind:'director',point:{x:450,y:64}});
+    const tray=follow(890,655,'sheet');
+    assert.equal(tray.viewWeights.working,1);
+    assert.ok(tray.gazeX>0&&tray.gazeY>.85&&tray.tilt< -7);
+    const outlet=follow(1434,110,'right');
+    assert.equal(outlet.viewWeights.right,1);
+    assert.ok(outlet.gazeX>.9&&outlet.gazeY<-.7&&outlet.tilt< -7);
+    assert.deepEqual(a.sample({...input,target:{x:1434,y:110,contact:'right'},reducedMotion:true}).pose,{});
+  }
+});
+
 test('eyes lead head turns, source priority wins, then eyes reacquire the moving nib for all robots',()=>{
   for(const character of robots){
     const a=createAwareness({character,seed:'replay'});
