@@ -52,7 +52,7 @@
           <h2>Audio</h2>
           <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" title="Disable local workshop sounds">Sound on</button>
           <div class="music-control"><label for="music-volume">Music volume <output id="music-volume-value" for="music-volume">100%</output></label><input id="music-volume" type="range" min="0" max="100" value="100" aria-describedby="music-status"><span id="music-status" role="status">Choose music during setup to use the automatic soundtrack.</span></div>
-          <p><a href="./music-setup.html" target="_blank" rel="noopener">Choose music folders</a></p>
+          <button id="music-next" type="button" aria-describedby="music-status" disabled>Next track</button>
           <p id="sound-status" role="status">Sound is on.</p>
           <div class="sound-mixer">
             <label for="sound-master">Overall volume <input id="sound-master" data-sound-gain="master" type="range" min="0" max="100" value="72"></label>
@@ -60,6 +60,7 @@
             <label for="sound-foley">Paper &amp; pen <input id="sound-foley" data-sound-gain="foley" type="range" min="0" max="100" value="80"></label>
             <label for="sound-robot">Robot voice &amp; movement <input id="sound-robot" data-sound-gain="robot" type="range" min="0" max="100" value="58"></label>
             <label for="sound-roles">Director &amp; Continuity <input id="sound-roles" data-sound-gain="roles" type="range" min="0" max="100" value="85"></label>
+            <label for="sound-weather">Weather volume <input id="sound-weather" data-sound-gain="weather" type="range" min="0" max="100" value="50"></label>
           </div>
         </section>
         <section class="workshop-options" id="view-options" aria-label="View" hidden>

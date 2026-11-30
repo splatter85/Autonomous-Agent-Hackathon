@@ -48,8 +48,8 @@ if(STUDIO_MODE){
  document.head.append(style);
 }
 function silentStudioDj(){
- const state={volume:0,status:'disabled',message:'Automatic soundtrack disabled in the test studio.'};
- return {start(){},dispose(){},observe(){},duckFor(){},clearDuck(){},unlock(){},setVolume(){return 0;},getBeatPhase(){return null;},getPerformancePlayback(){return null;},getAudibleTrack(){return null;},sampleMusicPulse(){return 0;},getState(){return {...state};},getVolume(){return 0;}};
+ const state={volume:0,status:'disabled',message:'Automatic soundtrack disabled in the test studio.',nextTrackAvailable:false,nextTrackPending:false};
+ return {start(){},dispose(){},observe(){},duckFor(){},clearDuck(){},unlock(){},setVolume(){return 0;},requestNextTrack(){return false;},getBeatPhase(){return null;},getPerformancePlayback(){return null;},getAudibleTrack(){return null;},sampleMusicPulse(){return 0;},getState(){return {...state};},getVolume(){return 0;}};
 }
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const uiLifetime=new AbortController();
@@ -223,7 +223,12 @@ let wardrobeOverlay={},wardrobeBasePose=null,studioWardrobe=null;
 const deskProps=createDeskProps({scene,onCue:(name,options)=>cue(name,options)});
 let deskOverlay={},maintenance=null,deskReturn=null,deskSerial=0,deskActionKey='';
 const idlePerformance=createIdlePerformance({scene,restingPen:A.restingPen,putPen:p=>put('pen',p),onCue:({cue:name,position,...event})=>cue(name,{...event,x:position?.x})});
-const dj=STUDIO_MODE?silentStudioDj():createAutomaticDj({onStatus(status){const control=$('#music-volume');if(control){control.value=Math.round(status.volume*100);$('#music-volume-value').value=Math.round(status.volume*100)+'%';$('#music-status').textContent=status.message;}}});
+const dj=STUDIO_MODE?silentStudioDj():createAutomaticDj({onStatus(status){
+ const control=$('#music-volume');
+ if(control){control.value=Math.round(status.volume*100);$('#music-volume-value').value=Math.round(status.volume*100)+'%';$('#music-status').textContent=status.message;}
+ const next=$('#music-next');
+ if(next)next.disabled=!status.nextTrackAvailable;
+}});
 const visualTrace=[];
 let receivingSample=null,receivingOverlay={},receivingSerial=0,lastReceivingAcknowledgment=null;
 const receivingEquipment=installReceivingEquipment(svg);
@@ -1783,6 +1788,7 @@ function updateWorkload(){
  dj.observe({version:1,scope:'demo-'+demoGeneration,sequence:++demoProjectionSequence,mode:'demo',state:['paused','stopped'].includes(demoTransport)?demoTransport:active?'active':'idle',pending:state.queued.length,ttlMs:60000});
 }
 listen($('#music-volume'),'input',event=>{const value=dj.setVolume(Number(event.target.value)/100);if(value===0){clearDance('muted');clearMusicMotion();renderRig();}$('#music-volume-value').value=Math.round(value*100)+'%';if(value>0)dj.unlock();});
+listen($('#music-next'),'click',()=>dj.requestNextTrack());
 listen($('#office-life'),'change',()=>{cancelLife();sound.cancelDecorative();sound.setAmbientRoom(null);if(!$('#office-life').checked)clearAtmosphere();microOverlay={};renderRig();});
 listen($('#preview-life'),'click',()=>{if(deskSnapshot()){$('#life-preview-status').textContent='Let this desk moment finish, or use Stop to put it away.';return;}if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;cancelLife();sound.cancelDecorative();const kind=$('#life-kind').value;if(['desk-top','desk-keepsake','wrist-check','duck-squeak'].includes(kind)){if(!beginDesk(kind,{preview:true})){$('#life-preview-status').textContent='Desk play waits for a clear, quiet idle desk. Reset the sample to preview.';return;}}else life.preview(kind);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged; previews do not unlock discoveries.';});
 function dispose(){if(disposed)return;if(STUDIO_MODE)studioRuntime?.api.command('stop');clearMusicMotion();clearDance('disposed');studioDance=null;receiving.dispose();receivingEquipment.dispose();statusResizeObserver?.disconnect();interruptPresentation('disposed',{force:true});cancelDesk();deskProps.dispose();clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();countryWardrobe.dispose();dj.dispose();sound.dispose();}

@@ -349,7 +349,11 @@ test('audio owner resumes only when allowed, schedules EQ/tempo on audio time an
     // Rapid newer pressure coalesces; completing the fade relies on context time.
     dj.observe(observation(2, 10, 'active', { scope: 'new/run/worker/queue' }));
     assert.deepEqual(dj.getState().planned, plan);
+    assert.equal(dj.requestNextTrack(), true);
+    assert.equal(dj.getState().nextTrackPending, true);
+    assert.deepEqual(dj.getState().planned, plan, 'button keeps the handoff already scheduled');
     context.currentTime = plan.startsAt + 1;
+    await until(() => !dj.getState().nextTrackPending);
     assert.equal(dj.getState().trackId, 'ramp-a', 'existing handoff presentation contract');
     assert.equal(dj.getAudibleTrack(), outgoing, 'outgoing gain is still dominant');
     context.currentTime = (plan.startsAt + plan.endsAt) / 2;
@@ -372,6 +376,63 @@ test('audio owner resumes only when allowed, schedules EQ/tempo on audio time an
     dj.unlock();
     assert.equal(dj.observe(observation(3, 12)), false);
     assert.equal(reports.length, reportCount);
+  } finally {
+    dj.dispose();
+  }
+});
+
+test('Next track queues one early DJ handoff and unlocks only after the next source starts', async () => {
+  const context = new AudioContext(true);
+  const config = {version:1, tracks:[item('calm-a',120), item('calm-b',120)],
+    groups:{calm:['calm-a','calm-b'],ramp:[],high:[]}};
+  const dj = createAutomaticDj({contextFactory:()=>context,locks:singleLock(),storage:null,
+    random:()=>0,fetchFile:fetchFixture(config),tickInterval:5,inspectDuration:async()=>40});
+  try {
+    dj.start();
+    await until(() => context.sources.length === 1);
+    context.currentTime = 16;
+    assert.equal(dj.getState().nextTrackAvailable, true);
+    assert.equal(dj.requestNextTrack(), true);
+    assert.equal(dj.getState().nextTrackAvailable, false);
+    assert.equal(dj.getState().nextTrackPending, true);
+    assert.equal(dj.requestNextTrack(), false);
+    await until(() => Boolean(dj.getState().planned));
+    const plan = dj.getState().planned;
+    assert.equal(plan.successorId, 'calm-b');
+    assert.ok(['beat-eq', 'fade'].includes(plan.technique));
+    assert.ok(plan.startsAt > 16 && plan.endsAt < context.sources[0].stops[0]);
+    assert.ok(plan.endsAt > plan.startsAt && context.sources[0].stops.at(-1) === plan.endsAt);
+    context.currentTime = plan.startsAt;
+    assert.equal(dj.getState().nextTrackPending, true);
+    context.currentTime += .05;
+    await until(() => dj.getState().nextTrackAvailable);
+    assert.equal(dj.getState().nextTrackPending, false);
+    assert.deepEqual(dj.getState().planned, plan, 'the current fade is still running');
+    assert.equal(context.sources.length, 2);
+  } finally {
+    dj.dispose();
+  }
+});
+
+test('failed alternatives leave the current song playing and disable Next track', async () => {
+  const context = new AudioContext(true);
+  const config = {version:1, tracks:[item('calm-a',120), item('calm-b',120)],
+    groups:{calm:['calm-a','calm-b'],ramp:[],high:[]}};
+  const dj = createAutomaticDj({contextFactory:()=>context,locks:singleLock(),storage:null,now:()=>0,
+    random:()=>0,fetchFile:fetchFixture(config,new Set(['music/calm-b.wav'])),tickInterval:5,inspectDuration:async()=>40});
+  try {
+    dj.start();
+    await until(() => context.sources.length === 1);
+    context.currentTime = 16;
+    assert.equal(dj.requestNextTrack(), true);
+    await until(() => !dj.getState().nextTrackPending);
+    assert.equal(dj.getState().status, 'playing');
+    assert.equal(dj.getState().trackId, 'calm-a');
+    assert.equal(dj.getState().planned, null);
+    assert.equal(dj.getState().nextTrackAvailable, false);
+    assert.equal(dj.requestNextTrack(), false);
+    assert.equal(context.sources.length, 1);
+    assert.equal(context.sources[0].stops.length, 1, 'natural stop remains scheduled');
   } finally {
     dj.dispose();
   }

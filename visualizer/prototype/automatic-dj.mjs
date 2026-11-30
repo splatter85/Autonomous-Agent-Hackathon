@@ -345,6 +345,7 @@ export function createAutomaticDj({
   let analysisLifetime = new AbortController();
   let current;
   let handoff;
+  let nextTrackFrom = null;
   let masterFadeEnd = 0;
   let lastReport = '';
   let duckUntil=-Infinity,duckAmount=1;
@@ -368,9 +369,12 @@ export function createAutomaticDj({
   function getState() {
     const code = status();
     const presented = handoff?.at <= (context?.currentTime ?? -1) ? handoff.to : current;
-    return { status: code, message: messages[code], volume: config?.selected === false ? 0 : volume,
+    const nextTrackPending = Boolean(nextTrackFrom);
+    return { status: code, message: nextTrackPending ? 'Next track queued.' : messages[code],
+      volume: config?.selected === false ? 0 : volume,
       target: pressure.target, pressureReason: pressure.reason, mode: pressure.mode,
       context: context?.state ?? 'none', ownsPlayback: Boolean(releaseLock), trackId: presented?.track.id ?? null,
+      nextTrackAvailable: !nextTrackPending && canRequestNext(presented, code), nextTrackPending,
       planned: handoff ? { technique: handoff.technique, successorId: handoff.to.track.id,
         startsAt: handoff.at, endsAt: handoff.end, rate: handoff.rate } : null };
   }
@@ -515,6 +519,7 @@ export function createAutomaticDj({
     loading?.controller.abort();
     loading = null;
     standby = null;
+    nextTrackFrom = null;
     handoff?.to.close();
     handoff = null;
     current?.close();
@@ -555,20 +560,35 @@ export function createAutomaticDj({
     });
   }
 
-  function select() {
-    let retainedGroup = current?.group ?? cachedGroup;
+  function select(from = current, distinct = false, pickRandom = random) {
+    let retainedGroup = from?.group ?? cachedGroup;
     if (retainedGroup && config.fallback[pressure.target].includes(retainedGroup)) retainedGroup = null;
     const groups = new Set([pressure.target, ...config.fallback[pressure.target]]);
     if (retainedGroup) groups.add(retainedGroup);
-    const options = {current:current?.track,recent,failed,random};
+    const options = {current:from?.track,recent,failed,random:pickRandom};
+    const pick = tracks => chooseTrack(distinct ? tracks.filter(track => track.id !== from.track.id) : tracks, options);
     for (const group of groups) {
       const interludes = group===pressure.target ? config.interludes[group] : [];
-      const due = current?.group===group && ordinaryTracks>=ORDINARY_TRACKS_PER_INTERLUDE;
-      const track = (due && chooseTrack(interludes,options)) ||
-        chooseTrack(config.groups[group],options) || chooseTrack(interludes,options);
+      const due = from?.group===group && ordinaryTracks>=ORDINARY_TRACKS_PER_INTERLUDE;
+      const track = (due && pick(interludes)) || pick(config.groups[group]) || pick(interludes);
       if (track) return {track,group};
     }
     return null;
+  }
+
+  function canRequestNext(from, code) {
+    if (!from || (code !== 'playing' && code !== 'degraded') || browserDocument?.hidden ||
+        pageCached || !releaseLock) return false;
+    if (handoff && handoff.to !== from && !handoff.to.ended && handoff.to.track.id !== from.track.id) return true;
+    return Boolean(select(from, true, () => 0));
+  }
+
+  function requestNextTrack() {
+    const from = handoff?.at <= (context?.currentTime ?? -1) ? handoff.to : current;
+    if (nextTrackFrom || !canRequestNext(from, status())) return false;
+    nextTrackFrom = from;
+    tick();
+    return true;
   }
 
   async function load(selection, controller) {
@@ -643,6 +663,9 @@ export function createAutomaticDj({
   function tickAudio() {
     if (!releaseLock || !volume || context?.state !== 'running') return;
     const at = context.currentTime;
+    const presented = handoff?.at <= at ? handoff.to : current;
+    if (nextTrackFrom && presented && !presented.ended && at > presented.startAt &&
+        at < presented.endAt && presented.track.id !== nextTrackFrom.track.id) nextTrackFrom = null;
     if (handoff) {
       if (at < handoff.tail) return;
       current.close();
@@ -657,7 +680,10 @@ export function createAutomaticDj({
     for (const [id, expires] of failed) {
       if (now() >= expires) failed.delete(id);
     }
-    const selection = select();
+    let selection = nextTrackFrom ? select(nextTrackFrom, true) : null;
+    if (nextTrackFrom && !selection) nextTrackFrom = null;
+    selection ??= select();
+    if (nextTrackFrom && standby?.track.id === nextTrackFrom.track.id) standby = null;
     if (standby && standby.target !== pressure.target) {
       if (!selection || standby.track.id !== selection.track.id) standby = null;
       else standby = { ...standby, group: selection.group, target: pressure.target };
@@ -685,8 +711,9 @@ export function createAutomaticDj({
       }
       return;
     }
-    if (standby && current && (changing || current.endAt - at <= naturalPlanAhead)) {
-      const plan = planHandoff(current, standby, at, changing);
+    const earlyHandoff = changing || Boolean(nextTrackFrom);
+    if (standby && current && (earlyHandoff || current.endAt - at <= naturalPlanAhead)) {
+      const plan = planHandoff(current, standby, at, earlyHandoff);
       if (plan.at - at <= DJ_AUDIO.maxBoundaryWait) {
         const incoming = standby;
         standby = null;
@@ -700,7 +727,7 @@ export function createAutomaticDj({
       return;
     }
     if (loading || decoding || standby || !selection) return;
-    if (!current || changing || current.endAt - at <= decodeAhead) {
+    if (!current || earlyHandoff || current.endAt - at <= decodeAhead) {
       if (current?.track.id === selection.track.id) {
         standby = { ...selection, in: selection.track.in, out: selection.track.out ?? current.buffer.duration,
           buffer: current.buffer, performanceGrid: current.performanceGrid, target: pressure.target };
@@ -783,7 +810,10 @@ export function createAutomaticDj({
     const next = Math.min(1, Math.max(0, value));
     if (next !== volume) {
       volume = next;
-      if (!volume) bus?.meter.reset();
+      if (!volume) {
+        nextTrackFrom = null;
+        bus?.meter.reset();
+      }
       try { storage?.setItem(volumeKey, String(volume)); } catch {}
       setMaster();
     }
@@ -839,7 +869,7 @@ export function createAutomaticDj({
       if (accepted) tick();
       return accepted;
     },
-    unlock, setVolume, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,getAudibleTrack,getPerformancePlayback,sampleMusicPulse,
+    unlock, setVolume, requestNextTrack, getState, getVolume: () => getState().volume,duckFor,clearDuck,getBeatPhase,getAudibleTrack,getPerformancePlayback,sampleMusicPulse,
     dispose() {
       if (disposed) return;
       disposed = true;

@@ -5,7 +5,9 @@ import {takeVariation,fatiguePolicy,synthesizeAmbience} from './polish.mjs';
 import {officeStorySamples} from './office-story-audio.mjs';
 // Original Workshop Foley. Every sample is computed locally from these score recipes.
 // Durations are seconds. Gains are linear. No sampled recordings or network assets.
-export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85});
+export const SOUND_GAINS = Object.freeze({master:.72, machinery:.82, foley:.8, robot:.58, roles:.85, weather:.5});
+const weatherCategories = ['machinery', 'foley'];
+const weatherBus = category => 'weather-' + category;
 const definitions = {
   intake: ['machinery', 1.63, .50], outlet: ['machinery', 1.80, .48], impact: ['machinery', .19, .46],
   'counter-click':['machinery',.075,.25],
@@ -343,7 +345,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
         let buffer=weatherBuffers.get(kind);
         if(!buffer){const data=synthesizeWeatherBed(kind);buffer=ctx.createBuffer(1,data.length,12000);buffer.copyToChannel(data,0);weatherBuffers.set(kind,buffer);}
         source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;gain=ctx.createGain();gain.gain.value=0;
-        source.connect(gain);gain.connect(buses.get('machinery'));source.start(ctx.currentTime);
+        source.connect(gain);gain.connect(buses.get(weatherBus('machinery')));source.start(ctx.currentTime);
         weatherVoice={kind,source,gain,level:-1};
       }catch{try{source?.disconnect();gain?.disconnect();}catch{}return false;}
     }
@@ -440,8 +442,15 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       bounded.curve = Float32Array.from({length:1025}, (_,i) => clamp(2*i/1024-1, -.89, .89));
       mix.connect(limiter); limiter.connect(bounded); bounded.connect(candidate.destination);
       const connected = new Map();
-      for (const key of Object.keys(gains).filter(key => key !== 'master')) {
+      for (const key of Object.keys(gains).filter(key => key !== 'master' && key !== 'weather')) {
         const bus = candidate.createGain(); bus.gain.value = gains[key]; bus.connect(mix); connected.set(key,bus);
+      }
+      // Keep the original category mix and let one control trim all weather.
+      for (const category of weatherCategories) {
+        const bus = candidate.createGain();
+        bus.gain.value = gains.weather;
+        bus.connect(connected.get(category));
+        connected.set(weatherBus(category), bus);
       }
       const listener = () => onStateChange(candidate);
       candidate.addEventListener?.('statechange', listener);
@@ -502,11 +511,11 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
   function setGain(key, value) {
     if (!Object.hasOwn(gains,key) || !Number.isFinite(value)) return;
     gains[key] = clamp(value,0,1);
-    const node = key === 'master' ? master : buses.get(key);
-    if (node) {
-      try { node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012); }
-      catch (error) { fail(error); }
-    }
+    if (!ctx) return;
+    const nodes = key === 'weather' ? weatherCategories.map(category=>buses.get(weatherBus(category))) :
+      [key === 'master' ? master : buses.get(key)];
+    try { for (const node of nodes) node.gain.setTargetAtTime(gains[key], ctx.currentTime, .012); }
+    catch (error) { fail(error); }
   }
   function reset(nextEpoch,{preserveWeather=false}={}) { if(preserveWeather){cancelVoices(false);stopAmbient();}else cancel(); epoch = nextEpoch; seen.clear(); last.clear(); paused = false; notify(); }
   function cue(name, {id, epoch: token, position, x = position?.x ?? 768, endX = x, travelRoute, easedTravel=false,
@@ -535,7 +544,8 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
     const cohort = budget?'quiet-'+budget[0]:reduced?'reduced-role':name;
     const fatigue=optional&&(['desk-personality','courier-foot','receiving-feed','office-story'].includes(budget?.[0])||['thought','hum','surprise'].includes(name))?fatiguePolicy(optionalCount,now-(audibleSince??now)):{gain:1,spacing:1};
     const spacing = budget?budget[1]*fatigue.spacing:category==='roles'?(reduced?850:1200):name==='servo'?450:0;
-    if (level===0 || gains.master===0 || gains[category]===0) return note('muted');
+    const weather = budget?.[0] === 'weather';
+    if (level===0 || gains.master===0 || gains[category]===0 || (weather && gains.weather===0)) return note('muted');
     if (now-(last.get(cohort)??-Infinity)<spacing || active.size>=12) return note('coalesced');
     if (optional) {
       const live=[...active].filter(voice=>voice.decorative&&voice.until>now);
@@ -582,7 +592,7 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       } else {
         pan.pan.linearRampToValueAtTime(row.endPan,start+buffer.duration);
       }
-      source.connect(pan); pan.connect(gate); gate.connect(buses.get(category));
+      source.connect(pan); pan.connect(gate); gate.connect(buses.get(weather ? weatherBus(category) : category));
       const voice = {id,name,source,gate,level:appliedLevel,decorative:optional,until:now+buffer.duration*1000,cleanup() {
         active.delete(voice); releasing.delete(voice); source.onended = null;
         source.disconnect(); pan.disconnect(); gate.disconnect();

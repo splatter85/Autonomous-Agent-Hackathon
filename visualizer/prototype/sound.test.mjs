@@ -8,7 +8,7 @@ function mockAudio({initialState = 'running', resume} = {}) {
   let clock = 10, contexts = 0;
   const sources=[], panners=[];
   const parameter=()=>({value:1,setValueAtTime(value){this.value=value;},ramps:[],linearRampToValueAtTime(value,at){this.value=value;this.ramps.push({value,at});},cancelScheduledValues(){},setTargetAtTime(value){this.value=value;}});
-  const node=()=>({connect(){},disconnect(){}});
+  const node=()=>({connect(destination){this.connectedTo=destination;},disconnect(){}});
   const ctx={state:initialState,currentTime:1,destination:node(),createWaveShaper:node,
     createGain:()=>({...node(),gain:parameter()}),
     createStereoPanner(){const panner={...node(),pan:parameter()};panners.push(panner);return panner;},
@@ -114,6 +114,36 @@ test('scene panning clamps, gains are bounded, voices detach and repeat takes re
   event('outlet','route',{x:1300,endX:1700});const [row]=sound.trace();assert.ok(row.endPan>row.pan&&row.endPan<1);assert.equal(row.disposition,'played');
   sources[0].onended();assert.equal(sound.snapshot().active,0);const sink=sound.createCaptureStream();sink.release();sink.release();
   for(let i=0;i<20;i++){event('paper','p'+i);sources.at(-1).onended();}assert.ok(sound.snapshot().cached<=5);
+});
+
+test('weather gain starts at half its previous mix and trims beds and cues without affecting other sounds',async()=>{
+  const {sound,event,sources,advance}=mockAudio();
+  await sound.setEnabled(true);
+  assert.equal(sound.snapshot().gains.weather,.5);
+  assert.equal(sound.setWeather('rain',.8),true);
+  const rain=sources.at(-1);
+  const weatherMachinery=rain.connectedTo.connectedTo;
+  assert.equal(weatherMachinery.gain.value,.5);
+  assert.equal(weatherMachinery.connectedTo.gain.value,SOUND_GAINS.machinery);
+  assert.equal(event('weather-thunder','storm'),true);
+  assert.equal(sources.at(-1).connectedTo.connectedTo.connectedTo,weatherMachinery);
+  sources.at(-1).onended();
+  advance(8200);
+  assert.equal(event('weather-birds','flock'),true);
+  const weatherFoley=sources.at(-1).connectedTo.connectedTo.connectedTo;
+  assert.equal(weatherFoley.gain.value,.5);
+  assert.equal(weatherFoley.connectedTo.gain.value,SOUND_GAINS.foley);
+  assert.equal(event('paper','page'),true);
+  assert.equal(sources.at(-1).connectedTo.connectedTo.connectedTo,weatherFoley.connectedTo);
+  sound.setGain('weather',0);
+  assert.deepEqual([weatherMachinery.gain.value,weatherFoley.gain.value],[0,0]);
+  assert.equal(event('weather-thunder','later-storm'),false);
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+  assert.equal(event('printer','printed-page'),true);
+  assert.equal(sources.at(-1).connectedTo.connectedTo.connectedTo,weatherMachinery.connectedTo);
+  sound.setGain('weather',1);
+  assert.deepEqual([weatherMachinery.gain.value,weatherFoley.gain.value],[1,1]);
+  assert.equal(rain.stopTime,undefined,'volume changes keep the existing bed');
 });
 
 test('desk contacts share the quiet budget, retain surface acoustics and yield to work',async()=>{
