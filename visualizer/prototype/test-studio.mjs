@@ -2,7 +2,7 @@ import {CAPTURE_RECIPES, INSPECTION_VIEWS} from './test-studio-inspector.mjs';
 import {STUDIO_EVENTS, STUDIO_MODULES} from './test-studio-catalog.mjs';
 import {CHARACTER_DISPLAY_NAMES} from './appearance.js';
 import {ROOM_CHOICES} from './environment.js';
-import {MACHINE_CHOICES, PIPE_CHOICES} from './receiving-equipment.mjs';
+import {DEFAULT_RECEIVING_STYLE_PRESET, RECEIVING_STYLE_PRESETS} from './receiving-equipment.mjs';
 import {classifyStudioEntry, DEFAULT_LIBRARY_VIEW, LAUNCH_FAMILIES, matchesLaunchFamily, QUICK_SCENES, studioEntryContext} from './test-studio-ux.mjs';
 import {mountStudioMusic} from './studio-music.mjs';
 import {anchorMusicVolume} from './music-volume-control.mjs';
@@ -24,7 +24,7 @@ const searchText = new Map(STUDIO_EVENTS.map(entry => [entry.id, [
   entry.id, entry.label, modulesById.get(entry.module), ...entry.phases, ...entry.requires, entry.source,
 ].join(' ').toLowerCase()]));
 const frameURL = './index.html?studio=1';
-const sceneKeys = ['character', 'room', 'machine', 'inbound', 'outbound'];
+const sceneKeys = ['character', 'room', 'preset'];
 const stagedFields = new Set(), sceneTileViews = new Map();
 
 let bridge = null;
@@ -85,23 +85,25 @@ function addSceneField(container, key, labelText, choices, defaultId) {
 const characters = Object.entries(CHARACTER_DISPLAY_NAMES).map(([id, label]) => ({id, label}));
 addSceneField($('scene-fields'), 'character', 'Character', characters, 'pixel');
 addSceneField($('scene-fields'), 'room', 'Room', ROOM_CHOICES, 'bright');
-addSceneField($('style-fields'), 'machine', 'Intake machine', MACHINE_CHOICES, 'retro');
-addSceneField($('style-fields'), 'inbound', 'Incoming pipe', PIPE_CHOICES, 'classic');
-addSceneField($('style-fields'), 'outbound', 'Outgoing pipe', PIPE_CHOICES, 'classic');
+addSceneField($('style-fields'), 'preset', 'Equipment preset', RECEIVING_STYLE_PRESETS, DEFAULT_RECEIVING_STYLE_PRESET);
 $('reduced-motion').checked = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 for (const module of STUDIO_MODULES) $('module-filter').add(new Option(module.label, module.id));
 
 function context() {
   const fields = Object.fromEntries(sceneKeys.map(key => [key, $('scene-' + key).value]));
-  return {...fields, sound: $('sound').checked, reducedMotion: $('reduced-motion').checked,
+  const {preset, ...scene}=fields;
+  const equipment=RECEIVING_STYLE_PRESETS.find(choice=>choice.id===preset);
+  const parts=equipment?{machine:equipment.machine,inbound:equipment.inbound,outbound:equipment.outlet}:{};
+  return {...scene,...parts, sound: $('sound').checked, reducedMotion: $('reduced-motion').checked,
     speed: visualSpeed};
 }
 
 function syncSceneFields(state) {
   if (!bridge || pending) return;
   const styles = state.styles || {};
-  const values = {character: state.character, room: state.room, machine: styles.machine,
-    inbound: styles.inbound, outbound: styles.outlet ?? styles.outbound};
+  const preset=RECEIVING_STYLE_PRESETS.find(choice=>choice.machine===styles.machine &&
+    choice.inbound===styles.inbound && choice.outlet===(styles.outlet ?? styles.outbound));
+  const values = {character: state.character, room: state.room, preset: preset?.id};
   for (const key of sceneKeys) {
     if (values[key] && !stagedFields.has(key)) {
       const select=$('scene-' + key);

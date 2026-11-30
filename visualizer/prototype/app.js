@@ -1813,7 +1813,7 @@ for(const choice of ROOM_CHOICES){
 }
 const materialNames={}, sceneTileViews=new Map();
 function addSceneTiles(select,kind){
- if(!STUDIO_MODE)sceneTileViews.set(select.id,mountSceneChoiceTiles(select,kind,{signal:uiLifetime.signal}));
+ if(!STUDIO_MODE&&!select.closest('label')?.hidden)sceneTileViews.set(select.id,mountSceneChoiceTiles(select,kind,{signal:uiLifetime.signal}));
 }
 function syncSceneTiles(id){sceneTileViews.get(id)?.();}
 const receivingStyle=$('#receiving-style');
