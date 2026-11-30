@@ -26,6 +26,13 @@ export const PIPE_CHOICES = catalog([
   ['legacy','Original pipe'], ['classic','Classic pneumatic'],
   ['industrial','Industrial conduit'], ['transit','Futuristic transit']
 ]);
+export const DEFAULT_RECEIVING_STYLE_PRESET = 'retro';
+export const RECEIVING_STYLE_PRESETS = Object.freeze([
+  Object.freeze({id:'legacy',label:'Original',machine:'legacy',inbound:'legacy',outlet:'legacy'}),
+  Object.freeze({id:'retro',label:'Retro Mechanical',machine:'retro',inbound:'classic',outlet:'classic'}),
+  Object.freeze({id:'industrial',label:'Industrial',machine:'industrial',inbound:'industrial',outlet:'industrial'}),
+  Object.freeze({id:'smart',label:'Futuristic',machine:'smart',inbound:'transit',outlet:'transit'})
+]);
 
 const ns = 'http://www.w3.org/2000/svg';
 function add(parent, tag, attrs = {}, text) {
