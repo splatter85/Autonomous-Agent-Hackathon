@@ -122,15 +122,27 @@ test('every cast right hand closes around the narrow party popper at its own dig
         const [straight,fold]=digit.children;
         assert.equal(straight.children[0].attrs.display,'none');
         assert.equal(fold.attrs.display,'inline');
-        const [,angle,scale]=fold.children[0].attrs.transform.match(/rotate\(([-.\d]+)\) scale\(1 ([-.\d]+)\)/).map(Number);
-        return {angle,scale};
+        const distal=fold.children[0];
+        const [,angle,scale]=distal.attrs.transform.match(/rotate\(([-.\d]+)\) scale\(1 ([-.\d]+)\)/).map(Number);
+        const [native,cap]=distal.children;
+        assert.equal(native.attrs.display,'none','unturned atlas tip is not layered over the wrap');
+        assert.equal(cap?.attrs.display,'inline');
+        assert.ok(cap.children.some(segment=>segment.attrs['stroke-linecap']==='round'),'inset plate uses a rounded edge');
+        const pivot=distal.attrs.transform.match(/^translate\(([-.\d]+) ([-.\d]+)\)/).slice(1).map(Number);
+        assert.equal(cap.attrs.transform,'translate('+pivot.join(' ')+')','the squashed pad remains mounted on its native hinge');
+        return {angle,scale,pivot};
       });
     };
     const half=bends(.5),full=bends(1);
     for(const [i,f] of full.entries()){
       assert.equal(f.angle,half[i].angle*2);
-      assert.ok(Math.abs(f.angle)>=53&&Math.abs(f.angle)<=74);
-      assert.ok(f.scale>.6&&f.scale<.85);
+      assert.deepEqual(f.pivot,half[i].pivot);
+      const delta=f.pivot[0]-spec.right[3][0], expectedDirection=Math.sign(delta)||1;
+      assert.equal(Math.sign(f.angle),expectedDirection,'the hinge bends toward the actual grip, not the neighboring finger');
+      assert.equal(Math.abs(f.angle),62+18*i/(full.length-1));
+      const expectedProjection=1-(.28+.16*i/(full.length-1));
+      assert.ok(Math.abs(f.scale-expectedProjection)<.00001);
+      assert.ok(Math.abs(f.scale-(2*half[i].scale-1))<.00001,'foreshortening eases from the open finger');
     }
     assert.ok(full.some(f=>f.angle<0)&&full.some(f=>f.angle>0),'digits close from both sides of the tube');
     update('capsule',1);

@@ -268,11 +268,14 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const articulation=element(thumb,'g');
       sprite(element(articulation,'g',{'clip-path':'url(#'+uid+'-thumb-outline)'}),'rightPalm');
       setPalmThumb=(mode,amount)=>{
-        const raised=mode==='thumbs-up'&&amount>0;
-        thumb.setAttribute('display',raised?'inline':'none');
-        if(raised){
+        const raised=mode==='thumbs-up'&&amount>0, cylinder=mode==='popper'&&amount>0;
+        thumb.setAttribute('display',raised||cylinder?'inline':'none');
+        if(raised||cylinder){
           palmFace.setAttribute('clip-path','url(#'+uid+'-palm-outline)');
-          articulation.setAttribute('transform',`rotate(${98*amount} 365 649)`);
+          const turn=(raised?98:-55)*amount;
+          const foreshorten=cylinder?1-.29*amount:1;
+          const padX=365+(cylinder?5*amount:0),padY=649-(cylinder?3*amount:0);
+          articulation.setAttribute('transform',`translate(${padX} ${padY}) rotate(${turn}) scale(1 ${foreshorten}) translate(-365 -649)`);
         } else palmFace.removeAttribute('clip-path');
       };
     }else sprite(palm,side+'Palm');
@@ -405,7 +408,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       arm.fingers.setAttribute('opacity',1-alternateHand);
       const [gx,gy]=srcGrip;
       const sonnyPen=character==='nexus'&&side==='right'&&mode==='pen';
-      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22,popper:.22,pistol:.32}:{sheet:.28,pen:.48,capsule:.38,popper:.19,pistol:.42})[mode]??0;
+      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22,popper:.32,pistol:.32}:{sheet:.28,pen:.48,capsule:.38,popper:.27,pistol:.42})[mode]??0;
       // The opposed-digit salute is articulated at each knuckle; avoid
       // rotating its whole hand a second time around the contact origin.
       const knuckleTurn=mode==='thumbs-up'?0:amount*(side==='left'?-5:5);

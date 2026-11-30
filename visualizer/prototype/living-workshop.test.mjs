@@ -119,6 +119,9 @@ test('party popper transfers at the exact desktop coordinate only after the fing
   }
  }
  assert.equal(partyPopperFrame(.115).pose.rightGrip,'open');
+ assert.equal(partyPopperFrame(.14).pose.rightGrip,'popper','not the broad carrier grip');
+ assert.equal(partyPopperFrame(.14).owner,'desk','fingers close before lifting');
+ assert.equal(partyPopperFrame(.85).pose.rightGrip,'popper','ease pressure off the planted tube before withdrawing');
  assert.equal(partyPopperFrame(.87).pose.rightGrip,'open');
  assert.equal(partyPopperFrame(1),null);
 });
@@ -136,6 +139,18 @@ test('party popper tilts with a real fist, clears the countertop, and recoils af
   assert.ok(Math.abs(art.rotation-(grip.angle+40))<.000001);
   assert.deepEqual([art.x,art.y],[grip.x,grip.y]);
  }
+});
+
+test('party popper anticipates and withdraws visibly without moving the desk contact',()=>{
+ const braced=partyPopperFrame(.365), release=partyPopperFrame(.4), returning=partyPopperFrame(.915);
+ const joint=frame=>partyPopperAtGrip(pixelContact(frame.pose,'right'));
+ assert.ok(joint(braced).rotation<joint(release).rotation-5,'brace rotates distinct from the release');
+ assert.equal(joint(returning).scale,1);
+ assert.equal(returning.pose.rightGrip,'open');
+ assert.equal(returning.owner,'desk');
+ const clear=joint(returning), foot=returning.placement;
+ assert.ok(clear.y<foot.y-7,'open hand clears the rim before returning to rest');
+ assert.deepEqual(foot,release.placement,'desktop point is invariant while the hand is away');
 });
 
 test('party confetti falls and fades all the way out before the hand routine completes',()=>{

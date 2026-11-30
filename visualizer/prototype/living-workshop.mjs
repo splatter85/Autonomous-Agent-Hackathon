@@ -29,21 +29,23 @@ const POPPER_RELEASE=.4, CONFETTI_END=.92;
 const POPPER_GRASP=.16, POPPER_SETDOWN=.82;
 const POPPER_JOINTS=['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'];
 const popperPose=(rightShoulder,rightElbow,rightWrist)=>({rightShoulder,rightElbow,rightWrist,shiftX:0,lean:0,recline:0});
-const POPPER_PICKUP=popperPose(-30,-23,13), POPPER_LIFT=popperPose(-75,17,34),
- POPPER_RECOIL=popperPose(-72,16,34);
+const POPPER_PICKUP=popperPose(-30,-23,13), POPPER_LIFT=popperPose(-73,14,35),
+ POPPER_WINDUP=popperPose(-73,12,29), POPPER_PRESENT=popperPose(-75,17,34),
+ POPPER_RECOIL=popperPose(-72,16,34), POPPER_SETTLE=popperPose(-75,16,33),
+ POPPER_DISENGAGE=popperPose(-36,-23,17);
 // The cap and wrapper are drawn on the tube's own -Y axis. This single
 // roll relative to the curled fingers lets the tube turn with the fist.
 export const partyPopperAtGrip=grip=>propAtGrip(grip,{followAngle:true,angleOffset:40});
 const POPPER_SURFACE=partyPopperAtGrip(pixelContact(POPPER_PICKUP,'right'));
-export function partyPopperFrame(t,base={},character='pixel'){
+export function partyPopperFrame(t,base={}){
  if(!Number.isFinite(t)||t<0||t>=1)return null;
  const keys=[
-  [0,base,'Reach to the standing popper'],[.12,POPPER_PICKUP,'Close fingers around the base'],
-  [POPPER_GRASP,POPPER_PICKUP,'Lift from the desk'],[.315,POPPER_LIFT,'Hold the popper outward'],
-  [POPPER_RELEASE,POPPER_LIFT,'Release from the rim'],[.418,POPPER_RECOIL,'Ease the wrist back'],
-  [.49,POPPER_LIFT,'Watch the paper fall'],[.65,POPPER_LIFT,'Lower toward the desk'],
-  [POPPER_SETDOWN,POPPER_PICKUP,'Set the popper down'],[.87,POPPER_PICKUP,'Withdraw the open hand'],
-  [1,base,'Rest']
+  [0,base,'Reach to the standing popper'],[.12,POPPER_PICKUP,'Close fingers around the wrapper'],
+  [POPPER_GRASP,POPPER_PICKUP,'Lift from the desk'],[.31,POPPER_LIFT,'Turn the popper outward'],
+  [.365,POPPER_WINDUP,'Brace the grip just before the confetti'],[POPPER_RELEASE,POPPER_PRESENT,'Flick paper outward from the rim'],
+  [.418,POPPER_RECOIL,'Soften the follow-through'],[.475,POPPER_SETTLE,'Watch the paper fall'],
+  [.62,POPPER_SETTLE,'Lower toward the desk'],[POPPER_SETDOWN,POPPER_PICKUP,'Set the popper down'],
+  [.87,POPPER_PICKUP,'Withdraw the open hand'],[.915,POPPER_DISENGAGE,'Return to rest'],[1,base,'Rest']
  ];
  const index=keys.findIndex(([at])=>at>t),[start,from,stage]=keys[index-1],[end,to]=keys[index];
  const weight=smoothstep(clamp((t-start)/(end-start)));
@@ -51,16 +53,17 @@ export function partyPopperFrame(t,base={},character='pixel'){
  const grip=smoothstep(clamp((t-.12)/(POPPER_GRASP-.12)))*(1-smoothstep(clamp((t-POPPER_SETDOWN)/(.87-POPPER_SETDOWN))));
  return {stage,owner:t>=POPPER_GRASP&&t<POPPER_SETDOWN?'hand':'desk',
   placement:POPPER_SURFACE,pose:{...pose,rightArmDepth:'front',
-   rightGrip:grip?(character==='pixel'?'capsule':'popper'):'open',rightGripAmount:grip}};
+   rightGrip:grip?'popper':'open',rightGripAmount:grip}};
 }
 const CONFETTI_FLIGHT=[
- [-122,207,-225],[-96,257,170],[-70,286,-230],[-45,228,245],[-22,266,-175],[2,304,190],
- [21,233,-250],[45,280,225],[68,245,-160],[88,289,268],[111,221,-235],[135,252,205]
+ [-136,235,-225],[-108,288,170],[-78,328,-230],[-50,254,245],[-25,296,-175],[2,344,190],
+ [25,266,-250],[49,314,225],[76,276,-160],[99,322,268],[125,248,-235],[152,291,205]
 ];
 const CONFETTI_PAPER=[
- {d:'M-5 -3 Q0 -5 6 -3 L5 3 Q-1 5 -6 3Z',fill:'#e1c176',stroke:'#806739'},
- {d:'M-5 -4 Q0 -2 6 -3 L5 4 Q-1 4 -6 2Z',fill:'#90c6b6',stroke:'#3e7569'},
- {d:'M-4 -5 L5 -3 L4 4 Q0 5 -5 2Z',fill:'#dfa697',stroke:'#9a6055'}
+ {d:'M-5 -3 Q0 -5 6 -3 L5 3 Q-1 5 -6 3Z',fill:'#f2c976',stroke:'#947041'},
+ {d:'M-4 -7 Q2 -6 1 -1 Q-1 3 5 5 L3 8 Q-5 5 -3 0 Q0 -4 -5 -5Z',fill:'#a5dfca',stroke:'#498879'},
+ {d:'M-4 -5 Q0 -6 6 -3 L4 4 Q0 5 -5 2Z',fill:'#efa79d',stroke:'#a26261'},
+ {d:'M-3 -6 Q3 -4 4 0 Q5 5 -2 7 L-4 4 Q1 2 0 -1 L-5 -3Z',fill:'#ffe5a1',stroke:'#a17e4a'}
 ];
 export function partyConfettiFrame(progress){
  if(!Number.isFinite(progress)||progress<POPPER_RELEASE||progress>=CONFETTI_END)return null;
@@ -494,21 +497,30 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
      node(g,'circle',{cx:0,cy:-76,r:6,fill:paint('pom',['#8eae97','#e7efc9','#a5c2a3'],'vertical'),stroke:'#7c9c85','stroke-width':.65});
      node(g,'path',{d:'M-3 -77 Q0 -80 2.5 -78 m-5 3 q2 -2 4 -1',fill:'none',stroke:'#f1f4d1','stroke-width':.7});
   }else if(kind==='blower'){
-   // The fixed lower jaw rests in the palm. Its outlet turns up to the paper ribbon.
-     const alloy=paint('alloy',['#f5dc9f','#c79758','#92703f'],'vertical');
-     const rubber=paint('rubber',['#246256','#73bfa3','#488e83','#264e47']);
-     node(g,'path',{d:'M-12 8 Q-14 13 -8 15 L31 15 Q35 15 35 11 V4 Q35 -2 40 -2 H44 V-7 H39 Q29 -7 29 3 V8Z',fill:alloy,stroke:'#654a2b','stroke-width':1.4});
-     node(g,'path',{d:'M-8 12 H30 Q32 12 32 9',fill:'none',stroke:'#fae1ae','stroke-width':.85});
+   // Keep the palm fulcrum and nozzle fixed. Bright enamel against the metal
+   // fingers and the pleated orange rubber should read in the room-wide shot.
+   const shell=paint('raspberry-enamel',['#652237','#a52e56','#f47496','#b63d65','#632138'],'vertical');
+   const release=paint('yellow-guard',['#fff3bb','#ffcc64','#d8893d'],'vertical');
+   const accordion=paint('accordion',['#9c382d','#ffaf43','#ffdd6c','#ef663c','#923b38']);
+   node(g,'path',{d:'M-12 8 Q-14 13 -8 15 L31 15 Q35 15 35 11 V4 Q35 -2 40 -2 H44 V-7 H39 Q29 -7 29 3 V8Z',fill:shell,stroke:'#541d35','stroke-width':1.65});
+   node(g,'path',{d:'M-9 9.5 H29 Q32 9.5 32 6.5 V3.5 Q32 -.5 35 -2.5',fill:'none',stroke:'#ffb6b3','stroke-width':1.25});
+   node(g,'path',{d:'M-10.5 10.5 L-7 14 H-3 L-6.5 9Z M1 9 L4.5 14 H8.5 L5 9Z',fill:release,opacity:.94});
    const folds=node(g,'g',{'data-pump-folds':true});
-     node(folds,'path',{d:'M12 8 L8 4 L12 1 L8 -3 L12 -6 L8 -10 L12 -13 H27 L31 -10 L27 -6 L31 -3 L27 1 L31 4 L27 8Z',fill:rubber,stroke:'#29524a','stroke-width':1.35});
-     node(folds,'path',{d:'M11 4 H27 M11 -3 H27 M11 -10 H27',fill:'none',stroke:'#c1eed2','stroke-width':1});
+   node(folds,'path',{d:'M11 8 L7 4 L11 1 L7 -3 L11 -6 L7 -10 L11 -13 H28 L33 -10 L28 -6 L33 -3 L28 1 L33 4 L28 8Z',fill:accordion,stroke:'#78333a','stroke-width':1.5});
+   node(folds,'path',{d:'M8 -10 L11 -6 H28 L32 -10Z M8 -3 L11 1 H28 L32 -3Z M8 4 L11 8 H28 L32 4Z',fill:'#a83843',opacity:.72});
+   node(folds,'path',{d:'M8.5 3.4 H31 M8.5 -3.5 H31 M8.5 -10.6 H31',fill:'none',stroke:'#fff2ad','stroke-width':1.3,'stroke-linecap':'round'});
    const press=node(g,'g',{'data-pump-press':true});
-     node(press,'path',{d:'M-14 -16 Q-16 -13 -13 -10 H29 V-15Z',fill:alloy,stroke:'#62492e','stroke-width':1.35});
-   node(press,'path',{d:'M-11 -15 H4',fill:'none',stroke:'#f9deb0','stroke-width':2});
-   for(const [stroke,width] of [['#5c3b34',11],['#f4c38d',7.5],['#fff0c9',2]]){
-    node(g,'path',{'data-blower-ribbon':true,...(width===7.5?{'data-blower':true}:{}),d:'M0 0 Q12 -4 25 -9',fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round'});
-   }
-   node(g,'path',{d:'M39 -8 H43 V-1 H39Z',fill:'#f4d6a1'});
+   node(press,'path',{d:'M-14 -16 Q-16 -13 -13 -10 H29 V-15Z',fill:shell,stroke:'#551f35','stroke-width':1.55});
+   node(press,'path',{d:'M-11 -14.6 H26',fill:'none',stroke:'#ffd7b4','stroke-width':1.15,'stroke-linecap':'round'});
+   node(press,'path',{d:'M-12 -14 L-7.5 -11.1 H-3.8 L-8.2 -14Z M-.5 -14 L3.5 -11.1 H7 L3.3 -14Z',fill:release});
+   // Paper, not an emitted effect: each printed band stays on the same
+   // curling path as the ribbon and returns into a tight curl on release.
+   const ribbonPath='M0 0 Q12 -4 25 -9';
+   node(g,'path',{'data-blower-ribbon':true,d:ribbonPath,fill:'none',stroke:'#62263b','stroke-width':15,'stroke-linecap':'round'});
+   node(g,'path',{'data-blower-ribbon':true,'data-blower':true,d:ribbonPath,fill:'none',stroke:'#fff0a7','stroke-width':11.8,'stroke-linecap':'round'});
+   node(g,'path',{'data-blower-ribbon':true,d:ribbonPath,fill:'none',stroke:'#db4773','stroke-width':11.8,'stroke-dasharray':'10 13','stroke-dashoffset':-5,'stroke-linecap':'butt'});
+   node(g,'path',{'data-blower-ribbon':true,d:ribbonPath,fill:'none',stroke:'#fff9d6','stroke-width':1.2,opacity:.62,'stroke-linecap':'round'});
+   node(g,'path',{d:'M37 -8.5 Q39 -10 42 -8.5 V-.5 Q38 1 37 -1Z',fill:release,stroke:'#753248','stroke-width':1.15});
   }else if(kind==='popper'){
    // The pinch mark (local origin) is on the lower wrapper, not the
    // tube's bottom edge. The body extends through the drawn fingers.
@@ -522,6 +534,8 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    const rim=node(g,'g',{'data-popper-rim':true,transform:'translate(0 -37.6)'});
    node(rim,'ellipse',{rx:9.2,ry:3.7,fill:'#526a5e',stroke:'#eace9e','stroke-width':1.4});
    node(rim,'path',{d:'M-6 -1.1 Q0 -3 5 -1',fill:'none',stroke:'#89a598','stroke-width':.8});
+   node(rim,'path',{'data-popper-tissue':true,d:'M-6.4 0 Q-3.8 -2.6 -.6 -.9 Q1 -2 2.5 -.7 Q5 -1.7 6.4 .2 Q.2 2.5 -6.4 0Z',
+    fill:'#f6d89e',stroke:'#c4a474','stroke-width':.5});
   }
   return g;
  }
@@ -580,11 +594,59 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     clearFront();foregroundId=task.id;prop=foregroundProp(kind);
     gesturePlan={basePose:{...base},id:task.id};
    }
-   const frame=gesturePlan.popper=partyPopperFrame(t,gesturePlan.basePose,context.character);
+   const frame=gesturePlan.popper=partyPopperFrame(t,gesturePlan.basePose);
    if(!frame)return {};
    gesturePlan.confettiProgress=t;task.phase=frame.stage;
-   prop.setAttribute('data-owner',frame.owner);show(prop,true);
+   prop.setAttribute('data-owner',frame.owner);
+   prop.setAttribute('data-popper-stage',frame.stage);show(prop,true);
+   prop.setAttribute('opacity',1-smoothstep(clamp((t-.947)/.047)));
+   const paper=prop.querySelector('[data-popper-tissue]');
+   if(paper)show(paper,t<POPPER_RELEASE);
    return {...frame.pose,...(context.character==='aureus'?{}:{expression:'delighted',view:'front',viewWeights:{front:1}})};
+  }
+  if(kind==='blower'){
+   if(foregroundId!==task.id){
+    clearFront();foregroundId=task.id;prop=foregroundProp(kind);
+    const stable={...base,shiftX:base.shiftX||0,recline:0,lean:0};
+    const pickup=solveContact('right',{x:850,y:604,angle:0},stable);
+    const raised=solveContact('right',{x:866,y:414,angle:0},stable);
+    gesturePlan={pickup,raised,blower:null};
+   }
+   const {pickup,raised}=gesturePlan;
+   const atDesk=38, grasp=.15, up=.24, lower=.755, putDown=.868, clear=.91;
+   const beforeLift=t<grasp, afterPutDown=t>=putDown;
+   const ease=(begin,end)=>smoothstep(clamp((t-begin)/(end-begin)));
+   const rising=ease(grasp,up),descending=ease(lower,putDown);
+   const hold=ease(.10,grasp)*(1-ease(putDown,clear));
+   const open=Math.sin(Math.PI*clamp((t-.24)/.5));
+   const keys=['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'];
+   const [from,to,blend]=beforeLift?[base,pickup.pose,ease(0,.10)]:
+    afterPutDown?[pickup.pose,base,ease(clear,1)]:
+    t<lower?[pickup.pose,raised.pose,rising]:[raised.pose,pickup.pose,descending];
+   const pose=Object.fromEntries(keys.map(key=>[key,(from[key]||0)+((to[key]||0)-(from[key]||0))*blend]));
+   const owner=beforeLift||afterPutDown?'desk':'hand';
+   const rotation=t<lower?atDesk*(1-rising):atDesk*descending;
+   const placement=propAtGrip(pickup.contact,{rotation:atDesk});
+   gesturePlan.blower={owner,placement,rotation};
+   prop.setAttribute('data-owner',owner);
+   prop.setAttribute('data-hand-owned',owner==='hand'?'right':'');
+   // The presentation is brief: stage the object quietly and clear it only
+   // once the fingers open and withdraw. It never dissolves out of the palm.
+   prop.setAttribute('opacity',String(ease(0,.035)*(1-ease(.95,1))));
+   show(prop,true);
+   const length=25+114*open,rise=11+40*open,curl=6+8*open;
+   const shape=`M0 0 C${length*.23} -3 ${length*.49} ${-rise*.09} ${length*.70} ${-rise*.5} Q${length*.92} ${-rise*1.20} ${length} ${-rise} c${curl*.86} ${curl*.82} ${curl*.79} ${curl*2.1} ${-curl*.11} ${curl*2.42} q${-curl*.82} ${curl*.29} ${-curl*.99} ${-curl*.56} q${-curl*.11} ${-curl*.61} ${curl*.58} ${-curl*.79}`;
+   const press=prop.querySelector('[data-pump-press]'),folds=prop.querySelector('[data-pump-folds]');
+   press.setAttribute('transform',`translate(0 ${open*13})`);
+   folds.setAttribute('transform',`translate(0 8) scale(1 ${1-open*13/21}) translate(0 -8)`);
+   for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]')){
+    ribbon.setAttribute('d',shape);ribbon.setAttribute('transform','translate(42 -4.5)');
+   }
+   if(t>=.24&&lastCue!==task.id){
+    lastCue=task.id;onCue('blower',{id:'life-'+task.id,x:pixelContact({...base,...pose},'right').x,decorative:true});
+   }
+   return {...pose,rightGrip:hold?'capsule':'open',rightGripAmount:hold*(.30+.70*open),rightArmDepth:'front',
+    ...(context.character==='aureus'?{}:{expression:'delighted',view:'front',viewWeights:{front:1}})};
   }
   const weight=kind==='hat'?smoothstep(clamp(t/.10))*(1-smoothstep(clamp((t-.90)/.10))):smoothstep(clamp(t/.2))*(1-smoothstep(clamp((t-.77)/.23)));
   if(foregroundId!==task.id){
@@ -607,10 +669,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     }
    }else {
     const salute=APPROVAL_TARGETS[context.character]??APPROVAL_TARGETS.pixel;
-    const targets={thumbs:salute,blower:{x:866,y:414,angle:0}};
     const nativeApproval=kind==='thumbs'&&context.character==='nexus'&&context.resolveContact?approvalReach(context.resolveContact,base,salute):null;
     const shiftX=kind==='thumbs'&&['pixel','aureus'].includes(context.character)?24:base.shiftX||0;
-    gesturePlan={nativeApproval,solved:nativeApproval?null:solveContact('right',targets[kind]||salute,{...base,shiftX,recline:0,lean:0})};
+    gesturePlan={nativeApproval,solved:nativeApproval?null:solveContact('right',salute,{...base,shiftX,recline:0,lean:0})};
    }
   }
   let visible=weight>0,solved=gesturePlan.solved;
@@ -651,7 +712,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if(solved?.error<4){
    for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])pose[key]=(base[key]||0)+((solved.pose[key]||0)-(base[key]||0))*weight;
    if(kind==='hat')hatLow=pixelContact({...base,...pose},'right').y>535;
-   pose.rightGrip=kind==='thumbs'?'thumbs-up':'capsule';pose.rightGripAmount=kind==='blower'?weight*(.30+.70*Math.sin(Math.PI*clamp((t-.24)/.5))):weight;
+   pose.rightGrip=kind==='thumbs'?'thumbs-up':'capsule';pose.rightGripAmount=weight;
    pose.rightArmDepth=kind==='hat'&&hatLow?'behind':'front';
   }
   if(kind==='thumbs'&&context.character!=='pixel')pose.tilt=(base.tilt||0)+Math.sin(t*Math.PI)*(context.character==='aureus'?1.5:3);
@@ -662,17 +723,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     // Attached after final rig composition in updateContacts(), never screen-guessed.
     prop.setAttribute('data-hand-owned',hatOnHead?'head':'right');
     if(hatOnHead)move(prop,hatOnHead.x,hatOnHead.y,1,0);
-    if(kind==='blower'){
-     const open=Math.sin(Math.PI*clamp((t-.24)/.5)),length=25+76*open,rise=9+23*open,curl=12-8*open;
-     const shape=`M0 0 Q${length*.34} -2 ${length} ${-rise} q${curl} ${-curl} 0 ${-curl*1.4} q${-curl} -1 ${-curl*.7} ${curl*.6}`;
-     const press=prop.querySelector('[data-pump-press]'),folds=prop.querySelector('[data-pump-folds]');
-     press.setAttribute('transform',`translate(0 ${open*13})`);
-     folds.setAttribute('transform',`translate(0 8) scale(1 ${1-open*13/21}) translate(0 -8)`);
-     for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]')){ribbon.setAttribute('d',shape);ribbon.setAttribute('transform','translate(42 -4.5)');}
-    }
    }
   }
-  const cueAt={thumbs:.2,hat:gesturePlan.dressing ? .31 : gesturePlan.canWear ? .39 : .14,blower:.24}[kind];
+  const cueAt={thumbs:.2,hat:gesturePlan.dressing ? .31 : gesturePlan.canWear ? .39 : .14}[kind];
   if(t>=cueAt&&lastCue!==task.id){
    lastCue=task.id;
    const x=kind==='hat'&&hatOnHead?hatOnHead.x:pixelContact({...base,...pose},'right').x;
@@ -697,14 +750,19 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    if(![a,b,x,y].every(Number.isFinite))return;
    const group=node(scene.propsLayer,'g',{'data-popper-confetti':true,'aria-hidden':'true','pointer-events':'none'});
    move(group,x,y);
-   const pieces=CONFETTI_FLIGHT.map((_,i)=>node(group,'path',{'data-confetti':i,...CONFETTI_PAPER[i%CONFETTI_PAPER.length],'stroke-width':1.3,'stroke-linejoin':'round'}));
-   plan.confetti={group,pieces,heading:Math.atan2(b,a)};
+   const tuft=node(group,'path',{d:'M-.5 0 Q-4 -5 -3 -10 Q1 -6 2 -10 Q5 -8 4 -4 L1 0Z',
+    fill:'#fff2ce',stroke:'#d4aa68','stroke-width':.9,'stroke-linejoin':'round'});
+   const pieces=CONFETTI_FLIGHT.map((_,i)=>node(group,'path',{'data-confetti':i,...CONFETTI_PAPER[i%CONFETTI_PAPER.length],'stroke-width':1.05,'stroke-linejoin':'round'}));
+   plan.confetti={group,pieces,tuft,heading:Math.atan2(b,a)};
    lastCue=plan.id;onCue('popper',{id:'life-'+plan.id,x,decorative:true});
   }
-  const {group,pieces,heading}=plan.confetti;
+  const {group,pieces,tuft,heading}=plan.confetti;
   group.setAttribute('opacity',frame.opacity);
+  const puffAge=clamp((progress-POPPER_RELEASE)/.037);
+  tuft.setAttribute('transform',`rotate(${heading*180/Math.PI}) scale(${.6+.75*puffAge})`);
+  tuft.setAttribute('opacity',1-puffAge);
   for(const [i,{x,y,angle,scaleY}] of frame.pieces.entries()){
-   const initialBias=Math.sin(heading)*Math.max(0,-y)*.46;
+   const initialBias=Math.sin(heading)*Math.max(0,-y)*.88;
    pieces[i].setAttribute('transform',`translate(${x+initialBias} ${y}) rotate(${angle}) scale(1 ${scaleY})`);
   }
  }
@@ -774,6 +832,15 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     move(prop,at.x,at.y,at.scale,at.rotation);
     updateConfetti(gesturePlan);
    }
+  }else if(prop&&gesturePlan?.blower){
+   const {owner,placement,rotation}=gesturePlan.blower;
+   const parent=owner==='hand'?gripLayer:scene.deskPropsLayer;
+   if(!parent||owner==='hand'&&!grip)show(prop,false);
+   else{
+    if(prop.parentNode!==parent)parent.append(prop);
+    const at=owner==='hand'?propAtGrip(grip,{rotation}):placement;
+    move(prop,at.x,at.y,at.scale,at.rotation);
+   }
   }else if(prop){
    const handOwned=prop.getAttribute('data-hand-owned')==='right';
    const headOwned=prop.getAttribute('data-hand-owned')==='head'&&attachments?.head?.layer;
@@ -789,7 +856,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     const kind=prop.getAttribute('data-celebration');
     {
      const point=kind==='hat'?{x:34,y:0}:{x:0,y:0};
-     const at=propAtGrip(grip,{point,rotation:['hat','blower'].includes(kind)?0:grip.angle+70});
+     const at=propAtGrip(grip,{point,rotation:kind==='hat'?0:grip.angle+70});
      move(prop,at.x,at.y,1,at.rotation);
     }
    }

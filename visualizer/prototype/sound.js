@@ -30,7 +30,8 @@ const definitions = {
   'office-lighter':['foley',.25,.43], 'office-drag':['foley',.64,.33],
   'office-boss':['robot',.71,.39], 'office-extinguish':['foley',.31,.42],
   hat:['foley',.18,.26], fireworks:['foley',.82,.60], 'rocket-flight':['foley',.50,.25], 'rocket-report':['foley',.32,.68],
-  'desk-pop':['foley',.34,.72], 'desk-pop-impact':['foley',.78,.22],popper:['foley',.40,.23],blower:['foley',.52,.23],
+  'desk-pop':['foley',.34,.72], 'desk-pop-impact':['foley',.78,.22], 'desk-pop-casing':['foley',.24,.47],
+  popper:['foley',.40,.23],blower:['foley',.52,.23],
   'motif-success':['foley',.94,.32], 'motif-wonder':['foley',.94,.26], 'motif-rhythm':['foley',.82,.40],
   director: ['roles', .35, .35], continuity: ['roles', .35, .12]
 };
@@ -54,10 +55,12 @@ const quietFamily = {
   'office-lighter':['office-story',250], 'office-drag':['office-story',250],
   'office-boss':['office-story',250], 'office-extinguish':['office-story',250],
   hat:['celebration',2500], fireworks:['celebration',2500], 'rocket-flight':['celebration',2500], 'rocket-report':['rocket-report',2500], affirmation:['celebration',2500],
-  surprise:['reaction',1200], 'desk-pop':['celebration',2500], 'desk-pop-impact':['ceiling-contact',900], popper:['celebration',2500],
+  surprise:['reaction',1200], 'desk-pop':['celebration',2500], 'desk-pop-impact':['ceiling-contact',900],
+  'desk-pop-casing':['floor-contact',900], popper:['celebration',2500],
   blower:['celebration',2500]
 };
 const castFactors = {pixel:1, nexus:.84, atlas:.70, aureus:.60};
+const floorTaps=[[0,1,1],[.078,.56,1.08],[.128,.25,.92]];
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const panAt = x => clamp((x - 768) / 768, -.92, .92);
 function cueCast(name,category,character) {
@@ -323,6 +326,19 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         y=crack+grit;
         break;
       }
+      case 'desk-pop-casing': {
+        // Three short metallic floor taps with a soft final skitter. This is
+        // synthesized prop Foley, independent of the louder report and grit.
+        y=0;
+        for(const [at,gain,pitch] of floorTaps){
+          const dt=t-at;
+          if(dt<0)continue;
+          const ring=.51*sin(tau*2130*tune*pitch*dt)+.30*sin(tau*3590*tune*pitch*dt)+.19*sin(tau*4810*tune*pitch*dt);
+          y+=gain*(ring*exp(-dt*72)+.25*hiss*exp(-dt*182));
+        }
+        y+=.08*hiss*env(t-.14,.071,.005,.036);
+        break;
+      }
       case 'popper':
         y=1.4*exp(-t*31)*(.52*mid+.23*low+.12*sin(tau*130*t))+.12*sin(Math.PI*u)*hiss;
         break;
@@ -330,7 +346,7 @@ export function synthesizeCue(name, {variant = 0, character = 'pixel', sampleRat
         y=Math.sin(Math.PI*u)**1.4*(.52*sin(tau*voice*(260*t+140*t*t))+.12*mid+.09*sin(tau*530*t));
         break;
     }
-    samples[i] = clamp(y, -1, 1) * level * env(t,length, name==='desk-pop'?.0012:name==='pen'||name==='pen-tap'?.0015:.005, .018);
+    samples[i] = clamp(y, -1, 1) * level * env(t,length, name==='desk-pop'||name==='desk-pop-casing'?.0012:name==='pen'||name==='pen-tap'?.0015:.005, .018);
   }
   return {samples:applyAcoustics(samples,sampleRate,acousticProfile(name,{room,desk,tube})),sampleRate};
 }
@@ -570,7 +586,11 @@ export function createWorkshopSound({contextFactory = () => new (globalThis.Audi
       // voice is still sounding. Both contacts belong to one quiet effect.
       const pairedTrim=name==='desk-pop-impact'&&live.length===1&&live[0].name==='desk-pop'&&live[0].id===follows;
       const pairedRocket=name==='rocket-report'&&typeof follows==='string'&&follows.endsWith('-flight')&&id===follows.slice(0,-7)+'-report'&&lastRocketFlight?.id===follows&&now-lastRocketFlight.at<=3000&&live.every(v=>v.name==='rocket-flight'&&v.id===follows);
-      const paired=pairedTrim||pairedRocket;
+      const pairedFloor=name==='desk-pop-casing'&&typeof follows==='string'&&follows.endsWith('-flash')&&
+        id===follows.slice(0,-6)+'-floor'&&seen.has('desk-pop|'+follows)&&
+        live.every(v=>(v.name==='desk-pop'&&v.id===follows)||(v.name==='desk-pop-impact'&&v.id===follows.slice(0,-6)+'-trim'));
+      if(name==='desk-pop-casing'&&follows&&!pairedFloor)return note('coalesced');
+      const paired=pairedTrim||pairedRocket||pairedFloor;
       // Consecutive pen contacts form one bounded visual phrase; they may
       // follow each other quickly, but cannot interrupt another decoration.
       const penPhrase=name==='pen-tap' && last.get('decoration')===last.get('pen-decoration') &&

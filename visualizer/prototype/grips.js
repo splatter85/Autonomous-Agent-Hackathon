@@ -1,6 +1,6 @@
 // Pixel's four plated digits, measured at the dark knuckle, middle hinge and tip
 // on each original arm. Left/right always mean the viewer's side of the desk.
-export const GRIP_MODES = Object.freeze(["open", "sheet", "pen", "capsule", "pistol", "thumbs-up"]);
+export const GRIP_MODES = Object.freeze(["open", "sheet", "pen", "capsule", "popper", "pistol", "thumbs-up"]);
 
 const FINGERS = {
   left: [
@@ -31,10 +31,13 @@ const CLOSED = {
   sheet:   [[-34, 17, -26, 29], [-9, -1, -5, 15], [18, -15, 0, 2], [30, -18, 3, 0]],
   pen:     [[-31, 13, -16, 11], [-7, -1, 2, 8], [17, -17, 0, 1], [29, -16, 1, -1]],
   capsule: [[-34, 13, -20, 19], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]],
+  // The right thumb comes around the outer side above the three curled
+  // digits. The middle fingers close across the wrapper, not below its foot.
+  popper:  [[-45, -8, -13, -13], [-25, 3, 0, 6], [13, 5, -5, 8], [28, -6, 9, 5]],
   pistol: [[-27, 7, -10, 2], [-10, -5, 4, 2], [5, -12, 8, -3], [25, -17, 15, -13]],
   'thumbs-up': [[-97, -23, -132, -39], [-15, -2, -1, 8], [8, -15, 2, 1], [30, -19, 18, -4]]
 };
-const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2], pistol: [0, 1, 2], 'thumbs-up': [0, 1, 2] };
+const NEAR_DIGITS = { sheet: [2], pen: [0, 2], capsule: [0, 1, 2], popper: [0, 1, 2], pistol: [0, 1, 2], 'thumbs-up': [0, 1, 2] };
 // Right writing hand in side projection, in source pixels. The thumb opposes
 // the index tip while the middle finger props up the barrel from below.
 const WRITING_DIGITS = [
@@ -154,6 +157,7 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
     if (targetMode === mode && t === amount) return;
     const visible = t > 0;
     const writing = side === 'right' && targetMode === 'pen';
+    const cylinder = side === 'right' && targetMode === 'popper';
     // Turn the palm away from the shaft around the existing wrist socket.
     // The prop layer and its world contact do not turn with the palm.
     const [wx, wy] = spec.wrist;
@@ -165,7 +169,9 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
     const wristInHand = inverseRoll.transformPoint({x:wx+dx,y:wy+dy});
     if (side === 'right') {
       const turn = writing ? t : 0;
-      const palmDepth = new DOMMatrix().translate(wx, wy).scale(1-.28*turn, 1-.31*turn).translate(-wx,-wy);
+      const cylinderTurn = cylinder ? t : 0;
+      const palmDepth = new DOMMatrix().translate(wx, wy)
+        .scale(1-.28*turn-.13*cylinderTurn, 1-.31*turn-.11*cylinderTurn).translate(-wx,-wy);
       setMatrix(palm, palmDepth);
       setMatrix(knuckles, palmDepth.translate(1113,0).scale(-1,1));
     }
@@ -210,7 +216,7 @@ export function createHandGrip({ side, wrist, spec, handClip, sourceId, jointFil
         const [closedBase, closedJoint, closedTip, width] = writing ? WRITING_DIGITS[i] :
           [digit.base,[gx + inward*mx, gy + my], [gx + inward*tx, gy + ty],1];
         const base = between(digit.base, closedBase, t);
-        const depth = 1+(width-1)*t;
+        const depth = 1+(width-1-(cylinder?(i===0?.08:.14):0))*t;
         const joint = between(digit.joint, closedJoint, t);
         const tip = between(digit.tip, closedTip, t);
         if (writing) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createDeskPopPerformance,DESK_POP_VARIANTS} from './desk-pop-shot.mjs';
+import {createDeskPopPerformance,DESK_POP_VARIANTS,DESK_POP_FLOOR_MS} from './desk-pop-shot.mjs';
 
 function fixture(onShot){
   let valid=true,painted=true;
@@ -78,6 +78,21 @@ test('an interrupted captured shot never starts a voice after its occurrence was
 test('late frames only animate remaining dust and never backfill an elapsed trim sound',()=>{
   const f=fixture();f.begin();f.tick(1850);assert.ok(f.tick(2400,3).impact);
   assert.deepEqual(f.cues.map(c=>c[0]),['desk-pop']);f.owner.cancel();
+});
+test('the draw-only casing yields one floor cue, synchronized after the visible drop',()=>{
+  const f=fixture();assert.ok(f.begin());const fire=f.tick(1850);
+  assert.ok(f.tick(1850+200).casing.visible);
+  const contact=1850+DESK_POP_FLOOR_MS;
+  assert.ok(!f.cues.some(([name])=>name==='desk-pop-casing'));
+  assert.equal(f.tick(contact,4).casing.visible,false);
+  const [[,cue]]=f.cues.filter(([name])=>name==='desk-pop-casing');
+  assert.deepEqual([cue.id,cue.follows,cue.decorative],['desk-pop-case-floor','desk-pop-case-flash',true]);
+  assert.ok(cue.x>fire.casing.x);
+  f.tick(contact+80,4);assert.equal(f.cues.filter(c=>c[0]==='desk-pop-casing').length,1);
+  const missed=fixture();assert.ok(missed.begin());missed.tick(1850);missed.tick(contact+200);missed.tick(contact+240);
+  assert.ok(!missed.cues.some(c=>c[0]==='desk-pop-casing'),'skipped frames never replay an elapsed floor cue');
+  const stopped=fixture();assert.ok(stopped.begin());stopped.tick(1850);stopped.owner.cancel();stopped.tick(contact);
+  assert.ok(!stopped.cues.some(c=>c[0]==='desk-pop-casing'),'cancellation does not post a floor cue');
 });
 test('muzzle smoke follows the witnessed shot and dissipates without surviving cancellation',()=>{
   const f=fixture();f.begin();f.tick(1849);

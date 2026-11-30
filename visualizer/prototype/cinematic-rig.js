@@ -15,6 +15,11 @@ const hands = {
   }
 };
 const ns='http://www.w3.org/2000/svg';
+const popperPadPaint=Object.freeze({
+  nexus:['#535d60','#bbc3c2','#f2f3ed','#303939'],
+  atlas:['#3d4748','#9ba6a3','#e5e8e0','#252e2d'],
+  aureus:['#5a492f','#b7a464','#e5cc85','#332b1c']
+});
 function add(parent,tag,attrs) {
   const el=document.createElementNS(ns,tag);
   for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
@@ -60,9 +65,30 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
         const cut=`M${sx-2} ${top} h${width+4} V${bottom} H${sx-2}Z`;
         sprite(clipped(strip,defs,digitId+'-'+id,cut),key);
       }
-      plate(distal,'tip',hy-2,sy+spec.atlas.sprites[key][3]+2);
+      const nativeTip=add(distal,'g',{});
+      plate(nativeTip,'tip',hy-2,sy+spec.atlas.sprites[key][3]+2);
       plate(group,'base',sy-2,hy+2);
-      folded={group,distal,hx,hy};
+      let wrap=null;
+      if(side==='right'){
+        // The projected side of the finger is absent from the flat atlas.
+        // Preserve its original upper segment and joint; a contoured cap
+        // replaces only the compressed nail plate on the paper grip.
+        const [edge,body,light,seam]=popperPadPaint[character];
+        const w=character==='atlas'?8.8:character==='aureus'?7.3:7.8;
+        const length=(character==='atlas'?31:27)-2*i;
+        wrap=add(distal,'g',{'data-popper-wrap-pad':i+1,display:'none',transform:'translate('+hx+' '+hy+')'});
+        add(wrap,'path',{d:`M-${w} -2 Q0 -6 ${w} -2 L ${w*.83} ${length-5}
+          Q ${w*.77} ${length} 0 ${length} Q-${w*.82} ${length} -${w*.85} ${length-5}Z`,
+          fill:edge,stroke:seam,'stroke-width':1.05,'stroke-linejoin':'round'});
+        add(wrap,'path',{d:`M-${w*.73} 2 Q0 -1 ${w*.71} 2 L ${w*.62} ${length-7}
+          Q0 ${length-1} -${w*.66} ${length-7}Z`,fill:body});
+        add(wrap,'path',{d:`M-${w*.55} 4 Q-${w*.68} 11 -${w*.42} ${length-9}
+          M-${w*.47} ${length-7} Q0 ${length-4} ${w*.51} ${length-7}`,fill:'none',
+          stroke:light,opacity:.77,'stroke-width':1.22,'stroke-linecap':'round'});
+        add(wrap,'path',{d:`M-${w*.62} 1 Q0 -1 ${w*.61} 1`,fill:'none',stroke:seam,
+          opacity:.73,'stroke-width':1,'stroke-linecap':'round'});
+      }
+      folded={group,distal,hx,hy,nativeTip,wrap};
     }
     return {pivot,x:x+sx,y:y+sy,straight,folded};
   });
@@ -84,14 +110,21 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
         const bent=mode==='popper'||mode==='pen'&&sonnyWritingHand||mode==='sheet'&&character==='aureus';
         straight.setAttribute('display',bent?'none':'inline');
         folded.group.setAttribute('display',bent?'inline':'none');
+        if(folded.wrap){
+          const wrapping=mode==='popper';
+          folded.nativeTip.setAttribute('display',wrapping?'none':'inline');
+          folded.wrap.setAttribute('display',wrapping?'inline':'none');
+        }
         if(mode==='popper'){
           // Each visible finger folds inward toward the tube from its own
           // machined joint, rather than hanging in the broad carrier grip.
-          const [gripX]=spec[side][3],toward=Math.sign(x-gripX)||(side==='right'?1:-1);
-          const turn=toward*(9+12*outside)*value;
-          const length=1-(.22+.16*outside)*value;
-          const close=toward*(53+21*outside)*value;
-          const tipLength=1-(.21+.12*outside)*value;
+          const [gripX]=spec[side][3],toward=Math.sign(folded.hx-gripX)||(side==='right'?1:-1);
+          // Fold inward at the native mid hinge, with a different closing
+          // plane per finger to read as a wrap around the paper tube.
+          const turn=toward*(12+17*outside)*value;
+          const length=1-(.29+.24*outside)*value;
+          const close=toward*(62+18*outside)*value;
+          const tipLength=1-(.28+.16*outside)*value;
           const {distal,hx,hy}=folded;
           pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${turn}) scale(1 ${length}) translate(${-x} ${-y})`);
           distal.setAttribute('transform',`translate(${hx} ${hy}) rotate(${close}) scale(1 ${tipLength}) translate(${-hx} ${-hy})`);

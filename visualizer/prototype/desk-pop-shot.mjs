@@ -4,6 +4,7 @@ import {planPistolReach,samplePistolReach} from './celebration-reach.mjs';
 
 export const DESK_POP_DURATION_MS=4000;
 export const DESK_POP_SHOT_MS=1850;
+export const DESK_POP_FLOOR_MS=820;
 const NS='http://www.w3.org/2000/svg';
 const clamp=x=>Math.max(0,Math.min(1,x));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -115,7 +116,8 @@ function stage(t,shotAge){
   if(shotAge<115)return 'Flash and recoil';
   if(shotAge<CEILING_IMPACT_DELAY_MS+80)return 'Recover after the flash';
   if(t>=2800)return 'Lower the prop';
-  return shotAge<850?'Watch the falling fragments':'Fine dust starts to drift';
+  if(shotAge>=DESK_POP_FLOOR_MS)return 'Check the floor';
+  return shotAge<620?'Watch the falling fragments':'Fine dust starts to drift';
 }
 function witness(svg,art){
   if(svg.ownerDocument.hidden||!art.prop.isConnected||!svg.contains(art.prop))return null;
@@ -149,7 +151,8 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     if(!right||!left)return false;
     const edge=ceilingAim(room);
     active={id,character,room,start,preview:!!preview,variant:v,cut,right,left,edge,target:{x:edge.x+cut.trimX,y:edge.y},
-      nativeReach:planPistolReach(right,attachments.right,character),elapsedMs:0,shot:null,impact:false,fallout:null,flashOpacity:0,casing:null,art:artFor(scene,id,character),prefix:'desk-pop-'+id+'-'};
+      nativeReach:planPistolReach(right,attachments.right,character),elapsedMs:0,shot:null,impact:false,fallout:null,flashOpacity:0,casing:null,
+      floorContact:false,art:artFor(scene,id,character),prefix:'desk-pop-'+id+'-'};
     return true;
   }
   function snapshot(){
@@ -167,11 +170,12 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     const age=s.shot?t-s.shot.elapsedMs:null;
     const lift=ramp(t,0,1100)*(1-ramp(t,2780,3840));
     const kick=age===null?0:ramp(age,0,44)*(1-ramp(age,68,290));
+    const glance=age===null?0:ramp(age,490,880)*(1-ramp(age,1150,1670));
     return {stage:stage(t,age),pose:{...(s.nativeReach?samplePistolReach(s.nativeReach,lift,kick):sampleArm(s.right,lift,kick)),...sampleArm(s.left,lift,kick),
       rightGrip:'pistol',rightGripAmount:lift,leftGrip:'open',leftGripAmount:0,
       ...(s.character==='aureus'?{leftCelebrationLinkScale:1+.15*(1-lift)}:{}),
-      rightArmDepth:'front',leftArmDepth:'front',gazeX:.27*lift,gazeY:-.50*lift,
-      ...(s.character==='aureus'?{}:{expression:age===null?'focused':'surprised'})}};
+      rightArmDepth:'front',leftArmDepth:'front',gazeX:.27*lift+.45*glance,gazeY:-.50*lift+1.1*glance,tilt:9*glance,
+      ...(s.character==='aureus'?{}:{expression:age===null?'focused':age<490?'surprised':age<1140?'curious':'delighted'})}};
   }
   function updateContacts(attachments){
     const s=active;if(!s)return;
@@ -230,13 +234,24 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
         node.setAttribute('opacity',Math.sin(Math.PI*u)*.28);
       });
     }
-    if(age<780){
-      const u=clamp(age/780),x=p.casingStart.x+s.cut.drift*u,y=p.casingStart.y-87*u+148*u*u;
-      s.casing={visible:true,x,y,angle:18+(360+30*s.variant)*u};
-      art.casing.setAttribute('display','inline');art.casing.setAttribute('transform','translate('+x+' '+y+') rotate('+s.casing.angle+')');
-      art.casing.setAttribute('opacity',1-ramp(u,.77,1));
+    // This is a drawn comedy prop. Let it fall into the rear aisle; the desk
+    // hides the last part of its fall and the following metallic floor taps.
+    const u=clamp(age/DESK_POP_FLOOR_MS),floorY=Math.max(563,p.casingStart.y+96);
+    const casingX=p.casingStart.x+s.cut.drift*u;
+    const casingY=p.casingStart.y-82*u+(floorY-p.casingStart.y+82)*u*u;
+    const occlusion=1-ramp(casingY,507,532);
+    if(age<DESK_POP_FLOOR_MS&&occlusion>0){
+      s.casing={visible:true,x:casingX,y:casingY,angle:18+(360+30*s.variant)*u};
+      art.casing.setAttribute('display','inline');art.casing.setAttribute('transform','translate('+casingX+' '+casingY+') rotate('+s.casing.angle+')');
+      art.casing.setAttribute('opacity',occlusion);
     }else if(!s.casing||s.casing.visible){
       s.casing={visible:false};art.casing.setAttribute('display','none');
+    }
+    if(age>=DESK_POP_FLOOR_MS&&!s.floorContact){
+      s.floorContact=true;
+      if(age<DESK_POP_FLOOR_MS+120)
+        onCue('desk-pop-casing',{id:s.prefix+'floor',follows:s.prefix+'flash',x:casingX,decorative:true});
+      if(active!==s)return;
     }
     const impactAge=age-CEILING_IMPACT_DELAY_MS;
     if(impactAge<0)return;

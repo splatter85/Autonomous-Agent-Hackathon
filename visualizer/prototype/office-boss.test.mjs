@@ -11,10 +11,15 @@ test('Bell rolls from actual travel, points, reprimands, wears an optional hat a
     assert.equal(cast.filter(n=>n.attrs['data-cowboy-hat']==='bell').length,country?1:0);
     const wheel=cast.find(n=>n.attrs['data-boss-wheel']),palm=cast.find(n=>n.attrs['data-boss-grip']);
     const profile=cast.find(n=>n.attrs['data-boss-profile']);
+    assert.ok(cast.some(n=>n.attrs['data-boss-helmet']==='ivory-shell'));
+    assert.ok(cast.some(n=>n.attrs['data-boss-eye-housing']==='double-optic'));
+    assert.ok(cast.some(n=>n.attrs['data-boss-tie']==='brass'));
+    assert.deepEqual(cast.filter(n=>n.attrs['data-boss-vest-band']).map(n=>n.attrs['data-boss-vest-band']),['rolling-base','jacket']);
     const ring=cast.find(n=>n.attrs['data-boss-speaker']),initial=[wheel.attrs.transform,palm.attrs.transform,ring.attrs.transform];
     bell.set({x:1084,y:535,scale:.75,travel:-36,point:1,reprimand:1});
     assert.equal(bell.node.attrs.transform,'translate(1084 535) scale(0.75)');
     assert.equal(bell.node.attrs['data-boss-reprimanding'],'true');
+    assert.equal(palm.attrs.transform,'translate(-58 -86) rotate(-6)','art preserves the exact pointing contact');
     for(const [i,n] of [wheel,palm,ring].entries())assert.notEqual(n.attrs.transform,initial[i]);
     assert.equal(bell.node.attrs['data-boss-facing'],'left');
     assert.equal(profile.attrs.transform,'scale(1 1)');

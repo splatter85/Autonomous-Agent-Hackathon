@@ -81,6 +81,22 @@ test('voice recipes differentiate the cast and Continuity stays over 8 dB below 
     assert.ok(20*Math.log10(ratio)<-8);
   }
 });
+test('the light floor clinks trail only their own decorative gag in a fast rehearsal',async()=>{
+  const {sound,event,advance}=mockAudio();await sound.setEnabled(true);
+  assert.equal(event('desk-pop-casing','no-floor',{follows:'no-flash',decorative:true}),false);
+  assert.equal(event('desk-pop','cartoon-flash',{decorative:true}),true);
+  advance(37);
+  assert.equal(event('desk-pop-impact','cartoon-trim',{follows:'cartoon-flash',decorative:true}),true);
+  advance(110);
+  assert.equal(event('desk-pop-casing','cartoon-floor',{follows:'cartoon-flash',decorative:true}),true);
+  assert.equal(event('desk-pop-casing','cartoon-floor',{follows:'cartoon-flash',decorative:true}),false);
+  sound.cancelByPrefix('cartoon-');
+  assert.equal(sound.snapshot().active,0);
+  const {samples,sampleRate}=synthesizeCue('desk-pop-casing');
+  const energy=(from,to)=>rms(samples.slice(Math.round(sampleRate*from),Math.round(sampleRate*to)));
+  assert.ok(energy(0,.02)>energy(.078,.098)&&energy(.078,.098)>energy(.128,.148));
+  assert.ok(energy(.078,.098)>3*energy(.06,.075));
+});
 test('silent on load and consumed muted/hidden/paused/old cues cannot replay',async()=>{
   const {sound,event,contexts,sources}=mockAudio();
   assert.equal(event('intake','a'),false);assert.equal(contexts(),0);assert.equal(sound.createCaptureStream(),null);
