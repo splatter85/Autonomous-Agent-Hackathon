@@ -11,4 +11,4 @@ The native revision lookup returned **closeout-08e24dc01b0836243b2a**, revision 
 | Prior RAM | All 16 prior Git blobs matched their pre-G versions, and all 16 checkout files retained their contents. One new record brought the count to 17. |
 | Current Task | agentware-contest-build remained selected. The native work index gained the Package G RAM pointer and retained its board lifecycle records. |
 
-The per-file source identities and independent verification results are in [readback.json](readback.json).
+The per-file source identities and independent verification results are in [independent-readback.json](independent-readback.json). The existing [readback.json](readback.json) retains the compact publication summary; [the recovery note](independent-readback.md) records why both are preserved.
