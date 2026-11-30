@@ -27,12 +27,12 @@ python -B -m unittest discover -s runtime/ethos/tests -p "test_[!e]*.py"
 python -B -m unittest discover -s runtime/operator -p "test_[!d]*.py"
 ```
 
-The patterns drop exactly one module each: `test_ech8_runner.py` (the only `test_e*`) and `test_desk_view.py` (the only `test_d*`). A discovery-only count on this commit (nothing run) found 363 and 176 tests, against 406 and 199 in the full suites; the 43 and 23 left out are the two excluded modules.
+The patterns drop exactly one module each: `test_ech8_runner.py` (the only `test_e*`) and `test_desk_view.py` (the only `test_d*`). A discovery-only count at b387b78 (nothing run) found 363 and 183 tests, against 406 and 206 in the full suites; the 43 and 23 left out are the two excluded modules.
 
 If the package prefers an explicit list over a pattern, run these modules (each as `python -B -m unittest <module>` from the folder holding it, or by the same `discover -p` with one name):
 
 - `runtime/ethos/tests`: `test_bootstrap_mail`, `test_inbox`, `test_intake_scope`, `test_judge_setup`, `test_judge_start`, `test_monitor`, `test_monitor_policy`, `test_objectives`, `test_owner_controls`, `test_peer_send`, `test_review_fixes`, `test_role_notes`, `test_role_scope`, `test_run_timer`.
-- `runtime/operator`: `test_calendar`, `test_operator_source`, `test_receiving`, `test_run_report`, `test_shown_path`.
+- `runtime/operator`: `test_calendar`, `test_operator_source`, `test_receiving`, `test_receiving_core`, `test_run_report`, `test_shown_path`.
 
 Caveats for whoever packages this:
 
