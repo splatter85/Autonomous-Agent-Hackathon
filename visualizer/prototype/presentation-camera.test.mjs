@@ -26,18 +26,18 @@ test('full window, locked hold and return follow the existing clock at any sampl
   assert.deepEqual(sample(camera, 20000, shot), {
     viewBox:wide, phase:'enter', shot:shot.kind, occurrence:shot.id, reason:null
   });
-  const half = sample(camera, 20425, shot);
+  const half = sample(camera, 20650, shot);
   assert.deepEqual(coords(half).slice(0,3), [95, 35.5, 1312]);
-  const hold = sample(camera, 20850, shot);
+  const hold = sample(camera, 21300, shot);
   assert.equal(hold.phase, 'hold');
   assert.deepEqual(coords(hold).slice(0,3), [190, 71, 1088]);
   shot.rect.x = 10;
   assert.strictEqual(sample(camera, 22500, shot), hold);
-  const release = sample(camera, 23050, shot);
+  const release = sample(camera, 24450, shot);
   assert.equal(release.viewBox, hold.viewBox);
   assert.equal(release.phase, 'return');
-  assert.equal(sample(camera, 23575, shot).viewBox, half.viewBox);
-  assert.equal(sample(camera, 24100, shot).viewBox, wide);
+  assert.equal(sample(camera, 25200, shot).viewBox, half.viewBox);
+  assert.equal(sample(camera, 25950, shot).viewBox, wide);
   assert.equal(camera.snapshot().phase, 'wide');
 });
 
@@ -46,25 +46,25 @@ test('there is no late replay or queue after opening, cooldown or a completed oc
   assert.equal(sample(camera, 19500, early).phase, 'wide');
   assert.equal(sample(camera, 20100, early).phase, 'wide');
   assert.equal(sample(camera, 21000, first).phase, 'enter');
-  assert.equal(sample(camera, 25100, first).phase, 'wide');
+  assert.equal(sample(camera, 26950, first).phase, 'wide');
   const cooling = cue('cooling');
-  assert.equal(sample(camera, 80099, cooling).phase, 'wide');
-  assert.equal(sample(camera, 80100, cooling).phase, 'wide');
-  assert.equal(sample(camera, 80101, first).phase, 'wide');
-  assert.equal(sample(camera, 80102, cue('next')).phase, 'enter');
+  assert.equal(sample(camera, 81949, cooling).phase, 'wide');
+  assert.equal(sample(camera, 81950, cooling).phase, 'wide');
+  assert.equal(sample(camera, 81951, first).phase, 'wide');
+  assert.equal(sample(camera, 81952, cue('next')).phase, 'enter');
 });
 
 test('loss or replacement during a move eases out of the current rectangle without cutting to the replacement', () => {
   const camera = warm(), first = cue(), next = cue('new-event');
   sample(camera, 20000, first);
-  const half = sample(camera, 20425, first);
-  const release = sample(camera, 20425, next);
+  const half = sample(camera, 20650, first);
+  const release = sample(camera, 20650, next);
   assert.equal(release.viewBox, half.viewBox);
   assert.equal(release.phase, 'return');
   assert.equal(release.occurrence, first.id);
-  const halfwayOut = sample(camera, 20950, null);
+  const halfwayOut = sample(camera, 21400, null);
   assert.deepEqual(coords(halfwayOut).slice(0,3), [47.5, 17.75, 1424]);
-  assert.equal(sample(camera, 21475, next).viewBox, wide);
+  assert.equal(sample(camera, 22150, next).viewBox, wide);
   assert.equal(sample(camera, 80000, next).phase, 'wide');
 });
 
@@ -131,7 +131,7 @@ test('every transition frame preserves aspect and source bounds; repeated offers
     assert.ok(Math.abs(w*865/1536-h)<.002);
     if (frame.phase === 'wide') wideFrames++;
     else if (frame.occurrence !== activeId) {
-      assert.ok(now-lastStart>=55000+4100);
+      assert.ok(now-lastStart>=55000+5950);
       lastStart = now; activeId = frame.occurrence; starts++;
     }
     total++;
@@ -140,18 +140,18 @@ test('every transition frame preserves aspect and source bounds; repeated offers
   assert.ok(wideFrames/total>.9);
 });
 
-test('a pen shot settles on landed work and returns within a single writing pass', () => {
+test('a pen shot approaches before contact, holds through the demo writing pass and then eases out', () => {
   const camera = warm(), shot = {...cue('demo-1/pen'), kind:'pen-work', priority:3};
   assert.equal(sample(camera, 20000, shot).phase, 'enter');
-  const middle = sample(camera, 20325, shot);
+  const middle = sample(camera, 20525, shot);
   assert.deepEqual(coords(middle).slice(0,3), [95, 35.5, 1312]);
-  const hold = sample(camera, 20650, shot);
+  const hold = sample(camera, 21050, shot);
   assert.equal(hold.phase, 'hold');
-  assert.strictEqual(sample(camera, 21199, shot), hold);
-  assert.equal(sample(camera, 21200, shot).phase, 'return');
-  assert.equal(sample(camera, 21525, shot).viewBox, middle.viewBox);
-  assert.equal(sample(camera, 21850, shot).viewBox, wide);
-  assert.equal(sample(camera, 76849, cue('cooling')).phase, 'wide');
-  assert.equal(sample(camera, 76850, shot).phase, 'wide');
-  assert.equal(sample(camera, 76851, cue('new')).phase, 'enter');
+  assert.strictEqual(sample(camera, 22549, shot), hold);
+  assert.equal(sample(camera, 22550, null).phase, 'return');
+  assert.equal(sample(camera, 23300, null).viewBox, middle.viewBox);
+  assert.equal(sample(camera, 24050, null).viewBox, wide);
+  assert.equal(sample(camera, 79049, cue('cooling')).phase, 'wide');
+  assert.equal(sample(camera, 79050, shot).phase, 'wide');
+  assert.equal(sample(camera, 79051, cue('new')).phase, 'enter');
 });

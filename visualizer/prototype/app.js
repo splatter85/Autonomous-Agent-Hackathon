@@ -1057,12 +1057,12 @@ async function writePaper(token){
   for(let row=0;row<3;row++){
    // Land one stroke before the first endpoint so all four strokes move the nib.
    const first=documentStroke(row,0),nib={x:A.writing.x+first.x,y:A.writing.y+first.y},r=117*Math.PI/180,contact={x:nib.x-26*Math.cos(r),y:nib.y-26*Math.sin(r),angle:18};
+   // The demo camera can approach while the pen is already moving to the page.
+   if(row===0)presentationWork={kind:'pen-work',id:demoGeneration+'/'+runNumber};
    await reach({left:{x:665,y:607,angle:0},right:contact},{shiftX:-40,lean:4,view:'working'},350,token,t=>{held.pen.rotation=lerp(held.pen.rotation,117,t);syncHeld();});
    // Seed the landed nib before the first endpoint, including settled motion.
    scene.addInkPoint(propPoses.pen.x-A.writing.x,propPoses.pen.y-A.writing.y,row);
    penDown=true;
-   // A short closeup fits the settled writing passage, away from head-view blends.
-   if(row===0)presentationWork={kind:'pen-work',id:demoGeneration+'/'+runNumber};
    for(let stroke=0;stroke<4;stroke++){
     const point=documentStroke(row,stroke+1),nib={x:A.writing.x+point.x,y:A.writing.y+point.y};
     const strokeId=`nib-${pass}-${row}-${stroke}`;

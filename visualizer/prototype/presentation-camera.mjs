@@ -4,9 +4,13 @@ const WIDTH = 1536;
 const HEIGHT = 865;
 const FIRST_WIDE = 20000;
 const COOLDOWN = 55000;
-const DESK_TIMING = {enter:850, hold:2200, release:1050};
-// Start at a landed nib. Finish before the next pen-clear or transfer pose.
-const WRITING_TIMING = {enter:650, hold:550, release:650};
+const DESK_TIMING = {enter:1300, hold:3150, release:1500};
+// Approach during the demo's reach and hold across the writing strokes.
+const WRITING_TIMING = {enter:1050, hold:1550, release:1500};
+// A courier takes longer to reach the feeder than an email sheet. The live
+// visual cue ends the hold earlier for shorter movements or preemption.
+const RECEIVING_TIMING = {enter:1300, hold:4700, release:1500};
+const timingByKind = new Map([['pen-work', WRITING_TIMING], ['receiving', RECEIVING_TIMING]]);
 const HISTORY_LIMIT = 64;
 const WIDE = '0 0 1536 865';
 
@@ -114,7 +118,7 @@ export function createPresentationCamera() {
     if (!active) {
       if (!fresh || clock < earliestStart) return frame;
       active = {id:shot.id, kind:shot.kind, rect:{...shot.rect}, start:clock,
-        timing:shot.kind === 'pen-work' ? WRITING_TIMING : DESK_TIMING, releaseAt:null, releaseFrom:1};
+        timing:timingByKind.get(shot.kind) ?? DESK_TIMING, releaseAt:null, releaseFrom:1};
     }
 
     const age = clock - active.start;

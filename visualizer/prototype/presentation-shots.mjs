@@ -30,8 +30,9 @@ function characterMoment(desk) {
     return desk.owner === 'robot' && (desk.stage === 'raise' || desk.stage === 'check');
   }
   if (desk.owner !== 'hand' || desk.depth !== 'front') return false;
-  return (desk.kind === 'desk-keepsake' && desk.stage === 'inspect') ||
-    (desk.kind === 'duck-squeak' && duckBeats.includes(desk.stage));
+  // The front-facing lift already puts the prop in frame before inspection.
+  if (desk.kind === 'desk-keepsake') return desk.stage === 'present' || desk.stage === 'inspect';
+  return desk.kind === 'duck-squeak' && (desk.stage === 'present' || duckBeats.includes(desk.stage));
 }
 
 /** Select from the action owners' actual presentation samples. An occupied
@@ -51,7 +52,7 @@ export function selectPresentationShot({character, room, work, desk, receiving, 
     const {id, route, progress, visible, allowCamera} = receiving;
     if (!hasOccurrence(receiving) || !['desk-drop', 'email'].includes(route) ||
         visible !== true || allowCamera !== true || !Number.isFinite(progress) ||
-        progress < .23 || progress > .76) return null;
+        progress < .12 || progress > .90) return null;
     return {id:`receiving/${route}/${id}`, kind:'receiving', priority:1.5, rect:receivingFrame};
   }
   if (!windowEvent) return null;
