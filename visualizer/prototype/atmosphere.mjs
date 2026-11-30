@@ -156,8 +156,9 @@ export function synthesizeWeatherBed(kind,rate=12000){
 const WINDOWS={
  bright:{outline:'M585 149 A183 183 0 1 0 951 149 A183 183 0 1 0 585 149Z',bars:'M711 -40V339 M824 -40V339 M582 68H954 M582 150H954 M582 232H954',width:7,x:768,y:148,rx:176,ry:176,sky:220,beam:1,lamps:[[495,163],[1040,163]],extent:[585,0,951,333]},
  study:{outline:'M551 251 A217 217 0 1 0 985 251 A217 217 0 1 0 551 251Z',bars:'M647 28V480 M768 24V478 M890 28V480 M540 251H996',width:11,x:768,y:250,rx:204,ry:204,sky:305,beam:.82,lamps:[[393,225],[1145,225]],extent:[551,35,985,468]},
- observatory:{outline:'M557 390V211 Q557 53 768 52 Q979 53 979 211V390Z',bars:'M648 89V390 M768 48V390 M883 89V390 M557 211H979 M650 178 Q768 83 883 178',width:7,x:768,y:205,rx:203,ry:150,sky:284,beam:.58,lamps:[[185,116],[1349,116]],extent:[558,53,978,390]},
- conservatory:{outline:'M565 358V157 Q605 91 768 78 Q931 91 970 157V358Z',bars:'M627 85V359 M698 79V359 M768 76V359 M839 79V359 M908 85V359 M565 165H970 M565 305H970',width:7,x:768,y:214,rx:193,ry:136,sky:294,beam:1,lamps:[],extent:[565,78,970,358]}
+ observatory:{outline:'M338 405V245 Q345 115 560 62 Q768 44 976 62 Q1192 115 1198 245V405Z',bars:'M460 120V405 M555 80V405 M655 62V405 M768 44V405 M883 62V405 M980 80V405 M1080 120V405 M338 210H1198 M650 178 Q768 83 883 178',width:7,x:768,y:205,rx:203,ry:150,sky:284,beam:.58,lamps:[[185,116],[1349,116]],extent:[340,50,1196,405]},
+ // The whole room is glass: side panes and roof run edge to edge above the sill; sign plates and the two stone pillars are cut out.
+ conservatory:{outline:'M0 0H1536V372H0Z',cut:'M348 18H566V108H348Z M970 18H1186V108H970Z M456 0H486V372H456Z M1062 0H1092V372H1062Z',bars:'M627 85V359 M698 79V359 M768 76V359 M839 79V359 M908 85V359',width:7,x:768,y:214,rx:193,ry:136,sky:294,beam:1,lamps:[],extent:[0,0,1536,372],rain:150}
 };
 export function sunGeometry(light,room){
  const w=WINDOWS[room];if(!w)return null;
@@ -189,6 +190,7 @@ export function createAtmosphereRenderer(svg){
   el(mask,'rect',{width:1536,height:865,fill:'#000'});
   el(mask,'path',{d:w.outline,fill:'#fff'});
   el(mask,'path',{d:w.bars,stroke:'#000','stroke-width':w.width,fill:'none'});
+  if(w.cut)el(mask,'path',{d:w.cut,fill:'#000'});
  }
  const sunGlow=makeGradient(defs,uid+'-sun-glow','radialGradient',{},[['0%','#fff8c4',.9],['28%','#ffd18d',.68],['65%','#ffb363',.22],['100%','#ffb363',0]]);
  const duskGlow=makeGradient(defs,uid+'-dusk','linearGradient',{x1:'0%',y1:'0%',x2:'0%',y2:'100%'},[['0%','#fb9c67',.04],['50%','#ffc48a',.27],['100%','#ed7b45',.08]]);
@@ -231,7 +233,7 @@ export function createAtmosphereRenderer(svg){
  const halo=el(outside,'circle',{r:65,fill:sunGlow,opacity:0});
  const sun=el(outside,'circle',{r:17,fill:'#fff1b9',opacity:0});
  const weather=el(outside,'g',{'data-weather-particles':true});
- const rain=Array.from({length:65},(_,i)=>el(weather,'path',{stroke:i%4===0?'#f0f9ff':'#d4e9f6','stroke-width':i%4===0?2.1:1.3,'stroke-linecap':'round',opacity:0}));
+ const rain=Array.from({length:150},(_,i)=>el(weather,'path',{stroke:i%4===0?'#f0f9ff':'#d4e9f6','stroke-width':i%4===0?2.1:1.3,'stroke-linecap':'round',opacity:0}));
  const snow=Array.from({length:48},(_,i)=>el(weather,'circle',{r:1.5+(i%4)*.62,fill:'#f4f8fa',opacity:0}));
  const rainbow=el(outside,'g',{'data-weather-rainbow':true,opacity:0});
  const rainbowColors=['#ec9b89','#edc58b','#e6df90','#a4d5ad','#92b9df','#ab9cdd'];
@@ -340,7 +342,7 @@ export function createAtmosphereRenderer(svg){
   clouds.forEach((n,i)=>set(n,{cx:x0-150+mod(elapsed/(180+i*20)+i*179,x1-x0+300),cy:y0+65+i%3*39,
    rx:116+i%3*32,ry:29+i%2*16,opacity:wx.coverage*(room==='study'?.38:.84)}));
   rain.forEach((n,i)=>{
-   if(wx.kind!=='rain'&&wx.kind!=='storm'){n.setAttribute('opacity','0');return;}
+   if((wx.kind!=='rain'&&wx.kind!=='storm')||i>=(w.rain||65)){n.setAttribute('opacity','0');return;}
    const x=x0+mod(i*97-elapsed*.042,x1-x0+30),y=y0-30+mod(i*61+elapsed*(.39+i%5*.028),y1-y0+60),len=21+i%6*5;
    set(n,{d:'M'+x+' '+y+' l-7 '+len,opacity:wx.strength*(.33+i%5*.09)});
   });
