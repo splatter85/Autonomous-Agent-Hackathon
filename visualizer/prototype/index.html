@@ -11,50 +11,67 @@
   <link rel="stylesheet" href="polish.css">
 </head>
 <body>
-  <main>
+  <main class="workshop">
     <header class="page-header">
       <div class="page-title">
-        <p>The Operator’s Workshop</p>
         <h1>Pixel’s desk</h1>
+        <p>Rick’s Operator’s Workshop</p>
       </div>
+      <nav class="workshop-toolbar" aria-label="Workshop">
+        <button id="inspect-work" type="button" aria-controls="work-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg>Work</button>
+        <button id="show-scene" type="button" aria-controls="scene-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>Scene</button>
+        <button id="show-audio" type="button" aria-controls="audio-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2m4-5v8m5-12v16m5-12v8m4-5v2"/></svg>Audio</button>
+        <button id="show-view" type="button" aria-controls="view-options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H3zm6 15h6"/></svg>View</button>
+        <button id="show-preview" type="button" aria-controls="animation-lab" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 13 8-13 8Z"/></svg>Preview</button>
+        <button id="exit-cinema" type="button">Exit cinema</button>
+      </nav>
       <div class="page-actions">
-        <span id="source-mode" class="source-mode">Demonstration · No live connection</span>
-        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" title="Enable local workshop sounds">Sound off</button>
-        <div class="music-control"><label for="music-volume">Music volume <output id="music-volume-value" for="music-volume">0%</output></label><input id="music-volume" type="range" min="0" max="100" value="0" aria-describedby="music-status"><span id="music-status" role="status">Choose music during setup to use the automatic soundtrack.</span></div>
-        <button id="auto-cinematics" type="button" aria-pressed="true" title="Occasional closeups during work and quiet desk moments">Auto closeups on</button>
-        <button id="inspect-work" type="button" aria-controls="work-panel" aria-expanded="false">Work details</button>
-        <button id="cinema-toggle" type="button" aria-pressed="false">Cinema</button>
-        <div class="sandbox-control"><button id="sandbox-toggle" type="button" disabled>Start sandbox jobs</button><span id="sandbox-status" role="status">Sandbox controller unavailable</span></div>
-        <button id="preview-demo" class="primary" type="button">
-          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m4.5 2.8 8.2 5.2-8.2 5.2z" fill="currentColor"/></svg>
-          Preview a work cycle
-        </button>
+        <button id="show-source" type="button" aria-controls="source-options" aria-expanded="false"><span id="source-label">Demo</span></button>
+        <div class="sandbox-control"><button id="sandbox-toggle" type="button" disabled>Start work</button><span id="sandbox-status" role="status">Sandbox controller unavailable</span></div>
       </div>
     </header>
     <div class="workspace">
       <section class="stage-column" aria-label="Agent workstation">
-        <div class="appearance-bar">
-          <div class="character-picker">
-            <span id="character-status" class="character-status" role="status"></span>
-            <button id="character-toggle" aria-expanded="false" aria-controls="character-options" aria-label="Choose a robot"><img id="character-portrait" src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt=""><span id="character-name">Pixel</span><span class="picker-chevron" aria-hidden="true"></span></button>
-            <div id="character-options" class="character-options" hidden>
-              <button data-character="pixel" aria-pressed="true"><img src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt=""><span>Pixel</span></button>
-              <button data-character="nexus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/nexus-portrait.png" alt=""><span>Sonny</span></button>
-              <button data-character="atlas" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/atlas-portrait.png" alt=""><span>Atlas</span></button>
-              <button data-character="aureus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/aureus-portrait.png" alt=""><span>C-3PO</span></button>
-            </div>
-          </div>
+        <section class="workshop-options" id="scene-options" aria-label="Scene" hidden>
+          <h2>Scene</h2>
           <div class="room-picker" role="group" aria-label="Room">
             <button data-room="bright" aria-pressed="true"><img src="../assets/recovered-20261127/bright-room-intake-role-panels.jpeg" alt=""><span>Bright studio</span></button>
             <button data-room="study" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/study-registered.png" alt=""><span>Teal study</span></button>
           </div>
-        </div>
-        <div class="material-bar"><label for="desk-style">Desk <select id="desk-style" aria-label="Desk finish"></select></label><label for="tube-style">Tubes <select id="tube-style" aria-label="Tube finish"></select></label></div>
-        <div class="material-bar equipment-bar" role="group" aria-label="Receiving equipment">
-          <label for="intake-style">Intake <select id="intake-style"></select></label>
-          <label for="inbound-style">Incoming pipe <select id="inbound-style"></select></label>
-          <label for="outlet-style">Outgoing pipe <select id="outlet-style"></select></label>
-        </div>
+          <div class="material-bar"><label for="desk-style">Desk <select id="desk-style" aria-label="Desk finish"></select></label><label for="tube-style">Tubes <select id="tube-style" aria-label="Tube finish"></select></label></div>
+          <div class="material-bar equipment-bar">
+            <label for="receiving-style">Intake &amp; pipes
+              <select id="receiving-style">
+                <option id="receiving-style-custom" value="custom" disabled hidden>Custom</option>
+              </select>
+            </label>
+          </div>
+        </section>
+        <section class="workshop-options" id="audio-options" aria-label="Audio" hidden>
+          <h2>Audio</h2>
+          <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" title="Disable local workshop sounds">Sound on</button>
+          <div class="music-control"><label for="music-volume">Music volume <output id="music-volume-value" for="music-volume">100%</output></label><input id="music-volume" type="range" min="0" max="100" value="100" aria-describedby="music-status"><span id="music-status" role="status">Choose music during setup to use the automatic soundtrack.</span></div>
+          <p><a href="./music-setup.html" target="_blank" rel="noopener">Choose music folders</a></p>
+          <p id="sound-status" role="status">Sound is on.</p>
+          <div class="sound-mixer">
+            <label for="sound-master">Overall volume <input id="sound-master" data-sound-gain="master" type="range" min="0" max="100" value="72"></label>
+            <label for="sound-machinery">Tubes &amp; machinery <input id="sound-machinery" data-sound-gain="machinery" type="range" min="0" max="100" value="82"></label>
+            <label for="sound-foley">Paper &amp; pen <input id="sound-foley" data-sound-gain="foley" type="range" min="0" max="100" value="80"></label>
+            <label for="sound-robot">Robot voice &amp; movement <input id="sound-robot" data-sound-gain="robot" type="range" min="0" max="100" value="58"></label>
+            <label for="sound-roles">Director &amp; Continuity <input id="sound-roles" data-sound-gain="roles" type="range" min="0" max="100" value="85"></label>
+          </div>
+        </section>
+        <section class="workshop-options" id="view-options" aria-label="View" hidden>
+          <h2>View</h2>
+          <button id="cinema-toggle" type="button" aria-pressed="false">Cinema</button>
+          <button id="auto-cinematics" type="button" aria-pressed="true" title="Occasional closeups during work and quiet desk moments">Auto closeups on</button>
+          <label class="check-label"><input id="reduced-motion" type="checkbox"> Reduced motion</label>
+        </section>
+        <section class="workshop-options source-options" id="source-options" aria-label="Source mode" hidden>
+          <h2>Source mode</h2>
+          <p id="source-mode" class="source-mode" role="status">Demonstration · No live connection</p>
+          <button id="preview-demo" class="primary" type="button">Preview a work cycle</button>
+        </section>
         <div class="stage-wrap">
           <svg id="workstation" viewBox="0 0 1536 865" role="img" tabindex="-1" aria-labelledby="scene-title scene-description">
             <title id="scene-title">Pixel seated in the bright studio</title>
@@ -69,6 +86,16 @@
             <button id="status-continuity" class="physical-status-action" data-status-target="continuity" type="button" aria-label="Inspect Continuity" aria-controls="work-panel" aria-expanded="false" hidden></button>
           </div>
           <button id="desk-object-action" class="desk-object-action" type="button" hidden aria-label="Play with the visible desk object"></button>
+          <div class="character-picker">
+            <span id="character-status" class="character-status" role="status"></span>
+            <button id="character-toggle" aria-expanded="false" aria-controls="character-options" aria-label="Choose a robot. Current appearance: Pixel"><img id="character-portrait" src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt=""><span id="character-name">Pixel</span><span class="picker-chevron" aria-hidden="true"></span></button>
+            <div id="character-options" class="character-options" hidden>
+              <button data-character="pixel" aria-pressed="true"><img src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt=""><span>Pixel</span></button>
+              <button data-character="nexus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/nexus-portrait.png" alt=""><span>Sonny</span></button>
+              <button data-character="atlas" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/atlas-portrait.png" alt=""><span>Atlas</span></button>
+              <button data-character="aureus" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/aureus-portrait.png" alt=""><span>C-3PO</span></button>
+            </div>
+          </div>
           <p class="media-fallback" id="media-fallback" hidden>Some artwork could not load. Work details and status remain available.</p>
         </div>
         <div class="status-strip">
@@ -79,8 +106,8 @@
         <p id="desk-pop-count" class="desk-pop-count" aria-live="polite"></p>
         <p id="role-receipt" class="role-receipt" role="status" hidden></p>
       </section>
-      <aside id="work-panel" class="work-panel" aria-labelledby="work-heading">
-        <header><h2 id="work-heading" tabindex="-1">Work</h2></header>
+      <aside id="work-panel" class="work-panel" aria-labelledby="work-heading" hidden>
+        <header><h2 id="work-heading" tabindex="-1">Work</h2><button id="work-return" type="button" aria-label="Close work panel">Close</button></header>
         <label class="work-view-label" for="work-view">Show
           <select id="work-view">
             <option value="all">All work</option>
@@ -92,7 +119,7 @@
             <option value="continuity">Continuity</option>
           </select>
         </label>
-        <div class="work-inspection-actions"><button id="work-all" type="button" hidden>All work</button><button id="work-return" type="button" hidden>Return to workstation</button></div>
+        <div class="work-inspection-actions"><button id="work-all" type="button" hidden>All work</button></div>
         <p id="work-inspection-summary" class="work-inspection-summary" hidden></p>
         <div id="work-inspection-details" class="work-inspection-details" hidden></div>
         <p id="work-source-status" class="work-source-status" hidden></p>
@@ -154,16 +181,7 @@
             </div>
             <p class="motion-status" id="motion-phase" aria-live="off">At rest</p>
             <details class="sensory-settings">
-              <summary>Sound &amp; behavior</summary>
-              <p><a href="./music-setup.html" target="_blank" rel="noopener">Choose Idle, Work ramping up, Working hard and Country folders</a> during setup. The soundtrack then runs automatically.</p>
-              <p id="sound-status" role="status">Sound is off. Enable it when you want to hear the workshop.</p>
-              <div class="sound-mixer">
-                <label for="sound-master">Overall volume <input id="sound-master" data-sound-gain="master" type="range" min="0" max="100" value="72"></label>
-                <label for="sound-machinery">Tubes &amp; machinery <input id="sound-machinery" data-sound-gain="machinery" type="range" min="0" max="100" value="82"></label>
-                <label for="sound-foley">Paper &amp; pen <input id="sound-foley" data-sound-gain="foley" type="range" min="0" max="100" value="80"></label>
-                <label for="sound-robot">Robot voice &amp; movement <input id="sound-robot" data-sound-gain="robot" type="range" min="0" max="100" value="58"></label>
-                <label for="sound-roles">Director &amp; Continuity <input id="sound-roles" data-sound-gain="roles" type="range" min="0" max="100" value="85"></label>
-              </div>
+              <summary>Behavior</summary>
               <label class="check-label"><input id="working-personality" type="checkbox" checked> Working glances &amp; personality</label>
               <label class="check-label"><input id="auto-rotate" type="checkbox" checked> Rotate robots between assignments</label>
               <label class="check-label"><input id="office-life" type="checkbox" checked> Quiet office life &amp; occasional celebrations</label>
@@ -264,7 +282,6 @@
           </section>
           <section class="control-section display-controls">
             <label class="check-label"><input id="idle-motion" type="checkbox" checked> Quiet idle personality</label>
-            <label class="check-label"><input id="reduced-motion" type="checkbox"> Reduced motion</label>
             <label class="check-label"><input id="show-guides" type="checkbox"> Show placement guides</label>
             <label class="check-label"><input id="hide-art" type="checkbox"> Hide character art</label>
           </section>

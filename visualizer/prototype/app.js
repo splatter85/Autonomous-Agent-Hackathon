@@ -1,4 +1,4 @@
-import {installReceivingEquipment,MACHINE_CHOICES,PIPE_CHOICES} from './receiving-equipment.mjs';
+import {installReceivingEquipment,MACHINE_CHOICES,PIPE_CHOICES,RECEIVING_STYLE_PRESETS,DEFAULT_RECEIVING_STYLE_PRESET} from './receiving-equipment.mjs';
 import {createReceivingDelivery} from './receiving-delivery.mjs';
 import {arrivalFromObservation} from './receiving-arrivals.mjs';
 import {createObservedPaper} from './observed-paper.mjs';
@@ -131,7 +131,62 @@ listen($('#preview-atmosphere-event'),'click',()=>{
  entertainmentDirector.interrupt();
  atmosphereDirector.requestEvent($('#atmosphere-event').value,{preview:true});
 });
-createCinema({root:$('main'),button:$('#cinema-toggle'),preferences,signal:uiLifetime.signal});
+const workshop=$('main'),cinemaButton=$('#cinema-toggle'),exitCinema=$('#exit-cinema');
+const cinema=createCinema({root:workshop,button:cinemaButton,preferences,signal:uiLifetime.signal});
+const shellButtons=all('button[aria-controls$="-options"]').filter(button=>button.id.startsWith('show-'));
+let openShellButton=null;
+function closeShellOptions({restoreFocus=false}={}){
+ if(!openShellButton)return;
+ const button=openShellButton;
+ $('#'+button.getAttribute('aria-controls')).hidden=true;
+ button.setAttribute('aria-expanded','false');
+ openShellButton=null;
+ if(restoreFocus)button.focus();
+}
+for(const button of shellButtons){
+ const panel=$('#'+button.getAttribute('aria-controls'));
+ listen(button,'click',()=>{
+  if(openShellButton===button){closeShellOptions();return;}
+  closeShellOptions();
+  openShellButton=button;
+  panel.hidden=false;
+  button.setAttribute('aria-expanded','true');
+  panel.querySelector('button:not(:disabled), select:not(:disabled), input:not(:disabled), a[href]')?.focus();
+ });
+}
+listen(document,'click',event=>{
+ if(!openShellButton)return;
+ const panel=$('#'+openShellButton.getAttribute('aria-controls'));
+ if(!shellButtons.some(button=>button.contains(event.target))&&!panel.contains(event.target))closeShellOptions();
+});
+function leaveCinema(){
+ cinema.set(false);
+ $('#show-view').focus();
+}
+listen(cinemaButton,'click',()=>{
+ if(workshop.classList.contains('workshop-cinema')){
+  closeShellOptions();
+  exitCinema.focus();
+ }
+});
+listen(exitCinema,'click',leaveCinema);
+listen(document,'keydown',event=>{
+ if(event.key!=='Escape'||event.target.closest?.('#work-panel'))return;
+ if(openShellButton)closeShellOptions({restoreFocus:true});
+ else if(workshop.classList.contains('workshop-cinema'))leaveCinema();
+ else return;
+ event.preventDefault();event.stopImmediatePropagation();
+},{capture:true});
+const animationLab=$('#animation-lab'),previewButton=$('#show-preview');
+listen(previewButton,'click',()=>{
+ closeShellOptions();
+ animationLab.open=!animationLab.open;
+ if(animationLab.open){
+  animationLab.querySelector('summary').focus({preventScroll:true});
+  animationLab.scrollIntoView({block:'start'});
+ }
+});
+listen(animationLab,'toggle',()=>previewButton.setAttribute('aria-expanded',String(animationLab.open)));
 const sandboxControl=STUDIO_MODE?{dispose(){}}:mountSandboxControl({button:$('#sandbox-toggle'),status:$('#sandbox-status'),signal:uiLifetime.signal});
 let pendingCharacter=null,appearanceLoading=false,lastRotationCycle=0;
 const castRotation=createCastRotation();
@@ -545,8 +600,10 @@ function openWorkInspection(facet='all',origin=null,{focusHeading=true}={}){
  if(facet!=='all'&&!statusButtons.some(button=>button.dataset.statusTarget===facet))return;
  if(origin&&!origin.closest?.('#work-panel'))workReturnTarget=origin;
  else if(!workInspectOpen)workReturnTarget=origin??svg;
+ closeShellOptions();
  workInspectOpen=true;workFacet=facet;workPage=0;
- $('main').dataset.inspectingWork='true';
+ $('#work-panel').hidden=false;
+ workshop.dataset.inspectingWork='true';
  $('#inspect-work').setAttribute('aria-expanded','true');
  renderWorkList();syncStatusLabels();
  // Consume the physical activation before restoring the wide camera.
@@ -554,10 +611,11 @@ function openWorkInspection(facet='all',origin=null,{focusHeading=true}={}){
  physicalStatus.project({force:true});
  if(focusHeading){$('#work-heading').focus();$('#work-heading').scrollIntoView({block:'nearest'});}
 }
-function returnToWorkstation(){
- const target=workReturnTarget;
+function returnToWorkstation(origin){
+ const target=origin?.nodeType===1?origin:workReturnTarget;
  workInspectOpen=false;workFacet='all';workPage=0;workReturnTarget=null;
- delete $('main').dataset.inspectingWork;
+ $('#work-panel').hidden=true;
+ delete workshop.dataset.inspectingWork;
  $('#inspect-work').setAttribute('aria-expanded','false');
  renderWorkList();syncStatusLabels();
  interruptPresentation('status-return',{force:true});physicalStatus.project({force:true});
@@ -566,12 +624,17 @@ function returnToWorkstation(){
  svg.scrollIntoView({block:'nearest'});
 }
 for(const button of statusButtons)listen(button,'click',()=>openWorkInspection(button.dataset.statusTarget,button));
-listen($('#inspect-work'),'click',event=>openWorkInspection('all',event.currentTarget));
+listen($('#inspect-work'),'click',event=>{
+ if(workInspectOpen)returnToWorkstation(event.currentTarget);
+ else openWorkInspection('all',event.currentTarget);
+});
 listen($('#work-view'),'change',event=>openWorkInspection(event.target.value,event.target,{focusHeading:false}));
 listen($('#work-all'),'click',()=>openWorkInspection('all'));
 listen($('#work-return'),'click',returnToWorkstation);
 listen(document,'keydown',event=>{
- if(event.key==='Escape'&&workInspectOpen){
+ if(event.key==='Escape'&&workInspectOpen&&(
+  $('#work-panel').contains(event.target)||event.target===workReturnTarget||event.target===document.body
+ )){
   event.preventDefault();event.stopImmediatePropagation();returnToWorkstation();
  }
 },{capture:true});
@@ -632,6 +695,12 @@ function renderWorkList(){
 function renderState(){
  const c=observation||counters(state),quality=observation?.quality;
  $('#source-mode').textContent=attachedSource?`${feedLabel()} \u00b7 ${feedLabels[feedStatus]}`:observation?'Saved observations · Not live':'Demonstration · No live connection';
+ const sourceButton=$('#show-source'),sourceState=attachedSource?(attachedSource.provenance==='fixture'?'Replay':'Live'):observation?'Saved':'Demo';
+ $('#source-label').textContent=sourceState;
+ sourceButton.dataset.mode=sourceState.toLowerCase();
+ sourceButton.dataset.freshness=feedStatus??'';
+ sourceButton.title=$('#source-mode').textContent;
+ sourceButton.setAttribute('aria-label','Source mode: '+sourceButton.title);
  renderWorkList();syncStatusLabels();
  receiving.setReceived(c.received);
  scene.setPending({count:observation?observation.workload?.pending:state.queued.length,quality:observation?observation.workload?.pendingQuality:'demonstration'});
@@ -1223,7 +1292,7 @@ listen($('#play-cycle'),'click',playCycle);listen($('#stop-cycle'),'click',pause
 listen($('#pause-cycle'),'click',()=>{if(attachedSource)return;paused=!paused;clearMusicMotion();interruptPresentation('pause');demoTransport=paused?'paused':'active';++presentationClock;sound.setPaused(paused);cancelLife();updateWorkload();$('#pause-cycle').textContent=paused?'Resume':'Pause';updateDemoEventControls();trace('pause',{paused});});
 function resetSample(){if(attachedSource)return;idlePerformance.cancel();++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();clearReceiving('demo-reset',{forget:true});observation=null;demoTransport='idle';state=createPreviewState();stampedReviewIds.clear();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';void settleCharacterChoice(false);}
 listen($('#reset-preview'),'click',resetSample);
-listen($('#preview-demo'),'click',()=>{if(attachedSource)return;if(observation){resetSample();return;}if(busy)return;$('#outcome').value=['dispatch','review','split','local'][runNumber%4];playCycle();});
+listen($('#preview-demo'),'click',()=>{if(attachedSource)return;if(busy)return;closeShellOptions({restoreFocus:true});if(observation){resetSample();return;}$('#outcome').value=['dispatch','review','split','local'][runNumber%4];playCycle();});
 listen($('#clear-review'),'click',()=>{if(observation)return;const reviewId=state.reviews[0];if(reviewId){stampedReviewIds.delete(reviewId);record('review.closed',{reviewId,label:'This specific demonstration review slip was explicitly resolved'});}});
 listen($('#show-guides'),'change',e=>scene.setGuides(e.target.checked));listen($('#hide-art'),'change',e=>{svg.setAttribute('data-hide-character',String(e.target.checked));if(e.target.checked)clearReceiving('appearance-hidden');syncHeld();if(attachedSource)drawObservedPaper();});
 function motionPreferenceChanged(){
@@ -1324,15 +1393,29 @@ for(const choice of ROOM_CHOICES){
  const image=document.createElement('img');image.src=environment.imageURL(choice.id);image.alt='';const label=document.createElement('span');label.textContent=choice.label;button.append(image,label);$('.room-picker').append(button);
 }
 const materialNames={};
-const receivingStyleKeys={machine:'intakeStyle',inbound:'inboundStyle',outlet:'outletStyle'};
-const receivingStyleIds={machine:'intake-style',inbound:'inbound-style',outlet:'outlet-style'};
-receiving.setStyles({machine:savedAppearance.intakeStyle??'retro',inbound:savedAppearance.inboundStyle??'classic',outlet:savedAppearance.outletStyle??'classic'});
-for(const [kind,choices]of [['machine',MACHINE_CHOICES],['inbound',PIPE_CHOICES],['outlet',PIPE_CHOICES]]){
- const select=$('#'+receivingStyleIds[kind]);
- for(const choice of choices){const option=document.createElement('option');option.value=choice.id;option.textContent=choice.label;select.append(option);}
- select.value=receiving.snapshot().styles[kind];
- listen(select,'change',()=>{receiving.setStyles({[kind]:select.value});preferences.save({[receivingStyleKeys[kind]]:select.value});trace('receiving.style',{kind,value:select.value});});
+const receivingStyle=$('#receiving-style');
+const defaultStyle=RECEIVING_STYLE_PRESETS.find(({id})=>id===DEFAULT_RECEIVING_STYLE_PRESET);
+receiving.setStyles({machine:savedAppearance.intakeStyle??defaultStyle.machine,
+ inbound:savedAppearance.inboundStyle??defaultStyle.inbound,outlet:savedAppearance.outletStyle??defaultStyle.outlet});
+for(const {id,label} of RECEIVING_STYLE_PRESETS){
+ const option=document.createElement('option');option.value=id;option.textContent=label;receivingStyle.append(option);
 }
+function syncReceivingStyle(){
+ const {machine,inbound,outlet}=receiving.snapshot().styles;
+ const preset=RECEIVING_STYLE_PRESETS.find(style=>style.machine===machine&&style.inbound===inbound&&style.outlet===outlet);
+ $('#receiving-style-custom').hidden=!!preset;
+ receivingStyle.value=preset?.id??'custom';
+}
+syncReceivingStyle();
+listen(receivingStyle,'change',()=>{
+ const preset=RECEIVING_STYLE_PRESETS.find(({id})=>id===receivingStyle.value);
+ if(!preset)return;
+ const {machine,inbound,outlet}=preset;
+ receiving.setStyles({machine,inbound,outlet});
+ preferences.save({intakeStyle:machine,inboundStyle:inbound,outletStyle:outlet});
+ syncReceivingStyle();
+ trace('receiving.style',{preset:preset.id,machine,inbound,outlet});
+});
 for(const [courier,variants]of Object.entries(COURIER_VARIANTS))for(const [variant,label]of Object.entries(variants)){
  const option=document.createElement('option');option.value=courier+':'+variant;option.textContent=courier[0].toUpperCase()+courier.slice(1)+' · '+label;$('#courier-variant').append(option);
 }
@@ -1506,6 +1589,16 @@ const unsubscribeSound=sound.subscribe(status=>{
   !enabled?'Sound is off.':status.context==='running'?'Workshop sounds enabled. Continuity uses a quieter cue.':'Audio is paused until the output resumes.';
 });
 listen($('#sound-toggle'),'click',()=>sound.setEnabled(!sound.enabled));
+if(!STUDIO_MODE){
+ void sound.setEnabled(true);
+ function unlockWorkshopAudio(event){
+  if(!event.isTrusted)return;
+  if(!event.target.closest?.('#sound-toggle')&&sound.enabled&&sound.snapshot().context!=='running')void sound.setEnabled(true);
+  dj.unlock();
+ }
+ listen(document,'click',unlockWorkshopAudio,true);
+ listen(document,'keydown',unlockWorkshopAudio,true);
+}
 for(const input of all('[data-sound-gain]'))listen(input,'input',()=>sound.setGain(input.dataset.soundGain,Number(input.value)/100));
 listen(document,'visibilitychange',()=>{
  ++presentationClock;sound.setHidden(document.hidden);
@@ -1754,9 +1847,9 @@ if(STUDIO_MODE)void import('./test-studio-runtime.mjs').then(({createStudioRunti
   const styles={};
   for(const [key,choice]of [['machine',MACHINE_CHOICES],['inbound',PIPE_CHOICES],['outlet',PIPE_CHOICES]]){
    const value=context[key]??(key==='outlet'?context.outbound:undefined);
-   if(value!==undefined){if(!validChoice(choice,value))throw new Error('Unknown '+key+' style');styles[key]=value;$('#'+receivingStyleIds[key]).value=value;}
+   if(value!==undefined){if(!validChoice(choice,value))throw new Error('Unknown '+key+' style');styles[key]=value;}
   }
-  receiving.setStyles(styles);
+  receiving.setStyles(styles);syncReceivingStyle();
   if(context.reducedMotion!==undefined)$('#reduced-motion').checked=!!context.reducedMotion;
   if(context.speed!==undefined){if(![.5,1,2].includes(Number(context.speed)))throw new Error('Unsupported playback speed');studioTransport.speed=Number(context.speed);}
   if(context.sound!==undefined){
