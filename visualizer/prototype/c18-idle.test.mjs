@@ -68,8 +68,9 @@ test('interruptions park a borrowed pen and suppress the remainder of the interr
 });
 
 test('support uses registered reach and a shuffled rotation never immediately repeats',()=>{
-  for(const [id,supported] of [['pixel',true],['nexus',false],['atlas',true],['aureus',false]]) {
-    const s=stage();s.frame(0,id);assert.equal(/hand/.test(s.frame(11000,id).label),supported);
+  for(const [id,label] of [['pixel','Chin in hand'],['nexus','Patient sitting'],
+    ['atlas','Resting a forearm on the desk'],['aureus','Patient sitting']]) {
+    const s=stage();s.frame(0,id);assert.equal(s.frame(11000,id).label,label);
   }
   let current='pixel';const draw=createCastRotation({random:()=>.61}),seen=new Set();
   for(let i=0;i<3;i++){const next=draw.next(current);assert.notEqual(next,current);seen.add(next);current=next;}
@@ -89,18 +90,30 @@ test('wake cue coincides with the opening frame and is consumed once',()=>{
 });
 
 
-test('Sonny supports the cheek only after the complete native contact path is admitted',()=>{
+test('Pixel raises the forearm before leaning his cheek against the hand and leaves the pose smoothly',()=>{
+  const s=stage();s.frame(0);
+  const approach=s.frame(9000).pose,rest=s.frame(11000).pose,release=s.frame(16600).pose;
+  assert.ok(approach.rightElbow>50 && approach.tilt<2);
+  assert.equal(rest.tilt,12);
+  const grip=pixelContact(rest,'right');
+  assert.ok(grip.x>875 && grip.x<900 && grip.y>445 && grip.y<465);
+  assert.equal(release.tilt,0);
+  assert.ok(release.rightElbow>0 && release.rightElbow<40);
+  assert.equal(s.frame(17500).pose.rightElbow,undefined);
+});
+
+test('Sonny rests a hand on the desktop only after the complete native contact path is admitted',()=>{
   const admitted={resolveContact:(_side,contact)=>({contact,error:0})};
   const s=stage();
   s.frame(0,'nexus',admitted);
   const reach=s.frame(11000,'nexus',admitted);
-  assert.equal(reach.label,'Chin in hand');
-  assert.deepEqual(reach.pose.rightContact,{x:800,y:275,angle:145});
+  assert.equal(reach.label,'Resting a hand on the desk');
+  assert.deepEqual(reach.pose.rightContact,{x:910,y:588,angle:-17});
   s.frame(11200,'nexus',{...admitted,quiet:false});
   assert.equal(s.frame(13000,'nexus',admitted).pose.rightContact,undefined);
   assert.equal(s.frame(17500,'nexus',admitted).pose.rightContact,undefined);
 
-  const rejected={resolveContact:(_side,contact)=>({contact,error:contact.y>330&&contact.y<390?6:0})};
+  const rejected={resolveContact:(_side,contact)=>({contact,error:contact.x>880&&contact.x<890?6:0})};
   const retry=stage();
   retry.frame(0,'nexus',rejected);
   assert.equal(retry.frame(11000,'nexus',rejected).pose.rightContact,undefined);

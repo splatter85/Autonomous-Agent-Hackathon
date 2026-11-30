@@ -124,16 +124,15 @@ test('unsupported cuts fail without displacing a supported active preview', () =
   assert.equal(f.advance(80),true);
 });
 
-test('hand-supported rest uses the active rig’s registered neck and contact solver', () => {
-  const registrations={pixel:[768,434],nexus:[770,281],atlas:[770,473]};
-  for (const [character,[x,y]] of Object.entries(registrations)) {
+test('hand-supported rest uses the staged cast-specific poses', () => {
+  const labels={pixel:'Chin in hand',nexus:'Resting a hand on the desk',atlas:'Resting a forearm on the desk'};
+  for (const [character,label] of Object.entries(labels)) {
     const f=fixture(character);
-    f.context.neck={x,y};
     f.context.resolveContact=(_side,contact)=>({contact,error:0});
     f.performer.start('idle',{kind:'chin'});
     f.advance(2300);
-    const label=character==='atlas'?'Resting against one hand':'Chin in hand';
     assert.ok(f.phases.some(p=>p.includes(label)),character);
-    if (character==='nexus') assert.deepEqual(f.poses.at(-1).rightContact,{x:x+30,y:y-6,angle:145});
+    if (character==='pixel') assert.equal(f.poses.at(-1).tilt,12);
+    if (character==='nexus') assert.deepEqual(f.poses.at(-1).rightContact,{x:910,y:588,angle:-17});
   }
 });

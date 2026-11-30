@@ -103,7 +103,7 @@ const idleSource = 'c18-idle.mjs#createIdlePerformance';
 for (const [kind,label,phases,extra] of [
   ['patient','Patient sitting',['Settle','Quiet glances and blinks'],[]],
   ['fidget','Idle wrist and shoulder fidget',['Small wrist movement','Shoulder settles'],[]],
-  ['chin','Rest against one hand',['Reach for support','Chin in hand or Atlas hand rest','Return'],['Pixel, Sonny or Atlas; C-3PO has no chin-rest motion.']],
+  ['chin','Hand-supported rest',['Reach for support','Settle into the rest','Return'],['Pixel leans on his hand, Sonny rests his palm on the desk, and Atlas rests his forearm. C-3PO has no hand-supported rest.']],
   ['relax','Settle into the backrest',['Shoulder roll','Relax','Return to base pose'],['Atlas keeps its rigid shell planted.']],
   ['pen','Idle pen taps',['Reach for pen','Grip and lift','Three contact-timed taps','Lower and return pen'],[]],
   ['doze','Fall asleep',['Lower gaze','Close eyes over three seconds'],[]],
