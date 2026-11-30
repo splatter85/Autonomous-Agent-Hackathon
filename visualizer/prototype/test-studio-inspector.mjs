@@ -30,7 +30,7 @@ export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
   'office.popper': [[400,'Raise'],[1360,'Release at rim'],[1750,'Free paper flight'],[2400,'Falling paper'],[3120,'Fade'],[3320,'Recovery']],
   'office.blower': [[600,'Raise'],[1500,'Bellows contact'],[2400,'Ribbon'],[3500,'Lower']],
   'office.fireworks': [[720,'Retrieve props'],[1568,'Ignition effect'],[2400,'Anticipation'],[2912,'Rocket flies'],[3312,'Sharp report'],[4160,'Return to rest']],
-  'office.desk-pop': [[1880,'Flash'],[1970,'Recoil and casing'],[2050,'Ceiling reaction'],[3300,'Falling debris'],
+  'office.desk-pop': [[1880,'Flash'],[1970,'Recoil and casing'],[2250,'Falling fragments'],[3300,'Drifting dust'],
     [5000,'Scoreboard lowered'],[12300,'Scoreboard holding'],[13000,'Scoreboard retracting'],[13800,'Scoreboard stowed']],
   'office.country-hat': [[1600,'Approach the crown'],[2400,'Seat the brim'],[4600,'Wear the hat'],[8000,'Remove the hat'],[9600,'Hat stowed']],
   'office.smoke-break': SMOKE_BOOKMARKS.map(point=>[point.ms,point.label]),

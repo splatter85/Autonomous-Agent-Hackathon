@@ -210,8 +210,12 @@ export function createAtmosphereRenderer(svg){
   el(mask,'path',{d:w.bars,stroke:'#000','stroke-width':w.width,fill:'none'});
   if(w.cut)el(mask,'path',{d:w.cut,fill:'#000'});
  }
+ const horizonFeather=makeGradient(defs,uid+'-rainbow-horizon','linearGradient',
+  {x1:'0%',y1:'0%',x2:'0%',y2:'100%'},[['0%','#fff',1],['81%','#fff',1],['93%','#fff',.62],['100%','#fff',0]]);
  for(const [id,w] of Object.entries(WINDOWS)){
   const clip=el(defs,'clipPath',{id:uid+'-horizon-'+id});el(clip,'rect',{x:0,y:0,width:1536,height:w.path.horizon});
+  const fading=el(defs,'mask',{id:uid+'-rainbow-mask-'+id,maskUnits:'userSpaceOnUse',x:0,y:0,width:1536,height:865});
+  el(fading,'rect',{width:1536,height:w.path.horizon,fill:horizonFeather});
  }
  const sunGlow=makeGradient(defs,uid+'-sun-glow','radialGradient',{},[['0%','#fff8c4',.9],['28%','#ffd18d',.68],['65%','#ffb363',.22],['100%','#ffb363',0]]);
  const duskGlow=makeGradient(defs,uid+'-dusk','linearGradient',{x1:'0%',y1:'0%',x2:'0%',y2:'100%'},[['0%','#fb9c67',.03],['50%','#ffc48a',.16],['100%','#ed7b45',.06]]);
@@ -258,9 +262,19 @@ export function createAtmosphereRenderer(svg){
  const weather=el(outside,'g',{'data-weather-particles':true});
  const rain=Array.from({length:150},(_,i)=>el(weather,'path',{stroke:i%4===0?'#f0f9ff':'#d4e9f6','stroke-width':i%4===0?2.1:1.3,'stroke-linecap':'round',opacity:0}));
  const snow=Array.from({length:48},(_,i)=>el(weather,'circle',{r:1.5+(i%4)*.62,fill:'#f4f8fa',opacity:0}));
- const rainbow=el(outside,'g',{'data-weather-rainbow':true,opacity:0});
- const rainbowColors=['#ec9b89','#edc58b','#e6df90','#a4d5ad','#92b9df','#ab9cdd'];
- const arcs=rainbowColors.map((c,i)=>el(rainbow,'path',{fill:'none',stroke:c,'stroke-width':4,opacity:.72,transform:'translate(0 0)'}));
+ // An optically blended radial spectrum, not colored outlines. Brightness
+ // tapers into sky on both edges and the horizon hides the lower legs.
+ const spectrum=[['0%','#877ade',0],['83%','#a085e4',0],['86.2%','#ad91e6',.32],
+  ['89%','#7d8fe3',.55],['91.1%','#79b9e6',.57],['93.2%','#8bcf9f',.54],
+  ['95%','#e2db90',.62],['96.8%','#ffc489',.65],['98.25%','#ee938b',.55],['100%','#ef968f',0]];
+ const rainbowColor=makeGradient(defs,uid+'-rainbow-spectrum','radialGradient',
+  {gradientUnits:'userSpaceOnUse',cx:0,cy:0,r:1},spectrum);
+ const rainbowSky=el(outside,'g',{'data-weather-rainbow':true,opacity:0});
+ const rainbow=el(rainbowSky,'path',{d:'M-1 0 A1 1 0 0 1 1 0 Z',fill:rainbowColor});
+ const balloonLight=makeGradient(defs,uid+'-balloon-sun','radialGradient',
+  {cx:'31%',cy:'23%',r:'78%'},[['0%','#fff0cc',.48],['51%','#fff0cc',.10],['100%','#405c71',.34]]);
+ const balloonBasket=makeGradient(defs,uid+'-balloon-basket','linearGradient',
+  {x1:'0%',y1:'15%',x2:'100%',y2:'90%'},[['0%','#bf9b73',1],['56%','#8d755e',1],['100%','#736b60',1]]);
  const flash=el(outside,'rect',{width:1536,height:865,fill:'#e1ecff',opacity:0});
  const eventLayer=el(outside,'g',{'data-room-event':'none',display:'none'});
  const rays=el(tree,'g',{'data-atmosphere-layer':'sunbeams',display:'none','pointer-events':'none'});outside.after(rays);
@@ -279,8 +293,20 @@ export function createAtmosphereRenderer(svg){
   resetEvent();lastEvent=event.id+':'+event.serial;eventLayer.setAttribute('data-room-event',event.id);show(eventLayer,true);
   const make=()=>{const g=el(eventLayer,'g');parts.push(g);return g;};
   if(event.id==='balloon'){
-   const g=make();el(g,'path',{d:'M0 12 C-16 3 -19 -20 -8 -28 C2 -37 18 -26 16 -12 Q14 3 0 12Z',fill:'#b66d4b',stroke:'#744938','stroke-width':.8});
-   el(g,'path',{d:'M0 12 C-10 -4 -8 -24 0 -32 C8 -23 10 -5 0 12Z',fill:'#efc481'});el(g,'path',{d:'M-6 9 L-4 18 M6 9 L4 18',stroke:'#735840','stroke-width':1});el(g,'rect',{x:-4,y:18,width:8,height:5,rx:1,fill:'#765435'});
+   const g=make(),envelope='M-5.7 10 C-7.1 6 -12.1 2 -15.4 -3.6 C-20.4 -11.9 -21.2 -23.7 -14.3 -29.3 C-10.1 -32.7 -4.2 -34.4 0 -34.3 C4.2 -34.4 10.1 -32.7 14.3 -29.3 C21.2 -23.7 20.4 -11.9 15.4 -3.6 C12.1 2 7.1 6 5.7 10 Q0 12.3 -5.7 10Z';
+   const silk=el(g,'g',{'data-balloon-envelope':true,opacity:.90});
+   el(silk,'path',{d:envelope,fill:'#b98269'});
+   el(silk,'path',{d:'M-12.8 -30.4 C-20 -23.5 -16.9 -10.4 -14 -4.1 L-6.5 7.4 C-10.8 -1.7 -12.1 -14.8 -10.1 -23.1 Q-9.5 -28.4 -7.3 -33Z',fill:'#c39b80'});
+   el(silk,'path',{d:'M-5.7 10 C-12.9 -.4 -12.8 -26.4 -7.4 -33.2 Q-3.5 -34.3 0 -34.3 C-4.4 -25.2 -4.6 -2.9 -1.9 11Z',fill:'#d9ae79'});
+   el(silk,'path',{d:'M-1.9 11 C-4.6 -2.9 -4.4 -25.2 0 -34.3 Q4.1 -34.4 7.4 -33.2 C12.8 -26.4 12.9 -.4 5.7 10Z',fill:'#b67967'});
+   el(silk,'path',{d:'M5.3 10.1 C12.4 -3.1 12.6 -22.5 7.4 -33.2 Q11.7 -32 14.3 -29.3 C19.8 -21.4 17.3 -9.5 12.7 -2.4 L5.7 10Z',fill:'#be9a79'});
+   el(silk,'path',{d:envelope,fill:balloonLight});
+   el(silk,'path',{d:'M-5.3 10 Q-12 -2 -11.7 -16.5 Q-11.7 -28 -7.4 -33.2 M-1.9 11 Q-7 -14 0 -34.3 M5.4 10 Q12 -3 11.6 -18 Q11.3 -28 7.4 -33.2 M-15.4 -3.6 Q0 1.1 15.4 -3.6',fill:'none',stroke:'#e8cbb3','stroke-width':.55,opacity:.62});
+   el(g,'path',{d:'M-5.7 10 Q0 12 5.7 10 L4.6 13.4 Q0 14.8 -4.6 13.4Z',fill:'#7e8077',opacity:.96});
+   const rig=el(g,'g',{'data-balloon-basket':true,opacity:.81});
+   el(rig,'path',{d:'M-4.5 12.9 L-4 18.6 M4.5 12.9 L4 18.6 M-1 13.7 L-1.8 18.2 M1.4 13.8 L2.4 18.2',fill:'none',stroke:'#727876','stroke-width':.65});
+   el(rig,'path',{d:'M-5.1 18.3 Q0 17.4 5.1 18.3 L4.2 23.6 Q0 25 -4.1 23.6Z',fill:balloonBasket});
+   el(rig,'path',{d:'M-4.4 20 Q0 21.3 4.5 20 M-4.3 21.5 Q0 22.8 4.4 21.5 M-4 23 Q0 24.1 4.2 23',fill:'none',stroke:'#d6b98c','stroke-width':.47,opacity:.62});
   }else if(event.id==='birds'||event.id==='solo-bird'){
    for(let i=0;i<(event.id==='birds'?7:1);i++){const g=make();el(g,'path',{d:'M-7 1 Q-4 -5 0 0 Q4 -5 7 1',stroke:'#424d55','stroke-width':1.8,fill:'none','stroke-linecap':'round'});}
   }else if(event.id==='airplane'){
@@ -314,7 +340,10 @@ export function createAtmosphereRenderer(svg){
   const across=lerp(x0-36,x1+36,t),top=y0+(y1-y0)*.27;
   parts.forEach((g,i)=>{
    let x=across,y=top,angle=0,scale=1;
-   if(event.id==='balloon'){y=top+26*Math.sin(Math.PI*t);scale=.86;}
+   if(event.id==='balloon'){
+    y=top+17-13*t+6*Math.sin(Math.PI*2*t);angle=2.7*Math.sin(Math.PI*2*t-.5);
+    scale=.76+.11*Math.sin(Math.PI*t); // small depth change, never a foreground cutout
+   }
    if(event.id==='birds'||event.id==='solo-bird'){
     const route=skyTrafficGeometry(event.id,event.variant,t,w.extent),r=route.angle*Math.PI/180;
     const rank=Math.ceil(i/2),side=i===0?0:(i%2?1:-1),back=-rank*18,lateral=side*rank*11;
@@ -358,7 +387,14 @@ export function createAtmosphereRenderer(svg){
   if(!frame){clear();return false;}
   snapshot=frame;
   const {room,light,weather:wx,event,elapsed}=frame,w=WINDOWS[room];
-  if(room!==lastRoom){outside.setAttribute('mask',url(room));sunSet.setAttribute('clip-path',url('horizon-'+room));lastRoom=room;lastFilter='';lastFrame=-Infinity;resetEvent();}
+  if(room!==lastRoom){
+   outside.setAttribute('mask',url(room));sunSet.setAttribute('clip-path',url('horizon-'+room));
+   rainbowSky.setAttribute('clip-path',url('horizon-'+room));
+   rainbowSky.setAttribute('mask',url('rainbow-mask-'+room));
+   const [x,y,r]=room==='conservatory'?[874,579,487]:[w.x+24,w.path.horizon+51,169];
+   rainbow.setAttribute('transform','translate('+x+' '+y+') scale('+r+')');
+   lastRoom=room;lastFilter='';lastFrame=-Infinity;resetEvent();
+  }
   // Filters and particle transforms are rate limited, avoiding hundreds of
   // mutations per RAF. Independent work animations keep their own clock.
   if(elapsed-lastFrame<38&&(event?event.id+':'+event.serial:null)===lastEvent)return false;
@@ -370,8 +406,9 @@ export function createAtmosphereRenderer(svg){
   set(overcast,{opacity:wx.coverage*.19+wx.strength*.30});
  const sg=sunGeometry(light,room),sunPower=sg.visibility*(1-wx.coverage*.84)*(1-wx.strength*.94);
   const isOrbit=room==='observatory';
-  set(halo,{cx:sg.x,cy:sg.y,r:sg.radius*4.5,opacity:sunPower*(isOrbit?.38:.82)});
-  set(sun,{cx:sg.x,cy:sg.y,r:sg.radius,fill:hex([255,lerp(249,190,light.warmth),lerp(219,100,light.warmth)]),opacity:sunPower*(isOrbit?.13:.93)});
+  const sunInView=sunPower*(1-wx.rainbow); // a rainbow faces away from the sun
+  set(halo,{cx:sg.x,cy:sg.y,r:sg.radius*4.5,opacity:sunInView*(isOrbit?.38:.82)});
+  set(sun,{cx:sg.x,cy:sg.y,r:sg.radius,fill:hex([255,lerp(249,190,light.warmth),lerp(219,100,light.warmth)]),opacity:sunInView*(isOrbit?.13:.93)});
   const [moonX,moonY]=w.moon||[w.x+w.rx*.56,w.y-w.ry*.57];
   set(moonHalo,{cx:moonX,cy:moonY,opacity:!isOrbit?ease((light.night-.4)/.45)*.7:0});
   set(moon,{cx:moonX,cy:moonY,opacity:!isOrbit&&room!=='study'?ease((light.night-.4)/.45)*.76:0});
@@ -391,8 +428,7 @@ export function createAtmosphereRenderer(svg){
    const x=x0+mod(i*89+22*Math.sin(elapsed/1300+i),x1-x0);
    set(n,{cx:x,cy:y,opacity:wx.strength*(.4+i%4*.14)});
   });
-  rainbow.setAttribute('opacity',String(wx.rainbow*.65));
-  arcs.forEach((n,i)=>{const r=140-i*4;n.setAttribute('d','M'+(w.x-r)+' '+(w.sky+36)+' A'+r+' '+r+' 0 0 1 '+(w.x+r)+' '+(w.sky+36));});
+  rainbowSky.setAttribute('opacity',String(wx.rainbow*.79));
   flash.setAttribute('opacity',String(wx.lightning*.24));
   drawEvent(event,w);
   // Shafts originate just inside the illuminated window. Moving sunlight and

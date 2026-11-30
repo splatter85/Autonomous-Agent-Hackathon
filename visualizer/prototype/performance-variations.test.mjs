@@ -98,7 +98,7 @@ test('every authored route keeps monotonically ordered floor lanes, walker suppo
         last=actors;lastRoute=route;
       }
       const lastFrame=sample(plan,plan.totalBeats);
-      assert.ok(lastFrame.actors.every(a=>a.opacity===0&&(a.x<0||a.x>1536)));
+      assert.ok(lastFrame.actors.every(a=>a.opacity===1&&(a.x<=-80||a.x>=1616)));
     }
   }
 });

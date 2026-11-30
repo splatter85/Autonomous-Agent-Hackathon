@@ -27,7 +27,7 @@ import {mountScrubber} from './animation-scrubber.mjs';
 import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep,penGripAtNib,
  PEN_PINCH as penPinch,writingPenAngles} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
-import {createIdlePerformance,ambientEvidence as idleEvidence,hardAmbientBoundary,applyHardAmbientBoundary,lifeEvidence,workPace,createCastRotation} from './c18-idle.mjs';
+import {createIdlePerformance,ambientEvidence as idleEvidence,hardAmbientBoundary,applyHardAmbientBoundary,lifeEvidence,workPace} from './c18-idle.mjs';
 import {projectDemoWork,projectObservedWorkPage,projectStatusWorkPage,OBSERVATION_PAGE_SIZE,compactWorkTitle,expandedWorkDetails,workRecordDetails} from './work-list.js';
 import {projectDeskOrders,WORK_LIST_PATH} from './desk-orders.mjs';
 import {mountDeskCalendar} from './desk-calendar.mjs';
@@ -42,9 +42,16 @@ import {createAutomaticDj} from './automatic-dj.mjs';
 import {createMusicPerformance} from './music-performance.mjs';
 import {sampleSeatedGroove} from './worker-groove.mjs';
 import {createObservationFeed,loadObservationSource} from './observation-feed.mjs';
+import {anchorMusicVolume} from './music-volume-control.mjs';
+import {mountSceneChoiceTiles} from './scene-menu.mjs';
+import {createSimArrivalClock} from './sim-arrival-clock.mjs';
 
 // Explicit rehearsal mode is selected before any source, persistence or DJ startup.
-const STUDIO_MODE=new URLSearchParams(globalThis.location?.search??'').get('studio')==='1';
+const entryParams=new URLSearchParams(globalThis.location?.search??'');
+const STUDIO_MODE=entryParams.get('studio')==='1';
+const SIM_MODE=!STUDIO_MODE&&entryParams.get('sim')==='1';
+let simArrivals=null, simJob=0;
+if(SIM_MODE)document.documentElement.dataset.sim='true';
 const studioTransport={paused:false,speed:1};
 let studioRuntime=null,studioOverlay={},studioCameraOffset=0,studioCameraKind=null;
 if(STUDIO_MODE){
@@ -59,6 +66,35 @@ function silentStudioDj(){
 }
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const uiLifetime=new AbortController();
+if(!STUDIO_MODE){
+ const stageFrame=$('.stage-wrap'),header=$('.page-header'),statusBar=$('.status-strip');
+ anchorMusicVolume({control:$('.music-control'),frame:stageFrame,layoutAnchor:header,signal:uiLifetime.signal});
+ // Fit the full camera to BOTH available axes. Read layout, not camera
+ // nodes, so moving paper, characters and SVG effects cannot resize it.
+ let queuedFit=0,lastFit;
+ const visualViewport=globalThis.visualViewport;
+ function fitStage(){
+  queuedFit=0;
+  const viewHeight=Math.min(innerHeight,visualViewport?.height??innerHeight);
+  const top=stageFrame.getBoundingClientRect().top+scrollY;
+  const style=getComputedStyle(stageFrame);
+  const padding=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
+  const available=Math.max(viewHeight<350?40:76,Math.floor(viewHeight-top-statusBar.offsetHeight-padding-16));
+  if(lastFit!==available){
+   lastFit=available;stageFrame.style.setProperty('--workshop-scene-height',available+'px');
+  }
+ }
+ const requestFit=()=>{if(!queuedFit)queuedFit=requestAnimationFrame(fitStage);};
+ const fitObserver=globalThis.ResizeObserver ? new ResizeObserver(requestFit) : null;
+ for(const element of [header,statusBar,stageFrame.parentElement])fitObserver?.observe(element);
+ const fitOptions={passive:true,signal:uiLifetime.signal};
+ globalThis.addEventListener('resize',requestFit,fitOptions);
+ visualViewport?.addEventListener('resize',requestFit,fitOptions);
+ uiLifetime.signal.addEventListener('abort',()=>{
+  fitObserver?.disconnect();if(queuedFit)cancelAnimationFrame(queuedFit);
+ },{once:true});
+ requestFit();
+}
 function listen(target,type,callback,options={}){target?.addEventListener?.(type,callback,{...(typeof options==='boolean'?{capture:options}:options),signal:uiLifetime.signal});}
 const svg=$('#workstation'),scene=createScene(svg,{assetBase:'../assets/'});
 let rig=createPixelRig({...scene,assetBase:'../assets/'});
@@ -159,7 +195,10 @@ for(const button of shellButtons){
   openShellButton=button;
   panel.hidden=false;
   button.setAttribute('aria-expanded','true');
-  panel.querySelector('button:not(:disabled), select:not(:disabled), input:not(:disabled), a[href]')?.focus();
+  const focusTarget=panel.id==='scene-options'
+   ? panel.querySelector('details[open] > summary')??panel.querySelector('summary')
+   : panel.querySelector('button:not(:disabled), select:not(:disabled), input:not(:disabled), a[href]');
+  focusTarget?.focus();
  });
 }
 listen(document,'click',event=>{
@@ -195,9 +234,8 @@ listen(previewButton,'click',()=>{
  }
 });
 listen(animationLab,'toggle',()=>previewButton.setAttribute('aria-expanded',String(animationLab.open)));
-const sandboxControl=STUDIO_MODE?{dispose(){}}:mountSandboxControl({button:$('#sandbox-toggle'),status:$('#sandbox-status'),signal:uiLifetime.signal});
-let pendingCharacter=null,appearanceLoading=false,lastRotationCycle=0;
-const castRotation=createCastRotation();
+const sandboxControl=STUDIO_MODE||SIM_MODE?{dispose(){}}:mountSandboxControl({button:$('#sandbox-toggle'),status:$('#sandbox-status'),signal:uiLifetime.signal});
+let pendingCharacter=null,appearanceLoading=false;
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 $('#reduced-motion').checked=motionPreference.matches;
 const basePose={leftShoulder:0,leftElbow:0,leftWrist:0,leftElbowInward:0,rightShoulder:0,rightElbow:0,rightWrist:0,rightElbowInward:0,writingElbowRoom:0,recline:0,lean:0,shiftX:0,armDepth:'front',leftArmDepth:'front',rightArmDepth:'front',leftGrip:'open',rightGrip:'open',leftGripAmount:0,rightGripAmount:0,view:'front',expression:'neutral',tilt:0,gazeX:0,gazeY:0,blink:false};
@@ -1655,7 +1693,7 @@ listen($('#load-observations'),'click',()=>{if(attachedSource)return;++importReq
 listen($('#load-example'),'click',async()=>{if(attachedSource)return;const request=++importRequest;try{const response=await fetch('./fixtures/observations-example.json');if(!response.ok)throw new Error('Example unavailable');const text=await response.text();if(request!==importRequest)return;$('#observation-json').value=text;showImported(text);}catch(e){if(request===importRequest)$('#source-status').textContent=e.message;}});
 listen($('#observation-file'),'change',async e=>{if(attachedSource)return;const request=++importRequest;try{const file=e.target.files[0];if(!file)return;if(file.size>MAX_OBSERVATION_BYTES)throw new Error('Choose a sanitized JSON file under 2 MB');const text=await file.text();if(request!==importRequest)return;$('#observation-json').value=text;showImported(text);}catch(error){if(request===importRequest)$('#source-status').textContent='Could not import: '+error.message;}});
 async function connectObservationSource(){
- if(STUDIO_MODE)return;
+ if(STUDIO_MODE||SIM_MODE)return;
  let source;
  try{
   source=await loadObservationSource({signal:uiLifetime.signal});
@@ -1773,7 +1811,11 @@ for(const choice of ROOM_CHOICES){
  const button=document.createElement('button');button.type='button';button.dataset.room=choice.id;button.setAttribute('aria-pressed','false');
  const image=document.createElement('img');image.src=environment.imageURL(choice.id);image.alt='';const label=document.createElement('span');label.textContent=choice.label;button.append(image,label);$('.room-picker').append(button);
 }
-const materialNames={};
+const materialNames={}, sceneTileViews=new Map();
+function addSceneTiles(select,kind){
+ if(!STUDIO_MODE)sceneTileViews.set(select.id,mountSceneChoiceTiles(select,kind,{signal:uiLifetime.signal}));
+}
+function syncSceneTiles(id){sceneTileViews.get(id)?.();}
 const receivingStyle=$('#receiving-style');
 const equipmentOptions=[
  ['machine','intake','intakeStyle',MACHINE_CHOICES],
@@ -1791,13 +1833,18 @@ function syncReceivingStyle(){
  const preset=RECEIVING_STYLE_PRESETS.find(style=>style.machine===machine&&style.inbound===inbound&&style.outlet===outlet);
  $('#receiving-style-custom').hidden=!!preset;
  receivingStyle.value=preset?.id??'custom';
- for(const [part,id] of equipmentOptions)$('#'+id+'-style').value={machine,inbound,outlet}[part];
+ for(const [part,id] of equipmentOptions){
+  $('#'+id+'-style').value={machine,inbound,outlet}[part];
+  syncSceneTiles(id+'-style');
+ }
+ syncSceneTiles('receiving-style');
 }
 for(const [part,id,key,choices] of equipmentOptions){
  const select=$('#'+id+'-style');
  for(const {id:value,label} of choices){
   const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);
  }
+ addSceneTiles(select,part);
  listen(select,'change',()=>{
   if(!choices.some(choice=>choice.id===select.value))return;
   receiving.setStyles({[part]:select.value});
@@ -1807,6 +1854,7 @@ for(const [part,id,key,choices] of equipmentOptions){
  });
 }
 syncReceivingStyle();
+addSceneTiles(receivingStyle,'preset');
 listen(receivingStyle,'change',()=>{
  const preset=RECEIVING_STYLE_PRESETS.find(({id})=>id===receivingStyle.value);
  if(!preset)return;
@@ -1834,6 +1882,7 @@ for(const [kind,choices]of [['desk',DESK_CHOICES],['tube',TUBE_CHOICES]]){
  const imageURL=kind==='desk'?environment.deskURL:environment.tubeURL;
  materialNames[kind]=Object.fromEntries(choices.map(choice=>[choice.id,choice.label]));
  for(const choice of choices){const option=document.createElement('option');option.value=choice.id;option.textContent=choice.label;select.append(option);}
+ addSceneTiles(select,kind);
  let latestRequest=0;
  listen(select,'change',async()=>{
   const selection=select.value,request=++latestRequest;
@@ -1846,6 +1895,7 @@ for(const [kind,choices]of [['desk',DESK_CHOICES],['tube',TUBE_CHOICES]]){
   }catch{
    if(disposed||request!==latestRequest)return;
    select.value=svg.getAttribute('data-'+kind);
+   syncSceneTiles(select.id);
    artworkStatus(kind,selection);
   }
  });
@@ -1881,6 +1931,7 @@ listen(svg,'error',event=>{
   if(selection!=='original'){
    (material==='desk'?environment.setDesk:environment.setTube)('original');
    $('#'+material+'-style').value='original';
+   syncSceneTiles(material+'-style');
    artworkStatus(material,selection);
   }
   return;
@@ -1916,13 +1967,13 @@ listen($('.character-picker'),'keydown',event=>{
   event.preventDefault();choices[next]?.focus();
  }
 });
-async function selectCharacter(selected,{automatic=false,retryArtwork=false}={}){
+async function selectCharacter(selected,{retryArtwork=false}={}){
  const b=$('[data-character="'+selected+'"]');if(!b)return false;
  if(retryArtwork&&(selected!==character||pendingCharacter||appearanceLoading))return false;
- if(!automatic&&!retryArtwork){pendingArtworkRetry=null;$('#auto-rotate').checked=false;preferences.save({autoRotate:false});pendingCharacter=selected;}
+ if(!retryArtwork){pendingArtworkRetry=null;pendingCharacter=selected;}
  if(!characterSafe()){
   if(retryArtwork)pendingArtworkRetry=selected;
-  if(!automatic)selectionStatus(names[selected]+' will take the next safe turn.');
+  selectionStatus(names[selected]+' will take the next safe turn.');
   closePicker();return false;
  }
  const request=++appearanceRequest;appearanceLoading=true;interruptPresentation('appearance');
@@ -1936,42 +1987,35 @@ async function selectCharacter(selected,{automatic=false,retryArtwork=false}={})
   if(request!==appearanceRequest||disposed)return false;
   if(!characterSafe()){
    if(retryArtwork)pendingArtworkRetry=selected;
-   if(!automatic){
-    selectionStatus(names[selected]+' will take the next safe turn.');
-    closePicker();
-   }
+   selectionStatus(names[selected]+' will take the next safe turn.');
+   closePicker();
    return false;
   }
-  if(automatic&&(!$('#auto-rotate').checked||pendingCharacter))return false;
   idlePerformance.cancel();cancelLife();idleOverlay={};sensoryOverlay={};lifeOverlay={};idleApplied=false;
   candidate.rig.setPose(pose);candidate.head?.setPose(pose);candidate.mount(scene);
   for(const name of Object.keys(held))scene.placeProp(name,scene.deskPropsLayer);
   if(observedPen)scene.placeProp('pen',scene.deskPropsLayer);
   head?.destroy();rig.destroy();rig=candidate.rig;head=candidate.head;candidate=null;
-  character=selected;preferences.save({character,autoRotate:$('#auto-rotate').checked});awareness=createAwareness({character,seed:runNumber});idleStarted=animationTime;
-  renderRig();syncPoseControls();sound.cancel();trace('appearance',{character,automatic});
+  character=selected;preferences.save({character});awareness=createAwareness({character,seed:runNumber});idleStarted=animationTime;
+  renderRig();syncPoseControls();sound.cancel();trace('appearance',{character,automatic:false});
   $('#character-name').textContent=names[character];$('h1').textContent=names[character]+'’s desk';$('#character-portrait').src=portrait;
   $('#character-toggle').setAttribute('aria-label','Choose a robot. Current appearance: '+names[character]);
   closePicker();
   for(const choice of all('[data-character]'))choice.setAttribute('aria-pressed',String(choice===b));
   if(pendingCharacter===selected)pendingCharacter=null;
-  missingActiveArtwork.delete('character');artworkStatus('character');selectionStatus(automatic?'Next shift: '+names[character]+'.':'');return true;
+  missingActiveArtwork.delete('character');artworkStatus('character');selectionStatus();return true;
  }catch(error){if(request===appearanceRequest)artworkStatus('character',selected);return false;}
  finally{candidate?.destroy();if(request===appearanceRequest)appearanceLoading=false;}
 }
-async function settleCharacterChoice(cycleFinished=false){
+async function settleCharacterChoice(){
  if(appearanceLoading||!characterSafe())return;
  if(pendingCharacter){await selectCharacter(pendingCharacter);return;}
- if(cycleFinished&&$('#auto-rotate').checked&&!observation&&!manualOverride&&demoTransport==='idle'&&state.phase==='idle'&&lastRotationCycle!==runNumber){
-  pendingArtworkRetry=null;lastRotationCycle=runNumber;await selectCharacter(castRotation.next(character),{automatic:true});return;
- }
  if(pendingArtworkRetry===character){
   pendingArtworkRetry=null;
   if(missingActiveArtwork.has('character'))await selectCharacter(character,{retryArtwork:true});
  }
 }
 for(const b of all('[data-character]'))listen(b,'click',()=>selectCharacter(b.dataset.character));
-listen($('#auto-rotate'),'change',()=>{preferences.save({autoRotate:$('#auto-rotate').checked});++appearanceRequest;appearanceLoading=false;pendingCharacter=null;selectionStatus($('#auto-rotate').checked?'Robots rotate after a settled work cycle.':'');});
 async function selectRoom(selected){
  const b=$('.room-picker button[data-room="'+selected+'"]');if(!b)return false;
  const request=++roomRequest;
@@ -2223,15 +2267,53 @@ listen(globalThis.window,'pageshow',()=>{
  void settleCharacterChoice(false);
 });
 showPose(presets.rest);deskReset();renderState();phase('At rest');requestAnimationFrame(idleFrame);if(!STUDIO_MODE)dj.start();updateWorkload();if(!STUDIO_MODE)void connectObservationSource();
+if(SIM_MODE){
+ const toggle=$('#sandbox-toggle'),rate=$('#sim-arrival-rate'),label=$('#sandbox-status'),send=$('#sim-send-job');
+ let simState={running:false,rate:1,waiting:false,skipped:false};
+ const canOffer=()=>!disposed&&!document.hidden&&!busy&&!paused&&!observation&&!appearanceLoading;
+ const paint=(next=simState)=>{
+  simState=next;
+  const single=!next.running&&busy&&simJob===runNumber;
+  toggle.textContent=next.running||single?'Stop SIM':'Start SIM';
+  toggle.dataset.running=String(next.running||single);
+  send.disabled=!canOffer();
+  label.textContent=single?'Playing one synthetic job. Automatic arrivals are off.':
+   !next.running?'SIM stopped · Synthetic work only; no harness connected.':next.waiting?
+   'SIM at '+next.rate+'x · One arrival waiting'+(next.skipped?'; extra arrivals skipped.':'.'):'SIM at '+next.rate+'x · Synthetic arrivals only.';
+ };
+ const stop=()=>{
+  simArrivals.stop();
+  if(simJob===runNumber&&busy)pauseMotion();
+  simJob=0;paint();
+ };
+ const offer=()=>{
+   if(!canOffer())return false;
+   $('#sample-arrival').value=runNumber%2?'desk-drop':'email';
+   $('#outcome').value=['dispatch','dispatch','split','review'][runNumber%4];
+   const admitted=simJob=runNumber+1;
+   void playCycle().then(()=>{
+    if(simJob===admitted){simArrivals.ready();paint();}
+   },()=>{
+    if(simJob===admitted){simArrivals.stop();paint();}
+   });
+   return true;
+ };
+ simArrivals=createSimArrivalClock({offer,onChange:paint});
+ paint();
+ $('#sim-rate-control').hidden=false;toggle.disabled=false;
+ listen(toggle,'click',()=>simArrivals.running()||(busy&&simJob===runNumber)?stop():simArrivals.start());
+ listen(send,'click',()=>{if(offer())paint();});
+ listen(rate,'change',()=>simArrivals.setRate(Number(rate.value)));
+ listen($('#stop-cycle'),'click',stop);
+ listen($('#reset-preview'),'click',stop);
+ listen(document,'visibilitychange',()=>{if(document.hidden)stop();});
+ listen(globalThis.window,'pagehide',stop);
+ uiLifetime.signal.addEventListener('abort',()=>simArrivals.stop(),{once:true});
+}
 // ?work=open opens the work list on load (for a recording of the desk's work-order proof).
 if(!STUDIO_MODE&&new URLSearchParams(globalThis.location?.search??'').get('work')==='open')openWorkInspection('all',null,{focusHeading:false});
 async function restoreAppearance(){
- if(savedAppearance.autoRotate!==undefined)$('#auto-rotate').checked=savedAppearance.autoRotate;
- if(savedAppearance.character&&savedAppearance.character!==character){
-  const wantedRotation=$('#auto-rotate').checked;
-  await selectCharacter(savedAppearance.character);
-  $('#auto-rotate').checked=wantedRotation;preferences.save({autoRotate:wantedRotation});
- }
+ if(savedAppearance.character&&savedAppearance.character!==character)await selectCharacter(savedAppearance.character);
  if(savedAppearance.room&&savedAppearance.room!==room)$('[data-room="'+savedAppearance.room+'"]')?.click();
  for(const kind of ['desk','tube'])if(savedAppearance[kind]){
   const select=$('#'+kind+'-style');select.value=savedAppearance[kind];select.dispatchEvent(new Event('change'));

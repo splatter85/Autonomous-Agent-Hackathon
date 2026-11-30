@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {pixelContact,solveContact} from './motion.js';
-import {SMOKE_STORY,SMOKE_DURATION_MS,SMOKE_BOOKMARKS,createOfficeStories} from './office-stories.mjs';
+import {SMOKE_STORY,SMOKE_DURATION_MS,SMOKE_BOOKMARKS,createOfficeStories,smokeExhaleFrame} from './office-stories.mjs';
 
 class Element {
   constructor(doc){this.ownerDocument=doc;this.children=[];this.attrs={};}
@@ -17,8 +17,8 @@ function fixture(character,direct=true) {
   for(const key of ['deskPropsLayer','storageLayer','propsLayer','officeLayer']){scene[key]=new Element(doc);root.append(scene[key]);}
   const attachments={mouth:{x:mouths[character][0],y:mouths[character][1]}};
   for(const side of ['left','right']){const layer=new Element(doc);root.append(layer);attachments[side]={grip:pixelContact({},side),layer};}
-  const cues=[],cancelled=[];
-  const controller=createOfficeStories({scene,mountBoss:()=>({set(){},remove(){}}),
+  const cues=[],cancelled=[],bossFrames=[];
+  const controller=createOfficeStories({scene,mountBoss:()=>({set(value){bossFrames.push(value);},remove(){}}),
     onCue:(name,options)=>cues.push({name,...options}),cancelCues:key=>cancelled.push(key)});
   const resolveContact=(side,target,base)=>direct?{pose:{[side+'Contact']:{...target}},contact:target,error:0}:solveContact(side,target,base);
   const options={kind:SMOKE_STORY,id:'visit',start:100,character,basePose:{},attachments,resolveContact};
@@ -28,7 +28,7 @@ function fixture(character,direct=true) {
     controller.updateContacts(attachments);
     return controller.snapshot();
   }
-  return {root,scene,attachments,cues,cancelled,controller,options,frame};
+  return {root,scene,attachments,cues,cancelled,bossFrames,controller,options,frame};
 }
 for(const character of Object.keys(mouths)){
   test(character+' has one registered flame, drag, reprimand and extinguishing contact',()=>{
@@ -42,6 +42,7 @@ for(const character of Object.keys(mouths)){
     }
     assert.equal(marks.get(2300).owners.tray,'desk');
     const light=marks.get(4680);assert.equal(light.lit,true);assert.ok(light.contacts.flameGap<3);
+    if(character==='atlas')assert.ok(light.contacts.flameGap<1,'Atlas has margin beyond the threshold');
     assert.deepEqual(light.owners,{tray:'desk',cigarette:'right',lighter:'left'});
     const drag=marks.get(7580);assert.equal(drag.dragged,true);assert.ok(drag.contacts.mouthGap<3);assert.equal(drag.owners.lighter,'storage');
     assert.equal(marks.get(12200).boss,true);assert.equal(marks.get(12200).payoff,true);
@@ -86,5 +87,49 @@ test('lit tip smoulders, pauses for the drag, exhales, and clears on interruptio
   for(let t=7600;t<=8624;t+=16)f.frame(t);
   assert.equal(part('smoke').attrs.display,'inline');
   assert.ok(part('smoke').children.filter(n=>Number(n.attrs.opacity)>0).length>=2);
+  assert.equal(part('smoke').attrs.transform,'translate(778 225) rotate(0)');
   f.controller.cancel();assert.equal(part('smoke'),undefined);assert.equal(part('cigarette-smoke'),undefined);
+});
+
+test('a wide, layered cloud starts at the mouth and dissipates before the boss reprimand',()=>{
+  assert.equal(smokeExhaleFrame(8109),null);
+  const first=smokeExhaleFrame(8110),clear=smokeExhaleFrame(8620),later=smokeExhaleFrame(9310);
+  assert.equal(first.breath,0);
+  assert.ok(first.puffs.every(p=>p.opacity===0));
+  assert.ok(clear.breath>.7);
+  assert.ok(clear.puffs.filter(p=>p.opacity>.32).length>=5);
+  assert.ok(clear.puffs.some(p=>p.x<-100&&p.scale>1));
+  assert.ok(later.breath<.1);
+  assert.equal(smokeExhaleFrame(9560),null);
+});
+
+test('the same filter/ember orientation is held from cold through the lit carry and tray contact',()=>{
+  const f=fixture('nexus');f.controller.begin(f.options);
+  const cigarette=()=>rootOf(f.root).find(n=>n.attrs['data-office-story-part']==='cigarette');
+  const readAngle=()=>Number(cigarette().attrs.transform.match(/rotate\(([^)]+)\)$/)[1]);
+  const carry=[];
+  const rolls=[];
+  for(let t=3200;t<=15900;t+=20){
+    f.frame(t);
+    carry.push(readAngle());
+    if(t>=4160&&t<=13180)rolls.push(f.attachments.right.grip.angle);
+  }
+  assert.equal(new Set(carry).size,1,'cigarette does not turn end over end after lighting');
+  assert.equal(new Set(rolls).size,1,'the native wrist holds one roll while the prop is carried and brought to the mouth');
+  assert.equal(f.controller.snapshot().extinguished,true);
+});
+
+test('Bell finishes turning while stopped and rolls out toward the right edge',()=>{
+  const f=fixture('nexus');f.controller.begin(f.options);
+  for(const t of [9700,11500,15700,16120,16399,16400,16780,18400,18990]){
+    f.frame(t);
+  }
+  const [arrive,faceWorker,stillStopped,midTurn,turned,release,depart,outer,offscreen]=f.bossFrames;
+  assert.equal(arrive.turn,0);assert.ok(arrive.x>faceWorker.x);
+  assert.equal(faceWorker.turn,0);assert.equal(stillStopped.x,midTurn.x);
+  assert.ok(midTurn.turn>.49&&midTurn.turn<.51);
+  assert.ok(turned.turn>.99);
+  assert.equal(turned.x,release.x);assert.equal(release.turn,1);
+  assert.deepEqual([depart.turn,outer.turn,offscreen.turn],[1,1,1]);
+  assert.ok(depart.x>release.x&&outer.x>depart.x&&offscreen.x>1576);
 });

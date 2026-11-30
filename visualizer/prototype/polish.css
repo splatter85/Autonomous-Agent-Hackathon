@@ -46,6 +46,7 @@ main.workshop-cinema{max-width:none;min-height:100dvh;padding:8px;background:#1c
 @media(max-width:620px){.equipment-bar label{flex:1 1 13rem}.equipment-bar select{width:100%}.receiving-preview select{width:100%}}
 .sandbox-control .sandbox-work{display:flex;gap:4px;align-items:center}
 .sandbox-control .sandbox-work select{font-size:12px;padding:2px 4px}
+html[data-sim="true"] :is(#animation-lab,#show-preview,#preview-demo) { display:none !important; }
 
 /* The workshop shell keeps controls at the edge of the scene. */
 main.workshop {
@@ -173,6 +174,20 @@ main.workshop {
   border-color: #585151;
   border-radius: 12px 12px 0 0;
 }
+/* Reserve the real toolbar and status height, then contain the entire
+   1536:865 viewBox. The centered frame, controls and scene share one origin. */
+html:not([data-studio]) .workshop .stage-wrap {
+  inline-size: min(100%, calc(var(--workshop-scene-height, max(76px, calc(100dvh - 132px))) * 1.77572));
+  height: auto;
+  max-height: none;
+  margin-inline: auto;
+}
+html:not([data-studio]) .workshop #workstation {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1536 / 865;
+}
 .workshop .status-strip {
   --ink: var(--shell-ink);
   --muted: var(--shell-muted);
@@ -218,7 +233,6 @@ main.workshop {
 }
 .workshop .workshop-options .material-bar select { width: 100%; background-color: var(--shell-control); }
 .workshop .sound-mixer { grid-template-columns: 1fr; gap: 5px; }
-.workshop .music-control { margin-top: 10px; }
 .workshop .work-panel {
   color: var(--shell-ink);
   background: var(--shell-panel);
@@ -320,7 +334,7 @@ main.workshop {
   .workshop .workshop-options { position: relative; inset: auto; width: 100%; max-height: none; margin-bottom: 8px; }
 }
 @container (max-width: 700px) {
-  .workshop:not(.workshop-cinema) .stage-wrap { padding-bottom: max(32px, calc(67px - 5cqw)); background: #42312a; }
+  html:not([data-studio]) .workshop:not(.workshop-cinema) .stage-wrap { padding-bottom: max(32px, calc(67px - 5cqw)); background: #42312a; }
   .workshop .character-picker { bottom: 5px; }
 }
 
@@ -418,7 +432,7 @@ main.workshop {
 
 
 /* Open Work above the scene: keep the stage geometry stable across data refreshes. */
-html { scrollbar-gutter: stable; }
+html:not([data-studio]) { scrollbar-gutter: stable; }
 .workshop .workspace { position: relative; }
 .workshop[data-inspecting-work="true"] .workspace,
 .workshop[data-inspecting-work="true"][data-desk-orders="true"] .workspace { grid-template-columns: minmax(0, 1fr); }

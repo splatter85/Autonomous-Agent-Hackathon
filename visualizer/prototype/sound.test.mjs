@@ -7,10 +7,10 @@ import {pixelContact} from './motion.js';
 function rms(samples) { return Math.sqrt(samples.reduce((sum,x)=>sum+x*x,0)/samples.length); }
 function mockAudio({initialState = 'running', resume} = {}) {
   let clock = 10, contexts = 0;
-  const sources=[], panners=[];
+  const sources=[], panners=[], shapers=[];
   const parameter=()=>({value:1,setValueAtTime(value){this.value=value;},ramps:[],linearRampToValueAtTime(value,at){this.value=value;this.ramps.push({value,at});},cancelScheduledValues(){},setTargetAtTime(value){this.value=value;}});
   const node=()=>({connect(destination){this.connectedTo=destination;},disconnect(){}});
-  const ctx={state:initialState,currentTime:1,destination:node(),createWaveShaper:node,
+  const ctx={state:initialState,currentTime:1,destination:node(),createWaveShaper(){const n=node();shapers.push(n);return n;},
     createGain:()=>({...node(),gain:parameter()}),
     createStereoPanner(){const panner={...node(),pan:parameter()};panners.push(panner);return panner;},
     createDynamicsCompressor:()=>Object.fromEntries([...Object.entries(node()),...['threshold','knee','ratio','attack','release'].map(k=>[k,parameter()])]),
@@ -20,7 +20,7 @@ function mockAudio({initialState = 'running', resume} = {}) {
     createMediaStreamDestination:()=>({...node(),stream:{getTracks:()=>[]}})};
   const sound=createWorkshopSound({contextFactory:()=>{contexts++;return ctx;},clock:()=>clock});
   const event=(name,id,extra={})=>sound.cue(name,{epoch:0,id,...extra});
-  return {sound,event,ctx,sources,panners,advance:ms=>clock+=ms,contexts:()=>contexts};
+  return {sound,event,ctx,sources,panners,shapers,advance:ms=>clock+=ms,contexts:()=>contexts};
 }
 
 test('every published recipe has repeatable finite PCM, edge fades, and distinct alternate takes',()=>{
@@ -38,7 +38,29 @@ test('robot movement is half its previous signal while voice recipes retain thei
     ['thought',.12086248928245569,1], ['hum',.09983009296161566,1]
   ]) assert.ok(Math.abs(rms(synthesizeCue(name).samples)-previous*factor)<1e-8,name);
 });
-test('the painted trim can overlap only its own active report in a fast rehearsal',async()=>{
+test('the stronger report remains bounded across rooms and routes through the unchanged output ceiling',async()=>{
+  const baselineBrightRms=.013220885118239881;
+  for(const room of ['bright','study','observatory','conservatory'])for(let variant=0;variant<4;variant++){
+    const report=synthesizeCue('desk-pop',{room,variant}).samples;
+    const grit=synthesizeCue('desk-pop-impact',{room,variant}).samples;
+    assert.ok(20*Math.log10(rms(report)/baselineBrightRms)>14.5,room);
+    assert.ok(rms(report)>4*rms(grit),room);
+    assert.ok(Math.max(...report.map(Math.abs))<.70,room);
+  }
+  const {sound,event,sources,ctx,shapers}=mockAudio();
+  await sound.setEnabled(true);
+  sound.setGain('master',1);sound.setGain('foley',1);
+  assert.ok(event('desk-pop','report',{decorative:true}));
+  const shaper=shapers[0];
+  assert.ok(Math.max(...shaper.curve.map(Math.abs))<=.891);
+  assert.equal(shaper.connectedTo,ctx.destination);
+  let output=sources[0];
+  while(output!==shaper&&output.connectedTo)output=output.connectedTo;
+  assert.equal(output,shaper,'the louder report does not bypass the shared limiter/output');
+  sound.setGain('foley',0);assert.equal(event('desk-pop','muted-report',{decorative:true}),false);
+  assert.equal(sound.trace().at(-1).disposition,'muted');
+});
+test('the offscreen aftermath can overlap only its own active report in a fast rehearsal',async()=>{
   const {sound,event,advance,sources}=mockAudio();await sound.setEnabled(true);
   assert.equal(event('desk-pop','one-flash',{decorative:true}),true);advance(65);
   assert.equal(event('desk-pop-impact','wrong-trim',{follows:'other-flash'}),false);

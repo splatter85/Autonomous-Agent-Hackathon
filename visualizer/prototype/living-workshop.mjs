@@ -1,6 +1,6 @@
 // Original fixed-camera office fiction. This module never writes work facts.
 import {solveContact,pixelContact,propAtGrip,smoothstep} from './motion.js';
-import {colleagueFrame} from './colleague-exchange.mjs';
+import {birthdayOfficeRoute,colleagueFrame,officeEgress} from './colleague-exchange.mjs';
 import {mountColleague} from './background-colleagues.mjs';
 import {planHatDressing,mountDressingClip} from './hat-dressing.mjs';
 import {createOfficeStories,SMOKE_STORY,SMOKE_DURATION_MS} from './office-stories.mjs';
@@ -15,6 +15,33 @@ import {BIRTHDAY_DISCOVERY_PROGRESS} from './entertainment-director.mjs';
 const NS='http://www.w3.org/2000/svg';
 const clamp=x=>Math.min(1,Math.max(0,x));
 const POPPER_RELEASE=.4, CONFETTI_END=.92;
+const POPPER_GRASP=.16, POPPER_SETDOWN=.82;
+const POPPER_JOINTS=['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'];
+const popperPose=(rightShoulder,rightElbow,rightWrist)=>({rightShoulder,rightElbow,rightWrist,shiftX:0,lean:0,recline:0});
+const POPPER_PICKUP=popperPose(-30,-23,13), POPPER_LIFT=popperPose(-75,17,34),
+ POPPER_RECOIL=popperPose(-72,16,34);
+// The cap and wrapper are drawn on the tube's own -Y axis. This single
+// roll relative to the curled fingers lets the tube turn with the fist.
+export const partyPopperAtGrip=grip=>propAtGrip(grip,{followAngle:true,angleOffset:40});
+const POPPER_SURFACE=partyPopperAtGrip(pixelContact(POPPER_PICKUP,'right'));
+export function partyPopperFrame(t,base={},character='pixel'){
+ if(!Number.isFinite(t)||t<0||t>=1)return null;
+ const keys=[
+  [0,base,'Reach to the standing popper'],[.12,POPPER_PICKUP,'Close fingers around the base'],
+  [POPPER_GRASP,POPPER_PICKUP,'Lift from the desk'],[.315,POPPER_LIFT,'Hold the popper outward'],
+  [POPPER_RELEASE,POPPER_LIFT,'Release from the rim'],[.418,POPPER_RECOIL,'Ease the wrist back'],
+  [.49,POPPER_LIFT,'Watch the paper fall'],[.65,POPPER_LIFT,'Lower toward the desk'],
+  [POPPER_SETDOWN,POPPER_PICKUP,'Set the popper down'],[.87,POPPER_PICKUP,'Withdraw the open hand'],
+  [1,base,'Rest']
+ ];
+ const index=keys.findIndex(([at])=>at>t),[start,from,stage]=keys[index-1],[end,to]=keys[index];
+ const weight=smoothstep(clamp((t-start)/(end-start)));
+ const pose=Object.fromEntries(POPPER_JOINTS.map(key=>[key,(from[key]||0)+((to[key]||0)-(from[key]||0))*weight]));
+ const grip=smoothstep(clamp((t-.12)/(POPPER_GRASP-.12)))*(1-smoothstep(clamp((t-POPPER_SETDOWN)/(.87-POPPER_SETDOWN))));
+ return {stage,owner:t>=POPPER_GRASP&&t<POPPER_SETDOWN?'hand':'desk',
+  placement:POPPER_SURFACE,pose:{...pose,rightArmDepth:'front',
+   rightGrip:grip?(character==='pixel'?'capsule':'popper'):'open',rightGripAmount:grip}};
+}
 const CONFETTI_FLIGHT=[
  [-122,207,-225],[-96,257,170],[-70,286,-230],[-45,228,245],[-22,266,-175],[2,304,190],
  [21,233,-250],[45,280,225],[68,245,-160],[88,289,268],[111,221,-235],[135,252,205]
@@ -133,15 +160,36 @@ function handTo(actor,side,world,origin,weight=1){
  const rest=actor.restHand(side),w=clamp(weight);
  actor.arm(side,{x:rest.x+(point.x-rest.x)*w,y:rest.y+(point.y-rest.y)*w},w>.97?'grip':'relax');
 }
-// The rubber pads are the actual stage-space resting targets for the two near hands.
 const OFFICE_SCALE=1.8;
-const coffeeSet={x:540,y:548,scale:.82*OFFICE_SCALE,people:[540-62*OFFICE_SCALE,540+60*OFFICE_SCALE],pads:[[-39,-84],[40,-86]]};
+// Register the cabinet by its plinth, not by its top. The two measured ledges
+// use the same asset-local coordinates as the hidden coffee-grip markers.
+const copierArt={x:-58,y:-147.7,width:116,height:116*667/500};
+const coffeeSet={x:540,y:548,scale:.82*OFFICE_SCALE,people:[540-62*OFFICE_SCALE,540+60*OFFICE_SCALE],
+ pads:[[.245,.111],[.903,.106]].map(([u,v])=>[copierArt.x+u*copierArt.width,copierArt.y+v*copierArt.height])};
+const COFFEE_ACTOR_SCALE=.69*OFFICE_SCALE;
+const COFFEE_OFFSTAGE=180;
+export function coffeePlacement(t,i){
+ const enter=smoothstep(clamp(t/.16)),leave=smoothstep(clamp((t-.83)/.17));
+ const mark=coffeeSet.people[i],entry=i?1536+COFFEE_OFFSTAGE:-COFFEE_OFFSTAGE;
+ const depth=enter*(1-leave);
+ const [padX,padY]=coffeeSet.pads[i];
+ return {mark,entry,x:mark+(entry-mark)*(1-enter+leave),y:coffeeSet.y-30*depth,
+  scale:COFFEE_ACTOR_SCALE,angle:(i?-3:4)*depth,enter,leave,settled:enter===1&&leave===0,
+  hand:{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale}};
+}
 const bannerSet={left:498,right:1080};
 let copierSerial=0;
 function copier(parent){
  const g=node(parent,'g',{'data-office-prop':'copier'});
- const outline=node(g,'g',{'data-copier-fallback':''});
- const defs=node(outline,'defs'),prefix='office-copier-'+(++copierSerial)+'-';
+ const defs=node(g,'defs'),prefix='office-copier-'+(++copierSerial)+'-';
+ const shadow=node(defs,'radialGradient',{id:prefix+'shadow'});
+ node(shadow,'stop',{offset:'0%','stop-color':'#28211b','stop-opacity':'.62'});
+ node(shadow,'stop',{offset:'53%','stop-color':'#28211b','stop-opacity':'.29'});
+ node(shadow,'stop',{offset:'100%','stop-color':'#28211b','stop-opacity':'0'});
+ const shade='url(#'+prefix+'shadow)';
+ node(g,'ellipse',{'data-copier-shadow':'ambient',cx:-2,cy:-.7,rx:64,ry:10,transform:'rotate(-3 -2 -.7)',fill:shade,opacity:.53});
+ node(g,'ellipse',{'data-copier-shadow':'contact',cx:7,cy:-1.75,rx:50,ry:4.8,transform:'rotate(-3 7 -1.75)',fill:shade});
+ const outline=node(g,'g',{'data-copier-fallback':'',transform:'scale(1.1 1.48)'});
  function finish(id,colors,x2='82%'){
   const key=prefix+id,grad=node(defs,'linearGradient',{id:key,x1:'8%',y1:'0%',x2,y2:'100%'});
   colors.forEach((c,i)=>node(grad,'stop',{offset:100*i/(colors.length-1)+'%','stop-color':c}));
@@ -178,7 +226,7 @@ function copier(parent){
   skin(`M6 ${y+2.1} L20 ${y-.3}`,'none','#8d9c8b',.45);
   skin(`M34 ${y-5.7} l7 -1.2 v2.6 l-7 1.2Z`,'#ded8bb');
  }
- // Flatbed bevel and hinged automatic document feeder. Fingers still rest on the old contact pads.
+ // Flatbed bevel and hinged automatic document feeder beneath the contact pads.
  skin('M-50 -83 L31 -97 L54 -81 L53 -76 -28 -62 -50 -78Z',rim,edge,1.1);
  skin('M-49 -82 L33 -96 51 -83 L-29 -69Z','#e7e1c9','#a8ac95',.7);
  skin('M-48 -81 L-29 -67 L52 -81','none','#faf1d5',1.1);
@@ -194,15 +242,15 @@ function copier(parent){
  skin('M10 -67 L22 -69 L24 -67 L12 -65Z','#94bfb1','#74928a',.48);
  skin('M12 -66.45 l8 -1.4','none','#c5ddc3',.42);
  for(const x of [28,32,36,42])node(outline,'ellipse',{cx:x,cy:-67.6-(x-28)*.17,rx:x===42?1.9:1.02,ry:x===42?1.16:.74,fill:x===42?'#aacaa0':'#b3b49d'});
- // Keep the photographed appliance within precisely the existing fixed mount.
- // The same invisible pads remain measurable and drive contact choreography.
- const photo=node(g,'image',{'data-copier-photo':'',x:-50,y:-101,width:104,height:102,
-   preserveAspectRatio:'none',href:'../assets/equipment-photographic/copier.webp'});
+ // A single background fixture, kept behind the desk and foreground actor.
+ // The pads are hidden after decode, but still provide measurable ledge contacts.
+ const photo=node(g,'image',{'data-copier-photo':'',...copierArt,preserveAspectRatio:'xMidYMid meet'});
  const pads=coffeeSet.pads.map(([cx,cy],i)=>node(g,'ellipse',{'data-copier-pad':i?'right':'left',cx,cy,rx:4.7,ry:2.0,fill:'#68786d',stroke:'#a9ad99','stroke-width':.72}));
  photo.addEventListener?.('load',()=>{
   show(outline,false);
   for(const pad of pads)pad.setAttribute('opacity','0');
  },{once:true});
+ photo.setAttribute('href','../assets/equipment-photographic/copier.webp');
  return g;
 }
 function sceneBackground(parent,task,onCue){
@@ -269,6 +317,10 @@ function hatReachPath(resolve,base,crown,character){
  return reachable?at:null;
 }
 
+// The Atlas arm rolls through depth as it leaves its normal desk posture.
+// Open the elbow before reaching the brim and unwind on the way back.
+export function atlasPartyHatElbow(lift){return smoothstep(clamp((lift-.12)/.43));}
+
 /** Owns the permanent copier fixture and temporary office/celebration nodes. */
 export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},onCancelStory=()=>{},seed=14741}={}){
  const policy=createLifePolicy({seed});
@@ -290,10 +342,43 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  const front=node(scene.propsLayer,'g',{'data-life-layer':'celebration','aria-hidden':'true'});
  let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0;
  function clearRetirement(){retirement?.remove();retirement=null;}
- function clearRear({retire=false}={}){if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();exchange=null;if(retire&&background?.vehicle){clearRetirement();retirement=background.vehicle.retire(scene.officeLayer,lastTime);}else clearRetirement();rear.replaceChildren();backgroundId=null;background=null;}
+ function placeBackgroundActor(actor,x,y,scale,from,to,angle=0){
+  actor.officePosition={x,y,scale};
+  move(actor.g,x,y,scale);
+  actor.drive(x,from,to,scale,angle);
+ }
+ function retireOfficeActors(actors,now){
+  const active=actors.filter(a=>a.officePosition&&a.officePosition.x>-110&&a.officePosition.x<1646);
+  if(!active.length)return null;
+  const group=node(scene.officeLayer,'g',{'data-life-layer':'departing','aria-hidden':'true'});
+  for(const actor of active){
+   group.append(actor.g);
+   actor.arm('left');actor.arm('right');actor.tiltHead(0);
+  }
+  return {sample(time){
+   let following=false;
+   for(const actor of active){
+    const {x,y,scale}=actor.officePosition,f=officeEgress(x,time-now);
+    if(f.done){actor.g.remove();continue;}
+    following=true;move(actor.g,f.x,y,scale);actor.drive(f.x,x,f.wing,scale);
+   }
+   return following;
+  },remove:()=>group.remove()};
+ }
+ function clearRear({retire=false}={}){
+  if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();
+  exchange=null;clearRetirement();
+  if(retire&&background){
+   retirement=background.vehicle?background.vehicle.retire(scene.officeLayer,lastTime):retireOfficeActors(background.actors,lastTime);
+  }
+  rear.replaceChildren();backgroundId=null;background=null;
+ }
  function clearFront(){officeStory.cancel();deskPop.cancel();rocket.cancel();witnessActor?.g.remove();witnessActor=null;gesturePlan?.clip?.remove();gesturePlan?.confetti?.group.remove();prop?.remove();front.replaceChildren();foregroundId=null;prop=null;hatOnHead=null;hatLow=false;gesturePlan=null;if(!disposed&&front.parentNode!==scene.propsLayer)scene.propsLayer.append(front);}
- function updateRear(task,context){
-  if(!task){if(backgroundId)clearRear({retire:context.busy&&!context.hidden&&!context.paused&&!context.reduced&&context.enabled!==false&&context.fresh!==false});return;}
+ function updateRear(task,context,{hardCut=false,workArrival=false}={}){
+  if(!task){
+   if(backgroundId)clearRear({retire:!hardCut&&(workArrival||context.busy||context.pressure>=.5)});
+   return;
+  }
   if(backgroundId!==task.id){clearRear();backgroundId=task.id;background=sceneBackground(rear,task,onCue);}
   if(background.vehicle){
    const frame=background.vehicle.sample(task,context);task.visible=frame.visible;
@@ -303,10 +388,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   const {actors,banner,cake,table}=background,t=task.progress;
   if(task.kind==='passer'){
    const actor=actors[0],f=colleagueFrame(t,context.character,actor.walking,context.pose);
-   move(actor.g,f.x,550,.69*OFFICE_SCALE);
-   actor.g.setAttribute('opacity',f.opacity);
-   const from=t<.34?180:515,to=t>.66?1356:515;
-   actor.drive(f.x,from,to,.69*OFFICE_SCALE);
+   placeBackgroundActor(actor,f.x,550,.69*OFFICE_SCALE,f.from,f.to);
    actor.tiltHead(f.headTilt);
    actor.arm('right',{x:f.waveX,y:f.waveY},f.waveY<-78?'wave':'relax');
    actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:['left']});
@@ -321,19 +403,14 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    return f.pose;
   }
   if(task.kind==='coffee'){
-   const enter=smoothstep(clamp(t/.16)),leave=smoothstep(clamp((t-.83)/.17));
    actors.forEach((actor,i)=>{
-    const mark=coffeeSet.people[i],entry=i?1616:-80;
-    const x=mark+(entry-mark)*(1-enter+leave);
-    const settled=enter===1&&leave===0,angle=(i?-3:4)*enter*(1-leave);
-    move(actor.g,x,548,.69*OFFICE_SCALE);
-    actor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.69*OFFICE_SCALE,angle);
-    // The near hand stays on the copier's top; the other hand owns the cup.
+    const {x,y,scale,angle,enter,leave,entry,mark,settled,hand:ledge}=coffeePlacement(t,i);
+    placeBackgroundActor(actor,x,y,scale,enter<1?entry:mark,leave>0?entry:mark,angle);
+    // The near hand settles on its own copier ledge; the other owns the cup.
     const contactSide=i?'left':'right';
     if(settled){
-     const [padX,padY]=coffeeSet.pads[i];
      const reach=smoothstep(clamp((t-.16)/.03))*(1-smoothstep(clamp((t-.80)/.03)));
-     handTo(actor,contactSide,{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale},{x,y:548,scale:.69*OFFICE_SCALE,angle},reach);
+     handTo(actor,contactSide,ledge,{x,y,scale,angle},reach);
     }
     else actor.arm(contactSide);
     const sip=clamp((t-(i?.50:.28))/.035)-clamp((t-(i?.59:.37))/.035);
@@ -343,29 +420,26 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    });return;
   }
   // Enter -> table/cake -> erect banner -> quiet party -> lower -> remove -> exit.
-  const entering=smoothstep(clamp((t-.036)/.15)),leaving=smoothstep(clamp((t-.844)/.12));
+  const cakeCarrier=birthdayOfficeRoute(t,2);
+  const cakeTravel=cakeCarrier.x-cakeCarrier.target;
   const erected=clamp((t-.20)/.10)*(1-clamp((t-.71)/.10));
   actors.forEach((actor,i)=>{
-   const target=[470,590,965,1050][i],direction=i<2?-1:1;
+   const {x,from,to}=birthdayOfficeRoute(t,i);
    // The last holder stands one pace behind the cake, keeping the eye above the candle line.
    const floor=i===3?533:548,scale=(i===3?.63:.65)*OFFICE_SCALE;
-   const stagger=clamp((t-i*.018)/.15),leave=clamp((t-.83-(3-i)*.014)/.12);
-   const x=target+direction*160*(1-smoothstep(stagger)+smoothstep(leave));
-   move(actor.g,x,floor,scale);
-   const entry=target+direction*160;
-   actor.drive(x,stagger<1?entry:target,leave>0?entry:target,scale);
+   placeBackgroundActor(actor,x,floor,scale,from,to);
    if(i===0||i===3){
     if(t>=.18&&t<=.83)handTo(actor,'right',{x:i===0?bannerSet.left:bannerSet.right,y:489},{x,y:floor,scale,angle:0});
     else actor.arm('right');
    }
    if(i===2){
-    if(t<.20||t>.82)handTo(actor,'left',{x:946+(1-entering+leaving)*160,y:484.5},{x,y:548,scale:.65*OFFICE_SCALE,angle:0});
+    if(t<.20||t>.82)handTo(actor,'left',{x:946+cakeTravel,y:484.5},{x,y:548,scale:.65*OFFICE_SCALE,angle:0});
     else actor.arm('left');
    }
    actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:i===2?['right']:['left']});
   });
-  show(table,t>.06&&t<.97);move(table,1000+(1-entering+leaving)*160,510,.75);
-  show(cake,t>.06&&t<.97);move(cake,1000+(1-entering+leaving)*160,504,.75);
+  show(table,true);move(table,1000+cakeTravel,510,.75);
+  show(cake,true);move(cake,1000+cakeTravel,504,.75);
   show(banner,t>.18&&t<.83);
   const top=489-230*erected;
   banner.querySelector('[data-banner-poles]').setAttribute('d',`M${bannerSet.left} 531 V${top} M${bannerSet.right} 531 V${top}`);
@@ -391,11 +465,15 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    }
    node(g,'path',{d:'M39 -8 H43 V-1 H39Z',fill:'#f4d6a1'});
   }else if(kind==='popper'){
-   node(g,'path',{d:'M-12 24 L-10 -42 L14 -42 L11 24Z',fill:'#c6a66b',stroke:'#6b5e43','stroke-width':2});
-   const rim=node(g,'g',{'data-popper-rim':true,transform:'translate(2 -42)'});
-   node(rim,'ellipse',{rx:12,ry:4,fill:'#587b67',stroke:'#d1bf8d','stroke-width':2});
-   node(g,'path',{d:'M-10 -23 L14 -34 M-11 -8 L13 -19',stroke:'#607e74','stroke-width':5});
-
+   // The pinch mark (local origin) is on the lower wrapper, not the
+   // tube's bottom edge. The body extends through the drawn fingers.
+   node(g,'path',{d:'M-7 12 L-9 -36 Q0 -41 9 -36 L7 12 Q0 16 -7 12Z',fill:'#d6b982',stroke:'#65523b','stroke-width':1.45});
+   node(g,'path',{d:'M-7.9 -15 L8.5 -24 L8.1 -19 L-7.7 -10Z M-8.4 -26 L9 -35 L8.8 -30 L-8.1 -21Z',fill:'#5e8175'});
+   node(g,'path',{d:'M-4.9 8 L-6.5 -29',fill:'none',stroke:'#f9deb1','stroke-width':1,'stroke-linecap':'round'});
+   node(g,'path',{d:'M-7 8 Q0 11 7 8 L7 12 Q0 16 -7 12 Z',fill:'#966848',stroke:'#65523b','stroke-width':1});
+   const rim=node(g,'g',{'data-popper-rim':true,transform:'translate(0 -37.6)'});
+   node(rim,'ellipse',{rx:9.2,ry:3.7,fill:'#526a5e',stroke:'#eace9e','stroke-width':1.4});
+   node(rim,'path',{d:'M-6 -1.1 Q0 -3 5 -1',fill:'none',stroke:'#89a598','stroke-width':.8});
   }
   return g;
  }
@@ -449,6 +527,17 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    const frame=officeStory.sample(lastTime);task.phase=frame.stage??'Preparing the Worker';task.payoff=frame.payoff;
    return {...gesturePlan.basePose,...frame.pose};
   }
+  if(kind==='popper'){
+   if(foregroundId!==task.id){
+    clearFront();foregroundId=task.id;prop=foregroundProp(kind);
+    gesturePlan={basePose:{...base},id:task.id};
+   }
+   const frame=gesturePlan.popper=partyPopperFrame(t,gesturePlan.basePose,context.character);
+   if(!frame)return {};
+   gesturePlan.confettiProgress=t;task.phase=frame.stage;
+   prop.setAttribute('data-owner',frame.owner);show(prop,true);
+   return {...frame.pose,...(context.character==='aureus'?{}:{expression:'delighted',view:'front',viewWeights:{front:1}})};
+  }
   const weight=kind==='hat'?smoothstep(clamp(t/.10))*(1-smoothstep(clamp((t-.90)/.10))):smoothstep(clamp(t/.2))*(1-smoothstep(clamp((t-.77)/.23)));
   if(foregroundId!==task.id){
    clearFront();foregroundId=task.id;if(kind!=='thumbs')prop=foregroundProp(kind);
@@ -470,7 +559,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     }
    }else {
     const salute=APPROVAL_TARGETS[context.character]??APPROVAL_TARGETS.pixel;
-    const targets={thumbs:salute,blower:{x:866,y:414,angle:0},popper:{x:917,y:442,angle:-55}};
+    const targets={thumbs:salute,blower:{x:866,y:414,angle:0}};
     const nativeApproval=kind==='thumbs'&&context.character==='nexus'&&context.resolveContact?approvalReach(context.resolveContact,base,salute):null;
     const shiftX=kind==='thumbs'&&['pixel','aureus'].includes(context.character)?24:base.shiftX||0;
     gesturePlan={nativeApproval,solved:nativeApproval?null:solveContact('right',targets[kind]||salute,{...base,shiftX,recline:0,lean:0})};
@@ -497,6 +586,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     pose.rightArmDepth=hatLow?'behind':'front';
    }else{
     const k=smoothstep(clamp((t-.14)/.23))*(1-smoothstep(clamp((t-.68)/.20)));
+    // Atlas takes the calibrated joint path rather than native decorated
+    // contact. Change only the projected elbow, never that hand trajectory.
+    if(context.character==='atlas'&&canWear)pose.rightAtlasPartyHatDepth=atlasPartyHatElbow(k);
     const targetPose={...low.pose};
     for(const key of ['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'])targetPose[key]=(low.pose[key]||0)+((high.pose[key]||0)-(low.pose[key]||0))*k;
     solved={pose:targetPose,error:Math.max(low.error,high.error)};
@@ -530,10 +622,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
      folds.setAttribute('transform',`translate(0 8) scale(1 ${1-open*13/21}) translate(0 -8)`);
      for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]')){ribbon.setAttribute('d',shape);ribbon.setAttribute('transform','translate(42 -4.5)');}
     }
-    if(kind==='popper')gesturePlan.confettiProgress=t;
    }
   }
-  const cueAt={thumbs:.2,hat:gesturePlan.dressing ? .31 : gesturePlan.canWear ? .39 : .14,popper:POPPER_RELEASE,blower:.24}[kind];
+  const cueAt={thumbs:.2,hat:gesturePlan.dressing ? .31 : gesturePlan.canWear ? .39 : .14,blower:.24}[kind];
   if(t>=cueAt&&lastCue!==task.id){
    lastCue=task.id;
    const x=kind==='hat'&&hatOnHead?hatOnHead.x:pixelContact({...base,...pose},'right').x;
@@ -554,29 +645,32 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    if(progress>POPPER_RELEASE+.09)return;
    const rim=prop.querySelector('[data-popper-rim]'),rimMatrix=rim.getCTM(),roomMatrix=scene.propsLayer.getCTM();
    if(!rimMatrix||!roomMatrix)return;
-   const {e:x,f:y}=roomMatrix.inverse().multiply(rimMatrix);
-   if(!Number.isFinite(x)||!Number.isFinite(y))return;
+   const {a,b,e:x,f:y}=roomMatrix.inverse().multiply(rimMatrix);
+   if(![a,b,x,y].every(Number.isFinite))return;
    const group=node(scene.propsLayer,'g',{'data-popper-confetti':true,'aria-hidden':'true','pointer-events':'none'});
    move(group,x,y);
    const pieces=CONFETTI_FLIGHT.map((_,i)=>node(group,'path',{'data-confetti':i,...CONFETTI_PAPER[i%CONFETTI_PAPER.length],'stroke-width':1.3,'stroke-linejoin':'round'}));
-   plan.confetti={group,pieces};
+   plan.confetti={group,pieces,heading:Math.atan2(b,a)};
+   lastCue=plan.id;onCue('popper',{id:'life-'+plan.id,x,decorative:true});
   }
-  const {group,pieces}=plan.confetti;
+  const {group,pieces,heading}=plan.confetti;
   group.setAttribute('opacity',frame.opacity);
   for(const [i,{x,y,angle,scaleY}] of frame.pieces.entries()){
-   pieces[i].setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(1 ${scaleY})`);
+   const initialBias=Math.sin(heading)*Math.max(0,-y)*.46;
+   pieces[i].setAttribute('transform',`translate(${x+initialBias} ${y}) rotate(${angle}) scale(1 ${scaleY})`);
   }
  }
  function sample(time,context={}){
   if(disposed)return {foreground:null,background:null,reaction:null,pose:{},deskPops:latest.deskPops,pace:1};
   lastTime=time;
   const changed=lastSceneContext&&(lastSceneContext.room!==context.room||lastSceneContext.character!==context.character||lastSceneContext.scope!==context.scope);
-  const cut=changed||context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||context.busy;
-  if(cut){scoreboard.cancel();lastDeskPop=null;}
+  const hardCut=changed||context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false;
+  if(hardCut||context.busy){scoreboard.cancel();lastDeskPop=null;}
   lastSceneContext={room:context.room,character:context.character,scope:context.scope};
   scoreboard.sample(time);
-  if(retirement&&(context.hidden||context.paused||context.reduced||context.stopped||context.enabled===false||context.fresh===false||!retirement.sample(time)))clearRetirement();
-  latest=policy.step(time,context);const rearPose=updateRear(latest.background,context);
+  if(retirement&&(hardCut||!retirement.sample(time)))clearRetirement();
+  latest=policy.step(time,context);
+  const rearPose=updateRear(latest.background,context,{hardCut,workArrival:!!latest.reaction});
   if(!latest.foreground){if(foregroundId)clearFront();}
   const pose={...rearPose,...gesture(latest.foreground,context)};
   if(latest.reaction){
@@ -622,7 +716,17 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   officeStory.updateContacts(attachments);
   const story=officeStory.snapshot();
   if(story&&latest.foreground?.kind===SMOKE_STORY){latest.foreground.phase=story.stage;latest.foreground.payoff=story.payoff;}
-  if(prop){
+  if(prop&&gesturePlan?.popper){
+   const {owner,placement}=gesturePlan.popper;
+   const parent=owner==='hand'?gripLayer:scene.deskPropsLayer;
+   if(!parent||owner==='hand'&&!grip){show(prop,false);}
+   else{
+    if(prop.parentNode!==parent)parent.append(prop);
+    const at=owner==='hand'?partyPopperAtGrip(grip):placement;
+    move(prop,at.x,at.y,at.scale,at.rotation);
+    updateConfetti(gesturePlan);
+   }
+  }else if(prop){
    const handOwned=prop.getAttribute('data-hand-owned')==='right';
    const headOwned=prop.getAttribute('data-hand-owned')==='head'&&attachments?.head?.layer;
    const parent=headOwned?attachments.head.layer:handOwned&&gripLayer?gripLayer:front;
@@ -636,10 +740,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    }else if(handOwned&&grip){
     const kind=prop.getAttribute('data-celebration');
     {
-     const point=kind==='hat'?{x:34,y:0}:kind==='popper'?{x:0,y:18}:{x:0,y:0};
-     const at=propAtGrip(grip,{point,rotation:['hat','blower','popper'].includes(kind)?0:grip.angle+70});
+     const point=kind==='hat'?{x:34,y:0}:{x:0,y:0};
+     const at=propAtGrip(grip,{point,rotation:['hat','blower'].includes(kind)?0:grip.angle+70});
      move(prop,at.x,at.y,1,at.rotation);
-     if(kind==='popper')updateConfetti(gesturePlan);
     }
    }
    if(headOwned)prop.setAttribute('transform','translate(0 0)');

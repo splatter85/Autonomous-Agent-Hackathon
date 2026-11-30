@@ -42,6 +42,7 @@ const state=page=>page.evaluate(()=>{
   flash:Number(part('[data-pop-puff]')?.getAttribute('opacity')??0),
   impact:impact?.getAttribute('transform')??null,
   impacts:svg.querySelectorAll('[data-ceiling-impact]').length,
+  contact:!!part('[data-ceiling-contact]'),
   chips:[...svg.querySelectorAll('[data-ceiling-chip]')].map(n=>[n.getAttribute('transform'),n.getAttribute('opacity')]),
   dust:[...svg.querySelectorAll('[data-ceiling-dust]')].map(n=>[n.getAttribute('transform'),n.getAttribute('opacity')]),
  };
@@ -97,15 +98,19 @@ async function study(character,action,times){
    assert.ok(first&&first.elapsed>=1978&&first.elapsed<=2016,character+' impact timing');
    assert.equal(frames.find(f=>f.requested===1952)?.impacts,0,character+' no early impact immediately before the deadline');
    assert.ok(frames.every(f=>f.impacts<=1),character+' single fallout group');
-   assert.ok(frames.some(f=>f.chips.length===5&&f.dust.length===4),character+' bounded artwork');
+   assert.equal(frames.some(f=>f.contact),false,character+' no visible trim contact');
+   const visible=nodes=>nodes.filter(([,opacity])=>Number(opacity)>0).length;
+   assert.ok(frames.some(f=>visible(f.chips)>=12&&visible(f.dust)===0),character+' falling fragments first');
+   assert.ok(frames.some(f=>visible(f.chips)===0&&visible(f.dust)>=10),character+' late fine dust');
+   assert.ok(frames.some(f=>f.chips.length===16&&f.dust.length===38),character+' bounded artwork');
    assert.equal(final.impacts,0,character+' clean rest');
    const [x,y]=first.impact.match(/[-\d.]+/g).map(Number);
    const shooter=frames.find(f=>f.flash>.5);
    assert.equal(first.elapsed-shooter.elapsed,128,character+' actual shot-to-impact delay');
    assert.deepEqual(final.deskPopCueTimes,[shooter.time],character+' one actual cue');
    const {muzzle,forward}=shooter;
-   assert.ok(forward.y<muzzle.y,character+' upward');
-   assert.ok(Math.abs(x-(muzzle.x+(forward.x-muzzle.x)*(y-muzzle.y)/(forward.y-muzzle.y)))<1,character+' ray contact');
+   assert.ok(forward.y<muzzle.y&&y<0,character+' offscreen origin');
+   assert.ok(Math.abs(x-(muzzle.x+(forward.x-muzzle.x)*(y-muzzle.y)/(forward.y-muzzle.y)))<1,character+' projected offscreen origin');
   }
   await writeFile(path.join(folder,'receipt.json'),JSON.stringify({character,action,before,start,frames},null,2));
   receipts.push({character,action,frames:frames.length,firstImpact:frames.find(f=>f.impacts)?.impact??null});

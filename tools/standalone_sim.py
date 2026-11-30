@@ -17,6 +17,25 @@ ICON_PATH = Path(__file__).resolve().with_name("desk.ico")
 ICON_URL = "/favicon.ico"
 
 
+def native_error(message):
+    import ctypes
+    box = ctypes.WinDLL("user32", use_last_error=True).MessageBoxW
+    box.argtypes = (ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint)
+    box.restype = ctypes.c_int
+    return bool(box(None, message, "Agent Desk app window", 0x10 | 0x10000))
+
+
+class LauncherParser(ArgumentParser):
+    def exit(self, status=0, message=None):
+        if status and message and os.name == "nt" and sys.stderr is None and "--no-open" not in sys.argv:
+            try:
+                native_error(message.strip()[:1200])
+            except (OSError, AttributeError):
+                pass
+            raise SystemExit(status)
+        return super().exit(status, message)
+
+
 class StaticOnly(SimpleHTTPRequestHandler):
     def __init__(self, *args, directory, public_files, icon, **kwargs):
         self.root = directory
@@ -53,13 +72,16 @@ class StaticOnly(SimpleHTTPRequestHandler):
 
 
 def main():
-    parser = ArgumentParser(description=__doc__)
+    parser = LauncherParser(description=__doc__)
     parser.add_argument('--viewer', required=True, type=Path)
     parser.add_argument('--demo', action='store_true', help='Open the regular disconnected simulator instead.')
     parser.add_argument('--no-open', action='store_true', help='Run only the local server without opening an app window.')
     parser.add_argument('--ready', type=Path, help='Optional new file to record the bound URL.')
     args = parser.parse_args()
-    root = args.viewer.resolve(strict=True)
+    try:
+        root = args.viewer.resolve(strict=True)
+    except OSError:
+        parser.error("The selected Agent Desk export folder is missing. Re-extract the guided package.")
     page = 'index.html' if args.demo else 'test-studio.html'
     try:
         exported = json.loads((root / 'viewer-release.json').read_text(encoding='utf-8'))
@@ -75,28 +97,31 @@ def main():
     except (OSError, ValueError):
         parser.error('The packaged Agent Desk briefcase icon is missing or unreadable.')
     handler = partial(StaticOnly, directory=root, public_files=public_files, icon=icon)
+    try:
+        run_server(root, page, handler, args)
+    except (OSError, RuntimeError, ImportError) as exc:
+        # Surface errors after the private app and loopback listener have exited.
+        parser.exit(2, f"Agent Desk could not open its app window.\n\n{exc}\n")
+
+
+def run_server(root, page, handler, args):
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
-        url = f'http://127.0.0.1:{server.server_port}/prototype/{page}'
+        url = f'http://127.0.0.1:{server.server_port}/prototype/{page}' + ('?sim=1' if args.demo else '')
         app = None
         if not args.no_open and os.name == 'nt':
             # -I keeps unrelated Python modules out. Permit this exact shipped sibling.
             script = Path(__file__).resolve()
             sys.path.insert(0, str(script.parent))
-            from sim_windows import AppShellError, launch_app, relaunch_command
+            from sim_windows import launch_app, relaunch_command
             html = (root / 'prototype' / page).read_text(encoding='utf-8')
             title = re.search(r'<title>([^<>]+)</title>', html)
             title = unescape(title[1]).strip() if title else ''
-            try:
-                app = launch_app(url, 'sim' if args.demo else 'studio', ICON_PATH, title,
-                                 rerun=relaunch_command(script, root, args.demo))
-            except AppShellError as exc:
-                parser.exit(2, f'Agent Desk: {exc}\n')
+            app = launch_app(url, 'sim' if args.demo else 'studio', ICON_PATH, title,
+                             rerun=relaunch_command(script, root, args.demo))
         elif not args.no_open:
             webbrowser.open(url, new=1)
         try:
             serve(server, url, ready=args.ready, app=app)
-        except RuntimeError as exc:
-            parser.exit(2, f'Agent Desk: {exc}\n')
         finally:
             if app is not None:
                 app.close()

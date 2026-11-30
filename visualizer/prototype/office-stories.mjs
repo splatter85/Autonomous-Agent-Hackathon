@@ -5,7 +5,8 @@ export const SMOKE_STORY='smoke-break';
 export const SMOKE_DURATION_MS=19600;
 export const SMOKE_BOOKMARKS=Object.freeze([
   [2300,'Tray on the desk'],[4680,'Flame at the tip'],[7580,'Mouth or intake contact'],
-  [8620,'Exhale'],[12200,'Bell reprimands the Worker'],[15050,'Stub extinguished'],[18400,'Props stowed']
+  [8620,'Exhale'],[12200,'Bell reprimands the Worker'],[15050,'Stub extinguished'],
+  [16780,'Bell turns and rolls out'],[18400,'Props stowed']
 ].map(([ms,label])=>Object.freeze({ms,label})));
 const clamp=x=>Math.max(0,Math.min(1,x));
 const ease=(t,start,end)=>smoothstep(clamp((t-start)/(end-start)));
@@ -19,7 +20,11 @@ const swing=(origin,x,y,degrees)=>{
 const NS='http://www.w3.org/2000/svg';
 const TRAY=at(947,565),TRAY_GRIP=at(-14,1);
 const FILTER=-44,TIP=42,USED_TIP=32,FLAME={x:4,y:-48};
-const LIGHT_ANGLE=-145,DRAG_ANGLE=-11,STUB_ANGLE=103;
+// The same end faces the mouth while the slightly lower tip can meet the
+// tray from above. No separate spin between lighting, carrying or stubbing.
+const CARRY_ANGLE=8;
+const EXHALE_START=8110,EXHALE_END=9560,EXHALE_PUFFS=7;
+const BELL_TURN_START=15840,BELL_DEPART=16400,BELL_OFFSCREEN=19000;
 const phases=[
   [0,'Reach for the ashtray'],[1080,'Bring out the ashtray'],[2040,'Set the ashtray down'],
   [2410,'Retrieve the cigarette and lighter'],[3650,'Raise the lighter'],[4380,'Strike the lighter'],
@@ -54,11 +59,16 @@ function ownersAt(t) {
   const lighter=t>=3050&&t<6120?'left':'storage';
   return {tray,cigarette,lighter};
 }
-function angleAt(t){
-  const lift=mix(-88,LIGHT_ANGLE,ease(t,3100,4190));
-  const draw=mix(lift,DRAG_ANGLE,ease(t,4960,6210));
-  const lower=mix(draw,STUB_ANGLE,ease(t,13300,14450));
-  return mix(lower,72,ease(t,15300,16100));
+export function smokeExhaleFrame(t) {
+  if(!Number.isFinite(t)||t<EXHALE_START||t>=EXHALE_END)return null;
+  const u=(t-EXHALE_START)/(EXHALE_END-EXHALE_START);
+  return {breath:ease(u,0,.12)*(1-ease(u,.33,.68))*.86,
+    puffs:Array.from({length:EXHALE_PUFFS},(_,i)=>{
+      const p=clamp((u-i*.047)/(.73+i*.027)),spread=1-(1-p)**2;
+      return {x:-11-153*spread,y:-2-(38+4*i)*p+Math.sin(i*1.8)*18*p,
+        angle:p*(i%2?21:-17),scale:.37+1.42*p,
+        opacity:ease(p,0,.14)*(1-ease(p,.50,.99))*(.58-.034*i)};
+    })};
 }
 function armKeys(side) {return ['Shoulder','Elbow','Wrist'].map(j=>side+j);}
 export function makePlan(side,targets,base,attachments,resolve) {
@@ -98,23 +108,24 @@ export function sampleArm(side,poses,path,time){
   return {...poses[last[1]]};
 }
 const lightingMarks={
-  pixel:{x:810,y:482,right:45,left:110},nexus:{x:810,y:482,right:0,left:0},
-  atlas:{x:843,y:503,right:125,left:-75},aureus:{x:843,y:503,right:125,left:-75}
+  pixel:{x:774,y:495,right:98,left:-20},nexus:{x:782,y:490,right:63,left:-20},
+  atlas:{x:783,y:494,right:97,left:-50},aureus:{x:776,y:488,right:92,left:-42}
 };
 function makePlans({character,attachments,basePose={},resolveContact}){
-  const mouth=attachments.mouth,drag=pointFromEnd(mouth,{x:FILTER,y:0},DRAG_ANGLE);
-  if(character==='nexus'||character==='aureus')drag.angle=165;
   const mark=lightingMarks[character]??lightingMarks.pixel;
-  const light=at(mark.x,mark.y,mark.right),ember=swing(light,TIP,0,LIGHT_ANGLE);
+  const mouth=attachments.mouth,drag=pointFromEnd(mouth,{x:FILTER,y:0},CARRY_ANGLE);
+  // Each cast keeps one wrist roll for the visible carry phases instead of
+  // turning its fingers around a prop that stays in the same palm.
+  drag.angle=mark.right;
+  const light=at(mark.x,mark.y,mark.right),ember=swing(light,TIP,0,CARRY_ANGLE);
   // The tray's grip is left of its bowl. The stub works on the bowl's centre.
   const tray=at(TRAY.x+TRAY_GRIP.x,TRAY.y+TRAY_GRIP.y);
-  const extinguish=pointFromEnd(TRAY,{x:USED_TIP,y:0},STUB_ANGLE);
-  if(character==='atlas')extinguish.angle=-130;
-  if(character==='aureus')extinguish.angle=40;
+  const extinguish=pointFromEnd(TRAY,{x:USED_TIP,y:0},CARRY_ANGLE);
+  extinguish.angle=character==='aureus'?73:mark.right;
   // Pull the wrist in towards the body so the forearm clears Bell's pointing hand.
-  const caught=character==='pixel'?at(878,506):character==='nexus'?at(826,482,140):at(843,525,170);
-  const right={clear:at(900,486),storage:at(903,573),tray,light,display:at(863,461),caught,
-    drag,aboveTray:at(925,505),extinguish};
+  const caught=character==='pixel'?at(878,506,mark.right):character==='nexus'?at(826,482,mark.right):at(843,525,mark.right);
+  const right={clear:at(900,486),storage:at(903,573),tray,light,display:at(863,461,mark.right),caught,
+    drag,aboveTray:at(925,505,mark.right),extinguish};
   const left={clear:at(673,488),storage:at(641,577),present:at(740,503),light:at(ember.x-FLAME.x,ember.y-FLAME.y,mark.left)};
   const r=makePlan('right',right,basePose,attachments,resolveContact);
   const l=makePlan('left',left,basePose,attachments,resolveContact);
@@ -160,8 +171,15 @@ function buildArt(scene,mountBoss,id,country){
   path(flame,'M1 -35 Q-1 -41 4 -48 Q3 -43 6 -41 Q10 -36 5 -33Z','#ef9a49','#b8693c',.6);
   path(flame,'M2 -34 Q1 -38 4 -42 Q7 -38 5 -34Z','#fff0b1','none');
   const smoke=group(scene.propsLayer,'smoke');
-  smoke.setAttribute('style','filter: blur(2px)');
-  const puffs=[0,1,2,3].map((_,i)=>el(smoke,'ellipse',{cx:0,cy:0,rx:9+i*1.2,ry:6+i*.9,fill:'#d8d8cb',opacity:0}));
+  smoke.setAttribute('style','filter: blur(1.6px)');
+  const breath=path(smoke,'M1 -1 C-16 -1 -26 -20 -61 -17 C-76 -14 -72 1 -55 7 C-37 14 -25 7 -13 5 Q-3 4 1 2Z','#e8e7df','none');
+  const puffShapes=[
+    'M-31 2 Q-30 -8 -20 -11 Q-20 -20 -4 -20 Q6 -22 10 -16 Q24 -18 29 -8 Q37 4 23 11 Q19 18 5 17 Q-2 22 -11 14 Q-25 18 -30 9Z',
+    'M-32 3 Q-33 -5 -24 -10 Q-23 -20 -14 -20 Q-4 -24 5 -18 Q20 -24 24 -13 Q36 -8 33 3 Q31 13 19 14 Q12 23 -1 17 Q-11 21 -19 13 Q-31 12 -32 3Z',
+    'M-29 1 Q-27 -13 -15 -13 Q-10 -22 4 -17 Q13 -21 20 -13 Q33 -12 34 2 Q31 14 20 17 Q9 24 -1 17 Q-13 19 -19 12 Q-31 11 -29 1Z'
+  ];
+  const puffs=Array.from({length:EXHALE_PUFFS},(_,i)=>el(smoke,'path',
+    {d:puffShapes[i%puffShapes.length],fill:['#e2e1d9','#eae8df','#f1eee4'][i%3],opacity:0}));
   const idleSmoke=group(scene.propsLayer,'cigarette-smoke');
   const wisps=[0,1,2].map((_,i)=>path(idleSmoke,'M0 0 C-3 -7 5 -11 1 -18 S-3 -27 2 -34','none','#d8d8cb',1.2-i*.2));
   const bossHost=group(scene.officeLayer,'bell');
@@ -170,7 +188,7 @@ function buildArt(scene,mountBoss,id,country){
   path(caption,'M-65 -19 Q-65 -26 -55 -26 H48 Q59 -26 59 -17 V6 Q59 13 50 13 H27 L13 23 L17 13 H-55 Q-65 13 -65 5Z','#f5ead4','#475950',2);
   el(caption,'text',{x:-4,y:-1,'text-anchor':'middle','font-family':'system-ui, sans-serif','font-weight':700,'font-size':16,fill:'#3f4845'},'Put it out!');
   const nodes=[tray,cigarette,lighter,smoke,idleSmoke,bossHost,caption];for(const n of nodes)show(n,false);
-  return {tray,cigarette,lighter,paper,ember,glow,lid,chimney,flame,smoke,puffs,idleSmoke,wisps,boss,bossHost,caption,
+  return {tray,cigarette,lighter,paper,ember,glow,lid,chimney,flame,smoke,breath,puffs,idleSmoke,wisps,boss,bossHost,caption,
     remove(){boss.remove();for(const n of nodes)n.remove();}};
 }
 export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=>{}}){
@@ -217,7 +235,7 @@ export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=
     }
     if(owners.tray==='right')place(art.tray,right.layer,{x:right.grip.x-TRAY_GRIP.x,y:right.grip.y-TRAY_GRIP.y});
     if(owners.tray==='desk')place(art.tray,scene.deskPropsLayer,TRAY);
-    const angle=angleAt(t),burn=s.dragged?ease(t,7520,8860):0,tip=mix(TIP,USED_TIP,burn);
+    const angle=CARRY_ANGLE,burn=s.dragged?ease(t,7520,8860):0,tip=mix(TIP,USED_TIP,burn);
     const tipWorld=swing(right.grip,tip,0,angle),butt=swing(right.grip,FILTER,0,angle);
     if(owners.cigarette==='right')place(art.cigarette,right.layer,right.grip,angle);
     art.paper.setAttribute('width',tip-FILTER);art.ember.setAttribute('transform','translate('+tip+' 0)');
@@ -234,7 +252,8 @@ export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=
     const inhaling=s.dragged&&t<8090;
     show(art.glow,s.lit);art.glow.setAttribute('opacity',inhaling?'1':'.58');
     art.glow.setAttribute('fill',inhaling?'#ffb455':'#d66c3e');
-    const idleStrength=s.lit&&!inhaling?(1-ease(t,6800,7210))+ease(t,8090,8500):0;
+    const exhale=s.dragged?smokeExhaleFrame(t):null;
+    const idleStrength=s.lit&&!inhaling?((1-ease(t,6800,7210))+ease(t,8090,8500))*(exhale ? .32 : 1):0;
     show(art.idleSmoke,idleStrength>.01);
     if(idleStrength>.01){
       place(art.idleSmoke,scene.propsLayer,tipWorld);
@@ -244,18 +263,18 @@ export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=
         w.setAttribute('opacity',idleStrength*Math.sin(Math.PI*u)*.36);
       });
     }
-    const breathing=s.dragged&&t>=8110&&t<9560;
-    show(art.smoke,breathing);
-    if(breathing){
-      const u=clamp((t-8110)/1450);place(art.smoke,scene.propsLayer,attachments.mouth);
+    show(art.smoke,!!exhale);
+    if(exhale){
+      place(art.smoke,scene.propsLayer,attachments.mouth);
+      art.breath.setAttribute('opacity',exhale.breath);
       art.puffs.forEach((w,i)=>{
-        const progress=clamp((u-i*.11)/(.68+i*.05));
-        w.setAttribute('transform','translate('+(-42*progress-i*2)+' '+(-22*progress-i*1.5)+') rotate('+(progress*(i%2?18:-15))+') scale('+(.25+progress*1.35)+')');
-        w.setAttribute('opacity',Math.sin(Math.PI*progress)*.24);
+        const {x,y,angle,scale,opacity}=exhale.puffs[i];
+        w.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
+        w.setAttribute('opacity',opacity);
       });
     }
-    const enter=ease(t,8930,11130),exit=ease(t,16400,19000),bellX=mix(1630,1009,enter)+621*exit;
-    s.boss=t>=8930&&t<19000;show(art.bossHost,s.boss);
+    const enter=ease(t,8930,11130),exit=ease(t,BELL_DEPART,BELL_OFFSCREEN),bellX=mix(1630,1009,enter)+621*exit;
+    s.boss=t>=8930&&t<BELL_OFFSCREEN;show(art.bossHost,s.boss);
     const reprimand=ease(t,11300,11600)*(1-ease(t,13080,13400));
     const speaking=s.boss&&reprimand>.06;show(art.caption,speaking);
     if(speaking){
@@ -268,6 +287,7 @@ export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=
       const syllable=(start,length)=>ease(q,start,start+15)*(1-ease(q,start+length-60,start+length));
       const voice=Math.max(syllable(0,173),syllable(205,173),syllable(410,280));
       art.boss.set({x:bellX,y:536,scale:.79,travel:bellX-1630,
+        turn:ease(t,BELL_TURN_START,BELL_DEPART),
         point:ease(t,10840,11440)*(1-ease(t,13400,14060)),reprimand:reprimand*(.32+.68*voice)});
     }
   }

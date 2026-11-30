@@ -36,13 +36,14 @@ test('every count, entrance and formation preserves slot order and floor contact
     for(const routineId of ids)for(const count of [2,3,4])for(const formation of PERFORMANCE_FORMATIONS)for(const entrance of PERFORMANCE_ENTRANCES){
       const plan=makePerformanceScore(genre,{routineId,count,formation,entrance},fixed);
       const start=samplePerformanceScore(plan,0),finish=samplePerformanceScore(plan,plan.totalBeats);
-      assert.ok(start.actors.every(a=>a.x<0||a.x>1536));assert.ok(finish.actors.every(a=>a.opacity===0));
+      for(const edge of [start,finish])assert.ok(edge.actors.every(a=>a.opacity===1&&(a.x<=-80||a.x>=1616)));
       assert.ok(start.actors.some(a=>a.walking)&&start.actors.some(a=>!a.walking));
       assert.equal(new Set(start.actors.map(a=>a.design+a.service)).size,count);
       let previous=null;
       for(let b=0;b<=plan.totalBeats;b+=.1){
         const frame=samplePerformanceScore(plan,b),actors=frame.actors;
         actors.forEach((a,i)=>{
+          assert.equal(a.opacity,1,'travel never changes actor opacity');
           if(i)assert.ok(a.x-actors[i-1].x>50,`${routineId} ${formation} ${entrance} count ${count} at ${b}: slot overlap`);
           if(b>=8&&b<plan.totalBeats-8)assert.ok(a.y>=527.5&&a.y<=530.25,'standing mark misses the painted rear floor');
           if(a.walking){
@@ -172,4 +173,23 @@ test('wide Workers leave four open rear-aisle windows throughout the dance figur
       }
     }
   }
+});
+
+
+test('automatic boy-band dance waits for a full evidenced range on packaged track timing',()=>{
+ const bpm=113.0128066,origin=.205127,ranges=[[30.47,42.55],[44.27,72.28]];
+ for(let seed=1;seed<=24;seed++){
+  const show=createMusicPerformance({seed});
+  let first=null,finished=false;
+  for(let t=0;t<74;t+=.1){
+   const range=ranges.find(([a,b])=>t>=a&&t<b);
+   const state=show.step(range?{playing:true,genre:'boy-band',deckId:'boy-band-deck',
+    trackId:'almost-left-without-you',position:t,beat:(t-origin)*bpm/60,bpm,confidence:.765,
+    beatsRemaining:(range[1]-t)*bpm/60}:null,{eligible:true,scope:'desk',now:t*1000});
+   if(state.active)first??=t;
+   if(state.reason==='finished')finished=true;
+  }
+  assert.ok(first>=44.27&&first<50.5,first);
+  assert.equal(finished,true);
+ }
 });

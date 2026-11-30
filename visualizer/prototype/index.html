@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="c18-ledger.css">
   <link rel="stylesheet" href="c18-controls.css">
   <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="music-volume-control.css">
+  <link rel="stylesheet" href="scene-menu.css">
 </head>
 <body>
   <main class="workshop">
@@ -21,7 +23,15 @@
       <div class="desk-control-row">
         <div class="page-actions">
           <button id="show-source" type="button" aria-controls="source-options" aria-expanded="false"><span id="source-label">Demo</span></button>
-          <div class="sandbox-control"><button id="sandbox-toggle" type="button" disabled>Start work</button></div>
+          <div class="sandbox-control">
+            <button id="sandbox-toggle" type="button" disabled>Start work</button>
+            <span class="sandbox-work" id="sim-rate-control" hidden>
+              <label>Arrival rate
+                <select id="sim-arrival-rate" aria-label="SIM arrival rate" title="Planned synthetic arrivals per minute, not animation speed"><option value="1">1x</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option></select>
+              </label>
+              <button id="sim-send-job" class="sandbox-test" type="button" disabled title="Play one synthetic job without changing automatic arrivals.">Send job</button>
+            </span>
+          </div>
         </div>
         <nav class="workshop-toolbar" aria-label="Workshop">
           <button id="inspect-work" type="button" aria-controls="work-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg>Work</button>
@@ -39,27 +49,39 @@
       <section class="stage-column" aria-label="Agent workstation">
         <section class="workshop-options" id="scene-options" aria-label="Scene" hidden>
           <h2>Scene</h2>
-          <div class="room-picker" role="group" aria-label="Room">
-            <button data-room="bright" aria-pressed="true"><img src="../assets/recovered-20261127/bright-room-intake-role-panels.jpeg" alt=""><span>Bright studio</span></button>
-            <button data-room="study" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/study-registered.png" alt=""><span>Teal study</span></button>
-          </div>
-          <div class="material-bar"><label for="desk-style">Desk finish <select id="desk-style" aria-label="Desk finish"></select></label><label for="tube-style">Tube finish <select id="tube-style" aria-label="Tube finish"></select></label></div>
-          <div class="material-bar equipment-bar">
-            <label for="receiving-style">Equipment preset
-              <select id="receiving-style">
-                <option id="receiving-style-custom" value="custom" disabled hidden>Custom</option>
-              </select>
-            </label>
-            <label for="intake-style">Intake design <select id="intake-style"></select></label>
-            <label for="inbound-style">Incoming tube design <select id="inbound-style"></select></label>
-            <label for="outlet-style">Outgoing tube design <select id="outlet-style"></select></label>
-          </div>
+          <details class="scene-choice-section" name="desk-scene-menu" open>
+            <summary>Environment</summary>
+            <div class="room-picker" role="group" aria-label="Room">
+              <button type="button" data-room="bright" aria-pressed="true"><img src="../assets/recovered-20261127/bright-room-intake-role-panels.jpeg" alt=""><span>Bright studio</span></button>
+              <button type="button" data-room="study" aria-pressed="false"><img src="../assets/continuation-20261127/cast-and-room/study-registered.png" alt=""><span>Teal study</span></button>
+            </div>
+          </details>
+          <details class="scene-choice-section" name="desk-scene-menu">
+            <summary>Desk</summary>
+            <div class="material-bar">
+              <label for="desk-style">Desk finish <select id="desk-style" aria-label="Desk finish"></select></label>
+              <label for="tube-style">Tube finish <select id="tube-style" aria-label="Tube finish"></select></label>
+            </div>
+          </details>
+          <details class="scene-choice-section" name="desk-scene-menu">
+            <summary>Equipment</summary>
+            <div class="material-bar equipment-bar">
+              <label for="receiving-style">Equipment preset
+                <select id="receiving-style">
+                  <option id="receiving-style-custom" value="custom" disabled hidden>Custom mix</option>
+                </select>
+              </label>
+              <label for="intake-style">Intake design <select id="intake-style"></select></label>
+              <label for="inbound-style">Incoming tube design <select id="inbound-style"></select></label>
+              <label for="outlet-style">Outgoing tube design <select id="outlet-style"></select></label>
+            </div>
+          </details>
         </section>
         <section class="workshop-options" id="audio-options" aria-label="Audio" hidden>
           <h2>Audio</h2>
           <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" title="Disable local workshop sounds">Sound on</button>
-          <div class="music-control"><label for="music-volume">Music volume <output id="music-volume-value" for="music-volume">100%</output></label><input id="music-volume" type="range" min="0" max="100" value="100" aria-describedby="music-status"><span id="music-status" role="status">Choose music during setup to use the automatic soundtrack.</span></div>
           <button id="music-next" type="button" aria-describedby="music-status" disabled>Next track</button>
+          <p id="music-status" role="status">Choose music during setup to use the automatic soundtrack.</p>
           <p id="sound-status" role="status">Sound is on.</p>
           <div class="sound-mixer">
             <label for="sound-master">Overall volume <input id="sound-master" data-sound-gain="master" type="range" min="0" max="100" value="72"></label>
@@ -94,6 +116,11 @@
             <button id="status-continuity" class="physical-status-action" data-status-target="continuity" type="button" aria-label="Inspect Continuity" aria-controls="work-panel" aria-expanded="false" hidden></button>
           </div>
           <button id="desk-object-action" class="desk-object-action" type="button" hidden aria-label="Play with the visible desk object"></button>
+          <div class="music-control scene-music-volume">
+            <label for="music-volume">Music volume</label>
+            <output id="music-volume-value" for="music-volume">100%</output>
+            <input id="music-volume" type="range" min="0" max="100" value="100" aria-describedby="music-status">
+          </div>
           <div class="character-picker">
             <span id="character-status" class="character-status" role="status"></span>
             <button id="character-toggle" aria-expanded="false" aria-controls="character-options" aria-label="Choose a robot. Current appearance: Pixel"><img id="character-portrait" src="../assets/recovered-20261127/pixel-head-selector-happy.jpeg" alt=""><span id="character-name">Pixel</span><span class="picker-chevron" aria-hidden="true"></span></button>
@@ -192,7 +219,7 @@
             <details class="sensory-settings">
               <summary>Behavior</summary>
               <label class="check-label"><input id="working-personality" type="checkbox" checked> Working glances &amp; personality</label>
-              <label class="check-label"><input id="auto-rotate" type="checkbox" checked> Rotate robots between assignments</label>
+              <input id="auto-rotate" type="checkbox" hidden disabled>
               <label class="check-label"><input id="office-life" type="checkbox" checked> Quiet office life &amp; occasional celebrations</label>
               <label class="check-label"><input id="long-work" type="checkbox"> Extended work demonstration (one minute)</label>
               <p>These controls create labeled demonstration events only. Saved observations remain still and silent.</p>

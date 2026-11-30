@@ -1,5 +1,5 @@
 """Isolated SIM app shell tests. No user app, ordinary browser or sign-in is opened."""
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -37,6 +37,8 @@ class OwnedWindowsTests(TestCase):
             argv = spawn.call_args.args[0]
             self.assertIn("--app=http://127.0.0.1:6000"+win.PAGES[mode], argv)
             self.assertIn("--user-data-dir="+app.profile.name, argv)
+            self.assertIn("--edge-skip-compat-layer-relaunch", argv)
+            self.assertFalse(any(arg.startswith("--remote-debugging") for arg in argv))
             self.assertIn("--no-first-run", argv)
             self.assertIn("--disable-sync", argv)
             self.assertIn("--disable-background-mode", argv)
@@ -69,6 +71,33 @@ class OwnedWindowsTests(TestCase):
         api.brand.assert_not_called()
         app.close()
         api.properties.assert_not_called()
+
+    def test_exact_sim_launch_marker_is_only_for_sim(self):
+        url = "http://127.0.0.1:1234/prototype/index.html?sim=1"
+        self.assertIn("--app="+url,win.window_args("msedge.exe", url, Path.cwd(), "sim"))
+        for suffix in ("?sim=2","?sim=1&untrusted=x","?sim=1#junk","?sim=%31"):
+            with self.assertRaises(win.AppShellError):
+                win.window_args("msedge.exe","http://127.0.0.1:1234/prototype/index.html"+suffix,Path.cwd(),"sim")
+        with self.assertRaises(win.AppShellError):
+            win.window_args("msedge.exe","http://127.0.0.1:1234/prototype/test-studio.html?sim=1",Path.cwd(),"studio")
+
+    def test_owned_edge_zero_exit_is_not_app_readiness(self):
+        app, api, proc, _ = self.owned_app()
+        proc.poll.return_value = 0
+        with self.assertRaisesRegex(win.AppShellError,r"exited \(code 0\).*private"):
+            app.tick()
+        api.brand.assert_not_called()
+
+    def test_edge_that_exits_before_assignment_reports_engine_exit(self):
+        api, proc = Mock(), Mock()
+        proc.poll.return_value = 0
+        api.area.return_value = None
+        api.job.return_value = 42
+        with self.assertRaisesRegex(win.AppShellError, r"exited [(]code 0[)]"):
+            win.OwnedApp("msedge.exe", "http://127.0.0.1:6000"+win.PAGES["sim"], "sim",
+                         sim.ICON_PATH, "Exact SIM", "owned launch command", api, popen=Mock(return_value=proc))
+        api.assign.assert_not_called()
+        api.close_job.assert_called_once_with(42)
 
     def test_no_standard_browser_fallback_and_no_unauthorized_url(self):
         with self.assertRaisesRegex(win.AppShellError,"Microsoft Edge was not found"):
@@ -125,9 +154,43 @@ class SimServerTests(TestCase):
                     self.assertIsNone(serve.call_args.kwargs["app"])
                 else:
                     mode = "sim" if "--demo" in args else "studio"
-                    self.assertEqual(launch.call_args.args[:2], ("http://127.0.0.1:1234"+win.PAGES[mode],mode))
+                    self.assertEqual(launch.call_args.args[:2], ("http://127.0.0.1:1234"+win.PAGES[mode]+("?sim=1" if mode=="sim" else ""),mode))
                     self.assertIs(serve.call_args.kwargs["app"],app)
                     app.close.assert_called_once()
+
+    def test_pythonw_error_notice_follows_owned_cleanup_and_never_opens_browser(self):
+        events = []
+
+        @contextmanager
+        def bind(*args):
+            try:
+                yield SimpleNamespace(server_port=1234)
+            finally:
+                events.append("listener closed")
+
+        app = Mock()
+        app.close.side_effect = lambda: events.append("app closed")
+        with (patch.object(sim, "ThreadingHTTPServer", side_effect=bind),
+              patch.object(sim.os,"name","nt"), patch.object(sys,"stderr",None),
+              patch.object(sys,"argv",["sim","--viewer",str(self.root),"--demo"]),
+              patch.object(sim,"native_error",side_effect=lambda text: events.append(text)),
+              patch.object(win,"launch_app",return_value=app),
+              patch.object(sim,"serve",side_effect=win.early_exit(0)),
+              patch.object(sim.webbrowser,"open") as browser):
+            with self.assertRaises(SystemExit) as err:
+                sim.main()
+            self.assertEqual(err.exception.code,2)
+            self.assertEqual(events[:2],["app closed","listener closed"])
+            self.assertIn("exited (code 0)",events[2])
+            browser.assert_not_called()
+
+    def test_no_open_probe_never_pops_a_ui_diagnostic(self):
+        with (patch.object(sim.os,"name","nt"),patch.object(sys,"stderr",None),
+              patch.object(sys,"argv",["sim","--no-open"]),
+              patch.object(sim,"native_error") as notice):
+            with self.assertRaises(SystemExit):
+                sim.LauncherParser().exit(2,"Probe failed")
+            notice.assert_not_called()
 
     def test_serve_ends_on_app_close_even_if_loopback_keeps_responding(self):
         ready_file = self.root / "ready.json"

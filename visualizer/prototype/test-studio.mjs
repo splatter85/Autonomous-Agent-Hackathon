@@ -3,13 +3,19 @@ import {STUDIO_EVENTS, STUDIO_MODULES} from './test-studio-catalog.mjs';
 import {CHARACTER_DISPLAY_NAMES} from './appearance.js';
 import {ROOM_CHOICES} from './environment.js';
 import {MACHINE_CHOICES, PIPE_CHOICES} from './receiving-equipment.mjs';
-import {classifyStudioEntry, DEFAULT_LIBRARY_VIEW, QUICK_SCENES, studioEntryContext} from './test-studio-ux.mjs';
+import {classifyStudioEntry, DEFAULT_LIBRARY_VIEW, LAUNCH_FAMILIES, matchesLaunchFamily, QUICK_SCENES, studioEntryContext} from './test-studio-ux.mjs';
 import {mountStudioMusic} from './studio-music.mjs';
+import {anchorMusicVolume} from './music-volume-control.mjs';
+import {mountSceneChoiceTiles} from './scene-menu.mjs';
 
 const $ = id => document.getElementById(id);
 const viewer = $('viewer');
-const music=mountStudioMusic({controls:$('studio-music-controls'),status:$('studio-music-status')});
+const volumeLayout=new AbortController();
+const music=mountStudioMusic({controls:$('studio-music-controls'),volumeControl:$('studio-music-volume'),status:$('studio-music-status')});
 $('studio-music').hidden=false;
+$('studio-music-volume').hidden=false;
+anchorMusicVolume({control:$('studio-music-volume'),frame:viewer.parentElement,
+  layoutAnchor:document.querySelector('.preview-heading'),signal:volumeLayout.signal});
 const eventsById = new Map(STUDIO_EVENTS.map(entry => [entry.id, entry]));
 const modulesById = new Map(STUDIO_MODULES.map(module => [module.id, module.label]));
 const roomNames = new Map(ROOM_CHOICES.map(room => [room.id, room.label]));
@@ -18,7 +24,7 @@ const searchText = new Map(STUDIO_EVENTS.map(entry => [entry.id, [
 ].join(' ').toLowerCase()]));
 const frameURL = './index.html?studio=1';
 const sceneKeys = ['character', 'room', 'machine', 'inbound', 'outbound'];
-const stagedFields = new Set();
+const stagedFields = new Set(), sceneTileViews = new Map();
 
 let bridge = null;
 let snapshot = null;
@@ -35,6 +41,8 @@ let visualSpeed = 1;
 let catalogLocked = null;
 let renderedSceneKey = '';
 let connectionError = false;
+let launchPane = 'grid', launchFamily = '', launchEventOrigin = null;
+let launchReturn = {pane:'grid', focus:null};
 let commandError = false;
 let captureJob=null, bookmarkId=null;
 const captures=[];
@@ -65,6 +73,7 @@ function addSceneField(container, key, labelText, choices, defaultId) {
   select.value = defaultId;
   label.append(select);
   container.append(label);
+  sceneTileViews.set(key,mountSceneChoiceTiles(select,key==='outbound'?'outlet':key,{signal:volumeLayout.signal}));
 }
 
 const characters = Object.entries(CHARACTER_DISPLAY_NAMES).map(([id, label]) => ({id, label}));
@@ -88,7 +97,10 @@ function syncSceneFields(state) {
   const values = {character: state.character, room: state.room, machine: styles.machine,
     inbound: styles.inbound, outbound: styles.outlet ?? styles.outbound};
   for (const key of sceneKeys) {
-    if (values[key] && !stagedFields.has(key)) $('scene-' + key).value = values[key];
+    if (values[key] && !stagedFields.has(key)) {
+      const select=$('scene-' + key);
+      if(select.value!==values[key]){select.value=values[key];sceneTileViews.get(key)?.();}
+    }
   }
   if (typeof state.sound === 'boolean' && !stagedFields.has('sound')) $('sound').checked = state.sound;
   if (typeof state.reducedMotion === 'boolean' && !stagedFields.has('reduced-motion')) {
@@ -190,12 +202,12 @@ function renderCatalog() {
   const byId = new Map(STUDIO_EVENTS.map(entry => [entry.id, entryView(entry,scene)]));
   const eligible = STUDIO_EVENTS.filter(entry => filter?filter === byId.get(entry.id).view:!!byId.get(entry.id).verb);
   const visible = eligible.filter(entry => {
-    if (moduleId && entry.module !== moduleId) return false;
+    if ((moduleId && entry.module !== moduleId) || !matchesLaunchFamily(launchFamily,entry)) return false;
     return terms.every(term => searchText.get(entry.id).includes(term));
   });
   const groups = document.createDocumentFragment();
   const byVisibleId=new Map(visible.map(entry=>[entry.id,entry]));
-  const quick = filter===DEFAULT_LIBRARY_VIEW&&!moduleId&&!terms.length?
+  const quick = filter===DEFAULT_LIBRARY_VIEW&&!launchFamily&&!moduleId&&!terms.length?
     Object.keys(QUICK_SCENES).map(id=>byVisibleId.get(id)).filter(Boolean):[];
   if(quick.length){
     const group=document.createElement('section');
@@ -221,7 +233,8 @@ function renderCatalog() {
   $('catalog-list').replaceChildren(groups);
   $('catalog-list').hidden = !visible.length;
   $('empty-results').hidden = !!visible.length;
-  const kind={play:'animations',tools:'tools',conditions:'need settings',reference:'references'}[filter]??'entries';
+  const kinds={play:['animation','animations'],tools:['tool','tools'],conditions:['needs settings','need settings'],reference:['reference','references']};
+  const kind=(kinds[filter]??['entry','entries'])[visible.length===1?0:1];
   setText($('catalog-count'), visible.length+' '+kind);
   setText($('library-hint'), ({
     play:'Pick a scene to run. Use Hands-on tools for poses, lighting, or sound effects.',
@@ -229,7 +242,7 @@ function renderCatalog() {
     conditions:'These cases need different scene settings before they can run.',
     reference:'These entries explain effects that happen during another scene or in a live desk.',
   })[filter]??'Show all runnable scenes and tools for the current settings.');
-  setText($('empty-hint'), filter==='conditions'&&!terms.length&&!moduleId?
+  setText($('empty-hint'), filter==='conditions'&&!terms.length&&!moduleId&&!launchFamily?
     'No cases need different settings for the current scene.':'Nothing matches here. Try another search, or use Show to look in Tools or Needs settings.');
   catalogLocked = !bridge || pending;
 }
@@ -298,7 +311,7 @@ function renderStatus() {
   const scene = [CHARACTER_DISPLAY_NAMES[state.character], roomNames.get(state.room)].filter(Boolean).join(' · ');
   const phase = state.phase && (active || state.running || state.paused) ? state.phase : '';
   const line = [phase, scene].filter(Boolean).join(' · ');
-  const fallback = entry ? info.reason || 'Run the selected case or choose another in the library.' : 'Choose a scene from the animation library.';
+  const fallback = entry ? info.reason || 'Run the selected case or choose another in the library.' : 'Pick a tile or search for an event.';
   setText($('run-feedback'), message || state.error || line || fallback);
   if (catalogLocked !== locked) {
     for (const button of $('catalog-list').querySelectorAll('button[data-event-id]')) button.disabled = locked;
@@ -438,24 +451,89 @@ async function perform(action, value) {
 }
 
 $('catalog-list').addEventListener('click', event => {
-  if(event.target.closest('.open-scene-settings')){
-    const details=$('scene-settings');
-    details.open=true;
-    details.querySelector('summary').focus({preventScroll:true});
-    details.scrollIntoView({block:'nearest'});
+  const settings=event.target.closest('.open-scene-settings');
+  if(settings){
+    showLaunchPane('scene',{from:settings});
     return;
   }
   const button = event.target.closest('button[data-event-id]');
   if (!button || button.disabled || !supported.has(button.dataset.eventId)) return;
   selectedId = button.dataset.eventId;
   renderSelection();
-  if (matchMedia('(max-width: 840px)').matches && viewer.getBoundingClientRect().bottom < 1) {
+  if (matchMedia('(max-width: 900px)').matches && viewer.getBoundingClientRect().bottom < 1) {
     $('preview-heading').focus({preventScroll: true});
     $('preview-heading').scrollIntoView({block: 'start'});
   }
   void perform('play');
 });
-$('search').addEventListener('input', renderCatalog);
+function showLaunchPane(pane, {focus=true, from=null}={}) {
+  if (['scene','capture'].includes(pane) && ['grid','events'].includes(launchPane)) {
+    launchReturn={pane:launchPane, focus:from};
+  }
+  launchPane=pane;
+  $('launch-family-grid').hidden=pane!=='grid';
+  $('launch-event-results').hidden=pane!=='events';
+  $('launch-scene-panel').hidden=pane!=='scene';
+  $('launch-capture-panel').hidden=pane!=='capture';
+  $('launch-back').hidden=pane==='grid';
+  for (const control of document.querySelectorAll('button[data-launch-pane]')) {
+    control.setAttribute('aria-expanded', String(control.dataset.launchPane===pane));
+  }
+  setText($('catalog-heading'), ({
+    grid:'Launch Grid', events: LAUNCH_FAMILIES[launchFamily] || 'All events',
+    scene:'Scene settings', capture:'Capture'
+  })[pane]);
+  const details=pane==='scene'?$('scene-settings'):pane==='capture'?$('inspection-panel'):null;
+  if(details) details.open=true;
+  if(focus) $('catalog-heading').focus({preventScroll:true});
+}
+
+function openEvents(family, {from=null, focus=true, preserveSearch=false}={}) {
+  launchFamily=family;
+  launchEventOrigin=from;
+  $('module-filter').value='';
+  $('availability-filter').value=family?'':DEFAULT_LIBRARY_VIEW;
+  if(!preserveSearch) $('search').value='';
+  $('launch-event-results').querySelector('.launch-results-body').scrollTop=0;
+  showLaunchPane('events',{focus});
+  renderCatalog();
+}
+
+for (const tile of document.querySelectorAll('button[data-launch-family]')) {
+  tile.addEventListener('click',()=>openEvents(tile.dataset.launchFamily,{from:tile}));
+}
+for (const button of document.querySelectorAll('button[data-launch-pane]')) {
+  button.addEventListener('click',()=>{
+    const pane=button.dataset.launchPane;
+    if(pane==='events') openEvents('',{from:button});
+    else showLaunchPane(pane,{from:button});
+  });
+}
+$('launch-back').addEventListener('click',()=>{
+  if(launchPane==='scene'||launchPane==='capture') {
+    const next=launchReturn;
+    showLaunchPane(next.pane,{focus:false});
+    if(next.focus?.isConnected && !next.focus.closest('[hidden]')) next.focus.focus({preventScroll:true});
+    else $('catalog-heading').focus({preventScroll:true});
+    return;
+  }
+  const tile=launchEventOrigin;
+  launchFamily='';
+  $('search').value='';
+  showLaunchPane('grid',{focus:false});
+  (tile ?? $('catalog-heading')).focus({preventScroll:true});
+  renderCatalog();
+});
+showLaunchPane('grid',{focus:false});
+
+$('search').addEventListener('input',()=>{
+  if(launchPane!=='events') {
+    openEvents('',{focus:false, preserveSearch:true});
+    return;
+  }
+  $('launch-event-results').querySelector('.launch-results-body').scrollTop=0;
+  renderCatalog();
+});
 for (const id of ['module-filter', 'availability-filter']) $(id).addEventListener('change', renderCatalog);
 $('clear-filters').addEventListener('click', () => {
   for (const id of ['search', 'module-filter']) $(id).value = '';
@@ -477,7 +555,7 @@ function startPolling() {
   clearInterval(timer);
   timer = setInterval(readFrame, 250);
 }
-window.addEventListener('pagehide', event => {clearInterval(timer);cancelCapture(true);music.stop();if(!event.persisted)music.dispose();});
+window.addEventListener('pagehide', event => {clearInterval(timer);cancelCapture(true);music.stop();if(!event.persisted){volumeLayout.abort();music.dispose();}});
 window.addEventListener('pageshow', startPolling);
 document.addEventListener('visibilitychange', () => {
   if(document.hidden)cancelCapture(true);

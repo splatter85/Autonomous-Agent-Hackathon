@@ -49,3 +49,41 @@ export function studioEntryContext(entry, scene) {
   // hidden prerequisite. It does not start the separate Music playback.
   return entry?.action==='audio'&&!scene.sound?{...scene,sound:true}:scene;
 }
+
+const celebrationIds = new Set([
+  'office.thumbs','office.hat','office.popper','office.blower','office.fireworks',
+  'office.desk-pop','office.birthday','office.country-hat',
+]);
+const intakeIds = new Set([
+  'receiving.email','receiving.unknown','receiving.admission','work.review',
+  'work.overlap','work.indicators','audio.intake','audio.scanner','audio.printer',
+  'audio.feed-retro','audio.feed-industrial','audio.feed-smart',
+]);
+const dispatchIds = new Set([
+  'work.dispatch','work.extended','work.split','work.travel',
+  'audio.outlet','audio.valve-hiss','audio.latch-click','audio.roll',
+]);
+
+export const LAUNCH_FAMILIES = Object.freeze({
+  work:'Work', intake:'Intake', dispatch:'Dispatch', idle:'Idle', couriers:'Couriers',
+  background:'Background', celebrations:'Celebrations', music:'Music',
+});
+
+// Quick shelves are intentional cross-sections of the original catalog, not a
+// different action registry. Scene conditions and references still come from
+// the original entry classifier. The original categories remain available.
+export function matchesLaunchFamily(family, entry) {
+  switch (family) {
+    case 'work': return entry.module === 'work';
+    case 'intake': return intakeIds.has(entry.id);
+    case 'dispatch': return dispatchIds.has(entry.id);
+    case 'idle': return entry.module === 'worker';
+    case 'couriers': return entry.module === 'receiving' && (entry.args?.route === 'desk-drop' || entry.id === 'receiving.acknowledgment') ||
+      entry.module === 'audio' && entry.id.startsWith('audio.courier-');
+    case 'background': return entry.module === 'office' && (!celebrationIds.has(entry.id) || entry.id === 'office.birthday') ||
+      ['outdoors','environment'].includes(entry.module);
+    case 'celebrations': return celebrationIds.has(entry.id);
+    case 'music': return ['dance','audio'].includes(entry.module) || entry.id === 'office.country-hat';
+    default: return !family;
+  }
+}

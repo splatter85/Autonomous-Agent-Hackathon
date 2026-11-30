@@ -56,12 +56,12 @@ const read=(p,kind)=>p.evaluate(kind=>{
  const drawn=visible(celebration);
  const flash=Number(celebration?.querySelector('[data-pop-puff]')?.getAttribute('opacity'))>0;
  const fallout=svg.querySelector('[data-ceiling-impact]');
- const ceilingContact=Number(fallout?.querySelector('[data-ceiling-contact]')?.getAttribute('opacity'))>0;
+ const falling=selector=>[...(fallout?.querySelectorAll(selector)??[])].some(node=>Number(node.getAttribute('opacity'))>0);
  const task=life.backgroundTask?.kind===kind?life.backgroundTask:null;
  const owner=(desk?.kind===kind?desk.owner:null)??(drawn?celebration.getAttribute('data-hand-owned'):null);
  const active=desk?.kind===kind||life.foreground===kind||life.background===kind;
  const phase=(desk?.kind===kind?desk.stage:null)??task?.phase??vehicle?.getAttribute('data-vehicle-phase')
-  ??(kind==='desk-pop'&&active?(flash?'flash':ceilingContact?'ceiling contact':fallout?'fallout':life.deskPops?'after shot':'before shot'):null)
+  ??(kind==='desk-pop'&&active?(flash?'flash':falling('[data-ceiling-dust]')?'drifting dust':falling('[data-ceiling-chip]')?'falling fragments':life.deskPops?'after shot':'before shot'):null)
   ??(owner==='head'?'on crown':drawn?'prop visible':active?kind:'At rest');
  frame.phase=phase;
  const vehicleTransform=vehicle?.transform.baseVal;

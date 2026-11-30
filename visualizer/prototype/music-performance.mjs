@@ -230,8 +230,7 @@ export function makePerformanceScore(genre,options={},random=seeded(1),bpm=120){
   if(isBell(variation))stations[stations.length-1]=1380;
   // Three middle eights at normal pop tempos. Faster or slower tracks
   // receive whole extra/fewer phrases, preserving the shared finale.
-  const phrases=clamp(Math.round((bpm*21/60-16)/8),1,8);
-  const plan={genre,routineId,count,formation,nextFormation,entrance,stations,totalBeats:16+8*phrases,
+  const plan={genre,routineId,count,formation,nextFormation,entrance,stations,totalBeats:beatsForScore(bpm),
     variation,effects,entryStyle,exitStyle,room:options.room??null,policy:options.policy??null};
   const cast=count===1?[choose(actorCast,random)]:casting(count,random);
   plan.actors=cast.map((design,slot)=>{
@@ -291,8 +290,7 @@ function sampleActor(plan,actor,beat,phase){
     return {x:(fx-x)/scale,y:(fy-y)/scale-lift,angle:moving?4*Math.sin(2*Math.PI*t)*Math.min(1,distance/6):0,
       planted:!moving||lift<.00001,worldX:fx,worldY:fy-lift*scale,floorY:fy};
   }):null;
-  const opacity=smooth(travelBeat/1.2)*smooth((plan.totalBeats-travelBeat)/1.1);
-  return {...frame,x,y,scale,opacity,feet,wheels,slot:actor.slot,design:actor.design,service:actor.service,
+  return {...frame,x,y,scale,opacity:1,feet,wheels,slot:actor.slot,design:actor.design,service:actor.service,
     role:actor.role,walking:actor.walking,gaze:storyGaze(plan,actor,beat),bob:still?0:(actor.walking?-1.7:.7)*liftEnvelope*stride};
 }
 export function samplePerformanceScore(plan,scoreBeat){
@@ -378,6 +376,8 @@ function mountStage(parent,plan){
     }
   }};
 }
+const beatsForScore=bpm=>16+8*clamp(Math.round((bpm*21/60-16)/8),1,8);
+
 const empty=reason=>({active:false,phase:'idle',reason,routineId:null,genre:null,count:0,formation:null,entrance:null,
   beat:null,scoreBeat:null,totalBeats:0,actors:[],variation:null,entryStyle:null,exitStyle:null,
   event:null,workerCue:null,bell:null,effects:null,policy:null,groove:{left:0,right:0,accent:0}});
@@ -442,8 +442,16 @@ export function createMusicPerformance({parent=null,seed=Math.floor(Math.random(
       draw(playback);return state;
     }
     if(!automatic||now===undefined||seen.has(playback.deckId)||now<nextAt)return state;
+    // Avoid spending this track's one appearance on a short intro sample.
+    // The beat-qualified segment must cover the next beat and whole score.
+    const bounded=Number.isFinite(playback.beatsRemaining);
+    const margin=bounded?playback.beatsRemaining-beatsForScore(playback.bpm):Infinity;
+    const phaseWait=Math.ceil(playback.beat-1e-7)-playback.beat;
+    if(margin<phaseWait+.3){candidate=null;return state;}
     if(!candidate||candidate.deckId!==playback.deckId||candidate.scope!==scope){
-      candidate={deckId:playback.deckId,scope,at:now+6500+random()*7500};
+      const base=6500+random()*7500;
+      const remainingMs=Math.max(0,margin-1.3)*60000/playback.bpm;
+      candidate={deckId:playback.deckId,scope,at:now+Math.min(base,remainingMs*.53)};
     }else if(now>=candidate.at){
       if(start(playback,{scope,now,elapsedNow:context.elapsedNow,character:context.character,room:context.room}))nextAt=now+90000+random()*60000;
     }

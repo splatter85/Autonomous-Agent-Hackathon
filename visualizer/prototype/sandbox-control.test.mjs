@@ -34,7 +34,7 @@ test('a server without --control keeps both buttons disabled',async()=>{
  c.dispose();
 });
 
-test('Start work, Stop work and Send more work post with the token',async()=>{
+test('Start work, explicitly send one job, and Stop work post with the token',async()=>{
  const {doc,group,button,status}=controls();
  const posts=[];let run='off';
  const fetchImpl=async(path,opts={})=>{
@@ -54,14 +54,19 @@ test('Start work, Stop work and Send more work post with the token',async()=>{
  const headers={'Content-Type':'application/json','X-Desk-Control':'T0K'};
  assert.deepEqual(posts[0],{path:'/sandbox/run',headers,body:{action:'start'}});
  assert.equal(button.textContent,'Stop work');
- button.listeners.click();
- await settle();
- assert.deepEqual(posts[1].body,{action:'stop'});
- const [more,count]=group.children[0].children;
- count.value='5';
+ const [more,rate]=group.children[0].children;
+ assert.equal(more.textContent,'Send 1 job');
+ assert.equal(rate.hidden,true);
  more.listeners.click();
  await settle();
- assert.deepEqual(posts[2],{path:'/sandbox/work',headers,body:{count:5}});
+ assert.deepEqual(posts[1],{path:'/sandbox/work',headers,body:{count:1}});
+ button.listeners.click();
+ await settle();
+ assert.deepEqual(posts[2].body,{action:'stop'});
+ assert.equal(more.disabled,true);
+ more.listeners.click();
+ await settle();
+ assert.equal(posts.length,3);
  c.dispose();
 });
 
@@ -92,25 +97,25 @@ test('a standard desk hides Send test job and the input rate; demo controls post
  };
  const c=mountSandboxControl({button,status,doc,pollMs:0,fetchImpl});
  await settle();
- const [more,count,rate,test]=group.children[0].children;
- assert.equal(test.textContent,'Send test job');
+ const [more,rate,test]=group.children[0].children;
+ assert.equal(test.textContent,'Send job');
  assert.equal(test.hidden,true);assert.equal(test.disabled,true);
  assert.equal(rate.hidden,true);assert.equal(rate.disabled,true);
  test.listeners.click();await settle();
  assert.deepEqual(posts,[]);
- assert.equal(count.children.at(-1).disabled,true);  // x20 only with an input rate
  demo={enabled:true};
  await c.refresh();await settle();
  assert.equal(test.hidden,false);assert.equal(test.disabled,false);
  assert.equal(rate.hidden,false);
+ assert.deepEqual(rate.children.map(o=>o.textContent),['1x','2x','3x','4x']);
+ assert.equal(test.textContent,'Send job');
+ assert.equal(more.hidden,true,'no second submit button on a marked demo desk');
  test.listeners.click();await settle();
  assert.deepEqual(posts,[{path:'/sandbox/work',body:{count:1,test:true}}]);
  rate.value='3';rate.listeners.change();
- assert.equal(count.children.at(-1).disabled,false);
- count.value='20';more.listeners.click();await settle();
- assert.deepEqual(posts[1],{path:'/sandbox/work',body:{count:20,rate:3}});
- rate.value='';count.value='5';more.listeners.click();await settle();
- assert.deepEqual(posts[2],{path:'/sandbox/work',body:{count:5}});
+ assert.equal(posts.length,1,'changing demo rate is not a send');
+ more.listeners.click();await settle();
+ assert.equal(posts.length,1,'hidden non-demo action cannot submit from demo');
  c.dispose();
 });
 
@@ -146,13 +151,14 @@ test('start and send show progress immediately, then submit exactly one job only
  };
  const c=mountSandboxControl({button,status,doc,fetchImpl,pollMs:0,wait:async()=>{run='on';}});
  await settle();
- const test=group.children[0].children[3];
- assert.equal(test.textContent,'Start & send one test job');
+ const test=group.children[0].children[2];
+ assert.equal(test.textContent,'Send job');
  test.listeners.click();test.listeners.click();
  assert.match(status.textContent,/Starting.*No test job has been sent/);
  assert.deepEqual(posts,[['/sandbox/run',{action:'start-demo-test'}]]);
  release();await settle();
- assert.equal(test.textContent,'Submitting…');
+ assert.equal(test.textContent,'Send job');
+ assert.equal(test.disabled,true);
  assert.deepEqual(posts,[['/sandbox/run',{action:'start-demo-test'}],['/sandbox/work',{count:1,test:true}]]);
  sent();await settle();
  assert.match(status.textContent,/accepted; waiting for delivery evidence/);
@@ -177,7 +183,7 @@ test('a signed start still held cannot trigger a test send; a rejected test repo
   return {ok:true,json:async()=>({run,token:'T',work:{running:false},demo:{enabled:true,freshSetupHold}})};
  };
  const c=mountSandboxControl({button,status,doc,fetchImpl,pollMs:0,wait:async()=>{}});
- await settle();const test=group.children[0].children[3];test.listeners.click();await settle();
+ await settle();const test=group.children[0].children[2];test.listeners.click();await settle();
  assert.deepEqual(posts,['/sandbox/run']);assert.match(status.textContent,/No test job was sent/);
  run='on';freshSetupHold=false;await c.refresh();test.listeners.click();await settle();
  assert.match(status.textContent,/Test job rejected. Desk is busy/);
@@ -193,22 +199,48 @@ test('unknown completion is never shown as a number',async()=>{
  assert.equal(describeMeasure({}),'');
 });
 
-test('mixed calendar is limited to marked input-rate batches; the single demo job stays receiving',async()=>{
+test('demo only paces after explicit Start and preserves the one-job manual action and STOP',async()=>{
  const {doc,group,button,status}=controls();
- const posts=[];
+ const posts=[], timed=new Map();
+ let run='on',timerId=0,finishPaced;
+ const result=data=>({ok:true,json:async()=>data});
  const fetchImpl=async(path,opts={})=>{
-  if(opts.method==='POST'){posts.push(JSON.parse(opts.body));return {ok:true,json:async()=>({})};}
-  return {ok:true,json:async()=>({token:'T',run:'on',work:{running:false},demo:{enabled:true}})};
+  if(opts.method==='POST'){
+   const body=JSON.parse(opts.body);posts.push(body);
+   if(path==='/sandbox/run')run=body.action==='start'?'on':'held';
+   else if(body.rate)return new Promise(resolve=>{finishPaced=()=>resolve(result({ok:true}));});
+   return result({ok:true});
+  }
+  return result({token:'T',run,work:{running:false},demo:{enabled:true,freshSetupHold:false}});
  };
- const c=mountSandboxControl({button,status,doc,pollMs:0,fetchImpl});
+ const c=mountSandboxControl({button,status,doc,pollMs:0,fetchImpl,
+  setArrivalsTimer(fn,ms){timed.set(++timerId,{fn,ms});return timerId;},
+  clearArrivalsTimer(id){timed.delete(id);}
+ });
  await settle();
- const [more,count,rate,testJob,mix]=group.children[0].children;
- assert.equal(mix.hidden,true);
- count.value='5';rate.value='3';rate.listeners.change();
+ const [more,rate,testJob,mix]=group.children[0].children;
+ assert.equal(more.hidden,true);
+ assert.equal(timed.size,0,'observing an already-running desk never opts in');
+ rate.value='3';rate.listeners.change();
  assert.equal(mix.hidden,false);
  mix.value='mixed';
- more.listeners.click();await settle();
  testJob.listeners.click();await settle();
- assert.deepEqual(posts,[{count:5,rate:3,calendar:true},{count:1,test:true}]);
+ assert.deepEqual(posts,[{count:1,test:true}]);
+ assert.equal(timed.size,0,'one fake job must not arm automatic arrivals');
+ run='held';await c.refresh();testJob.listeners.click();await settle();
+ assert.equal(posts.length,1,'a deliberate STOP is not released by Send job');
+ button.listeners.click();await settle();
+ assert.deepEqual(posts.slice(1),[{action:'start'}]);
+ assert.equal(timed.size,1);
+ const [id,{fn,ms}]=timed.entries().next().value;
+ assert.equal(ms,20_000);
+ timed.delete(id);const tick=fn();await settle();
+ assert.deepEqual(posts.at(-1),{count:1,rate:3,calendar:true});
+ assert.equal(testJob.disabled,true);
+ assert.equal(button.disabled,false,'even an in-flight synthetic send cannot disable Stop work');
+ button.listeners.click();await settle();
+ assert.deepEqual(posts.at(-1),{action:'stop'});
+ finishPaced();await tick;await settle();
+ assert.equal(timed.size,0,'the completed request is never replayed after Stop');
  c.dispose();
 });

@@ -39,13 +39,14 @@ export function mountBoss(parent,{country=false}={}){
   const suit=linear(defs,prefix+'suit',['#8d6860','#664a47','#463c3c']);
   const eyes=linear(defs,prefix+'amber',['#ffe3a1','#e7b573','#b77b4c']);
   add(node,'ellipse',{cx:0,cy:0,rx:41,ry:5,fill:'#253531',opacity:.22});
-  const base=add(node,'g',{'data-boss-base':'rolling'});
+  const body=add(node,'g',{'data-boss-profile':true});
+  const base=add(body,'g',{'data-boss-base':'rolling'});
   const wheels=[tire(base,-23,12,steel,ink),tire(base,24,14,steel,ink)];
   path(base,'M-36 -37 Q-15 -45 16 -42 L37 -34 L37 -23 Q29 -16 8 -16 L-27 -18 L-37 -26Z',coat,ink,2.5);
   path(base,'M-32 -33 L-11 -37 L24 -36 L31 -32 L6 -30Z','#b8c1ae');
   path(base,'M-24 -23 Q0 -19 25 -25','none','#9ba89b',1.7);
   path(base,'M-14 -45 L17 -45 L20 -35 Q-1 -30 -16 -35Z','#43504b',ink,1.7);
-  const trunk=add(node,'g',{'data-boss-coat':'foreman'});
+  const trunk=add(body,'g',{'data-boss-coat':'foreman'});
   path(trunk,'M-28 -91 Q-6 -100 17 -91 L35 -81 L32 -58 L38 -37 Q25 -28 4 -29 L-26 -32 L-33 -38 L-29 -62 L-36 -78Z',coat,ink,2.5);
   path(trunk,'M-22 -89 L-4 -92 L17 -87 L11 -53 L-8 -48 L-20 -64Z',suit,ink,1.4);
   path(trunk,'M-23 -89 L-5 -80 L-10 -68 L-26 -76 L-18 -77Z','#b4c2b7',ink,1.2);
@@ -57,8 +58,8 @@ export function mountBoss(parent,{country=false}={}){
   path(trunk,'M29 -79 Q40 -80 41 -68 L37 -55 L25 -47 L20 -53 L31 -63Z',steel,ink,2);
   dot(trunk,35,-65,4.5,copper,ink,1.3);
   path(trunk,'M23 -55 L29 -52 L21 -46 L15 -45 L12 -49 L17 -54Z',coat,ink,1.3);
-  path(node,'M-13 -102 L10 -104 L14 -91 Q1 -86 -14 -92Z',steel,ink,1.7);
-  const head=add(node,'g',{'data-boss-head':'bell'});
+  path(body,'M-13 -102 L10 -104 L14 -91 Q1 -86 -14 -92Z',steel,ink,1.7);
+  const head=add(body,'g',{'data-boss-head':'bell'});
   path(head,'M-38 -128 Q-32 -142 -10 -143 L18 -140 L34 -130 L34 -114 L25 -103 L3 -97 L-22 -100 L-36 -112Z',copper,ink,2.5);
   path(head,'M-34 -132 Q-23 -141 -4 -139 L20 -136 L26 -130 L9 -130 L-17 -133Z','#ddae82');
   path(head,'M17 -130 L32 -126 L30 -112 L23 -106 L16 -107Z','#8e624a',ink,1.2);
@@ -75,7 +76,7 @@ export function mountBoss(parent,{country=false}={}){
   path(speaker,'M-27 -111 Q-16 -115 -3 -111 L2 -106 Q-7 -98 -24 -104Z','#293837',ink,1.5);
   for(const [x,h] of [[-22,4],[-18,5],[-14,5],[-10,4],[-6,3]])
     path(speaker,'M'+x+' -109 v'+h,'none','#b6a784',1.25);
-  const arm=add(node,'g',{'data-boss-arm':'point'});
+  const arm=add(body,'g',{'data-boss-arm':'point'});
   const links=[add(arm,'path',{fill:'none',stroke:ink,'stroke-width':12,'stroke-linecap':'round'}),
     add(arm,'path',{fill:'none',stroke:steel,'stroke-width':8,'stroke-linecap':'round'})];
   dot(arm,-29,-81,7.4,coat,ink,1.8);
@@ -87,10 +88,16 @@ export function mountBoss(parent,{country=false}={}){
   const wear=country?mountCowboyHat(head,'bell'):null;
   wear?.set({x:-3,y:-139,angle:-2,scale:.9});
   let poseWasMoving=false;
-  function set({x,y,scale=1,travel=0,point=0,reprimand=0,look=0,tilt=0,lean=0,step=0}){
+  function set({x,y,scale=1,travel=0,point=0,reprimand=0,look=0,tilt=0,lean=0,step=0,turn=0}){
     const gesture=unit(point),yell=unit(reprimand);
     node.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');
-    for(const wheel of wheels)wheel(travel/scale);
+    const profile=unit(turn),mirror=profile>=.5?-1:1;
+    const foreshortening=Math.max(.14,Math.abs(Math.cos(Math.PI*profile)));
+    body.setAttribute('transform',`scale(${mirror*foreshortening} 1)`);
+    node.setAttribute('data-boss-facing',mirror<0?'right':'left');
+    // Reflection also flips visible wheel rotation; compensate so a wheel
+    // still rolls in the direction of the actor's signed scene travel.
+    for(const wheel of wheels)wheel(travel/scale*mirror);
     const ex=-37-9*gesture,ey=-60-11*gesture,hx=-37-21*gesture,hy=-52-34*gesture;
     const d='M-29 -81 L'+ex+' '+ey+' L'+hx+' '+hy;
     for(const link of links)link.setAttribute('d',d);

@@ -23,6 +23,11 @@ class AppShellError(RuntimeError):
     pass
 
 
+def early_exit(code):
+    return AppShellError(f"Microsoft Edge exited (code {code}) before its private SIM/Studio window opened. "
+                         "No regular browser fallback was opened.")
+
+
 def find_edge():
     if os.name != "nt":
         return None
@@ -48,10 +53,14 @@ def find_edge():
 
 def window_args(exe, url, profile, mode, area=None):
     p = urlsplit(url)
+    query_ok = p.query == "" or (mode == "sim" and p.query == "sim=1")
     if (p.scheme != "http" or p.hostname != "127.0.0.1" or not p.port or p.netloc != f"127.0.0.1:{p.port}"
-            or mode not in PAGES or p.path != PAGES[mode] or p.query or p.fragment or not profile.is_absolute()):
+            or mode not in PAGES or p.path != PAGES[mode] or not query_ok or p.fragment or not profile.is_absolute()):
         raise AppShellError("An exact local SIM or Studio URL and private profile are required.")
-    command = [exe, f"--app={url}", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check",
+    # Edge's compatibility relaunch can exit before a window opens and lose this
+    # owned process relationship. Keep the private app in its original process.
+    command = [exe, f"--app={url}", f"--user-data-dir={profile}", "--edge-skip-compat-layer-relaunch",
+               "--no-first-run", "--no-default-browser-check",
                "--disable-sync", "--disable-extensions", "--disable-background-mode",
                "--disable-component-extensions-with-background-pages", "--disable-features=msImplicitSignin"]
     if area:
@@ -228,8 +237,14 @@ class OwnedApp:
             self.process = popen(window_args(exe, url, Path(self.profile.name), mode, api.area()),
                                  stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                  shell=False, close_fds=True)
-            if self.process.poll() is not None or not api.assign(self.job, self.process):
-                raise AppShellError("Could not isolate the new Edge app process. No normal browser window will be opened.")
+            exit_code = self.process.poll()
+            if exit_code is not None:
+                raise early_exit(exit_code)
+            if not api.assign(self.job, self.process):
+                exit_code = self.process.poll()
+                if exit_code is not None:
+                    raise early_exit(exit_code)
+                raise AppShellError("Could not isolate the new Edge app process. No normal browser fallback was opened.")
         except BaseException:
             self.close()
             raise
@@ -239,10 +254,11 @@ class OwnedApp:
         return self.hwnd is not None
 
     def tick(self):
-        if self.process.poll() is not None:
+        exit_code = self.process.poll()
+        if exit_code is not None:
             if self.ready:
                 return False
-            raise AppShellError("Edge exited before the requested SIM/Studio app window appeared.")
+            raise early_exit(exit_code)
         if self.ready:
             return self.api.matches(self.hwnd, self.process.pid, self.title)
         hwnd = self.api.find(self.process.pid, self.title)

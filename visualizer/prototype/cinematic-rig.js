@@ -34,7 +34,9 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
   const {rows,roots}=hands[character][side];
   const [,,width,,sx,sy]=spec.atlas.sprites[key];
   const sonnyWritingHand=character==='nexus'&&side==='right';
+  const atlasPopperHand=character==='atlas'&&side==='right';
   const sonnyHinges=[[27,33],[48,36],[71,36],[94,35]];
+  const atlasHinges=[[27,69],[47,65],[70,57]];
   const sonnyCurl=[[-55,.54],[-17,.32],[12,.33],[30,.34]];
   const segments=roots.map(([x,y],i)=>{
     const left=rows.map(([v,...cuts])=>[sx+(i===0?-1:cuts[i-1]),sy+v]);
@@ -44,13 +46,14 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
     const digitId=uid+'-'+side+'-digit-'+i;
     const straight=sprite(clipped(pivot,defs,digitId,band),key);
     let folded=null;
-    if(character==='aureus'||sonnyWritingHand){
+    if(character==='aureus'||sonnyWritingHand||atlasPopperHand){
       // The brass fingers have a visible middle bearing. Keep both original
       // plates and bend at that bearing as the rear thumb supports the page.
       const hinges=side==='left'?[[15,59],[34,62],[50,61],[68,59]]:[[13,60],[30,65],[46,69],[65,75]];
-      const [px,py]=(sonnyWritingHand?sonnyHinges:hinges)[i];
+      const [px,py]=(atlasPopperHand?atlasHinges:sonnyWritingHand?sonnyHinges:hinges)[i];
       const hx=sx+px,hy=sy+py;
-      const group=add(pivot,'g',{display:'none',[sonnyWritingHand?'data-pen-finger':'data-sheet-finger']:i+1});
+      const group=add(pivot,'g',{display:'none',
+        [atlasPopperHand?'data-popper-finger':sonnyWritingHand?'data-pen-finger':'data-sheet-finger']:i+1});
       const distal=add(group,'g',{});
       function plate(parent,id,top,bottom){
         const strip=add(parent,'g',{'clip-path':'url(#'+digitId+')'});
@@ -69,7 +72,7 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
     const stamp=mode+'/'+value;
     if(stamp===previous)return;
     previous=stamp;
-    const active=value>0&&['sheet','pen','capsule','pistol','thumbs-up'].includes(mode);
+    const active=value>0&&['sheet','pen','capsule','popper','pistol','thumbs-up'].includes(mode);
     open.setAttribute('display',active?'none':'inline');
     articulated.setAttribute('display',active?'inline':'none');
     if(!active)return;
@@ -78,9 +81,22 @@ export function installCastFingers({character,side,curl,defs,sprite,uid,spec}) {
       // Narrow pen grips stagger more deeply than a broad cylindrical carrier.
       const outside=(side==='left'?segments.length-i-1:i)/(segments.length-1);
       if(folded){
-        const bent=mode===(sonnyWritingHand?'pen':'sheet');
+        const bent=mode==='popper'||mode==='pen'&&sonnyWritingHand||mode==='sheet'&&character==='aureus';
         straight.setAttribute('display',bent?'none':'inline');
         folded.group.setAttribute('display',bent?'inline':'none');
+        if(mode==='popper'){
+          // Each visible finger folds inward toward the tube from its own
+          // machined joint, rather than hanging in the broad carrier grip.
+          const [gripX]=spec[side][3],toward=Math.sign(x-gripX)||(side==='right'?1:-1);
+          const turn=toward*(9+12*outside)*value;
+          const length=1-(.22+.16*outside)*value;
+          const close=toward*(53+21*outside)*value;
+          const tipLength=1-(.21+.12*outside)*value;
+          const {distal,hx,hy}=folded;
+          pivot.setAttribute('transform',`translate(${x} ${y}) rotate(${turn}) scale(1 ${length}) translate(${-x} ${-y})`);
+          distal.setAttribute('transform',`translate(${hx} ${hy}) rotate(${close}) scale(1 ${tipLength}) translate(${-hx} ${-hy})`);
+          continue;
+        }
         if(bent&&sonnyWritingHand){
           const [angle,length]=sonnyCurl[i],{distal,hx,hy}=folded;
           pivot.removeAttribute('transform');

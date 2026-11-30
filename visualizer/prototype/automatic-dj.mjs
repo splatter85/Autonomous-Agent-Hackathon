@@ -231,7 +231,7 @@ function makeDeck(context, bus, incoming, { at, offset, rate, initialGain, rateR
   const endAt = rateSettledAt + Math.max(0, remaining);
   let disposed = false;
   const deck = { source, level, bass: bass.gain, filter: filter.frequency, gain: gain.gain, nodes, buffer,
-    track, group, trackGain, startAt: at, endAt, positionAt, rateAt, rateSettledAt, ended: false,
+    track, group, trackGain, startAt: at, endAt, out, positionAt, rateAt, rateSettledAt, ended: false,
     occurrence:'deck-'+(++deckSequence), performanceGrid:incoming.performanceGrid ?? null,
     audibleTrack: Object.freeze({trackId:track.id,country:track.country===true}),
     close() {
@@ -847,6 +847,7 @@ export function createAutomaticDj({
     if (!evidence) return null;
     return {trackId:deck.track.id,deckId:deck.occurrence,genre,position,
       beat:(position-grid.origin)*grid.bpm/60,bpm:grid.bpm*deck.rateAt(time),
+      beatsRemaining:Math.max(0,(Math.min(evidence.end,deck.out)-position)*grid.bpm/60),
       confidence:evidence.confidence,playing:true};
   }
   function sampleMusicPulse(eligible) {

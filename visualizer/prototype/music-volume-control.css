@@ -1,0 +1,15 @@
+.scene-music-volume {
+  --scene-music-gap: clamp(7px, 1.3vw, 20px);
+  position: absolute; z-index: 3;
+  inset-inline-start: var(--scene-music-gap);
+  inset-block-end: max(0px, min(calc(100% - 56px), calc(var(--scene-music-gap) + var(--scene-music-clip, 0px))));
+  display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: 8px;
+  inline-size: min(10rem, calc(100% - 5rem));
+  padding: 4px 9px; border: 1px solid #879490; border-radius: 8px;
+  color: #f4f5f3; background: #182124ed; color-scheme: dark; accent-color: #71e6ce;
+  font: 500 11px/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.scene-music-volume input { grid-column: 1 / -1; width: 100%; min-height: 24px; margin: 0; }
+.scene-music-volume input:focus-visible { outline: 2px solid #71e6ce; outline-offset: 1px; }
+.scene-music-volume output { font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .scene-music-volume { --scene-music-gap: 7px; } }

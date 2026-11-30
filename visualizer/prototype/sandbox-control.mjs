@@ -1,12 +1,9 @@
 // Desk controls: Start/Stop work and Send more work, through desk_view.py --control (/sandbox/*).
 // Fails closed: without that server (Studio, a plain file, desk_view without --control) the buttons stay
 // disabled and say so. Start turns Run on; Stop signs the owner STOP (only a signed start releases it).
-// Demo desks only (the server's state says demo.enabled): an input-rate choice (1-4 jobs a minute, a planned
-// arrival rate, never a throughput claim) and a "Send test job" button that sends exactly one fresh fixture
-// through the desk's own Mailpit. Elsewhere both stay hidden and the server refuses them.
+// A marked demo can opt in to paced fixture arrivals by explicitly starting Work. Opening a
+// Viewer or observing an externally-started Run never arms that timer. Send job is one fixture.
 // Measurements come only from the server's observed facts (work.measure, work.testJob); nothing is invented.
-const COUNTS=[1,5,10,20];
-const RATE_ONLY=20;
 const RATES=[1,2,3,4];
 const STATUS={on:'Desk on',off:'Idle: press Start work',held:'Stopped by owner: press Start work to release',unknown:'Run state unknown'};
 const DONE={'reply-delivered':'reply delivered','report-registered':'report registered'};
@@ -46,44 +43,76 @@ export function describeTestJob(work){
 }
 
 export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.fetch?.bind(globalThis),doc=globalThis.document,pollMs=3000,
+ setArrivalsTimer=setTimeout,clearArrivalsTimer=clearTimeout,
  wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
  let token='',run='unknown',action='start',busy=false,disposed=false,timer=0,work={running:false,sent:0,total:0},demo=false;
  let freshHold=false,pending='',feedback='',lastTestBatch=null;
+ let arrivalsTimer=null,arrivalsGeneration=0,arrivalsToken='',arrivalSending=false;
  button.disabled=true;
  button.textContent='Start work';
  status.textContent='Desk controls not connected';
- let more=null,count=null,rate=null,mix=null,test=null,measure=null,testInfo=null,refreshing=false;
+ let more=null,rate=null,mix=null,test=null,measure=null,testInfo=null,refreshing=false;
  const group=button.parentElement;
  if(doc?.createElement&&group?.append){
-  count=doc.createElement('select');
-  count.setAttribute('aria-label','How many jobs');
-  for(const n of COUNTS){const o=doc.createElement('option');o.value=String(n);o.textContent=n+(n===1?' job':' jobs');if(n===RATE_ONLY)o.disabled=true;count.append(o);}
   more=doc.createElement('button');
-  more.type='button';more.disabled=true;more.textContent='Send more work';
+  more.type='button';more.disabled=true;more.textContent='Send 1 job';
   more.className='sandbox-more';
   rate=doc.createElement('select');
   rate.setAttribute('aria-label','Arrival speed: 1× to 4× (1 to 4 jobs per minute)');
   rate.className='sandbox-rate';rate.hidden=true;rate.disabled=true;
   rate.title='Demo arrival speed: 1x to 4x schedules 1 to 4 jobs per minute; it does not speed up the agent.';
-  const paced=doc.createElement('option');paced.value='';paced.textContent='as the desk has room';rate.append(paced);
-  for(const n of RATES){const o=doc.createElement('option');o.value=String(n);o.textContent=`${n}×`;o.title=`${n} planned arrival${n===1?'':'s'} per minute`;rate.append(o);}
+  for(const n of RATES){const o=doc.createElement('option');o.value=String(n);o.textContent=n+'x';o.title=`${n} planned arrival${n===1?'':'s'} per minute`;rate.append(o);}
+  rate.value='1';
   mix=doc.createElement('select');mix.setAttribute('aria-label','Demo input mix');mix.hidden=true;mix.disabled=true;
   for(const [value,label] of [['receiving','Receiving only'],['mixed','Receiving + calendar']]){const o=doc.createElement('option');o.value=value;o.textContent=label;mix.append(o);}
   test=doc.createElement('button');
-  test.type='button';test.disabled=true;test.hidden=true;test.textContent='Send test job';
+  test.type='button';test.disabled=true;test.hidden=true;test.textContent='Send job';
   test.className='sandbox-test';
   test.title='Demo desk only: sends exactly one fresh test fixture through this desk\'s local Mailpit to Intake';
   measure=doc.createElement('span');measure.className='sandbox-measure';measure.textContent='';measure.hidden=true;
   testInfo=doc.createElement('span');testInfo.className='sandbox-testjob';testInfo.textContent='';testInfo.hidden=true;
   testInfo.setAttribute('aria-live','polite');
-  const row=doc.createElement('span');row.className='sandbox-work';row.append(more,count,rate,test,mix);
+  const row=doc.createElement('span');row.className='sandbox-work';row.append(more,rate,test,mix);
   if(row.style)row.style.flexWrap='wrap';
   group.append(row);
   // the facts lines sit right under the status line (CSSOM styles: no stylesheet or markup change needed)
   for(const el of [measure,testInfo])if(el.style){el.style.flex='0 0 100%';el.style.gridColumn='1 / -1';el.style.textAlign='end';el.style.fontSize='10px';el.style.lineHeight='1.25';}
   if(typeof status.after==='function')status.after(measure,testInfo);else group.append(measure,testInfo);
  }
- function rateValue(){return demo&&rate&&rate.value?Number(rate.value):null;}
+ function rateValue(){const n=Number(rate?.value);return demo&&RATES.includes(n)?n:null;}
+ function disarmArrivals(){
+  ++arrivalsGeneration;arrivalsToken='';
+  if(arrivalsTimer!==null){clearArrivalsTimer(arrivalsTimer);arrivalsTimer=null;}
+ }
+ function scheduleArrival(){
+  const r=rateValue();
+  if(!arrivalsToken||!r||disposed)return;
+  const generation=arrivalsGeneration;
+  arrivalsTimer=setArrivalsTimer(async()=>{
+   if(generation!==arrivalsGeneration||disposed)return;
+   arrivalsTimer=null;
+   const fresh=await refresh();
+   if(generation!==arrivalsGeneration||disposed)return;
+   const activeRate=rateValue();
+   if(fresh&&activeRate&&token===arrivalsToken&&run==='on'&&!busy&&!arrivalSending&&!work.running&&doc?.hidden!==true){
+    arrivalSending=true;feedback='';show();
+    try{
+     const result=await request('/sandbox/work',{count:1,rate:activeRate,...(mix?.value==='mixed'?{calendar:true}:{})});
+     if(generation===arrivalsGeneration){
+      feedback=result.accepted?result.message:result.knownRefusal?'Demo arrival refused. '+result.message:
+       'Demo arrival outcome unknown. Automatic arrivals are off.';
+      if(!result.accepted)disarmArrivals();
+     }
+    }catch{
+     if(generation===arrivalsGeneration){disarmArrivals();feedback='Demo arrival outcome unknown. Automatic arrivals are off.';}
+    }finally{
+     arrivalSending=false;
+     if(!disposed){show();await refresh();}
+    }
+   }
+   if(generation===arrivalsGeneration)scheduleArrival();
+  },60000/r);
+ }
  function show(){
   // the click sends exactly what the button says; an unknown state still offers STOP
   action=run==='on'||run==='unknown'?'stop':'start';
@@ -91,20 +120,20 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   button.textContent=pending==='start'?'Starting…':pending==='stop'?'Stopping…':running?'Stop work':'Start work';
   if(button.dataset)button.dataset.running=String(running);
   button.disabled=busy||!token;
-  if(more)more.disabled=busy||!token||work.running;
-  if(rate){rate.hidden=!demo;rate.disabled=busy||!token||!demo||work.running;}
+  if(more){
+   more.hidden=demo;
+   more.disabled=demo||busy||!token||work.running||run!=='on';
+   more.title='Queue one job. This does not start Work.';
+  }
+  if(rate){rate.hidden=!demo;rate.disabled=busy||arrivalSending||!token||!demo||work.running;}
   if(test){
-   test.hidden=!demo;test.disabled=busy||!token||!demo||work.running||run==='unknown'||(run==='held'&&!freshHold);
-   test.textContent=pending==='startTest'?'Starting…':pending==='test'?'Submitting…':
-    freshHold?'Start & send one test job':'Send test job';
+   test.hidden=!demo;test.disabled=busy||arrivalSending||!token||!demo||work.running||(run!=='on'&&!freshHold);
+   test.title=freshHold?'Release the fresh setup hold and send exactly one synthetic job. Does not enable automatic arrivals.':
+    'Send exactly one synthetic job. Does not enable automatic arrivals.';
   }
-  if(mix){mix.hidden=!demo||rateValue()===null;mix.disabled=mix.hidden||busy||!token||work.running;}
-  if(count){
-   count.title=demo?'Batch size: how many jobs to send. Pick arrival speed separately.':'Batch size, not speed. The separate 1x to 4x arrival-speed selector is available on demo desks only.';
-   const big=Array.from(count.options||count.children||[]).find(o=>o.value===String(RATE_ONLY));
-   if(big){big.disabled=rateValue()===null;if(big.disabled&&count.value===String(RATE_ONLY))count.value='10';}
-  }
+  if(mix){mix.hidden=!demo;mix.disabled=mix.hidden||busy||arrivalSending||!token||work.running;}
   let text=STATUS[run]||STATUS.unknown;
+  if(arrivalsToken)text+=arrivalSending?' · Sending one paced demo job.':' · Demo arrivals '+rateValue()+'x';
   if(work.running)text+=` · sending ${work.sent}/${work.total}`;
   else if(work.error)text+=` · sending failed: ${work.error}`;
   status.textContent=({start:'Starting… Waiting for Run confirmation',stop:'Stopping… Waiting for owner STOP',
@@ -117,7 +146,9 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   }
  }
  function offline(text='Desk controls not connected'){
-  token='';run='unknown';demo=false;freshHold=false;button.disabled=true;if(more)more.disabled=true;
+  disarmArrivals();
+  token='';run='unknown';demo=false;freshHold=false;button.disabled=true;
+  if(more){more.disabled=true;more.textContent='Send 1 job';}
   if(rate){rate.disabled=true;rate.hidden=true;}
   if(test){test.disabled=true;test.hidden=true;}
   if(mix){mix.disabled=true;mix.hidden=true;}
@@ -129,7 +160,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   refreshing=true;
   try{
    const r=await fetchImpl('/sandbox/state',{cache:'no-store',signal:boundedSignal(3500)});
-   if(!r.ok)return offline();
+   if(!r.ok){if(!disposed)offline();return false;}
    const s=await r.json();
    if(disposed)return;
    token=typeof s.token==='string'?s.token:'';run=s.run in STATUS?s.run:'unknown';
@@ -137,7 +168,9 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
    demo=!!(s.demo&&s.demo.enabled===true);
    freshHold=demo&&run==='held'&&s.demo.freshSetupHold===true;
    if(!token)return offline();
+   if(arrivalsToken&&(!demo||run!=='on'||arrivalsToken!==token||work.capped||work.error||doc?.hidden===true))disarmArrivals();
    show();
+   return true;
   }catch{ if(!disposed)offline(); }
   finally{refreshing=false;}
  }
@@ -176,6 +209,10 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
      feedback=kind==='startTest'?'Start not confirmed. No test job was sent.':'Control submitted; state not confirmed.';
      return;
     }
+    if(kind==='start'){
+     if(demo&&token&&rateValue()&&doc?.hidden!==true){disarmArrivals();arrivalsToken=token;scheduleArrival();}
+     return;
+    }
     if(kind!=='startTest')return;
     pending='test';show();
    }
@@ -193,24 +230,32 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
    if(!disposed){show();await refresh();}
   }
  }
- const onRun=()=>{if(token&&!busy)post(action,{action});};
+ const onRun=()=>{if(token&&!busy){if(action==='stop')disarmArrivals();post(action,{action});}};
  const onMore=()=>{
-  if(!token||busy)return;
-  const r=rateValue();
-  post('more',r===null?{count:Number(count?.value||1)}:{count:Number(count?.value||1),rate:r,...(mix?.value==='mixed'?{calendar:true}:{})});
+  if(!token||busy||demo||run!=='on'||work.running)return;
+  post('more',{count:1});
  };
  const onTest=()=>{
-  if(!token||busy||!demo||work.running||run==='unknown'||(run==='held'&&!freshHold))return;
+  if(!token||busy||arrivalSending||!demo||work.running||(run!=='on'&&!freshHold))return;
   lastTestBatch=work.testJob?.batch??null;
   if(freshHold)post('startTest',{action:'start-demo-test'});else post('test');
  };
  button.addEventListener?.('click',onRun,{signal});
  more?.addEventListener?.('click',onMore,{signal});
  test?.addEventListener?.('click',onTest,{signal});
- rate?.addEventListener?.('change',show,{signal});
+ rate?.addEventListener?.('change',()=>{
+  if(arrivalsToken&&!arrivalSending){
+   ++arrivalsGeneration;
+   if(arrivalsTimer!==null)clearArrivalsTimer(arrivalsTimer);
+   arrivalsTimer=null;scheduleArrival();
+  }
+  show();
+ },{signal});
+ doc?.addEventListener?.('visibilitychange',()=>{if(doc.hidden){disarmArrivals();show();}},{signal});
+ doc?.defaultView?.addEventListener('pagehide',disarmArrivals,{signal});
  refresh();
  if(fetchImpl&&pollMs)timer=setInterval(refresh,pollMs);
- const dispose=()=>{disposed=true;clearInterval(timer);};
+ const dispose=()=>{disposed=true;disarmArrivals();clearInterval(timer);};
  signal?.addEventListener?.('abort',dispose);
  return {dispose,refresh};
 }

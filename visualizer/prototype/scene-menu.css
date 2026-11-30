@@ -1,0 +1,52 @@
+.scene-choice-section {
+  border-block-start: 1px solid var(--scene-border, #c9d2c8);
+  margin-block-start: 6px;
+}
+.scene-choice-section > summary {
+  cursor: pointer; padding: 8px 2px;
+  font-weight: 650; font-size: .84rem;
+}
+.scene-choice-section > summary:focus-visible { outline-offset: -1px; }
+.scene-choice-section > summary:hover { color: var(--scene-accent, #285e46); }
+.scene-choice-title { font-size: .76rem; font-weight: 650; color: var(--scene-muted, #55645b); }
+.scene-choice-group { padding-block: 3px 9px; min-width: 0; }
+.scene-choice-current { margin-inline-start: 7px; color: var(--scene-muted, #55645b); font-size: .72rem; }
+.scene-choice-list, #scene-options .room-picker {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(132px,100%),1fr));
+  gap: 5px; align-items: stretch; margin-block: 5px 3px;
+}
+.scene-choice, #scene-options .room-picker button {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; min-width: 0; min-height: 39px; text-align: left;
+  border-radius: 7px; padding: 4px 6px;
+  font: 550 .75rem/1.25 Inter,system-ui,sans-serif;
+  overflow-wrap: anywhere;
+}
+.scene-choice-thumbnail, #scene-options .room-picker button img {
+  display: block; flex: 0 0 43px; width: 43px; height: 29px;
+  border-radius: 4px; object-fit: cover; background: #403b32;
+}
+.scene-choice[aria-pressed="true"] {
+  border-color: var(--scene-accent, #285e46);
+  box-shadow: inset 0 0 0 1px var(--scene-accent, #285e46);
+  background: var(--scene-active, #ebf2e9);
+}
+#scene-options {
+  --scene-border: #526267;
+  --scene-muted: var(--shell-muted);
+  --scene-accent: var(--shell-accent);
+  --scene-active: #243e3b;
+  overscroll-behavior: contain;
+}
+#scene-options .material-bar { display: block; }
+#launch-scene-panel :is(.context-pair,.material-fields) { display: block; margin: 0; }
+#launch-scene-panel .context-controls { padding-inline: 12px; }
+@media (pointer: coarse) {
+  .scene-choice, #scene-options .room-picker button, .scene-choice-section > summary { min-height: 44px; }
+}
+
+/* The general narrow toolbar expands its panels inline. Equipment still
+   needs a bounded list so it cannot take over the entire small window. */
+@media (max-width: 560px) {
+  #scene-options { max-height: min(65dvh, 420px); }
+}

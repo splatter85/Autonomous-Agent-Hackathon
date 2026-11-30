@@ -1,5 +1,5 @@
 import {propAtGrip,smoothstep} from './motion.js';
-import {ceilingAim,ceilingHit,CEILING_IMPACT_DELAY_MS,mountCeilingImpact} from './ceiling-impact.mjs';
+import {ceilingAim,ceilingHit,CEILING_IMPACT_DELAY_MS,CEILING_FALLOUT_MS,mountCeilingImpact} from './ceiling-impact.mjs';
 import {planPistolReach,samplePistolReach} from './celebration-reach.mjs';
 
 export const DESK_POP_DURATION_MS=4000;
@@ -113,8 +113,9 @@ function stage(t,shotAge){
   if(t<1100)return 'Raise the prop';
   if(shotAge===null)return t<2800?'Hold the pose':'Lower the prop';
   if(shotAge<115)return 'Flash and recoil';
-  if(shotAge<380)return 'Recover as the ceiling flakes';
-  return t<2800?'Watch the falling chips':'Lower the prop';
+  if(shotAge<CEILING_IMPACT_DELAY_MS+80)return 'Recover after the flash';
+  if(t>=2800)return 'Lower the prop';
+  return shotAge<850?'Watch the falling fragments':'Fine dust starts to drift';
 }
 function witness(svg,art){
   if(svg.ownerDocument.hidden||!art.prop.isConnected||!svg.contains(art.prop))return null;
@@ -239,7 +240,7 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     }
     const impactAge=age-CEILING_IMPACT_DELAY_MS;
     if(impactAge<0)return;
-    if(!s.impact&&impactAge<1560){
+    if(!s.impact&&impactAge<CEILING_FALLOUT_MS){
       s.impact=true;s.fallout=mountCeilingImpact(art.group,p.hit);
       if(impactAge<160)onCue('desk-pop-impact',{id:s.prefix+'trim',follows:s.prefix+'flash',x:p.hit.x,decorative:true});
       if(active!==s)return;

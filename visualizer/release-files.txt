@@ -64,6 +64,9 @@ prototype/living-workshop.mjs
 prototype/mechanical-polish.mjs
 prototype/motion.js
 prototype/music-setup.html
+prototype/music-volume-control.css
+prototype/music-volume-control.mjs
+prototype/sim-arrival-clock.mjs
 prototype/observation-feed.mjs
 prototype/observation-source.json
 prototype/observations.js
@@ -87,6 +90,8 @@ prototype/receiving-equipment.mjs
 prototype/preview-state.js
 prototype/sandbox-control.mjs
 prototype/scene-finishing.js
+prototype/scene-menu.css
+prototype/scene-menu.mjs
 prototype/scene.js
 prototype/sound.js
 prototype/styles.css

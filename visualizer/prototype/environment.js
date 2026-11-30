@@ -17,6 +17,12 @@ export const ROOM_CHOICES = choices(ROOMS);
 export const DESK_CHOICES = choices(DESKS);
 export const TUBE_CHOICES = choices(TUBES);
 
+/** The same registered local artwork used by the Viewer, for menu thumbs. */
+export function sceneArtwork(kind,id) {
+  const catalog=kind==='room'?ROOMS:kind==='desk'?DESKS:kind==='tube'?TUBES:null;
+  return catalog&&Object.hasOwn(catalog,id)?catalog[id][1]??null:null;
+}
+
 /** Every sampled crop uses the same registered room and its two material layers. */
 export function installEnvironment(svg, {assetBase = '../assets/'} = {}) {
   const room = svg.querySelector('[data-environment-plate="room"]');

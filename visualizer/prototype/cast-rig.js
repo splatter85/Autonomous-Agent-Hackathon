@@ -373,10 +373,17 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const requestedInward=next[side+'ElbowInward'];
       const inwardAmount=(character==='atlas'||mode==='pistol')&&Number.isFinite(requestedInward)
         ?Math.max(0,Math.min(1,requestedInward)):0;
+      // Atlas's high hat wrist nearly folds back to its upper socket. With
+      // the original front-on projections, both elbow branches fold inward.
+      // A party-only turn through camera depth shortens the upper projection
+      // as it raises, without moving the socket, wrist, or hat contact.
+      const atlasHatDepth=character==='atlas'&&side==='right'&&mode==='capsule'&&Number.isFinite(next.rightAtlasPartyHatDepth)
+        ?Math.max(0,Math.min(1,next.rightAtlasPartyHatDepth)):0;
+      const projectedUpper=upper-Math.max(0,upper-lower)*atlasHatDepth;
       // Bent writing poses keep their calibrated grip while the elbow has room to turn.
       const reserve=character==='nexus'?.04:character==='aureus'?.06:0;
       const branch=mode==='pistol'&&decorative&&[1,-1].includes(next[side+'PistolBranch'])?next[side+'PistolBranch']:null;
-      let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount,
+      let elbow=elbowBetween(shoulder,wrist,projectedUpper*relaxedLength,lower*relaxedLength,side,inwardAmount,
         reserve*Math.max(0,Math.min(1,writingElbowRoom)),side==='right'?hatElbowOutward:0,branch);
       const restDrop=character==='nexus'?Math.max(0,Math.min(8,next.shoulderRestDrop??0)):0;
       const lift=(next[side+'ShoulderLift']??0)-restDrop+shoulder.y-socket.y;
@@ -398,7 +405,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       arm.fingers.setAttribute('opacity',1-alternateHand);
       const [gx,gy]=srcGrip;
       const sonnyPen=character==='nexus'&&side==='right'&&mode==='pen';
-      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22,pistol:.32}:{sheet:.28,pen:.48,capsule:.38,pistol:.42})[mode]??0;
+      const bend=sonnyPen?.20:(character==='aureus'?{sheet:.16,pen:.25,capsule:.22,popper:.22,pistol:.32}:{sheet:.28,pen:.48,capsule:.38,popper:.19,pistol:.42})[mode]??0;
       // The opposed-digit salute is articulated at each knuckle; avoid
       // rotating its whole hand a second time around the contact origin.
       const knuckleTurn=mode==='thumbs-up'?0:amount*(side==='left'?-5:5);

@@ -1,4 +1,5 @@
-// Registered upper trim in each fixed room plate, in scene coordinates.
+// Registered trim is only a choreography target. The story lands above the
+// room frame, so no contact patch, flash or spray is painted on the ceiling.
 const CEILING_EDGES = {
   bright: { x: 923, y: 18 },
   study: { x: 914, y: 19 },
@@ -7,7 +8,8 @@ const CEILING_EDGES = {
 };
 
 export const CEILING_IMPACT_DELAY_MS = 128;
-const FALLOUT_MS = 1560;
+export const CEILING_FALLOUT_MS = 1890;
+const OFFSCREEN_Y = -34;
 const SVG = 'http://www.w3.org/2000/svg';
 const clamp = value => Math.min(1, Math.max(0, value));
 
@@ -19,10 +21,40 @@ export function ceilingHit(muzzle, forward, edge) {
   const dx = forward.x - muzzle.x;
   const dy = forward.y - muzzle.y;
   if (![dx, dy, muzzle.x, muzzle.y, edge.x, edge.y].every(Number.isFinite) || dy >= 0 || muzzle.y <= edge.y) return null;
-  const x = muzzle.x + dx * (edge.y - muzzle.y) / dy;
-  // Fail closed if the projected prop points away from the registered trim.
-  return Math.abs(x - edge.x) <= 12 ? { x, y: edge.y } : null;
+  const project = y => muzzle.x + dx * (y - muzzle.y) / dy;
+  // Fail closed if the rendered prop points away from the registered trim.
+  if (Math.abs(project(edge.y) - edge.x) > 12) return null;
+  return { x: project(OFFSCREEN_Y), y: OFFSCREEN_Y };
 }
+
+const fragmentShapes = [
+  'M-4 -3 L4 -2 L3 2 L-1 4 L-4 1Z',
+  'M-3 -3 L1 -5 L5 1 L2 4 L-4 1Z',
+  'M0 -4 L4 0 L2 4 L-4 2 L-3 -1Z',
+  'M-3 -2 L4 -3 L3 2 L-1 4 L-4 1Z',
+  'M-3 -3 L3 -1 L4 2 L-1 4 L-3 1Z'
+];
+// [horizontal offset, arrival stagger, lateral drift, initial fall speed,
+// size, tumble]. A staggered stream, not a radial burst on the top edge.
+const fragments = [
+  [-13, 0, -.07, .53, 1.04, -.49],
+  [5, 9, .06, .49, .88, .44],
+  [-3, 28, -.029, .42, .78, .62],
+  [19, 39, .082, .48, .95, -.42],
+  [-23, 62, -.095, .34, .74, .39],
+  [10, 77, .041, .45, 1.18, -.51],
+  [-8, 94, -.045, .41, .70, .73],
+  [26, 112, .091, .34, .81, .35],
+  [-30, 143, -.10, .36, .88, -.43],
+  [1, 172, .008, .39, .61, .62],
+  [32, 186, .12, .34, .66, -.52],
+  [-17, 213, -.057, .32, .81, .48],
+  [17, 236, .05, .38, .62, .38],
+  [-4, 256, -.016, .35, .60, -.65],
+  [24, 276, .074, .31, .72, -.47],
+  [-27, 300, -.082, .28, .69, .45]
+];
+const dustColors = ['#e4dbcd', '#d7cab4', '#c5bba9', '#ebe2d6'];
 
 function append(parent, tag, attributes) {
   const child = parent.ownerDocument.createElementNS(SVG, tag);
@@ -31,7 +63,7 @@ function append(parent, tag, attributes) {
   return child;
 }
 
-/** A single short-lived fallout group at the registered impact point. */
+/** A bounded, deterministic offscreen cascade. Only falling material is drawn. */
 export function mountCeilingImpact(parent, hit) {
   const group = append(parent, 'g', {
     'data-ceiling-impact': '',
@@ -39,50 +71,52 @@ export function mountCeilingImpact(parent, hit) {
     'pointer-events': 'none',
     transform: `translate(${hit.x} ${hit.y})`
   });
-  const contact = append(group, 'path', {
-    'data-ceiling-contact': '',
-    d: 'M-16 -2 L-9 -4 L-6 -1 L0 -5 L7 -2 L13 -4 L17 0 L10 3 L3 2 L-4 5 L-11 3Z',
-    fill: '#f4e8d0',
-    stroke: '#695e4e',
-    'stroke-width': 1
+  // Tiny, irregularly seeded specks, not a dust-shaped burst. They trail the
+  // rigid descending pieces, drift slowly to the side, and fade in the air.
+  const dust = Array.from({ length: 38 }, (_, i) => {
+    const radius = .56 + (i * 7 % 17) / 12;
+    return {
+      offset: (i * 31 % 73) - 36,
+      drift: ((i * 29 % 61) - 30) / 570,
+      speed: .082 + (i * 13 % 28) / 530,
+      delay: 413 + (i * 67 % 290),
+      alpha: .26 + (i * 23 % 29) / 100,
+      radius,
+      shape: append(group, 'ellipse', {
+        'data-ceiling-dust': '', rx: radius, ry: radius * (.71 + i % 5 * .09),
+        fill: dustColors[i % dustColors.length], opacity: 0
+      })
+    };
   });
-  const dust = [
-    [-10, -22, 67, 17, 10, .52, 0],
-    [3, 15, 109, 20, 11, .44, 40],
-    [-1, -17, 151, 15, 9, .35, 110],
-    [8, 37, 91, 13, 8, .39, 65]
-  ].map(([offset, drift, fall, rx, ry, alpha, delay]) => ({
-    offset, drift, fall, alpha, delay,
-    shape: append(group, 'ellipse', { 'data-ceiling-dust': '', rx, ry, fill: '#d9c5a7', style: 'filter:blur(3px)' })
-  }));
-  const chips = [
-    [-13, -38, 222, -128, 0, 'M-3 -3 L4 -2 L3 3 L-2 4Z'],
-    [-6, -25, 247, 154, 55, 'M-4 -2 L1 -5 L5 1 L1 4 L-3 2Z'],
-    [4, 22, 202, -175, 30, 'M0 -4 L4 0 L1 5 L-4 1Z'],
-    [12, 44, 231, 122, 5, 'M-3 -2 L4 -3 L3 2 L-1 5Z'],
-    [2, -4, 187, 193, 105, 'M-2 -3 L3 0 L2 4 L-2 3Z']
-  ].map(([offset, drift, fall, spin, delay, d]) => ({
-    offset, drift, fall, spin, delay,
-    shape: append(group, 'path', { 'data-ceiling-chip': '', d, fill: '#f1e3c8', stroke: '#756b5a', 'stroke-width': .75 })
+  const chips = fragments.map(([offset, delay, drift, speed, size, spin], i) => ({
+    offset, delay, drift, speed, size, spin,
+    shape: append(group, 'path', {
+      'data-ceiling-chip': '', d: fragmentShapes[i % fragmentShapes.length],
+      fill: ['#e7dac4', '#f0e3ce', '#d4c4a9'][i % 3],
+      stroke: '#79705e', 'stroke-width': .65, 'stroke-linejoin': 'round', opacity: 0
+    })
   }));
   return {
     sample(age) {
-      if (!group.parentNode) return;
-      if (age >= FALLOUT_MS) {
+      if (!group.parentNode || !Number.isFinite(age)) return;
+      if (age >= CEILING_FALLOUT_MS) {
         group.remove();
         return;
       }
-      contact.setAttribute('opacity', .82 * (1 - clamp((age - 330) / 560)));
-      for (const { offset, drift, fall, alpha, delay, shape } of dust) {
-        const t = clamp((age - delay) / (FALLOUT_MS - delay));
-        const scale = .5 + 1.32 * t;
-        shape.setAttribute('transform', `translate(${offset + drift * t} ${-1 + fall * t ** 1.26}) scale(${scale})`);
-        shape.setAttribute('opacity', age >= delay ? alpha * (.55 + .45 * clamp(t * 13)) * (1 - t) ** 1.23 : 0);
+      for (const { offset, delay, drift, speed, size, spin, shape } of chips) {
+        const ms = Math.max(0, age - delay);
+        const y = speed * ms + .00042 * ms ** 2;
+        const alpha = age >= delay && hit.y + y > -5 * size ? .96 * (1 - clamp((ms - 540) / 270)) : 0;
+        shape.setAttribute('transform', `translate(${offset + drift * ms} ${y}) rotate(${spin * ms}) scale(${size})`);
+        shape.setAttribute('opacity', alpha);
       }
-      for (const { offset, drift, fall, spin, delay, shape } of chips) {
-        const t = clamp((age - delay) / 1030);
-        shape.setAttribute('transform', `translate(${offset + drift * t} ${2 + 13 * t + fall * t * t}) rotate(${spin * t})`);
-        shape.setAttribute('opacity', age >= delay ? .94 * (1 - clamp((t - .72) / .28)) : 0);
+      for (const { offset, delay, drift, speed, alpha, radius, shape } of dust) {
+        const ms = Math.max(0, age - delay);
+        const f = clamp((age - 830) / (CEILING_FALLOUT_MS - 830));
+        const y = speed * ms + .000028 * ms ** 2;
+        const opacity = age >= delay && hit.y + y > -radius ? alpha * (1 - f) ** 1.5 : 0;
+        shape.setAttribute('transform', `translate(${offset + drift * ms} ${y})`);
+        shape.setAttribute('opacity', opacity);
       }
     }
   };

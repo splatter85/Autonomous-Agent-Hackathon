@@ -1,8 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createLifePolicy,partyConfettiFrame} from './living-workshop.mjs';
+import {atlasPartyHatElbow,coffeePlacement,createLifePolicy,partyConfettiFrame,partyPopperAtGrip,partyPopperFrame} from './living-workshop.mjs';
+import {pixelContact} from './motion.js';
 
 const calm={enabled:true,reduced:false,hidden:false,paused:false,stopped:false,fresh:true,pressure:0,busy:false,handsFree:true,character:'pixel',room:'bright',scope:'fixture'};
+test('Atlas party hat opens its elbow through the raised reach, not at the desk',()=>{
+ assert.equal(atlasPartyHatElbow(0),0);
+ assert.equal(atlasPartyHatElbow(.12),0);
+ assert.ok(atlasPartyHatElbow(.28)>0&&atlasPartyHatElbow(.28)<.5);
+ assert.ok(atlasPartyHatElbow(.4)>.5&&atlasPartyHatElbow(.4)<1);
+ assert.equal(atlasPartyHatElbow(.55),1);
+ assert.equal(atlasPartyHatElbow(1),1);
+});
+test('coffee colleagues reach the taller copier ledges without stretching or stepping abruptly',()=>{
+ for(const [i,shoulderX,shoulderY,wristSign] of [[0,23,-83,1],[1,-29,-80,-1]]){
+  const entry=coffeePlacement(0,i),atLedge=coffeePlacement(.5,i),exit=coffeePlacement(1,i);
+  assert.equal(entry.y,exit.y);assert.equal(entry.x,exit.x);
+  assert.ok(i===0?entry.x<=-175:entry.x>=1536+175,'whole actor clears the stage before removal');
+  assert.equal(atLedge.settled,true);assert.ok(atLedge.y<entry.y);
+  assert.ok(i===0?atLedge.hand.x>atLedge.x:atLedge.hand.x<atLedge.x);
+  assert.equal(coffeePlacement(.15,i).settled,false);
+  assert.equal(coffeePlacement(.84,i).settled,false);
+  assert.ok(Math.abs(coffeePlacement(.1601,i).y-coffeePlacement(.1599,i).y)<.01);
+  assert.ok(Math.abs(coffeePlacement(.8301,i).y-coffeePlacement(.8299,i).y)<.01);
+  const a=-atLedge.angle*Math.PI/180;
+  const dx=(atLedge.hand.x-atLedge.x)/atLedge.scale,dy=(atLedge.hand.y-atLedge.y)/atLedge.scale;
+  const handX=dx*Math.cos(a)-dy*Math.sin(a),handY=dx*Math.sin(a)+dy*Math.cos(a);
+  assert.ok(Math.hypot(handX-wristSign*3-shoulderX,handY-1-shoulderY)<60,
+    'wrist must stay inside the two 30-unit articulated arm segments');
+ }
+});
 test('one actual render trigger counts one fictional desk pop, duplicates are quiet',()=>{
  const p=createLifePolicy();p.step(0,calm);assert.equal(p.request('desk-pop','one',{preview:true}),true);
  p.step(0,calm);assert.equal(p.step(1849,calm).deskPops,0);assert.equal(p.recordDeskPop('one'),null);
@@ -78,6 +105,37 @@ test('party confetti starts together at the rim and spreads along distinct paper
  assert.equal(airborneRight.length,7);
  assert.ok(airborne.pieces.every(piece=>piece.y<0&&piece.scaleY>=.4&&piece.scaleY<=1));
  assert.equal(new Set(airborne.pieces.map(piece=>piece.angle)).size,12);
+});
+
+test('party popper transfers at the exact desktop coordinate only after the fingers close',()=>{
+ for(const [t,from,to] of [[.16,'desk','hand'],[.82,'hand','desk']]){
+  const a=partyPopperFrame(t-.0001),b=partyPopperFrame(t),c=partyPopperFrame(t+.0001);
+  assert.deepEqual([a.owner,b.owner,c.owner],[from,to,to]);
+  for(const frame of [a,b,c]){
+   assert.ok(frame.pose.rightGripAmount>.99999);
+   const hand=partyPopperAtGrip(pixelContact(frame.pose,'right'));
+   assert.ok(Math.hypot(hand.x-frame.placement.x,hand.y-frame.placement.y)<.0001);
+   assert.ok(Math.abs(hand.rotation-frame.placement.rotation)<.0001);
+  }
+ }
+ assert.equal(partyPopperFrame(.115).pose.rightGrip,'open');
+ assert.equal(partyPopperFrame(.87).pose.rightGrip,'open');
+ assert.equal(partyPopperFrame(1),null);
+});
+
+test('party popper tilts with a real fist, clears the countertop, and recoils after release',()=>{
+ const setup=partyPopperFrame(.16),raised=partyPopperFrame(.4),kick=partyPopperFrame(.418);
+ const planted=partyPopperAtGrip(pixelContact(setup.pose,'right'));
+ const firing=partyPopperAtGrip(pixelContact(raised.pose,'right'));
+ const rebound=partyPopperAtGrip(pixelContact(kick.pose,'right'));
+ assert.ok(Math.abs(planted.rotation)<.01,'the tube stands on the desktop');
+ assert.ok(firing.y<planted.y-60&&firing.rotation>=10&&firing.rotation<=22,'held popper aims upward and away from the face');
+ assert.ok(rebound.y>firing.y&&rebound.y-firing.y<8);
+ for(const grip of [{x:901,y:485,angle:-28},{x:938,y:468,angle:-12},{x:940,y:460,angle:15}]){
+  const art=partyPopperAtGrip(grip);
+  assert.ok(Math.abs(art.rotation-(grip.angle+40))<.000001);
+  assert.deepEqual([art.x,art.y],[grip.x,grip.y]);
+ }
 });
 
 test('party confetti falls and fades all the way out before the hand routine completes',()=>{

@@ -32,7 +32,9 @@ async function observe(){
       boardCount:Number(find('[data-board-count]')?.textContent?.trim()??0),board:!!board,tagged:tags,
       flash:Number(flash?.getAttribute('opacity')??0),impact:effect&&point(effect),
       casing:caseNode&&getComputedStyle(caseNode).display!=='none'?fromNode(caseNode):null,
-      chips:[...w.querySelectorAll('[data-ceiling-chip]')].map(el=>({p:point(el),opacity:el.getAttribute('opacity')})),
+      chips:[...w.querySelectorAll('[data-ceiling-chip]')].map(el=>({p:point(el),opacity:Number(el.getAttribute('opacity'))})),
+      dust:[...w.querySelectorAll('[data-ceiling-dust]')].map(el=>({p:point(el),opacity:Number(el.getAttribute('opacity'))})),
+      contact:!!find('[data-ceiling-contact]'),
       held:Object.keys(pixelPreview.getMotion().held),observation:pixelPreview.getObservation()};
   });
 }
@@ -116,19 +118,22 @@ async function runCase(character,room){
       g.casingPixels=await visiblePixels(region,'[data-desk-pop-casing]');assert.ok(g.casingPixels>12,'Casing is visible in the production stack');
       frames.push({label:'Casing · '+mark.ms+' ms',data:await crop({x:g.casing.x-76,y:g.casing.y-58,width:145,height:101})});
     }
-    if(mark.ms===2050){
-      assert.ok(g.impact&&g.shot.impact&&g.chips.length>0);assert.ok(gap(g.shot.hit,g.impact)<1.2,'registered trim mark');
+    if(mark.ms===2250){
+      assert.ok(g.impact&&g.shot.impact&&!g.contact&&g.impact.y<0);
+      assert.ok(g.chips.filter(f=>f.opacity&&f.p.y>0).length>=8);
+      assert.ok(g.dust.every(f=>!f.opacity));
+      assert.ok(gap(g.shot.hit,g.impact)<1.2,'offscreen fallout origin');
       // Compare two independently drawn screen landmarks with the first
       // rendered frame of the animation, including the pose of its moving arm.
       const a=witness.screen,b=witness.directionMark,v={x:b.x-a.x,y:b.y-a.y};
       g.screenAlignment=Math.abs((g.impact.x-a.x)*v.y-(g.impact.y-a.y)*v.x)/Math.hypot(v.x,v.y);
       assert.ok(g.screenAlignment<1.5,'screen impact alignment '+g.screenAlignment);
-      frames.push({label:'Ceiling reaction · '+mark.ms+' ms',data:await crop({x:g.impact.x-95,y:Math.max(0,g.impact.y-32),width:194,height:135})});
+      frames.push({label:'Falling fragments · '+mark.ms+' ms',data:await crop({x:g.impact.x-125,y:0,width:250,height:195})});
     }
     if(mark.ms===3300){
-      assert.ok(g.chips.length>0);
-      const region={x:g.impact.x-85,y:Math.max(0,g.impact.y-12),width:170,height:140};
-      frames.push({label:'Falling plaster · '+mark.ms+' ms',data:await crop(region)});
+      assert.ok(g.dust.some(f=>f.opacity&&f.p.y>0)&&g.chips.every(f=>!f.opacity));
+      const region={x:g.impact.x-100,y:0,width:200,height:145};
+      frames.push({label:'Fine drifting dust · '+mark.ms+' ms',data:await crop(region)});
     }
     if(mark.ms===5000){
       assert.equal(g.foreground,null);assert.equal(g.shot,null);assert.equal(g.scoreboard.phase,'holding');assert.ok(g.board);

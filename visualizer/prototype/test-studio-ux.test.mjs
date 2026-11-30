@@ -2,20 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {STUDIO_EVENTS} from './test-studio-catalog.mjs';
-import {ROOM_CHOICES} from './environment.js';
-import {classifyStudioEntry, DEFAULT_LIBRARY_VIEW, QUICK_SCENES, studioEntryContext} from './test-studio-ux.mjs';
+import {ROOM_CHOICES, DESK_CHOICES, TUBE_CHOICES} from './environment.js';
+import {MACHINE_CHOICES, PIPE_CHOICES, RECEIVING_STYLE_PRESETS} from './receiving-equipment.mjs';
+import {describeSceneChoice} from './scene-menu.mjs';
+import {classifyStudioEntry, DEFAULT_LIBRARY_VIEW, LAUNCH_FAMILIES, matchesLaunchFamily, QUICK_SCENES, studioEntryContext} from './test-studio-ux.mjs';
 
 const entries = new Map(STUDIO_EVENTS.map(entry => [entry.id,entry]));
 const classify=(id,scene={},supported=null)=>classifyStudioEntry(entries.get(id),{scene,supported});
 
-test('Studio opens to real animations; its quick starts are playable and uniquely named',()=>{
+test('Studio uses the exact title and its complete library keeps playable quick starts',()=>{
  const html=readFileSync(new URL('./test-studio.html',import.meta.url),'utf8');
  const main=readFileSync(new URL('./index.html',import.meta.url),'utf8');
  const icon=main.match(/<link rel="icon" href="\/favicon\.ico" type="image\/x-icon">/)[0];
  assert.ok(html.includes(icon));
  assert.doesNotMatch(html,/<header class="masthead">/);
- assert.match(html,/<h1 id="preview-heading" tabindex="-1">Agent's Desk - Studio<\/h1>/);
- assert.match(html,/<title>Agent's Desk - Studio<\/title>/);
+ assert.match(html,/<h1 id="preview-heading" tabindex="-1">Agent Desk - Studio<\/h1>/);
+ assert.match(html,/<title>Agent Desk - Studio<\/title>/);
  assert.equal(DEFAULT_LIBRARY_VIEW,'play');
  assert.match(html,/<option value="play" selected>Playable animations<\/option>/);
  assert.match(html,/<details class="context-card" id="scene-settings">/);
@@ -66,4 +68,50 @@ test('every catalog dispatcher remains reachable in at least one compatible view
  for(const entry of STUDIO_EVENTS.filter(e=>e.action)){
   assert.ok(contexts.some(scene=>['play','tools'].includes(classifyStudioEntry(entry,{scene}).view)),entry.id);
  }
+});
+
+test('Launch Grid maps to real catalog actions while preserving the complete library',()=>{
+ const html=readFileSync(new URL('./test-studio.html',import.meta.url),'utf8');
+ const tiles=[...html.matchAll(/class="launch-tile" data-launch-family="([^"]+)"/g)].map(match=>match[1]);
+ assert.deepEqual(tiles,Object.keys(LAUNCH_FAMILIES));
+ assert.match(html,/class="launch-tile" data-launch-pane="capture" aria-controls="launch-capture-panel"/);
+ assert.equal((html.match(/id="search"/g)||[]).length,1);
+ const examples={
+  work:'work.local', intake:'receiving.email', dispatch:'work.dispatch',
+  idle:'worker.idle-pen', couriers:'receiving.bolt-normal',
+  background:'office.passer-walking', celebrations:'office.hat', music:'dance.side-pocket',
+ };
+ for (const [family,id] of Object.entries(examples)) {
+  assert.ok(matchesLaunchFamily(family,entries.get(id)),id);
+  assert.equal(classify(id).view,'play');
+ }
+ assert.equal(matchesLaunchFamily('couriers',entries.get('receiving.email')),false);
+ assert.equal(matchesLaunchFamily('dispatch',entries.get('work.local')),false);
+ assert.equal(matchesLaunchFamily('dispatch',entries.get('work.review')),false);
+ assert.equal(matchesLaunchFamily('intake',entries.get('receiving.admission')),true);
+ assert.equal(classify('receiving.admission').view,'reference');
+ assert.equal(STUDIO_EVENTS.every(entry=>matchesLaunchFamily('',entry)),true);
+ assert.equal(STUDIO_EVENTS.some(entry=>matchesLaunchFamily('typo',entry)),false);
+});
+
+test('Scene choices preview actual allowlisted room, material and equipment art',()=>{
+ const assets = new Set(readFileSync(new URL('../release-files.txt',import.meta.url),'utf8').trim().split(/\r?\n/));
+ const eyes = Object.entries({
+  room:ROOM_CHOICES, desk:DESK_CHOICES, tube:TUBE_CHOICES, machine:MACHINE_CHOICES,
+  inbound:PIPE_CHOICES, outlet:PIPE_CHOICES, preset:RECEIVING_STYLE_PRESETS,
+  character:['pixel','nexus','atlas','aureus'].map(id=>({id}))
+ });
+ for (const [kind,choices] of eyes) {
+  for (const {id} of choices) {
+   const preview = describeSceneChoice(kind,id);
+   assert.ok(preview,kind+'.'+id);
+   const paths=preview.photo?[preview.photo]:preview.layers.map(layer=>layer.path);
+   for(const path of paths){
+    assert.ok(assets.has('assets/'+path),path+' is missing from the Viewer allowlist');
+    assert.ok(readFileSync(new URL('../assets/'+path,import.meta.url)).length>30,path);
+   }
+  }
+  assert.strictEqual(describeSceneChoice(kind,'unknown'),null);
+ }
+ assert.equal(describeSceneChoice('preset','custom'),null,'Custom is state, not an extra preset');
 });

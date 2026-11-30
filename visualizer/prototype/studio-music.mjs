@@ -140,19 +140,24 @@ export function createStudioMusic({
   };
 }
 
-export function mountStudioMusic({controls,status}) {
+export function mountStudioMusic({controls,volumeControl,status}) {
   const browserDocument = controls.ownerDocument;
   const make = name => browserDocument.createElement(name);
   const play = make('button'), next = make('button'), label = make('label');
-  const slider = make('input'), level = make('span');
+  const slider = make('input'), level = make('output');
   play.type = next.type = 'button';
   next.textContent = 'Next track';
   slider.type = 'range';
+  slider.id = 'studio-music-level';
   slider.min = '0';
   slider.max = '100';
   slider.step = '1';
-  label.append('Volume ', slider, level);
-  controls.append(play, next, label);
+  slider.setAttribute('aria-describedby','studio-music-status');
+  label.htmlFor = slider.id;
+  label.textContent = 'Music volume';
+  level.setAttribute('for', slider.id);
+  volumeControl.append(label, level, slider);
+  controls.append(play, next);
   if (!status.hasAttribute('role')) status.setAttribute('role', 'status');
 
   const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };

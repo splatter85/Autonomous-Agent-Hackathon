@@ -923,6 +923,7 @@ test('performance clock follows dominance, pitched media position and rate retur
     assert.equal(first.trackId,'calm-a');assert.equal(first.genre,'boy-band');
     assert.ok(Math.abs(first.position-2)<.001);assert.ok(Math.abs(first.beat-Math.round(first.beat))<.04);
     assert.ok(first.playing && first.confidence>=.72);
+    assert.ok(Number.isFinite(first.beatsRemaining) && first.beatsRemaining>0);
     dj.observe(observation(1,1));context.currentTime=12.11;now=8001;
     await until(()=>dj.getState().planned?.technique==='beat-eq');
     const plan=dj.getState().planned;

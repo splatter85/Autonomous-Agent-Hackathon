@@ -38,8 +38,9 @@ test('six cast hands retain the exact original at rest, and articulate each regi
     assert.equal(group.children.length,character==='atlas'?3:4);
     const brass=character==='aureus';
     const sonnyPen=character==='nexus'&&side==='right';
+    const atlasPopper=character==='atlas'&&side==='right';
     // Hinged fingers add two partial plate clips per digit.
-    assert.equal(defs.children.length,group.children.length*(brass||sonnyPen?3:1));
+    assert.equal(defs.children.length,group.children.length*(brass||sonnyPen||atlasPopper?3:1));
     assert.equal(new Set(defs.children.map(n=>n.attrs.id)).size,defs.children.length);
     for(const mode of ['sheet','pen','capsule']){
       update(mode,.7);
@@ -106,6 +107,37 @@ test('six cast hands retain the exact original at rest, and articulate each regi
       assert.equal(installed.length,finalNodes.length);
       assert.ok(installed.every((node,i)=>node===finalNodes[i]));
     }
+  }
+});
+
+test('every cast right hand closes around the narrow party popper at its own digit hinges',()=>{
+  for(const [character,spec] of Object.entries(registration.characters)){
+    const curl=new Node(),defs=new Node();
+    const update=installCastFingers({character,side:'right',curl,defs,sprite,spec,uid:character+'-popper'});
+    const [original,group]=curl.children;
+    const bends=amount=>{
+      update('popper',amount);
+      assert.equal(original.attrs.display,'none');
+      return group.children.map(digit=>{
+        const [straight,fold]=digit.children;
+        assert.equal(straight.children[0].attrs.display,'none');
+        assert.equal(fold.attrs.display,'inline');
+        const [,angle,scale]=fold.children[0].attrs.transform.match(/rotate\(([-.\d]+)\) scale\(1 ([-.\d]+)\)/).map(Number);
+        return {angle,scale};
+      });
+    };
+    const half=bends(.5),full=bends(1);
+    for(const [i,f] of full.entries()){
+      assert.equal(f.angle,half[i].angle*2);
+      assert.ok(Math.abs(f.angle)>=53&&Math.abs(f.angle)<=74);
+      assert.ok(f.scale>.6&&f.scale<.85);
+    }
+    assert.ok(full.some(f=>f.angle<0)&&full.some(f=>f.angle>0),'digits close from both sides of the tube');
+    update('capsule',1);
+    assert.ok(group.children.every(d=>d.children[1].attrs.display==='none'),'carrier grip does not inherit the popper fold');
+    update('open',0);
+    assert.equal(original.attrs.display,'inline');
+    assert.equal(group.attrs.display,'none');
   }
 });
 

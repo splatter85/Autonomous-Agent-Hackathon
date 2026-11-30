@@ -1,17 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {colleagueFrame} from './colleague-exchange.mjs';
+import {birthdayOfficeRoute,colleagueFrame,officeEgress,OFFICE_WINGS} from './colleague-exchange.mjs';
 import {createLifePolicy} from './living-workshop.mjs';
 test('colleague has continuous eased arrival, stationary greeting, and exit',()=>{
- let previous=180;
+ let previous=OFFICE_WINGS.left;
  for(let i=0;i<=1000;i++){
   const f=colleagueFrame(i/1000,'pixel',true);
-  assert.ok(f.x>=previous-1e-8&&f.x<=1356);previous=f.x;
+  assert.ok(f.x>=previous-1e-8&&f.x<=OFFICE_WINGS.right);previous=f.x;
+  assert.equal(f.opacity,1);
   if(i>=340&&i<=660){assert.equal(f.x,515);assert.equal(f.moving,false);}
  }
- assert.equal(previous,1356);
- assert.equal(colleagueFrame(0,'pixel',false).opacity,0);
- assert.equal(colleagueFrame(1,'pixel',false).opacity,0);
+ assert.equal(previous,OFFICE_WINGS.right);
+ assert.equal(colleagueFrame(0,'pixel',false).x,OFFICE_WINGS.left);
+ assert.equal(colleagueFrame(1,'pixel',false).x,OFFICE_WINGS.right);
+});
+test('every birthday actor travels entirely from and back to its offstage wing',()=>{
+ for(let i=0;i<4;i++){
+  const entry=birthdayOfficeRoute(0,i),mark=birthdayOfficeRoute(.5,i),exit=birthdayOfficeRoute(1,i);
+  assert.equal(entry.x,entry.wing);assert.equal(exit.x,exit.wing);
+  assert.ok(entry.x < -100 || entry.x > 1636);
+  assert.equal(mark.x,mark.target);assert.equal(mark.from,mark.to);
+  const frames=Array.from({length:1001},(_,j)=>birthdayOfficeRoute(j/1000,i));
+  for(let j=1;j<frames.length;j++)assert.ok(Math.abs(frames[j].x-frames[j-1].x)<20);
+ }
+});
+test('busy departures start at the current position and finish beyond the nearer edge',()=>{
+ for(const x of [0,250,760,768,1100,1536]){
+  assert.equal(officeEgress(x,0).x,x);
+  const mid=officeEgress(x,300),final=officeEgress(x,10000);
+  assert.equal(mid.done,false);assert.equal(final.done,true);
+  assert.equal(final.x,x<768?OFFICE_WINGS.left:OFFICE_WINGS.right);
+  assert.ok((mid.x-x)*(final.x-x)>0);
+ }
 });
 test('each Worker receives a distinct bounded non-hand pose and delayed answer',()=>{
  const delays=[],gazes=[];
