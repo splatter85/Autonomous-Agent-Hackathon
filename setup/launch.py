@@ -546,10 +546,10 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
                    f'({viewer_url(args.port)}).')
         state = start_desk(desk, args, log)
         log(f'desk {state}; done')
-        ready(desk, log, notify)
-        return 0
     finally:
-        lock.close()
+        lock.close()  # before the closing box: an unanswered box must not block the next double click
+    ready(desk, log, notify)
+    return 0
 
 
 def ready(desk: Path, log, notify=message):
