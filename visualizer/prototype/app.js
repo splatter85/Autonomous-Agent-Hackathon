@@ -1682,7 +1682,7 @@ async function connectObservationSource(){
   const crossedStop=paperCuts.some(cut=>cut.quality.activity==='current'&&['stopped','stopped.owner'].includes(cut.phase));
   if(status!=='current'||sourceStopped||crossedStop){
    sound.cancelByPrefix('observed-');
-   clearReceiving(sourceStopped||crossedStop?'source-stopped':'source-'+status);
+   clearReceiving(sourceStopped||crossedStop?'source-stopped':'source-'+status,{forget:status==='connecting'});
   }else {
    for(const occurrence of occurrences){
     const arrival=arrivalFromObservation(observation,{status,provenance:source.provenance,cue:occurrence});
