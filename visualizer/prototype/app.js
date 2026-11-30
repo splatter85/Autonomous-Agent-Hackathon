@@ -82,7 +82,7 @@ const encounter=createEncounterTracker({director:entertainmentDirector,journal:d
  const box=svg.getBoundingClientRect(),w=Math.max(0,Math.min(innerWidth,box.right)-Math.max(0,box.left)),h=Math.max(0,Math.min(innerHeight,box.bottom)-Math.max(0,box.top));
  return box.width>0&&box.height>0&&w*h>=box.width*box.height*.25;
 }});
-function interruptEntertainment(){entertainmentDirector.interrupt();atmosphereDirector.cancelEvent();encounter.clear();}
+function interruptEntertainment(workInterrupt=false){entertainmentDirector.interrupt(workInterrupt);atmosphereDirector.cancelEvent();encounter.clear();}
 let atmosphereRoom=null,atmosphereStatus='',atmosphereEventAllowed=false;
 function syncAtmosphereChoices(){
  if(atmosphereRoom===room)return;
@@ -445,7 +445,7 @@ function cancelLife({preserveDesk=false,workInterrupt=false}={}){
  const hadGroove=hasMusicGroove();
  clearDance(workInterrupt?'work-priority':'interruption');
  if(hadGroove)renderRig();
- interruptEntertainment();
+ interruptEntertainment(workInterrupt);
  const visible=Object.keys(lifeOverlay).length>0||Object.keys(deskOverlay).length>0||Object.keys(wardrobeOverlay).length>0;
  const keepHat=(preserveDesk||workInterrupt)&&countryWardrobe.snapshot().state==='worn'&&
   (!observation||!!attachedSource&&feedStatus==='current'&&observation.quality.activity==='current');
@@ -2086,6 +2086,7 @@ function idleFrame(now){
  const wardrobe=sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,reduced});
  const country=STUDIO_MODE?!!studioWardrobe&&animationTime-studioWardrobe.start<6200:dj.getAudibleTrack?.()?.country===true;
  const planned=entertainmentDirector.step(animationTime,{
+  keepAmbientDue:true,showcase:!observation&&!attachedSource,
   enabled:!STUDIO_MODE&&decorativeAllowed&&!reduced, idle:ambientIdle,handsFree,busy,hidden:document.hidden,paused,reduced,stopped:demoTransport==='stopped',
   scope:scope+'|'+room+'|'+character,room,peripheralEligible:ambientIdle&&handsFree&&!busy,deskEligible:deskAllowed()&&deskPoseSettled(),comedyEligible:deskAllowed()&&deskPoseSettled(),occupied:!!(musicPerformance.snapshot().active||wardrobe.handling||lastOffice.scoreboard?.phase!=='absent'||receivingSample||deskActive||lastOffice.foreground||lastOffice.background||lastOffice.reaction||lastWindow?.event||idlePerformance.ownsPen),
   pending:!!lastOffice.pending,windowAllowed:atmosphereEnabled&&lastWindow?.room===room,weather:lastWindow?.weather.kind,
@@ -2094,7 +2095,7 @@ function idleFrame(now){
  if(planned){
   if(planned.channel==='window')atmosphereDirector.requestEvent(planned.kind,{preview:false});
   else if(planned.channel==='desk'){if(beginDesk(planned.kind,{id:planned.occurrence,preview:false}))deskActive=sampleDesk();}
-  else life.observe(planned.kind,planned.occurrence,{variant:comedyVariant(planned.kind)});
+  else life.observe(planned.kind,planned.occurrence,{variant:comedyVariant(planned.kind),preview:planned.preview});
  }
  const anchors=rig.getAnchors(),neck=anchors.sceneNeck??{x:768,y:450};
  if(life.snapshot().pending||lastOffice.foreground)clearMusicMotion({render:false});

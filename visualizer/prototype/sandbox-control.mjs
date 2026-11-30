@@ -57,13 +57,14 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
  if(doc?.createElement&&group?.append){
   count=doc.createElement('select');
   count.setAttribute('aria-label','How many jobs');
-  for(const n of COUNTS){const o=doc.createElement('option');o.value=String(n);o.textContent='x'+n;if(n===RATE_ONLY)o.disabled=true;count.append(o);}
+  for(const n of COUNTS){const o=doc.createElement('option');o.value=String(n);o.textContent=n+(n===1?' job':' jobs');if(n===RATE_ONLY)o.disabled=true;count.append(o);}
   more=doc.createElement('button');
   more.type='button';more.disabled=true;more.textContent='Send more work';
   more.className='sandbox-more';
   rate=doc.createElement('select');
   rate.setAttribute('aria-label','Arrival speed: 1× to 4× (1 to 4 jobs per minute)');
   rate.className='sandbox-rate';rate.hidden=true;rate.disabled=true;
+  rate.title='Demo arrival speed: 1x to 4x schedules 1 to 4 jobs per minute; it does not speed up the agent.';
   const paced=doc.createElement('option');paced.value='';paced.textContent='as the desk has room';rate.append(paced);
   for(const n of RATES){const o=doc.createElement('option');o.value=String(n);o.textContent=`${n}×`;o.title=`${n} planned arrival${n===1?'':'s'} per minute`;rate.append(o);}
   mix=doc.createElement('select');mix.setAttribute('aria-label','Demo input mix');mix.hidden=true;mix.disabled=true;
@@ -99,6 +100,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   }
   if(mix){mix.hidden=!demo||rateValue()===null;mix.disabled=mix.hidden||busy||!token||work.running;}
   if(count){
+   count.title=demo?'Batch size: how many jobs to send. Pick arrival speed separately.':'Batch size, not speed. The separate 1x to 4x arrival-speed selector is available on demo desks only.';
    const big=Array.from(count.options||count.children||[]).find(o=>o.value===String(RATE_ONLY));
    if(big){big.disabled=rateValue()===null;if(big.disabled&&count.value===String(RATE_ONLY))count.value='10';}
   }

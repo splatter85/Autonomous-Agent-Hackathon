@@ -72,7 +72,6 @@ WINDOW_DIR = '.viewer-window'  # DESK/.viewer-window: the Viewer window's own Ed
 VIEWER_WAIT = 30
 LOG_LIMIT = 512 * 1024
 DESK_MAILBOX = 'receiving-desk@agentware.local'
-INTAKE_PROFILE = 'agentware-v15-work-intake'
 LIVE_DESK_NAMES = ('agentware-v15-receiving',)  # the live desk's folder name (matched by name, not by path)
 LIVE_PORTS = (57394, 57395)  # the live desk's Mailpit SMTP and HTTP ports
 
@@ -294,7 +293,11 @@ def open_window(url: str, desk: Path, edge_finder=find_edge, popen=subprocess.Po
 
 
 def _get(url: str, timeout: float = 1.5):
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+    # A localhost identity check must never be satisfied by (or contact) another endpoint.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     return opener.open(url, timeout=timeout)
 
 
@@ -393,9 +396,77 @@ def fixed_viewer_manifest(root: str | None) -> dict | None:
                           'select the original verified export; do not replace files in a running export') from error
 
 
+def serving_fixed_pin(port: int, pin: dict) -> bool:
+    """Prove what the responding server actually serves, not just what its old PID file said."""
+    url = viewer_url(port) + 'index.html'
+    try:
+        with _get(url) as reply:
+            if (reply.status != 200 or reply.geturl() != url
+                    or not (reply.headers.get('Server') or '').startswith('desk-view')
+                    or reply.headers.get('X-Workshop-Viewer-Commit') != pin['commit']):
+                return False
+            # FixedViewer inserts its manifest digest into the entry's first <base> element.
+            match = re.search(rb'<base href="/viewer-runtime/[A-Za-z0-9_-]+/([a-f0-9]{64})/prototype/">',
+                              reply.read(16384))
+            return match is not None and match[1].decode('ascii') == pin['sha256']
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def owns_viewer_listener(pid: int, port: int) -> bool:
+    """Cross-check the launcher PID against the IPv4 loopback LISTEN socket; fail closed."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+        import struct
+        size = wintypes.ULONG()
+        table = ctypes.WinDLL('iphlpapi').GetExtendedTcpTable
+        # AF_INET, TCP_TABLE_OWNER_PID_LISTENER. Each MIB_TCPROW_OWNER_PID is six DWORDs.
+        if table(None, ctypes.byref(size), False, socket.AF_INET, 3, 0) != 122:
+            return False
+        if not 4 <= size.value <= 16 * 1024 * 1024:
+            return False
+        data = ctypes.create_string_buffer(size.value)
+        if table(data, ctypes.byref(size), False, socket.AF_INET, 3, 0):
+            return False
+        buf = data.raw
+        n, = struct.unpack_from('<I', buf)
+        if n > (len(buf)-4)//24:
+            return False
+        match = [owner for state,addr,encoded,_,_,owner in struct.iter_unpack('<6I', buf[4:4+24*n])
+                 if state == 2 and addr == 0x0100007f and socket.ntohs(encoded & 65535) == port]
+        return match == [pid]
+    except (AttributeError, OSError, ValueError):
+        return False
+
+
+def checkout_matches_recorded_export(root: str, recorded: str, pin: dict) -> bool:
+    """A source checkout has no release manifest. Prove its exact runtime closure against the sealed export."""
+    from viewer_current import FixedViewer, read_bounded, require_plain
+    try:
+        folder, old = Path(root), Path(recorded)
+        if folder.resolve() != (REPO / 'visualizer').resolve() or not old.is_absolute() or old.drive.startswith('\\\\'):
+            return False
+        require_plain(folder, directory=True)
+        release = FixedViewer(old)
+        if pin != {'commit': release.commit, 'sha256': release.digest}:
+            return False
+        _, manifest, digest = release.current()
+        files = manifest['files']
+        listed = read_bounded(folder / 'release-files.txt', 128000).decode().splitlines()
+        if len(files) > 1024 or set(files) != {line.strip() for line in listed if line.strip() and not line.startswith('#')}:
+            return False
+        for name in files:
+            release.asset(name, (folder, manifest, digest))
+        return True
+    except (OSError, ValueError, TypeError, AttributeError, KeyError):
+        return False
+
+
 def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, answers=viewer_answers,
                   free=port_free, started=process_started, wait=VIEWER_WAIT, sleep=time.sleep,
-                  viewer: str | None = None, viewer_current: str | None = None) -> str:
+                  viewer: str | None = None, viewer_current: str | None = None, served_pin=serving_fixed_pin,
+                  owns_listener=owns_viewer_listener) -> str:
     """'reused' or 'started'. Never a second server for this desk; never another program's port.
 
     The Viewer is this desk's only when DESK/.launch/viewer.json names its port, its pid and that pid's
@@ -415,10 +486,24 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, a
             fixed_mismatch = (record.get('viewer') != fixed_root if 'viewer' in record
                               else fixed_pin_required)
             manifest_mismatch = record.get('viewer_manifest') != manifest_pin
+            if (fixed_mismatch and recorded_root is None and current_root is None
+                    and isinstance(record.get('viewer'), str) and manifest_pin and not manifest_mismatch):
+                # Distinct extraction folders are fine only when the destination audits and the
+                # serving process proves that same immutable release. Keep its actual path in the PID record.
+                fixed_mismatch = not (owns_listener(record['pid'], port) and served_pin(port, manifest_pin))
+            elif (fixed_mismatch and not current_root and not recorded_root and manifest_pin is None
+                  and isinstance(record.get('viewer_manifest'), dict) and isinstance(record.get('viewer'), str)
+                  and owns_listener(record['pid'], port)
+                  and checkout_matches_recorded_export(fixed_root, record['viewer'], record['viewer_manifest'])
+                  and served_pin(port, record['viewer_manifest'])):
+                fixed_mismatch = manifest_mismatch = False
             if recorded_root != current_root or fixed_mismatch or manifest_mismatch:
                 raise LaunchError('Viewer', 'the active Viewer uses a different or unrecorded release selection',
-                                  'restart only this isolated desk Viewer with the intended export; '
-                                  'no other Viewer or desk was changed')
+                                  'leave the running desk alone. To see THIS build without replacing it, open a '
+                                  'terminal in this setup folder and run:\n'
+                                  f'python tools/desk_view.py --serve --open-preview --port 0 --root "{desk}"\n'
+                                  'If no window opens, open the printed localhost address followed by /prototype/. This extra Viewer '
+                                  'is read-only. Ctrl+C in that terminal closes only the preview.')
             log(f'Viewer already running on {viewer_base(port)} (pid {record.get("pid")}); reused')
             return 'reused'
         raise LaunchError('Viewer', f'port {port} already serves a Viewer that this launcher did not start '
@@ -514,7 +599,12 @@ def refuse_live_desk(desk: Path):
 
 def ensure_gateways(desk: Path, log, run=subprocess.run, hermes=None):
     hermes = hermes or os.environ.get('HERMES_BIN') or shutil.which('hermes') or 'hermes'
-    profiles = ['default'] + ([INTAKE_PROFILE] if (desk / 'role-bindings.json').is_file() else [])
+    from intake_identity import intake_profile
+    try:
+        profiles = ['default'] + ([intake_profile(desk)] if (desk / 'role-bindings.json').is_file() else [])
+    except ValueError as exc:
+        raise LaunchError('Hermes gateway', 'the Intake profile does not match this desk',
+                          'reopen guided setup to inspect its role bindings; no gateway was started') from exc
     for profile in profiles:
         argv = [hermes, '-p', profile, 'gateway', 'ensure', '--json']
         try:

@@ -1,0 +1,7 @@
+.agentware/
+__pycache__/
+*.py[cod]
+.eutonos-local/
+.env
+.env.*
+!.env.example

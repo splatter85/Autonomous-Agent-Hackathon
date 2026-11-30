@@ -3,6 +3,7 @@ import json
 import re
 from pathlib import Path
 
+from intake_identity import intake_profile
 from local_files import regular_file
 from monitor import Gateway
 
@@ -22,7 +23,7 @@ def enrolled_peer(root, role):
     if not isinstance(roles, dict) or not isinstance(roles.get(role), dict):
         raise ValueError('peer is not enrolled')
     binding = roles[role]
-    profile = json.loads(Path(__file__).with_name('role-routes.json').read_bytes())['roles'][role]['profile']
+    profile = intake_profile(root) if role == 'intake' else 'default'
     sid = binding.get('session_id')
     if (not isinstance(sid, str) or not re.fullmatch(r'local-[0-9a-f]{64}', sid)
             or binding.get('profile') != profile

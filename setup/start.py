@@ -60,7 +60,7 @@ import role_plan
 import enroll  # noqa: E402  (only its route defaults are used here)
 
 ROLES = ('worker', 'director', 'continuity', 'intake')
-INTAKE_PROFILE = 'agentware-v15-work-intake'
+from intake_identity import intake_profile, LEGACY as INTAKE_PROFILE
 INTAKE_TOOLS = ['patch', 'read_file', 'search_files', 'write_file']
 FULL_TOOLS = ('terminal', 'read_file', 'write_file')  # the three unrestricted roles must hold at least these
 DESK_MAILBOX = 'receiving-desk@agentware.local'
@@ -237,13 +237,18 @@ class Start:
     def context_limits(self):
         """Keep token controls on the dedicated Intake profile; leave the owner's default config unchanged."""
         changed = []
-        for profile in (INTAKE_PROFILE,):
-            for key, value in enroll.CONTEXT_LIMITS:
-                if self.hermes_json(profile, key) != json.loads(value):
-                    if not self.config_set(profile, key, value):
-                        self.fail(f'`hermes config set {key}` failed for the {profile} profile',
-                                  f'check `hermes -p {profile} config path`, then run again: {self.rerun}')
-                    changed.append(f'{profile} {key}')
+        profile = intake_profile(self.desk)
+        guard = self.hermes_json(profile, 'plugins.entries.ethos-intake-scope.settings')
+        sid = self.bindings()['intake']['session_id']
+        if not (isinstance(guard, dict) and same_path(guard.get('desk_root') or '', self.desk)
+                and guard.get('session_id') == sid):
+            self.fail('existing Intake guard is not bound to this desk and session; no profile settings were changed')
+        for key, value in enroll.CONTEXT_LIMITS:
+            if self.hermes_json(profile, key) != json.loads(value):
+                if not self.config_set(profile, key, value):
+                    self.fail(f'`hermes config set {key}` failed for the {profile} profile',
+                              f'check `hermes -p {profile} config path`, then run again: {self.rerun}')
+                changed.append(f'{profile} {key}')
         self.note('context limits ' + (f'set: {", ".join(changed)}' if changed else 'already in place'))
 
     def config_set(self, profile, key, value) -> bool:
@@ -486,9 +491,10 @@ class Start:
 
     def permissions(self, rows):
         sid = {role: rows[role]['session_id'] for role in ROLES}
-        intake = self.hermes_json(INTAKE_PROFILE, 'plugins.entries.ethos-intake-scope.settings')
+        profile = intake_profile(self.desk)
+        intake = self.hermes_json(profile, 'plugins.entries.ethos-intake-scope.settings')
         if not (isinstance(intake, dict) and same_path(intake.get('desk_root') or '', self.desk)
-                and intake.get('session_id') == sid['intake'] and self.enabled(INTAKE_PROFILE, 'ethos-intake-scope')):
+                and intake.get('session_id') == sid['intake'] and self.enabled(profile, 'ethos-intake-scope')):
             self.fail('the Intake guard ethos-intake-scope is not enabled for this desk\'s Intake session',
                       f'run: {py()} {script("setup/enroll.py")} --desk "{desk_arg(self.desk)}" --resume '
                       f'--qualified-notes   then run again: {self.rerun}')
@@ -507,7 +513,7 @@ class Start:
             self.fail('--permissions standard asks for the role guard, but it is not enabled for this desk\'s sessions',
                       f'with the desk off and idle, run: {py()} {script("setup/enroll.py")} --desk '
                       f'"{desk_arg(self.desk)}" --resume --qualified-notes --role-guard   then run again: {self.rerun}')
-        approvals = {p: self.hermes_json(p, 'approvals.mode') for p in ('default', INTAKE_PROFILE)}
+        approvals = {p: self.hermes_json(p, 'approvals.mode') for p in ('default', profile)}
         perms = {'intake_guard': 'enabled for this desk (file tools in work-orders/ and review-pile/ only)',
                  'role_guard': 'enabled for this desk (allow-list)' if bound else
                                'not applied to this desk (Worker, Director and Continuity unrestricted)',
@@ -827,6 +833,8 @@ class Start:
         self.out(f"""
 {headline}, read back and idle; {messages_line}; approvals clear.
 One inbox watcher and one monitor supervisor are running. {run_line}
+Find Intake in Hermes: select profile {intake_profile(self.desk)}, then chat "ETHOS Work Intake (v15)".
+Exact Intake session: {self.bindings()['intake']['session_id']}
 {problem_line}
 Next (copy these lines):
   1. {label}:

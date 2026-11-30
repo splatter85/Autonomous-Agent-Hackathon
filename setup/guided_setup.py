@@ -1,4 +1,4 @@
-"""One-window Windows setup for the Hermes edition. No credential handling."""
+"""One-window Windows setup for Hermes and Codex. No credential handling."""
 from __future__ import annotations
 
 import asyncio
@@ -253,8 +253,13 @@ def launch_setup(plan, progress, detail):
 
 
 class Wizard:
-    def __init__(self, root):
+    def __init__(self, root, hermes_only=False):
         self.root = root
+        self.hermes_only = hermes_only
+        self.harness = 'Hermes'
+        self.pending_harnesses = []
+        self.results = []
+        self.codex_launch_requested = False
         self.events = queue.Queue()
         self.log = []
         self.busy = False
@@ -268,12 +273,51 @@ class Wizard:
         self.frame.grid(sticky='nsew')
         self.frame.columnconfigure(0, weight=1)
         root.after(75, self.poll)
+        if hermes_only:
+            self.check()
+        else:
+            self.select_harnesses()
+
+    def select_harnesses(self):
+        self.harness = ''
+        self.heading('Set up Agent Desk', 'Choose where your desk will run. You can set up one or both using your existing sign-in.')
+        selections = {name: tk.BooleanVar(value=(name == 'Hermes')) for name in ('Hermes', 'Codex')}
+        for name, description in (
+            ('Hermes', 'Uses Hermes and Docker Desktop.'),
+            ('Codex', 'Uses the Codex app and portable Mailpit. No Docker required.'),
+        ):
+            ttk.Checkbutton(self.frame, text=name, variable=selections[name], command=lambda: update()).grid(sticky='w', pady=(6, 0))
+            ttk.Label(self.frame, text=description).grid(sticky='w', padx=20, pady=(0, 10))
+        def update():
+            proceed.configure(state='normal' if any(v.get() for v in selections.values()) else 'disabled')
+        def begin():
+            selected = [name for name, chosen in selections.items() if chosen.get()]
+            if not selected:
+                return
+            self.results = []
+            self.pending_harnesses = selected
+            self.next_harness()
+        proceed = ttk.Button(self.frame, text='Continue', command=begin)
+        proceed.grid(sticky='w', pady=15)
+
+    def next_harness(self):
+        if not self.pending_harnesses:
+            self.harness = ''
+            self.heading('Setup summary', '\n\n'.join(f'{h}: {result}' for h, result in self.results))
+            ttk.Button(self.frame, text='Close setup', command=self.close).grid(sticky='w')
+            return
+        self.harness = self.pending_harnesses.pop(0)
+        self.log = []
         self.check()
+
+    def finish_harness(self, result):
+        self.results.append((self.harness, result))
+        self.next_harness()
 
     def heading(self, title, subtitle):
         for child in self.frame.winfo_children():
             child.destroy()
-        ttk.Label(self.frame, text='AGENT DESK  /  HERMES', font=('Segoe UI', 10, 'bold')).grid(sticky='w')
+        ttk.Label(self.frame, text='AGENT DESK' + (f'  /  {self.harness.upper()}' if self.harness else ''), font=('Segoe UI', 10, 'bold')).grid(sticky='w')
         ttk.Label(self.frame, text=title, font=('Segoe UI', 23, 'bold')).grid(sticky='w', pady=(10, 4))
         ttk.Label(self.frame, text=subtitle, wraplength=560, justify='left').grid(sticky='w', pady=(0, 16))
 
@@ -322,8 +366,38 @@ class Wizard:
         ttk.Button(self.frame, text='Show details', command=self.details).grid(sticky='w', pady=20)
 
     def check(self):
-        self.wait_screen('Checking this PC', 'Agent Desk uses your current Hermes sign-in. It never asks for a password or API key.')
-        self.run(lambda update, _: preflight(update), self.after_check)
+        self.wait_screen(f'Checking {self.harness}', 'Agent Desk uses your current sign-in. It never asks for a password or API key.')
+        self.run(lambda update, _: self.preflight_selected(update), self.after_check)
+
+    def preflight_selected(self, update):
+        if self.harness != 'Codex':
+            return preflight(update)
+        import guided_codex
+        refresh_path()
+        update('Locating Codex and checking the existing sign-in.')
+        found = guided_codex.discover()
+        if not found.get('executable'):
+            raise Blocked('Codex was not found', 'Install or update Codex, then click Check again.',
+                          ('Get Codex', lambda: webbrowser.open('https://chatgpt.com/download/')))
+        if not found.get('signed_in') or not found.get('project_id'):
+            if not self.codex_launch_requested:
+                self.codex_launch_requested = True
+                try:
+                    guided_codex.open_project_folder()
+                except (OSError, RuntimeError, ValueError):
+                    pass  # explicit Open Codex project remains available for follow-up
+            raise Blocked('Open the Agent Desk project in Codex',
+                          '\n'.join(found.get('issues') or ['Sign in to Codex and open the Agent Desk project.']),
+                          ('Open Codex project', guided_codex.open_project_folder))
+        models = {model: tuple(efforts) for model, efforts in (found.get('models') or {}).items() if efforts}
+        if not models:
+            raise Blocked('No Codex models found', 'Sign in to Codex and check whether a normal chat works.',
+                          ('Open Codex project', guided_codex.open_project_folder))
+        saved = found.get('saved_choices')
+        if saved:
+            return ('existing', saved)
+        preferred = next((m for m in models if 'luna' in m.lower() and 'medium' in models[m]), next(iter(models)))
+        return ('choose', ('openai', models, preferred))
 
     def block(self, exc):
         self.heading(exc.title, str(exc))
@@ -334,23 +408,26 @@ class Wizard:
             ttk.Button(actions, text=label, command=lambda: self.safe_action(call)).pack(side='left', padx=(0, 10))
         ttk.Button(actions, text='Check again', command=self.check).pack(side='left', padx=(0, 10))
         ttk.Button(actions, text='Show details', command=self.details).pack(side='left')
+        if self.results or self.pending_harnesses:
+            ttk.Button(self.frame, text=f'Skip {self.harness} for now',
+                       command=lambda: self.finish_harness('Skipped; setup did not finish.')).grid(sticky='w', pady=12)
 
     def safe_action(self, call):
         try:
             call()
-        except OSError:
+        except (OSError, RuntimeError, ValueError):
             messagebox.showerror('Could not open', 'Open the app from the Windows Start menu and retry.')
 
     def after_check(self, result):
         kind, data = result
         if kind == 'existing':
-            self.heading('Open your existing desk', 'This desk already has Hermes routes. Setup will keep them and will not start new work.')
-            ttk.Button(self.frame, text='Open Agent Desk', command=lambda: self.install(data)).grid(sticky='w')
+            self.heading('Use the saved desk settings', f'This desk already has {self.harness} routes. Setup will keep them and will not start new work.')
+            ttk.Button(self.frame, text='Continue with saved settings', command=lambda: self.install(data)).grid(sticky='w')
         else:
             self.choose(*data)
 
     def choose(self, provider, models, default):
-        self.heading('Choose models for Hermes', f'Signed in through {provider}. Use a preset or adjust each role. Actual thinking behavior depends on the provider.')
+        self.heading(f'Choose models for {self.harness}', f'Signed in through {provider}. Use a preset or adjust each role. Actual thinking behavior depends on the provider.')
         picker = ttk.Frame(self.frame)
         picker.grid(sticky='ew')
         choice = tk.StringVar(value='Custom')
@@ -377,7 +454,7 @@ class Wizard:
             ttk.Label(role_label, text=label).pack(side='left')
             recommended = (tiers['Regular'] or {}).get(role)
             note = desc + (f' Recommended: {recommended[0]} / {recommended[1]}.' if recommended else
-                           f' Start with your existing Hermes model ({default}).')
+                           f' Start with the recommended model ({default}).')
             hint = ttk.Button(role_label, text='ⓘ', width=3, command=lambda n=label, m=note: messagebox.showinfo(n, m))
             hint.pack(side='left', padx=(4, 0))
             self.add_hint(hint, note)
@@ -426,18 +503,79 @@ class Wizard:
 
     def install(self, plan):
         self.log = []
-        self.wait_screen('Setting up Agent Desk', 'Creating or reconnecting your Hermes sessions, local test mailbox, and Viewer. New desks stay stopped until you start work.')
-        self.run(lambda update, detail: launch_setup(plan, update, detail), self.after_install)
+        self.wait_screen(f'Setting up Agent Desk for {self.harness}',
+                         'New desks stay stopped until you start work. Setup will not send any sample jobs.')
+        if self.harness == 'Codex':
+            self.run(lambda update, detail: self.prepare_codex(plan, update, detail), self.after_codex)
+        else:
+            self.run(lambda update, detail: launch_setup(plan, update, detail), self.after_install)
+
+    def prepare_codex(self, plan, update, detail):
+        import guided_codex
+        update('Preparing the Codex workspace and verifying portable Mailpit.')
+        result = guided_codex.prepare(plan, progress=update)
+        for line in result.get('issues') or []:
+            detail(line)
+        return result
+
+    def after_codex(self, result):
+        if not result.get('ready'):
+            self.block(Blocked('Codex setup did not finish', '\n'.join(result.get('issues') or
+                               [result.get('message') or 'Read the details below and retry.'])))
+            if result.get('prompt_path'):
+                path = Path(result['prompt_path'])
+                def copy_recovery():
+                    self.root.clipboard_clear()
+                    self.root.clipboard_append(path.read_text(encoding='utf-8'))
+                    recovery.configure(text='Copied. Paste into the Agent Desk Codex project.')
+                recovery = ttk.Button(self.frame, text='Copy recovery prompt', command=lambda: self.safe_action(copy_recovery))
+                recovery.grid(sticky='w', pady=12)
+            return
+        path = Path(result['prompt_path'])
+        self.heading('Codex is ready for handoff',
+                     'The workspace, models, and Mailpit passed preflight. The desk is not running yet. Continue the native enrollment in the exact Codex project using its setup prompt.')
+        actions = ttk.Frame(self.frame)
+        actions.grid(sticky='w')
+        def copy_prompt():
+            prompt = path.read_text(encoding='utf-8')
+            self.root.clipboard_clear()
+            self.root.clipboard_append(prompt)
+            copied.configure(text='Copied. Paste it into the Agent Desk Codex project.')
+        ttk.Button(actions, text='Copy setup prompt', command=lambda: self.safe_action(copy_prompt)).pack(side='left', padx=(0, 10))
+        from guided_codex import open_project_folder
+        ttk.Button(actions, text='Open Codex project', command=lambda: self.safe_action(open_project_folder)).pack(side='left')
+        copied = ttk.Label(self.frame, text='')
+        copied.grid(sticky='w', pady=8)
+        ttk.Button(self.frame, text='Continue' if self.pending_harnesses else 'Finish',
+                   command=lambda: self.finish_harness('Ready for handoff; enrollment still needs to finish in Codex.')).grid(sticky='w')
 
     def after_install(self, code):
         if code == 0 and any(line.startswith('READY:') for line in self.log):
-            self.heading('Agent Desk is ready', 'The Viewer is open. For a new desk, use Start Work in the Viewer when you’re ready.')
-            ttk.Button(self.frame, text='Close setup', command=self.close).grid(sticky='w')
+            self.heading('Hermes desk is ready', 'The Viewer is open. Use Start Work when you are ready to run jobs.')
+            ttk.Button(self.frame, text='Continue' if self.pending_harnesses else 'Finish',
+                       command=lambda: self.finish_harness('Ready; Viewer opened.')).grid(sticky='w')
         else:
-            problem = next((s for s in reversed(self.log) if s.startswith('NOT READY')), '')
-            guidance = next((s for s in reversed(self.log) if s.startswith('NEXT STEP:')), '')
-            self.block(Blocked('Setup did not finish', '\n\n'.join(x for x in (problem, guidance) if x)
-                               or 'Another instance may be running. Open Show details before retrying.'))
+            problem = next((line for line in reversed(self.log) if line.startswith('NOT READY')), '')
+            guidance = next((line for line in reversed(self.log) if line.startswith('NEXT STEP:')), '')
+            mismatch = 'viewer' in problem.lower() and (
+                'different' in problem.lower() or 'unrecorded' in problem.lower())
+            action = ('Open updated Viewer (read-only)', self.open_preview) if mismatch else None
+            body = ('Your existing Viewer stayed open. This option shows the new Viewer on a separate local port '
+                    'without replacing your old window or changing live work. It cannot start jobs.' if mismatch else
+                    '\n\n'.join(x for x in (problem, guidance) if x)
+                    or 'Another instance may be running. Open Show details before retrying.')
+            self.block(Blocked('Viewer build differs' if mismatch else 'Setup did not finish', body, action))
+
+    def open_preview(self):
+        old = getattr(self, 'preview_process', None)
+        if old is not None and old.poll() is None:
+            messagebox.showinfo('Preview is open', 'Look for the separate Agent Desk Viewer window.')
+            return
+        self.preview_process = subprocess.Popen(
+            [str(console_python()), '-B', str(judge.REPO / 'tools/desk_view.py'),
+             '--serve', '--open-preview', '--port', '0', '--root', str(DESK)],
+            cwd=judge.REPO, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            creationflags=NO_WINDOW)
 
     def details(self):
         popup = tk.Toplevel(self.root)
@@ -456,5 +594,5 @@ class Wizard:
 
 if __name__ == '__main__':
     root = tk.Tk()
-    Wizard(root)
+    Wizard(root, hermes_only=os.environ.get('AGENT_DESK_SETUP_MODE') != 'choose')
     root.mainloop()

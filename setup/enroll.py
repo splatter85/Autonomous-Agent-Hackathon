@@ -8,11 +8,11 @@ What it does, in order, using the installed `hermes` command and its documented 
 `hermes gateway attach` route monitor.py uses):
   1. checks Hermes, Python packages and the desk Setup.cmd prepared, and refuses to touch an existing
      Intake profile or guard-plugin settings that belong to another desk (read-only checks, also
-     under --dry-run; --reuse-existing overrides them; the role-scope settings are checked only
+     under --dry-run; no flag takes over a different desk; the role-scope settings are checked only
      with --role-guard);
   2. creates roles/<role>/, records/ and owner/, writes owner/sender-policy.json if missing, and
      initialises the Current Objectives record (Run stays off) if missing;
-  3. creates the Intake profile agentware-v15-work-intake (`hermes profile create NAME --no-alias`) and
+  3. creates a private, desk-specific Intake profile (`hermes profile create NAME --no-alias`) and
      sets approvals.mode=smart and agent.max_turns=unlimited in it;
   4. makes sure a gateway serves each profile (`hermes [-p NAME] gateway ensure`);
   5. creates the four role sessions over the gateway (session.create: title, cwd, provider, model,
@@ -38,7 +38,6 @@ import argparse
 import asyncio
 import hashlib
 import json
-import role_plan
 import os
 import re
 import shutil
@@ -54,6 +53,11 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / 'tools'))
 from shown_path import shown_path  # noqa: E402
 ETHOS = REPO / 'runtime' / 'ethos'
+sys.path.insert(0, str(ETHOS))
+sys.path.insert(0, str(REPO / 'setup'))
+import intake_identity
+import role_plan
+
 PLUGINS = ETHOS / 'plugins'
 TESTED_HERMES = '0.23.4'
 DEFAULT_PROVIDER = 'openrouter'
@@ -63,8 +67,7 @@ DEFAULT_REASONING = 'high'
 # roles. Owner, 2026-11-30: medium "as long as it still works" (a trial run checks). Intake stays at --reasoning.
 DEFAULT_WORKER_REASONING = 'medium'
 REASONING_LEVELS = ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra')  # `hermes chat --help`
-# Fixed: runtime/ethos/peer_inspection.py and the monitor read the Intake profile from the repo's role-routes.json.
-INTAKE_PROFILE = 'agentware-v15-work-intake'
+INTAKE_PROFILE = intake_identity.LEGACY  # compatibility name for old bound desks only
 DESK_MAILBOX = 'receiving-desk@agentware.local'
 SAMPLE_SENDER_DOMAIN = 'kestrel-fasteners.test'  # setup/sample.py sends from this known-external supplier
 OBJECTIVE = 'Process authorized synthetic receiving work.'
@@ -73,7 +76,7 @@ TITLES = {'worker': 'ETHOS Worker (v15)', 'director': 'ETHOS Director (v15)',
 ROLES = tuple(TITLES)
 SESSION_ID = re.compile(r'local-[0-9a-f]{64}')
 INTAKE_TOOLSETS = ['file']
-INTAKE_GUARD = (INTAKE_PROFILE, 'ethos-intake-scope')
+INTAKE_GUARD_NAME = 'ethos-intake-scope'
 ROLE_GUARD = ('default', 'ethos-role-scope')  # optional hardening: installed only with --role-guard
 HELD_MARK = 'Remain in standby until the Builder qualifies'  # runtime/ethos/role_notes.py held notes
 STEPS = 9
@@ -140,12 +143,29 @@ class Enrollment:
         self.dry = args.dry_run
         self.desk = Path(args.desk).resolve()
         self.hermes = shutil.which('hermes') or 'hermes'
-        self.intake = INTAKE_PROFILE
+        self.intake = intake_identity.intake_profile(self.desk)
+        self.titles = dict(TITLES)
+        if self.intake != INTAKE_PROFILE:
+            # Hermes resolves titled creates in a profile by title BEFORE cwd. Three roles
+            # share default, so their titles must be unique even when a sibling desk is off.
+            for role in ('director', 'continuity', 'worker'):
+                self.titles[role] += ' [' + self.intake.removeprefix('desk-intake-') + ']'
+        if args.resume:
+            saved = self.saved_rows()
+            if saved:
+                for role, row in saved.items():
+                    expected_profile = self.intake if role == 'intake' else 'default'
+                    if (not isinstance(row, dict) or row.get('profile') != expected_profile
+                            or not same_path(row.get('cwd', ''), self.cwd(role))
+                            or row.get('title') not in (TITLES[role], self.titles[role])
+                            or not SESSION_ID.fullmatch(str(row.get('session_id')))):
+                        raise EnrollError('Resume', f'Invalid saved {role} identity for this desk', 'keep the existing sessions; restore the matching local bindings')
+                    self.titles[role] = row['title']
         self.profiles = {role: ('default' if role != 'intake' else self.intake) for role in ROLES}
         self.step_no = 0
         self.current = 'Start'
         self.intake_exists = False
-        self.guards = ((ROLE_GUARD,) if args.role_guard else ()) + (INTAKE_GUARD,)
+        self.guards = ((ROLE_GUARD,) if args.role_guard else ()) + ((self.intake, INTAKE_GUARD_NAME),)
 
     # --- small helpers ----------------------------------------------------------------------------
 
@@ -241,11 +261,10 @@ class Enrollment:
         """Never silently reuse an Intake profile or overwrite guard settings that belong to another desk."""
         reuse = self.args.reuse_existing
         self.intake_exists = self.probe(self.hermes_cmd(None, 'profile', 'show', self.intake)).returncode == 0
-        if self.intake_exists and not (reuse or self.args.resume):
-            raise EnrollError('Existing Hermes state', f'the Hermes profile {self.intake} already exists (this machine may '
-                              'already host a desk, whose Intake would be taken over)',
-                              'run this on a machine or HERMES_HOME without that desk, or pass --reuse-existing if you '
-                              'are sure that profile is yours to reuse')
+        if not self.intake_exists and (self.desk / 'role-bindings.json').is_file():
+            raise EnrollError('Existing Hermes state', f'the bound Hermes profile {self.intake} was not found',
+                              'restore access to the original Hermes home; its existing sessions will not be replaced')
+        ok_to_resume = False
         for profile, name in self.guards:
             if profile != 'default' and not self.intake_exists:
                 continue
@@ -258,15 +277,39 @@ class Enrollment:
                 settings = {'unreadable': got.stdout.strip()[:80]}
             owner = settings.get('desk_root') if isinstance(settings, dict) else None
             if owner and same_path(owner, self.desk):
+                if profile == self.intake:
+                    saved = self.saved_rows() if self.args.resume else None
+                    bound = settings.get('session_id')
+                    if saved and bound and bound != saved['intake']['session_id']:
+                        raise EnrollError('Existing Hermes state', 'existing Intake guard names a different session',
+                                          'restore matching desk bindings; no profile settings were changed')
+                    ok_to_resume = True
                 self.note(f'{name} in {profile} is already set for this desk; it will be updated')
                 continue
-            if not reuse:
-                raise EnrollError('Existing Hermes state',
-                                  f'{name} in the {profile} profile already has settings for another desk ({owner!r}); '
-                                  'enrolling would overwrite them and move that desk\'s guard here',
-                                  'run this on a machine or HERMES_HOME without that desk, or pass --reuse-existing to '
-                                  'overwrite them on purpose')
-            self.note(f'WARNING: --reuse-existing: {name} settings in {profile} (desk {owner!r}) will be overwritten')
+            raise EnrollError('Existing Hermes state',
+                              f'{name} in the {profile} profile already has settings for another desk ({owner!r}); '
+                              'no settings were overwritten', 'keep the existing desk intact; use a separate working '
+                              'profile for --role-guard, or the default setup without that optional guard')
+        if self.intake_exists:
+            owned = ok_to_resume or intake_identity.owns_created_profile(self.desk)
+            # Old enrolled desks without the new receipt can be midway through installing
+            # the guard. Verify the exact stored session route and saved cwd before writing to that profile.
+            if not owned and self.args.resume:
+                rows = self.saved_rows()
+                if rows:
+                    row = rows['intake']
+                    out = self.probe(self.hermes_cmd(self.intake, 'config', 'path'))
+                    if out.returncode == 0 and out.stdout.strip():
+                        db_path = Path(out.stdout.strip().splitlines()[-1]).parent / 'state.db'
+                        if db_path.is_file():
+                            with closing(sqlite3.connect(readonly_uri(db_path), uri=True, timeout=5)) as db:
+                                route = db.execute('select session_key from sessions where id=?',
+                                                   (row['session_id'],)).fetchone()
+                                owned = route == (f'agent:{self.intake}:local:dm:{row["session_id"]}',)
+            if not owned or not (reuse or self.args.resume):
+                raise EnrollError('Existing Hermes state', f'the Hermes profile {self.intake} already exists; '
+                                  'it can only be resumed for its verified desk',
+                                  'rerun this same desk with --resume if owned; otherwise leave it intact and choose a new desk folder')
         self.note('no conflicting Intake profile or guard settings' if not self.intake_exists
                   else f'Intake profile {self.intake} exists and will be reused')
         if not self.args.role_guard:
@@ -342,7 +385,14 @@ class Enrollment:
         if self.intake_exists:
             self.note('profile exists; reusing it')
         else:
+            if self.intake == INTAKE_PROFILE:
+                raise EnrollError('Intake profile', 'the retained legacy Intake profile is missing',
+                                  'restore the correct Hermes home; do not recreate a live profile')
             self.run(self.hermes_cmd(None, 'profile', 'create', self.intake, '--no-alias'), step='Intake profile')
+            receipt = self.desk / intake_identity.RECEIPT
+            if not self.dry:
+                receipt.parent.mkdir(exist_ok=True)
+            self.write_new(receipt, (json.dumps(intake_identity.receipt_body(self.desk)) + '\n').encode(), step='Intake profile')
         for key, value in (('approvals.mode', 'smart'), ('agent.max_turns', 'unlimited')):
             self.run(self.hermes_cmd(self.intake, 'config', 'set', key, value), step='Intake profile', quiet=True)
 
@@ -397,7 +447,7 @@ class Enrollment:
         rows = {}
         for role in ROLES:
             profile, cwd = self.profiles[role], self.cwd(role)
-            params = {'title': TITLES[role], 'source': 'cli', 'cwd': cwd.as_posix(),
+            params = {'title': self.titles[role], 'source': 'cli', 'cwd': cwd.as_posix(),
                       **self.settings_for(role),
                       'request_id': uuid.uuid4().hex}
             if role == 'intake':
@@ -412,7 +462,7 @@ class Enrollment:
             if self.dry:
                 rows[role] = {'session_id': sid or f'<{role} session id from Hermes>', 'profile': profile,
                               'route': f'<route of that session in the {profile} state.db>', 'cwd': cwd.as_posix(),
-                              'title': TITLES[role], **self.settings_for(role), 'source': 'cli', 'tools': ['<as Hermes reports>']}
+                              'title': self.titles[role], **self.settings_for(role), 'source': 'cli', 'tools': ['<as Hermes reports>']}
                 continue
             import monitor
             gw = await monitor.Gateway.open(profile)
@@ -438,7 +488,7 @@ class Enrollment:
             problems.append(f'session id {sid!r} is not local-<64 hex>')
         spec = self.settings_for(role)
         wanted = {'model': spec['model'], 'provider': spec['provider'], 'reasoning_effort': spec['reasoning'],
-                  'source': 'cli', 'title': TITLES[role]}
+                  'source': 'cli', 'title': self.titles[role]}
         problems += [f'{key} is {info.get(key)!r}, wanted {value!r}' for key, value in wanted.items() if info.get(key) != value]
         if not same_path(info.get('cwd') or '', cwd):
             problems.append(f'cwd is {info.get("cwd")!r}, wanted {cwd.as_posix()!r}')
@@ -464,7 +514,7 @@ class Enrollment:
                               '(titles must be unique), then use a fresh desk')
         self.note(f'{role}: {sid} in {profile}, {info["provider"]} / {info["model"]} / {info["reasoning_effort"]}, '
                   f'{len(tools)} tools')
-        return {'session_id': sid, 'profile': profile, 'route': route, 'cwd': cwd.as_posix(), 'title': TITLES[role],
+        return {'session_id': sid, 'profile': profile, 'route': route, 'cwd': cwd.as_posix(), 'title': self.titles[role],
                 'provider': info['provider'], 'model': info['model'], 'reasoning': info['reasoning_effort'],
                 'source': 'cli', 'tools': tools}
 
@@ -473,7 +523,7 @@ class Enrollment:
         routes = {'schema': 'ethos.role-routes.v1', 'provider': self.args.provider, 'source': 'cli',
                   'note': 'Written by setup/enroll.py. This file, not runtime/ethos/role-routes.json, is the route '
                           'authority for this desk. The owner chooses the route.',
-                  'roles': {role: {'profile': self.profiles[role], 'title': TITLES[role], 'model': self.args.model,
+                  'roles': {role: {'profile': self.profiles[role], 'title': self.titles[role], 'model': self.args.model,
                                    'reasoning': self.reasoning_for(role)} for role in ROLES}}
         if getattr(self.args, 'role_settings', None):
             routes['schema'] = 'ethos.role-routes.v2'
@@ -572,6 +622,8 @@ class Enrollment:
 {'DRY RUN complete: nothing was created or changed.' if self.dry else 'ENROLL OK: four role sessions, the Intake guard' + (' and the role guard' if self.args.role_guard else '') + ' and notes are in place. Run is still off.'}
 {notes}
 DESK/role-routes.json is the route authority for the four native model/reasoning choices.
+Find Intake in Hermes: select profile {self.intake}, then chat "{self.titles["intake"]}".
+The exact session ID is in {d}/role-bindings.json under roles.intake.
 Next:
   1. Verify the Intake route {self.settings_for('intake')['provider']} in the separate Intake profile.
      Reuse a signed-in supported route where available. Do not give setup a password or key:
@@ -615,8 +667,7 @@ def main(argv=None):
                          'which confines the Worker, Director and Continuity to an allow-list. Off by default: by '
                          'owner decision (2026-11-29) those roles have unrestricted tool and file access')
     ap.add_argument('--reuse-existing', action='store_true',
-                    help='allow reusing an existing Intake profile and overwriting guard settings that name another '
-                         'desk (never on a machine that hosts a live desk)')
+                    help='reuse only an Intake profile verified to belong to this desk; never overwrite another desk')
     ap.add_argument('--resume', action='store_true',
                     help='finish an enrollment of this desk that stopped part way; every step is repeated safely')
     ap.add_argument('--dry-run', action='store_true', help='print every command and file; change nothing')
@@ -631,7 +682,14 @@ def main(argv=None):
             stream.reconfigure(errors='replace')
     if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', args.provider):
         ap.error('--provider must be a Hermes provider name such as openrouter or openai-api')
-    enrollment = Enrollment(args)
+    if not args.resume and (Path(args.desk) / 'role-bindings.json').exists():
+        print('ENROLL FAILED: this desk is already enrolled; use --resume for its existing sessions', file=sys.stderr)
+        return 1
+    try:
+        enrollment = Enrollment(args)
+    except (ValueError, OSError, EnrollError) as exc:
+        print(f'ENROLL FAILED: {exc}; confirm this is the original desk folder and keep its bindings intact.', file=sys.stderr)
+        return 1
     try:
         enrollment.run_all()
         return 0

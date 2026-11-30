@@ -350,12 +350,21 @@ class PrerequisitesTest(unittest.TestCase):
         self.assertNotIn(['C:/bin/hermes.exe', '-p', 'default', 'gateway', 'ensure', '--json'], calls)
         self.assertTrue(any('MISS' in line and 'gateway' in line for line in checks.lines()))
 
-    def test_an_untested_hermes_version_stops_unless_allowed(self):
-        _, run = self.fake(version='Hermes Agent v0.24.0')
-        self.assertFalse(self.checks(run).run_all())
-        checks = self.checks(run, allow=True)
-        self.assertTrue(checks.run_all())
-        self.assertIn('UNVERIFIED', ' '.join(checks.lines()))
+    def test_newer_hermes_is_capability_checked_not_locked_out(self):
+        for version in ('0.23.5', '0.24.0'):
+            calls, run = self.fake(version=f'Hermes Agent v{version}')
+            checks = self.checks(run)
+            self.assertTrue(checks.run_all(), checks.lines())
+            self.assertIn('continuing to live checks', ' '.join(checks.lines()))
+            self.assertIn(['C:/bin/hermes.exe', '-p', 'default', 'gateway', 'ensure', '--json'], calls)
+            # A higher version number is not itself proof of compatibility.
+            broken = self.checks(run, probe=lambda profile: 'gateway RPC unavailable')
+            self.assertFalse(broken.run_all())
+        _, older = self.fake(version='Hermes Agent v0.23.3')
+        self.assertFalse(self.checks(older).run_all())
+        override = self.checks(older, allow=True)
+        self.assertTrue(override.run_all())
+        self.assertIn('UNVERIFIED', ' '.join(override.lines()))
 
     def test_docker_not_running_and_a_silent_gateway_are_each_named(self):
         _, run = self.fake(docker=1)
@@ -414,13 +423,20 @@ class PiecesTest(unittest.TestCase):
         self.assertIn('NOT READY: ConnectionResetError: gateway went away\nNEXT STEP:', out.getvalue())
         self.assertNotIn('Traceback', out.getvalue())
 
-    def test_the_double_click_entry_runs_the_judge_flow_and_waits_before_closing(self):
+    def test_root_double_click_selects_guided_setup_with_legacy_cli_retained(self):
         cmd = (REPO / judge.CMD_NAME).read_text(encoding='utf-8')
         self.assertIn(r'setup\judge.py %*', cmd)
         self.assertIn('pause', cmd)
         self.assertIn('sys.maxsize > 2**32', cmd)
         readme = (REPO / 'README.md').read_text(encoding='utf-8')
-        self.assertIn(judge.CMD_NAME, readme)
+        root = (REPO / 'Setup.cmd').read_text(encoding='utf-8')
+        chooser = (REPO / 'Start Agent Desk Setup.cmd').read_text(encoding='utf-8')
+        self.assertIn('Start Agent Desk Setup.cmd', root)
+        self.assertIn('Setup.cmd', readme)
+        self.assertIn('AGENT_DESK_SETUP_MODE=choose', chooser)
+        self.assertIn(judge.CMD_NAME, chooser)
+        self.assertIn('if "%~1"=="" goto guided', cmd)
+        self.assertIn('guided_setup.py', cmd)
 
     def test_retry_command_preserves_the_isolated_release_selection(self):
         args = judge.parse(['--desk', str(Path.home() / 'qa-desk'), '--compose-project', 'qa-20261130',

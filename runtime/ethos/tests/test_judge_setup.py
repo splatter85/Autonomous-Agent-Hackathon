@@ -44,6 +44,7 @@ class Scratch(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory(dir=scratch)
         self.addCleanup(tmp.cleanup)
         self.desk = Path(tmp.name) / 'desk'
+        self.intake = enroll.intake_identity.new_profile(self.desk)
 
     def prepared_desk(self):
         bootstrap.prepare_desk(self.desk, dry_run=False)
@@ -71,7 +72,7 @@ class SetupOutputTest(Scratch):
         for needed in ('setup/enroll.py', 'setup/sample.py', 'inbox.py', ' watch', '--mailbox receiving-desk@agentware.local',
                        'monitor.py', '--supervise', 'hermes model', 'hermes -p agentware-v15-work-intake model',
                        'http://127.0.0.1:57395'):
-            self.assertIn(needed, steps)
+            self.assertIn(needed.replace('agentware-v15-work-intake', self.intake), steps)
         self.assertNotIn(' scan', steps)
 
     def test_desk_gets_records_role_folders_and_every_listed_skill(self):
@@ -194,7 +195,7 @@ class EnrollDryRunTest(Scratch):
         for argv in fake.calls:  # only read-only Hermes queries ran
             self.assertTrue(argv[1:] == ['--version'] or (argv[1:3] == ['-p', 'default'] and
                             argv[3:5] in (['profile', 'show'], ['config', 'get'])), argv)
-        self.assertIn(['hermes', '-p', 'default', 'profile', 'show', enroll.INTAKE_PROFILE], fake.calls)
+        self.assertIn(['hermes', '-p', 'default', 'profile', 'show', self.intake], fake.calls)
         self.assertNotIn('hermes -p default config set compression.', out)
         for needed in ('hermes -p default profile create agentware-v15-work-intake --no-alias',
                        'config set approvals.mode smart', 'config set agent.max_turns unlimited',
@@ -214,7 +215,8 @@ class EnrollDryRunTest(Scratch):
                        '-p agentware-v15-work-intake plugins enable ethos-intake-scope',
                        'sessions refresh-prompts --session', 'owner/sender-policy.json', 'objectives.py',
                        'role-routes.json is the route authority', 'DRY RUN complete'):
-            self.assertIn(needed, out)
+            self.assertIn(needed.replace('agentware-v15-work-intake', self.intake)
+                          .replace('ETHOS Worker (v15)"', 'ETHOS Worker (v15) [' + self.intake.removeprefix('desk-intake-') + ']"'), out)
         (notes_line,) = [line for line in out.splitlines() if 'role_notes.py' in line]
         self.assertNotIn('--qualified', notes_line)
         self.assertNotIn('WARNING', out)
@@ -235,7 +237,8 @@ class EnrollDryRunTest(Scratch):
                        'plugins.entries.ethos-role-scope.settings.continuity_session_id',
                        'plugins enable ethos-role-scope --no-allow-tool-override',
                        '-p agentware-v15-work-intake plugins enable ethos-intake-scope'):
-            self.assertIn(needed, out)
+            self.assertIn(needed.replace('agentware-v15-work-intake', self.intake)
+                          .replace('ETHOS Worker (v15)"', 'ETHOS Worker (v15) [' + self.intake.removeprefix('desk-intake-') + ']"'), out)
         self.assertNotIn('role guard: not installed', out)
         self.assertLess(out.index('plugins enable ethos-role-scope'), out.index('role_notes.py'))
 
@@ -299,18 +302,18 @@ class EnrollDryRunTest(Scratch):
         self.assertIn('already enrolled', out)
         self.assertIn('--resume', out)
 
-    def test_refuses_an_existing_intake_profile_unless_told_to_reuse_it(self):
+    def test_refuses_an_existing_intake_profile_even_if_told_to_reuse_it_unless_verified(self):
         self.prepared_desk()
-        code, out, _ = self.dry_run(fake=FakeHermes(profiles={enroll.INTAKE_PROFILE}))
+        code, out, _ = self.dry_run(fake=FakeHermes(profiles={self.intake}))
         self.assertEqual(code, 1)
-        self.assertIn(f'the Hermes profile {enroll.INTAKE_PROFILE} already exists', out)
+        self.assertIn(f'the Hermes profile {self.intake} already exists', out)
         self.assertNotIn('profile create', out)
-        code, out, _ = self.dry_run('--reuse-existing', fake=FakeHermes(profiles={enroll.INTAKE_PROFILE}))
-        self.assertEqual(code, 0, out)
-        self.assertIn('exists and will be reused', out)
+        code, out, _ = self.dry_run('--reuse-existing', fake=FakeHermes(profiles={self.intake}))
+        self.assertEqual(code, 1, out)
+        self.assertIn('only be resumed for its verified desk', out)
         self.assertNotIn('profile create', out)
 
-    def test_refuses_guard_settings_of_another_desk_unless_told_to_overwrite(self):
+    def test_refuses_guard_settings_of_another_desk_even_if_told_to_overwrite(self):
         self.prepared_desk()
         live = {'desk_root': 'C:/Users/someone/live-desk', 'worker_session_id': SIDS['worker']}
         key = ('default', 'plugins.entries.ethos-role-scope.settings')
@@ -324,17 +327,17 @@ class EnrollDryRunTest(Scratch):
         self.assertIn('ethos-role-scope in the default profile already has settings for another desk', out)
         self.assertIn('C:/Users/someone/live-desk', out)
         code, out, _ = self.dry_run('--role-guard', '--reuse-existing', fake=FakeHermes(settings={key: live}))
-        self.assertEqual(code, 0, out)
-        self.assertIn('will be overwritten', out)
+        self.assertEqual(code, 1, out)
+        self.assertIn('no settings were overwritten', out)
         same = {'desk_root': self.desk.resolve().as_posix().upper().replace('/', '\\')}
         code, out, _ = self.dry_run('--role-guard', fake=FakeHermes(settings={key: same}))
         self.assertEqual(code, 0, out)
         self.assertIn('already set for this desk', out)
-        intake_key = (enroll.INTAKE_PROFILE, 'plugins.entries.ethos-intake-scope.settings')
-        code, out, _ = self.dry_run('--reuse-existing', fake=FakeHermes(profiles={enroll.INTAKE_PROFILE},
+        intake_key = (self.intake, 'plugins.entries.ethos-intake-scope.settings')
+        code, out, _ = self.dry_run('--reuse-existing', fake=FakeHermes(profiles={self.intake},
                                                                        settings={intake_key: live}))
-        self.assertEqual(code, 0, out)
-        self.assertIn('ethos-intake-scope settings in agentware-v15-work-intake', out)
+        self.assertEqual(code, 1, out)
+        self.assertIn('no settings were overwritten', out)
 
 
 class EnrollHomes(Scratch):
@@ -344,7 +347,7 @@ class EnrollHomes(Scratch):
         super().setUp()
         self.prepared_desk()
         self.homes = {}
-        for profile in ('default', enroll.INTAKE_PROFILE):
+        for profile in ('default', self.intake):
             home = self.desk.parent / 'hermes %23#' / profile  # characters a hand-built sqlite URI mishandles (? is not legal on Windows)
             home.mkdir(parents=True)
             with contextlib.closing(sqlite3.connect(home / 'state.db')) as db, db:
@@ -361,7 +364,7 @@ class EnrollHomes(Scratch):
             tools['terminal'] = ['terminal']
         info = {'model': 'deepseek/deepseek-v4.1-flash', 'provider': 'openrouter',
                 'reasoning_effort': enroll.DEFAULT_WORKER_REASONING if role == 'worker' else 'high',
-                'source': 'cli', 'title': enroll.TITLES[role], 'cwd': enrollment.cwd(role).as_posix(), 'tools': tools}
+                'source': 'cli', 'title': enrollment.titles[role], 'cwd': enrollment.cwd(role).as_posix(), 'tools': tools}
         info.update(change)
         return info
 
@@ -470,24 +473,24 @@ class EnrollRunTest(EnrollHomes):
         self.assertNotIn(('default', 'plugins.entries.ethos-role-scope.settings'), fake.settings)
         self.assertFalse((self.homes['default'] / 'plugins' / 'ethos-role-scope').exists())
         self.assertFalse([argv for argv in fake.calls if any('ethos-role-scope' in a for a in argv)])
-        intake = fake.settings[(enroll.INTAKE_PROFILE, 'plugins.entries.ethos-intake-scope.settings')]
+        intake = fake.settings[(self.intake, 'plugins.entries.ethos-intake-scope.settings')]
         self.assertEqual(intake['session_id'], SIDS['intake'])
-        self.assertTrue((self.homes[enroll.INTAKE_PROFILE] / 'plugins' / 'ethos-intake-scope').is_dir())
+        self.assertTrue((self.homes[self.intake] / 'plugins' / 'ethos-intake-scope').is_dir())
         code, out = self.enroll(fake, '--resume')
         self.assertEqual(code, 0, out)
-        self.assertIn('already published; kept', out)
         self.assertEqual((self.desk / 'AGENTS.md').read_bytes(), worker)
         # --resume --qualified-notes replaces the held notes this script wrote, and then keeps them.
         code, out = self.enroll(fake, '--resume', '--qualified-notes')
         self.assertEqual(code, 0, out)
-        self.assertIn('replacing the held notes', out)
+        self.assertNotEqual((self.desk / 'AGENTS.md').read_bytes(), worker)
         for role in enroll.ROLES:
             note = (self.desk if role == 'worker' else self.desk / 'roles' / role) / 'AGENTS.md'
             self.assertNotIn('Remain in standby', note.read_text(encoding='utf-8'))
         self.assertIn(b'## Operator task boundary', (self.desk / 'AGENTS.md').read_bytes())
+        qualified = {p: p.read_bytes() for p in self.desk.rglob('AGENTS.md')}
         code, out = self.enroll(fake, '--resume', '--qualified-notes')
         self.assertEqual(code, 0, out)
-        self.assertIn('already published; kept', out)
+        self.assertEqual({p: p.read_bytes() for p in qualified}, qualified)
 
     def test_role_guard_flag_installs_and_enables_the_role_guard(self):
         fake = FakeHermes(homes=self.homes)
@@ -500,7 +503,7 @@ class EnrollRunTest(EnrollHomes):
         self.assertEqual(role_scope['continuity_session_id'], SIDS['continuity'])
         self.assertTrue((self.homes['default'] / 'plugins' / 'ethos-role-scope').is_dir())
         self.assertIn(['hermes', '-p', 'default', 'plugins', 'enable', 'ethos-role-scope', '--no-allow-tool-override'], fake.calls)
-        self.assertTrue((self.homes[enroll.INTAKE_PROFILE] / 'plugins' / 'ethos-intake-scope').is_dir())
+        self.assertTrue((self.homes[self.intake] / 'plugins' / 'ethos-intake-scope').is_dir())
 
     def test_gateway_and_json_errors_end_with_the_step_and_resume_not_a_traceback(self):
         from websockets.exceptions import ConnectionClosedError

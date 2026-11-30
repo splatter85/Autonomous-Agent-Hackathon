@@ -78,3 +78,40 @@ class GuidedSetupTests(unittest.TestCase):
             return unittest.mock.MagicMock(__enter__=lambda *a: process, __exit__=lambda *a: None)
         with patch.object(wizard.subprocess,'Popen', side_effect=start):
             self.assertEqual(wizard.launch_setup(model, print, lambda _: None), 0)
+
+class CombinedFlowTests(unittest.TestCase):
+    def test_both_selections_advance_in_order_without_starting_jobs(self):
+        try:
+            root = wizard.tk.Tk()
+        except wizard.tk.TclError:
+            self.skipTest('Tk display unavailable')
+        root.withdraw()
+        try:
+            with patch.object(wizard.Wizard, 'check', autospec=True) as check:
+                app = wizard.Wizard(root)
+                controls = app.frame.winfo_children()
+                next(c for c in controls if isinstance(c, wizard.ttk.Checkbutton) and c['text'] == 'Codex').invoke()
+                next(c for c in controls if isinstance(c, wizard.ttk.Button) and c['text'] == 'Continue').invoke()
+                self.assertEqual(app.harness, 'Hermes')
+                self.assertEqual(app.pending_harnesses, ['Codex'])
+                app.finish_harness('Ready')
+                self.assertEqual(app.harness, 'Codex')
+                app.finish_harness('Handoff pending')
+                self.assertEqual(app.results, [('Hermes', 'Ready'), ('Codex', 'Handoff pending')])
+                self.assertEqual(check.call_count, 2)
+        finally:
+            root.destroy()
+
+    def test_codex_check_opens_exact_project_once_not_on_every_retry(self):
+        backend = SimpleNamespace(
+            discover=unittest.mock.Mock(return_value=dict(executable='codex.exe', signed_in=True,
+                project_id=None, issues=['Exact local project not yet verified'])),
+            open_project_folder=unittest.mock.Mock())
+        app = wizard.Wizard.__new__(wizard.Wizard)
+        app.harness = 'Codex'
+        app.codex_launch_requested = False
+        with patch.dict(sys.modules, guided_codex=backend), patch.object(wizard,'refresh_path'):
+            for _ in range(2):
+                with self.assertRaises(wizard.Blocked):
+                    app.preflight_selected(lambda line: None)
+        backend.open_project_folder.assert_called_once_with()

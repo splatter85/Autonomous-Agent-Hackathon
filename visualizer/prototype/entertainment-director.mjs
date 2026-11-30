@@ -28,19 +28,20 @@ const catalog=new Map(DISCOVERIES.map(e=>[e.id,e]));
 const roomGroup={bright:'Bright studio',study:'Teal study',observatory:'Orbit observatory',conservatory:'Glasshouse atelier'};
 const windowIds=new Set(DISCOVERIES.filter(e=>e.group!=='Workshop').map(e=>e.id));
 const officeAuto=new Set(['passer-rolling','passer-walking','coffee','birthday','cleaner','delivery-cart','cart-double-take','smoke-break']);
+const showcaseSpecials=new Set(['thumbs','hat','popper','blower','fireworks','desk-pop']);
 export const DIRECTOR_INTERVAL=250;
 export const DISCOVERY_KEY='operator-workshop.discovery.v1';
 export function officeDiscovery(task){
  if(!task)return null;
  return task.kind==='passer'?(task.walking?'passer-walking':'passer-rolling'):task.kind;
 }
-export function createEntertainmentDirector({random=Math.random,firstGap=[30000,65000],gap=[60000,130000],rareAfter=180000}={}){
+export function createEntertainmentDirector({random=Math.random,firstGap=[10000,18000],gap=[22000,38000],rareAfter=90000}={}){
  let nextAt=Infinity,lastEvaluation=-Infinity,scope=null,safeBefore=false,wasOccupied=false,reservation=null,serial=0,evaluations=0,started=null;
  const recent=[],lastPlayed=new Map();
  const draw=([a,b])=>a+(b-a)*clamp(random(),0,.999999);
  const rest=(now,first=false)=>{nextAt=now+draw(first?firstGap:gap);};
- function interrupt(){
-  reservation=null;safeBefore=false;wasOccupied=false;nextAt=Infinity;
+ function interrupt(preserveDue=false){
+  reservation=null;safeBefore=false;wasOccupied=false;if(!preserveDue)nextAt=Infinity;
  }
  function note(id,now){
   if(!catalog.has(id)||!Number.isFinite(now))return;
@@ -50,7 +51,8 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
  function step(now,c={}){
   if(!Number.isFinite(now))return null;
   const safe=c.enabled===true&&c.idle===true&&c.handsFree===true&&!c.busy&&!c.hidden&&!c.paused&&!c.reduced&&!c.stopped&&!c.stale;
-  if(!safe){if(safeBefore||reservation)interrupt();return null;}
+  const canResume=c.keepAmbientDue===true&&c.enabled&&!c.hidden&&!c.paused&&!c.reduced&&!c.stopped&&!c.stale;
+  if(!safe){if(safeBefore||reservation||!canResume)interrupt(canResume);return null;}
   if(scope!==c.scope){interrupt();scope=c.scope;}
   if(reservation?.channel==='desk'&&c.deskEligible!==true)interrupt();
   if(catalog.get(reservation?.id)?.story&&c.comedyEligible!==true)interrupt();
@@ -58,21 +60,21 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
   if(now-lastEvaluation<DIRECTOR_INTERVAL)return null;
   lastEvaluation=now;evaluations++;
   if(started===null)started=now;
-  if(!safeBefore){safeBefore=true;rest(now,true);}
+  if(!safeBefore){safeBefore=true;if(!Number.isFinite(nextAt))rest(now,true);}
   if(c.occupied||c.pending){
-   if(!wasOccupied)rest(now,false);
+   if(!wasOccupied&&!canResume)rest(now,false);
    wasOccupied=true;return null;
   }
-  if(wasOccupied){wasOccupied=false;rest(now,false);}
+  if(wasOccupied){wasOccupied=false;if(!canResume)rest(now,false);}
   if(reservation){if(now<reservation.expires)return null;reservation=null;rest(now,true);}
   if(now<nextAt)return null;
   const visibleRoom=roomGroup[c.room],windowAllowed=c.windowAllowed===true&&c.weather!=='storm';
-  const candidates=DISCOVERIES.filter(e=>{
+  let candidates=DISCOVERIES.filter(e=>{
    if(e.story&&c.comedyEligible!==true)return false;
    if(e.channel==='desk'){
     if(c.deskEligible!==true)return false;
    }else if(e.group==='Workshop'){
-    if(!officeAuto.has(e.id))return false;
+    if(!officeAuto.has(e.id)&&!(c.showcase===true&&showcaseSpecials.has(e.id)&&c.deskEligible===true))return false;
     if(['cleaner','delivery-cart','cart-double-take'].includes(e.id)&&c.peripheralEligible!==true)return false;
     if(e.id.startsWith('passer-')&&e.id!==(c.nextPasserWalking?'passer-walking':'passer-rolling'))return false;
     if(e.id==='birthday'&&c.birthdayUsed)return false;
@@ -85,12 +87,25 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[30000,
    return !recent.slice(-2).includes(e.id)&&now-(lastPlayed.get(e.id)??-Infinity)>=(e.cooldownMs??(e.rare?480000:150000));
   });
   if(!candidates.length){nextAt=now+10000;return null;}
+  // Use the oldest eligible rendered event first in the disconnected demonstration.
+  // Even a constant random value cannot starve a cameo. On observed desks only the
+  // office colleagues rotate; real completions/celebrations and the other gates stay authoritative.
+  if(c.showcase===true||c.keepAmbientDue===true){
+   const visitors=candidates.filter(e=>officeAuto.has(e.id));
+   const lastVisitor=Math.max(started,...Array.from(officeAuto,id=>lastPlayed.get(id)??-Infinity));
+   if(visitors.length&&now-lastVisitor>=50000)candidates=visitors;
+   if(c.showcase===true||candidates===visitors){
+    const oldest=Math.min(...candidates.map(e=>lastPlayed.get(e.id)??-Infinity));
+    candidates=candidates.filter(e=>(lastPlayed.get(e.id)??-Infinity)===oldest);
+   }
+  }
   const total=candidates.reduce((n,e)=>n+e.weight,0);
   let n=clamp(random(),0,.999999)*total,chosen=candidates.at(-1);
   for(const e of candidates){n-=e.weight;if(n<0){chosen=e;break;}}
   const channel=chosen.channel??(windowIds.has(chosen.id)?'window':'office');
   reservation={id:chosen.id,channel,expires:now+2500};rest(now,false);
-  return {id:chosen.id,channel,kind:chosen.id.startsWith('passer-')?'passer':chosen.id,occurrence:'director-'+(++serial)};
+  return {id:chosen.id,channel,kind:chosen.id.startsWith('passer-')?'passer':chosen.id,occurrence:'director-'+(++serial),
+   ...(c.showcase===true&&showcaseSpecials.has(chosen.id)?{preview:true}:{})};
  }
  return {step,note,interrupt,snapshot:()=>({evaluations,nextAt:Number.isFinite(nextAt)?nextAt:null,reserved:reservation?.id??null,recent:[...recent],serial})};
 }

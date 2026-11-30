@@ -42,6 +42,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / 'tools'))
+sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
+from intake_identity import intake_profile
 from shown_path import shown_path  # noqa: E402
 TESTED_HERMES = '0.23.4'
 MIN_PYTHON = (3, 12)
@@ -57,11 +59,10 @@ OPERATOR_FILES = ('OPERATOR.md', 'SKILLS.md', 'LESSONS.md', 'ITERATIVE_RESEARCH.
 OPERATOR_DIRS = ('receiving', 'resilience', 'calendar')  # the skills SKILLS.md lists
 MAIL_CONFIG = 'mail.json'  # the sandbox SMTP endpoint; in the desk root, which no role can write
 DESK_MAILBOX = 'receiving-desk@agentware.local'  # the address the inbox watcher reads; replies come from it
-INTAKE_PROFILE = 'agentware-v15-work-intake'
 REPO_PIECES = (
     'runtime/ethos/inbox.py', 'runtime/ethos/intake_step.py', 'runtime/ethos/monitor.py', 'runtime/ethos/monitor_policy.py',
     'runtime/ethos/objectives.py', 'runtime/ethos/owner_controls.py', 'runtime/ethos/peer_send.py',
-    'runtime/ethos/peer_inspection.py', 'runtime/ethos/role_notes.py', 'runtime/ethos/local_files.py',
+    'runtime/ethos/intake_identity.py', 'runtime/ethos/peer_inspection.py', 'runtime/ethos/role_notes.py', 'runtime/ethos/local_files.py',
     'runtime/ethos/role-routes.json', 'runtime/ethos/compose.yaml',
     'runtime/ethos/plugins/ethos-intake-scope/plugin.yaml', 'runtime/ethos/plugins/ethos-intake-scope/__init__.py',
     'runtime/ethos/plugins/ethos-intake-scope/order_notice.py',
@@ -403,7 +404,7 @@ def next_steps(desk: Path, ports, project: str = PROJECT) -> str:
     return f"""
 Python for every step below: {sys.executable}
 Next steps, in order (run them from any folder; all paths are absolute):
-  1. Model key for the working profile (choose OpenRouter, the default route, and enter your own key;
+  1. Verify the existing signed-in route in the working profile (reuse it; never give Setup a password or key;
      for another provider, add --provider NAME --model MODEL to both enroll commands below):
        hermes model
   2. Enroll the four roles (Intake profile, sessions, the Intake guard plugin, then role notes). See the commands
@@ -411,8 +412,8 @@ Next steps, in order (run them from any folder; all paths are absolute):
      Director and Continuity get full tool and file access; --role-guard adds the optional role guard (see README):
        {py} {script('setup/enroll.py')} --desk "{d}" --qualified-notes --dry-run
        {py} {script('setup/enroll.py')} --desk "{d}" --qualified-notes
-  3. Model key for the Intake profile that step 2 created:
-       hermes -p {INTAKE_PROFILE} model
+  3. Verify the route for the separate Intake profile that step 2 created; its Hermes chat is "ETHOS Work Intake (v15)":
+       hermes -p {intake_profile(desk)} model
   4. Turn the desk on (Run on; an owner STOP still overrides it):
        {py} {script('runtime/ethos/objectives.py')} --root "{d}" run --owner-input "judge setup" --reason "Process the sandbox sample."
   5. Terminal A, inbox watcher (keep it open; replies need `watch`, not `scan`):

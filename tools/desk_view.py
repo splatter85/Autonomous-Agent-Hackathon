@@ -1290,6 +1290,24 @@ def make_server(desk: Path, viewer: Path, host: str, port: int, mailpit: str | N
 
 # ---------------------------------------------------------------- command line
 
+def serve_open_preview(server, url, *, idle_seconds=120, clock=time.monotonic, opener=None):
+    """Only the opt-in, OS-port, read-only preview. Exit two minutes after the last connection."""
+    if opener is None:
+        import webbrowser
+        opener = webbrowser.open
+    last = clock()
+    accept = server.get_request
+    def observed_connection():
+        nonlocal last
+        result = accept()
+        last = clock()
+        return result
+    server.get_request = observed_connection
+    server.timeout = 1
+    opener(url)
+    while clock() - last < idle_seconds:
+        server.handle_request()
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--root', required=True, help='desk root (read only)')
@@ -1298,6 +1316,8 @@ def main(argv=None) -> int:
     parser.add_argument('--summary-out', help='write the fixed-vocabulary desk summary here (outside the desk)')
     parser.add_argument('--run', default=DEFAULT_RUN, help='scope run ID for --out (default desk-view)')
     parser.add_argument('--serve', action='store_true', help='serve the viewer plus live JSON on loopback')
+    parser.add_argument('--open-preview', action='store_true',
+                        help='open a read-only preview in a browser; requires --serve --port 0 without --control')
     viewers = parser.add_mutually_exclusive_group()
     viewers.add_argument('--viewer', help='viewer folder holding prototype/ (default: the repo visualizer/)')
     viewers.add_argument('--viewer-current', type=Path, help='shared release root and current.json for normal viewing')
@@ -1306,8 +1326,10 @@ def main(argv=None) -> int:
     parser.add_argument('--control', action='store_true',
                         help='with --serve: the Viewer Start, Stop and Send more work buttons (tools/desk_control.py)')
     args = parser.parse_args(argv)
+    if args.open_preview and (not args.serve or args.control or args.port != 0):
+        parser.error('--open-preview requires --serve --port 0 and never enables desk controls')
 
-    desk = Path(args.root).resolve()
+    desk = Path(args.root).expanduser().resolve()
     if not desk.is_dir():
         print(f'desk root is not a directory: {args.root}', file=sys.stderr)
         return 2
@@ -1343,7 +1365,10 @@ def main(argv=None) -> int:
         print(f'desk view ({"with Start, Stop and Send more work" if control else "read only"}) on http://{shown}:{port}/  ->  /prototype/ , {ENDPOINT} , {SUMMARY_ENDPOINT}')
         print(CONTROLS_NOTE)
         try:
-            server.serve_forever(poll_interval=0.5)
+            if args.open_preview:
+                serve_open_preview(server, f'http://{shown}:{port}/prototype/')
+            else:
+                server.serve_forever(poll_interval=0.5)
         except KeyboardInterrupt:
             pass
         finally:
