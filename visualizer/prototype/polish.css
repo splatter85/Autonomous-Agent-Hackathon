@@ -415,3 +415,26 @@ main.workshop {
 
 .workshop [data-intake-phase="flagged"] > ellipse:first-child { fill:#ff7673; }
 .workshop [data-intake-phase="flagged"] > ellipse:nth-child(2) { fill:#ff514b; }
+
+
+/* Open Work above the scene: keep the stage geometry stable across data refreshes. */
+html { scrollbar-gutter: stable; }
+.workshop .workspace { position: relative; }
+.workshop[data-inspecting-work="true"] .workspace,
+.workshop[data-inspecting-work="true"][data-desk-orders="true"] .workspace { grid-template-columns: minmax(0, 1fr); }
+.workshop[data-inspecting-work="true"] .work-panel,
+.workshop.workshop-cinema[data-inspecting-work="true"] .work-panel {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  z-index: 12;
+  width: min(454px, calc(100% - 16px));
+  max-block-size: min(82dvh, calc(100% - 16px));
+  box-sizing: border-box;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--shell-line);
+  border-radius: 12px;
+  box-shadow: 0 8px 26px #0009;
+}
+
