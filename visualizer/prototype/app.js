@@ -917,7 +917,7 @@ async function loadCapsule(token) {
  // The elbow and fingers both clear the painted desktop at this waypoint.
  // Change depth there so the same arm can lower behind the desk and rise again.
  const clearance={x:892,y:482,angle:-15};
- await reach({right:clearance},{shiftX:90,lean:0,view:'working',rightArmDepth:'front',rightElbowInward:0},440,token);
+ await reach({right:clearance},{shiftX:90,lean:0,view:'working',rightArmDepth:'front',rightElbowInward:0},1000,token);
  showPose({rightArmDepth:'behind'});
  await reach({right:{...supportAt(A.capsuleStorage),angle:20}},
    {rightArmDepth:'behind'},510,token);
