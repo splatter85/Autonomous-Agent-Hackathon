@@ -1242,6 +1242,26 @@ class ReaderAcceptance(DeskViewBase):
         self.assertEqual(len(current['view']['delivered']), 160)
         self.assertEqual(current['cues'], [])
 
+    def test_live_and_cold_desk_above_2048_keep_true_counts_and_recent_evidence(self):
+        p = desk_view.Publisher()
+        ids = [f'{i:06d}' for i in range(1, 2060)]
+        queue = {'queueId':'receiving','pending':[{'submission':v,'item':v,'revision':1} for v in ids]}
+        facts = {'received':ids,'completed':ids[1:],'activity':{'phase':'idle','item':None},
+                 'workerQueue':queue,'reviews':[],'delivered':['t-'+v for v in ids]}
+        a = p.publish(facts)
+        self.assertNotIn('workerQueue', a['packets'][-1]['facts'])  # never present a truncated queue as complete
+        self.assertLess(len(a['packets'][-1]['facts']['received']), desk_view.IDENTITY_WINDOW)
+        b = p.publish(dict(facts,completed=ids))
+        self.assertIn(ids[0], b['packets'][-1]['facts']['completed'])  # previously held, now proven
+        c = p.publish(dict(facts,received=ids+['002060'],completed=ids),
+                      captures={'002060':{'source':'desk-drop','receivedAt':'2026-11-29T12:00:00Z'}})
+        out = self.reader(desk_view.source_settings(p.run), [a,b,c])
+        self.assertEqual([row['status'] for row in out['states']], ['current']*3)
+        row = out['states'][-1]
+        self.assertEqual((row['view']['received'],row['view']['completed']), (2060,2059))
+        self.assertFalse(row['view']['receivedIdentitiesComplete'])
+        self.assertEqual([cue['item'] for cue in row['cues']], ['002060'])
+
     def test_reader_receives_two_new_routes_once_and_cold_attach_is_quiet(self):
         init_desk(self.desk)
         (self.desk / 'inbox').mkdir()

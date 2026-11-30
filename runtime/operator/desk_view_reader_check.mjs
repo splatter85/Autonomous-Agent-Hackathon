@@ -35,6 +35,7 @@ const feed = createObservationFeed(source, {
     const view = state.view;
     states.push({call: calls, status: state.status, cues: state.cues ?? [], view: view && {
       received: view.received, completed: view.completed, reviewCount: view.reviewCount,
+      receivedIdentitiesComplete: view.itemEvidence.received.complete,
       dispatched: view.dispatched, delivered: view.delivered, director: view.director,
       continuity: view.continuity, activity: view.activity, phase: view.phase, activeItem: view.activeItem,
       pending: view.pending, quality: view.quality}});

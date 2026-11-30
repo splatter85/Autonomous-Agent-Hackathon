@@ -96,6 +96,7 @@ CUMULATIVE = ('received', 'completed', 'dispatched', 'delivered')
 MAX_PUBLICATION_PACKETS = 128  # bounded reconnect window, independent of arrival presentation capacity
 MAX_PUBLICATION_MEMBERS = 8192  # leave headroom below the reader's 16,384 snapshot-witness budget
 MAX_PUBLICATION_BYTES = 1_500_000  # leave envelope headroom below the reader's 2 MB response limit
+IDENTITY_WINDOW, WINDOW_RESTART_KEEP = 400, 120
 CAPTURE_STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|\+00:00)')
 IDENT = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}')
 NUMBER = re.compile(r'[0-9]{6,9}')  # the desk's item-number width
@@ -518,7 +519,7 @@ def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None =
         'unreadable': unreadable,
     }
     if captures is not None:
-        for number in facts.get('received', []):
+        for number in facts.get('received', [])[-IDENTITY_WINDOW:]:
             if number in (capture_seen or set()):
                 continue
             capture = _capture(desk, number)
@@ -841,6 +842,9 @@ class Publisher:
         self.queue_seen = {e['submission'] for e in (facts or {}).get('workerQueue', {}).get('pending', [])}
         self.queue_now = set(self.queue_seen)
         self.restarted = False
+        self.window_floor = None
+        self.window_closed = None
+        self.late_outcomes = set()
         self.packets = ([{'kind': 'snapshot', 'seq': seq, 'facts': json.loads(json.dumps(facts))}]
                         if facts is not None else [])
 
@@ -897,7 +901,43 @@ class Publisher:
                          if packet['kind'] == 'snapshot')
             self.packets = self.packets[start:]
 
+    def _window(self, facts):
+        """Keep exact full-desk counts, bounded recent named evidence, and complete queue/review
+        facets or none. Never claim that a prefix represents the whole queue. Leave room for
+        multiple reducer namespaces (item, submission, transfer, review) and retained history."""
+        ids = {v.removeprefix('t-') for k in CUMULATIVE for v in facts.get(k, [])}
+        floor = self.window_floor
+        if floor and ids and max(ids) < floor:  # emptied/replaced source
+            floor = None
+        recent = sorted(n for n in ids if floor is None or n >= floor)
+        if len(recent) > IDENTITY_WINDOW:
+            floor = recent[-WINDOW_RESTART_KEEP]
+        if floor != self.window_floor:
+            self.late_outcomes.clear()
+        self.window_floor = floor
+        compact = dict(facts)
+        totals = {k: len(facts[k]) for k in ('received', 'completed') if k in facts}
+        if floor is not None:
+            closed = set(facts.get('completed', []))
+            if self.window_closed is not None:
+                self.late_outcomes.update(n for n in closed - self.window_closed if n < floor)
+            self.late_outcomes.intersection_update(closed)
+            if len(self.late_outcomes) > WINDOW_RESTART_KEEP:
+                self.late_outcomes = set(sorted(self.late_outcomes)[-WINDOW_RESTART_KEEP:])
+            for k in CUMULATIVE:
+                if k in facts:
+                    compact[k] = [v for v in facts[k] if v.removeprefix('t-') >= floor or
+                                  (k == 'completed' and v in self.late_outcomes)]
+        if 'completed' in facts:
+            self.window_closed = set(facts['completed'])
+        if len(facts.get('workerQueue', {}).get('pending', [])) > IDENTITY_WINDOW:
+            compact.pop('workerQueue')
+        if len(facts.get('reviews', [])) > IDENTITY_WINDOW // 2:
+            compact.pop('reviews')
+        return compact, totals if floor is not None else None
+
     def publish(self, facts: dict, now_ms: int | None = None, *, captures: dict | None = None) -> dict:
+        facts, totals = self._window(facts)
         if facts != self.facts:
             additions = (set(facts.get('received', [])) - self.high.get('received', set())
                          if self.facts is not None and 'received' in self.high else set())
@@ -928,6 +968,8 @@ class Publisher:
                        'generatedAt': utc_stamp(now_ms), 'expiresAt': utc_stamp(now_ms + LIFETIME_S * 1000),
                        'recheckpoint': True, 'version': VERSION, 'scope': scope_for(self.run),
                        'packets': json.loads(json.dumps(self.packets))}
+        if totals:
+            publication['deskTotals'] = totals
         assert_clean(publication)
         return publication
 

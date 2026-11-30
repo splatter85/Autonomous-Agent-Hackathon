@@ -126,6 +126,7 @@ function decodePublication(text, source, now) {
   const fields = ['profile', 'provenance', 'producer', 'generatedAt', 'expiresAt',
     'recheckpoint', 'version', 'scope', 'packets'];
   if (publication && Object.hasOwn(publication, 'workRecords')) fields.push('workRecords');
+  if (publication && Object.hasOwn(publication, 'deskTotals')) fields.push('deskTotals');
   exactFields(publication, fields, 'observation publication');
   exactFields(publication.scope, scopeKeys, 'publication scope');
   if (publication.profile !== sourceProfile || publication.provenance !== source.provenance ||
@@ -145,6 +146,13 @@ function decodePublication(text, source, now) {
     throw new TypeError('Observation publication requires an evidence batch');
   }
   const workRecords = fields.includes('workRecords') ? decodeWorkRecords(publication.workRecords, source) : null;
+  if (fields.includes('deskTotals')) {
+    const t=publication.deskTotals, final=publication.packets.at(-1);
+    if (source.producer!=='hermes-desk-view'||source.provenance!=='producer'||!publication.recheckpoint||
+        final?.kind!=='snapshot'||!t||typeof t!=='object'||Array.isArray(t)||!Object.keys(t).length||
+        !Object.entries(t).every(([k,n])=>['received','completed'].includes(k)&&Array.isArray(final.facts?.[k])&&
+          Number.isSafeInteger(n)&&n>=final.facts[k].length)) throw new TypeError('Invalid full desk totals');
+  }
   return {...publication, generated, expires, workRecords};
 }
 
@@ -169,6 +177,10 @@ export function createObservationFeed(settings, {
 
   function getState() {
     const view = accepted && observationView(observation);
+    if (accepted?.deskTotals) for (const [k,n] of Object.entries(accepted.deskTotals)) {
+      if(n>view[k])view.itemEvidence[k].complete=false;
+      view[k]=n;
+    }
     if (accepted?.workRecords) {
       view.workRecords = accepted.workRecords.map(record => ({...record}));
       view.workRecordsQuality = workRecordsCurrent ? 'current' : 'stale';
@@ -288,7 +300,7 @@ export function createObservationFeed(settings, {
       }
       observation = next;
       accepted = {text, generated: data.generated, expires: data.expires,
-        generatedAt: data.generatedAt, expiresAt: data.expiresAt, workRecords: data.workRecords};
+        generatedAt: data.generatedAt, expiresAt: data.expiresAt, workRecords: data.workRecords,deskTotals:data.deskTotals};
       workRecordsCurrent = next.synchronized && data.workRecords !== null;
       scheduleExpiry(id);
       const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&
