@@ -59,7 +59,7 @@ MAIL_CONFIG = 'mail.json'  # the sandbox SMTP endpoint; in the desk root, which 
 DESK_MAILBOX = 'receiving-desk@agentware.local'  # the address the inbox watcher reads; replies come from it
 INTAKE_PROFILE = 'agentware-v15-work-intake'
 REPO_PIECES = (
-    'runtime/ethos/inbox.py', 'runtime/ethos/monitor.py', 'runtime/ethos/monitor_policy.py',
+    'runtime/ethos/inbox.py', 'runtime/ethos/intake_step.py', 'runtime/ethos/monitor.py', 'runtime/ethos/monitor_policy.py',
     'runtime/ethos/objectives.py', 'runtime/ethos/owner_controls.py', 'runtime/ethos/peer_send.py',
     'runtime/ethos/peer_inspection.py', 'runtime/ethos/role_notes.py', 'runtime/ethos/local_files.py',
     'runtime/ethos/role-routes.json', 'runtime/ethos/compose.yaml',

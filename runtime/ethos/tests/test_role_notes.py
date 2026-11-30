@@ -66,6 +66,29 @@ class RoleNotesTest(unittest.TestCase):
         self.assertIn('`Work requested: Yes.` or `Work requested: No.`', intake)
         self.assertEqual(saved, publish(self.root, self.routes, self.bindings, ETHOS.parents[1]))
 
+    def test_lean_item_and_order_loops(self):
+        publish(self.root, self.routes, self.bindings, ETHOS.parents[1])
+        worker = (self.root / 'AGENTS.md').read_text(encoding='utf-8')
+        intake = (self.root / 'roles/intake/AGENTS.md').read_text(encoding='utf-8')
+        # Intake: one read message (page + run switch), one write message, a fixed skeleton, no template read.
+        self.assertIn('In ONE message read `inbox/N/intake-page.md` and `current-objectives.json`', intake)
+        self.assertIn('judge traps yourself from the full page', intake)
+        self.assertIn('only where the page says a part was cut or is not text', intake)
+        self.assertIn('`order.md` last. Several writes in one message are safe', intake)
+        self.assertIn('never open an earlier order as a template, and do not re-read what you wrote', intake)
+        self.assertIn('End your turn with one line.', intake)
+        self.assertNotIn('two write_file', intake)
+        for line in ('# Work order NNNNNN', 'Work requested: Yes.', '- Purchase order: <PO>', '- Shipment: <shipment>',
+                     'FOR THE DIRECTOR', 'LEFT OUT', 'END OF ORDER'):
+            self.assertIn(line, intake)
+        self.assertNotIn('order_step.py', intake)
+        # Worker: one order per turn through order_step with short relative commands.
+        self.assertIn('`python -B operator/receiving/order_step.py prepare --order N`', worker)
+        self.assertIn('`python -B operator/receiving/order_step.py finish --order N`', worker)
+        self.assertIn('`operator/receiving/ORDER_STEP.md`', worker)
+        self.assertIn('Do not open order.md, slips or sender records', worker)
+        self.assertNotIn('intake-page.md', worker)
+
     def test_qualified_notes_are_run_governed_and_use_exact_peer_bindings(self):
         publish(self.root, self.routes, self.bindings, ETHOS.parents[1], qualified=True)
         count = 0

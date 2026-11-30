@@ -432,5 +432,121 @@ class FinishTest(OrderStepCase):
         self.assertEqual(self.smtp.connections, 0)
 
 
+
+class FixedWordingTest(OrderStepCase):
+    """prepare writes the report's fixed wording itself when every flag is a plain one (TOOLS.md W1)."""
+
+    def case(self, ordered: str, slip: str, counted: str, po='PO-1', shipment='SH-1'):
+        records = self.root / 'records' / po
+        records.mkdir(parents=True)
+        (records / 'purchase-order.csv').write_text('sku,ordered_units\n' + ordered, encoding='utf-8')
+        (records / 'dock-count.csv').write_text('sku,counted_units\n' + counted, encoding='utf-8')
+        text = (f'# Work order 000001\n\nWork requested: Yes.\n\n- **Purchase order:** {po}\n'
+                f'- **Shipment:** {shipment}\n\nDesk drop: the result goes to the output folder.\n\nEND OF ORDER\n')
+        self.arrive('000001', slip=('item,qty\n' + slip).encode(), text=text)
+        return text
+
+    def report(self, po='PO-1'):
+        return (self.root / f'output/receiving-report-{po}.md').read_text(encoding='utf-8')
+
+    def test_a_plain_short_receipt_is_written_in_full_and_finishes(self):
+        text = self.case('A1,10\nB2,5\n', 'A1,10\nB2,5\n', 'A1,10\nB2,4\n')
+        code, out = self.prepare()
+        self.assertEqual((code, out['class'], out['prose']), (0, 'ready', 'written'), out)
+        self.assertEqual(out['order_text'], text)   # the Worker never needs to open order.md
+        self.assertIn('complete in the fixed wording', out['next'])
+        report = self.report()
+        self.assertTrue(report.startswith('# Receiving report for PO-1\n\nPurchase order PO-1. Shipment SH-1 against '
+                                          'order 000001 (desk drop). No earlier order is superseded'), report)
+        self.assertIn("- B2: the supplier's slip claims 5 and the purchase order ordered 5, but the dock counted 4 - "
+                      'the shipment is short-received by 1 units against both the slip and the purchase order. '
+                      'Cause of the difference is not known.', report)
+        self.assertIn('The other item (A1) matches across the purchase order, the packing slip and the dock count.',
+                      report)
+        self.assertIn('## What could not be determined\n\n- Why 1 fewer B2 units', report)
+        code, done = self.finish()
+        self.assertEqual((code, done['class'], done['verify']), (0, 'done', []), done)
+
+    def test_over_shipment_and_a_missing_line_are_worded_and_verify(self):
+        self.case('A1,10\nB2,5\nC3,3\n', 'A1,12\nB2,5\n', 'A1,12\nB2,5\n')
+        code, out = self.prepare()
+        self.assertEqual((code, out['prose']), (0, 'written'), out)
+        report = self.report()
+        self.assertIn('over-shipped against the purchase order by 2 units, and over-received by 2 units', report)
+        self.assertIn("- C3: the purchase order ordered 3, but the item is not on the packing slip and not in the dock "
+                      "count. On the desk's own evidence this is a short shipment against PO-1.", report)
+        self.assertIn('The other item (B2) matches', report)
+        code, done = self.finish()
+        self.assertEqual((code, done['verify']), (0, []), done)
+
+    def test_no_differences_gets_the_result_paragraph(self):
+        self.case('A1,10\n', 'A1,10\n', 'A1,10\n')
+        code, out = self.prepare()
+        self.assertEqual((code, out['prose'], out['next']), (0, 'written', 'run finish'), out)
+        self.assertIn('## Result\n\nNo differences.', self.report())
+        self.assertEqual(self.finish()[1]['verify'], [])
+
+    def test_a_flag_the_fixed_wording_does_not_cover_is_left_to_the_worker(self):
+        self.case('A1,10\nB2,5\n', 'A1,10\nB2,4\n', 'A1,10\nB2,3\n')   # slip short of PO and dock short of slip
+        code, out = self.prepare()
+        self.assertEqual((code, out['prose']), (0, 'needed'), out)
+        self.assertTrue(self.report().startswith('## Differences for PO-1'))
+        self.assertIn('write one sentence per flagged item', out['next'])
+
+    def test_a_rerun_after_the_fixed_wording_changes_nothing(self):
+        self.case('A1,10\nB2,5\n', 'A1,10\nB2,5\n', 'A1,10\nB2,4\n')
+        self.assertEqual(self.prepare()[0], 0)
+        before = self.report()
+        code, out = self.prepare()
+        self.assertEqual((code, out['report_state']['state'], out['prose']), (0, 'unchanged', 'written'), out)
+        self.assertEqual(self.report(), before)
+
+
+class DefaultsTest(OrderStepCase):
+    """From the desk root, an installed copy needs only the step and the order number."""
+
+    def install(self, pointer: bool):
+        import shutil
+        target = self.root / 'operator' / 'receiving'
+        target.mkdir(parents=True)
+        for source in RECEIVING.glob('*.py'):
+            if not source.name.startswith('test_'):
+                shutil.copyfile(source, target / source.name)
+        if pointer:
+            (self.root / 'operator' / 'runtime.json').write_text(json.dumps({'ethos_runtime': ETHOS.as_posix()}),
+                                                                 encoding='utf-8')
+
+    def run_short(self, *args, cwd=None):
+        return subprocess.run([sys.executable, '-B', 'operator/receiving/order_step.py', *args],
+                              capture_output=True, text=True, cwd=cwd or self.root)
+
+    def test_prepare_and_finish_with_relative_short_commands(self):
+        self.install(pointer=True)
+        self.arrive('000001')
+        run = self.run_short('prepare', '--order', '000001')
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(json.loads(run.stdout)['admit']['task'], 'task-000001')
+        self.add_prose()
+        run = self.run_short('finish', '--order', '000001')
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(json.loads(run.stdout)['class'], 'done')
+
+    def test_without_the_pointer_the_installed_copy_says_where_objectives_is_missing(self):
+        self.install(pointer=False)
+        self.arrive('000001')
+        run = self.run_short('prepare', '--order', '000001')
+        self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+        out = json.loads(run.stdout)
+        self.assertEqual(out['class'], 'setup')
+        self.assertIsNone(self.status()['current_task'])
+
+    def test_root_defaults_to_the_desk_the_copy_is_installed_in(self):
+        self.install(pointer=True)
+        self.arrive('000001')
+        run = subprocess.run([sys.executable, '-B', str(self.root / 'operator/receiving/order_step.py'), 'prepare',
+                              '--order', '000001'], capture_output=True, text=True, cwd=self.root / 'records')
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

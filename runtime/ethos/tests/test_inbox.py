@@ -532,6 +532,14 @@ class InboxTest(unittest.TestCase):
             result = self.run_inbox('scan')
         self.assertEqual(result['archived'], ['000001'])
 
+    def age_observations(self, seconds):
+        """Move every recorded first sight of a temp file SECONDS into the past (the watcher's clock, not the file's)."""
+        path = self.root / '.inbox-temps-seen.json'
+        record = json.loads(path.read_text())
+        for mark in record['seen'].values():
+            mark['first'] -= seconds
+        path.write_text(json.dumps(record))
+
     def test_a_crash_orphaned_temp_file_is_moved_aside_and_the_item_archives_without_it(self):
         import time
         self.ticket('wanted.ready', 100)
@@ -541,24 +549,99 @@ class InboxTest(unittest.TestCase):
         (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
         temp = folder / '.hermes-tmp.Orphan'
         temp.write_bytes(b'partial')
-        old = time.time() - 59  # young: a write may still be in progress, so it waits
+        old = time.time() - 3600  # an old date proves nothing: it is first seen now, so it waits
         os.utime(temp, (old, old))
         result = self.run_inbox('scan')
         self.assertEqual(result['archived'], [])
         self.assertIn('still in progress', result['held'][0]['reason'])
         self.assertNotIn('quarantined', result)
-        old = time.time() - 61  # older than a minute in a complete order: left by a crash
-        os.utime(temp, (old, old))
+        self.age_observations(59)  # seen unchanged for 59 s: a write may still be in progress
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], [])
+        self.assertNotIn('quarantined', result)
+        self.age_observations(2)  # now over a minute unchanged across scans: left by a crash
         result = self.run_inbox('scan')
         self.assertEqual(result['archived'], ['000001'])
         (aside,) = result['quarantined']
-        self.assertEqual(aside['number'], '000001')
+        self.assertEqual((aside['number'], aside['kind']), ('000001', 'stale-temp'))
         self.assertTrue(aside['moved_to'].startswith('.inbox-quarantine/000001/.hermes-tmp.Orphan.'))
         self.assertEqual((self.root / aside['moved_to']).read_bytes(), b'partial')  # moved, never deleted
         self.assertFalse(temp.exists())
         manifest = json.loads((self.root / 'originals' / '000001' / 'package.json').read_text())
         self.assertEqual([row['path'] for row in manifest['files']], ['work-orders/000001/order.md'])
+        self.assertEqual(manifest['set_aside'], [aside['moved_to']])  # durable: the archive says what was moved
+        self.assertEqual(json.loads((self.root / '.inbox-temps-seen.json').read_text())['seen'], {})
         self.assertEqual(self.run_inbox('scan')['saved'], [])  # the aside folder spends no number
+
+    def test_a_temp_file_that_changes_starts_its_minute_again(self):
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        temp = folder / '.hermes-tmp.Slow'
+        temp.write_bytes(b'part')
+        self.run_inbox('scan')
+        self.age_observations(120)
+        temp.write_bytes(b'part two')  # still being written: a new size, so a new first sight
+        result = self.run_inbox('scan')
+        self.assertNotIn('quarantined', result)
+        self.assertTrue(temp.exists())
+        self.age_observations(61)
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        self.assertEqual(len(result['quarantined']), 1)
+
+    def test_a_future_dated_temp_file_waits_the_same_observed_minute(self):
+        import time
+        self.ticket('wanted.ready', 100)
+        self.run_inbox('scan')
+        folder = self.root / 'work-orders' / '000001'
+        folder.mkdir(parents=True)
+        (folder / 'order.md').write_text('# Work order 000001\n\nWork requested: Yes.\n\nEND OF ORDER\n')
+        temp = folder / '.hermes-tmp.Ahead'
+        temp.write_bytes(b'partial')
+        ahead = time.time() + 7200  # a skewed clock: neither "fresh" for hours nor stale at once
+        os.utime(temp, (ahead, ahead))
+        self.assertNotIn('quarantined', self.run_inbox('scan'))
+        self.age_observations(61)
+        result = self.run_inbox('scan')
+        self.assertEqual(result['archived'], ['000001'])
+        self.assertEqual(result['quarantined'][0]['number'], '000001')
+
+    def test_the_watcher_keeps_set_aside_rows_in_the_held_record(self):
+        inbox = load_inbox()
+        row = {'number': '000004', 'kind': 'stale-temp', 'at': 1000.0, 'reason': 'r',
+               'moved_to': '.inbox-quarantine/000004/.hermes-tmp.X.stamp'}
+        inbox.write_held(self.root, [], now=1000.0, set_aside=[row])
+        inbox.write_held(self.root, [{'number': '000005', 'reason': 'settling'}], now=1002.0)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['set_aside'], [{'number': '000004', 'moved_to': row['moved_to'], 'reason': 'r',
+                                                'at': 1000.0}])
+        self.assertEqual(record['held'][0]['number'], '000005')
+
+    def test_capture_writes_the_intake_page_into_the_item_before_it_is_visible(self):
+        self.ticket('wanted.ready', 100)
+        result = self.run_inbox('scan')
+        self.assertEqual(result['saved'], ['000001'])
+        self.assertNotIn('no_intake_page', result)
+        page = (self.root / 'inbox' / '000001' / 'intake-page.md').read_text(encoding='utf-8')
+        self.assertTrue(page.startswith('# Intake page for item 000001'))
+        self.assertIn('not on this page (it was written when the item was captured)', page)
+        self.assertIn('### ticket.md (desk drop)', page)
+        self.assertEqual(list((self.root / 'inbox' / '000001').glob('.intake-page-*')), [])
+
+    def test_a_page_that_cannot_be_built_never_stops_the_capture(self):
+        from unittest import mock
+        inbox = load_inbox()
+        import intake_step
+        self.ticket('wanted.ready', 100)
+        with mock.patch.object(intake_step, 'build', side_effect=RuntimeError('broken page')):
+            result = inbox.scan(self.root, None)
+        self.assertEqual((result['saved'], result['no_intake_page']), (['000001'], ['000001']))
+        item = self.root / 'inbox' / '000001'
+        self.assertTrue((item / 'source.json').is_file())
+        self.assertFalse((item / 'intake-page.md').exists())
 
     def test_a_future_dated_file_does_not_hold_the_archive_until_the_clock_catches_up(self):
         import time
