@@ -12,6 +12,7 @@ assets/continuation-20261127/cast-and-room/aureus-portrait.png
 assets/continuation-20261127/cast-and-room/nexus-parts.png
 assets/continuation-20261127/cast-and-room/nexus-portrait.png
 assets/continuation-20261127/cast-and-room/study-registered.png
+assets/continuation-20261127/pixel-grips/pixel-writing-hand.png
 assets/generated-20261127/pixel-front-expression-study-v1.png
 assets/generated-20261127/pixel-head-down-thinking-hard-v1.png
 assets/generated-20261127/pixel-head-down-working-v1.png

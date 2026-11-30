@@ -1,6 +1,8 @@
 import {drawStamp,drawGenericForm,createImpression,STAMP_REST} from './mechanical-polish.mjs';
 /** The recovered, chair-free room is the fixed camera for every scene layer. */
+import {writingPenAngles} from './motion.js';
 import {installSceneFinishing} from './scene-finishing.js';
+const PIXEL_WRITING_ANGLE = writingPenAngles('pixel').barrel;
 const SVG = 'http://www.w3.org/2000/svg';
 
 // The front lip rises 34 scene units over the tray's 157-unit width.
@@ -441,7 +443,10 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
       }
     },
     setPaper: pose=>positionProp(paper,pose),
-    setPen: pose=>positionProp(pen,pose),
+    setPen(pose) {
+      positionProp(pen,pose);
+      pen.toggleAttribute('data-pixel-writing-angle',pose?.rotation===PIXEL_WRITING_ANGLE);
+    },
     setCapsule: pose=>positionProp(capsule,pose),
     setIncoming: pose=>positionProp(incoming,pose),
     setCap: pose=>positionProp(cap,pose),

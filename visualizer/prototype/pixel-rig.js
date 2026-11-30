@@ -208,6 +208,33 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
 
   const armGroups = {};
   const gripPoses = {};
+  function installWritingHand(wrist,propLayer,forearm,elbow,spec) {
+    // The same empty hand sits behind the pen, with just its index in front.
+    const source = idPrefix + "-writing-hand";
+    const hand = node("image", {id:source,width:1309,height:1202}, defs);
+    const indexClip = pathClip("writing-index",
+      "M400 426 Q479 368 539 461 Q580 513 529 592 Q474 671 412 760 Q362 838 351 911 Q342 960 361 1020 Q382 1081 339 1094 Q283 1104 244 1030 Q192 951 204 869 Q210 777 249 687 Q299 568 400 426Z");
+    const mount = `translate(${spec.wrist.join(" ")}) rotate(-52) scale(1.26 1.08) rotate(31) scale(.127) translate(-714 -661)`;
+    const back = node("g", {"data-writing-plate":"back",transform:mount}, wrist);
+    node("use", {href:"#"+source}, back);
+    wrist.insertBefore(back,propLayer);
+    const front = node("g", {"data-writing-plate":"index",transform:mount}, wrist);
+    node("use", {href:"#"+source,"clip-path":indexClip}, front);
+    // The forearm lip overlaps the ball where it enters the sleeve.
+    const rimId = idPrefix + "-writing-sleeve";
+    forearm.id = rimId;
+    node("use", {href:"#"+rimId,"data-writing-rim":""}, elbow);
+    const active='[data-pixel-part="right-hand"][data-grip="pen"][data-writing-ready]:has(> [data-grip-layer] > [data-prop="pen"][data-pixel-writing-angle][display="inline"])';
+    node("style",{},defs).textContent = `
+      [data-writing-plate],[data-writing-rim]{display:none}
+      ${active} > [data-writing-plate],${active} + [data-writing-rim]{display:inline}
+      ${active} > [data-grip-depth]{visibility:hidden}`;
+    const probe=new Image();
+    probe.addEventListener("load",()=>hand.setAttribute("href",probe.src),{once:true});
+    hand.addEventListener("load",()=>wrist.setAttribute("data-writing-ready",""),{once:true});
+    probe.src=new URL("continuation-20261127/pixel-grips/pixel-writing-hand.png",baseURL).href;
+  }
+
   for (const [side, spec] of Object.entries(ARMS)) {
     const [x0, y0, x1, y1] = spec.bounds;
     const upperClip = pathClip(`${side}-upper`, `${spec.elbowSeam} L${x1} ${y0} H${x0} Z`);
@@ -247,6 +274,7 @@ export function createPixelRig({ chairLayer, bodyLayer, armLayer, assetBase, idP
     }, wrist);
     const hand = createHandGrip({side, wrist, spec, handClip, sourceId,
       jointFill: url("joint-metal"), node, pathClip, setMatrix});
+    if (side === "right") installWritingHand(wrist,hand.propLayer,forearm,elbow,spec);
     armGroups[side] = { shoulder, deskUpper, deskUpperFrame, elbow, wrist, elbowBearing, wristBearing, wristSocket, upperImage, roundedUpper, hand };
   }
 
