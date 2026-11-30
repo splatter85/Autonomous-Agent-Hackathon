@@ -3,9 +3,13 @@ import {STUDIO_EVENTS, STUDIO_MODULES} from './test-studio-catalog.mjs';
 import {CHARACTER_DISPLAY_NAMES} from './appearance.js';
 import {ROOM_CHOICES} from './environment.js';
 import {MACHINE_CHOICES, PIPE_CHOICES} from './receiving-equipment.mjs';
+import {classifyStudioEntry, DEFAULT_LIBRARY_VIEW, QUICK_SCENES, studioEntryContext} from './test-studio-ux.mjs';
+import {mountStudioMusic} from './studio-music.mjs';
 
 const $ = id => document.getElementById(id);
 const viewer = $('viewer');
+const music=mountStudioMusic({controls:$('studio-music-controls'),status:$('studio-music-status')});
+$('studio-music').hidden=false;
 const eventsById = new Map(STUDIO_EVENTS.map(entry => [entry.id, entry]));
 const modulesById = new Map(STUDIO_MODULES.map(module => [module.id, module.label]));
 const roomNames = new Map(ROOM_CHOICES.map(room => [room.id, room.label]));
@@ -29,6 +33,7 @@ let connectionDeadline = 0;
 let speedKey = null;
 let visualSpeed = 1;
 let catalogLocked = null;
+let renderedSceneKey = '';
 let connectionError = false;
 let commandError = false;
 let captureJob=null, bookmarkId=null;
@@ -91,11 +96,15 @@ function syncSceneFields(state) {
   }
 }
 
-for (const key of sceneKeys) $('scene-' + key).addEventListener('change', () => stagedFields.add(key));
-for (const key of ['sound', 'reduced-motion']) $(key).addEventListener('change', () => stagedFields.add(key));
+function stageSetting(key) {
+  stagedFields.add(key);
+  renderStatus();
+}
+for (const key of sceneKeys) $('scene-' + key).addEventListener('change', () => stageSetting(key));
+for (const key of ['sound', 'reduced-motion']) $(key).addEventListener('change', () => stageSetting(key));
 
-function playable(entry) {
-  return !!entry.action && (!bridge || supported.has(entry.id));
+function entryView(entry, scene=context()) {
+  return classifyStudioEntry(entry, {scene, supported:bridge ? supported : null});
 }
 
 function addDetail(list, label, value) {
@@ -122,58 +131,106 @@ function renderSelection() {
   }
 }
 
-function entryRow(entry) {
+function entryRow(entry, info, quick=false) {
   const row = document.createElement('li');
-  if (playable(entry)) {
+  if (info.verb) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'event-button';
     button.dataset.eventId = entry.id;
     button.disabled = !bridge || pending;
-    button.setAttribute('aria-label', 'Play ' + entry.label);
+    button.setAttribute('aria-label', info.verb + ' ' + entry.label);
     if (entry.requires.length) button.title = entry.requires.join(' ');
     if (entry.id === selectedId) button.setAttribute('aria-current', 'true');
     const icon = textElement('span', '▶', 'play-symbol');
     icon.setAttribute('aria-hidden', 'true');
-    button.append(textElement('span', entry.label), icon);
+    const title = textElement('span', entry.label, 'event-title');
+    const note = quick ? QUICK_SCENES[entry.id] : info.note;
+    const copy = document.createElement('span');
+    copy.append(title);
+    if (note) copy.append(textElement('small', note, 'event-note'));
+    icon.textContent=info.verb;
+    button.append(copy, icon);
     row.append(button);
   } else {
     const details = document.createElement('details');
     details.className = 'reference-entry';
     const summary = textElement('summary', entry.label);
-    summary.append(textElement('span', 'Reference only', 'reference-label'));
-    const note = entry.action ? 'Direct playback is unavailable in this session.' : 'Inspect this entry’s phases and conditions below.';
-    details.append(summary, textElement('small', note), eventFacts(entry));
+    summary.append(textElement('span', info.view==='conditions'?'Needs settings':'Reference only', 'reference-label'));
+    details.append(summary, textElement('small', info.reason));
+    if(info.view==='conditions'){
+      const settings=textElement('button','Open scene settings','open-scene-settings');
+      settings.type='button';
+      details.append(settings);
+    }
+    details.append(eventFacts(entry));
     row.append(details);
   }
   return row;
+}
+
+function referenceNotes(entries, byId) {
+  const guide=document.createElement('details');
+  guide.className='reference-guide';
+  const summary=textElement('summary','Read reference notes ('+entries.length+')');
+  guide.append(summary,textElement('p','These are not playable cases.','reference-intro'));
+  for(const entry of entries){
+    const note=textElement('article','','reference-entry');
+    note.append(textElement('h3',entry.label),textElement('small',byId.get(entry.id).reason),eventFacts(entry));
+    guide.append(note);
+  }
+  return guide;
 }
 
 function renderCatalog() {
   const terms = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const moduleId = $('module-filter').value;
   const filter = $('availability-filter').value;
-  const visible = STUDIO_EVENTS.filter(entry => {
+  const scene = context();
+  const byId = new Map(STUDIO_EVENTS.map(entry => [entry.id, entryView(entry,scene)]));
+  const eligible = STUDIO_EVENTS.filter(entry => filter?filter === byId.get(entry.id).view:!!byId.get(entry.id).verb);
+  const visible = eligible.filter(entry => {
     if (moduleId && entry.module !== moduleId) return false;
-    if (filter && (filter === 'play') !== playable(entry)) return false;
     return terms.every(term => searchText.get(entry.id).includes(term));
   });
   const groups = document.createDocumentFragment();
-  for (const module of STUDIO_MODULES) {
-    const entries = visible.filter(entry => entry.module === module.id);
+  const byVisibleId=new Map(visible.map(entry=>[entry.id,entry]));
+  const quick = filter===DEFAULT_LIBRARY_VIEW&&!moduleId&&!terms.length?
+    Object.keys(QUICK_SCENES).map(id=>byVisibleId.get(id)).filter(Boolean):[];
+  if(quick.length){
+    const group=document.createElement('section');
+    const list=document.createElement('ul');
+    list.className='event-list quick-list';
+    list.append(...quick.map(entry=>entryRow(entry,byId.get(entry.id),true)));
+    group.append(textElement('h3','Start here','module-heading'),list);
+    groups.append(group);
+  }
+  const featured=new Set(quick.map(entry=>entry.id));
+  if(filter==='reference'&&visible.length)groups.append(referenceNotes(visible,byId));
+  for (const module of filter==='reference'?[]:STUDIO_MODULES) {
+    const entries = visible.filter(entry => entry.module === module.id&&!featured.has(entry.id));
     if (!entries.length) continue;
     const group = document.createElement('section');
     const heading = textElement('h3', module.label, 'module-heading');
     const list = document.createElement('ul');
     list.className = 'event-list';
-    list.append(...entries.map(entryRow));
+    list.append(...entries.map(entry=>entryRow(entry,byId.get(entry.id))));
     group.append(heading, list);
     groups.append(group);
   }
   $('catalog-list').replaceChildren(groups);
   $('catalog-list').hidden = !visible.length;
   $('empty-results').hidden = !!visible.length;
-  setText($('catalog-count'), visible.length + ' of ' + STUDIO_EVENTS.length);
+  const kind={play:'animations',tools:'tools',conditions:'need settings',reference:'references'}[filter]??'entries';
+  setText($('catalog-count'), visible.length+' '+kind);
+  setText($('library-hint'), ({
+    play:'Pick a scene to run. Use Hands-on tools for poses, lighting, or sound effects.',
+    tools:'Apply a scene change, audition an effect, or check a status. These are not full animations.',
+    conditions:'These cases need different scene settings before they can run.',
+    reference:'These entries explain effects that happen during another scene or in a live desk.',
+  })[filter]??'Show all runnable scenes and tools for the current settings.');
+  setText($('empty-hint'), filter==='conditions'&&!terms.length&&!moduleId?
+    'No cases need different settings for the current scene.':'Nothing matches here. Try another search, or use Show to look in Tools or Needs settings.');
   catalogLocked = !bridge || pending;
 }
 
@@ -188,11 +245,23 @@ function renderStatus() {
   const entry = eventsById.get(selectedId);
   const active = eventsById.get(state.activeId);
   syncSceneFields(state);
+  const settings=context();
+  const sceneKey=JSON.stringify([settings.character,settings.room,settings.reducedMotion,settings.sound]);
+  if(sceneKey!==renderedSceneKey){
+    renderedSceneKey=sceneKey;
+    renderCatalog();
+    renderSelection();
+  }
+  setText($('scene-summary'),stagedFields.size?'Changes pending':'');
+  setText($('setting-hint'),stagedFields.size?
+    'Changes are ready. They apply when you run or replay a scene or tool.':
+    'Changes apply the next time you run a scene or tool.');
   const locked = !bridge || pending;
+  const info=entryView(entry,settings);
   $('transport').disabled = !bridge;
   $('context').disabled = locked;
-  $('play').disabled = locked || !entry || !supported.has(entry.id);
-  setText($('play'), entry && entry.id === state.activeId ? 'Replay' : 'Play');
+  $('play').disabled = locked || !info.verb;
+  setText($('play'), info.verb==='Play'&&entry?.id===state.activeId?'Replay':info.verb??'Play');
   const pauseAction = state.paused ? 'resume' : 'pause';
   $('pause').disabled = locked || !capabilities[pauseAction] || (!state.paused && !state.running);
   setText($('pause'), state.paused ? 'Resume' : 'Pause');
@@ -214,11 +283,12 @@ function renderStatus() {
   $('speed').disabled = locked || !speeds.length;
   $('repeat').disabled = locked || !capabilities.repeat;
   $('repeat').checked = !!state.repeat;
-  const unavailable = [];
-  if (!capabilities.pause && !capabilities.resume && entry) unavailable.push('pause');
-  if (!speeds.length && entry) unavailable.push('speed');
-  if (!capabilities.repeat) unavailable.push('repeat');
-  setText($('transport-note'), bridge && unavailable.length ? 'Unavailable here · ' + unavailable.join(', ') + '.' : '');
+  const transportNote=!bridge?'Playback controls are available when the preview is ready.':
+    info.view==='conditions'?info.reason:
+    active?.action==='audio'?'Sound effects run once at normal speed. Use Music for background tracks.':
+    !state.running?'Start a scene to use Pause or Repeat. Visual speed applies to animations, not music.':
+    !capabilities.repeat?'This scene does not repeat.': '';
+  setText($('transport-note'),transportNote);
   renderInspector(state);
   const badge = connectionError || commandError || state.error ? 'Error' : !bridge ? 'Loading' : pending ? 'Preparing' :
     state.paused ? 'Paused' : state.running ? 'Playing' : 'Ready';
@@ -228,7 +298,7 @@ function renderStatus() {
   const scene = [CHARACTER_DISPLAY_NAMES[state.character], roomNames.get(state.room)].filter(Boolean).join(' · ');
   const phase = state.phase && (active || state.running || state.paused) ? state.phase : '';
   const line = [phase, scene].filter(Boolean).join(' · ');
-  const fallback = entry ? 'Press Play to preview this animation.' : 'Select a play button in the animation library.';
+  const fallback = entry ? info.reason || 'Run the selected case or choose another in the library.' : 'Choose a scene from the animation library.';
   setText($('run-feedback'), message || state.error || line || fallback);
   if (catalogLocked !== locked) {
     for (const button of $('catalog-list').querySelectorAll('button[data-event-id]')) button.disabled = locked;
@@ -241,12 +311,13 @@ function acceptStatus(state) {
     throw new Error('The workstation did not identify a synthetic test session.');
   }
   snapshot = state;
+  music.observe(state);
   const key = state.supportedIds.join('|');
   if (key !== supportedKey) {
     supportedKey = key;
     supported = new Set(state.supportedIds);
     if (!selectedId || !supported.has(selectedId)) {
-      selectedId = STUDIO_EVENTS.find(entry => entry.action && supported.has(entry.id))?.id || null;
+      selectedId = STUDIO_EVENTS.find(entry => entryView(entry).view===DEFAULT_LIBRARY_VIEW)?.id || null;
     }
     renderCatalog();
     renderSelection();
@@ -260,6 +331,7 @@ function failConnection(reason) {
   connectionError = true;
   pending = false;
   bridge = null;
+  music.observe(null);
   snapshot = null;
   supported = new Set();
   supportedKey = '';
@@ -304,6 +376,7 @@ function loadFrame() {
   cancelCapture(false);
   ++operation;
   bridge = null;
+  music.observe(null);
   snapshot = null;
   selectedId = null;
   supported = new Set();
@@ -325,6 +398,12 @@ function loadFrame() {
 async function perform(action, value) {
   const interrupts = action === 'stop' || action === 'reset';
   if (!bridge || (pending && !interrupts)) return;
+  const entry=eventsById.get(selectedId);
+  const settings=context();
+  if(action==='play'){
+    const info=entryView(entry,settings);
+    if(!info.verb){message=info.reason;renderStatus();return;}
+  }
   const token = ++operation;
   const previousFocus = document.activeElement;
   commandError = false;
@@ -332,7 +411,7 @@ async function perform(action, value) {
   message = action === 'play' ? 'Preparing ' + eventsById.get(selectedId).label + '…' : '';
   renderStatus();
   try {
-    const result = action === 'play' ? await bridge.run(selectedId, context()) : await bridge.command(action, value);
+    const result = action === 'play' ? await bridge.run(selectedId, studioEntryContext(entry,settings)) : await bridge.command(action, value);
     if (token !== operation) return;
     if (action === 'play') stagedFields.clear();
     message = action === 'stop' ? 'Preview stopped.' : action === 'reset' ? 'Preview reset.' : '';
@@ -359,6 +438,13 @@ async function perform(action, value) {
 }
 
 $('catalog-list').addEventListener('click', event => {
+  if(event.target.closest('.open-scene-settings')){
+    const details=$('scene-settings');
+    details.open=true;
+    details.querySelector('summary').focus({preventScroll:true});
+    details.scrollIntoView({block:'nearest'});
+    return;
+  }
   const button = event.target.closest('button[data-event-id]');
   if (!button || button.disabled || !supported.has(button.dataset.eventId)) return;
   selectedId = button.dataset.eventId;
@@ -372,7 +458,8 @@ $('catalog-list').addEventListener('click', event => {
 $('search').addEventListener('input', renderCatalog);
 for (const id of ['module-filter', 'availability-filter']) $(id).addEventListener('change', renderCatalog);
 $('clear-filters').addEventListener('click', () => {
-  for (const id of ['search', 'module-filter', 'availability-filter']) $(id).value = '';
+  for (const id of ['search', 'module-filter']) $(id).value = '';
+  $('availability-filter').value=DEFAULT_LIBRARY_VIEW;
   renderCatalog();
   $('search').focus();
 });
@@ -390,7 +477,7 @@ function startPolling() {
   clearInterval(timer);
   timer = setInterval(readFrame, 250);
 }
-window.addEventListener('pagehide', () => {clearInterval(timer);cancelCapture(true);});
+window.addEventListener('pagehide', event => {clearInterval(timer);cancelCapture(true);music.stop();if(!event.persisted)music.dispose();});
 window.addEventListener('pageshow', startPolling);
 document.addEventListener('visibilitychange', () => {
   if(document.hidden)cancelCapture(true);
@@ -427,6 +514,7 @@ function renderInspector(state){
 function cancelCapture(stop){
   if(!captureJob)return;
   ++operation;captureJob=null;pending=false;
+  music.setCapture(false);
   if(stop&&bridge)bridge.command('stop');
   setText($('capture-feedback'),'Capture canceled. Completed frames are available below.');
   renderStatus();
@@ -468,7 +556,7 @@ async function captureFrames(kind){
     setText($('capture-feedback'),'Clear captured frames before adding more. The tray holds '+maxFrames+'.');return;
   }
   const job={token:++operation}, settings={...context(),sound:false};
-  captureJob=job;pending=true;commandError=false;
+  captureJob=job;pending=true;commandError=false;music.setCapture(true);
   const previousFocus=document.activeElement;
   renderStatus();
   try{
@@ -502,7 +590,7 @@ async function captureFrames(kind){
     }
   }finally{
     if(captureJob===job){
-      pending=false;captureJob=null;
+      pending=false;captureJob=null;music.setCapture(false);
       if(bridge)acceptStatus(bridge.status());
       if(document.activeElement===document.body&&previousFocus instanceof HTMLElement&&previousFocus.isConnected&&!previousFocus.matches(':disabled'))previousFocus.focus({preventScroll:true});
     }
@@ -544,6 +632,5 @@ $('clear-captures').addEventListener('click',()=>{
   for(const item of captures)URL.revokeObjectURL(item.url);captures.length=0;
   $('capture-gallery').replaceChildren();setText($('capture-feedback'),'Frames cleared.');renderInspector(snapshot??{});
 });
-if (matchMedia('(max-width: 840px)').matches) document.querySelector('.context-card').open = false;
 loadFrame();
 startPolling();

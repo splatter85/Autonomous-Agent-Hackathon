@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Animation test studio · The Operator’s Workshop</title>
+  <title>Agent Desk - Studio</title>
   <link rel="stylesheet" href="./test-studio.css">
   <script type="module">
     import('./test-studio.mjs').catch(() => {
@@ -17,21 +18,12 @@
   </script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="masthead-inner">
-      <div class="title-block">
-        <p class="workshop-name">The Operator’s Workshop</p>
-        <h1>Animation test studio</h1>
-      </div>
-      <p class="source-note"><span aria-hidden="true"></span>Synthetic session</p>
-    </div>
-  </header>
-
   <main class="studio-layout">
-    <section class="workbench" aria-labelledby="preview-heading">
+    <section class="workbench" aria-labelledby="preview-heading" aria-describedby="studio-scope">
+      <p class="sr-only" id="studio-scope">Practice only. This Studio does not use a live desk.</p>
       <div class="preview-card">
         <div class="preview-heading">
-          <h2 id="preview-heading" tabindex="-1">Workstation preview</h2>
+          <h1 id="preview-heading" tabindex="-1">Agent Desk - Studio</h1>
           <span id="transport-state" class="state-chip">Loading</span>
         </div>
         <div class="stage">
@@ -43,21 +35,32 @@
         </div>
         <div class="preview-body">
           <h3 id="current-name">Choose an animation</h3>
-          <p id="run-feedback" aria-live="polite" role="status">Select a play button in the animation library.</p>
-          <fieldset class="transport" id="transport" disabled>
-            <legend class="sr-only">Playback</legend>
-            <button type="button" class="primary" id="play">Play</button>
-            <button type="button" id="pause">Pause</button>
-            <button type="button" id="stop">Stop</button>
-            <button type="button" id="reset">Reset</button>
-          </fieldset>
-          <div class="options-line">
-            <label for="speed">Visual speed <select id="speed" disabled><option value="1">1×</option></select></label>
-            <label for="repeat"><input type="checkbox" id="repeat" disabled> Repeat</label>
+          <p id="run-feedback" aria-live="polite" role="status">Choose a scene from the animation library.</p>
+          <fieldset class="playback-panel" id="transport" disabled aria-describedby="transport-note">
+            <legend>Animation playback</legend>
+            <div class="playback-controls">
+              <div class="transport">
+                <button type="button" class="primary" id="play">Play</button>
+                <button type="button" id="pause">Pause</button>
+                <button type="button" id="stop">Stop</button>
+                <button type="button" id="reset">Reset</button>
+              </div>
+              <div class="options-line">
+                <label for="speed">Visual speed <select id="speed" disabled><option value="1">1x</option></select></label>
+                <label for="repeat"><input type="checkbox" id="repeat" disabled> Repeat</label>
+              </div>
+            </div>
             <p id="transport-note"></p>
-          </div>
+          </fieldset>
+          <section id="studio-music" class="music-controls" aria-labelledby="studio-music-heading" hidden>
+            <details>
+              <summary id="studio-music-heading">Music</summary>
+              <div id="studio-music-controls"></div>
+              <p id="studio-music-status" role="status" aria-live="polite"></p>
+            </details>
+          </section>
           <details class="inspection-panel" id="inspection-panel">
-            <summary>Inspection and capture</summary>
+            <summary>Advanced: inspection and capture</summary>
             <div class="inspection-controls">
               <div class="inspection-pair">
                 <label>View <select id="inspection-view" disabled></select></label>
@@ -94,16 +97,25 @@
           </details>
         </div>
       </div>
-      <details class="context-card" open>
-        <summary>Scene settings</summary>
+      <details class="context-card" id="scene-settings">
+        <summary>Scene settings <span id="scene-summary" class="settings-badge"></span></summary>
         <fieldset class="context-controls" id="context" disabled>
-          <legend class="sr-only">Change the synthetic scene</legend>
-          <p class="setting-hint">Changes apply the next time you play an animation.</p>
-          <div class="context-pair" id="scene-fields"></div>
-          <div class="material-fields" id="style-fields"></div>
-          <div class="context-toggles">
-            <label><input type="checkbox" id="sound"> Preview sound</label>
-            <label><input type="checkbox" id="reduced-motion"> Reduced motion</label>
+          <legend class="sr-only">Change the practice scene</legend>
+          <p class="setting-hint" id="setting-hint" role="status">Changes apply the next time you run a scene or tool.</p>
+          <div class="scene-setting-group">
+            <h3>Character and room</h3>
+            <div class="context-pair" id="scene-fields"></div>
+          </div>
+          <div class="scene-setting-group">
+            <h3>Equipment</h3>
+            <div class="material-fields" id="style-fields"></div>
+          </div>
+          <div class="scene-setting-group">
+            <h3>Motion and effects</h3>
+            <div class="context-toggles">
+              <label><input type="checkbox" id="sound"> Preview sound effects</label>
+              <label><input type="checkbox" id="reduced-motion"> Reduced motion</label>
+            </div>
           </div>
         </fieldset>
       </details>
@@ -116,15 +128,22 @@
           <span id="catalog-count" aria-live="polite"></span>
         </div>
         <label class="sr-only" for="search">Search animation library</label>
-        <input type="search" id="search" placeholder="Search animations, phases or modules…" autocomplete="off">
+        <input type="search" id="search" placeholder="Find a scene or effect" autocomplete="off">
         <div class="filters">
-          <label for="module-filter">Module<select id="module-filter"><option value="">All modules</option></select></label>
-          <label for="availability-filter">Availability<select id="availability-filter"><option value="">All entries</option><option value="play">Playable</option><option value="reference">Reference only</option></select></label>
+          <label for="availability-filter">Show<select id="availability-filter">
+            <option value="play" selected>Playable animations</option>
+            <option value="tools">Hands-on tools</option>
+            <option value="conditions">Needs settings</option>
+            <option value="">All runnable cases</option>
+            <option value="reference">Reference notes</option>
+          </select></label>
+          <label for="module-filter">Category<select id="module-filter"><option value="">All categories</option></select></label>
         </div>
+        <p id="library-hint">Choose a scene to play in the workstation.</p>
       </div>
       <div class="library-results" id="catalog-list" tabindex="0" role="region" aria-label="Filtered animations"></div>
       <div class="empty-results" id="empty-results" hidden>
-        <p>No matching animations.</p>
+        <p id="empty-hint">No matching animations.</p>
         <button type="button" id="clear-filters">Clear filters</button>
       </div>
     </section>

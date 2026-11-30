@@ -188,7 +188,10 @@ Open [test-studio.html](test-studio.html) for the searchable, ten-module rehears
 It uses this same canonical renderer in explicitly isolated synthetic mode, with 240 direct controls
 and 27 documented coupled/source conditions after Package I Phase 2. Select a case, choose scene settings, then Play or Replay.
 Pause/Resume and 0.5x/1x/2x affect visual playback; sound auditions retain natural timing.
-Stop and Reset clear the synthetic run. Source attachment, sandbox jobs and automatic DJ are disabled.
+Stop and Reset clear the synthetic run. The standalone Studio has an optional
+bundled automatic DJ in the outer page, separate from animation playback and
+off by default. Captures do not drive or record the soundtrack. Source
+attachment and sandbox desk jobs are disabled.
 Normal viewer settings and discovery history are untouched.
 
 Use **Inspect** to switch between the full scene, Worker, receiving, office and gathering views. Solo inspection preserves the canonical layer geometry. Supported finite events offer timed bookmarks, a three-frame capture batch and silent Repeat. Timed capture plays every intermediate frame before freezing at the target; it does not reconstruct a pose by jumping a timer. Work cycles use ordinary playback and manual pause/capture. The bounded gallery holds 24 frames and downloads full-resolution PNGs, a contact sheet and a JSON record of the selected context, observed phase and prop ownership.

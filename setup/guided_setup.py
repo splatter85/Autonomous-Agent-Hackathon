@@ -287,7 +287,7 @@ class Wizard:
         self.events = queue.Queue()
         self.log = []
         self.busy = False
-        root.title('Agent Desk Setup')
+        root.title('Agent Desk')
         root.geometry('700x520')
         root.minsize(620, 460)
         root.columnconfigure(0, weight=1)

@@ -58,6 +58,7 @@
     "tools/codex_av20_bridge.py",
     "tools/guided_codex_view.py",
     "tools/standalone_sim.py",
+    "tools/sim_windows.py",
     "docs/GUIDED-SETUP-QUALIFICATION.md",
     "docs/GUIDED-LIVINGROOM-VERIFICATION.md",
     "docs/GUIDED-VIEWER-FEATURES.md",
@@ -79,6 +80,8 @@
     "codex/ethos/guided_routes.py",
     "tools/codex_av20_bridge.py",
     "tools/guided_codex_view.py",
+    "tools/standalone_sim.py",
+    "tools/sim_windows.py",
     "visualizer/prototype/index.html",
     "visualizer/viewer-release.json",
     "docs/POST-SUBMISSION-INSTALLER.md"
