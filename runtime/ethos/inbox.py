@@ -639,15 +639,15 @@ def clean_reason(text) -> str:
 
 
 SCAN_LOCK_TIMEOUT = 15
-# Capturing stops after this long in one scan (each capture can take up to intake_step.HARD_SECONDS), or as
-# soon as the watcher is asked to stop; the rest is captured next pass, in the same order. Other lock users
-# wait SCAN_LOCK_TIMEOUT, so one scan never holds the lock for many slow items in a row.
-SCAN_CAPTURE_SECONDS = 20
+# No new capture starts once this long has passed since the first capture of a scan (each capture can take up
+# to intake_step.HARD_SECONDS), or once the watcher is asked to stop; the rest is captured next pass, in the
+# same order. The clock starts at the first capture, so slow steps before it never starve capture, and the
+# usual worst case (10 s + one slow capture) stays near the SCAN_LOCK_TIMEOUT other lock users wait.
+SCAN_CAPTURE_SECONDS = 10
 
 
 def scan(root: Path, mail: Mailpit | None) -> dict:
     with serialized(root, '.inbox-lock.sqlite', SCAN_LOCK_TIMEOUT):
-        started = time.monotonic()
         names = ('inbox', 'originals', 'no-work', 'work-orders', 'review-pile', 'desk-drop', 'output',
                  '.inbox-staging')
         inbox, originals, no_work, orders, _, drop, _, staging = (
@@ -681,6 +681,7 @@ def scan(root: Path, mail: Mailpit | None) -> dict:
                 mail_error = f'Mailpit list unavailable ({type(exc).__name__}); desk drops still scanned'
         saved, no_page, no_page_reasons = [], [], []
         mail_down, deferred, stopped = False, 0, False
+        started = time.monotonic()  # capture clock: the first entry always gets its turn
         for entry in sorted(submissions, key=lambda row: (row.received, row.kind, row.source_id)):
             identity = (entry.kind, entry.source_id)
             if identity in known or (mail_down and entry.kind == 'mailpit'):

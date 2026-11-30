@@ -714,6 +714,23 @@ class InboxTest(unittest.TestCase):
         captured = [json.loads((self.root / 'inbox' / n / 'source.json').read_text())['source_id'] for n in numbered]
         self.assertEqual(captured, names)  # numbers follow arrival order across passes
 
+    def test_slow_steps_before_capture_never_starve_it(self):
+        """The capture clock starts at the first capture: a slow archive pass still captures one item a scan."""
+        from unittest import mock
+        import time as clock
+        inbox = load_inbox()
+        for n in range(3):
+            self.ticket(f'drop-{n}.ready', 100 + n)
+        real = inbox.complete_orders
+
+        def slow_orders(*args):
+            clock.sleep(0.6)
+            return real(*args)
+        with mock.patch.object(inbox, 'complete_orders', slow_orders), \
+                mock.patch.object(inbox, 'SCAN_CAPTURE_SECONDS', 0.5):
+            result = inbox.scan(self.root, None)
+        self.assertGreaterEqual(len(result['saved']), 1, result)
+
     def test_a_stop_request_ends_capture_after_the_current_item(self):
         from unittest import mock
         inbox = load_inbox()
