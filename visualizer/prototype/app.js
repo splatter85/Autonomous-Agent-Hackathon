@@ -18,6 +18,8 @@ import {createScene,SCENE_ANCHORS as A} from './scene.js';
 import {createPixelRig} from './pixel-rig.js';
 import {createPixelHead} from './pixel-head.js';
 import {createPreviewState,applyPreviewEvent,counters} from './preview-state.js';
+import {createTimeline} from './animation-timeline.mjs';
+import {mountScrubber} from './animation-scrubber.mjs';
 import {solveContact,elbowOutward,pixelContact,propAtGrip,routePoint,smoothstep} from './motion.js';
 import {createObservationState,importObservationText,MAX_OBSERVATION_BYTES,observationView} from './observations.js';
 import {createIdlePerformance,idleEvidence,workPace,createCastRotation} from './c18-idle.mjs';
@@ -641,14 +643,18 @@ function pauseMotion({preserveDesk=false,workInterrupt=false}={}){
   $('#activity').textContent=state.status+' · Sample stopped';
  }
 }
+// Animation lab scrubber: while active it meters every tween; a rewind replays the same sample.
+let scrubRun=null,scrubber=null,scrubReceivingTime=0;
+const timeline=createTimeline({restart(){pauseMotion();if(scrubRun===null)scrubRun=runNumber;runNumber=scrubRun;++demoGeneration;void playCycle();},onChange:s=>{if(!s.active&&scrubRun!==null){scrubRun=null;}scrubber?.render(s);}});
 function tween(duration,draw,token,{linear=false,semantic=false}={}){
  return new Promise((resolve,reject)=>{
   let elapsed=0,last,clock=presentationClock,drawn=false;
   function frame(time){
    if(token!==epoch){reject(cancelled);return;}
    const dt=last===undefined||clock!==presentationClock?0:Math.max(0,time-last);last=time;clock=presentationClock;
-   if(paused||studioTransport.paused||document.hidden){requestAnimationFrame(frame);return;}
-   elapsed+=dt*studioTransport.speed;
+   const scrubbing=timeline.active;
+   if(!scrubbing&&(paused||studioTransport.paused||document.hidden)){requestAnimationFrame(frame);return;}
+   elapsed+=scrubbing?timeline.take(Math.max(0,duration-elapsed)):dt*studioTransport.speed;
    const reduced=$('#reduced-motion').checked&&!semantic;
    const t=reduced?(elapsed>=Math.min(180,duration)?1:0):Math.min(1,elapsed/duration);
    if(reduced&&t===0&&drawn){requestAnimationFrame(frame);return;}
@@ -1082,6 +1088,7 @@ async function playCycle(){
    if(state.director)record('role',{role:'director',active:false,label:'Director activity ended independently'});
    await movePose(presets.rest,950,token);
   }
+  timeline.finished();
   record('idle',{label:'Worker explicitly idle; outstanding review membership preserved'});phase('At rest');idleStarted=animationTime;
   if(state.completed.includes(item)&&state.completed.length%5===0)punctuate('milestone','demo-'+demoGeneration+'-'+item,true);
   $('#sample-note').textContent=outcome==='review'?'The flagged sheet was filed without being completed or sent.':outcome==='local'?'The result is complete and still on the desk. No dispatch occurred.':outcome==='split'?'The safe result was sent once. Its separate review note remains.':'The result was completed, loaded and sent once. Delivery was a separate event.';
@@ -1099,6 +1106,7 @@ for(const side of ['left','right'])listen($('#'+side+'-arm-depth'),'change',e=>u
 listen($('#gaze'),'change',e=>{const g={center:[0,0],left:[-1,0],right:[1,0],down:[0,1],up:[0,-1]}[e.target.value];userPose({gazeX:g[0],gazeY:g[1]});});
 listen($('#reset-pose'),'click',()=>{pauseMotion();choosePreset('rest');const next={...presets.rest};for(const h of Object.values(held)){next[h.side+'Grip']=pose[h.side+'Grip'];next[h.side+'GripAmount']=pose[h.side+'GripAmount'];}showPose(next);phase('Manual pose');});
 listen($('#blink'),'click',async()=>{pauseMotion();const token=epoch;showPose({blink:true});await tween(180,()=>{},token).catch(()=>{});if(token===epoch)showPose({blink:false});});
+scrubber=mountScrubber({root:$('#animation-scrubber'),timeline,signal:uiLifetime.signal});
 listen($('#play-cycle'),'click',playCycle);listen($('#stop-cycle'),'click',pauseMotion);
 listen($('#pause-cycle'),'click',()=>{if(attachedSource)return;paused=!paused;clearMusicMotion();interruptPresentation('pause');demoTransport=paused?'paused':'active';++presentationClock;sound.setPaused(paused);cancelLife();updateWorkload();$('#pause-cycle').textContent=paused?'Resume':'Pause';updateDemoEventControls();trace('pause',{paused});});
 function resetSample(){if(attachedSource)return;idlePerformance.cancel();++demoGeneration;demoProjectionSequence=0;demoTitles.clear();workPage=0;expandedWork.clear();$('#role-receipt').hidden=true;++importRequest;pauseMotion();clearReceiving('demo-reset',{forget:true});observation=null;demoTransport='idle';state=createPreviewState();stampedReviewIds.clear();manualOverride=false;updateWorkload();deskReset();showPose(presets.rest);choosePreset('rest');phase('At rest');renderState();setBusy(false);$('#source-status').textContent='Demonstration mode. No runtime connection.';$('#sample-note').textContent='Completion and sending are separate steps. Review slips persist until explicitly resolved.';void settleCharacterChoice(false);}
@@ -1440,7 +1448,9 @@ function idleFrame(now){
  workshopPressure+=(targetPressure-workshopPressure)*(1-Math.exp(-dt/(targetPressure>workshopPressure?2200:6500)));
  const previousReceiving=receivingSample;
  const receivingContext=life.snapshot();
- receivingSample=receiving.step(animationTime,{enabled:!manualOverride&&!$('#hide-art').checked&&(!observation||!!attachedSource&&feedStatus==='current'),reduced,
+ // The scrubber meters the delivery wait like a tween so its time is part of the timeline.
+ if(timeline.active&&(receivingSample||receiving.pendingCount>0))scrubReceivingTime+=timeline.take(64)??0;
+ receivingSample=receiving.step(timeline.active?scrubReceivingTime:animationTime,{enabled:!manualOverride&&!$('#hide-art').checked&&(!observation||!!attachedSource&&feedStatus==='current'),reduced,
   highWorkload:workshopPressure>.3||extraIntakeBusy||receiving.pendingCount>1,
   competing:!$('#office-life').checked||countryWardrobe.snapshot().handling||!!(receivingContext.foreground||receivingContext.background||receivingContext.scoreboard?.phase!=='absent'||deskSnapshot()),
   cameraBusy:presentationCamera.snapshot().phase!=='wide',allowCamera:!busy||!held.paper&&!held.pen});

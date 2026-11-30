@@ -23,6 +23,8 @@ assets/recovered-20261127/pixel-armless-body-with-head.jpeg
 assets/recovered-20261127/pixel-head-selector-happy.jpeg
 assets/recovered-20261127/shared-chair-brown-brass.png
 prototype/app.js
+prototype/animation-scrubber.mjs
+prototype/animation-timeline.mjs
 prototype/appearance.js
 prototype/atmosphere.mjs
 prototype/automatic-dj-core.mjs
