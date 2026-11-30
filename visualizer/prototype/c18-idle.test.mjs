@@ -127,6 +127,13 @@ test('Pixel raises the forearm before leaning his cheek against the hand and lea
   const approach=s.frame(9000).pose,rest=s.frame(11000).pose,release=s.frame(16600).pose;
   assert.ok(approach.rightElbow>50 && approach.tilt<2);
   assert.equal(rest.tilt,12);
+  for(const t of [10300,11200,11300]){
+    const planted=s.frame(t).pose;
+    assert.equal(planted.idleHeadY,undefined);
+    assert.equal(planted.gazeX,0);
+    assert.equal(planted.gazeY,0);
+    assert.equal(planted.tilt,12);
+  }
   const grip=pixelContact(rest,'right');
   assert.ok(grip.x>875 && grip.x<900 && grip.y>445 && grip.y<465);
   assert.equal(release.tilt,0);

@@ -225,7 +225,8 @@ export function createIdlePerformance({scene,restingPen,putPen,onCue=()=>{}}) {
       if(waking || (wakeTime>=-20 && wakeTime<0)) blocked.add('wake');
       returnPen(); clearWake(); return null;
     }
-    const original=idlePose({character,elapsedSeconds:elapsed,eligible:true,reducedMotion:false});
+    const original=idlePose({character,elapsedSeconds:elapsed,eligible:true,reducedMotion:false,
+      plantedHead:character==='pixel'&&resting&&!blocked.has('rest')});
     if(!original) {returnPen();clearWake();return null;}
     const result={label:original.label,pose:{...original.pose}};
     const pose=result.pose;

@@ -20,7 +20,7 @@ function envelope(time, start, rise, hold, fall) {
   return Math.min(ease((time-start)/rise), 1-ease((time-start-rise-hold)/fall));
 }
 
-export function idlePose({character, elapsedSeconds, eligible, reducedMotion} = {}) {
+export function idlePose({character, elapsedSeconds, eligible, reducedMotion, plantedHead=false} = {}) {
   if (eligible !== true || reducedMotion !== false || !Number.isFinite(elapsedSeconds) ||
       elapsedSeconds < 0 || !Object.hasOwn(profiles, character)) return null;
   const p = profiles[character];
@@ -64,7 +64,7 @@ export function idlePose({character, elapsedSeconds, eligible, reducedMotion} = 
     pose.gazeY = .1*relax+.46*drowsy;
     pose.expression = asleep || fallingAsleep ? 'sleepy' : waking ? 'wake' : 'neutral';
   }
-  if (character === 'pixel') {
+  if (character === 'pixel' && !plantedHead) {
     // Two brief, softened saccades between the larger authored glances.
     // Their direction varies with the existing deterministic glance cycle.
     const local=t%p.glance, active=awake*still;
