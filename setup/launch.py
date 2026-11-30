@@ -331,9 +331,12 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, a
             and started(record.get('pid')) == record.get('started'))
     if answers(port):
         if ours:
-            if record.get('viewer_current') != current_root:
-                raise LaunchError('Viewer', 'the active Viewer uses a different release selection',
-                                  'restart only the local Viewer with the intended release selection')
+            recorded_root = record.get('viewer_current')
+            if recorded_root != current_root:
+                if recorded_root is not None or current_root is None:
+                    raise LaunchError('Viewer', 'the active Viewer uses a different release selection',
+                                      'restart only the local Viewer with the intended release selection')
+                log('Reopening this desk’s existing Viewer. The shared release will load on the next Viewer start.')
             log(f'Viewer already running on {viewer_base(port)} (pid {record.get("pid")}); reused')
             return 'reused'
         raise LaunchError('Viewer', f'port {port} already serves a Viewer that this launcher did not start '

@@ -92,6 +92,34 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(state, 'reused')
         spawn.assert_not_called()
 
+    def test_a_running_legacy_viewer_reopens_when_a_shared_release_is_configured(self):
+        record = launch.record_path(self.desk)
+        record.parent.mkdir(parents=True)
+        record.write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111, 'viewer_current': None}),
+                          encoding='utf-8')
+        original = record.read_bytes()
+        spawn = mock.Mock()
+        state = launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
+                                     started=lambda pid: 111 if pid == 4242 else None,
+                                     viewer_current=str(self.desk / 'releases'))
+        self.assertEqual(state, 'reused')
+        self.assertIn('shared release will load on the next Viewer start', ' '.join(self.lines))
+        self.assertEqual(record.read_bytes(), original)
+        spawn.assert_not_called()
+
+    def test_a_viewer_with_a_different_shared_root_is_still_refused(self):
+        record = launch.record_path(self.desk)
+        record.parent.mkdir(parents=True)
+        record.write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111,
+                                      'viewer_current': str(self.desk / 'old-releases')}), encoding='utf-8')
+        spawn = mock.Mock()
+        with self.assertRaises(launch.LaunchError) as refused:
+            launch.ensure_viewer(self.desk, 8770, None, self.log, spawn=spawn, answers=lambda p: True,
+                                 started=lambda pid: 111 if pid == 4242 else None,
+                                 viewer_current=str(self.desk / 'new-releases'))
+        self.assertIn('different release selection', refused.exception.problem)
+        spawn.assert_not_called()
+
     def test_a_stale_record_whose_pid_was_reused_is_not_trusted(self):
         launch.record_path(self.desk).parent.mkdir(parents=True)
         launch.record_path(self.desk).write_text(json.dumps({'pid': 4242, 'port': 8770, 'started': 111}),
