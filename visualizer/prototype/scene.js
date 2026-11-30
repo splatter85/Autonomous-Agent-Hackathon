@@ -3,6 +3,18 @@ import {drawStamp,drawGenericForm,createImpression,STAMP_REST} from './mechanica
 import {installSceneFinishing} from './scene-finishing.js';
 const SVG = 'http://www.w3.org/2000/svg';
 
+// One fixed tray registration for every room and machine. The inner surface,
+// near lip and complete silhouette serve different clipping/occlusion roles.
+const trayPoints = [[270,548],[417,526],[496,581],[338,608],[270,566]].map(point=>Object.freeze(point));
+const trayLip = [trayPoints[4],trayPoints[3],trayPoints[2],[499,597],[342,632],[327,629],[270,586]].map(point=>Object.freeze(point));
+const polygon = points=>'M'+points.map(point=>point.join(' ')).join(' L')+'Z';
+export const INTAKE_TRAY = Object.freeze({
+  surfacePoints:Object.freeze(trayPoints),
+  surfacePath:polygon(trayPoints),
+  lipPath:polygon(trayLip),
+  outlinePath:polygon([trayPoints[0],trayPoints[1],trayPoints[2],...trayLip.slice(3)]),
+  rotation:Math.round(Math.atan2(trayPoints[1][1]-trayPoints[0][1],trayPoints[1][0]-trayPoints[0][0])*180/Math.PI*1e6)/1e6,
+});
 // The front lip rises 34 scene units over the tray's 157-unit width.
 export const PENDING_PLATE = Object.freeze({ x: 351, y: 618, width: 141, height: 14, slope: -34 / 157 });
 export const DISPATCH_PLATE = Object.freeze({ x: 1190, y: 522, width: 112, height: 23 });
@@ -11,7 +23,7 @@ export const SCENE_ANCHORS = Object.freeze({
   viewBox: [0, 0, 1536, 865],
   deskRear: { x: 768, y: 529 },
   lamp: { x: 390, y: 496 },
-  intake: { x: 364, y: 577, rotation: 9 },
+  intake: { x: 364, y: 577, rotation: INTAKE_TRAY.rotation },
   reading: { x: 645, y: 475 },
   writing: { x: 716, y: 630 },
   review: { x: 1033, y: 655 },
@@ -57,7 +69,7 @@ const GLASS_SHELLS = [
   'M1384 0 H1491 L1481 188 Q1484 255 1432 304 Q1400 340 1301 390 Q1267 407 1248 434 Q1253 377 1191 349 Q1163 336 1139 349 Q1160 302 1226 284 Q1343 251 1364 216 Q1381 195 1384 170Z',
 ];
 const RIM_PATHS = [
-  'M270 566 L338 608 L496 581 L499 597 L342 632 L327 629 L270 586Z',
+  INTAKE_TRAY.lipPath,
   'M918 607 L929 604 L949 657 L951 692 L1136 692 L1138 653 L1146 646 L1154 657 L1153 710 L935 712 L928 673Z',
   // Near-facing brass lip of the outlet mouth. Repaint only the lip,
   // not the complete terminal or the opening that receives the capsule.
@@ -177,7 +189,7 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
   gradient(defs,id('paper'),[['0%','#fffae9'],['65%','#f2e9d4'],['100%','#d9c7a4']],{x2:'35%',y2:'100%'});
   gradient(defs,id('glass'),[['0%','#93c4bd'],['36%','#d4e9d9'],['77%','#54938a'],['100%','#25564e']],{x2:'0%',y2:'100%'});
   const intakeClip=node(defs,'clipPath',{id:id('intake-tray'),clipPathUnits:'userSpaceOnUse'});
-  node(intakeClip,'path',{d:'M270 548 L417 526 L496 581 L338 608 L270 566Z'});
+  node(intakeClip,'path',{d:INTAKE_TRAY.surfacePath});
   const deskClip=node(defs,'clipPath',{id:id('desk')});
   node(deskClip,'path',{d:DESK_PATH});
   const glassClip=node(defs,'clipPath',{id:id('tube-shells')});

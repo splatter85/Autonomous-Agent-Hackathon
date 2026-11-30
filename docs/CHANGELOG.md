@@ -9,6 +9,29 @@ Derived from closeout results; agents write each result once.
 ```tokenslang-change
 {
   "profile": "eutonos.tokenslang.change.v1",
+  "id": "work-881e455dc2f07152bf46",
+  "title": "Repair test desk responsiveness and live Viewer arrivals",
+  "summary": "Locally integrated test-desk repairs on current Workshop design 8bfd518; tested runtime 30b4707. One real managed SMTP job, 000132, arrived once, animated in 2.452 seconds, closed with report/reply evidence, and left zero actionable backlog. No campaign stage changed.",
+  "status": "completed",
+  "date": "2026-11-30",
+  "evidence_refs": [
+    {
+      "path": "docs/WORK_ITEMS.md"
+    }
+  ],
+  "extensions": {
+    "work_id": "test-desk-responsiveness-20261130",
+    "why": "Reduce poll latency, restore source-backed live arrival cues and tray alignment, preserve current design, and keep managed feeding responsive without weakening STOP or Intake guards.",
+    "checks": [
+      "337 integrated Python tests PASS; 51 follow-up controls/feed tests PASS independently; 52 launcher tests PASS; 419 Node tests PASS; independent review APPROVED; both arrival routes in headed fixtures PASS; one real SMTP item 000132 source-to-screen and closed task/report/reply VERIFIED; actual observer teardown incomplete after successful item outcome."
+    ]
+  }
+}
+```
+
+```tokenslang-change
+{
+  "profile": "eutonos.tokenslang.change.v1",
   "id": "work-99a8af1233ff6b5d7a6f",
   "title": "ECH-6 — Cross-pollinate native capabilities",
   "summary": "Hermes closeout 8313238 (RAM closeout-355c4ebbbf4c2c1f1a43, raw SHA-256 2afc03d4ee71d5dceee8e1bff526f9007d43b2de4f59d3ef1537404ff03d04d4), runtime 4822b61; Codex local runtime 69de378, closeout 752146a (closeout-b9cb6a92d30277f3d0bf, SHA-256 8f865f31...c367); Codex master checkpoint 43f090efcfe955ee811359d1553b06703280a93c, closeout-0307354017a264b8642e rev 1, RAM record SHA-256 ba97ff518908e1a5a212b8c1ad3cc92df5713d52386fff9fc2635ee896e1c1a2.",

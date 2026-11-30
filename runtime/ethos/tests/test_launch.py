@@ -363,16 +363,113 @@ class LauncherTest(unittest.TestCase):
         self.assertIn(f'double-click {launch.DISPLAY_NAME} again', refused.exception.action)
         self.assertNotIn('Setup.cmd again', refused.exception.action)
 
-    def test_desk_ready_only_logs_the_run_state(self):
+    def ready_line(self, run, *, task=None, owners=(True, True), child=None, watcher_live=True,
+                   monitor_guard=True, inbox_guard=True):
+        import inbox
+        import monitor
         import objectives
         notify, lines = mock.Mock(), []
-        for run, said in (({'enabled': False, 'owner_hold': True}, 'OFF (press Start work in the Viewer)'),
-                          ({'enabled': False, 'owner_hold': False}, 'OFF (press Start work in the Viewer)'),
-                          ({'enabled': True, 'owner_hold': False}, 'ON')):
-            with mock.patch.object(objectives, 'load', return_value={'run': run}):
-                launch.ready(self.desk, lines.append, notify)
-            self.assertEqual(lines[-1], 'Desk ready: Run is ' + said)
+        child = {'state': 'running', 'guarded': True, 'owner_controls': {'ok': True}} if child is None else child
+        with (mock.patch.object(objectives, 'load', return_value={'run': run, 'current_task': task}),
+              mock.patch.object(monitor, 'process_owners', return_value=owners),
+              mock.patch.object(monitor, 'read_json', return_value=child),
+              mock.patch.object(monitor, 'guard_held', return_value=monitor_guard),
+              mock.patch.object(inbox, 'watcher_state', return_value={'live': watcher_live}),
+              mock.patch.object(inbox, 'lock_held', return_value=inbox_guard)):
+            launch.ready(self.desk, lines.append, notify)
         notify.assert_not_called()  # the Viewer shows the state; no box to dismiss
+        return lines[-1]
+
+    def test_desk_ready_distinguishes_rest_owner_stop_setup_off_and_timer_without_a_box(self):
+        paused = {'enabled': False, 'owner_hold': False, 'set_by': 'role:worker:fixture'}
+        timed = {'enabled': True, 'owner_hold': False, 'run_id': 'fixture',
+                 'timer': {'deadline': time.time() - 10}}
+        cases = (({'enabled': False, 'owner_hold': True},
+                  'Run is OFF (stopped by owner; press Start work in the Viewer)'),
+                 ({'enabled': False, 'owner_hold': False}, 'Run is OFF (press Start work in the Viewer)'),
+                 ({'enabled': True, 'owner_hold': False}, 'Run is ON'),
+                 (paused, 'resting between orders (new work resumes automatically)'),
+                 (dict(timed, enabled=False, set_by='timer:fixture'),
+                  'Run is OFF (timer expired; press Start work in the Viewer)'),
+                 (timed, 'Run is finishing existing work (timer elapsed; no new orders)'),
+                 (dict(timed, **paused), 'Run is OFF (timer elapsed; awaiting monitor expiry)'))
+        for run, said in cases:
+            with self.subTest(run=run):
+                self.assertEqual(self.ready_line(run), 'Desk ready: ' + said)
+        self.assertIn('resting between orders', self.ready_line(paused, task={'id': 'w', 'state': 'waiting'}))
+
+    def test_ready_does_not_mislabel_a_legacy_open_task_pause_as_rest(self):
+        run = {'enabled': False, 'owner_hold': False, 'set_by': 'role:worker:fixture'}
+        for task in ({'id': 't', 'state': 'open'}, {}, [], 'unknown'):
+            with self.subTest(task=task):
+                line = self.ready_line(run, task=task)
+                self.assertTrue(line.startswith('Desk not ready:'))
+                self.assertIn('paused with an unfinished task', line)
+                self.assertNotIn('resting between orders', line)
+                self.assertNotIn('resumes automatically', line)
+
+    def test_ready_requires_monitor_child_and_inbox_guard_proof(self):
+        run = {'enabled': True, 'owner_hold': False}
+        cases = (({'owners': (False, False)}, 'monitor not running'),
+                 ({'owners': (True, False)}, 'supervisor is starting or restarting it'),
+                 ({'monitor_guard': False}, 'monitor presence is unverified'),
+                 ({'child': {}}, 'monitor has not recorded a guarded running cycle'),
+                 ({'child': []}, 'monitor has not recorded a guarded running cycle'),
+                 ({'child': {'state': 'stopped', 'guarded': True}}, 'monitor has not recorded'),
+                 ({'child': {'state': 'running', 'guarded': False}}, 'monitor has not recorded'),
+                 ({'child': {'state': 'running', 'guarded': True, 'owner_controls': {'ok': False}}},
+                  'monitor cannot verify owner controls'),
+                 ({'watcher_live': False}, 'inbox watcher not running'),
+                 ({'inbox_guard': False}, 'inbox watcher presence is unverified'))
+        for change, reason in cases:
+            with self.subTest(change=change):
+                line = self.ready_line(run, **change)
+                self.assertTrue(line.startswith('Desk not ready:'))
+                self.assertIn(reason, line)
+                self.assertIn('Run is ON', line)
+        self.assertFalse((self.desk / '.monitor').exists(), 'readiness must not create a monitor directory')
+
+    def test_monitor_stop_marker_prevents_ready_even_with_live_locks(self):
+        directory = self.desk / '.monitor'
+        directory.mkdir()
+        (directory / 'stop.flag').write_text('stop requested\n', encoding='utf-8')
+        line = self.ready_line({'enabled': True, 'owner_hold': False})
+        self.assertTrue(line.startswith('Desk not ready: monitor stop requested'))
+        self.assertEqual((directory / 'stop.flag').read_text(), 'stop requested\n')
+
+    def test_ready_rejects_unreadable_or_unconfirmed_run_state(self):
+        for run in (None, [], {}, {'enabled': True}, {'enabled': True, 'owner_hold': None},
+                    {'enabled': 1, 'owner_hold': False}):
+            with self.subTest(run=run):
+                self.assertTrue(self.ready_line(run).startswith('Desk not ready: the Run state could not be read'))
+
+    def test_ready_handles_malformed_monitor_metadata_through_the_real_owner_probe(self):
+        import monitor
+        import objectives
+        directory = self.desk / '.monitor'
+        directory.mkdir()
+        metadata = directory / monitor.CHILD
+        metadata.write_text('[]', encoding='utf-8')
+        notify = mock.Mock()
+        with mock.patch.object(objectives, 'load', return_value={'run': {'enabled': True, 'owner_hold': False}}):
+            launch.ready(self.desk, self.log, notify)
+        self.assertTrue(self.lines[-1].startswith('Desk not ready:'))
+        self.assertIn('status could not be verified', self.lines[-1])
+        self.assertEqual(metadata.read_text(), '[]')
+        notify.assert_not_called()
+
+    def test_fresh_monitor_metadata_without_a_live_guard_does_not_prove_ready(self):
+        import monitor
+        import objectives
+        directory = self.desk / '.monitor'
+        directory.mkdir()
+        (directory / monitor.CHILD).write_text(json.dumps({'state': 'running', 'guarded': True,
+            'pid': os.getpid(), 'at': time.time(), 'owner_controls': {'ok': True}}), encoding='utf-8')
+        notify = mock.Mock()
+        with mock.patch.object(objectives, 'load', return_value={'run': {'enabled': True, 'owner_hold': False}}):
+            launch.ready(self.desk, self.log, notify)
+        self.assertTrue(self.lines[-1].startswith('Desk not ready: monitor not running'))
+        notify.assert_not_called()
 
     def test_a_log_that_cannot_be_written_still_gives_a_box(self):
         cwd = os.getcwd()

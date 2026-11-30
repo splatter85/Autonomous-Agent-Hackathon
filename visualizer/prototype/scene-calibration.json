@@ -25,7 +25,7 @@
     "intake": {
       "x": 364,
       "y": 577,
-      "rotation": 9
+      "rotation": -8.511705
     },
     "reading": {
       "x": 645,
@@ -215,5 +215,30 @@
       641
     ],
     "composition": "All room, desk, tube shell and near-lip uses reference the same composed plate. Material choices use recovered pixels at the shared camera scale."
+  },
+  "intakeTray": {
+    "surfacePoints": [
+      [
+        270,
+        548
+      ],
+      [
+        417,
+        526
+      ],
+      [
+        496,
+        581
+      ],
+      [
+        338,
+        608
+      ],
+      [
+        270,
+        566
+      ]
+    ],
+    "rotationSource": "Back edge from surfacePoints[0] to surfacePoints[1]; runtime geometry in scene.js INTAKE_TRAY"
   }
 }

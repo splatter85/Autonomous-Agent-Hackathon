@@ -745,6 +745,42 @@ class MonitorTest(unittest.TestCase):
             self.assertEqual(asyncio.run(monitor.watch_locked(self.root, directory, 'worker', self.home)), 0)
         return worker_scans, gateway.submits
 
+    def test_finished_worker_is_rescanned_with_waiting_order_within_fifteen_seconds(self):
+        self.desk()
+        self.archived_order('000001', 'Yes')
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+        directory = monitor.dir_state(self.root)
+        elapsed = 0.0
+        worker_scans = []
+
+        class WatchGateway(FakeGateway):
+            transport_failed = False
+
+            async def rpc(self, method, **params):
+                if method == 'session.resume':
+                    self.running = params['session_id'] == WORKER and elapsed < 1
+                    if (params['session_id'] == WORKER
+                            and (not worker_scans or worker_scans[-1] != elapsed)):
+                        worker_scans.append(elapsed)
+                return await super().rpc(method, **params)
+
+        gateway = WatchGateway()
+
+        async def advance(delay):
+            nonlocal elapsed
+            elapsed += delay
+            if len(worker_scans) >= 2 or elapsed > 20:
+                (directory / monitor.STOP).touch()
+
+        with (patch.object(monitor, 'time', SimpleNamespace(monotonic=lambda: elapsed, time=time.time)),
+              patch.object(monitor.asyncio, 'sleep', advance),
+              patch.object(monitor.owner_controls, 'chat_events', return_value=[]),
+              patch.object(monitor.Gateway, 'open', return_value=gateway)):
+            self.assertEqual(asyncio.run(monitor.watch_locked(self.root, directory, 'worker', self.home)), 0)
+        self.assertEqual(worker_scans, [0.0, 15.0])
+        self.assertEqual([params['session_id'] for _, params in gateway.submits], [WORKER])
+        self.assertIn('worker:order:000001', self.receipts())
+
     def test_spool_archive_prompts_a_worker_wake_before_the_regular_poll(self):
         scans, submits = self.watch_until_archive_rescan()
         self.assertEqual(scans, [0.0, 12.0])
@@ -966,15 +1002,41 @@ class MonitorTest(unittest.TestCase):
         self.assertIn('interruptions', record['reason'])
         self.assertFalse(self.receipts()['worker:task:t1'].get('quiet_recovery', False))
 
-    def test_worker_pause_preserves_open_task_and_prevents_wake(self):
+    def test_worker_pause_cannot_strand_open_work_or_change_its_run_state(self):
         self.desk(task={'id': 't1', 'state': 'open'})
         self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
+        before = objectives.load(self.root)
+        with self.assertRaisesRegex(ValueError, 'state waiting'):
+            objectives.pause(self.root, 'Await the revised dock count', WORKER)
+        self.assertEqual(objectives.load(self.root), before)
+        self.assertTrue(self.once('worker')[1]['submitted'])
+
+    def test_worker_pause_rejects_unconfirmed_task_states_without_rewriting_record(self):
+        for task in ({}, {'id': 't1', 'state': 'closed'}, {'id': 't1', 'state': 'unknown'},
+                     'unreadable', [], False):
+            with self.subTest(task=task):
+                self.desk(task=task)
+                before = (self.root / objectives.RECORD).read_bytes()
+                with self.assertRaisesRegex(ValueError, 'state waiting'):
+                    objectives.pause(self.root, 'Cannot confirm a legitimate wait', WORKER)
+                self.assertEqual((self.root / objectives.RECORD).read_bytes(), before)
+
+    def test_worker_pause_preserves_waiting_task_and_allows_new_work(self):
+        task = {'id': 't1', 'state': 'waiting', 'dependencies': ['revised dock count']}
+        self.desk(task=task)
+        self.admission('ordinary', 'owner-input', 'terminal', 'completed', 1, session=WORKER)
         paused = objectives.pause(self.root, 'Await the revised dock count', WORKER)
-        self.assertEqual(paused['current_task'], {'id': 't1', 'state': 'open'})
+        self.assertEqual(paused['current_task'], task)
         self.assertFalse(paused['run']['enabled'])
         self.assertFalse(paused['run']['owner_hold'])
         self.assertEqual(paused['run']['reason'], 'Await the revised dock count')
         self.assertEqual(self.once('worker')[0].submits, [])
+        self.archived_order('000001', 'Yes')
+        _, record = self.once('worker')
+        self.assertTrue(record['submitted'])
+        self.assertEqual(record['identity'], 'worker:order:000001')
+        self.assertTrue(objectives.load(self.root)['run']['enabled'])
+        self.assertEqual(objectives.load(self.root)['current_task'], task)
         held = objectives.stop(self.root, 'Owner STOP')
         with self.assertRaisesRegex(ValueError, 'owner hold'):
             objectives.pause(self.root, 'Not allowed to replace STOP', WORKER)

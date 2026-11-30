@@ -12,8 +12,10 @@ most once a second, and overlays /prototype/observation-source.json so the page 
 
 What is published: item numbers (NNNNNN), opaque review and transfer IDs, counts and fixed state
 words. Never published: email bodies, subjects or addresses, sender records, review-note names or
-text, order text, PO or shipment numbers, reply text, session IDs or anything from originals/.
-originals/, no-work/ and inbox/ are listed by folder name only; sender-records/ is only counted.
+text, order text, PO or shipment numbers, reply text, session IDs or payloads from originals/.
+originals/, no-work/ and inbox/ are listed by folder name. Their bounded source.json capture
+manifests supply only the fixed source kind and original UTC receipt timestamp; payload files are
+never opened. sender-records/ is only counted.
 Mailpit (loopback only) is read with list GETs; only Message-IDs are compared, then discarded.
 A missing or unreadable source leaves its fact out, which the viewer shows as unavailable.
 
@@ -69,6 +71,10 @@ SERVED_SUFFIXES = {'.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jp
                    '.ico', '.wav', '.mp3', '.ogg', '.woff', '.woff2'}
 TIMER_WORDS = ('none', 'running', 'draining', 'expired')
 CUMULATIVE = ('received', 'completed', 'dispatched', 'delivered')
+MAX_PUBLICATION_PACKETS = 128  # bounded reconnect window, independent of arrival presentation capacity
+MAX_PUBLICATION_MEMBERS = 8192  # leave headroom below the reader's 16,384 snapshot-witness budget
+MAX_PUBLICATION_BYTES = 1_500_000  # leave envelope headroom below the reader's 2 MB response limit
+CAPTURE_STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|\+00:00)')
 IDENT = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}')
 NUMBER = re.compile(r'[0-9]{6,9}')  # the desk's item-number width
 STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z')
@@ -105,11 +111,11 @@ def _contained(desk: Path, path: Path) -> bool:
     return True
 
 
-def _json(desk: Path, relative: str):
+def _json(desk: Path, relative: str, max_bytes: int = MAX_JSON_BYTES):
     """Parsed JSON from a regular, unredirected desk file of bounded size; None otherwise."""
     path = desk / relative
     try:
-        if not _contained(desk, path) or not regular_file(path) or path.stat().st_size > MAX_JSON_BYTES:
+        if not _contained(desk, path) or not regular_file(path) or path.stat().st_size > max_bytes:
             return None
         return json.loads(path.read_text(encoding='utf-8-sig'), parse_constant=lambda _: None)
     except (OSError, ValueError, RecursionError):
@@ -220,6 +226,23 @@ def mailpit_ids(base: str, budget: float = MAILPIT_BUDGET_S) -> dict | None:
     except Exception:  # noqa: BLE001  any failure leaves delivery unknown
         return None
     return {'total': total, 'unread': unread, 'ids': ids}
+
+
+def _capture(desk: Path, number: str) -> dict | None:
+    """Allowlist two original capture fields; never publish the rest of a manifest."""
+    for folder in ITEM_FOLDERS:
+        manifest = _json(desk, f'{folder}/{number}/source.json', max_bytes=16_384)
+        if not isinstance(manifest, dict) or manifest.get('number') != number:
+            continue
+        source, stamp = manifest.get('source'), manifest.get('received_utc')
+        if source not in ('mailpit', 'desk-drop') or not isinstance(stamp, str) or not CAPTURE_STAMP.fullmatch(stamp):
+            continue
+        try:
+            datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        return {'source': source, 'receivedAt': stamp}
+    return None
 
 
 def _items(desk, facts, counts, state):
@@ -387,7 +410,8 @@ def _monitor(desk, state):
         out['parked'] = sum(1 for r in receipts.values() if isinstance(r, dict) and r.get('parked'))
 
 
-def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
+def read_desk(desk: Path, mailpit: str | None = None, *, captures: dict | None = None,
+              capture_seen: set | None = None) -> tuple[dict, dict]:
     """(facts, summary). Facts use only the viewer's v2 vocabulary. Each source is read on its own:
     a missing, redirected or malformed source leaves only its own facts out (a failing step is named
     in summary['unreadable']); nothing is guessed."""
@@ -426,6 +450,13 @@ def read_desk(desk: Path, mailpit: str | None = None) -> tuple[dict, dict]:
         'counts': counts, 'roles': state['roles'], 'monitor': state['monitor'], 'mailpit': state['mail'],
         'unreadable': unreadable,
     }
+    if captures is not None:
+        for number in facts.get('received', []):
+            if number in (capture_seen or set()):
+                continue
+            capture = _capture(desk, number)
+            if capture is not None:
+                captures[number] = capture
     return facts, summary
 
 
@@ -448,14 +479,18 @@ def assert_clean(value, path='$') -> None:
     elif isinstance(value, str):
         if value in FIXED_TEXT:
             return
-        if any(bad in value for bad in FORBIDDEN) or not (IDENT.fullmatch(value) or STAMP.fullmatch(value)):
+        if any(bad in value for bad in FORBIDDEN) or not (IDENT.fullmatch(value) or STAMP.fullmatch(value) or CAPTURE_STAMP.fullmatch(value)):
             raise ValueError(f'refusing non-vocabulary text at {path}')
     elif not (value is None or isinstance(value, (bool, int, float))):
         raise ValueError(f'unexpected value at {path}')
 
 
 class Publisher:
-    """Snapshot-only publisher. seq rises only when the facts change; a regression starts a new run."""
+    """Covering snapshots and a bounded tail of newly observed receipt occurrences.
+
+    Heartbeats retain the same packets, so a second reader or summary request cannot
+    consume an arrival before the Viewer polls. Cold readers reconstruct quietly.
+    """
 
     def __init__(self, run: str = DEFAULT_RUN, seq: int = 0, facts: dict | None = None, last_ms: int = 0):
         self.run, self.seq, self.facts, self.last_ms = run, seq, facts, last_ms
@@ -464,18 +499,28 @@ class Publisher:
         self.queue_seen = {e['submission'] for e in (facts or {}).get('workerQueue', {}).get('pending', [])}
         self.queue_now = set(self.queue_seen)
         self.restarted = False
+        self.packets = ([{'kind': 'snapshot', 'seq': seq, 'facts': json.loads(json.dumps(facts))}]
+                        if facts is not None else [])
 
     @classmethod
     def resume(cls, previous, run: str):
         """Continue a prior --out file's run and sequence when it is ours and well formed."""
         try:
-            packet = previous['packets'][0]
+            packet = previous['packets'][-1]
             if (previous['profile'] == PROFILE and previous['producer'] == PRODUCER and
                     previous['scope'] == scope_for(previous['scope']['run']) and
                     re.fullmatch(re.escape(run) + r'(-r[0-9]+)?', previous['scope']['run']) and
                     packet['kind'] == 'snapshot' and isinstance(packet['facts'], dict)):
                 last = int(datetime.fromisoformat(previous['generatedAt'].replace('Z', '+00:00')).timestamp() * 1000)
-                return cls(previous['scope']['run'], int(packet['seq']), packet['facts'], last)
+                publisher = cls(previous['scope']['run'], int(packet['seq']), packet['facts'], last)
+                packets = previous['packets']
+                if (1 <= len(packets) <= MAX_PUBLICATION_PACKETS and packets[0]['kind'] == 'snapshot'
+                        and all(type(row.get('seq')) is int for row in packets)
+                        and all(a['seq'] < b['seq'] for a, b in zip(packets, packets[1:]))):
+                    assert_clean(packets)
+                    publisher.packets = json.loads(json.dumps(packets))
+                    publisher._trim_tail()
+                return publisher
         except (KeyError, IndexError, TypeError, ValueError, AttributeError):
             pass
         return cls(run)
@@ -494,13 +539,41 @@ class Publisher:
         exited = self.queue_seen - self.queue_now
         return 'workerQueue' in facts and bool(pending & exited)
 
-    def publish(self, facts: dict, now_ms: int | None = None) -> dict:
+    def _trim_tail(self) -> None:
+        # A packet-count limit alone can exceed the reader's history budget
+        # when each full snapshot contains many completed items. Retain whole
+        # checkpoint intervals and bound their aggregate evidence and bytes.
+        def members(packet):
+            values = packet.get('facts', {})
+            return (sum(len(value) for value in values.values() if isinstance(value, list))
+                    + len(values.get('workerQueue', {}).get('pending', [])))
+        while len(self.packets) > 1 and (
+                len(self.packets) > MAX_PUBLICATION_PACKETS or
+                sum(members(packet) for packet in self.packets) > MAX_PUBLICATION_MEMBERS or
+                len(json.dumps(self.packets).encode()) > MAX_PUBLICATION_BYTES):
+            start = next(i for i, packet in enumerate(self.packets[1:], 1)
+                         if packet['kind'] == 'snapshot')
+            self.packets = self.packets[start:]
+
+    def publish(self, facts: dict, now_ms: int | None = None, *, captures: dict | None = None) -> dict:
         if facts != self.facts:
+            additions = (set(facts.get('received', [])) - self.high.get('received', set())
+                         if self.facts is not None and 'received' in self.high else set())
             if self.facts is not None and self._regressed(facts):
                 self.run, self.seq, self.high, self.queue_seen = self._next_run(), 0, {}, set()
                 self.restarted = True
+                self.packets, additions = [], set()
+            for number in sorted(additions):
+                self.seq += 1
+                event = {'kind': 'event', 'seq': self.seq, 'type': 'received', 'item': number}
+                capture = (captures or {}).get(number)
+                if capture is not None:
+                    event['capture'] = capture
+                self.packets.append(event)
             self.seq += 1
             self.facts = json.loads(json.dumps(facts))
+            self.packets.append({'kind': 'snapshot', 'seq': self.seq, 'facts': self.facts})
+            self._trim_tail()
             for key in CUMULATIVE:
                 if key in facts:
                     self.high[key] = self.high.get(key, set()) | set(facts[key])
@@ -512,7 +585,7 @@ class Publisher:
         publication = {'profile': PROFILE, 'provenance': 'producer', 'producer': PRODUCER,
                        'generatedAt': utc_stamp(now_ms), 'expiresAt': utc_stamp(now_ms + LIFETIME_S * 1000),
                        'recheckpoint': True, 'version': VERSION, 'scope': scope_for(self.run),
-                       'packets': [{'kind': 'snapshot', 'seq': self.seq, 'facts': self.facts}]}
+                       'packets': json.loads(json.dumps(self.packets))}
         assert_clean(publication)
         return publication
 
@@ -588,8 +661,11 @@ class DeskView:
     def current(self) -> dict:
         with self.lock:
             if self.texts is None or time.monotonic() - self.built_at > CACHE_S:
-                facts, summary = read_desk(self.desk, self.mailpit)
-                publication = self.publisher.publish(facts)
+                captures = {}
+                facts, summary = read_desk(self.desk, self.mailpit,
+                                           captures=captures if self.publisher.facts is not None else None,
+                                           capture_seen=self.publisher.high.get('received'))
+                publication = self.publisher.publish(facts, captures=captures)
                 summary['generatedAt'] = publication['generatedAt']
                 summary['viewerRun'] = self.publisher.run
                 assert_clean(summary)
@@ -801,7 +877,8 @@ def main(argv=None) -> int:
             server.server_close()
         return 0
 
-    facts, summary = read_desk(desk, mailpit)
+    captures = {}
+    facts, summary = read_desk(desk, mailpit, captures=captures)
     previous = None
     if args.out and Path(args.out).resolve().is_file():
         try:
@@ -809,7 +886,7 @@ def main(argv=None) -> int:
         except (OSError, ValueError):
             previous = None
     publisher = Publisher.resume(previous, args.run) if args.out else Publisher(args.run)
-    publication = publisher.publish(facts)
+    publication = publisher.publish(facts, captures=captures)
     summary['generatedAt'] = publication['generatedAt']
     summary['viewerRun'] = publisher.run
     assert_clean(summary)

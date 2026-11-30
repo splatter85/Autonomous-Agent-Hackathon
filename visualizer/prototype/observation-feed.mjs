@@ -139,10 +139,10 @@ export function createObservationFeed(settings, {
       generatedAt: accepted?.generatedAt ?? null, expiresAt: accepted?.expiresAt ?? null};
   }
 
-  function publish(next, cue = null) {
+  function publish(next, cue = null, cues = [], continuedFrom = null) {
     status = next;
     // Occurrences are a one-update notification, never returned by a settled read.
-    onUpdate({...getState(), cue});
+    onUpdate({...getState(), cue, cues, continuedFrom});
   }
 
   function markStale() {
@@ -184,11 +184,29 @@ export function createObservationFeed(settings, {
       if (!accepted && data.packets[0]?.kind !== 'snapshot') {
         throw new TypeError('Observation publication requires a baseline snapshot');
       }
-      let next = observation;
-      if (data.recheckpoint && data.packets[0].seq > (observation.cursor ?? -1)) {
-        next = recheckpointObservation(observation, data.packets[0]);
+      let packets = data.packets;
+      // A retained producer tail can begin before our deliberately compacted
+      // checkpoint. Skip that prefix only with the same boundary snapshot;
+      // the reducer still validates it against the retained facts.
+      if (data.recheckpoint && packets[0].seq < observation.replayFloor) {
+        const boundary = packets.findIndex(packet =>
+          packet.kind === 'snapshot' && packet.seq === observation.replayFloor);
+        if (boundary < 0) throw new RangeError('Retained publication omits the reader checkpoint');
+        packets = packets.slice(boundary);
       }
-      next = applyObservationBatch(next, data.packets);
+      let next = observation;
+      let collectCues = !!accepted && status === 'current' && observation.synchronized;
+      if (data.recheckpoint && packets[0].seq > (observation.cursor ?? -1)) {
+        next = recheckpointObservation(observation, packets[0]);
+        collectCues = false; // A covering jump is catch-up, not a current arrival.
+      }
+      next = applyObservationBatch(next, packets, {collectCues});
+      const cues = collectCues ? next.cues : [];
+      const continuedFrom = next.continuedFrom;
+      const lastPacket = packets.at(-1);
+      if (data.recheckpoint && lastPacket.kind === 'snapshot' && lastPacket.seq === next.cursor) {
+        next = recheckpointObservation(next, lastPacket, {allowCurrent: true});
+      }
       const watermark = data.packets.reduce((last, packet) =>
         packet.kind === 'disconnect' ? last : Math.max(last, packet.seq), -1);
       if (next.cursor === null || watermark < observation.floor) {
@@ -200,7 +218,8 @@ export function createObservationFeed(settings, {
       scheduleExpiry(id);
       const nextStatus = !next.synchronized || Object.values(next.quality).includes('stale') &&
         !Object.values(next.quality).includes('current') ? 'stale' : 'current';
-      publish(nextStatus, nextStatus === 'current' ? next.cue : null);
+      publish(nextStatus, nextStatus === 'current' ? (cues[0] ?? next.cue) : null,
+        nextStatus === 'current' ? cues : [], nextStatus === 'current' ? continuedFrom : null);
     } catch {
       if (running && generation === id) markStale();
     } finally {

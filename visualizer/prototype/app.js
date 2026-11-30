@@ -1439,7 +1439,8 @@ async function connectObservationSource(){
  showPose(presets.rest);
  phase('Settled source observations');
  setBusy(false);
- observationFeed=createObservationFeed(source,{onUpdate({view,status,cue:occurrence}){
+ observationFeed=createObservationFeed(source,{onUpdate({view,status,cue:occurrence,cues=[],continuedFrom=null}){
+   const occurrences=cues.length?cues:(occurrence?[occurrence]:[]);
   if(disposed)return;
   contactOverlay=null;
   const wasFreshIdle=idleEvidence({observation,feedCurrent:feedStatus==='current'});
@@ -1450,7 +1451,7 @@ async function connectObservationSource(){
   // when both source cuts say working. Equal-state heartbeats are not arrivals.
   const activityChanged=previousFeedStatus==='current'&&previousObservation?.quality.activity==='current'&&
    observation.quality.activity==='current'&&(previousObservation.activeItem!==observation.activeItem||previousObservation.phase!==observation.phase);
-  if(status==='current'&&(['receipt','intake','outbound'].includes(occurrence?.type)||activityChanged)){
+  if(status==='current'&&(occurrences.some(item=>['receipt','intake','outbound'].includes(item.type))||activityChanged)){
    const hadGroove=hasMusicGroove();
    clearDance('source-work-priority');if(hadGroove)renderRig();
   }
@@ -1460,8 +1461,10 @@ async function connectObservationSource(){
   }
   if(status!=='current')clearReceiving('source-'+status);
   else {
-   const arrival=arrivalFromObservation(observation,{status,provenance:source.provenance,cue:occurrence});
-   if(arrival){cancelLife({preserveDesk:true});if(deskSnapshot())interruptDesk();receiving.offer(arrival);}
+   for(const occurrence of occurrences){
+    const arrival=arrivalFromObservation(observation,{status,provenance:source.provenance,cue:occurrence});
+    if(arrival){cancelLife({preserveDesk:true});if(deskSnapshot())interruptDesk();receiving.offer(arrival);}
+   }
   }
   // Accepted source cuts preempt optional stories before the next render tick.
   if(!deskSourceReady()){
@@ -1480,7 +1483,7 @@ async function connectObservationSource(){
    cancelLife({preserveDesk:true});
    if(motion.startsWith('Idle ·'))phase('Settled source observations');
   }
-  observedPaper.observe(view,{status,animate:canAnimateObservedPaper(),time:animationTime});
+  observedPaper.observe(view,{status,animate:canAnimateObservedPaper(),time:animationTime,continuedFrom});
   drawObservedPaper();
   const sourceScope=source.scope;
   $('#source-status').textContent=`${feedLabel()} ${sourceScope.source} / ${sourceScope.run}. ${feedLabels[status]}. Worker ${sourceScope.worker}, queue ${sourceScope.queue}. Facets have separate availability.`;

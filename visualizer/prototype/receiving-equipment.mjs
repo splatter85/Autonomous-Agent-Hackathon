@@ -1,5 +1,5 @@
 // Original fixed-camera artwork for the receiving desk. Dimensions are in plate pixels.
-import {SCENE_ANCHORS} from './scene.js';
+import {SCENE_ANCHORS,INTAKE_TRAY} from './scene.js';
 
 const point = (x, y) => Object.freeze({x, y});
 export const RECEIVING_GEOMETRY = Object.freeze({
@@ -69,7 +69,7 @@ function gradients(defs,prefix) {
   return colors;
 }
 // Preserve the registered tray, its internal working surface and both support lips.
-const outputTray = 'M270 541 L423 523 L426 545 L494 579 Q501 583 500 599 L343 633 L327 632 L269 588Z';
+const outputTray = INTAKE_TRAY.outlinePath;
 function machineMask(defs, prefix) {
   const mask = add(defs,'mask',{id:prefix+'-tray-keep',maskUnits:'userSpaceOnUse',x:0,y:390,width:520,height:270});
   rect(mask,0,390,520,270,0,'white');
@@ -285,7 +285,7 @@ function outletSupport(back,style,c) {
 function trayTrim(front,style,c) {
   if(style==='legacy'||style==='retro')return;
   const color=style==='smart'?c.graphite:c.deepSteel;
-  path(front,'M271 565 L335 603 L340 611 L490 580 L498 583 L499 597 L343 632 L328 630 L270 587Z',color,{stroke:'#566465','stroke-width':1});
+  path(front,INTAKE_TRAY.lipPath,color,{stroke:'#566465','stroke-width':1});
   line(front,'M273 568 L336 608 L341 612 L493 583',style==='smart'?'#a9e4db':'#bdc7bf',2.4);
   line(front,'M344 626 L494 594',style==='smart'?'#759b9d':'#899d9e',1.4);
   if(style==='industrial')for(const [x,y] of [[337,621],[491,589]])screw(front,x,y);

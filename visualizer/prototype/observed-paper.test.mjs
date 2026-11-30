@@ -145,3 +145,17 @@ test('Sonny shows each written mark at the nib and lifts without connecting the 
  accept(paper,cut(4,'idle',null,[]),{time:21000});
  assert.deepEqual(paper.sample(21000,opts),{stage:'empty'});
 });
+
+test('a validated contiguous receipt batch preserves paper pickup while unproven skipped cuts stay settled',()=>{
+ const pending=cut(10,'idle',null,['a','b']);
+ const working=cut(13,'working','a',['b']);
+ const live=createObservedPaper(anchors);
+ accept(live,pending);
+ accept(live,working,{continuedFrom:10});
+ assert.equal(live.sample(0).stage,'handoff');
+ assert.equal(live.sample(2100).stage,'writing');
+ const skipped=createObservedPaper(anchors);
+ accept(skipped,pending);
+ accept(skipped,working,{continuedFrom:9});
+ assert.equal(skipped.sample(0).stage,'writing');
+});

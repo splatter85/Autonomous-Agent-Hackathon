@@ -6,6 +6,81 @@
     {
       "evidence_refs": [
         {
+          "path": "docs/campaigns/ETHOS-CONVERGENCE-HARDENING/TEST_DESK_RESPONSIVENESS_20261130.md"
+        }
+      ],
+      "extensions": {
+        "attribution": {
+          "creator": {
+            "context": {
+              "app": "ChatGPT Desktop Commander",
+              "model": "gpt-6.2-astra",
+              "session": null
+            },
+            "event_id": "0e8588da-54c6-5589-8cd4-dc6c8b890895",
+            "human": null,
+            "kind": "created",
+            "recorded_at": "2026-11-30T06:23:21.634116+00:00"
+          },
+          "events": [
+            {
+              "completed_revision": "814ecaa4ac8e61ce7724c4b26dba683bb143f9d301908b40a76b9de0bb288fe6",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-32137a5d60214be2b75b4e34765097c7"
+              },
+              "event_id": "b3fc6209-920b-5b6a-adc4-5c817cc90a2f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T09:07:11.847116+00:00",
+              "work_event_id": "work-881e455dc2f07152bf46"
+            }
+          ],
+          "profile": "eutonos.work-attribution.v1"
+        },
+        "last_work_request": "802c04b3aec11f1dafcbf9d7c7a5d548df9ec831c1b65e16fc052edd6aecf62a",
+        "progress": {
+          "basis": "Locally integrated test-desk repairs on current Workshop design 8bfd518; tested runtime 30b4707. One real managed SMTP job, 000132, arrived once, animated in 2.452 seconds, closed with report/reply evidence, and left zero actionable backlog. No campaign stage changed.",
+          "percent": 100,
+          "updated_on": "2026-11-30"
+        },
+        "work_history": [
+          {
+            "attribution": {
+              "completed_revision": "814ecaa4ac8e61ce7724c4b26dba683bb143f9d301908b40a76b9de0bb288fe6",
+              "context": {
+                "app": null,
+                "model": null,
+                "session": "minted-32137a5d60214be2b75b4e34765097c7"
+              },
+              "event_id": "b3fc6209-920b-5b6a-adc4-5c817cc90a2f",
+              "human": null,
+              "kind": "completed",
+              "recorded_at": "2026-11-30T09:07:11.847116+00:00",
+              "work_event_id": "work-881e455dc2f07152bf46"
+            },
+            "checks": [
+              "337 integrated Python tests PASS; 51 follow-up controls/feed tests PASS independently; 52 launcher tests PASS; 419 Node tests PASS; independent review APPROVED; both arrival routes in headed fixtures PASS; one real SMTP item 000132 source-to-screen and closed task/report/reply VERIFIED; actual observer teardown incomplete after successful item outcome."
+            ],
+            "date": "2026-11-30",
+            "id": "work-881e455dc2f07152bf46",
+            "result": "Locally integrated test-desk repairs on current Workshop design 8bfd518; tested runtime 30b4707. One real managed SMTP job, 000132, arrived once, animated in 2.452 seconds, closed with report/reply evidence, and left zero actionable backlog. No campaign stage changed.",
+            "status": "completed",
+            "what": "Locally integrated test-desk repairs on current Workshop design 8bfd518; tested runtime 30b4707. One real managed SMTP job, 000132, arrived once, animated in 2.452 seconds, closed with report/reply evidence, and left zero actionable backlog. No campaign stage changed.",
+            "why": "Reduce poll latency, restore source-backed live arrival cues and tray alignment, preserve current design, and keep managed feeding responsive without weakening STOP or Intake guards."
+          }
+        ]
+      },
+      "id": "test-desk-responsiveness-20261130",
+      "status": "completed",
+      "summary": "Owner-approved test-desk-only repair: faster eligible monitor rescans, guarded Worker idle pause, source-backed live arrival cues, visually aligned intake tray, durable bounded sandbox feeding, and honest launcher readiness. Baseline d6a35f0. Local target fix/test-desk-responsiveness-20261130. Independent review and focused tests before integration; no live desk, protected home, role instruction, answer-key, push or publication changes.",
+      "title": "Repair test desk responsiveness and live Viewer arrivals",
+      "type": "slice"
+    },
+    {
+      "evidence_refs": [
+        {
           "path": "WORK.md"
         },
         {
@@ -3734,5 +3809,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json","RAM/record-43e1f6fa752c0e05f9ad679e1e0cfc2dc144676128b42b088d10c4ea6d30a691.json"],"work_id":"ethos-convergence-hardening-4"},{"memories":["RAM/record-8033184dd75b90575667a2cd82ccadcbcd18d1e296b26d176a8e29d48ff697bd.json","RAM/record-6a80999427b040e48eea54d5e5f21daf14665f2ab125618027bbd9837c833abb.json"],"work_id":"ethos-convergence-hardening-5"},{"memories":["RAM/record-6345023f0772076cc8093f05363ea4c5bd935e986ed717be29b28653a21193db.json","RAM/record-144fb69b6418cfc2b9a54ebc31b3069d933256a9c8dc903ea635a1f4a687aeaa.json"],"work_id":"ethos-convergence-hardening-6"},{"memories":["RAM/record-e6bd75171bfc778549f6e9fd2ac40c23ca48ec7e962d706690a519fe3909af98.json","RAM/record-c552fc3e452b5552f2ace64b9245c32ab280f8299866f55e66b9f321cd422e03.json"],"work_id":"ethos-convergence-hardening-7"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json","RAM/record-43e1f6fa752c0e05f9ad679e1e0cfc2dc144676128b42b088d10c4ea6d30a691.json"],"work_id":"ethos-convergence-hardening-4"},{"memories":["RAM/record-8033184dd75b90575667a2cd82ccadcbcd18d1e296b26d176a8e29d48ff697bd.json","RAM/record-6a80999427b040e48eea54d5e5f21daf14665f2ab125618027bbd9837c833abb.json"],"work_id":"ethos-convergence-hardening-5"},{"memories":["RAM/record-6345023f0772076cc8093f05363ea4c5bd935e986ed717be29b28653a21193db.json","RAM/record-144fb69b6418cfc2b9a54ebc31b3069d933256a9c8dc903ea635a1f4a687aeaa.json"],"work_id":"ethos-convergence-hardening-6"},{"memories":["RAM/record-e6bd75171bfc778549f6e9fd2ac40c23ca48ec7e962d706690a519fe3909af98.json","RAM/record-c552fc3e452b5552f2ace64b9245c32ab280f8299866f55e66b9f321cd422e03.json"],"work_id":"ethos-convergence-hardening-7"},{"memories":["RAM/record-68be24fc72d5d50dd6234689e58ede28d3a75e449f3bbfe0e814d12844ca51c5.json"],"work_id":"test-desk-responsiveness-20261130"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

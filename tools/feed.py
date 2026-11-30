@@ -35,7 +35,10 @@ so a restart keeps the original timeline and sends overdue items at once, in ord
 Refused: the live desk (agentware-v15-receiving, by path or folder name), the live Hermes home and owner
 folder, this repository as a desk, a log inside the desk, and the live Mailpit ports 57394/57395 (SMTP or
 HTTP in mail.json). STOP: before each send and while waiting, DESK/current-objectives.json is read (read only);
-if run.owner_hold is not false, or the file cannot be read, the feeder stops sending and exits 2. Ctrl+C stops
+if Run is not on or an ordinary role idle pause, the owner hold is not false, the timer has ended, or the
+file cannot be read, the feeder exits 2. Viewer-managed batches also check their persistent STOP epoch,
+use one feeder lock per desk, and wait for --max-pending capacity with --min-spacing between actual sends.
+Explicit scheduled qualification runs retain their original timing unless those options are supplied. Ctrl+C stops
 it (exit 130). --dry-run checks everything, builds every message and prints the timeline; it sends, copies
 and logs nothing.
 """
@@ -58,6 +61,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / 'tools'))
+sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
+import desk_feed_state as feed_state
 from shown_path import shown_path  # noqa: E402
 
 ECH8_DIR = REPO / 'docs' / 'campaigns' / 'ETHOS-CONVERGENCE-HARDENING' / 'ech8'
@@ -124,14 +129,18 @@ def check_targets(desk: Path, log: Path) -> tuple[str, int, str, str]:
     return host, port, http, mailbox
 
 
-def stop_state(desk: Path) -> str | None:
-    """None when the desk has no owner hold; otherwise why sending must stop. Read only."""
+def stop_state(desk: Path, admitted_epoch: str | None = None) -> str | None:
+    """Read-only admission: running or ordinary idle rest; never STOP, unknown or expired."""
+    if admitted_epoch is not None:
+        reason = feed_state.cancelled(desk, admitted_epoch)
+        if reason:
+            return reason
     try:
         data = json.loads((desk / 'current-objectives.json').read_bytes())
-        hold = data['run']['owner_hold']
+        run = data['run']
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return f'the desk STOP flag cannot be read ({type(exc).__name__}); treated as STOP'
-    return None if hold is False else f'the desk STOP flag is set (run.owner_hold = {hold!r})'
+    return feed_state.run_blocked(run)
 
 
 # --- schedule and sources --------------------------------------------------------------------------------
@@ -335,7 +344,9 @@ def read_log(log: Path) -> list[dict]:
     rows = []
     for line in lines:
         try:
-            rows.append(json.loads(line))
+            row = json.loads(line)
+            if isinstance(row, dict):
+                rows.append(row)
         except ValueError:
             continue  # a torn last line from a crash; the pending row before it still blocks a resend
     return rows
@@ -372,6 +383,24 @@ def finished_labels(rows: list) -> dict:
             continue
         done.setdefault(row['label'], row['result'])
     return done
+
+
+def reserved_labels(rows: list[dict]) -> set[str]:
+    """Labels with a delivery or an unresolved attempt; rejected/not-sent attempts release capacity.
+
+    The never-resend reader intentionally preserves a first blocking pending row.
+    Capacity instead joins each pending row to that same attempt's actual outcome.
+    An uncertain/delivered attempt is never released by a different rejected one.
+    """
+    attempts = {}
+    for row in rows:
+        label, result = row.get('label'), row.get('result')
+        if isinstance(label, str) and isinstance(result, str):
+            attempts.setdefault((label, row.get('attempt')), set()).add(result)
+    return {label for (label, attempt), states in attempts.items()
+            if states & {'sent', 'dropped', 'uncertain'}
+            or ('pending' in states and not states & {'refused'}
+                and not (attempt and 'not-sent' in states))}
 
 
 class LockHeld(FeedError):
@@ -411,7 +440,36 @@ def feed_lock(log: Path):
 # --- run -------------------------------------------------------------------------------------------------
 
 def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, sleep=time.sleep,
-        poll: float = 5.0, jobs: Path | None = None) -> int:
+        poll: float = 5.0, jobs: Path | None = None, max_pending: int | None = None,
+        min_spacing: float = 0, managed: bool = False) -> int:
+    desk, log = desk.resolve(), log.resolve()
+    if max_pending is not None and (type(max_pending) is not int or max_pending < 1):
+        raise FeedError('max_pending must be a positive whole number')
+    if type(min_spacing) not in (int, float) or not math.isfinite(min_spacing) or min_spacing < 0:
+        raise FeedError('min_spacing must be finite and non-negative')
+    if not managed or dry:
+        return _run(desk, schedule_path, log, dry, clock, sleep, poll, jobs, max_pending, min_spacing)
+    # Validate the target before writing any coordination/status file.
+    check_targets(desk, log)
+    active = feed_state.active(desk)
+    if active is None or active['folder'] != log.parent or log.name != 'feed.jsonl':
+        raise FeedError('this is not the active Viewer batch; nothing was sent')
+    with feed_lock(feed_state.root(desk) / 'feeder'):
+        feed_state.status(log.parent, 'running')
+        try:
+            code = _run(desk, schedule_path, log, False, clock, sleep, min(poll, 1.0), jobs,
+                        max_pending, min_spacing, active['epoch'])
+        except BaseException as exc:
+            feed_state.status(log.parent, 'failed', exit=130 if isinstance(exc, KeyboardInterrupt) else 1,
+                              error=f'{type(exc).__name__}: {exc}')
+            raise
+        feed_state.status(log.parent, 'finished' if code == 0 else 'stopped', exit=code)
+        return code
+
+
+def _run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock, sleep, poll,
+         jobs: Path | None, max_pending: int | None, min_spacing: float,
+         admitted_epoch: str | None = None) -> int:
     desk, log = desk.resolve(), log.resolve()
     host, port, http, mailbox = check_targets(desk, log)
     schedule = load_schedule(schedule_path)
@@ -452,7 +510,7 @@ def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, 
         print(f'UNSUPPORTED slots (nothing is sent for them): {", ".join(map(str, unsupported))}')
     for warning in sender_policy_warnings(desk, {b[0] for b in built.values() if isinstance(b, tuple)}):
         print('WARNING: ' + warning)
-    reason = stop_state(desk)
+    reason = stop_state(desk, admitted_epoch)
     if reason:
         print(f'STOPPED: {reason}; nothing is sent.')
         return 2
@@ -471,17 +529,33 @@ def run(desk: Path, schedule_path: Path, log: Path, dry: bool, clock=time.time, 
     log.parent.mkdir(parents=True, exist_ok=True)
     with feed_lock(log):
         return feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host, port, clock, sleep,
-                           poll)
+                           poll, max_pending, min_spacing, admitted_epoch)
 
 
-def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host, port, clock, sleep, poll) -> int:
+def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host, port, clock, sleep, poll,
+                max_pending=None, min_spacing=0, admitted_epoch=None) -> int:
     rows = read_log(log)  # again, under the lock
     done = finished_labels(rows)
     starts = [r['started_at'] for r in rows if r.get('event') == 'start' and 'started_at' in r]
     started = starts[0] if starts else clock()
     append(log, event='start' if not starts else 'restart', started_at=started, schedule=shown_path(schedule_path),
            already_done=sorted(done), unsupported=unsupported)
+    reason = stop_state(desk, admitted_epoch)
+    if reason:
+        append(log, event='stopped', reason=reason)
+        return 2
+    capacity = next((r for r in rows if r.get('event') == 'capacity'), None)
+    if max_pending is not None and capacity is None:
+        pending, terminal = feed_state.workload(desk)
+        capacity = append(log, event='capacity', pending=pending, terminal=terminal,
+                          previous_labels=sorted(done))
+    last_send = max((r.get('dispatch_at', 0) for r in rows
+                     if type(r.get('dispatch_at')) in (int, float)), default=0)
     for target, data, _ in plan:
+        reason = stop_state(desk, admitted_epoch)
+        if reason:
+            append(log, event='stopped', reason=reason)
+            return 2
         if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             with open(target, 'xb') as handle:
@@ -494,19 +568,46 @@ def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host,
                 print(f'skip {label}: already {done[label]} (never resent)')
                 continue
             due = started + item['at_seconds']
-            while clock() < due:
-                reason = stop_state(desk)
+            earliest = max(due, last_send + min_spacing)
+            waiting_reason = None
+            while True:
+                reason = stop_state(desk, admitted_epoch)
                 if reason:
                     raise Stopped(reason)
-                sleep(min(poll, max(0.0, due - clock())))
-            reason = stop_state(desk)
-            if reason:
-                raise Stopped(reason)
-            blocked = finished_labels(read_log(log)).get(label)  # re-read under the lock before the pending row
+                if clock() < earliest:
+                    sleep(min(poll, max(0.0, earliest - clock())))
+                    continue
+                if max_pending is not None:
+                    pending, terminal = feed_state.workload(desk)
+                    sent = reserved_labels(read_log(log))
+                    own = len(sent - set(capacity['previous_labels']))
+                    # Reserve capacity for delivered mail not imported yet. Persisted baseline
+                    # and attempt rows keep this reservation across a feeder restart.
+                    reserved = capacity['pending'] + own - max(0, terminal - capacity['terminal'])
+                    outstanding = max(pending, reserved)
+                    if outstanding >= max_pending:
+                        message = f'Waiting for the desk ({outstanding} pending, limit {max_pending})'
+                        if waiting_reason != message:
+                            append(log, event='backpressure', pending=outstanding, limit=max_pending)
+                            print(message, flush=True)
+                            if admitted_epoch is not None:
+                                feed_state.status(log.parent, 'running', waiting=message)
+                            waiting_reason = message
+                        sleep(min(poll, 1.0))
+                        continue
+                break
+            if waiting_reason and admitted_epoch is not None:
+                feed_state.status(log.parent, 'running')
+            blocked = finished_labels(read_log(log)).get(label)
             if blocked:
                 print(f'skip {label}: already {blocked} (never resent)')
                 continue
-            send(desk, log, item, built[label], host, port, due)
+            reason = stop_state(desk, admitted_epoch)
+            if reason:
+                raise Stopped(reason)
+            last_send = clock()
+            send(desk, log, item, built[label], host, port, due, dispatch_at=last_send,
+                 admitted_epoch=admitted_epoch)
     except Stopped as exc:
         append(log, event='stopped', reason=str(exc))
         print(f'STOPPED: {exc}; no further item is sent.')
@@ -520,14 +621,20 @@ def feed_locked(desk, schedule_path, log, items, built, plan, unsupported, host,
     return 0
 
 
-def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: float) -> None:
+def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: float,
+         dispatch_at: float | None = None, admitted_epoch: str | None = None) -> None:
     label, planned = item['label'], datetime.datetime.fromtimestamp(due, datetime.timezone.utc).isoformat(
         timespec='seconds')
     base = dict(label=label, kind=item['kind'], source=item['source'], planned_at_seconds=item['at_seconds'],
-                planned_utc=planned, attempt=uuid.uuid4().hex[:12])
+                planned_utc=planned, attempt=uuid.uuid4().hex[:12],
+                dispatch_at=time.time() if dispatch_at is None else dispatch_at)
     if item['route'] == 'smtp':
         sender, recipients, raw, mid = what
         append(log, result='pending', message_id=mid, **base)
+        reason = stop_state(desk, admitted_epoch)
+        if reason:
+            append(log, result='not-sent', message_id=mid, error=reason, **base)
+            raise Stopped(reason)
         try:
             refused = ech8.smtp_deliver(host, port, sender, recipients, raw)
         except ech8.SmtpNotSent as exc:
@@ -543,6 +650,10 @@ def send(desk: Path, log: Path, item: dict, what, host: str, port: int, due: flo
     else:
         name = f'{label}.ready'
         append(log, result='pending', drop=name, **base)
+        reason = stop_state(desk, admitted_epoch)
+        if reason:
+            append(log, result='not-sent', drop=name, error=reason, **base)
+            raise Stopped(reason)
         drop = desk / 'desk-drop'
         try:
             ech8.drop_ready(drop, name, what)
@@ -563,12 +674,16 @@ def main(argv=None) -> int:
     ap.add_argument('--log', required=True, type=Path, help='append-only feed log (jsonl), outside the desk')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--jobs', type=Path, help='folder written by tools/make_jobs.py, for "kind": "job" items')
+    ap.add_argument('--managed', action='store_true', help='use the Viewers durable batch and cancellation records')
+    ap.add_argument('--max-pending', type=int, help='wait while this many desk items are pending')
+    ap.add_argument('--min-spacing', type=float, default=0, help='minimum seconds between actual sends')
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(errors='replace')
     try:
-        return run(args.desk, args.schedule, args.log, args.dry_run, jobs=args.jobs)
+        return run(args.desk, args.schedule, args.log, args.dry_run, jobs=args.jobs,
+                   max_pending=args.max_pending, min_spacing=args.min_spacing, managed=args.managed)
     except KeyboardInterrupt:
         print('Interrupted before sending started.')
         return 130
