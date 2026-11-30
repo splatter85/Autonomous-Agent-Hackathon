@@ -64,3 +64,21 @@ test('Start work, Stop work and Send more work post with the token',async()=>{
  assert.deepEqual(posts[2],{path:'/sandbox/work',headers,body:{count:5}});
  c.dispose();
 });
+
+test('an unknown Run state still offers STOP, and a failed feeder is shown',async()=>{
+ const {doc,button,status}=controls();
+ const posts=[];
+ const fetchImpl=async(path,opts={})=>{
+  if(opts.method==='POST'){posts.push(JSON.parse(opts.body));return {ok:true,json:async()=>({ok:true,message:''})};}
+  return {ok:true,json:async()=>({run:'unknown',token:'T',work:{running:false,sent:1,total:5,exit:2,error:'start the inbox watcher first'}})};
+ };
+ const c=mountSandboxControl({button,status,doc,pollMs:0,fetchImpl});
+ await settle();
+ assert.equal(button.disabled,false);
+ assert.equal(button.textContent,'Stop work');
+ assert.match(status.textContent,/sending failed: start the inbox watcher first/);
+ button.listeners.click();
+ await settle();
+ assert.deepEqual(posts,[{action:'stop'}]);
+ c.dispose();
+});

@@ -5,11 +5,11 @@ const COUNTS=[1,5,10];
 const STATUS={on:'Working',off:'Idle: press Start work',held:'Stopped by owner: press Start work to release',unknown:'Run state unknown'};
 
 export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.fetch?.bind(globalThis),doc=globalThis.document,pollMs=3000}){
- let token='',run='unknown',busy=false,disposed=false,timer=0,work={running:false,sent:0,total:0};
+ let token='',run='unknown',action='start',busy=false,disposed=false,timer=0,work={running:false,sent:0,total:0};
  button.disabled=true;
  button.textContent='Start work';
  status.textContent='Desk controls not connected';
- let more=null,count=null;
+ let more=null,count=null,refreshing=false;
  const group=button.parentElement;
  if(doc?.createElement&&group?.append){
   count=doc.createElement('select');
@@ -22,13 +22,16 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   group.append(row);
  }
  function show(){
-  const running=run==='on';
+  // the click sends exactly what the button says; an unknown state still offers STOP
+  action=run==='on'||run==='unknown'?'stop':'start';
+  const running=action==='stop';
   button.textContent=running?'Stop work':'Start work';
   if(button.dataset)button.dataset.running=String(running);
-  button.disabled=busy||!token||run==='unknown';
+  button.disabled=busy||!token;
   if(more)more.disabled=busy||!token||work.running;
   let text=STATUS[run]||STATUS.unknown;
   if(work.running)text+=` · sending ${work.sent}/${work.total}`;
+  else if(work.error)text+=` · sending failed: ${work.error}`;
   status.textContent=text;
  }
  function offline(text='Desk controls not connected'){
@@ -36,7 +39,8 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
   button.textContent='Start work';status.textContent=text;
  }
  async function refresh(){
-  if(disposed||!fetchImpl)return;
+  if(disposed||!fetchImpl||refreshing)return;
+  refreshing=true;
   try{
    const r=await fetchImpl('/sandbox/state',{cache:'no-store',signal});
    if(!r.ok)return offline();
@@ -47,6 +51,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
    if(!token)return offline();
    show();
   }catch{ if(!disposed)offline(); }
+  finally{refreshing=false;}
  }
  async function post(path,body){
   busy=true;show();
@@ -58,7 +63,7 @@ export function mountSandboxControl({button,status,signal,fetchImpl=globalThis.f
    if(message&&!disposed)status.textContent=message;
   }catch{busy=false;if(!disposed)offline();}
  }
- const onRun=()=>{if(token&&!busy)post('/sandbox/run',{action:run==='on'?'stop':'start'});};
+ const onRun=()=>{if(token&&!busy)post('/sandbox/run',{action});};
  const onMore=()=>{if(token&&!busy)post('/sandbox/work',{count:Number(count?.value||1)});};
  button.addEventListener?.('click',onRun,{signal});
  more?.addEventListener?.('click',onMore,{signal});
