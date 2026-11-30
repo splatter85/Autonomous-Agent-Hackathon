@@ -173,7 +173,7 @@ function drawMachine(body,front,style,c,keepTray,photo) {
   if(photo) {
     // Keep the registered emblems live. Do not re-draw the painted sheet,
     // lens, shell or trim over the photograph of these same surfaces.
-    label(shell,267,488,'INTAKE','#282b26',13);
+    label(shell,267,488,'INTAKE',style==='legacy'?'#211c17':'#282b26',13);
     const dial=group(shell,{transform:'translate(267 496) rotate(-7)'});
     rect(dial,0,0,58,16,3,'#262c29',{stroke:'#6f604d','stroke-width':1.1});
     moving.digits=add(dial,'text',{'data-equipment-count':'received',x:29,y:11.5,
@@ -300,10 +300,11 @@ function trayTrim(front,style,c) {
   line(front,'M344 626 L494 594',style==='smart'?'#759b9d':'#899d9e',1.4);
   if(style==='industrial')for(const [x,y] of [[337,621],[491,589]])screw(front,x,y);
 }
-function drawPipe(front,side,style,c) {
+function drawPipe(front,side,style,c,photo) {
   const g = group(front,{'data-pipe-shell':side,'data-pipe-style':style});
   if(style==='legacy') return [];
   const p = PIPE[side];
+  if(!photo){
   if(style==='classic') {
     // The plate already contains polished transparent tubes. Preserve their
     // silhouette and glass; the classic identity comes from its fittings.
@@ -343,6 +344,7 @@ function drawPipe(front,side,style,c) {
       for(let i=0;i<7;i++)line(g,'M'+(222+i*17)+' 431 l6 5','#788f96',2);
     }
   } else outletMouth(g,style,c);
+  }
   const shutters=[];
   if(style==='industrial'||style==='transit'){
     const fixtures=side==='inbound' ? [[231,429,-1],[319,428,1]] : [[1123,405,-1],[1225,406,1]];
@@ -426,7 +428,9 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
       if(!(key==='machine'?MACHINE_CHOICES:PIPE_CHOICES).some(o=>o.id===next[key]))
         throw new RangeError('Unknown receiving '+key+' choice: '+next[key]);
     }
-    const photo=photoPlate&&next.machine==='retro'&&next.inbound==='classic'&&next.outlet==='classic'?'retro':null;
+    const photo=photoPlate
+      ? RECEIVING_STYLE_PRESETS.find(preset=>preset.machine===next.machine&&preset.inbound===next.inbound&&preset.outlet===next.outlet)?.id??null
+      : null;
     const photoChanged=activePhoto!==photo;
     if(photoChanged&&photoPlate){
       photoPlate.setAttribute('display',photo?'inline':'none');
@@ -437,14 +441,13 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
     const styleChanged=machineChanged||styles.inbound!==next.inbound||styles.outlet!==next.outlet;
     if(machineChanged){
       body.replaceChildren();feederFront.replaceChildren();trayFront.replaceChildren();
-      trayTrim(trayFront,next.machine,colors);
+      if(!photo)trayTrim(trayFront,next.machine,colors);
       parts=drawMachine(body,feederFront,next.machine,colors,keepTray,photo);
     }
     for(const side of ['inbound','outlet'])if(photoChanged||styles[side]!==next[side]){
       mounts[side].replaceChildren();
-      if(side==='outlet'){support.replaceChildren();outletSupport(support,next[side],colors);}
-      shutters[side]=drawPipe(mounts[side],side,photo?'legacy':next[side],colors);
-      if(photo)mounts[side].firstElementChild?.setAttribute('data-pipe-style',next[side]);
+      if(side==='outlet'){support.replaceChildren();if(!photo)outletSupport(support,next[side],colors);}
+      shutters[side]=drawPipe(mounts[side],side,next[side],colors,photo);
     }
     styles=next;
     if(machineChanged)paintCount();

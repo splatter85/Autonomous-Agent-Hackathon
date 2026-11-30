@@ -21,7 +21,10 @@ assets/generated-20261127/pixel-head-viewer-right-neutral-v2.png
 assets/recovered-20261127/bright-room-intake-role-panels.jpeg
 assets/recovered-20261127/pixel-arm-viewer-left.png
 assets/recovered-20261127/pixel-arm-viewer-right.png
+assets/equipment-photographic/industrial.webp
+assets/equipment-photographic/legacy.webp
 assets/equipment-photographic/retro.webp
+assets/equipment-photographic/smart.webp
 assets/recovered-20261127/pixel-armless-body-with-head.jpeg
 assets/recovered-20261127/pixel-head-selector-happy.jpeg
 assets/recovered-20261127/shared-chair-brown-brass.png
