@@ -27,11 +27,13 @@ export function deskFileHref(number, kind) {
   return '/desk-file/' + number + '/' + kind;
 }
 
-/** HH:MM:SS on a 24-hour clock in the viewer's own time zone (or the one given). */
+/** "Nov 30 09:14:05": month, day and a 24-hour clock in the viewer's own time zone (or the one given).
+ * The exact UTC stamp stays on the element (datetime and title). */
 export function formatClock(iso, {timeZone} = {}) {
-  const format = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23',
-    ...(timeZone ? {timeZone} : {})});
-  return format.format(new Date(iso));
+  const format = new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit',
+    second:'2-digit', hourCycle:'h23', ...(timeZone ? {timeZone} : {})});
+  const part = Object.fromEntries(format.formatToParts(new Date(iso)).map(({type, value}) => [type, value]));
+  return part.month + ' ' + part.day + ' ' + part.hour + ':' + part.minute + ':' + part.second;
 }
 
 export function formatAge(seconds) {
@@ -56,6 +58,7 @@ function wakeLine(name, record, clock) {
   else if (record.state === 'working') parts.push({text:name + ' working'});
   else if (record.state === 'woken') parts.push({text:'not started yet'});
   else if (record.state === 'parked') parts.push({text:'parked'});
+  if (!parts.length) return null;  // a receipt with nothing provable to say draws no empty line
   return {role:name.toLowerCase(), waiting:false, parts};
 }
 
@@ -79,8 +82,9 @@ function pendingWake(row, intake, worker, generatedAt, clock) {
   return null;
 }
 
-/** Rows ready to draw, or {available:false} when the list is missing or not the desk's own. */
-export function projectDeskOrders(list, {timeZone} = {}) {
+/** Rows ready to draw, or {available:false} when the list is missing or not the desk's own.
+ * stale: the desk has stopped answering, so rows are last known and file links are withheld. */
+export function projectDeskOrders(list, {timeZone, stale = false} = {}) {
   if (!list || typeof list !== 'object' || list.profile !== WORK_LIST_PROFILE || !Array.isArray(list.rows)) {
     return {available:false, unreadable:false, rows:[]};
   }
@@ -103,7 +107,7 @@ export function projectDeskOrders(list, {timeZone} = {}) {
     const files = new Set((Array.isArray(source.files) ? source.files : []).filter(kind => typeof kind === 'string' && KIND.test(kind)));
     const attachments = ORDER.filter(kind => kind.startsWith('attachment-') && files.has(kind)).length;
     const links = [];
-    for (const [group, title, member] of GROUPS) {
+    for (const [group, title, member] of stale ? [] : GROUPS) {
       const kinds = ORDER.filter(kind => files.has(kind) && member(kind));
       if (!kinds.length) continue;
       links.push({group, title, files:kinds.map(kind => ({kind, href:deskFileHref(row.number, kind),
@@ -113,5 +117,5 @@ export function projectDeskOrders(list, {timeZone} = {}) {
     rows.push({number:row.number, state:row.state, stateText:STATES[row.state], times, wake,
       waiting:wake.some(line => line.waiting), links});
   }
-  return {available:true, unreadable:list.unreadable === true, generatedAt, rows};
+  return {available:true, unreadable:list.unreadable === true, stale:stale === true, generatedAt, rows};
 }

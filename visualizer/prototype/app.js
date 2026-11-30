@@ -221,8 +221,9 @@ let penPerformer=null;
 const activeRoleOccurrences=new Map();
 const stampedReviewIds=new Set();
 let presentationClock=0,workPage=0,workFacet='all',workInspectOpen=false,workReturnTarget=null;
-let deskOrders=null,deskOrdersTimer=null,deskOrdersRequest=0;
-const DESK_ORDERS_POLL_MS=2000;
+let deskOrders=null,deskOrdersTimer=null,deskOrdersRequest=0,deskOrdersFailures=0;
+const deskCards=new Map();
+const DESK_ORDERS_POLL_MS=2000,DESK_ORDERS_STALE_AFTER=3;
 const expandedWork=new Set();
 let disposed=false,lifeOverlay={},workshopPressure=0,demoGeneration=0,demoProjectionSequence=0,lastDemoHeartbeat=0,demoTransport='idle';
 const life=createLivingWorkshop({scene,svg,onCue:(name,options)=>cue(name,options),onCancelCue:()=>sound.cancelDecorative(),onCancelStory:prefix=>sound.cancelByPrefix(prefix)});
@@ -693,46 +694,56 @@ async function pollDeskOrders(){
   else if(response.ok)next=await response.json();
  }catch{}
  if(disposed||request!==deskOrdersRequest)return;
- if(missing){deskOrders=null;renderWorkList();return;} // not served by the desk view: nothing to poll
- if(next)deskOrders=next;
+ if(missing){deskOrders=null;deskOrdersFailures=0;renderWorkList();return;} // not served by the desk view: nothing to poll
+ // A failed check keeps the last list; after a few in a row it is shown as last known, links withheld.
+ if(next){deskOrders=next;deskOrdersFailures=0;}else deskOrdersFailures++;
  renderWorkList();
  if(workInspectOpen)deskOrdersTimer=setTimeout(()=>void pollDeskOrders(),DESK_ORDERS_POLL_MS);
 }
 function deskTime(text,iso){const node=document.createElement(iso?'time':'span');node.textContent=text;if(iso){node.dateTime=iso;node.title=iso;}return node;}
+function deskOrderCard(row){
+ const card=document.createElement('article');card.className='desk-order';card.dataset.state=row.state;card.dataset.waiting=String(row.waiting);card.dataset.number=row.number;
+ const head=document.createElement('header'),number=document.createElement('strong'),state=document.createElement('span');
+ number.className='desk-order-number';number.textContent=row.number;state.className='desk-order-state';state.textContent=row.stateText;
+ head.append(number,state);card.append(head);
+ if(row.times.length){const p=document.createElement('p');p.className='desk-order-times';row.times.forEach((time,i)=>{if(i)p.append(' · ');p.append(deskTime(time.text,time.iso));});card.append(p);}
+ for(const line of row.wake){
+  const p=document.createElement('p');p.className='desk-order-wake';p.dataset.role=line.role;p.dataset.waiting=String(line.waiting);
+  line.parts.forEach((part,i)=>{if(i)p.append(' · ');p.append(deskTime(part.text,part.iso));});
+  if(line.waiting)p.setAttribute('role','status');
+  card.append(p);
+ }
+ if(row.links.length){
+  const p=document.createElement('p');p.className='desk-order-links';
+  for(const group of row.links){
+   const label=document.createElement('span');label.className='desk-order-group';label.textContent=group.title;p.append(label);
+   for(const file of group.files){const a=document.createElement('a');a.href=file.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=file.label;a.dataset.kind=file.kind;a.title=row.number+' '+file.label;p.append(a);}
+  }
+  card.append(p);
+ }
+ return card;
+}
 function renderDeskOrders(){
  const box=$('#desk-orders');if(!box)return false;
- const view=projectDeskOrders(deskOrders);
+ const view=projectDeskOrders(deskOrders,{stale:deskOrdersFailures>=DESK_ORDERS_STALE_AFTER});
  const shown=view.available&&workFacet==='all';
  box.hidden=!shown;
  if(shown)workshop.dataset.deskOrders='true';else delete workshop.dataset.deskOrders;
- if(!shown){box.replaceChildren();return false;}
+ if(!shown){box.replaceChildren();deskCards.clear();return false;}
  const items=[];
  const note=text=>{const p=document.createElement('p');p.className='work-empty';p.textContent=text;items.push(p);};
+ if(view.stale)note('Last known list: the desk has not answered the last '+deskOrdersFailures+' checks, so file links are withheld until it does.');
  if(view.unreadable)note('The desk work list could not be read just now.');
  else if(!view.rows.length)note('No work orders on this desk yet.');
+ // Cards are rebuilt only when their content changes, so a link is never swapped out under a click or focus.
+ const keep=new Set();
  for(const row of view.rows){
-  const card=document.createElement('article');card.className='desk-order';card.dataset.state=row.state;card.dataset.waiting=String(row.waiting);card.dataset.number=row.number;
-  const head=document.createElement('header'),number=document.createElement('strong'),state=document.createElement('span');
-  number.className='desk-order-number';number.textContent=row.number;state.className='desk-order-state';state.textContent=row.stateText;
-  head.append(number,state);card.append(head);
-  if(row.times.length){const p=document.createElement('p');p.className='desk-order-times';row.times.forEach((time,i)=>{if(i)p.append(' · ');p.append(deskTime(time.text,time.iso));});card.append(p);}
-  for(const line of row.wake){
-   const p=document.createElement('p');p.className='desk-order-wake';p.dataset.role=line.role;p.dataset.waiting=String(line.waiting);
-   line.parts.forEach((part,i)=>{if(i)p.append(' · ');p.append(deskTime(part.text,part.iso));});
-   if(line.waiting)p.setAttribute('role','status');
-   card.append(p);
-  }
-  if(row.links.length){
-   const p=document.createElement('p');p.className='desk-order-links';
-   for(const group of row.links){
-    const label=document.createElement('span');label.className='desk-order-group';label.textContent=group.title;p.append(label);
-    for(const file of group.files){const a=document.createElement('a');a.href=file.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=file.label;a.dataset.kind=file.kind;a.title=row.number+' '+file.label;p.append(a);}
-   }
-   card.append(p);
-  }
-  items.push(card);
+  const key=JSON.stringify(row);let card=deskCards.get(row.number);
+  if(!card||card.key!==key){card={key,el:deskOrderCard(row)};deskCards.set(row.number,card);}
+  keep.add(row.number);items.push(card.el);
  }
- box.replaceChildren(...items);
+ for(const number of deskCards.keys())if(!keep.has(number))deskCards.delete(number);
+ if(items.length!==box.children.length||items.some((node,i)=>box.children[i]!==node))box.replaceChildren(...items);
  return true;
 }
 function renderWorkList(){
