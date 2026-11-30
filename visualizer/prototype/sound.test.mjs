@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorkshopSound, SOUND_CUES, SOUND_GAINS, synthesizeCue} from './sound.js';
 import {createIdlePerformance} from './c18-idle.mjs';
+import {pixelContact} from './motion.js';
 
 function rms(samples) { return Math.sqrt(samples.reduce((sum,x)=>sum+x*x,0)/samples.length); }
 function mockAudio({initialState = 'running', resume} = {}) {
@@ -318,6 +319,27 @@ test('quick pen contacts play as one quiet phrase and stop for other activity',a
   sound.setPaused(false);
   assert.equal(event('pen-tap','reduced',{reduced:true}),false);
   assert.equal(sound.trace().filter(row=>row.name==='pen-tap'&&row.disposition==='played').length,15);
+});
+
+test('sampled pen contacts remain audible on slow irregular frames',async()=>{
+  for(const increments of [[1000/30],[40],[50],[60],[40,60,45,55],[60,41,59,44,56]]) {
+    const {sound,advance,sources}=mockAudio();await sound.setEnabled(true);
+    const started=new Map();
+    const scene={deskPropsLayer:{},placeProp(){}};
+    const idle=createIdlePerformance({scene,restingPen:{x:816,y:634,rotation:131},putPen(){},
+      onCue:cue=>sound.cue(cue.cue,{...cue,epoch:0})});
+    let time=0,i=0;
+    while(time<=39000) {
+      const sample=idle.sample({time,character:'pixel',scope:'test',eligible:true,quiet:true});
+      if(sample) idle.updateContact(pixelContact(sample.pose,'right'),{});
+      for(const source of sources) if(!started.has(source)) started.set(source,time);
+      const step=increments[i++%increments.length];time+=step;advance(step);
+      for(const [source,at] of started) if(source.onended && time-at>=source.buffer.duration*1000) source.onended();
+    }
+    const taps=sound.trace().filter(row=>row.name==='pen-tap');
+    assert.equal(taps.length,15,`${increments}`);
+    assert.ok(taps.every(row=>row.disposition==='played'),`${increments}: ${taps.map(row=>row.disposition)}`);
+  }
 });
 
 test('a replacement graph with the same panner failure stays unavailable on the retry gesture',async()=>{

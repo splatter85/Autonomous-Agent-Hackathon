@@ -49,7 +49,7 @@ const quietFamily = {
   'motif-success':['motif',75000], 'motif-wonder':['motif',75000], 'motif-rhythm':['motif',75000],
   'top-contact':['desk-personality',750], 'keepsake-contact':['desk-personality',750], 'joint-check':['desk-personality',750],
   'duck-squeak':['desk-personality',750],
-  thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',110],
+  thought:['thought',6000], hum:['thought',6000], 'pen-tap':['tap',60],
   'wake-soft':['wake',3500], 'wake-alarm':['wake',3500], 'wake-bird':['wake',3500],
   'office-lighter':['office-story',250], 'office-drag':['office-story',250],
   'office-boss':['office-story',250], 'office-extinguish':['office-story',250],

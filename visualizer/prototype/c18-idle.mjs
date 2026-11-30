@@ -130,10 +130,11 @@ function penFrame(t,base,plan,restingPen) {
     pose=mixPose(up,up,0);
     rotation=tapAngle;
     for(const [index,at] of taps.entries()) {
-      if(t<at-.045 || t>at+.085) continue;
-      const depth=ease((t-at+.045)/.045)*ease((at+.085-t)/.05);
+      if(t<at-.03 || t>at+.10) continue;
+      // A 70 ms contact dwell remains visible even with a 60 ms frame.
+      const depth=ease((t-at+.03)/.03)*ease((at+.10-t)/.03);
       pose=mixPose(up,down,depth);
-      if(t>=at && t<=at+.035) tap=index;
+      if(t>=at && t<=at+.07) tap=index;
       break;
     }
   } else if(t<6.5) {

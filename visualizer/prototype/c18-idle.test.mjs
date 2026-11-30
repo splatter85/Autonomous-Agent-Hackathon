@@ -58,6 +58,19 @@ test('rendered grip controls pen ownership and each contact fires once per rig',
   }
 });
 
+test('all pen contacts survive slow and irregular frame intervals',()=>{
+  for(const increments of [[1000/30],[40],[50],[60],[40,60,45,55],[60,41,59,44,56]]) {
+    for(const character of Object.keys(necks)) {
+      const s=stage();let time=0,i=0;
+      while(time<=39000) { s.frame(time,character);time+=increments[i++%increments.length]; }
+      const taps=s.events.filter(e=>e.cue==='pen-tap');
+      assert.equal(taps.length,15,`${character}: ${increments}`);
+      assert.equal(new Set(taps.map(e=>e.id)).size,15);
+      for(const event of taps) assert.ok(Math.hypot(event.position.x-775,event.position.y-607)<=2);
+    }
+  }
+});
+
 test('interruptions park a borrowed pen and suppress the remainder of the interrupted phrase',()=>{
   for(const flags of [{quiet:false},{eligible:false}]) {
     const s=stage();s.frame(0);
