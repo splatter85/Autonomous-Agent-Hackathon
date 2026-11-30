@@ -50,13 +50,13 @@ function placeLink(node, a, b, from, to, thickness) {
   transform(node,m);
 }
 
-function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0) {
+function elbowBetween(shoulder, wrist, upper, lower, side, inwardAmount = 0, bendReserve = 0) {
   const dx=wrist.x-shoulder.x, dy=wrist.y-shoulder.y;
   const d=Math.max(.0001,Math.hypot(dx,dy));
   // A fixed-view source cannot articulate perspective and depth. Long reaches
   // extend the links just enough to retain actual grip registration. Short
   // reaches foreshorten the longer bone and keep the joint inside both ends.
-  const stretch=Math.max(1,d/(upper+lower)*1.001);
+  const stretch=Math.max(1,d/(upper+lower)*(1.001+bendReserve));
   const a=Math.min(upper*stretch,lower*stretch+d*.97);
   const b=Math.min(lower*stretch,a+d*.97);
   const along=(a*a-b*b+d*d)/(2*d);
@@ -309,7 +309,7 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
   let gazeFrame;
   const eyeCenter={nexus:[504,124],atlas:[571.5,361.5],aureus:[282,118]}[character];
   function setPose(next={}) {
-    const {torsoSway=0,...driverPose}=next;
+    const {torsoSway=0,writingElbowRoom=0,...driverPose}=next;
     Object.assign(pose,next);
     pose.headBob=Number.isFinite(next.headBob)?Math.max(0,Math.min(1,next.headBob)):0;
     pose.viewWeights=next.viewWeights||null;
@@ -370,7 +370,11 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       const requestedInward=next[side+'ElbowInward'];
       const inwardAmount=character==='atlas'&&Number.isFinite(requestedInward)
         ?Math.max(0,Math.min(1,requestedInward)):0;
-      let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount);
+      // These projected writing reaches otherwise lock nearly straight.
+      // A little bend room opens the elbow while the hand stays registered.
+      const reserve=character==='nexus'?.04:character==='aureus'?.06:0;
+      let elbow=elbowBetween(shoulder,wrist,upper*relaxedLength,lower*relaxedLength,side,inwardAmount,
+        reserve*Math.max(0,Math.min(1,writingElbowRoom)));
       const restDrop=character==='nexus'?Math.max(0,Math.min(8,next.shoulderRestDrop??0)):0;
       const lift=(next[side+'ShoulderLift']??0)-restDrop+shoulder.y-socket.y;
       const lifted=liftShoulderKeepingWrist(shoulder,elbow,wrist,lift,socket.x-shoulder.x);
