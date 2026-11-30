@@ -3,7 +3,7 @@ export const SIM_ARRIVAL_RATES=Object.freeze([1,2,3,4,5,6,7,8]);
 // A detached SIM admits one synthetic arrival per interval and holds at most
 // one real scheduled arrival for the next available animation cycle. Any
 // further busy ticks are dropped. Does not touch work facts or the network.
-export function createSimArrivalClock({offer,onChange=()=>{},setTimer=setTimeout,clearTimer=clearTimeout}){
+export function createSimArrivalClock({offer,onChange=()=>{},setTimer=setTimeout,clearTimer=clearTimeout,rates=SIM_ARRIVAL_RATES}){
  let running=false,rate=1,timer=null,generation=0,waiting=false,skipped=false;
  function publish(){onChange({running,rate,waiting,skipped});}
  function unschedule(){++generation;if(timer!==null){clearTimer(timer);timer=null;}}
@@ -28,8 +28,12 @@ export function createSimArrivalClock({offer,onChange=()=>{},setTimer=setTimeout
    if(!waiting)skipped=false;
    publish();return !waiting;
   },
+  clearWaiting(){
+   if(!waiting)return false;
+   waiting=false;skipped=false;publish();return true;
+  },
   setRate(next){
-   if(!SIM_ARRIVAL_RATES.includes(next)||next===rate)return false;
+   if(!rates.includes(next)||next===rate)return false;
    rate=next;unschedule();schedule();publish();return true;
   },
   running(){return running;}

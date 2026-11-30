@@ -197,7 +197,7 @@ details summary { cursor: pointer; font-weight: 630; }
   /* Choose the tighter of width and available height, and let the aspect-ratio
      compute height. The stage never scales/crops the scene independently. */
   inline-size: min(calc(100% - var(--launch-stage-gutter)),
-    calc(max(var(--launch-stage-min-height), 100dvh - var(--launch-stage-reserve)) * 1536 / 865));
+    calc(max(var(--launch-stage-min-height), 100dvh - var(--launch-stage-reserve) - var(--launch-arrivals-reserve, 0px)) * 1536 / 865));
 }
 .preview-body { display: grid; gap: 9px; padding: 10px 12px 12px; }
 .launch-now {
@@ -224,6 +224,20 @@ details summary { cursor: pointer; font-weight: 630; }
 .launch-controls { flex: 1 1 155px; min-width: min(100%, 155px); }
 .launch-controls #search { background: #f9f8f2; }
 .preview-body .music-controls { margin: 0; background: #f3f3eb; }
+.studio-arrivals {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px;
+  padding: 1px 0; font-size: .8rem; color: var(--ink);
+}
+.studio-arrivals > label { font-weight: 630; }
+.studio-arrivals :is(button,select) { min-height: 32px; font-size: inherit; padding: 4px 8px; }
+.studio-arrivals #studio-arrival-status { color: var(--muted); min-width: 0; }
+.studio-arrivals [data-running="true"] { border-color: var(--green); background: var(--pale); }
+@media (min-width: 901px) {
+  .studio-layout:not([data-cinema="true"]) { --launch-arrivals-reserve: 43px; }
+}
+@media (pointer: coarse) {
+  .studio-arrivals :is(button,select) { min-height: 44px; }
+}
 .preview-body .music-controls details {
   display: grid; align-items: center; grid-template-columns: auto minmax(0, 1fr);
 }
@@ -321,4 +335,35 @@ details summary { cursor: pointer; font-weight: 630; }
    controls may extend below it instead of cutting into the camera framing. */
 @media (max-height: 315px) {
   .studio-layout { --launch-stage-reserve: 82px; --launch-stage-min-height: 44px; }
+}
+
+/* Studio chrome only. Cinema doesn't remount the synthetic iframe or change
+   its transport, scene settings, audio session, or camera coordinates. */
+.preview-heading { flex-wrap: wrap; gap: 4px 9px; }
+.preview-actions { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+#studio-cinema, #launch-back {
+  min-height: 32px; border-radius: 7px; padding: 4px 8px; font-size: .8rem; white-space: nowrap;
+}
+.launch-heading { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.launch-heading h2 { overflow-wrap: anywhere; }
+#launch-back { display: inline-flex; align-items: center; gap: 3px; }
+#launch-back svg { width: 14px; height: 14px; }
+.studio-layout[data-cinema="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none; min-height: 0;
+  --launch-stage-reserve: calc(2 * var(--launch-pad) + 68px);
+}
+.studio-layout[data-cinema="true"] :is(.library,.preview-body) { display: none; }
+.studio-layout[data-cinema="true"] .preview-card { padding-block-end: 10px; }
+@media (max-width: 430px) {
+  #studio-cinema { font-size: .72rem; padding-inline: 6px; }
+  .preview-actions { gap: 4px; }
+  .preview-heading h1 { font-size: 1rem; }
+}
+@media (max-width: 380px) and (max-height: 330px) {
+  .studio-layout { --launch-stage-reserve: 110px; }
+  .studio-layout[data-cinema="true"] { --launch-stage-reserve: 110px; }
+}
+@media (pointer: coarse) {
+  #studio-cinema, #launch-back { min-height: 44px; }
 }

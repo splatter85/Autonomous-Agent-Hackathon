@@ -26,7 +26,10 @@
       <div class="preview-card">
         <div class="preview-heading">
           <h1 id="preview-heading" tabindex="-1">Agent Desk - Studio</h1>
-          <span id="transport-state" class="state-chip">Loading</span>
+          <div class="preview-actions">
+            <button type="button" id="studio-cinema" title="Enlarge the preview in this window">Cinema mode</button>
+            <span id="transport-state" class="state-chip">Loading</span>
+          </div>
         </div>
         <div class="stage">
           <iframe id="viewer" title="Synthetic workstation animation" tabindex="-1"></iframe>
@@ -63,6 +66,15 @@
               <input type="search" id="search" placeholder="Search events…" autocomplete="off" aria-controls="launch-event-results">
             </div>
           </div>
+          <fieldset class="studio-arrivals" id="studio-arrivals">
+            <legend class="sr-only">Synthetic job arrivals</legend>
+            <label for="studio-arrival-rate">Arrival rate</label>
+            <select id="studio-arrival-rate" title="1–4 synthetic jobs per minute; animation speed is separate">
+              <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
+            </select>
+            <button id="studio-arrival-toggle" type="button" aria-describedby="studio-arrival-status" disabled>Start fake jobs</button>
+            <span id="studio-arrival-status" role="status" aria-live="polite">Off. Synthetic only.</span>
+          </fieldset>
           <section id="studio-music" class="music-controls" aria-labelledby="studio-music-heading" hidden>
             <details open>
               <summary id="studio-music-heading">Music</summary>
@@ -76,9 +88,13 @@
 
     <section class="library" aria-labelledby="catalog-heading">
       <div class="launch-header">
-        <h2 id="catalog-heading" tabindex="-1">Launch Grid</h2>
+        <div class="launch-heading">
+          <button type="button" id="launch-back" hidden>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4"/></svg>Back
+          </button>
+          <h2 id="catalog-heading" tabindex="-1">Launch Grid</h2>
+        </div>
         <div class="launch-actions" aria-label="Studio panels">
-          <button type="button" id="launch-back" hidden>← Back</button>
           <button type="button" data-launch-pane="events" aria-controls="launch-event-results">All events</button>
           <button type="button" data-launch-pane="scene" aria-controls="launch-scene-panel">Scenes</button>
           <button type="button" data-launch-pane="capture" aria-controls="launch-capture-panel">Capture</button>

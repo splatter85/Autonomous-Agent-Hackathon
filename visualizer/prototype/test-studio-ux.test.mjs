@@ -115,3 +115,11 @@ test('Scene choices preview actual allowlisted room, material and equipment art'
  }
  assert.equal(describeSceneChoice('preset','custom'),null,'Custom is state, not an extra preset');
 });
+
+test('Studio keeps Back before its shelf title and Cinema beside preview status',()=>{
+ const html=readFileSync(new URL('./test-studio.html',import.meta.url),'utf8');
+ const controller=readFileSync(new URL('./test-studio.mjs',import.meta.url),'utf8');
+ assert.match(html,/<div class="launch-heading">\s*<button type="button" id="launch-back" hidden>[\s\S]*?<\/button>\s*<h2 id="catalog-heading"/);
+ assert.match(html,/<div class="preview-actions">\s*<button type="button" id="studio-cinema"[^>]*>Cinema mode<\/button>\s*<span id="transport-state"/);
+ assert.doesNotMatch(controller,/requestFullscreen|exitFullscreen/);
+});

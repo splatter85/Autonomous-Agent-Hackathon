@@ -7,6 +7,7 @@ import {classifyStudioEntry, DEFAULT_LIBRARY_VIEW, LAUNCH_FAMILIES, matchesLaunc
 import {mountStudioMusic} from './studio-music.mjs';
 import {anchorMusicVolume} from './music-volume-control.mjs';
 import {mountSceneChoiceTiles} from './scene-menu.mjs';
+import {createSimArrivalClock} from './sim-arrival-clock.mjs';
 
 const $ = id => document.getElementById(id);
 const viewer = $('viewer');
@@ -45,6 +46,11 @@ let launchPane = 'grid', launchFamily = '', launchEventOrigin = null;
 let launchReturn = {pane:'grid', focus:null};
 let commandError = false;
 let captureJob=null, bookmarkId=null;
+const automaticJobId='work.dispatch';
+let automaticPlayback=null, arrivalNote='', sceneSettingVersion=0;
+let arrivalState={running:false,rate:1,waiting:false,skipped:false};
+const arrivals=createSimArrivalClock({rates:[1,2,3,4],offer:offerFakeJob,
+  onChange(state){arrivalState=state;renderArrivals();}});
 const captures=[];
 const maxFrames=24;
 const batches={office:['office.passer-walking','office.passer-rolling','office.coffee','office.birthday'],
@@ -110,6 +116,7 @@ function syncSceneFields(state) {
 
 function stageSetting(key) {
   stagedFields.add(key);
+  ++sceneSettingVersion;
   renderStatus();
 }
 for (const key of sceneKeys) $('scene-' + key).addEventListener('change', () => stageSetting(key));
@@ -252,6 +259,79 @@ function speedOptions(capability) {
   return capability === true ? [0.5, 1, 2] : [];
 }
 
+function arrivalsAvailable() {
+  return !!bridge && snapshot?.ready===true && snapshot.source==='synthetic-only' &&
+    supported.has(automaticJobId) && !document.hidden;
+}
+
+function renderArrivals() {
+  const toggle=$('studio-arrival-toggle');
+  toggle.disabled=!arrivalState.running&&!arrivalsAvailable();
+  toggle.dataset.running=String(arrivalState.running);
+  setText(toggle,arrivalState.running?'Stop fake jobs':'Start fake jobs');
+  $('studio-arrival-rate').disabled=!arrivalState.running&&!arrivalsAvailable();
+  const text=!arrivalState.running?arrivalNote||'Off. Synthetic only.':
+    arrivalState.waiting ? 'One fake job waiting'+(arrivalState.skipped?'; extra arrivals skipped.':'.'):
+    'Fake jobs on.';
+  setText($('studio-arrival-status'),text);
+}
+
+function offerFakeJob() {
+  if(!arrivalsAvailable()||pending||captureJob||automaticPlayback)return false;
+  const api=bridge;
+  let state;
+  try { state=api.status(); } catch { return false; } // The regular connection observer reports the failure.
+  if(state.source!=='synthetic-only'||!state.ready||state.running||state.paused||state.error||
+    !Number.isSafeInteger(state.generation))return false;
+  const owner={api,generation:state.generation+1,preparing:true,settingsVersion:sceneSettingVersion};
+  automaticPlayback=owner;
+  // Directly invoke an existing synthetic Studio action. Do not change the
+  // selected library tile or lock the manual playback controls.
+  void Promise.resolve().then(()=>{
+    if(automaticPlayback!==owner||bridge!==api)return null;
+    return api.run(automaticJobId,studioEntryContext(eventsById.get(automaticJobId),context()));
+  }).then(result=>{
+    if(automaticPlayback!==owner||bridge!==api||!result)return;
+    owner.preparing=false;
+    if(owner.settingsVersion===sceneSettingVersion)stagedFields.clear();
+    acceptStatus(result);
+  }).catch(()=>{
+    if(automaticPlayback!==owner||bridge!==api)return;
+    automaticPlayback=null;arrivalNote='Fake jobs paused. Try a manual preview first.';
+    arrivals.stop();
+  });
+  return true;
+}
+
+function observeFakeJob(state) {
+  const owned=automaticPlayback;
+  if(owned){
+    if(state.generation!==owned.generation){
+      // A deliberate manual Play/Stop may have advanced the synthetic child.
+      // While an admission microtask is pending its old generation is expected.
+      if(!owned.preparing||state.generation!==owned.generation-1)automaticPlayback=null;
+    }else if(!owned.preparing&&!state.running&&!state.paused){
+      automaticPlayback=null;
+      if(state.error){arrivalNote='Fake jobs paused. Try a manual preview first.';arrivals.stop();}
+    }
+  }
+  if(arrivalState.running&&!automaticPlayback)arrivals.ready();
+}
+
+function stopFakeJobs({cancelPlayback=false}={}) {
+  const owned=automaticPlayback;
+  automaticPlayback=null;
+  arrivalNote='';
+  arrivals.stop();
+  if(cancelPlayback&&owned&&bridge===owned.api&&!captureJob){
+    try {
+      const state=bridge.status();
+      if(state.source==='synthetic-only'&&state.generation===owned.generation)acceptStatus(bridge.command('stop'));
+    } catch { arrivalNote='Fake jobs are off. Preview Stop was not confirmed.'; }
+  }
+  renderArrivals();
+}
+
 function renderStatus() {
   const state = snapshot || {};
   const capabilities = state.capabilities || {};
@@ -317,6 +397,7 @@ function renderStatus() {
     for (const button of $('catalog-list').querySelectorAll('button[data-event-id]')) button.disabled = locked;
     catalogLocked = locked;
   }
+  renderArrivals();
 }
 
 function acceptStatus(state) {
@@ -336,9 +417,11 @@ function acceptStatus(state) {
     renderSelection();
   }
   renderStatus();
+  observeFakeJob(state);
 }
 
 function failConnection(reason) {
+  stopFakeJobs();
   cancelCapture(false);
   ++operation;
   connectionError = true;
@@ -386,6 +469,7 @@ function readFrame() {
 }
 
 function loadFrame() {
+  stopFakeJobs();
   cancelCapture(false);
   ++operation;
   bridge = null;
@@ -417,6 +501,8 @@ async function perform(action, value) {
     const info=entryView(entry,settings);
     if(!info.verb){message=info.reason;renderStatus();return;}
   }
+  if(action==='play'||interrupts)automaticPlayback=null;
+  if(interrupts)arrivals.clearWaiting();
   const token = ++operation;
   const previousFocus = document.activeElement;
   commandError = false;
@@ -526,6 +612,39 @@ $('launch-back').addEventListener('click',()=>{
 });
 showLaunchPane('grid',{focus:false});
 
+const studioLayout=document.querySelector('.studio-layout'), cinemaButton=$('studio-cinema');
+let cinemaFocus=null;
+function setStudioCinema(enabled){
+  if((studioLayout.dataset.cinema==='true')===enabled)return;
+  if(enabled){
+    cinemaFocus=document.activeElement;
+    studioLayout.dataset.cinema='true';
+    cinemaButton.textContent='Exit cinema';
+    cinemaButton.title='Restore the editing layout (Esc)';
+    cinemaButton.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }else{
+    delete studioLayout.dataset.cinema;
+    cinemaButton.textContent='Cinema mode';
+    cinemaButton.title='Enlarge the preview in this window';
+    const restore=cinemaFocus instanceof HTMLElement&&cinemaFocus.isConnected&&
+      cinemaFocus!==document.body&&cinemaFocus.getClientRects().length&&!cinemaFocus.matches(':disabled');
+    (restore?cinemaFocus:cinemaButton).focus({preventScroll:true});
+    cinemaFocus=null;
+  }
+}
+function escapeStudioCinema(event){
+  if(studioLayout.dataset.cinema!=='true'||event.key!=='Escape'||event.defaultPrevented)return;
+  event.preventDefault();
+  setStudioCinema(false);
+}
+cinemaButton.addEventListener('click',()=>setStudioCinema(studioLayout.dataset.cinema!=='true'),{signal:volumeLayout.signal});
+document.addEventListener('keydown',escapeStudioCinema,{signal:volumeLayout.signal});
+viewer.addEventListener('load',()=>{
+  // Escape also works when the embedded SVG, rather than its toolbar, has focus.
+  viewer.contentDocument?.addEventListener('keydown',escapeStudioCinema,{signal:volumeLayout.signal});
+},{signal:volumeLayout.signal});
+
 $('search').addEventListener('input',()=>{
   if(launchPane!=='events') {
     openEvents('',{focus:false, preserveSearch:true});
@@ -549,16 +668,22 @@ for (const action of ['stop', 'reset']) $(action).addEventListener('click', () =
 });
 $('speed').addEventListener('change', () => void perform('speed', Number($('speed').value)));
 $('repeat').addEventListener('change', () => void perform('repeat', $('repeat').checked));
+$('studio-arrival-rate').addEventListener('change',()=>arrivals.setRate(Number($('studio-arrival-rate').value)));
+$('studio-arrival-toggle').addEventListener('click',()=>{
+  if(arrivalState.running){stopFakeJobs({cancelPlayback:true});return;}
+  if(!arrivalsAvailable())return;
+  arrivalNote='';arrivals.start();
+});
 $('retry-viewer').addEventListener('click', loadFrame);
 viewer.addEventListener('load', readFrame);
 function startPolling() {
   clearInterval(timer);
   timer = setInterval(readFrame, 250);
 }
-window.addEventListener('pagehide', event => {clearInterval(timer);cancelCapture(true);music.stop();if(!event.persisted){volumeLayout.abort();music.dispose();}});
+window.addEventListener('pagehide', event => {clearInterval(timer);stopFakeJobs({cancelPlayback:true});cancelCapture(true);music.stop();if(!event.persisted){volumeLayout.abort();music.dispose();}});
 window.addEventListener('pageshow', startPolling);
 document.addEventListener('visibilitychange', () => {
-  if(document.hidden)cancelCapture(true);
+  if(document.hidden){stopFakeJobs({cancelPlayback:true});cancelCapture(true);}
   if (!document.hidden) {
     if (!bridge && !connectionError) connectionDeadline = Date.now() + 30000;
     readFrame();
@@ -634,6 +759,7 @@ async function captureFrames(kind){
     setText($('capture-feedback'),'Clear captured frames before adding more. The tray holds '+maxFrames+'.');return;
   }
   const job={token:++operation}, settings={...context(),sound:false};
+  automaticPlayback=null;
   captureJob=job;pending=true;commandError=false;music.setCapture(true);
   const previousFocus=document.activeElement;
   renderStatus();

@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createSimArrivalClock,SIM_ARRIVAL_RATES} from './sim-arrival-clock.mjs';
 
-function synthetic(){
+function synthetic(rates){
  const pending=new Map(), dated=[], changes=[];
  let next=0,ready=true;
  const clock=createSimArrivalClock({
+  rates,
   offer(){dated.push(ready);return ready;},
   onChange(value){changes.push(value);},
   setTimer(fn,ms){pending.set(++next,{fn,ms});return next;},
@@ -38,6 +39,24 @@ test('Synthetic rates 1x–8x pace recurring arrivals, not animations',()=>{
   stale();assert.equal(dated.length,before+2);
   assert.equal(pending.size,0);
  }
+});
+
+test('Studio can constrain the shared timer to 1x–4x and discard one deferred arrival without stopping it',()=>{
+ const {clock,pending,changes,dated,tick,ready}=synthetic([1,2,3,4]);
+ assert.equal(clock.setRate(8),false);
+ assert.equal(clock.setRate(4),true);
+ assert.equal(pending.size,0);
+ clock.start();
+ assert.equal([...pending.values()][0].ms,15_000);
+ ready(false);tick();assert.equal(changes.at(-1).waiting,true);
+ assert.equal(clock.clearWaiting(),true);
+ assert.equal(clock.running(),true);
+ ready(true);
+ assert.equal(clock.ready(),false);
+ assert.deepEqual(dated,[true,false]);
+ tick();
+ assert.deepEqual(dated,[true,false,true]);
+ clock.stop();
 });
 
 test('Only one arrival can wait for a busy preview; Stop cancels it and changing pace never submits one',()=>{
