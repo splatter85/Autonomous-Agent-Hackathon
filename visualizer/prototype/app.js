@@ -336,11 +336,13 @@ function punctuate(kind,id,allowed=true){
 let presentationCamera=createPresentationCamera();
 const statusButtons=all('[data-status-target]');
 const physicalStatus=createPhysicalStatus({svg,container:$('.stage-wrap'),buttons:statusButtons});
-let autoCinematics=!STUDIO_MODE&&savedAppearance.autoCinematics!==false,presentationWork=null;
+// The normal Viewer stays wide. Studio may explicitly rehearse a closeup.
+let autoCinematics=false,presentationWork=null;
 let presentationPointer=null,presentationReleaseAt=Infinity,presentationHover=false;
 function presentationReduced(){return motionPreference.matches||$('#reduced-motion').checked;}
 function syncPresentationControl(){
  const button=$('#auto-cinematics'),reduced=presentationReduced();
+ button.hidden=!STUDIO_MODE;
  button.setAttribute('aria-pressed',String(autoCinematics));
  button.textContent=autoCinematics?(reduced?'Auto closeups paused':'Auto closeups on'):'Auto closeups off';
  button.title=reduced?'Automatic closeups pause for reduced motion.':autoCinematics?'Occasional closeups. Turn off to keep the wide view.':'Turn on occasional closeups during work and quiet desk moments.';
@@ -365,7 +367,7 @@ function physicalPresentationTarget(target){return target?.closest?.('#desk-obje
 function presentationInteraction(){const button=$('#desk-object-action');return presentationPointer!==null||!!presentationHover||!button.hidden&&document.activeElement===button||!!document.activeElement?.matches?.('[data-status-target]');}
 function updatePresentation({ambientIdle=false,officeQuiet=false}={}){
  if(presentationPointer!==null&&animationTime>=presentationReleaseAt)interruptPresentation('pointer-release');
- const enabled=autoCinematics&&!presentationReduced()&&!disposed&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&!workInspectOpen&&missingActiveArtwork.size===0&&demoTransport!=='stopped'&&!$('#hide-art').checked&&
+ const enabled=STUDIO_MODE&&autoCinematics&&!presentationReduced()&&!disposed&&!paused&&!document.hidden&&!manualOverride&&!appearanceLoading&&!workInspectOpen&&missingActiveArtwork.size===0&&demoTransport!=='stopped'&&!$('#hide-art').checked&&
   (observation||!state.director&&!state.continuity&&!extraIntakeBusy)&&
   (!observation&&!attachedSource||!!attachedSource&&feedStatus==='current'&&deskSourceReady());
  const safeWork=enabled&&busy&&!observation&&!extraIntakeBusy&&presentationWork&&workPace({demoState:state})===1&&held.pen&&propPoses.pen?.visible&&propPoses.paper?.visible&&!held.paper?presentationWork:null;
@@ -377,7 +379,8 @@ function updatePresentation({ambientIdle=false,officeQuiet=false}={}){
  applyPresentation(presentationCamera.step(animationTime+studioCameraOffset,{character,room,enabled,shot,interactionActive:presentationInteraction()}));
 }
 listen($('#auto-cinematics'),'click',()=>{
- autoCinematics=!autoCinematics;preferences.save({autoCinematics});syncPresentationControl();
+ if(!STUDIO_MODE)return;
+ autoCinematics=!autoCinematics;syncPresentationControl();
  interruptPresentation('preference',{force:true});
 });
 listen(document,'pointerdown',event=>{

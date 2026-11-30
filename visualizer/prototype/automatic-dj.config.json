@@ -1,13 +1,225 @@
 {
   "version": 1,
   "groups": {
-    "calm": ["pneumatic-nocturne", "brass-and-bakelite"],
-    "ramp": ["brass-and-bakelite", "pneumatic-nocturne"],
-    "high": ["night-shift-relay", "brass-and-bakelite"]
+    "calm": [
+      "local-RX19kvWQJjzSeixAT6zxVJmJZ2LAMX7Ohi2F9t6qJwk",
+      "local-m9YbpN0pMoApT3QX9-PxN-2EvQf4CPpgIvIzmdwCbVA",
+      "local-Ol_pb5Eln5lOyQzpuE7o7fOsQva9CoXcmjzHw_zLMnU",
+      "local-Sr26eQNrApEWaNIBBrS-ZTkfV-mtx88IWl8-Xr4aI7c",
+      "local-1GVnzhqGb0hh5rMpbB6S0hm26X1aVHm04QmvCpn9VPk",
+      "local-h4NM6o3gyyPf3rH4Jb8ek0Vq1vJUAIJa6UCnUrZCSrY",
+      "local-uurc5wtMH_0dVcVOvRomWGzYPLnAcZgMwyE_Z-3nnJ4"
+    ],
+    "ramp": [
+      "local-JjrMvoCUqwuJGe7W8UT2S7OL3dLIbv_mDUc6RVcE9XQ",
+      "local-0BzwHUFxUOpsUrMw05pMpEhamm7je9nVBAFHqQRAa6o",
+      "local-ldD2SrTJEkSVLXBD7QIFiS9oL_zD1wfozWVxVHfVUx0",
+      "local-UovefWo1CwPFyAnDyYd4lwwM1rTc5sqtbDBYJjraTAQ",
+      "local-cCjvAdwgwscs5FSALJ1fzrN6PME6dU4gP_QKDQ3Zx1s",
+      "local-UZHp9wKmrTIm0mgOE7PdhoixLPR05L34UYCk33_R1Hc",
+      "local-Dn5zWCHaBKErtTHgtVTDa8J9NsKpnK1uN10P0zPVxB8",
+      "local--tW1LyJTsZy5MWnA_Xcik1ZGUh928-y6ecb_nM9w8b4",
+      "local-6Pf3VIVEBky5RPdlWjR44S0WNQFpOFqJked473Gv60w",
+      "local-CjKez1KLR5UsQFD43VZVQUu1q8x3qN8iFY85HteJFwE",
+      "local-5u9WQSY4R5EwPk8K9SOGC7gTvI9ZzXEnbUN3L9wwuhU",
+      "local-rLy8akMSMIa1PX6Fo5xDUViUo4hP8ABad_EeLFMiyZA",
+      "local-XpQMOL4vcvAcQL-5ZPWokcxHQY8rX5svE1EKdZg_h8U"
+    ],
+    "high": [
+      "local-R7B9hqIZg9umeRhjxJFFhPzhMetgFeBpHsatJ2qg7A4",
+      "local--IVZOK3eLGsTpFzdgjsEm9vY3McsKd26UDjqQxFFC4s",
+      "local-Ho603XybRHpC3eJmNQsi8CPuMD-QiQONRdnnv3NI5ec",
+      "local-8i388YnZzsP_D4xEWQrrzp9rDFgSMRcEqIJL8Fe44yc",
+      "local-c4qu5l-x6tErzyeZ81PuZAhncl0xm7hZ47OywDq6fG0"
+    ]
+  },
+  "country": {
+    "tracks": [
+      "local-EvysU6cHSoM97ttGv9cGOXJbhusG0Y4PqVTor1mZYoQ",
+      "local-VjUfBVZKs3CI8xEvISQwRafJz-vUn8Y6ZsIRtV39Ryo",
+      "local-bpOm32mj8-dLc51yEc5e0tPwvFz-ljoAm3FaiuDAnWo",
+      "local-HU7KumoACe2bErx5q_oCIRoVZVpD4W6EeuNlAmf1K4k"
+    ],
+    "during": [
+      "calm",
+      "ramp",
+      "high"
+    ]
+  },
+  "boy-band": {
+    "tracks": [
+      "local-W7Q18GGmS2KHY1TaIoS4Ts4DZ53QaJTjR5qpZe306ws",
+      "local-DnFygLdcp9T1lxnJPwZuXm7qlu_Z-F14NLDj_SrMxNs"
+    ],
+    "during": [
+      "calm",
+      "ramp",
+      "high"
+    ]
+  },
+  "k-pop": {
+    "tracks": [],
+    "during": [
+      "calm",
+      "ramp",
+      "high"
+    ]
   },
   "tracks": [
-    {"id":"pneumatic-nocturne","src":"music/pneumatic-nocturne.mp3","label":"Pneumatic Nocturne (original demo score)"},
-    {"id":"brass-and-bakelite","src":"music/brass-and-bakelite.mp3","label":"Brass & Bakelite (original demo score)"},
-    {"id":"night-shift-relay","src":"music/night-shift-relay.mp3","label":"Night Shift Relay (original demo score)"}
+    {
+      "id": "local-RX19kvWQJjzSeixAT6zxVJmJZ2LAMX7Ohi2F9t6qJwk",
+      "src": "music/local-RX19kvWQJjzSeixAT6zxVJmJZ2LAMX7Ohi2F9t6qJwk.mp3",
+      "label": "01 - Chill Trance - 08 The Last Train"
+    },
+    {
+      "id": "local-m9YbpN0pMoApT3QX9-PxN-2EvQf4CPpgIvIzmdwCbVA",
+      "src": "music/local-m9YbpN0pMoApT3QX9-PxN-2EvQf4CPpgIvIzmdwCbVA.mp3",
+      "label": "02 - Chill Trance - 07 Somewhere to Start"
+    },
+    {
+      "id": "local-Ol_pb5Eln5lOyQzpuE7o7fOsQva9CoXcmjzHw_zLMnU",
+      "src": "music/local-Ol_pb5Eln5lOyQzpuE7o7fOsQva9CoXcmjzHw_zLMnU.mp3",
+      "label": "03 - Chart Trials - Modern Rap - Leave It Ringing · v1"
+    },
+    {
+      "id": "local-Sr26eQNrApEWaNIBBrS-ZTkfV-mtx88IWl8-Xr4aI7c",
+      "src": "music/local-Sr26eQNrApEWaNIBBrS-ZTkfV-mtx88IWl8-Xr4aI7c.mp3",
+      "label": "04 - Secret Season"
+    },
+    {
+      "id": "local-1GVnzhqGb0hh5rMpbB6S0hm26X1aVHm04QmvCpn9VPk",
+      "src": "music/local-1GVnzhqGb0hh5rMpbB6S0hm26X1aVHm04QmvCpn9VPk.mp3",
+      "label": "05 - Copper Signal"
+    },
+    {
+      "id": "local-h4NM6o3gyyPf3rH4Jb8ek0Vq1vJUAIJa6UCnUrZCSrY",
+      "src": "music/local-h4NM6o3gyyPf3rH4Jb8ek0Vq1vJUAIJa6UCnUrZCSrY.mp3",
+      "label": "06 - Blue Theory"
+    },
+    {
+      "id": "local-uurc5wtMH_0dVcVOvRomWGzYPLnAcZgMwyE_Z-3nnJ4",
+      "src": "music/local-uurc5wtMH_0dVcVOvRomWGzYPLnAcZgMwyE_Z-3nnJ4.mp3",
+      "label": "07 - Thunder Surge"
+    },
+    {
+      "id": "local-JjrMvoCUqwuJGe7W8UT2S7OL3dLIbv_mDUc6RVcE9XQ",
+      "src": "music/local-JjrMvoCUqwuJGe7W8UT2S7OL3dLIbv_mDUc6RVcE9XQ.mp3",
+      "label": "01 - Deep Research R5 - Concrete Teeth"
+    },
+    {
+      "id": "local-0BzwHUFxUOpsUrMw05pMpEhamm7je9nVBAFHqQRAa6o",
+      "src": "music/local-0BzwHUFxUOpsUrMw05pMpEhamm7je9nVBAFHqQRAa6o.mp3",
+      "label": "02 - Vocal Bass R4 - 03 Keep Me Guessing"
+    },
+    {
+      "id": "local-ldD2SrTJEkSVLXBD7QIFiS9oL_zD1wfozWVxVHfVUx0",
+      "src": "music/local-ldD2SrTJEkSVLXBD7QIFiS9oL_zD1wfozWVxVHfVUx0.mp3",
+      "label": "03 - Bangers R2 - 06 Stay for the Next One vocal · v2"
+    },
+    {
+      "id": "local-UovefWo1CwPFyAnDyYd4lwwM1rTc5sqtbDBYJjraTAQ",
+      "src": "music/local-UovefWo1CwPFyAnDyYd4lwwM1rTc5sqtbDBYJjraTAQ.mp3",
+      "label": "04 - Bangers R2 - 05 Better as We Go vocal · v1"
+    },
+    {
+      "id": "local-cCjvAdwgwscs5FSALJ1fzrN6PME6dU4gP_QKDQ3Zx1s",
+      "src": "music/local-cCjvAdwgwscs5FSALJ1fzrN6PME6dU4gP_QKDQ3Zx1s.mp3",
+      "label": "05 - Hackathon vocal - Better as We Go · v1"
+    },
+    {
+      "id": "local-UZHp9wKmrTIm0mgOE7PdhoixLPR05L34UYCk33_R1Hc",
+      "src": "music/local-UZHp9wKmrTIm0mgOE7PdhoixLPR05L34UYCk33_R1Hc.mp3",
+      "label": "06 - Hackathon vocal - One Good Question · v4"
+    },
+    {
+      "id": "local-Dn5zWCHaBKErtTHgtVTDa8J9NsKpnK1uN10P0zPVxB8",
+      "src": "music/local-Dn5zWCHaBKErtTHgtVTDa8J9NsKpnK1uN10P0zPVxB8.mp3",
+      "label": "07 - Planner Mix - Chill Trance - Stay Until the Light · v1"
+    },
+    {
+      "id": "local--tW1LyJTsZy5MWnA_Xcik1ZGUh928-y6ecb_nM9w8b4",
+      "src": "music/local--tW1LyJTsZy5MWnA_Xcik1ZGUh928-y6ecb_nM9w8b4.mp3",
+      "label": "08 - Club Trance - Stay for the Morning · v1"
+    },
+    {
+      "id": "local-6Pf3VIVEBky5RPdlWjR44S0WNQFpOFqJked473Gv60w",
+      "src": "music/local-6Pf3VIVEBky5RPdlWjR44S0WNQFpOFqJked473Gv60w.mp3",
+      "label": "09 - Turbo Storm Remix"
+    },
+    {
+      "id": "local-CjKez1KLR5UsQFD43VZVQUu1q8x3qN8iFY85HteJFwE",
+      "src": "music/local-CjKez1KLR5UsQFD43VZVQUu1q8x3qN8iFY85HteJFwE.mp3",
+      "label": "10 - Voltage Rocket"
+    },
+    {
+      "id": "local-5u9WQSY4R5EwPk8K9SOGC7gTvI9ZzXEnbUN3L9wwuhU",
+      "src": "music/local-5u9WQSY4R5EwPk8K9SOGC7gTvI9ZzXEnbUN3L9wwuhU.mp3",
+      "label": "11 - Thunder Surge"
+    },
+    {
+      "id": "local-rLy8akMSMIa1PX6Fo5xDUViUo4hP8ABad_EeLFMiyZA",
+      "src": "music/local-rLy8akMSMIa1PX6Fo5xDUViUo4hP8ABad_EeLFMiyZA.mp3",
+      "label": "12 - Burning Pulse"
+    },
+    {
+      "id": "local-XpQMOL4vcvAcQL-5ZPWokcxHQY8rX5svE1EKdZg_h8U",
+      "src": "music/local-XpQMOL4vcvAcQL-5ZPWokcxHQY8rX5svE1EKdZg_h8U.mp3",
+      "label": "13 - Hackathon L1 Find a rhythm · v3"
+    },
+    {
+      "id": "local-R7B9hqIZg9umeRhjxJFFhPzhMetgFeBpHsatJ2qg7A4",
+      "src": "music/local-R7B9hqIZg9umeRhjxJFFhPzhMetgFeBpHsatJ2qg7A4.mp3",
+      "label": "01 - Club Trance - Find Me in the Crowd · v1"
+    },
+    {
+      "id": "local--IVZOK3eLGsTpFzdgjsEm9vY3McsKd26UDjqQxFFC4s",
+      "src": "music/local--IVZOK3eLGsTpFzdgjsEm9vY3McsKd26UDjqQxFFC4s.mp3",
+      "label": "02 - Turbo Storm"
+    },
+    {
+      "id": "local-Ho603XybRHpC3eJmNQsi8CPuMD-QiQONRdnnv3NI5ec",
+      "src": "music/local-Ho603XybRHpC3eJmNQsi8CPuMD-QiQONRdnnv3NI5ec.mp3",
+      "label": "03 - Thunder Storm"
+    },
+    {
+      "id": "local-8i388YnZzsP_D4xEWQrrzp9rDFgSMRcEqIJL8Fe44yc",
+      "src": "music/local-8i388YnZzsP_D4xEWQrrzp9rDFgSMRcEqIJL8Fe44yc.mp3",
+      "label": "04 - Rapid Velocity"
+    },
+    {
+      "id": "local-c4qu5l-x6tErzyeZ81PuZAhncl0xm7hZ47OywDq6fG0",
+      "src": "music/local-c4qu5l-x6tErzyeZ81PuZAhncl0xm7hZ47OywDq6fG0.mp3",
+      "label": "05 - Hackathon B2 Collaborative energy · v3"
+    },
+    {
+      "id": "local-EvysU6cHSoM97ttGv9cGOXJbhusG0Y4PqVTor1mZYoQ",
+      "src": "music/local-EvysU6cHSoM97ttGv9cGOXJbhusG0Y4PqVTor1mZYoQ.mp3",
+      "label": "01 - Planner Mix - Country Rap - Take the Long Way · v1"
+    },
+    {
+      "id": "local-VjUfBVZKs3CI8xEvISQwRafJz-vUn8Y6ZsIRtV39Ryo",
+      "src": "music/local-VjUfBVZKs3CI8xEvISQwRafJz-vUn8Y6ZsIRtV39Ryo.mp3",
+      "label": "02 - Country Bass Research - Come On Through"
+    },
+    {
+      "id": "local-bpOm32mj8-dLc51yEc5e0tPwvFz-ljoAm3FaiuDAnWo",
+      "src": "music/local-bpOm32mj8-dLc51yEc5e0tPwvFz-ljoAm3FaiuDAnWo.mp3",
+      "label": "03 - Country Bass Research - Back Road Bounce"
+    },
+    {
+      "id": "local-HU7KumoACe2bErx5q_oCIRoVZVpD4W6EeuNlAmf1K4k",
+      "src": "music/local-HU7KumoACe2bErx5q_oCIRoVZVpD4W6EeuNlAmf1K4k.mp3",
+      "label": "04 - Slow Backroads"
+    },
+    {
+      "id": "local-W7Q18GGmS2KHY1TaIoS4Ts4DZ53QaJTjR5qpZe306ws",
+      "src": "music/local-W7Q18GGmS2KHY1TaIoS4Ts4DZ53QaJTjR5qpZe306ws.mp3",
+      "label": "01 - Boy Band Research - Almost Left Without You"
+    },
+    {
+      "id": "local-DnFygLdcp9T1lxnJPwZuXm7qlu_Z-F14NLDj_SrMxNs",
+      "src": "music/local-DnFygLdcp9T1lxnJPwZuXm7qlu_Z-F14NLDj_SrMxNs.mp3",
+      "label": "02 - Boy Band Research - Say It With Your Eyes"
+    }
   ]
 }
