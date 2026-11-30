@@ -2,6 +2,19 @@
 
 A receiving desk run by four Hermes Agent chats. Supplier email (through a local Mailpit sandbox) and desk drops land in one inbox. **Intake**, which can only read and write files, turns each item into a work order. The **Worker** reconciles the packing slip, purchase order and dock count, writes a receiving report and replies in the same email thread. The **Director** advises and **Continuity** watches for stalls. A model-free monitor wakes the roles. An owner STOP halts the desk.
 
+## Judge quick start (Windows, double click)
+
+Status: new; tested with stand-ins for Hermes, Docker, the gateway and the Viewer only, not yet on a real machine.
+
+Double-click **`Start Agent Desk (Hermes).cmd`** in the repository folder. It uses the same setup pieces as `Setup.cmd --start` below, in one console page, and the window stays open at the end:
+
+1. **Hermes (you).** The page asks you to start Hermes and choose your model provider in Hermes yourself: `hermes model` (choose OpenRouter, the tested route, and enter your own key there), then `hermes gateway ensure`, or the same in Hermes Desktop. The page never asks for, reads or stores a key. Press Enter when done.
+2. **Checks.** 64-bit Python 3.12+, the pinned packages (installed if missing), Docker running and the pinned Mailpit image (pulled if missing), Hermes v0.23.4, the provider Hermes names (`hermes config get model.provider`, a name only), and a gateway that answers. Every gap is listed with its fix, and nothing is set up until all pass.
+3. **Setup.** The desk at `%USERPROFILE%\AgentDesk\judge-desk` (outside the repository; `--desk PATH` for another), Mailpit on loopback only (Compose project `agentware-judge`), the four role sessions, the per-desk owner key, one inbox watcher and one monitor, and one enrollment message per role. Midway it asks you once to enter your key for the new Intake profile: `hermes -p agentware-v15-work-intake model`.
+4. **READY** appears only after the Viewer answers and a final check has seen the sessions read back, every enrollment turn completed, the watcher and monitor running and Mailpit answering on loopback. The page then gives the three commands to run the sample (sign start, send, check) and one bounded, read-only agent prompt with where to paste it. If anything is missing it prints `NOT READY` with one `NEXT STEP` and starts nothing more.
+
+Double-clicking it again is safe: it reuses the desk, the sessions, the processes and the Viewer, and sends no enrollment message twice. Step times are in `<desk>\.launch\judge-timing.json`; see [judge setup timing](docs/JUDGE_SETUP_TIMING.md). Options: `--provider NAME --model MODEL` for another provider, `--allow-other-hermes` to try an untested Hermes version.
+
 ## Quick start (Windows)
 
 Status: tested in parts, not yet as a whole. `Setup.cmd` was run without Mailpit. `setup/enroll.py` was run end to end against a throwaway Hermes home with no model key. The sample email send was tested with a stand-in SMTP server. `Setup.cmd --start` was run end to end (without Mailpit) against a throwaway Hermes home with its own gateway and a stand-in model server: READY, a second run that reused everything, and a run under an owner STOP that left it in place; no real model has answered its enrollment messages yet. The watcher, monitor and roles are the ones from the live runs. Nobody has yet followed this path with a real key on a clean machine, and the setup time is an estimate.

@@ -30,7 +30,7 @@ Setup records the environment the desk was made with (HERMES_HOME, ETHOS_OWNER_H
 HERMES_BIN, AGENTWARE_COMPOSE_PROJECT, when set) in DESK/.launch/env.json; a double click, which has none of
 them, applies them first. A launcher run from a wrapper that sets them records them the same way.
 
-Progress and failures go to DESK/.launch/launch.log; a failure also shows a short message box with the next
+Progress, failures and step times ("time Mailpit: 2.1 s ok") go to DESK/.launch/launch.log; a failure also shows a short message box with the next
 step, and a finished start shows "Desk ready" with the Run state and, when Run is off, the sign-start command.
 No key or secret is written. Prose shows the Windows user folder as "~"; pasteable commands use
 command_path (relative to the repository folder, the launcher's working folder, else the full path).
@@ -538,34 +538,56 @@ def hide_consoles():
 
 # --- the two entries ------------------------------------------------------------------------------
 
+@contextlib.contextmanager
+def timed(log, name: str, rows: list | None = None):
+    """Log how long one step took ("time NAME: 1.2 s ok"), also when it fails; append a row to `rows`."""
+    began = time.monotonic()
+    status = 'failed'
+    try:
+        yield
+        status = 'ok'
+    finally:
+        seconds = round(time.monotonic() - began, 1)
+        log(f'time {name}: {seconds:.1f} s {status}')
+        if rows is not None:
+            rows.append({'step': name, 'seconds': seconds, 'status': status})
+
+
 def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
     lock = acquire_lock(desk)
     if lock is None:
         notify(f'{DISPLAY_NAME} is already starting this desk. The Viewer window opens when it is ready.\n\n'
                'Progress: .launch/launch.log in the desk folder.')
         return 0
+    began = time.monotonic()
     try:
         log(f'{DISPLAY_NAME}: desk {shown_path(desk)}')
         refuse_live_desk(desk)
-        mailpit = ensure_mailpit(desk, args, log)
-        ensure_gateways(desk, log)
-        ensure_viewer(desk, args.port, mailpit, log, viewer=getattr(args, 'viewer', None),
-                      viewer_current=getattr(args, 'viewer_current', None))
-        how = opener(viewer_url(args.port), desk)
+        with timed(log, 'Mailpit'):
+            mailpit = ensure_mailpit(desk, args, log)
+        with timed(log, 'Hermes gateways'):
+            ensure_gateways(desk, log)
+        with timed(log, 'Viewer'):
+            ensure_viewer(desk, args.port, mailpit, log, viewer=getattr(args, 'viewer', None),
+                          viewer_current=getattr(args, 'viewer_current', None))
+            how = opener(viewer_url(args.port), desk)
         log(f'Viewer opened ({"its own Edge window" if how == "edge" else "default browser"})')
         if how != 'edge':
             notify('Microsoft Edge was not found, so the Viewer opened in your default browser instead '
                    f'({viewer_url(args.port)}).')
-        state = start_desk(desk, args, log)
+        with timed(log, 'Desk (watcher, monitor, start steps)'):
+            state = start_desk(desk, args, log)
         log(f'desk {state}; done')
     finally:
         lock.close()  # before the closing box: an unanswered box must not block the next double click
-    ready(desk, log, notify)
+    ready(desk, log, notify, port=args.port)
+    log(f'time launch total: {time.monotonic() - began:.1f} s')
     return 0
 
 
-def ready(desk: Path, log, notify=message):
-    """Log observed readiness and Run state without a box or changing any process or control."""
+def readiness(desk: Path, port: int | None = None) -> tuple[str | None, list[str]]:
+    """(Run line, problems) as observed now, read only. Run line None: the Run state could not be read.
+    With `port`, the Viewer must answer there too."""
     import inbox
     import monitor
     import objectives
@@ -576,8 +598,7 @@ def ready(desk: Path, log, notify=message):
         if not isinstance(run, dict) or type(run.get('enabled')) is not bool or type(run.get('owner_hold')) is not bool:
             raise ValueError('unknown Run state')
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        log('Desk not ready: the Run state could not be read; check the Viewer and .launch/launch.log')
-        return
+        return None, ['the Run state could not be read']
     problems = []
     task = current.get('current_task')
     if run['owner_hold']:
@@ -616,6 +637,17 @@ def ready(desk: Path, log, notify=message):
             problems.append('inbox watcher presence is unverified (no active process guard)')
     except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error, subprocess.SubprocessError):
         problems.append('monitor or inbox watcher status could not be verified')
+    if port is not None and not viewer_answers(port):
+        problems.append(f'the Viewer does not answer on {viewer_base(port)}')
+    return run_line, problems
+
+
+def ready(desk: Path, log, notify=message, port: int | None = None):
+    """Log observed readiness and Run state without a box or changing any process or control."""
+    run_line, problems = readiness(desk, port)
+    if run_line is None:
+        log('Desk not ready: the Run state could not be read; check the Viewer and .launch/launch.log')
+        return
     if problems:
         log('Desk not ready: ' + '; '.join(problems) + '. ' + run_line
             + f'. Check .start/*.log and double-click {DISPLAY_NAME} again.')
