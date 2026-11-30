@@ -690,6 +690,37 @@ class MonitorTest(unittest.TestCase):
 
     # --- ECH-6 H-04: the offer recomputes the archived package -------------------------------------
 
+    # --- spool visibility: a dead watcher and a long-held archive are attention, never acted on -----
+
+    def write_held(self, updated, held):
+        (self.root / '.inbox-held.json').write_text(json.dumps(
+            {'schema': 'ethos.inbox-held.v1', 'updated': updated, 'held': held}), encoding='utf-8')
+
+    def test_spool_attention_reports_a_watcher_that_is_not_running(self):
+        issues = [item['issue'] for item in monitor.spool_attention(self.root)]
+        self.assertEqual(len(issues), 1)
+        self.assertIn('inbox watcher is not running', issues[0])
+
+    def test_spool_attention_shows_an_item_held_over_five_minutes_with_its_reason(self):
+        now = time.time()
+        self.write_held(now - 1, [{'number': '000030', 'reason': 'held: package differs', 'since': now - 600},
+                                  {'number': '000031', 'reason': 'settling', 'since': now - 30}])
+        found = monitor.spool_attention(self.root, now)  # a fresh list: the watcher is passing
+        self.assertEqual([(item['item'], item['reason'], item['held_minutes']) for item in found],
+                         [('000030', 'held: package differs', 10)])
+        self.assertIn('PUB-01', found[0]['issue'])
+
+    def test_spool_attention_reports_a_live_watcher_that_stopped_scanning(self):
+        import inbox
+        from local_files import process_lock
+        now = time.time()
+        self.write_held(now - 900, [])
+        with process_lock(self.root / inbox.WATCH_GUARD):
+            found = monitor.spool_attention(self.root, now)
+        self.assertEqual([item['issue'] for item in found],
+                         ['inbox watcher is running but has not finished a scan recently'])
+        self.assertEqual(found[0]['minutes_since_scan'], 15)
+
     def archive_through_the_spool(self, number, attachments=None):
         import inbox
         item = self.root / 'inbox' / number
@@ -739,7 +770,16 @@ class MonitorTest(unittest.TestCase):
                 if owner_stop:
                     self.desk(run=False, hold=True)
 
+        real_write = monitor.write_json
+        self.child_records = []
+
+        def write_json(path, data, **kw):
+            if path.name == monitor.CHILD and data.get('state') == 'running':
+                self.child_records.append(data['records'])
+            return real_write(path, data, **kw)
+
         with (patch.object(monitor, 'time', SimpleNamespace(monotonic=lambda: elapsed, time=time.time)),
+              patch.object(monitor, 'write_json', write_json),
               patch.object(monitor.asyncio, 'sleep', advance),
               patch.object(monitor.owner_controls, 'chat_events', return_value=[]),
               patch.object(monitor.Gateway, 'open', return_value=gateway)):
@@ -751,6 +791,9 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(scans, [0.0, 12.0])
         self.assertEqual([params['session_id'] for _, params in submits], [WORKER])
         self.assertIn('worker:order:000001', self.receipts())
+        # No inbox watcher runs in this fixture: the Intake record carries that as attention.
+        self.assertTrue(any('inbox watcher is not running' in item['issue']
+                            for item in self.child_records[-1]['intake']['attention']))
 
     def test_archive_during_role_observation_is_not_missed(self):
         scans, submits = self.watch_until_archive_rescan(during_scan=True)

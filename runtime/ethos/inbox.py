@@ -746,8 +746,31 @@ def rebind(root: Path, number: str) -> dict:
             **(evidence if new_status == 'bound' else {'check': evidence})}
 
 
+HELD_RECORD = '.inbox-held.json'  # the watcher's current held list; the monitor reads it for attention
+
+
+def write_held(root: Path, held: list, now: float | None = None) -> None:
+    """Record what the archive is holding now, each with the time it was first seen held.
+
+    The watcher's stdout is not watched by anyone; this file is what the monitor reads to show an
+    item held long enough to stall every later item behind it (PUB-01). A number keeps its first
+    `since` while it stays held, across watcher restarts too.
+    """
+    now = time.time() if now is None else now
+    try:
+        previous = json.loads((root / HELD_RECORD).read_bytes()).get('held') or []
+        first = {row['number']: row['since'] for row in previous
+                 if isinstance(row, dict) and isinstance(row.get('number'), str)
+                 and type(row.get('since')) in (int, float)}
+    except (OSError, ValueError, AttributeError, TypeError):
+        first = {}
+    rows = [{'number': row['number'], 'reason': row['reason'], 'since': first.get(row['number'], now)}
+            for row in held]
+    write_json(root / HELD_RECORD, {'schema': 'ethos.inbox-held.v1', 'updated': now, 'held': rows}, replace=True)
+
+
 def run_loop(root: Path, mail, action: str) -> None:
-    reported = None
+    reported, last_error = None, None
     while True:
         if action == 'watch' and (root / STOP_MARKER).exists():
             (root / STOP_MARKER).unlink(missing_ok=True)
@@ -761,10 +784,22 @@ def run_loop(root: Path, mail, action: str) -> None:
                     or result.get('quarantined') or standing != reported):
                 print(json.dumps(result), flush=True)  # a standing problem is reported once, not every 2 s
             reported = standing
+            if action == 'watch':
+                write_held(root, result.get('held') or [])
+            last_error = None
         except SCAN_ERRORS as exc:  # e.g. the scan lock is busy: report it, try again next pass
             if action == 'scan':
                 raise
             print(f'Inbox scan did not finish: {exc}', file=sys.stderr, flush=True)
+        except Exception as exc:  # an unexpected fault must not end the watcher: log it, retry next pass
+            if action == 'scan':
+                raise
+            import traceback
+            error = f'{type(exc).__name__}: {exc}'
+            if error != last_error:  # logged once while it repeats, not every 2 s
+                print(f'Inbox scan failed unexpectedly; retrying: {error}', file=sys.stderr, flush=True)
+                traceback.print_exc(file=sys.stderr)
+            last_error = error
         if action == 'scan':
             return
         time.sleep(2)

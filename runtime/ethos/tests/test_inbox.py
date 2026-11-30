@@ -532,6 +532,40 @@ class InboxTest(unittest.TestCase):
             result = self.run_inbox('scan')
         self.assertEqual(result['archived'], ['000001'])
 
+    def test_the_watcher_survives_an_unexpected_fault_and_records_its_held_list(self):
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest import mock
+        inbox = load_inbox()
+        calls = []
+
+        def fake_scan(root, mail):
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError('surprise')  # not in SCAN_ERRORS: it used to end the watcher
+            if len(calls) == 3:
+                (root / inbox.STOP_MARKER).write_text('stop\n')
+            return {'saved': [], 'archived': [], 'failed': [], 'waiting': ['000001'],
+                    'held': [{'number': '000001', 'reason': 'settling'}]}
+        err = io.StringIO()
+        with mock.patch.object(inbox, 'scan', fake_scan), mock.patch.object(inbox.time, 'sleep'), \
+                redirect_stderr(err), redirect_stdout(io.StringIO()):
+            inbox.run_loop(self.root, None, 'watch')
+        self.assertEqual(len(calls), 3)
+        self.assertIn('RuntimeError: surprise', err.getvalue())
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual([(row['number'], row['reason']) for row in record['held']], [('000001', 'settling')])
+        first = record['held'][0]['since']
+        inbox.write_held(self.root, [{'number': '000001', 'reason': 'still settling'}], now=first + 400)
+        record = json.loads((self.root / inbox.HELD_RECORD).read_text())
+        self.assertEqual(record['held'][0]['since'], first)  # held since it was first seen
+        self.assertEqual(record['updated'], first + 400)
+        inbox.write_held(self.root, [], now=first + 500)
+        self.assertEqual(json.loads((self.root / inbox.HELD_RECORD).read_text())['held'], [])
+        with mock.patch.object(inbox, 'scan', side_effect=RuntimeError('surprise')):
+            with self.assertRaises(RuntimeError):  # a one-shot scan still fails loudly
+                inbox.run_loop(self.root, None, 'scan')
+
     def rebind_fails(self, number, text):
         p = subprocess.run([sys.executable, '-B', str(SCRIPT), '--root', str(self.root), 'rebind', number],
                            capture_output=True, text=True)
