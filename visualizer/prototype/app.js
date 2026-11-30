@@ -357,8 +357,11 @@ function solveWorkerContact(side,target,base=pose){
 function renderRig(){
  renderedPose={...pose,...idleOverlay,...sensoryOverlay,...microOverlay,...wardrobeOverlay,...lifeOverlay,...deskOverlay,...receivingOverlay,...observedPaperPose,...studioOverlay,...musicGroove,...contactOverlay,headBob:Math.max(musicHeadBob,musicGroove.headBob??0)};
  rig.setPose(renderedPose);head?.setPose(renderedPose);syncHeld();
- if(observedPen)put('pen',{visible:true,...propAtGrip(rig.getGripPose('right'),
-  {point:penPinch,rotation:observedPen.rotation})});
+ if(observedPen){
+  const pinched=observedPaperPose.rightGripAmount===1&&svg.dataset.hideCharacter!=='true';
+  scene.placeProp('pen',pinched?rig.getGripLayer('right'):scene.deskPropsLayer);
+  put('pen',{visible:true,...propAtGrip(rig.getGripPose('right'),{point:penPinch,rotation:observedPen.rotation})});
+ }
  const attachments=getWorkerAttachments(),right=attachments?.right;
  countryWardrobe.updateContacts(attachments);
  life.updateContacts(right?.grip,right?.layer,attachments);syncDeskPopCount();
@@ -893,7 +896,10 @@ function drawObservedPaper(){
  observedPen=pen??null;
  if(stage==='empty')hide('paper');
  else put('paper',{visible:true,...paper,scale:1});
- if(changed&&!pen)put('pen',{visible:true,...A.restingPen,scale:1});
+ if(changed&&!pen){
+  scene.placeProp('pen',scene.deskPropsLayer);
+  put('pen',{visible:true,...A.restingPen,scale:1});
+ }
  if(stage==='handoff'){
   const side=['pixel','nexus'].includes(character)?'right':'left';
   const angle=paper.rotation*Math.PI/180;
@@ -1573,6 +1579,7 @@ async function selectCharacter(selected,{automatic=false,retryArtwork=false}={})
   idlePerformance.cancel();cancelLife();idleOverlay={};sensoryOverlay={};lifeOverlay={};idleApplied=false;
   candidate.rig.setPose(pose);candidate.head?.setPose(pose);candidate.mount(scene);
   for(const name of Object.keys(held))scene.placeProp(name,scene.deskPropsLayer);
+  if(observedPen)scene.placeProp('pen',scene.deskPropsLayer);
   head?.destroy();rig.destroy();rig=candidate.rig;head=candidate.head;candidate=null;
   character=selected;preferences.save({character,autoRotate:$('#auto-rotate').checked});awareness=createAwareness({character,seed:runNumber});idleStarted=animationTime;
   renderRig();syncPoseControls();sound.cancel();trace('appearance',{character,automatic});
