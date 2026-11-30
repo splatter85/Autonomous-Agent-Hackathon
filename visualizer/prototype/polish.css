@@ -44,3 +44,5 @@ main.workshop-cinema{max-width:none;min-height:100dvh;padding:8px;background:#1c
 /* Package E equipment selectors preserve the existing compact, wrapping bar. */
 .equipment-bar{flex-wrap:wrap;gap:.55rem 1rem}.equipment-bar label{min-width:0}.equipment-bar select{max-width:100%}.receiving-preview label{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0}.receiving-preview select{max-width:100%}
 @media(max-width:620px){.equipment-bar label{flex:1 1 13rem}.equipment-bar select{width:100%}.receiving-preview select{width:100%}}
+.sandbox-control .sandbox-work{display:flex;gap:4px;align-items:center}
+.sandbox-control .sandbox-work select{font-size:12px;padding:2px 4px}
