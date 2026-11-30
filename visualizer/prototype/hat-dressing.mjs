@@ -24,7 +24,7 @@ export function planHatDressing({basePose = {}, crown, brim = {x:34, y:0}}) {
   const targets = [[202,282], [175,190], [137,114]];
   const frames = [basePose];
   for (const [x,y] of targets) {
-    const solved = solveContact('right', {x:crown.x+x, y:crown.y+y}, working);
+    const solved = solveContact('right', {x:crown.x+x, y:crown.y+y}, working, {preferElbowOut:true});
     if (solved.error > 2) return null;
     frames.push(solved.pose);
   }

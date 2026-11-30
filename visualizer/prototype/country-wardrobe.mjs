@@ -28,13 +28,13 @@ export function planBrimReach({character,basePose,attachments,brim,resolveContac
       [crown.x+145,crown.y+18,90],[dock.x,dock.y,60]];
     const frames=[basePose];
     for(const [x,y,angle] of stops){
-      const solved=resolveContact('right',{x,y,angle},basePose);
+      const solved=resolveContact('right',{x,y,angle},basePose,{preferElbowOut:true});
       if(!solved?.pose||!(solved.error<=1.5))return null;
       frames.push(solved.pose);
     }
     // Once the wrist is oriented, refine the last fraction of a unit using
     // the actual grip point. The fixed arm links retain their physical length.
-    const final=resolveContact('right',dock,frames.at(-1));
+    const final=resolveContact('right',dock,frames.at(-1),{preferElbowOut:true});
     if(final?.pose&&final.error<1)frames[frames.length-1]=final.pose;
     return (lift)=>segment(frames,lift,joints);
   }
@@ -124,6 +124,9 @@ export function createCountryWardrobe({scene}){
     }
     const lift=ramp(progress,0,seat)*(1-ramp(progress,.68,1));
     const pose=plan(lift,attachments);
+    // Keep the hat hand outboard throughout its raised path, then return to
+    // the normal elbow branch as the arm comes back to rest.
+    if(character==='nexus'||character==='aureus')pose.hatElbowOutward=ramp(lift,.02,.55);
     const grip=pose.rightContact??pixelContact(pose,'right');
     pose.rightArmDepth=grip.y>535?'behind':'front';
     pose.rightGrip='capsule';
