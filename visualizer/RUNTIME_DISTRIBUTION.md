@@ -80,3 +80,17 @@ The separate immutable root is `C:\Users\splat\agent-visualizer-releases\package
 ## Combined H controls and Package I Phase 2 source
 
 The combined source uses the H controls branch and the Package I Phase 2 runtime. Its export allowlist includes the H animation scrubber, timeline and observed-paper module alongside the five Package I performance modules. The upstream Package I Phase 2 hashes, payload count and port above identify the separate release. Export and verify the combined source from its own commit.
+
+## Normal local viewer entrypoints
+
+Export each qualified candidate to a fresh direct child of the shared release directory. Promote a verified export in one operation. The previous release stays available for rollback and for any page still using it.
+
+```powershell
+python -B tools/viewer_current.py --releases $releaseRoot promote --release $releaseName --commit $releaseCommit
+python -B tools/viewer_current.py --releases $releaseRoot show
+python -B tools/viewer_current.py --releases $releaseRoot serve --port $previewPort
+```
+
+Standalone previews, the normal Hermes launcher and the normal Codex observation bridge can use that same release root. Pass `--viewer-current` to the native desk adapter or launcher, with its existing desk settings and port. Keep fixed `--viewer` bindings for archived and judged runs. Desk servers still supply their own observation settings and any already-authorized controls. Standalone previews open in Demonstration mode. The installed shared-library helper can supply one private music library to these origins without placing any audio in the release.
+
+The normal `/prototype/` and Studio addresses stay stable. A page opened or refreshed after promotion uses the new release. Its relative modules and assets retain the selected release for the life of the page, so a promotion during load cannot split the module graph. Refresh existing pages to pick up the new runtime. Leave older exports in their original folders so already-open pages can finish loading.
