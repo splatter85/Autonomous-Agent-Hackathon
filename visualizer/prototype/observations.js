@@ -587,14 +587,25 @@ export function applyObservation(previous, packet) {
   return applyObservationBatch(previous, [packet]);
 }
 
-/** A bounded batch settles atomically and never plays caught-up history. */
-export function applyObservationBatch(previous, packets) {
+/** A bounded batch settles atomically. Only an already-current live feed opts
+ * into collecting new, contiguous occurrences; imports and catch-up stay quiet. */
+export function applyObservationBatch(previous, packets, {collectCues = false} = {}) {
   if (!Array.isArray(packets)) throw new TypeError('Expected a packets array');
   if (packets.length > MAX_OBSERVATION_PACKETS) throw new ObservationCapacityError('Too many observation packets');
   const state = structuredClone(previous);
-  for (const packet of packets) reducePacket(state, packet);
+  const cues = [];
+  let contiguous = previous.synchronized;
+  for (const packet of packets) {
+    if (packet?.kind === 'disconnect' || (state.cursor !== null && packet?.seq > state.cursor + 1)) {
+      contiguous = false;
+    }
+    reducePacket(state, packet);
+    if (collectCues && contiguous && state.cue) cues.push(state.cue);
+  }
   checkQueueHistory(state);
   if (packets.length !== 1) state.cue = null;
+  state.cues = contiguous ? cues : [];
+  state.continuedFrom = collectCues && contiguous ? previous.cursor : null;
   return state;
 }
 
@@ -602,9 +613,11 @@ export function applyObservationBatch(previous, packets) {
  * Resume at an explicitly selected, covering checkpoint. Older packets now
  * require resynchronization. Durable item and transfer evidence stays scoped.
  */
-export function recheckpointObservation(previous, packet) {
+export function recheckpointObservation(previous, packet, {allowCurrent = false} = {}) {
+  const currentCut = allowCurrent && previous.synchronized &&
+    packet?.seq === previous.cursor && packet?.seq === previous.snapshotCursor;
   if (packet?.kind !== 'snapshot' || !Number.isSafeInteger(packet.seq) ||
-    packet.seq <= (previous.cursor ?? -1) || packet.seq < previous.floor) {
+    (!currentCut && packet.seq <= (previous.cursor ?? -1)) || packet.seq < previous.floor) {
     throw new ObservationReplayError('Expected a covering observation snapshot with a newer cursor');
   }
   const state = structuredClone(previous);

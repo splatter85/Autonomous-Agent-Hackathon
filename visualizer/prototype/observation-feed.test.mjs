@@ -244,3 +244,109 @@ test('newer response times cannot refresh a rollback or replace the initial snap
   assert.equal(feed.getState().status, 'current');
   feed.stop();
 });
+
+
+test('retained receipt batches emit each new arrival once and cold or recovering readers stay quiet', async () => {
+  const settings={...source,version:2};
+  const facts=items=>({received:items,completed:[],reviews:[],dispatched:[],delivered:[],
+    workerQueue:{queueId:settings.scope.queue,pending:[]},activity:{phase:'idle',item:null}});
+  const snap=(seq,items)=>({kind:'snapshot',seq,facts:facts(items)});
+  const received=(seq,item,kind='mailpit')=>({kind:'event',seq,type:'received',item,
+    capture:{source:kind,receivedAt:'2026-11-29T12:00:00.123456+00:00'}});
+  const base=snap(1,[]), a=received(2,'one'), b=received(3,'two','desk-drop');
+  const batch=[base,a,b,snap(4,['one','two'])];
+  const growth=[...batch,received(5,'three'),snap(6,['one','two','three'])];
+  const records=[
+    report(0,[base],{version:2,recheckpoint:true}),
+    report(100,batch,{version:2,recheckpoint:true}),
+    report(200,batch,{version:2,recheckpoint:true}),
+    null,
+    report(400,growth,{version:2,recheckpoint:true}),
+    report(500,[...growth,received(7,'four'),snap(8,['one','two','three','four'])],{version:2,recheckpoint:true})
+  ];
+  const live=harness(index=>records[index-1]===null?Promise.reject(Error('offline')):json(records[index-1]),settings);
+  live.feed.start();await settle();
+  for(let i=0;i<5;i++)await live.advance(100);
+  const emitted=live.updates.flatMap(u=>u.cues??[]);
+  assert.deepEqual(emitted.map(c=>c.item),['one','two','four']);
+  assert.deepEqual(emitted.map(c=>c.capture.source),['mailpit','desk-drop','mailpit']);
+  assert.equal(live.feed.getState().view.received,4);
+  assert.equal(Object.hasOwn(live.feed.getState(),'cues'),false);
+  assert.ok(live.updates.some(u=>u.status==='stale'));
+  live.feed.stop();
+
+  const cold=harness(()=>json(report(0,batch,{version:2,recheckpoint:true})),settings);
+  cold.feed.start();await settle();
+  assert.equal(cold.feed.getState().view.received,2);
+  assert.equal(cold.updates.flatMap(u=>u.cues??[]).length,0);
+  assert.ok(cold.updates.every(u=>!u.cue));
+  cold.feed.stop();
+});
+
+test('a malformed late receipt rejects the entire batch before any animation and checkpoint gaps are quiet', async()=>{
+  const settings={...source,version:2};
+  const facts=items=>({received:items,completed:[],activity:{phase:'idle',item:null}});
+  const snap=(seq,items)=>({kind:'snapshot',seq,facts:facts(items)});
+  const event=(seq,item,capture)=>({kind:'event',seq,type:'received',item,...(capture?{capture}:{})});
+  const base=snap(1,[]);
+  const records=[
+    report(0,[base],{version:2,recheckpoint:true}),
+    report(100,[base,event(2,'one'),event(3,'two',{source:'mailpit',receivedAt:'invalid'}),snap(4,['one','two'])],{version:2,recheckpoint:true}),
+    report(200,[snap(10,['one','two']),event(11,'three'),snap(12,['one','two','three'])],{version:2,recheckpoint:true}),
+    report(300,[snap(12,['one','two','three']),event(13,'four'),snap(14,['one','two','three','four'])],{version:2,recheckpoint:true})
+  ];
+  const h=harness(index=>json(records[index-1]),settings);
+  h.feed.start();await settle();await h.advance(100);
+  assert.equal(h.feed.getState().status,'stale');
+  assert.equal(h.feed.getState().view.received,0);
+  assert.equal(h.updates.flatMap(u=>u.cues??[]).length,0);
+  await h.advance(100);
+  assert.equal(h.feed.getState().view.received,3);
+  assert.equal(h.updates.flatMap(u=>u.cues??[]).length,0);
+  await h.advance(100);
+  assert.deepEqual(h.updates.flatMap(u=>u.cues??[]).map(c=>[c.item,c.capture]),[['four',null]]);
+  h.feed.stop();
+});
+
+test('retained tails compact indefinitely without replaying arrivals or overflowing witness history',async()=>{
+  const settings={...source,version:2};
+  const snap=(seq,items)=>({kind:'snapshot',seq,facts:{received:items,activity:{phase:'idle',item:null}}});
+  const tail=[snap(1,[])],items=[],records=[report(0,[...tail],{version:2,recheckpoint:true})];
+  let seq=1;
+  for(let i=1;i<=160;i++){
+    const item='item-'+i;items.push(item);
+    tail.push({kind:'event',seq:++seq,type:'received',item},snap(++seq,[...items]));
+    if(tail.length>15)tail.splice(0,tail.length-15);
+    records.push(report(i*100,[...tail],{version:2,recheckpoint:true}));
+  }
+  const h=harness(index=>json(records[index-1]),settings);
+  h.feed.start();await settle();
+  for(let i=1;i<records.length;i++)await h.advance(100);
+  assert.equal(h.feed.getState().status,'current');
+  assert.equal(h.feed.getState().view.received,160);
+  assert.equal(h.updates.flatMap(u=>u.cues??[]).length,160);
+  h.feed.stop();
+});
+
+
+test('batch continuity is transient and any sequence gap suppresses all its presentation cues',async()=>{
+ const settings={...source,version:2};
+ const snap=(seq,items)=>({kind:'snapshot',seq,facts:{received:items,activity:{phase:'idle',item:null}}});
+ const event=(seq,item)=>({kind:'event',seq,type:'received',item});
+ const records=[
+  report(0,[snap(1,[])],{version:2,recheckpoint:true}),
+  report(100,[snap(1,[]),event(2,'one'),snap(3,['one'])],{version:2,recheckpoint:true}),
+  report(200,[snap(3,['one']),event(4,'two'),snap(8,['one','two']),event(9,'three'),snap(10,['one','two','three'])],{version:2,recheckpoint:true})
+ ];
+ const h=harness(index=>json(records[index-1]),settings);
+ h.feed.start();await settle();await h.advance(100);
+ assert.equal(h.updates.at(-1).continuedFrom,1);
+ assert.deepEqual(h.updates.at(-1).cues.map(c=>c.item),['one']);
+ assert.equal(Object.hasOwn(h.feed.getState(),'continuedFrom'),false);
+ await h.advance(100);
+ assert.equal(h.feed.getState().view.received,3);
+ assert.equal(h.updates.at(-1).continuedFrom,null);
+ assert.deepEqual(h.updates.at(-1).cues,[]);
+ assert.equal(h.updates.at(-1).cue,null);
+ h.feed.stop();
+});

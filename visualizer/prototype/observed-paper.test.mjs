@@ -93,3 +93,18 @@ test('an unrelated queue removal or an item still pending cannot animate the han
  assert.equal(paper.sample(0).stage,'writing');
  assert.deepEqual(paper.sample(0).paper,mat);
 });
+
+
+test('a validated contiguous receipt batch preserves paper pickup while unproven skipped cuts stay settled',()=>{
+ const pending=cut(10,'idle',null,['a','b']);
+ const working=cut(13,'working','a',['b']);
+ const live=createObservedPaper(anchors);
+ accept(live,pending);
+ accept(live,working,{continuedFrom:10});
+ assert.equal(live.sample(0).stage,'handoff');
+ assert.equal(live.sample(2100).stage,'writing');
+ const skipped=createObservedPaper(anchors);
+ accept(skipped,pending);
+ accept(skipped,working,{continuedFrom:9});
+ assert.equal(skipped.sample(0).stage,'writing');
+});

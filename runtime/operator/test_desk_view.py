@@ -316,6 +316,53 @@ class DeskFacts(DeskViewBase):
         publication = desk_view.Publisher().publish(facts)
         self.assertEqual(publication['packets'][0]['facts'], {'received': ['000001']})
 
+    def test_capture_allowlist_preserves_original_timestamp_and_drops_untrusted_fields(self):
+        init_desk(self.desk)
+        stamp = '2026-11-29T12:00:00.123456+00:00'
+        put(self.desk / 'inbox' / '000001' / 'source.json', json.dumps({
+            'number': '000001', 'source': 'mailpit', 'received_utc': stamp,
+            'source_id': MARK, 'attachments': [{'file': MARK}], 'subject': MARK, 'sender': MARK + '@evil.test'}))
+        put(self.desk / 'originals' / '000002' / 'source.json', json.dumps({
+            'number': '000002', 'source': 'desk-drop', 'received_utc': '2026-11-29T12:00:01Z'}))
+        for number, source, received in [('000003', 'guessed', stamp), ('000004', 'mailpit', '2026-02-30T12:00:00Z'),
+                                         ('000005', 'mailpit', '2026-11-29T12:00:00-05:00')]:
+            put(self.desk / 'inbox' / number / 'source.json', json.dumps(
+                {'number': number, 'source': source, 'received_utc': received}))
+        put(self.desk / 'inbox' / '000006' / 'source.json', 'broken')
+        captures = {}
+        facts, _ = desk_view.read_desk(self.desk, captures=captures)
+        self.assertEqual(captures, {'000001': {'source': 'mailpit', 'receivedAt': stamp},
+                                   '000002': {'source': 'desk-drop', 'receivedAt': '2026-11-29T12:00:01Z'}})
+        publisher = desk_view.Publisher()
+        publisher.publish({'received': []})
+        result = publisher.publish(facts, captures=captures)
+        events = [p for p in result['packets'] if p['kind'] == 'event']
+        self.assertEqual([p['item'] for p in events], facts['received'])
+        self.assertEqual(events[0]['capture']['receivedAt'], stamp)
+        self.assertNotIn('capture', events[-1])
+        self.assertNotIn(MARK, json.dumps(result))
+        desk_view.assert_clean(result)
+
+    def test_retained_receipts_survive_heartbeats_and_resume_with_a_bounded_tail(self):
+        publisher = desk_view.Publisher()
+        publisher.publish({'received': []})
+        result = publisher.publish({'received': ['000001', '000002']}, captures={
+            '000001': {'source': 'mailpit', 'receivedAt': '2026-11-29T12:00:00Z'}})
+        self.assertEqual([p['kind'] for p in result['packets']], ['snapshot', 'event', 'event', 'snapshot'])
+        heartbeat = publisher.publish({'received': ['000001', '000002']})
+        self.assertEqual(result['packets'], heartbeat['packets'])
+        resumed = desk_view.Publisher.resume(heartbeat, desk_view.DEFAULT_RUN)
+        self.assertEqual(resumed.publish({'received': ['000001', '000002']})['packets'], result['packets'])
+        for i in range(3, 180):
+            result = publisher.publish({'received': [f'{n:06d}' for n in range(1, i + 1)]})
+        self.assertLessEqual(len(result['packets']), desk_view.MAX_PUBLICATION_PACKETS)
+        self.assertEqual(result['packets'][0]['kind'], 'snapshot')
+        self.assertEqual(result['packets'][-1]['kind'], 'snapshot')
+        self.assertEqual(len(result['packets'][-1]['facts']['received']), 179)
+        reset = publisher.publish({'received': []})
+        self.assertTrue(publisher.restarted)
+        self.assertEqual([p['kind'] for p in reset['packets']], ['snapshot'])
+
     def test_publisher_sequence_and_regression(self):
         publisher = desk_view.Publisher('desk-view')
         first = publisher.publish({'received': ['000001']}, now_ms=1_000_000)
@@ -324,7 +371,7 @@ class DeskFacts(DeskViewBase):
         self.assertEqual(again['packets'][0]['seq'], 1)
         self.assertGreater(again['generatedAt'], first['generatedAt'])  # never a repeated stamp with new text
         grown = publisher.publish({'received': ['000001', '000002']})
-        self.assertEqual(grown['packets'][0]['seq'], 2)
+        self.assertEqual(grown['packets'][-1]['seq'], 3)
         self.assertEqual(grown['scope']['run'], 'desk-view')
         shrunk = publisher.publish({'received': ['000002']})
         self.assertTrue(publisher.restarted)
@@ -355,7 +402,7 @@ class DeskFacts(DeskViewBase):
             put(self.desk / 'originals' / '000002' / 'source.json', '{}')
             desk_view.main(['--root', str(self.desk), '--out', str(out)])
             grown = json.loads(out.read_text(encoding='utf-8'))
-        self.assertEqual([p['packets'][0]['seq'] for p in (first, same, grown)], [1, 1, 2])
+        self.assertEqual([p['packets'][-1]['seq'] for p in (first, same, grown)], [1, 1, 3])
         self.assertGreater(same['generatedAt'], first['generatedAt'])
         self.assertEqual(grown['scope'], desk_view.scope_for('desk-view'))
         # After a restart run, --out keeps that run instead of flipping back to plain --run.
@@ -364,7 +411,7 @@ class DeskFacts(DeskViewBase):
         with redirect_stdout(StringIO()):
             desk_view.main(['--root', str(self.desk), '--out', str(out)])
         kept = json.loads(out.read_text(encoding='utf-8'))
-        self.assertEqual((kept['scope']['run'], kept['packets'][0]['seq']), ('desk-view-r1234', 2))
+        self.assertEqual((kept['scope']['run'], kept['packets'][-1]['seq']), ('desk-view-r1234', 3))
         publisher = desk_view.Publisher('desk-view-r1234', 1, {'received': ['000001']})
         publisher.publish({'received': []})
         first = publisher.run
@@ -755,7 +802,7 @@ class ReaderAcceptance(DeskViewBase):
         edit_objectives(self.desk, lambda d: d.update(run={
             'enabled': False, 'owner_hold': True, 'set_by': 'owner:signed', 'reason': 'stop'}))
         pubs.append(publisher.publish(desk_view.read_desk(self.desk, mail.url)[0]))
-        self.assertEqual([p['packets'][0]['seq'] for p in pubs], [1, 1, 2, 3])
+        self.assertEqual([p['packets'][-1]['seq'] for p in pubs], [1, 1, 3, 4])
 
         result = self.reader(desk_view.source_settings('desk-view'), pubs)
         self.assertEqual(result['source']['endpoint'], '/observations.json')
@@ -773,6 +820,63 @@ class ReaderAcceptance(DeskViewBase):
         self.assertEqual((third['activeItem'], third['pending']), ('000003', []))
         self.assertEqual((last['activity'], last['activeItem']), ('Stopped by owner', None))
         self.assertNotIn(MARK, json.dumps(result))
+
+    def test_cold_reader_accepts_bounded_history_with_full_cumulative_facets(self):
+        publisher = desk_view.Publisher()
+        for count in range(161):
+            items = [f'{n:06d}' for n in range(1, count + 1)]
+            transfers = [f't-{n:06d}' for n in range(1, count + 1)]
+            result = publisher.publish({'received': items, 'completed': items, 'reviews': [],
+                                        'dispatched': transfers, 'delivered': transfers,
+                                        'activity': {'phase': 'idle', 'item': None}})
+        self.assertLessEqual(len(result['packets']), desk_view.MAX_PUBLICATION_PACKETS)
+        self.assertLess(len(json.dumps(result).encode()), 2_000_000)
+        # A resume can encounter an older packet-count-only publication. It must
+        # enforce the new aggregate limits even when the latest facts are unchanged.
+        legacy = dict(result)
+        legacy['packets'] = []
+        for count in range(98, 161):
+            items = [f'{n:06d}' for n in range(1, count + 1)]
+            transfers = [f't-{n:06d}' for n in range(1, count + 1)]
+            legacy['packets'].append({'kind': 'snapshot', 'seq': count * 2,
+                                     'facts': {'received': items, 'completed': items, 'reviews': [],
+                                               'dispatched': transfers, 'delivered': transfers,
+                                               'activity': {'phase': 'idle', 'item': None}}})
+        resumed = desk_view.Publisher.resume(legacy, desk_view.DEFAULT_RUN)
+        kept = resumed.publish(legacy['packets'][-1]['facts'])
+        self.assertLess(len(kept['packets']), len(legacy['packets']))
+        for publication in (result, kept):
+            loaded = self.reader(desk_view.source_settings(desk_view.DEFAULT_RUN), [publication])
+            self.assertEqual(loaded['states'][0]['status'], 'current')
+        result = self.reader(desk_view.source_settings(desk_view.DEFAULT_RUN), [result])
+        current = result['states'][0]
+        self.assertEqual(current['status'], 'current')
+        self.assertEqual((current['view']['received'], current['view']['completed']), (160, 160))
+        self.assertEqual(len(current['view']['delivered']), 160)
+        self.assertEqual(current['cues'], [])
+
+    def test_reader_receives_two_new_routes_once_and_cold_attach_is_quiet(self):
+        init_desk(self.desk)
+        (self.desk / 'inbox').mkdir()
+        publisher = desk_view.Publisher()
+        pubs = [publisher.publish(desk_view.read_desk(self.desk)[0])]
+        for number, source in [('000001', 'mailpit'), ('000002', 'desk-drop')]:
+            put(self.desk / 'inbox' / number / 'source.json', json.dumps(
+                {'number': number, 'source': source, 'received_utc': '2026-11-29T12:00:00.123456+00:00',
+                 'subject': MARK}))
+        captures = {}
+        facts, _ = desk_view.read_desk(self.desk, captures=captures)
+        pubs.extend([publisher.publish(facts, captures=captures), publisher.publish(facts, captures=captures)])
+        # Two consumers of one publication cannot consume the transient occurrence.
+        result = self.reader(desk_view.source_settings(desk_view.DEFAULT_RUN), pubs)
+        self.assertTrue(all(s['status'] == 'current' for s in result['states']))
+        cues = [cue for state in result['states'] for cue in state['cues']]
+        self.assertEqual([(c['item'], c['capture']['source']) for c in cues],
+                         [('000001', 'mailpit'), ('000002', 'desk-drop')])
+        self.assertNotIn(MARK, json.dumps(result))
+        cold = self.reader(desk_view.source_settings(desk_view.DEFAULT_RUN), [pubs[-1]])
+        self.assertEqual(cold['states'][0]['view']['received'], 2)
+        self.assertEqual(cold['states'][0]['cues'], [])
 
     def test_reader_accepts_an_empty_desk_and_a_bundled_setup(self):
         self.desk.mkdir()

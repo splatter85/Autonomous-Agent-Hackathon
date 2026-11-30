@@ -10,14 +10,15 @@ const currentQueue=view=>view?.quality.activity==='current'&&view.quality.worker
 export function createObservedPaper(anchors){
  let previous=null,item=null,working=false,handoff=null,writingAt=null;
 
- function observe(view,{status,animate,time}){
+ function observe(view,{status,animate,time,continuedFrom=null}){
   const current=status==='current'&&view?.quality.activity==='current';
   const next=current&&['working','reviewing'].includes(view.phase)?view.activeItem:null;
   const nextWorking=next!==null&&view.phase==='working';
   if(next!==item||!nextWorking||!animate){handoff=null;writingAt=null;}
   if(handoff&&!currentQueue(view)){handoff=null;writingAt=null;}
   if(next!==null&&animate&&view.phase==='working'&&currentQueue(view)&&previous&&
-     previous.activeItem!==next&&view.cursor===previous.cursor+1&&
+     previous.activeItem!==next&&view.cursor>previous.cursor&&
+     (view.cursor===previous.cursor+1||continuedFrom===previous.cursor)&&
      previous.pending.some(entry=>entry.item===next)&&!view.pending.some(entry=>entry.item===next)){
    const top=Math.min(7,previous.pending.length-1);
    const rotation=anchors.intake.rotation;
