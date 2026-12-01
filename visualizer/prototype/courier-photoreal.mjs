@@ -90,6 +90,35 @@ function preload(doc,name,href){
 const angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
 const dist=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
 const pt=([x,y])=>({x,y});
+const unit=(x,y)=>{const n=Math.max(.001,Math.hypot(x,y));return {x:x/n,y:y/n};};
+const smooth01=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+const blend=(a,b,t)=>a+(b-a)*t;
+const armRange={bolt:[46,9,27,6.5],reginald:[58,11,38,6],tank:[57,9,29,8.5],zip:[43,7,24,5.6]};
+// A painted courier has longer, more literal cuffs than the backup vector art.
+// Solve its shoulder/elbow/wrist in projected space without moving a single
+// authored pinch, wipe, stumble, tap or feeder contact. Once no longer engaged
+// at the counter, the loose arms hang and swing with the opposing feet.
+export function courierPhotoArmPose(f,i){
+  const [reach,fold,drop,palm]=armRange[f.courier];
+  const {body:b,progress:t}=f,{x:sx,y:sy}=b.shoulders[i],authored=f.hands[i];
+  const tapping=f.courier==='bolt'&&f.variant==='funny-b';
+  const rest=smooth01((t-(tapping?.728:.645))/(tapping?.037:.072));
+  const swing=t>.765?Math.max(-8,Math.min(8,(f.feet[1-i].x-b.hip.x-(i?-5:5))*.54)):0;
+  const hand={...authored,x:blend(authored.x,sx+(i?2.5:-2.5)+1.1*b.facing+swing,rest),y:blend(authored.y,sy+drop-Math.abs(swing)*.16,rest)};
+  const hang=unit((1-rest)*.91+rest*(.16*b.facing+swing*.024),blend(.18,.98,rest));
+  const wrist={x:hand.x-hang.x*palm,y:hand.y-hang.y*palm};
+  const dx=wrist.x-sx,dy=wrist.y-sy,len=Math.hypot(dx,dy),n=unit(dx,dy);
+  const weight=.52;
+  const bend=blend(Math.min(fold,len*.32)*smooth01((reach-len)/16),2.1,rest);
+  const foldDirection=blend(1,b.facing,rest);
+  const elbow={x:sx+dx*weight-n.y*bend*foldDirection,y:sy+dy*weight+n.x*bend*foldDirection};
+  return {shoulder:{x:sx,y:sy},elbow,wrist,hand};
+}
+export function courierPhotoHeadFacing(f){
+  const {body:b}=f;
+  const glance=f.courier==='zip'&&f.variant==='funny-b'?Math.max(0,-b.look):0;
+  return {direction:b.facing<0||glance>.66?-1:1,glance};
+}
 function fitLink(el,a,b,p0,p1,width){
   const from=pt(p0),to=pt(p1);
   const longitudinal=Math.max(.01,dist(a,b)/dist(from,to));
@@ -155,7 +184,7 @@ export function mountCourierPhoto({actor,overlay,defs,id,courier,beforeNear,fall
     const direction=b.facing>=0?1:-1;
     for(let i=0;i<2;i++){
       const leg=c.legs[i],armSource=c.arms[i],l=legs[i],a=arms[i],j=joints[i];
-      const foot=f.feet[i],hand=f.hands[i];
+      const foot=f.feet[i],arm=courierPhotoArmPose(f,i),hand=arm.hand;
       // Keep the projected feet fixed and shorten the in-place knee arc;
       // the photo silhouettes should stand up, not crouch against the desk.
       const strideLift=Math.max(...f.feet.map((foot,index)=>floorY-(index===0?3:0)-foot.y));
@@ -166,27 +195,30 @@ export function mountCourierPhoto({actor,overlay,defs,id,courier,beforeNear,fall
       fitLink(l[1],knee,j.ankle,leg[1][0],leg[1][1],c.limb*.86);
       fitPlate(l[2],foot,leg[2][0],foot.angle,direction*c.limb*(.94+.06*frontFacing)*(courier==='tank'?.83:1),c.limb*.86);
       l[2].setAttribute('data-photo-planted',String(foot.planted));
-      fitLink(a.upper,b.shoulders[i],j.elbow,armSource[0][0],armSource[0][1],c.limb);
-      fitLink(a.lower,j.elbow,j.wrist,armSource[1][0],armSource[1][1],c.limb);
-      fitLink(a.palm,j.wrist,hand,armSource[2][0],armSource[2][1],c.limb*.88);
-      fitLink(a.digits,j.wrist,hand,armSource[2][0],armSource[2][1],c.limb*.88);
+      fitLink(a.upper,arm.shoulder,arm.elbow,armSource[0][0],armSource[0][1],c.limb);
+      fitLink(a.lower,arm.elbow,arm.wrist,armSource[1][0],armSource[1][1],c.limb);
+      fitLink(a.palm,arm.wrist,hand,armSource[2][0],armSource[2][1],c.limb*.88);
+      fitLink(a.digits,arm.wrist,hand,armSource[2][0],armSource[2][1],c.limb*.88);
       // Derive the release from the authoritative presentation time, so
       // replay/scrubbing never holds fabric over a page already in the rollers.
-      const open=hand.pinch?hand.delicate*.38:
-        f.progress>=.62?Math.max(0,Math.min(1,(f.progress-.62)/.022)):1;
+      const clothHeld=i===1&&f.cloth;
+      const open=hand.pinch?hand.delicate*.38:clothHeld?.13:
+        f.progress>=.62?Math.max(0,Math.min(1,(f.progress-.62)/.022))*(1-.48*smooth01((f.progress-.71)/.06)):1;
       const [x,y]=armSource[2][1];
       const pad=a.digits.lastElementChild;
       pad.setAttribute('transform','translate('+((i?1:-1)*open*14)+' '+(open*9)+') rotate('+((i?1:-1)*open*19)+' '+x+' '+y+')');
       a.hand.setAttribute('data-photo-pinch',String(hand.pinch));
+      a.hand.setAttribute('data-photo-grasp',hand.pinch?'paper':clothHeld?'cloth':'open');
     }
-    const h=c.head, yaw=1-.22*frontFacing;
+    const h=c.head, headFacing=courierPhotoHeadFacing(f), yaw=1-.22*frontFacing-.12*headFacing.glance;
     const bodyAt={x:b.hip.x+1.5*b.facing,y:b.hip.y},headAt={x:b.head.x+3*b.facing,y:b.head.y};
     const [neckA,neckB,headBase,collarTop]=c.neck;
     const low={x:bodyAt.x+(neckB[0]-c.shell[0][0])*c.bulk,y:bodyAt.y+(collarTop-c.shell[0][1])*c.bulk+1.6};
     const high={x:headAt.x,y:headAt.y+(headBase-h[1])*h[3]-2.0};
     fitPlate(body,bodyAt,c.shell[0],b.lean,c.bulk*(.92+.08*frontFacing),c.bulk);
     fitLink(collar,high,low,neckA,neckB,c.bulk*.83);
-    fitPlate(head,headAt,h,b.headAngle-3*b.facing,(c.nativeFacing??1)*direction*h[2]*yaw,h[3]);
+    fitPlate(head,headAt,h,b.headAngle-3*b.facing,(c.nativeFacing??1)*headFacing.direction*h[2]*yaw,h[3]);
+    head.setAttribute('data-photo-head-facing',String(headFacing.direction));
     if(ready)rear.setAttribute('data-photo-facing',String(direction));
   }
   return {sample,dispose(){disposed=true;}};

@@ -2,6 +2,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {COLLEAGUE_DESIGNS,colleagueFeet,colleagueGait,mountColleague} from './background-colleagues.mjs';
 
+test('the far arm paints behind its own torso and its cup elbow hangs below the socket',()=>{
+  class Element{
+    constructor(){this.attrs={};this.children=[];}
+    append(n){this.children.push(n);}
+    setAttribute(k,v){this.attrs[k]=String(v);}
+  }
+  const old=globalThis.document;
+  globalThis.document={createElementNS:()=>new Element()};
+  const position=node=>node.attrs.transform.match(/translate\((-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)\)/).slice(1).map(Number);
+  try{
+    for(const [design,side,sign,x,y] of [['pip','left',-1,52,-63],['spool','right',1,55,-60]]){
+      const a=mountColleague(new Element(),design,{farArm:side});
+      const body=a.g.children.find(n=>n.attrs['data-colleague-body']);
+      const depth=value=>body.children.findIndex(n=>n.attrs['data-colleague-arm-depth']===value);
+      const torso=body.children.findIndex(n=>n.attrs['data-colleague-torso']);
+      assert.ok(depth('far')<torso&&torso<depth('near'));
+      const far=body.children[depth('far')];
+      assert.equal(far.attrs['data-colleague-arm'],side);
+      const elbowNode=far.children.find(n=>n.attrs['data-colleague-elbow']===side);
+      const shoulder=position(far.children.find(n=>n.attrs['data-colleague-shoulder']===side));
+      for(let i=0;i<=100;i++){
+        const lift=i/100,hand={x:sign*(x-4*lift),y:y-3*lift};
+        a.arm(side,hand,'cup',lift);
+        const elbow=position(elbowNode);
+        assert.ok(elbow[1]>shoulder[1]+15);
+        assert.ok(Math.hypot(elbow[0]-shoulder[0],elbow[1]-shoulder[1])<=30);
+        assert.ok(Math.hypot(elbow[0]-hand.x+sign*3,elbow[1]-hand.y+1)<=30);
+      }
+    }
+  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+});
+
 test('three original chassis preserve the two travel modes and four birthday stations',()=>{
   assert.deepEqual(COLLEAGUE_DESIGNS,['lark','spool','pip']);
   class Element {

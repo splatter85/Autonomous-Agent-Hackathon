@@ -202,8 +202,8 @@ function beam(p,width,metal,m,cast,part){
     photo?.(a,b);
   };
 }
-function bearing(p,r,m){
-  const g=node(p,'g');
+function bearing(p,r,m,armSide=null){
+  const g=node(p,'g',armSide===null?{}:{'data-colleague-elbow':armSide});
   circle(g,0,0,r,m.rubber);circle(g,0,0,r*.78,m.steel);circle(g,0,0,r*.56,m.rubber);
   circle(g,-r*.08,-r*.10,r*.36,m.trim);circle(g,0,0,r*.17,m.gasket);
   return pos=>g.setAttribute('transform',at(pos.x,pos.y));
@@ -252,11 +252,15 @@ function relaxedHand(spec,sign){
   return {x:sign*(spec.shoulder[0]+7),y:spec.shoulder[1]+39};
 }
 
-function arm(p,sign,s,m,cast){
-  const side=sign<0?'left':'right',root=node(p,'g',{'data-colleague-arm':side});
-  const start={x:sign*s.shoulder[0],y:s.shoulder[1]};
+function arm(p,sign,depth,s,m,cast){
+  const side=sign<0?'left':'right',root=node(p,'g',{'data-colleague-arm':side,'data-colleague-arm-depth':depth});
+  // The far socket also recedes spatially into the shell edge. Painter
+  // order alone still leaves the old whole socket exposed on thin torsos.
+  const start={x:sign*(s.shoulder[0]-(depth==='far'?6:0)),y:s.shoulder[1]};
   const upper=beam(root,11,m.steel,m,cast,'upper-arm'),lower=beam(root,9.5,m.plate,m,cast,'forearm');
-  const elbow=bearing(root,5.4,m);bolt(root,start.x,start.y,6.5,m);
+  const elbow=bearing(root,5.4,m,side);
+  const socket=node(root,'g',{'data-colleague-shoulder':side,transform:at(start.x,start.y)});
+  bolt(socket,0,0,6.5,m);
   const grip=node(root,'g',{'data-colleague-grip':side});
   const wrist=node(grip,'g',{transform:'scale('+sign+' 1)'});
   path(wrist,'M-6 -4 L-1 -5 L4 -2 L4 2 L-2 4 L-7 1Z',m.steel,m.ink,1.1);
@@ -275,11 +279,16 @@ function arm(p,sign,s,m,cast){
     const bend=Math.sqrt(Math.max(0,30*30-(len/2)**2)),mx=(start.x+end.x)/2,my=(start.y+end.y)/2;
     const px=dy/len*bend,py=-dx/len*bend;
     const outside=bendSide??(sign*.70*px+py>=0?1:-1);
-    const joint={x:mx+px*outside,y:my+py*outside};
+    // A carried cup is foreshortened toward the viewer, so the visible
+    // elbow should hang instead of following the full-extension IK arc.
+    // This branch stays continuous as the low cup lifts slightly.
+    const joint=mode==='cup'
+      ?{x:start.x+sign*(8+6*sip),y:start.y+24-8*sip}
+      :{x:mx+px*outside,y:my+py*outside};
     upper(start,joint);lower(joint,end);elbow(joint);
     grip.setAttribute('transform',at(point.x,point.y));grip.setAttribute('data-grip-mode',mode);
     mug.setAttribute('display',mode==='cup'?'inline':'none');
-    if(mode==='cup')mug.setAttribute('transform','rotate('+round(sip*14)+')');
+    if(mode==='cup')mug.setAttribute('transform','rotate('+round(sip*6)+')');
     if(mode==='point'){
       fingers.setAttribute('d','M-4 1 L-4 -3 Q-1 -6 2 -4 L12 -8 Q16 -9 15 -6 L5 -1 L6 1 L3 4 L0 1Z');
       thumb.setAttribute('d','M-4 1 L-1 3 L4 2 L4 5 L0 7 L-5 4Z');
@@ -296,9 +305,11 @@ function arm(p,sign,s,m,cast){
   }};
 }
 
-export function mountColleague(parent,design,{service=false}={}){
+export function mountColleague(parent,design,{service=false,farArm='left'}={}){
   const s=DESIGNS[design];
   if(!s)throw new Error('Unknown office colleague '+design);
+  if(farArm!=='left'&&farArm!=='right')throw new Error('Unknown far arm '+farArm);
+  const sideSign=side=>side==='left'?-1:1,nearArm=farArm==='left'?'right':'left';
   const photoKey=design==='spool'&&service?'service-spool':design;
   const g=node(parent,'g',{'data-office-extra':s.walk?'walking':'rolling','data-colleague':design,
     'data-colleague-build':service?'service':'standard'});
@@ -311,8 +322,11 @@ export function mountColleague(parent,design,{service=false}={}){
   const support=supports.map((p,i)=>s.walk?leg(p,i?1:-1,s,m,photoKey):wheel(p,i?1:-1,m,photoKey));
   const body=node(g,'g',{'data-colleague-body':design});
   if(!s.walk)path(body,'M-29 -36 Q-4 -42 28 -35 L33 -23 Q14 -11 -12 -17 L-32 -25Z',m.steel,m.ink,2);
+  // Keep the far socket, links, hand and carried items behind the shell.
+  // The near arm is painted after it so palm-to-prop contacts stay visible.
+  const arms={[farArm]:arm(body,sideSign(farArm),'far',s,m,photoKey)};
   const stow=node(body,'g',{'data-colleague-stow':'hip'});
-  const torso=node(body,'g'),head=node(body,'g',{'data-colleague-head':design});
+  const torso=node(body,'g',{'data-colleague-torso':design}),head=node(body,'g',{'data-colleague-head':design});
   if(s.walk){
     // A visible hip carrier connects the narrow shell to both thigh bearings.
     const y=-s.hip;
@@ -330,7 +344,7 @@ export function mountColleague(parent,design,{service=false}={}){
   const headBox={lark:[-31,-161,64,43],spool:[-35,-137,71,42],pip:[-29,-147,61,49],'service-spool':[-35,-155,71,59]}[photoKey];
   mountColleaguePart(torso,photoKey,'torso',bodyBox,torsoInk);
   mountColleaguePart(head,photoKey,'head',headBox,headInk);
-  const arms={left:arm(body,-1,s,m,photoKey),right:arm(body,1,s,m,photoKey)};
+  arms[nearArm]=arm(body,sideSign(nearArm),'near',s,m,photoKey);
   let previous='',bodyOffsetY=0;
   function drive(x,from,to,scale,lean=0){
     const key=[x,from,to,scale,lean].join(',');

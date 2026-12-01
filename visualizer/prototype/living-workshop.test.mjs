@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {atlasPartyHatElbow,coffeePlacement,createLifePolicy,partyConfettiFrame,partyPopperAtGrip,partyPopperFrame} from './living-workshop.mjs';
+import {atlasPartyHatElbow,coffeeCupFrame,coffeePlacement,createLifePolicy,partyConfettiFrame,partyPopperAtGrip,partyPopperFrame} from './living-workshop.mjs';
 import {pixelContact} from './motion.js';
 
 const calm={enabled:true,reduced:false,hidden:false,paused:false,stopped:false,fresh:true,pressure:0,busy:false,handsFree:true,character:'pixel',room:'bright',scope:'fixture'};
@@ -28,6 +28,28 @@ test('coffee colleagues reach the taller copier ledges without stretching or ste
   const handX=dx*Math.cos(a)-dy*Math.sin(a),handY=dx*Math.sin(a)+dy*Math.cos(a);
   assert.ok(Math.hypot(handX-wristSign*3-shoulderX,handY-1-shoulderY)<60,
     'wrist must stay inside the two 30-unit articulated arm segments');
+ }
+});
+test('each coffee mug stays visibly below shoulder through carry and the entire short nod',()=>{
+ for(const [i,sx,sy,sign] of [[0,-23,-83,-1],[1,29,-80,1]]){
+  let prior=null,high=0,tilted=0;
+  for(let k=0;k<=1000;k++){
+   const t=k/1000,{hand,lift,side,headTilt}=coffeeCupFrame(t,i),{angle}=coffeePlacement(t,i);
+   assert.equal(side,i?'right':'left');
+   assert.ok(Math.abs(headTilt)<=6);
+   const cupTurn=lift*6*Math.PI/180,bodyTurn=angle*Math.PI/180;
+   for(const x of [-22,7])for(const y of [-12,10]){
+    const cx=hand.x+sign*(x*Math.cos(cupTurn)-y*Math.sin(cupTurn)),cy=hand.y+x*Math.sin(cupTurn)+y*Math.cos(cupTurn);
+    const relativeY=(cx-sx)*Math.sin(bodyTurn)+(cy-sy)*Math.cos(bodyTurn);
+    assert.ok(relativeY>1,'rim must not climb up to the shoulder');
+   }
+   if(prior)assert.ok(Math.hypot(prior.x-hand.x,prior.y-hand.y)<.45);
+   prior=hand;
+   if(lift>.98)high++;
+   if(lift>.05)tilted++;
+  }
+  assert.ok(high>7&&high<21,'held nod lasts less than half a second');
+  assert.ok(tilted<60,'rising, nodding, returning is a short beat');
  }
 });
 test('one actual render trigger counts one fictional desk pop, duplicates are quiet',()=>{

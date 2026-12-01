@@ -189,9 +189,19 @@ export function coffeePlacement(t,i){
  const mark=coffeeSet.people[i],entry=i?1536+COFFEE_OFFSTAGE:-COFFEE_OFFSTAGE;
  const depth=enter*(1-leave);
  const [padX,padY]=coffeeSet.pads[i];
- return {mark,entry,x:mark+(entry-mark)*(1-enter+leave),y:coffeeSet.y-30*depth,
+ // The left coffee station is tucked slightly farther back, making the
+ // low mug readable above the foreground intake without lifting the arm.
+ return {mark,entry,x:mark+(entry-mark)*(1-enter+leave),y:coffeeSet.y-(i?30:42)*depth,
   scale:COFFEE_ACTOR_SCALE,angle:(i?-3:4)*depth,enter,leave,settled:enter===1&&leave===0,
   hand:{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale}};
+}
+export function coffeeCupFrame(t,i){
+ // A small acknowledgment over the cup, not a long reach to a robot lens.
+ // Including the rim, the cup stays below the shoulder even at peak nod.
+ const from=i?.515:.295,sign=i?1:-1;
+ const lift=smoothstep(clamp((t-from)/.022))*(1-smoothstep(clamp((t-from-.035)/.022)));
+ return {side:i?'right':'left',hand:{x:sign*((i?55:52)-4*lift),y:(i?-60:-63)-3*lift},
+  lift,headTilt:sign*6*lift};
 }
 const bannerSet={left:498,right:1080};
 let copierSerial=0;
@@ -274,7 +284,7 @@ function sceneBackground(parent,task,onCue){
  const actors=[];let machine=null,banner=null,cake=null,table=null;
  if(OFFICE_VEHICLES.has(kind))return {vehicle:mountOfficeVehicle(parent,kind,{onCue})};
  if(kind==='passer')actors.push(mountColleague(parent,task.walking?'lark':'spool'));
- if(kind==='coffee')actors.push(mountColleague(parent,'pip'),mountColleague(parent,'spool'));
+ if(kind==='coffee')actors.push(mountColleague(parent,'pip'),mountColleague(parent,'spool',{farArm:'right'}));
  if(kind==='birthday'){
   // The grips and cake pass in front of the support poles.
   banner=node(parent,'g',{'data-office-prop':'birthday-banner'});
@@ -454,9 +464,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
      handTo(actor,contactSide,ledge,{x,y,scale,angle},reach);
     }
     else actor.arm(contactSide);
-    const sip=clamp((t-(i?.50:.28))/.035)-clamp((t-(i?.59:.37))/.035);
-    const hand={x:(i?1:-1)*(33-10*sip),y:-57+(actor.mouthY+7+57)*sip};
-    actor.arm(i?'right':'left',hand,'cup',sip);
+    const {side,hand,lift,headTilt}=coffeeCupFrame(t,i);
+    actor.arm(side,hand,'cup',lift);
+    actor.tiltHead(headTilt);
     actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:settled?[]:[contactSide],canStart:!settled&&(leave>0||t<=.16-1900/23000)});
    });return;
   }

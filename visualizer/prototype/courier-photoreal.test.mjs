@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {mountCourier} from './receiving-couriers.mjs';
-import {courierPhotoSource,inspectCourierPhoto} from './courier-photoreal.mjs';
+import {COURIER_VARIANTS,courierFrame,mountCourier} from './receiving-couriers.mjs';
+import {courierPhotoArmPose,courierPhotoHeadFacing,courierPhotoSource,inspectCourierPhoto} from './courier-photoreal.mjs';
 
 const sources={
   bolt:'61e3d1ea951333f6cc6a341fef83ff6917b2e6ad587249d9fa5d2aff6e74aa4d',
@@ -27,10 +27,40 @@ function fixture(name){
     set src(href){loads.push(href);doc.images.push(this);}
   }},images:[],createElementNS(ns,tag){return new Node(doc,tag);}};
   const rear=new Node(doc,'root'),front=new Node(doc,'root');
-  const make=()=>mountCourier({actorLayer:rear,handLayer:front,feederClip:'url(#feeder)',courier:name});
+  const make=(variant='normal')=>mountCourier({actorLayer:rear,handLayer:front,feederClip:'url(#feeder)',courier:name,variant});
   return {rear,front,loads,doc,make,images:()=>[...tree(rear),...tree(front)].filter(e=>'data-photoreal-part' in e.attrs)};
 }
 const eventually=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('all photo courier elbow paths keep performance pinches and have a relaxed exit',()=>{
+  for(const [courier,variants] of Object.entries(COURIER_VARIANTS)){
+    for(const variant of Object.keys(variants)){
+      let previous=null;
+      for(let tick=0;tick<=500;tick++){
+        const progress=tick/500,f=courierFrame({courier,variant,progress});
+        const arms=[0,1].map(i=>courierPhotoArmPose(f,i));
+        for(const [i,a] of arms.entries()){
+          const sameAuthored=progress<.645||(courier==='bolt'&&variant==='funny-b'&&progress<=.728);
+          if(sameAuthored)assert.deepEqual(a.hand,f.hands[i],courier+' '+variant+' at '+progress);
+          const d=Math.hypot(a.wrist.x-a.shoulder.x,a.wrist.y-a.shoulder.y);
+          const upper=Math.hypot(a.elbow.x-a.shoulder.x,a.elbow.y-a.shoulder.y);
+          assert.ok(Number.isFinite(upper)&&upper<Math.max(d,3)*.66);
+          if(progress>.77){
+            assert.ok(a.wrist.y>a.elbow.y&&a.elbow.y>a.shoulder.y,'no raised elbows during walk-away');
+            assert.ok(Math.abs(a.elbow.x-a.shoulder.x)<12,'no elbows jutting out in silhouette');
+          }
+          if(previous)assert.ok(Math.hypot(a.elbow.x-previous[i].elbow.x,a.elbow.y-previous[i].elbow.y)<8,'no elbow snap');
+        }
+        previous=arms;
+      }
+    }
+  }
+  const frame=progress=>courierFrame({courier:'zip',variant:'funny-b',progress});
+  assert.equal(courierPhotoHeadFacing(frame(.26)).direction,1);
+  assert.equal(courierPhotoHeadFacing(frame(.34)).direction,-1);
+  assert.equal(courierPhotoHeadFacing(frame(.46)).direction,1);
+  assert.equal(courierPhotoHeadFacing(frame(.8)).direction,-1);
+});
 
 test('the exact four approved concept files feed 17 independently clipped moving layers',async ()=>{
   for(const [name,digest] of Object.entries(sources)){
@@ -59,7 +89,9 @@ test('photo layers wait for verified natural dimensions and do not replace the s
     const phase=.60, holding=rig.sample(phase), actor=tree(ar).find(e=>e.attrs['data-courier-photoreal']==='rear');
     assert.equal(holding.paper.owner,'courier');
     assert.ok(tree(actor).some(e=>e.attrs['data-photo-planted']==='true'));
+    assert.ok(actor.children.findIndex(e=>e.attrs['data-photoreal-grip']==='far')<actor.children.findIndex(e=>e.attrs['data-photoreal-motion']==='shell'));
     const grip=tree(ov).find(e=>e.attrs['data-photoreal-grip']==='near');
+    assert.ok(ov.children.indexOf(sheet.parentNode)<ov.children.indexOf(grip.parentNode),'near hand over the clipped page');
     assert.equal(grip.attrs['data-photo-pinch'],'true');
     const cap=tree(grip).find(e=>e.attrs['data-photoreal-part']==='arm-1-digits');
     assert.match(cap.attrs.transform,/translate\(0 0\)/);
@@ -71,6 +103,22 @@ test('photo layers wait for verified natural dimensions and do not replace the s
     rig.sample(.79);assert.equal(actor.attrs['data-photo-facing'],'-1');
     rig.dispose();assert.equal(images().length,0);
   }
+});
+
+test('the Reginald gag closes around the cloth, not a page already held by the far gripper',async()=>{
+  const {rear,front,doc,make}=fixture('reginald'),rig=make('funny-b');
+  Object.assign(doc.images[0],{naturalWidth:1122,naturalHeight:1402}).onload();
+  await eventually();
+  const f=rig.sample(.405);
+  const far=tree(rear).find(e=>e.attrs['data-photoreal-grip']==='far');
+  const near=tree(front).find(e=>e.attrs['data-photoreal-grip']==='near');
+  assert.equal(f.paper.owner,'courier');
+  assert.equal(far.attrs['data-photo-grasp'],'paper');
+  assert.equal(near.attrs['data-photo-pinch'],'false');
+  assert.equal(near.attrs['data-photo-grasp'],'cloth');
+  rig.sample(.60);
+  assert.equal(near.attrs['data-photo-grasp'],'paper');
+  rig.dispose();
 });
 
 test('a failed decode or image error keeps transparent vector fallback and clears correctly',async ()=>{
