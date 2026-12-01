@@ -28,15 +28,16 @@ def run(root,label,browser,out):
       page.goto(f'http://127.0.0.1:{http.server_port}/prototype/index.html?studio=1')
       page.wait_for_function('window.visualizerStudio?.status().ready')
       for key,mark,selector in CASES:
-        page.evaluate("(id)=>visualizerStudio.run(id,{sound:false,speed:1,room:'bright',character:'pixel'})",key)
+        page.evaluate("(id)=>visualizerStudio.run(id,{sound:false,speed:2,room:'bright',character:'pixel'})",key)
         page.wait_for_function("""({kind,mark,sel})=>{if(!document.querySelector(sel))return false;
-          const n=(kind.startsWith('receiving.')?pixelPreview.getReceiving()?.progress:pixelPreview.getLife()?.occurrence?.progress)??0;
+          const n=(kind.startsWith('receiving.')?pixelPreview.getReceiving()?.active?.progress:pixelPreview.getLife()?.occurrence?.progress)??0;
           return n>=mark;}""",arg={'kind':key,'mark':mark,'sel':selector},timeout=15000)
         rows[key]=page.evaluate("""(sel)=>[...document.querySelectorAll(sel)].map(a=>{
-          const size=a.transform.baseVal.consolidate()?.matrix;
-          const bounds=a.getBoundingClientRect();
+          const size=a.transform.baseVal.numberOfItems?[...a.transform.baseVal].reduce((m,t)=>m.multiply(t.matrix),new DOMMatrix()):null;
+          const bounds=(a.querySelector('[data-colleague-body]')??a).getBoundingClientRect();
           return {who:a.getAttribute('data-colleague')??a.getAttribute('data-courier-actor'),scale:size?.a??null,
-           height:bounds.height,floor:size?.f??null,travel:size?.e??null};
+           height:bounds.height,floor:size?.f??null,travel:size?.e??null,
+           paper:a.hasAttribute('data-courier-actor')?pixelPreview.getReceiving().active.frame?.paper:null};
         })""",selector)
         print(label,key,rows[key],flush=True)
         page.locator('#workstation').screenshot(path=str(out/(label+'-'+key+'.png')))
@@ -56,5 +57,8 @@ with sync_playwright() as p:
       if a['scale']:
         assert abs(c['scale']/a['scale']-1.2)<.0005,(key,a,c)
         assert abs(c['floor']-a['floor'])<.01,(key,a,c)
+      elif c['paper']:
+        assert a['paper']['tip']==c['paper']['tip'],(key,a,c)
+        assert c['paper']['owner']=='courier',(key,a,c)
   (out/'report.json').write_text(json.dumps(data,indent=2))
   b.close()
