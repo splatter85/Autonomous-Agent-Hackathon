@@ -11,6 +11,7 @@ import argparse
 import json
 import shutil
 import socket
+import subprocess
 import sys
 import sqlite3
 import tempfile
@@ -319,7 +320,7 @@ class SenderPolicyTest(Base):
         desk = self.root / 'd1'
         runner.write_sender_policy(desk, 'JUDGE-EMAIL')
         (desk / 'current-objectives.json').write_text(json.dumps({'run': {'enabled': False}, 'current_task': None}))
-        args = argparse.Namespace(dry_run=False, desk=str(desk), role_guard=False, mailbox=runner.MAILBOX,
+        args = argparse.Namespace(dry_run=False, desk=str(desk), role_guard=False, resume=False, mailbox=runner.MAILBOX,
                                   known_sender_domain=['kestrel-fasteners.test'])
         with contextlib.redirect_stdout(io.StringIO()) as out:
             enroll.Enrollment(args).desk_files()
@@ -439,12 +440,14 @@ class ExecTest(Base):
     def test_every_printed_owner_step_goes_through_exec(self):
         out = self.prepare(self.config)
         steps = out.split('Then, ')[1].split('Evaluation')[0]
-        commands = [line.strip() for line in steps.splitlines() if line.startswith('      ')]
+        commands = [line.strip().replace('ech8_run.py" ', 'ech8_run.py ')
+                    for line in steps.splitlines() if line.startswith('      ')]
         own = ('ech8_run.py submit ', 'ech8_run.py bundle ', 'ech8_run.py teardown ')
         self.assertTrue(commands)
         for line in commands:
             if not any(word in line for word in own):
-                self.assertIn(f'ech8_run.py exec --attempt {self.config["attempt"]} --', line)
+                attempt = subprocess.list2cmdline([self.config['attempt']])
+                self.assertIn(f'ech8_run.py exec --attempt {attempt} --', line)
         self.assertIn('-- hermes gateway stop', steps)
         self.assertIn('-- hermes -p agentware-v15-work-intake gateway stop', steps)
         self.assertNotIn('set ', steps)

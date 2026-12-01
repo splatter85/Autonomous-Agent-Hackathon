@@ -1039,7 +1039,9 @@ def main(argv=None) -> int:
             import bootstrap
             args.compose_project = os.environ.get('AGENTWARE_COMPOSE_PROJECT') or bootstrap.PROJECT
         hide_consoles()
-        return stop(desk, log) if args.stop else launch(desk, args, log, notify=notify)
+        if args.stop:
+            return stop(desk, log)
+        return launch(desk, args, log, notify=notify) if args.recover else launch(desk, args, log)
     except LaunchError as err:
         if log is None:
             notify(f'{DISPLAY_NAME} stopped at "{err.step}": {err.problem}\n\nNext: {err.action}',

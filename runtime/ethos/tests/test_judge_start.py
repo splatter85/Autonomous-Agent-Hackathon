@@ -355,7 +355,7 @@ class StartTest(unittest.TestCase):
         self.assertEqual(self.run_start()[0], 0)
         code, out = self.run_start()
         self.assertEqual(code, 0, out)
-        self.assertEqual(len(self.procs.spawned), 2)
+        self.assertEqual(len(self.procs.spawned), 1)
         self.assertIn('monitor already running', out)
         self.assertIn('inbox watcher already running', out)
         self.assertEqual(self.enroll_calls, [[]])

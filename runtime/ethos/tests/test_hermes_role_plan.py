@@ -91,7 +91,7 @@ class RolePlanTests(unittest.TestCase):
 
     def test_interrupted_plugin_publish_retries_without_incomplete_guard(self):
         desk_enroll = enroll.Enrollment(type('Args', (), {
-            'desk': self.root, 'dry_run': False, 'role_guard': False})())
+            'desk': self.root, 'dry_run': False, 'role_guard': False, 'resume': False})())
         source = ROOT / 'runtime' / 'ethos' / 'plugins' / 'ethos-intake-scope'
         target = self.root / 'plugins' / source.name
         with patch('enroll.shutil.copyfile', side_effect=OSError('simulated interrupted copy')):
