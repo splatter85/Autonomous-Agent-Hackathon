@@ -82,7 +82,7 @@ class RoleScopeTest(unittest.TestCase):
 
     def cmd(self, script, rest):
         path = (ROOT / 'objectives.py') if script == 'objectives' else self.root / 'operator/receiving' / f'{script}.py'
-        return f'python -B {path.as_posix()} --root {self.root.as_posix()} {rest}'
+        return f'python -B "{path.as_posix()}" --root "{self.root.as_posix()}" {rest}'
 
     # --- the shared profile --------------------------------------------------------------------
 
@@ -189,8 +189,8 @@ class RoleScopeTest(unittest.TestCase):
             self.cmd('objectives', "pause --sess " + WORKER + " --reason 'x'"),  # argparse abbreviation
             self.cmd('objectives', 'task --id=T1'), self.cmd('objectives', 'status extra'),
             self.cmd('objectives', 'receipt director nothex'), self.cmd('objectives', 'peer-status builder'),
-            self.cmd('objectives', 'status').replace(f'--root {self.root.as_posix()}', '--root C:/Windows'),
-            self.cmd('objectives', 'status').replace(f'--root {self.root.as_posix()}', '--ro ' + self.root.as_posix()),
+            self.cmd('objectives', 'status').replace(f'--root "{self.root.as_posix()}"', '--root C:/Windows'),
+            self.cmd('objectives', 'status').replace('--root ', '--ro '),
             # reply.py drafts the body itself: no body file of any kind is passed.
             self.cmd('reply', 'send --order 000001 --to a@b.example.com --from-address r@desk.example.com '
                               '--body-file output/replies/000001-body.txt --smtp-host 127.0.0.1 --smtp-port 1025'),
@@ -266,12 +266,10 @@ class RoleScopeTest(unittest.TestCase):
             self.blocked('write_file', name, content='x')
         self.assertEqual(self.sh(f'python -B {script} --root {self.root.as_posix()} inspect --order 1',
                                  sid=DIRECTOR)['action'], 'block')
-        objectives = (ROOT / 'objectives.py').as_posix()
         for sub in ('park', 'resume-parked'):
-            self.assertIsNone(self.sh(f'python -B {objectives} --root {self.root.as_posix()} {sub} '
-                                      f'--id task-1 --session {WORKER}'), sub)
-            self.assertEqual(self.sh(f'python -B {objectives} --root {self.root.as_posix()} {sub} '
-                                     f'--id task-1 --session {DIRECTOR}')['action'], 'block', sub)
+            self.assertIsNone(self.sh(self.cmd('objectives', f'{sub} --id task-1 --session {WORKER}')), sub)
+            self.assertEqual(self.sh(self.cmd('objectives', f'{sub} --id task-1 --session {DIRECTOR}'))['action'],
+                             'block', sub)
 
     def test_a_desk_root_with_a_space_still_reads_and_runs(self):
         spaced = self.root.parent / 'My Desk, two'
@@ -285,7 +283,7 @@ class RoleScopeTest(unittest.TestCase):
         self.assertIsNone(self.sh(f'python -B "{script}" --root "{spaced.as_posix()}" current --po PO-1'))
 
     def peer(self, rest):
-        return f'python -B {(ROOT / "peer_send.py").as_posix()} --root {self.root.as_posix()} {rest}'
+        return f'python -B "{(ROOT / "peer_send.py").as_posix()}" --root "{self.root.as_posix()}" {rest}'
 
     def test_each_role_may_use_the_reviewed_peer_sender_as_itself_only(self):
         ok = [(WORKER, f'--from-session {WORKER} --to director --text-file output/ask.md --operation-id w-1'),

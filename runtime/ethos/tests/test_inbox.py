@@ -99,8 +99,10 @@ class InboxTest(unittest.TestCase):
         self.assertTrue(self.run_inbox('stop')['stopped'])
         self.assertEqual(watcher.wait(timeout=10), 0)
         self.assertFalse(record.exists())
-        self.assertFalse((self.root / '.inbox-stop').exists())
+        self.assertTrue((self.root / '.inbox-stop').exists())
         self.assertIsNone(self.run_inbox('status')['watcher'])
+        self.assertTrue(self.run_inbox('resume')['watcher_pause_cleared'])
+        self.assertFalse((self.root / '.inbox-stop').exists())
 
     def start_watcher(self):
         import time

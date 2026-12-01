@@ -27,6 +27,7 @@ import sys
 import time
 import uuid
 from contextlib import contextmanager, suppress
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -35,6 +36,7 @@ from local_files import (canonical_order, has_complete_order, is_redirected, loc
 from monitor_policy import DRIFT_TOOL_ITEMS, WAKE_ATTEMPTS, Observation, choose  # noqa: E402
 import objectives  # noqa: E402
 import owner_controls  # noqa: E402
+import inbox  # noqa: E402
 
 HERMES = os.environ.get('HERMES_BIN', 'hermes')
 STATE_DIR = '.monitor'
@@ -46,7 +48,8 @@ POLL_SECONDS, MAX_RESTARTS, BACKOFF_BASE = 15, 5, 10
 INTAKE_ACTIVE_POLL_SECONDS = 1.5  # Native status only; no new agent turns are requested.
 FAIL_BACKOFF_SECONDS, FAIL_BACKOFF_MAX = 60, 1800
 HEALTHY_SECONDS = 600  # a child up this long has recovered: its restart count starts again
-UNKNOWN_GRACE_SECONDS = 600  # after this, a wake absent from the store never arrived  # spacing between retries of a failed turn
+MAX_RESTART_DELAY = 300
+UNKNOWN_GRACE_SECONDS = 600  # report old uncertainty; elapsed time does not prove a wake was unsent
 OWNER_POLL_SECONDS = 3
 WAKE_TEXTS = {
     'worker': ("Monitor wake: the run switch is on. Recheck the current objective, the owner's controls "
@@ -267,19 +270,13 @@ def reconcile_wakes(state, role, binding, db) -> bool:
         request, aid = receipt.get('input_id'), receipt.get('admission_id')
         if not (request or aid) or receipt.get('session_id', binding['session_id']) != binding['session_id']:
             continue
+        if receipt.get('prepared') is True:
+            receipt.update(settled=True, delivery_unknown=False, native_status='not-submitted')
+            changed = True
+            continue
         rows = store_rows(db, 'select admission_id, status, outcome, generation from session_admissions '
                           'where target_session_id=? and ' + ('request_id=?' if request else 'admission_id=?'),
                           (binding['session_id'], request or aid))
-        if not rows and request and not aid and receipt.get('delivery_unknown'):
-            # Hermes deletes admission rows only when it retires the whole session. So once the
-            # session still exists and the grace period has passed, an absent request never arrived.
-            sent_at = receipt.get('at')
-            if (isinstance(sent_at, (int, float)) and time.time() - sent_at >= UNKNOWN_GRACE_SECONDS
-                    and store_rows(db, 'select 1 from sessions where id=? limit 1', (binding['session_id'],))):
-                receipt.update(delivery_unknown=False, started=False, settled=True, native_status='absent',
-                               settled_at=time.time(), attempts=receipt.get('attempts', 0) + 1, counted=True)
-                changed = True
-            continue
         if len(rows) != 1:
             continue
         admission, status, outcome, generation = rows[0]
@@ -301,6 +298,14 @@ def reconcile_wakes(state, role, binding, db) -> bool:
             receipt.update(updated)
             changed = True
     return changed
+
+
+def uncertain_attention(state: dict, role: str, binding: dict | None) -> list[dict]:
+    return [{'identity': key, 'issue': 'native wake is unresolved; inspect its original request before retry'}
+            for key, receipt in state['receipts'].items() if key.startswith(f'{role}:')
+            and receipt.get('delivery_unknown') is True and not receipt.get('settled')
+            and not retired_wake(receipt, binding) and type(receipt.get('at')) in (int, float)
+            and time.time() - receipt['at'] >= UNKNOWN_GRACE_SECONDS]
 
 
 COMPANIONS = ('director', 'continuity')
@@ -665,11 +670,15 @@ def retired_wake(receipt, binding) -> bool:
             and not receipt.get('settled'))
 
 
+def unsettled_wakes(state, role, binding=None):
+    return (r for key, r in state['receipts'].items() if key.startswith(f'{role}:') and not r.get('settled')
+            and not retired_wake(r, binding) and (r.get('input_id') or r.get('admission_id')
+                                                 or r.get('delivery_unknown')))
+
+
 def outstanding_wakes(state, role, binding=None):
-    """Unsettled wakes for the role's current session; an uncertain one blocks every further wake."""
-    return any(not r.get('settled') and (r.get('input_id') or r.get('admission_id') or r.get('delivery_unknown'))
-               and not retired_wake(r, binding)
-               for key, r in state['receipts'].items() if key.startswith(f'{role}:'))
+    """Unsettled wakes for the role's current session block every further wake."""
+    return any(unsettled_wakes(state, role, binding))
 
 
 def retired_attention(state, role, binding) -> list[dict]:
@@ -970,6 +979,18 @@ class Gateway:
 
 # --- observe / decide / act ---------------------------------------------------------------------
 
+def approval_state(info: dict) -> bool | None:
+    current = info.get('pending_approval')
+    legacy = (info.get('prompts'), info.get('open_requests'))
+    if current is True or (isinstance(current, dict) and current):
+        return True
+    if any(isinstance(items, list) and items for items in legacy):
+        return True
+    if (current is None or current is False) and all(isinstance(items, list) for items in legacy):
+        return False
+    return None
+
+
 async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -> Observation:
     binding = role_binding(root, role)
     db = role_db(root, role, home)
@@ -982,9 +1003,10 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
     open_requests = info.get('open_requests')
     prompts = info.get('prompts')
     running = info.get('running') is True
-    unsettled_native = readable and bool(store_rows(
-        db, "select 1 from session_admissions where target_session_id=? and status in ('unknown','started') limit 1",
-        (binding['session_id'],)))
+    unsettled_native = store_rows(
+        db, "select admission_id, request_id, status from session_admissions "
+        "where target_session_id=? and status in ('unknown','started') limit 2",
+        (binding['session_id'],)) if readable else []
     kind, admission = turn_end(binding['session_id'], db) if readable else ('none', None)
     # Read owner controls after the native snapshot. The effect boundary checks them again.
     desk = read_json(root / 'current-objectives.json', {})
@@ -1042,8 +1064,7 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         head = (first.get('admission_id') or first.get('identity') or first.get('input_id')
                 if isinstance(first, dict) else None)
         pending_known = isinstance(head, str) and bool(head)
-    approval = (bool(prompts or open_requests)
-                if isinstance(prompts, list) and isinstance(open_requests, list) else None)
+    approval = approval_state(info)
     # Native live resume may omit empty request fields. Inspect the current wire shape as
     # well as the legacy lists, only for the lamp; this does not authorize a scheduler action.
     intake_view_approval = None
@@ -1055,6 +1076,14 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
               and pending_approval in (None, False)):
             intake_view_approval = False
     delivery_unknown = outstanding_wakes(state, role, binding)
+    tracked_active = False
+    if running and len(unsettled_native) == 1 and unsettled_native[0][2] == 'started':
+        active_id, request_id, _status = unsettled_native[0]
+        outstanding = list(unsettled_wakes(state, role, binding))
+        if len(outstanding) == 1:
+            wake = outstanding[0]
+            tracked_active = (wake.get('session_id') == binding['session_id'] and wake.get('started') is True
+                              and wake.get('admission_id') == active_id and wake.get('input_id') == request_id)
     scope = input_seq = quiet_origin = None
     if role == 'worker' and readable:
         scope = worker_continuation(binding, desk, task, trigger)
@@ -1075,7 +1104,7 @@ async def observe(root: Path, role: str, gw: Gateway, home: Path, state: dict) -
         delivery_unknown=delivery_unknown, prior_wake_started=bool(receipts.get('started')),
         idle_seconds=idle_seconds(binding['session_id'], db) if readable else None,
         completed_tool_items=tool_items(binding['session_id'], db) if readable else None,
-        trigger_id=trigger, pending_known=pending_known,
+        trigger_id=trigger, pending_known=pending_known, tracked_active=tracked_active,
         already_notified=notices_quiet(receipts.get('notified'), time.time()),
         prior_wake_finished=bool(receipts.get('settled')) if trigger or work else False,
         ingest_backlog=backlog, desk_revision=desk.get('revision'),
@@ -1183,7 +1212,7 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     if timer['state'] != 'none':
         record['run_timer'] = timer
     attention = [*notice_attention(root, state, role, write_notes=not dry_run),
-                 *retired_attention(state, role, binding)]
+                 *retired_attention(state, role, binding), *uncertain_attention(state, role, binding)]
     if attention:
         record['attention'] = attention
     if released:
@@ -1254,7 +1283,7 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
     previous = state['receipts'].get(identity)
     rid = str(uuid.uuid4())
     receipt = {'attempts': (previous or {}).get('attempts', 0), 'input_id': rid,
-               'session_id': binding['session_id'], 'delivery_unknown': True, 'at': time.time()}
+               'session_id': binding['session_id'], 'prepared': True, 'delivery_unknown': True, 'at': time.time()}
     if (previous or {}).get('parks'):
         receipt['parks'] = previous['parks']  # a released item keeps its park count for the next note
     if retired_wake(previous or {}, binding):
@@ -1267,7 +1296,9 @@ async def run_once(root: Path, role: str, gw: Gateway, home: Path, dry_run: bool
             receipt['task_progress'] = task_progress(desk_now.get('current_task') if isinstance(desk_now, dict)
                                                      else None)
     state['receipts'][identity] = receipt
-    write_json(path, state, replace=True)  # must land before any request can cross the gateway
+    write_json(path, state, replace=True)
+    receipt.pop('prepared')
+    write_json(path, state, replace=True)  # from here on the request may cross; reconcile by the original ID
     owner = read_json(root / 'current-objectives.json', {})
     if ((directory / STOP).exists() or control_file_waiting(directory) or owner_controls.ledger_stopped(root)
             or not isinstance(owner, dict) or type(expected_revision) is not int
@@ -1333,14 +1364,14 @@ async def notify_stall(root, role, decision, record, state, path, directory, gw,
 
 # --- process shapes ------------------------------------------------------------------------------
 
-async def watch(root: Path, role: str, home: Path) -> int:
+async def watch(root: Path, role: str, home: Path, *, supervised: bool = False) -> int:
     directory = dir_state(root)
     if legacy_owner(directory, supervisor=False):
         print('legacy monitor still owns this desk', file=sys.stderr)
         return 3
     try:
         with process_guard(directory, WATCH_GUARD):
-            return await watch_locked(root, directory, role, home)
+            return await watch_locked(root, directory, role, home, supervised=supervised)
     except MonitorBusy:
         print('monitor already owns this desk', file=sys.stderr)
         return 3
@@ -1377,18 +1408,22 @@ async def await_with_owner_controls(operation, root: Path, home: Path):
                 await task
 
 
-async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> int:
+async def watch_locked(root: Path, directory: Path, role: str, home: Path, *, supervised: bool = False) -> int:
     gateways: dict[str | None, Gateway] = {}
     stop_flag = directory / STOP
     originals = root / 'originals'
+
+    def stopped():
+        return stop_flag.exists() or (supervised and not guard_held(directory, SUPERVISOR_GUARD))
+
     try:
-        while not stop_flag.exists():
+        while not stopped():
             archive_before_scan = archive_stamp(originals)  # capture moves made during observation too
             records = {}
             # Owner STOP/start (Worker chat, signed visualizer control) lands before any role is observed.
             owner = owner_controls.apply_safely(root, home)
             for watched in WATCHED:
-                if stop_flag.exists():
+                if stopped():
                     break
                 if not owner['ok']:  # unreadable owner controls fail closed for this cycle
                     records[watched] = {'role': watched, 'action': 'wait', 'execution': 'unknown',
@@ -1424,14 +1459,15 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
             spool = spool_attention(root) if 'intake' in records else []
             if spool:  # with the Intake record, where --status and the desk view count attention
                 records['intake']['attention'] = [*(records['intake'].get('attention') or []), *spool]
-            write_json(directory / CHILD, {'state': 'running', 'guarded': True, 'pid': os.getpid(),
+            write_json(directory / CHILD, {'state': 'running', 'guarded': True, 'supervised': supervised,
+                                           'pid': os.getpid(),
                                            'watched': list(WATCHED), 'at': time.time(), 'records': records,
                                            'owner_controls': owner}, replace=True)
             intake_record = records.get('intake') or {}
             intake_busy = intake_record.get('submitted') is True or intake_record.get('execution') == 'active'
             deadline = time.monotonic() + (INTAKE_ACTIVE_POLL_SECONDS if intake_busy else POLL_SECONDS)
             next_owner_check = time.monotonic() + OWNER_POLL_SECONDS
-            while not stop_flag.exists() and time.monotonic() < deadline:
+            while not stopped() and time.monotonic() < deadline:
                 await asyncio.sleep(min(0.5, max(0, deadline - time.monotonic())))
                 if time.monotonic() >= next_owner_check:
                     next_owner_check = time.monotonic() + OWNER_POLL_SECONDS
@@ -1439,7 +1475,8 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                         break  # an owner STOP or start landed: run the next cycle now
                 if archive_stamp(originals) != archive_before_scan:
                     break  # a new archive can be offered via the ordinary, fully checked cycle
-        write_json(directory / CHILD, {'state': 'stopped', 'guarded': True, 'pid': os.getpid(), 'role': role,
+        write_json(directory / CHILD, {'state': 'stopped', 'guarded': True, 'supervised': supervised,
+                                       'pid': os.getpid(), 'role': role,
                                        'reason': 'stop-requested', 'at': time.time()}, replace=True)
         return 0
     finally:
@@ -1448,7 +1485,8 @@ async def watch_locked(root: Path, directory: Path, role: str, home: Path) -> in
                 await gw.close()
 
 
-def supervise(root: Path, role: str, home: Path) -> int:
+def supervise(root: Path, role: str, home: Path, inbox_args: list[str] | None = None,
+              preserve_process_stop: bool = False) -> int:
     directory = dir_state(root)
     if legacy_owner(directory, supervisor=True) or legacy_owner(directory, supervisor=False):
         print('legacy supervisor or monitor still owns this desk', file=sys.stderr)
@@ -1458,8 +1496,9 @@ def supervise(root: Path, role: str, home: Path) -> int:
             if guard_held(directory, WATCH_GUARD):
                 raise MonitorBusy(WATCH_GUARD)
             # A deliberate supervisor start clears only the process stop marker: never the owner's hold.
-            (directory / STOP).unlink(missing_ok=True)
-            return supervise_locked(root, directory, role, home)
+            if not preserve_process_stop:
+                (directory / STOP).unlink(missing_ok=True)
+            return supervise_locked(root, directory, role, home, inbox_args)
     except MonitorBusy:
         print('supervisor or watcher already owns this desk', file=sys.stderr)
         return 3
@@ -1477,59 +1516,103 @@ def child_output() -> dict:
     return {'stdout': sys.stdout, 'stderr': subprocess.STDOUT}
 
 
-def supervise_locked(root: Path, directory: Path, role: str, home: Path) -> int:
-    restarts = 0
+@dataclass
+class Service:
+    name: str
+    command: list[str]
+    process: subprocess.Popen | None = None
+    started: float = 0
+    failures: int = 0
+    retry_at: float = 0
+    retry_at_unix: float | None = None
+    state: str = 'starting'
+    note: str | None = None
+
+    def failed(self, root: Path, now: float) -> None:
+        self.failures += 1
+        delay = min(BACKOFF_BASE * 2 ** min(self.failures - 1, MAX_RESTARTS), MAX_RESTART_DELAY)
+        self.retry_at, self.retry_at_unix = now + delay, time.time() + delay
+        self.state = 'cooldown' if self.failures > MAX_RESTARTS else 'restarting'
+        if self.failures == MAX_RESTARTS + 1:
+            stamp = time.time_ns()
+            self.note = write_review_note(root, f'{self.name.replace(" ", "-")}-restart-cooldown-{stamp}.md',
+                                          f'# {self.name.capitalize()} is retrying in cooldown\n\n'
+                                          'Repeated short process failures triggered slower retries. '
+                                          'Use monitor.py --status to see recovery. A process restart does not '
+                                          'authorize replay.\n')
+
+    def poll(self, root: Path, now: float) -> int | None:
+        if self.process is None:
+            return None
+        code = self.process.poll()
+        if now - self.started >= HEALTHY_SECONDS:
+            self.failures, self.note = 0, None
+        if code is not None:
+            self.process = None
+            self.failed(root, now)
+        return code
+
+    def start(self, root: Path, now: float) -> None:
+        if self.process is not None or now < self.retry_at:
+            return
+        try:
+            self.process = subprocess.Popen(self.command, **child_output())
+        except OSError as exc:
+            print(f'{self.name} process could not start ({type(exc).__name__}); retrying', file=sys.stderr)
+            self.failed(root, now)
+        else:
+            self.started, self.state = now, 'running'
+            self.retry_at_unix = None
+
+    def record(self) -> dict:
+        return {'state': self.state, 'child_pid': self.process.pid if self.process is not None else None,
+                'restarts': self.failures, 'retry_at': self.retry_at_unix,
+                'note': self.note}
+
+
+def supervise_locked(root: Path, directory: Path, role: str, home: Path,
+                     inbox_args: list[str] | None = None) -> int:
     stop_flag = directory / STOP
-    record = {'guarded': True, 'supervisor_pid': os.getpid(), 'role': role}
-    while not stop_flag.exists():
-        child = subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()), '--root', str(root),
-                                  '--role', role, '--hermes-home', str(home.absolute()), '--watch'],
-                                 **child_output())
-        started = time.monotonic()
-        write_json(directory / SUPERVISOR, dict(record, state='running', child_pid=child.pid,
-                                               restarts=restarts, at=time.time()), replace=True)
-        code = child.wait()
-        if time.monotonic() - started >= HEALTHY_SECONDS:
-            restarts = 0  # only repeated quick failures exhaust the supervisor
-        if code == 3:
+    base = [sys.executable, '-B']
+    source = Path(__file__).resolve()
+    watcher = Service('inbox watcher', base + [str(source.with_name('inbox.py')), '--root', str(root),
+                                               '--supervised', *inbox_args, 'watch']) if inbox_args is not None else None
+    monitor = Service('monitor', base + [str(source), '--root', str(root), '--role', role,
+                                         '--hermes-home', str(home.absolute()), '--watch', '--managed-child'])
+    record = {'guarded': True, 'supervisor_pid': os.getpid(), 'role': role, 'manages_inbox': watcher is not None}
+    last = None
+    while True:
+        now = time.monotonic()
+        if monitor.poll(root, now) == 3:
             write_json(directory / SUPERVISOR, dict(record, state='conflict', at=time.time()), replace=True)
             return 3
-        if stop_flag.exists():
-            break
-        if restarts == MAX_RESTARTS:
-            write_json(directory / SUPERVISOR, dict(record, state='exhausted', restarts=restarts,
-                                                   at=time.time()), replace=True)
-            report_supervisor_exhausted(root, directory, restarts)
-            return 4
-        restarts += 1
-        write_json(directory / SUPERVISOR, dict(record, state='restarting', restarts=restarts,
-                                               reason='child-exited', at=time.time()), replace=True)
-        deadline = time.monotonic() + min(BACKOFF_BASE * (2 ** (restarts - 1)), 300)
-        while not stop_flag.exists() and time.monotonic() < deadline:
-            time.sleep(min(0.5, max(0, deadline - time.monotonic())))
-    write_json(directory / SUPERVISOR, dict(record, state='stopped', restarts=restarts, at=time.time()), replace=True)
-    return 0
+        if watcher is not None:
+            watcher.poll(root, now)
+        stopped = stop_flag.exists()
+        if not stopped:
+            monitor.start(root, now)
+            if watcher is not None and watcher.process is None:
+                if (root / inbox.STOP_MARKER).exists():
+                    watcher.state = 'paused'
+                elif inbox.watcher_state(root)['live']:
+                    watcher.state = 'existing'
+                elif not stop_flag.exists():
+                    watcher.start(root, now)
+        elif monitor.process is None and (watcher is None or watcher.process is None):
+            write_json(directory / SUPERVISOR, dict(record, state='stopped', at=time.time()), replace=True)
+            return 0
+        status = dict(record, **monitor.record())
+        if watcher is not None:
+            status['inbox'] = watcher.record()
+        if stopped:
+            status['state'] = 'stopping'
+        if status != last:
+            write_json(directory / SUPERVISOR, dict(status, at=time.time()), replace=True)
+            last = status
+        time.sleep(0.5)
 
 
-def report_supervisor_exhausted(root: Path, directory: Path, restarts: int) -> None:
-    """Nothing restarts an exhausted supervisor: say so in monitor.json and in one review-pile note."""
-    stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
-    note = write_review_note(root, f'monitor-supervisor-exhausted-{stamp}.md',
-                             f'# Monitor supervisor gave up\n\nAt: {stamp}\nQuick restarts used: {restarts}\n\n'
-                             'The monitor child kept exiting soon after each start, so the supervisor stopped '
-                             'restarting it. No role is being woken and no companion is being told about stuck '
-                             'work until someone starts the supervisor again (monitor.py --supervise) after '
-                             'checking monitor.py --status. This note carries no item content.\n')
-    child = read_json(directory / CHILD, {})
-    child = child if isinstance(child, dict) else {}
-    exhausted = {'at': time.time(), 'restarts': restarts, 'note': note}
-    if note is None:
-        exhausted['note_failed'] = True
-    write_json(directory / CHILD, dict(child, state='stopped', reason='supervisor-exhausted',
-                                       supervisor_exhausted=exhausted), replace=True)
-
-
-def status_attention(root: Path, supervisor: dict, child: dict, records: dict) -> list:
+def status_attention(root: Path, supervisor: dict, child: dict, records: dict, *, supervising: bool) -> list:
     found = [dict(item, role=role) for role, record in records.items() if isinstance(record, dict)
              for item in record.get('attention') or [] if isinstance(item, dict)]
     if supervisor.get('state') == 'exhausted' or child.get('supervisor_exhausted'):
@@ -1537,6 +1620,10 @@ def status_attention(root: Path, supervisor: dict, child: dict, records: dict) -
         found.append({'issue': 'supervisor restart limit reached; nothing is restarting the monitor',
                       'note': exhausted.get('note'),
                       **({'note_failed': True} if exhausted.get('note_failed') else {})})
+    for name, service in [('monitor', supervisor), ('inbox watcher', supervisor.get('inbox'))]:
+        if supervising and isinstance(service, dict) and service.get('state') == 'cooldown':
+            found.append({'issue': f'{name} is retrying after repeated process failures', 'note': service.get('note'),
+                          'retry_at': service.get('retry_at')})
     desk = read_json(root / 'current-objectives.json', {})
     parked = desk.get('parked_tasks') if isinstance(desk, dict) else None
     if isinstance(parked, list) and parked:
@@ -1562,10 +1649,11 @@ def status(root: Path) -> int:
     elif watching:
         state = 'running'
     elif supervising:
-        state = 'restarting' if supervisor.get('state') == 'restarting' else 'starting'
+        state = supervisor.get('state') if supervisor.get('state') in ('restarting', 'cooldown') else 'starting'
     else:
         old_state = supervisor.get('state') or child.get('state')
-        state = 'not-running' if old_state in ('running', 'restarting') else old_state or 'never-started'
+        state = ('not-running' if old_state in ('running', 'starting', 'restarting', 'cooldown', 'stopping')
+                 else old_state or 'never-started')
     records = child.get('records') or {}
     desk = read_json(root / 'current-objectives.json', {})
     run_timer = objectives.timer_state(desk.get('run') if isinstance(desk, dict) else None)
@@ -1573,7 +1661,8 @@ def status(root: Path) -> int:
                       'supervisor': supervisor, 'child': child,
                       'supervisor_lock_live': supervising, 'monitor_lock_live': watching,
                       'stop_flag': stop_requested, 'records': records,
-                      'attention': status_attention(root, supervisor, child, records)}, indent=1))
+                      'attention': status_attention(root, supervisor, child, records, supervising=supervising)},
+                     indent=1))
     return 0 if running else 1
 
 
@@ -1597,9 +1686,16 @@ async def main_async(args) -> int:
     if args.stop:
         return stop(root)
     if args.supervise:
-        return await asyncio.to_thread(supervise, root, args.role, args.hermes_home)
+        spool = None
+        if args.manage_inbox:
+            spool = []
+            if args.inbox_mailpit:
+                inbox.Mailpit(args.inbox_mailpit, args.inbox_mailbox)  # validate before supervising effects
+                spool = ['--mailpit', args.inbox_mailpit, '--mailbox', args.inbox_mailbox]
+        return await asyncio.to_thread(supervise, root, args.role, args.hermes_home, spool,
+                                       args.preserve_process_stop)
     if args.watch:
-        return await watch(root, args.role, args.hermes_home)
+        return await watch(root, args.role, args.hermes_home, supervised=args.managed_child)
     async def check_once() -> int:
         binding = role_binding(root, args.role)
         if not binding:
@@ -1639,9 +1735,17 @@ def main() -> int:
     for flag in ('--once', '--watch', '--supervise', '--status', '--stop'):
         group.add_argument(flag, action='store_true')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--manage-inbox', action='store_true', help='also supervise the desk inbox watcher')
+    parser.add_argument('--preserve-process-stop', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--managed-child', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--inbox-mailpit', help='exact loopback URL for a managed inbox watcher')
+    parser.add_argument('--inbox-mailbox', default='receiving@ourshop.test.invalid')
     args = parser.parse_args()
     if args.dry_run and not args.once:
         parser.error('--dry-run requires --once')
+    if ((args.manage_inbox or args.preserve_process_stop) and not args.supervise
+            or args.inbox_mailpit and not args.manage_inbox or args.managed_child and not args.watch):
+        parser.error('managed inbox options require --supervise --manage-inbox')
     return asyncio.run(main_async(args))
 
 

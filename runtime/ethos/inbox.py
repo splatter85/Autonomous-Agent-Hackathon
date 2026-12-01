@@ -852,12 +852,15 @@ def clear_stale(root: Path) -> bool:
     if not state['stale']:
         return False
     (root / WATCH_RECORD).unlink(missing_ok=True)
-    (root / STOP_MARKER).unlink(missing_ok=True)
     return True
 
 
 def request_stop(root: Path, timeout: float = 15.0) -> int:
-    """Cooperative stop for a running watcher: leave a marker, wait for the watcher to clear it."""
+    """Request a durable process pause, even while the watcher is between retries."""
+    flag = root / STOP_MARKER
+    if is_redirected(flag):
+        raise ValueError('invalid inbox stop marker')
+    flag.touch()
     state = watcher_state(root)
     if state['watcher'] is None and not state['live']:
         print(json.dumps({'stopped': True, 'detail': 'no watcher recorded'}))
@@ -866,7 +869,6 @@ def request_stop(root: Path, timeout: float = 15.0) -> int:
         clear_stale(root)
         print(json.dumps({'stopped': True, 'detail': 'stale watcher record cleared', 'watcher': state['watcher']}))
         return 0
-    (root / STOP_MARKER).write_text('stop requested\n', encoding='utf-8')
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if not watcher_state(root)['live']:
@@ -1036,11 +1038,15 @@ def write_held(root: Path, held: list, now: float | None = None, set_aside: list
     write_json(root / HELD_RECORD, record, replace=True)
 
 
-def run_loop(root: Path, mail, action: str) -> None:
+def monitor_stopped(root: Path) -> bool:
+    directory = root / '.monitor'
+    return (directory / 'stop.flag').exists() or not lock_held(directory / 'supervisor.sqlite')
+
+
+def run_loop(root: Path, mail, action: str, *, supervised: bool = False) -> None:
     reported, last_error = None, None
     while True:
-        if action == 'watch' and (root / STOP_MARKER).exists():
-            (root / STOP_MARKER).unlink(missing_ok=True)
+        if action == 'watch' and ((root / STOP_MARKER).exists() or (supervised and monitor_stopped(root))):
             print(json.dumps({'stopped': True}), flush=True)
             return
         try:
@@ -1082,14 +1088,18 @@ def watch(root: Path, mail, args) -> int:
     try:
         with process_lock(root / WATCH_GUARD):
             stale = read_record(root)
-            (root / STOP_MARKER).unlink(missing_ok=True)
+            if args.supervised:
+                if (root / STOP_MARKER).exists() or monitor_stopped(root):
+                    return 0
+            else:
+                (root / STOP_MARKER).unlink(missing_ok=True)
             write_json(root / WATCH_RECORD, {'pid': os.getpid(), 'guarded': True, 'mailpit': args.mailpit,
                                              'mailbox': args.mailbox if args.mailpit else None,
                                              'started_utc': datetime.now(timezone.utc).isoformat()}, replace=True)
             if stale is not None:
                 print(json.dumps({'replaced_stale_record': stale}), flush=True)
             try:
-                run_loop(root, mail, 'watch')
+                run_loop(root, mail, 'watch', supervised=args.supervised)
             finally:
                 if (read_record(root) or {}).get('pid') == os.getpid():
                     (root / WATCH_RECORD).unlink(missing_ok=True)
@@ -1104,7 +1114,8 @@ def main():
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--mailpit')
     parser.add_argument('--mailbox', default='receiving@ourshop.test.invalid')
-    parser.add_argument('action', choices=('scan', 'watch', 'stop', 'status', 'bind', 'rebind'))
+    parser.add_argument('--supervised', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('action', choices=('scan', 'watch', 'stop', 'resume', 'status', 'bind', 'rebind'))
     parser.add_argument('number', nargs='?', help='bind or rebind (operator steps, not owner attestations): '
                         'the legacy archive to bind, or the archive held for a changed package to reseal')
     args = parser.parse_args()
@@ -1119,6 +1130,12 @@ def main():
             return
         if args.action == 'stop':
             sys.exit(request_stop(root))
+        if args.action == 'resume':
+            if is_redirected(root / STOP_MARKER):
+                raise ValueError('invalid inbox stop marker')
+            (root / STOP_MARKER).unlink(missing_ok=True)
+            print(json.dumps({'watcher_pause_cleared': True}))
+            return
         if args.action == 'status':
             state = watcher_state(root)
             print(json.dumps(dict(state, stop_requested=(root / STOP_MARKER).exists())))
