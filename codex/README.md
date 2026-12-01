@@ -61,7 +61,7 @@ matches Hermes Full; Continuity still observes and advises. Intake uses
 scoped broker reads and writes without general native filesystem writes. See
 [roles and access](AGENT.md#roles-and-access).
 
-1. Start this desk's dedicated Mailpit in a separate foreground PowerShell
+1. On a guided desk, Prepare starts the dedicated background Mailpit. Use the recorded ports in the setup prompt for all commands below. For the original standalone setup, start Mailpit in a separate foreground PowerShell
    window. Use the default empty fixture and loopback ports, and keep the
    window open through verification. `Setup.cmd --mailpit` finds the
    `mailpit.exe` beside `Setup.cmd`, on `PATH`, or at `AGENTWARE_MAILPIT_EXE`,

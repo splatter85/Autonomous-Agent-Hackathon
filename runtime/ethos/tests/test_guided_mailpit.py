@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import socket
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -162,7 +163,7 @@ class DeskMailboxTests(unittest.TestCase):
 
     def test_first_failed_spawn_can_choose_new_ports_on_retry(self):
         self.launch.side_effect = [m.MailpitError("bind collision"), None]
-        with patch.object(m, "_ports", side_effect=[
+        with patch.object(m, "reserve_ports", side_effect=[
                 {"http": 42001, "smtp": 42002}, {"http": 43001, "smtp": 43002}]):
             with self.assertRaisesRegex(m.MailpitError, "bind collision"):
                 m.ensure_desk(self.desk, install=True)
@@ -178,6 +179,82 @@ class DeskMailboxTests(unittest.TestCase):
                 m.ensure_desk(self.desk, smtp_port=other.getsockname()[1], install=True)
         self.launch.assert_not_called()
         self.assertFalse((self.desk / m.PORTABLE_STATE).exists())
+
+    def test_shared_hidden_launcher_reuses_exact_pid_and_binds_only_the_desk(self):
+        existing = {"http": 42001, "smtp": 42002}
+        started = Mock(return_value=55)
+        listeners = Mock(return_value=True)
+        publish = Mock()
+        child = Mock(pid=42)
+        child.poll.return_value = None
+        db = self.desk / "mailpit.db"
+        log_path = self.desk / "mailpit.log"
+        restriction = r"@agentware\.test$"
+        with (patch.object(m.subprocess, "Popen", return_value=child) as spawn,
+              patch.object(m.subprocess, "CREATE_NO_WINDOW", 0x08000000, create=True),
+              patch.object(m.subprocess, "CREATE_NEW_PROCESS_GROUP", 0x00000200, create=True),
+              patch.dict(os.environ, {"MP_SMTP": "foreign", "MAILPIT_FAKE": "foreign"})):
+            actual = m.start_portable(
+                self.executable, db, log_path, existing, process_started=started,
+                owns_loopback_ports=listeners, publish=publish, recipients=restriction,
+            )
+            command = spawn.call_args.args[0]
+            self.assertIn("127.0.0.1:42001", command)
+            self.assertIn("127.0.0.1:42002", command)
+            self.assertEqual(command[command.index("--smtp-allowed-recipients") + 1], restriction)
+            self.assertEqual(command[command.index("--database") + 1], str(db))
+            self.assertNotIn("MP_SMTP", spawn.call_args.kwargs["env"])
+            self.assertNotIn("MAILPIT_FAKE", spawn.call_args.kwargs["env"])
+            self.assertEqual(spawn.call_args.kwargs["creationflags"],
+                             m.subprocess.CREATE_NO_WINDOW | m.subprocess.CREATE_NEW_PROCESS_GROUP)
+            self.assertEqual(actual, dict(existing, pid=42, started=55))
+            publish.assert_called_once_with(actual)
+            self.assertEqual(m.start_portable(
+                self.executable, db, log_path, actual, process_started=started,
+                owns_loopback_ports=listeners, publish=publish, recipients=restriction,
+            ), actual)
+            spawn.assert_called_once()
+            child.terminate.assert_not_called()
+
+    def test_shared_launcher_never_adopts_another_listener(self):
+        publish = Mock()
+        existing = {"pid": 77, "started": 55, "http": 42001, "smtp": 42002}
+        with patch.object(m.subprocess, "Popen") as spawn:
+            with self.assertRaisesRegex(m.MailpitError, "without its recorded loopback listeners"):
+                m.start_portable(
+                    self.executable, self.desk / "mailpit.db", self.desk / "mailpit.log", existing,
+                    process_started=Mock(return_value=55), owns_loopback_ports=Mock(return_value=False),
+                    publish=publish,
+                )
+        publish.assert_not_called()
+        spawn.assert_not_called()
+
+    @unittest.skipUnless(os.name == "nt", "Windows process identity and handle shutdown")
+    def test_shutdown_verifies_and_terminates_only_the_disposable_loopback_child(self):
+        from launch import process_started
+
+        script = (
+            "import socket, sys; a=socket.socket(); b=socket.socket(); "
+            "a.bind(('127.0.0.1', 0)); b.bind(('127.0.0.1', 0)); a.listen(); b.listen(); "
+            "print(a.getsockname()[1], b.getsockname()[1], flush=True); sys.stdin.read(1)"
+        )
+        with subprocess.Popen([sys.executable, "-B", "-c", script], stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, creationflags=subprocess.CREATE_NO_WINDOW) as child:
+            try:
+                http, smtp = map(int, child.stdout.readline().split())
+                record = {"pid": child.pid, "started": process_started(child.pid), "http": http, "smtp": smtp}
+                # The sandbox denies native TCP table access; this fixture isolates the actual handle check.
+                listeners = lambda pid, ports: pid == child.pid and ports == (http, smtp)
+                stale = dict(record, started=record["started"] + 1)
+                with self.assertRaisesRegex(m.MailpitError, "identity changed"):
+                    m.stop_portable(stale, lambda _pid: stale["started"], listeners)
+                self.assertIsNone(child.poll())
+                m.stop_portable(record, process_started, listeners)
+                self.assertEqual(child.wait(timeout=5), 0)
+            finally:
+                if child.poll() is None:
+                    child.terminate()
+                    child.wait(timeout=5)
 
 
 if __name__ == "__main__":

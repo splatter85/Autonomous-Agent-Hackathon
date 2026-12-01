@@ -8,6 +8,16 @@ if "%~1"=="" (
         goto done
     )
 )
+if not exist "..\setup\find_python.cmd" goto standalone
+call "..\setup\find_python.cmd" --guided-console
+if not defined AGENT_DESK_PYTHON (
+    echo Reopen Start Agent Desk Setup.cmd to locate 64-bit Python 3.12 or newer.
+    popd
+    exit /b 2
+)
+"%AGENT_DESK_PYTHON%" -B -m tools.judge_setup %*
+goto done
+:standalone
 set "PY="
 py -3 -B -c "import sys; sys.exit(not (sys.version_info >= (3,11)))" >nul 2>nul && set "PY=py -3"
 if not defined PY python -B -c "import sys; sys.exit(not (sys.version_info >= (3,11)))" >nul 2>nul && set "PY=python"

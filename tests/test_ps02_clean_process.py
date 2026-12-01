@@ -85,8 +85,10 @@ def hermes_case(label, *, docker=None, image=True, version=None, gateway=0, live
             coro.close()
         raise AssertionError('The synthetic catalog attempted a real async operation.')
 
+    legacy = label.startswith('legacy Compose')
     blocked=None
     with (patch.object(g,'DESK',root/'synthetic-hermes-desk'),
+          patch.object(g.judge.guided_mailpit,'uses_compose',return_value=legacy),
           patch.object(g,'refresh_path'),
           patch.object(g,'silent_run',side_effect=run),
           patch.object(g.judge,'Prerequisites',side_effect=prerequisites),
@@ -117,12 +119,14 @@ def hermes_case(label, *, docker=None, image=True, version=None, gateway=0, live
             assert probes==[] and not read_models.await_count
         else:
             assert probes==['default']
+    if not legacy:
+        assert not any(call[0] == 'docker' for call in calls), calls
     results.append(label)
 
-hermes_case('missing Docker', expected=('Docker is not ready',('not on PATH','Get Docker Desktop')))
-hermes_case('installed Docker stopped',docker=1,app_present=True,
+hermes_case('legacy Compose missing Docker', expected=('Docker is not ready',('not on PATH','Get Docker Desktop')))
+hermes_case('legacy Compose installed Docker stopped',docker=1,app_present=True,
             expected=('Docker is not ready',('engine is stopped','Open Docker Desktop')))
-hermes_case('Docker ready, Hermes absent',docker=0,
+hermes_case('fresh Hermes absent without Docker',
             expected=('Hermes is not ready',('hermes command is not on PATH','Get Hermes')))
 hermes_case('Hermes too old',docker=0,version='0.23.3',
             expected=('Hermes is not ready',('0.23.3','--allow-other-hermes')))

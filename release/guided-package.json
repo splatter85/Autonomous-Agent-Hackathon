@@ -2,7 +2,6 @@
   "profile": "agentdesk.guided-package-policy.v1",
   "extends": "release/contest-package.json",
   "files": [
-    "Start Agent Desk Setup.cmd",
     "setup/guided_runtime.py",
     "codex/.env.example",
     "codex/.gitignore",

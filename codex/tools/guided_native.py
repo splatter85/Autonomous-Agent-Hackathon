@@ -170,3 +170,33 @@ def owns_loopback_ports(pid, ports):
         return bool(wanted) and all(owners == [pid] for owners in reported.values())
     except (AttributeError, OSError, ValueError, struct.error):
         return False
+
+
+def native_rows(server, method, args, *, max_pages=64, timeout=10):
+    """Bound reads and refuse ambiguous/truncated catalog or project listings."""
+    cursor, seen = None, set()
+    for _ in range(max_pages):
+        params = {**args, **({"cursor": cursor} if cursor else {})}
+        page = server.request(method, params, timeout=timeout)
+        if not isinstance(page, dict) or not isinstance(page.get("data"), list):
+            raise ValueError("Codex returned an unreadable list.")
+        for row in page["data"]:
+            if not isinstance(row, dict):
+                raise ValueError("Codex returned an unreadable row.")
+            yield row
+        cursor = page.get("nextCursor")
+        if cursor is None:
+            return
+        if not isinstance(cursor, str) or not cursor or cursor in seen:
+            break
+        seen.add(cursor)
+    raise ValueError("Codex returned incomplete paginated results.")
+
+
+def project_matches(row, project):
+    roots = row.get("roots") if isinstance(row, dict) else None
+    if not isinstance(roots, list):
+        return False
+    return any(isinstance(rr, dict) and isinstance(rr.get("path"), str) and Path(rr["path"]).is_absolute()
+               and os.path.normcase(os.path.normpath(rr["path"])) == os.path.normcase(os.path.normpath(str(project)))
+               for rr in roots)

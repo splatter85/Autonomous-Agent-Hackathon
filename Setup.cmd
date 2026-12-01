@@ -11,14 +11,11 @@ exit /b %errorlevel%
 :legacy
 set "CALLER=%CD%"
 cd /d "%~dp0"
-set "PY="
-set "CHECK=import sys; sys.exit(0 if sys.version_info >= (3, 12) and sys.maxsize > 2**32 else 1)"
-python -c "%CHECK%" >nul 2>nul && set "PY=python"
-if not defined PY py -3 -c "%CHECK%" >nul 2>nul && set "PY=py -3"
-if not defined PY (
+call "%~dp0setup\find_python.cmd" --console
+if not defined AGENT_DESK_PYTHON (
   echo SETUP FAILED at step "Python": no 64-bit Python 3.12 or newer answers to `python` or `py -3` ^(a Microsoft Store stub does not count^).
   echo Next: install 64-bit Python 3.12 or newer from python.org, tick "Add python.exe to PATH", and run Setup.cmd again.
   exit /b 1
 )
-%PY% -B setup\bootstrap.py --cwd "%CALLER%" %*
+"%AGENT_DESK_PYTHON%" -B setup\bootstrap.py --cwd "%CALLER%" %*
 exit /b %errorlevel%

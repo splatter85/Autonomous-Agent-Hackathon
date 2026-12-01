@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import hashlib
 import http.client
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -16,18 +18,22 @@ import sys
 import tempfile
 import time
 
+from tools.guided_native import native_rows, project_matches
 from ethos.codex import AppServer
 from ethos.inbox import _lock, prepare
 from ethos.owner import OwnerAuthority
 from ethos.roles import FULL_ACCESS_PROFILE, ROUTES
-from ethos.runtime import Desk
-from ethos.state import replace_state_file
+from ethos.runtime import Desk, _monitor_lock, monitor_running
+from ethos.state import ObjectiveStore, replace_state_file
 
 
 ROOT = Path(__file__).resolve().parents[1]
 JUDGE_HOME = ROOT / ".agentware" / "judge-sample"
 RUNTIME = JUDGE_HOME / "desk"
 MAIL_PIT_RECORD_FILE = "mailpit-process.json"
+MAILPIT_DEFAULTS = {"http": 28025, "smtp": 21125}
+MAILPIT_RECIPIENTS = r"@agentware\.test$"
+BACKGROUND_MAILPIT = "guided-background"
 OBJECTIVE = (
     "Complete the synthetic receiving email using the owner-approved records "
     "runtime/records/p3-judge-sample-email-purchase-order.json and "
@@ -41,9 +47,12 @@ def judge_paths():
     verifier = RUNTIME / OwnerAuthority.VERIFIER
     paths = (ROOT / ".agentware", JUDGE_HOME, RUNTIME, key, verifier,
              JUDGE_HOME / "judge-prompt.txt", JUDGE_HOME / "mailpit.db", JUDGE_HOME / MAIL_PIT_RECORD_FILE,
-             JUDGE_HOME / "mailpit.db-wal", JUDGE_HOME / "mailpit.db-shm",
+             JUDGE_HOME / "mailpit.db-wal", JUDGE_HOME / "mailpit.db-shm", JUDGE_HOME / "mailpit.log",
+             JUDGE_HOME / "guided-models.json",
              *(RUNTIME / name for name in ("desk-drop", "inbox", "originals", "no-work", "work-orders",
-                                           "review-pile", "records", "records/inbox-replies", "records/judge-mailpit.lock", "output", "notes",
+                                           "review-pile", "records", "records/inbox-replies",
+                                           "records/judge-mailpit.lock", "records/inbox-watch.lock",
+                                           "records/inbox.lock", "output", "notes",
                                            "owner-input", "monitor.owner", "monitor-status.json",
                                            "monitor-events.jsonl", "monitor.json", "native-roles.json",
                                            "current-objectives.json", "current-objectives.lock")))
@@ -77,39 +86,16 @@ def setup(executable=None, *, quiet=False):
     return executable, authority
 
 
-def exact_root(project):
-    roots = project.get("roots") if isinstance(project, dict) else None
-    return isinstance(roots, list) and any(
-        isinstance(root, dict) and isinstance(root.get("path"), str)
-        and os.path.normcase(os.path.abspath(root["path"])) == os.path.normcase(os.path.abspath(ROOT))
-        for root in roots
-    )
-
-
 def check_project(executable, project_id):
     server = AppServer(executable, ROOT)
     try:
         server.start()
         result = server.request("project/read", {"projectId": project_id})
         project = result.get("project") if isinstance(result, dict) else None
-        if not exact_root(project) or project.get("id") != project_id:
+        if not project_matches(project, ROOT) or project.get("id") != project_id:
             raise ValueError("Project ID and exact checkout root do not match.")
     finally:
         server.close()
-
-
-def native_rows(server, method, params):
-    seen = set()
-    cursor = None
-    while True:
-        page = server.request(method, {**params, **({"cursor": cursor} if cursor else {})}, timeout=8)
-        yield from page["data"]
-        cursor = page.get("nextCursor")
-        if not cursor:
-            return
-        if not isinstance(cursor, str) or cursor in seen or len(seen) >= 20:
-            raise ValueError("Invalid native listing pagination.")
-        seen.add(cursor)
 
 
 def desktop_route(executable, project_id):
@@ -122,17 +108,17 @@ def desktop_route(executable, project_id):
         if not isinstance(account, dict) or account.get("type") != "chatgpt":
             raise ValueError("Open Codex Desktop, sign in with ChatGPT, and keep the app running.")
         if not project_id:
-            projects = [p for p in native_rows(server, "project/list", {}) if exact_root(p)]
+            projects = [p for p in native_rows(server, "project/list", {}, max_pages=21, timeout=8) if project_matches(p, ROOT)]
             if len(projects) != 1:
                 raise ValueError("Open the exact checkout folder as one local project in Codex Desktop.")
             project_id = projects[0].get("id")
         if not isinstance(project_id, str) or not project_id.strip():
             raise ValueError("Select the native project ID for the exact checkout in Codex Desktop.")
         project = server.request("project/read", {"projectId": project_id}, timeout=8).get("project")
-        if not exact_root(project) or project.get("id") != project_id:
+        if not project_matches(project, ROOT) or project.get("id") != project_id:
             raise ValueError("Select the native project ID for the exact checkout in Codex Desktop.")
         wanted = {(route["model"], route["effort"]) for route in ROUTES.values()}
-        for model in native_rows(server, "model/list", {"modelProvider": "openai", "limit": 100}):
+        for model in native_rows(server, "model/list", {"modelProvider": "openai", "limit": 100}, max_pages=21, timeout=8):
             wanted.difference_update((model.get("model"), effort.get("reasoningEffort"))
                                      for effort in model.get("supportedReasoningEfforts", []))
             if not wanted:
@@ -142,18 +128,25 @@ def desktop_route(executable, project_id):
         server.close()
 
 
+def _guided_mailpit():
+    module = ROOT.parent / "setup" / "guided_mailpit.py"
+    if not module.is_file():
+        raise ValueError("Open Start Agent Desk Setup.cmd in the top-level guided package to repair portable Mailpit.")
+    spec = importlib.util.spec_from_file_location("agent_desk_verified_mailpit", module)
+    helper = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = helper
+    spec.loader.exec_module(helper)
+    return helper
+
+
+def _configured_guided():
+    return (JUDGE_HOME / "guided-models.json").is_file()
+
+
 def mailpit_executable():
-    if (JUDGE_HOME / "guided-models.json").is_file():
+    if _configured_guided():
         # Guided setup pins and caches the executable once. Startup never downloads.
-        import importlib.util
-        module = ROOT.parent / "setup" / "guided_mailpit.py"
-        if not module.is_file():
-            raise ValueError("Open Setup.cmd in the top-level guided package to repair portable Mailpit.")
-        spec = importlib.util.spec_from_file_location("agent_desk_verified_mailpit", module)
-        helper = importlib.util.module_from_spec(spec)
-        sys.modules[spec.name] = helper
-        spec.loader.exec_module(helper)
-        path = helper.cached_mailpit()
+        path = _guided_mailpit().cached_mailpit()
         if not path:
             raise ValueError("Verified Mailpit not found. Reopen the top-level Setup.cmd to repair it; no desk was started.")
         return str(path)
@@ -178,6 +171,10 @@ def note_mailpit(pid, http_port, smtp_port):
     if started is None:
         raise ValueError("Could not establish the exact Mailpit process identity.")
     receipt = {"pid":pid, "started":started, "desk":_desk_tag(), "http":http_port, "smtp":smtp_port}
+    _publish_mailpit(receipt)
+
+
+def _publish_mailpit(receipt):
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=JUDGE_HOME, delete=False) as out:
         staging = Path(out.name)
         try:
@@ -190,51 +187,211 @@ def note_mailpit(pid, http_port, smtp_port):
             staging.unlink(missing_ok=True)
 
 
-def verify_mailpit_receipt(http_port, smtp_port):
-    from tools.guided_native import owns_loopback_ports, process_started
+def _read_mailpit_receipt():
+    judge_paths()
+    path = JUDGE_HOME / MAIL_PIT_RECORD_FILE
     try:
-        judge_paths()
-        with (JUDGE_HOME / MAIL_PIT_RECORD_FILE).open("rb") as f:
+        with path.open("rb") as f:
             raw = f.read(1025)
-        if len(raw) > 1024:
-            raise ValueError("invalid Mailpit receipt")
+    except FileNotFoundError:
+        return None
+    try:
         data = json.loads(raw)
-        if http_port is None:
-            http_port = data["http"]
-        pid, since = data["pid"], data["started"]
-        if (type(pid) is int and pid > 0 and type(since) is int and since > 0
-                and type(http_port) is int and 1 <= http_port <= 65535 and http_port != smtp_port
-                and data["http"] == http_port and data["smtp"] == smtp_port and data["desk"] == _desk_tag()
-                and process_started(pid) == since and owns_loopback_ports(pid, (http_port, smtp_port))
-                and process_started(pid) == since):
+        if (len(raw) > 1024 or not isinstance(data, dict)
+                or data.get("mode") not in (None, BACKGROUND_MAILPIT)
+                or data["desk"] != _desk_tag()
+                or any(type(data[k]) is not int or data[k] <= 0 for k in ("pid", "started"))
+                or any(type(data[k]) is not int or not 1 <= data[k] <= 65535 for k in ("http", "smtp"))
+                or data["http"] == data["smtp"]):
+            raise ValueError("invalid Mailpit receipt")
+        return data
+    except (ValueError, KeyError, TypeError):
+        raise ValueError("Dedicated Mailpit receipt does not match this exact desk. Preserve the receipt and use the recovery guide.") from None
+
+
+def mailpit_ports():
+    """Read the pinned endpoints, falling back to the original standalone defaults."""
+    record = _read_mailpit_receipt()
+    return {name: (record or MAILPIT_DEFAULTS)[name] for name in MAILPIT_DEFAULTS}
+
+
+def has_guided_mailpit():
+    record = _read_mailpit_receipt()
+    return record is not None and record.get("mode") == BACKGROUND_MAILPIT
+
+
+def _owns_mailpit(data):
+    from tools.guided_native import owns_loopback_ports, process_started
+    pid, since = data["pid"], data["started"]
+    return (process_started(pid) == since and owns_loopback_ports(pid, (data["http"], data["smtp"]))
+            and process_started(pid) == since)
+
+
+def verify_mailpit_receipt(http_port=None, smtp_port=None):
+    try:
+        data = _read_mailpit_receipt()
+        if (data and (http_port is None or data["http"] == http_port)
+                and (smtp_port is None or data["smtp"] == smtp_port) and _owns_mailpit(data)):
             return data
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    raise ValueError("Dedicated Mailpit not verified for this desk and both ports. Start this folder's Setup.cmd --mailpit in its own window, use its exact port numbers, and leave any other mailbox alone.")
+    raise ValueError("Dedicated Mailpit not verified for this desk and both ports. Reopen the guided desk or use the standalone Mailpit procedure for this exact folder.")
+
+
+def _mailpit_owner():
+    key, verifier = judge_paths()
+    if not key.is_file() or not verifier.is_file():
+        raise ValueError("Prepare this exact judge desk in Setup first.")
+    OwnerAuthority(RUNTIME, key)
+
+
+def _matching_ports(record, http_port, smtp_port):
+    if ((http_port is not None and record["http"] != http_port)
+            or (smtp_port is not None and record["smtp"] != smtp_port)):
+        raise ValueError("This desk already has different Mailpit ports. Use its recorded ports or a fresh desk.")
+
+
+def ensure_guided_mailpit(http_port=None, smtp_port=None, *, install=False, progress=None,
+                         _verified=None):
+    """Start or reopen only this desk's portable mailbox. Returns exact HTTP and SMTP ports."""
+    from tools.guided_native import owns_loopback_ports, process_started
+
+    if any(port is not None and (type(port) is not int or not 1 <= port <= 65535)
+           for port in (http_port, smtp_port)):
+        raise ValueError("Mailpit ports must be between 1 and 65535.")
+    _mailpit_owner()
+    if _verified is None:
+        if not _configured_guided():
+            raise ValueError("Use guided Setup before starting the background Mailpit.")
+        helper = _guided_mailpit()
+        executable = None
+    else:
+        helper, executable = _verified
+
+    with ExitStack() as scope:
+        try:
+            scope.enter_context(_lock(RUNTIME, "judge-mailpit.lock"))
+        except OSError:
+            # An old foreground process holds this same lock for its lifetime.
+            try:
+                record = verify_mailpit_receipt(http_port, smtp_port)
+            except ValueError:
+                raise ValueError("This desk's Mailpit is busy or its runtime is not writable. Retry after it settles.") from None
+            return {name: record[name] for name in MAILPIT_DEFAULTS}
+        record = _read_mailpit_receipt()
+        if record is not None:
+            _matching_ports(record, http_port, smtp_port)
+            if _owns_mailpit(record):
+                return {name: record[name] for name in MAILPIT_DEFAULTS}
+            if process_started(record["pid"]) == record["started"]:
+                raise ValueError("This desk's Mailpit is still running without both verified loopback listeners.")
+            http_port, smtp_port = record["http"], record["smtp"]
+        http, smtp = http_port or MAILPIT_DEFAULTS["http"], smtp_port or MAILPIT_DEFAULTS["smtp"]
+        if http == smtp:
+            raise ValueError("Mailpit HTTP and SMTP ports must be distinct, between 1 and 65535.")
+        try:
+            try:
+                ports = helper.reserve_ports(smtp, http)
+            except OSError:
+                if smtp_port is not None or http_port is not None:
+                    raise
+                ports = helper.reserve_ports(None, None)
+        except OSError:
+            raise ValueError("A requested Mailpit port is busy. Leave the other mailbox alone and use a fresh desk or free this desk's exact ports.") from None
+        if executable is None:
+            executable = helper.ensure_mailpit(progress=progress) if install else helper.cached_mailpit()
+        if not executable:
+            raise ValueError("Verified Mailpit not found. Reopen the top-level guided Setup to repair it.")
+        published = None
+
+        def publish(current):
+            nonlocal published
+            _publish_mailpit(current)
+            published = current
+
+        try:
+            current = helper.start_portable(
+                executable, JUDGE_HOME / "mailpit.db", JUDGE_HOME / "mailpit.log",
+                dict(ports, desk=_desk_tag(), mode=BACKGROUND_MAILPIT),
+                process_started=process_started, owns_loopback_ports=owns_loopback_ports,
+                publish=publish, recipients=MAILPIT_RECIPIENTS,
+            )
+        except (helper.MailpitError, OSError, subprocess.SubprocessError) as error:
+            # Before the first database exists, a confirmed failed spawn can retry with fresh ports.
+            if (record is None and published is not None and isinstance(error, helper.MailpitError)
+                    and process_started(published["pid"]) != published["started"]
+                    and not any((JUDGE_HOME / name).exists()
+                                for name in ("mailpit.db", "mailpit.db-wal", "mailpit.db-shm"))):
+                (JUDGE_HOME / MAIL_PIT_RECORD_FILE).unlink(missing_ok=True)
+            raise ValueError(str(error)) from error
+        return {name: current[name] for name in MAILPIT_DEFAULTS}
+
+
+def stop_guided_mailpit():
+    """After monitor and collector shutdown, park this mailbox without removing its state."""
+    from tools.guided_native import owns_loopback_ports, process_started
+
+    _mailpit_owner()
+    with ExitStack() as scope:
+        try:
+            scope.enter_context(_lock(RUNTIME, "judge-mailpit.lock"))
+        except OSError:
+            raise ValueError("This desk's Mailpit is busy. If using standalone Mailpit, close its foreground window.") from None
+        record = _read_mailpit_receipt()
+        if record is None:
+            return False
+        if record.get("mode") != BACKGROUND_MAILPIT:
+            raise ValueError("This mailbox was started in the standalone window. Use that window to shut it down.")
+        if monitor_running(RUNTIME):
+            raise ValueError("Request signed monitor shutdown and wait for the monitor and collector to close.")
+        if (RUNTIME / "monitor.owner").exists():
+            scope.enter_context(_monitor_lock(RUNTIME))
+        if ((RUNTIME / "current-objectives.json").exists()
+                and not ObjectiveStore(RUNTIME).read()["run"]["owner_stop"]):
+            raise ValueError("Record owner STOP before shutting down this desk's Mailpit.")
+        try:
+            scope.enter_context(_lock(RUNTIME, "inbox-watch.lock"))
+            scope.enter_context(_lock(RUNTIME))
+        except OSError:
+            raise ValueError("Stop the collector and wait for any in-progress mailbox work to finish.") from None
+        helper = _guided_mailpit()
+        if process_started(record["pid"]) != record["started"]:
+            try:
+                helper.reserve_ports(record["smtp"], record["http"])
+            except OSError:
+                raise ValueError("The recorded Mailpit process changed and a pinned port is occupied. Leave that process alone.") from None
+            return False
+        try:
+            helper.stop_portable(record, process_started, owns_loopback_ports)
+        except helper.MailpitError as error:
+            raise ValueError(str(error)) from error
+        return True
 
 
 def run_mailpit(executable, http_port, smtp_port):
-    key, verifier = judge_paths()
-    if not key.is_file() or not verifier.is_file():
-        raise ValueError("Double-click Setup.cmd first to prepare this judge desk.")
-    OwnerAuthority(RUNTIME, key)
-    try:
-        for port in (http_port, smtp_port):
-            with socket.socket() as probe:
-                if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
-                    probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-                probe.bind(("127.0.0.1", port))
-    except OSError:
-        raise ValueError("Mailpit port is busy. Use another pair of loopback ports or stop only your judge Mailpit.") from None
+    _mailpit_owner()
     env = {name: value for name, value in os.environ.items()
            if not name.upper().startswith(("MP_", "MAILPIT_"))}
     command = [
         executable, "--listen", f"127.0.0.1:{http_port}", "--smtp", f"127.0.0.1:{smtp_port}",
-        "--database", str(JUDGE_HOME / "mailpit.db"), "--smtp-allowed-recipients", r"@agentware\.test$",
+        "--database", str(JUDGE_HOME / "mailpit.db"), "--smtp-allowed-recipients", MAILPIT_RECIPIENTS,
         "--disable-version-check", "--smtp-disable-rdns", "--max", "0",
     ]
     try:
         with _lock(RUNTIME, "judge-mailpit.lock"):
+            prior = _read_mailpit_receipt()
+            if prior is not None:
+                _matching_ports(prior, http_port, smtp_port)
+                if prior.get("mode") == BACKGROUND_MAILPIT:
+                    raise ValueError("Use --start-mailpit to reopen this guided desk's background Mailpit.")
+            try:
+                for port in (http_port, smtp_port):
+                    with socket.socket() as probe:
+                        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                            probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                        probe.bind(("127.0.0.1", port))
+            except OSError:
+                raise ValueError("Mailpit port is busy. Use another pair of loopback ports or stop only your judge Mailpit.") from None
             print(f"Starting the dedicated judge Mailpit at http://127.0.0.1:{http_port}. Keep this window open.", flush=True)
             child = subprocess.Popen(command, cwd=JUDGE_HOME, env=env)
             try:
@@ -320,6 +477,7 @@ def guided_setup(executable, args, started):
 
 def check_mailpit(http_port, smtp_port):
     before = verify_mailpit_receipt(http_port, smtp_port)
+    http_port, smtp_port = before["http"], before["smtp"]
     # Numeric loopback, direct HTTP connection, no proxy or outbound message.
     connection = http.client.HTTPConnection("127.0.0.1", http_port, timeout=5)
     try:
@@ -385,12 +543,38 @@ def main(argv=None):
     mode.add_argument("--start", action="store_true", help="Start the single foreground monitor on a fresh desk")
     mode.add_argument("--check", action="store_true", help="Check prerequisites without preparing or enrolling a desk")
     mode.add_argument("--mailpit", action="store_true", help="Start this judge desk's dedicated foreground Mailpit")
+    mode.add_argument("--start-mailpit", action="store_true", help="Start or reopen this guided desk's background Mailpit")
+    mode.add_argument("--stop-mailpit", action="store_true", help="Stop this guided desk's background Mailpit after monitor and collector shutdown")
     parser.add_argument("--project", default=os.environ.get("AGENTWARE_PROJECT_ID"),
                         help="Exact native Codex project ID (default: AGENTWARE_PROJECT_ID)")
     parser.add_argument("--permissions", metavar="PROFILE", help="Owner-selected native profile for Worker and Director. Explicit :danger-full-access also gives Continuity normal native tools; Intake always stays isolated.")
-    parser.add_argument("--smtp-port", type=int, default=21125, help="Loopback Mailpit SMTP port (default: %(default)s)")
-    parser.add_argument("--mailpit-http-port", type=int, default=28025, help="Loopback Mailpit HTTP port for --check (default: %(default)s)")
+    parser.add_argument("--smtp-port", type=int, help="Loopback Mailpit SMTP port (recorded port or 21125)")
+    parser.add_argument("--mailpit-http-port", type=int, help="Loopback Mailpit HTTP port (recorded port or 28025)")
     args = parser.parse_args(argv)
+    if args.start_mailpit or args.stop_mailpit:
+        if args.stop_mailpit and (args.smtp_port is not None or args.mailpit_http_port is not None):
+            parser.error("--stop-mailpit uses this desk's recorded ports")
+        try:
+            if args.start_mailpit:
+                ports = ensure_guided_mailpit(args.mailpit_http_port, args.smtp_port)
+                print(f"Dedicated Mailpit is ready at http://127.0.0.1:{ports['http']} (SMTP {ports['smtp']}).")
+            elif stop_guided_mailpit():
+                print("Dedicated Mailpit stopped. Its mailbox and recorded ports are available for reopening.")
+            else:
+                print("This desk's dedicated Mailpit is already stopped.")
+            return 0
+        except (OSError, ValueError, RuntimeError) as error:
+            print(f"Dedicated Mailpit: {error}", file=sys.stderr)
+            return 2
+    try:
+        ports = mailpit_ports()
+    except (OSError, ValueError) as error:
+        print(f"Dedicated Mailpit: {error}", file=sys.stderr)
+        return 2
+    if args.smtp_port is None:
+        args.smtp_port = ports["smtp"]
+    if args.mailpit_http_port is None:
+        args.mailpit_http_port = ports["http"]
     if (not 1 <= args.mailpit_http_port <= 65535 or not 1 <= args.smtp_port <= 65535
             or args.mailpit_http_port == args.smtp_port):
         parser.error("Mailpit HTTP and SMTP ports must be distinct, between 1 and 65535")

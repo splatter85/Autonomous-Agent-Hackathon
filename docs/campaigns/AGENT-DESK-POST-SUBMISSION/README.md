@@ -37,7 +37,7 @@ Start PS-01 first. PS-02 and PS-04 can begin independently; PS-03 depends on a r
 
 **Starting point:** Hermes v0.23.5 passed on a new isolated desk on LivingRoom; the PC already had its prerequisites. A truly clean Windows user or VM has not run the complete setup.
 
-**Done when:** Run Hermes-only, Codex-only and both from the extracted ZIP with no dev checkout or inherited environment. Cover missing Python/Docker, Docker installed but stopped, Hermes absent/stopped/current/newer/unsupported, Codex Store install off PATH, project confirmation, missing Mailpit and interrupted or repeated setup. Verify clear recovery, no credential copies, no duplicate desks, and no unsupported hard version lock. Verify an existing desk upgrades to a pinned Viewer without disrupting work, or explicitly report that only read-only preview is safe.
+**Done when:** Run Hermes-only, Codex-only and both from the extracted ZIP with no dev checkout or inherited environment. Cover missing Python, fresh desks without Docker, legacy Compose desks with a stopped engine, Hermes absent/stopped/current/newer/unsupported, Codex Store install off PATH, project confirmation, missing Mailpit and interrupted or repeated setup. Verify clear recovery, no credential copies, no duplicate desks, and no unsupported hard version lock. Verify an existing desk upgrades to a pinned Viewer without disrupting work, or explicitly report that only read-only preview is safe.
 
 ### PS-03 · Connect Codex to the live Viewer
 

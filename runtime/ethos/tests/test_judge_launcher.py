@@ -439,16 +439,16 @@ class PiecesTest(unittest.TestCase):
         cmd = (REPO / judge.CMD_NAME).read_text(encoding='utf-8')
         self.assertIn(r'setup\judge.py %*', cmd)
         self.assertIn('pause', cmd)
-        self.assertIn('sys.maxsize > 2**32', cmd)
+        self.assertIn(r'setup\find_python.cmd', cmd)
         readme = (REPO / 'README.md').read_text(encoding='utf-8')
         root = (REPO / 'Setup.cmd').read_text(encoding='utf-8')
         chooser = (REPO / 'Start Agent Desk Setup.cmd').read_text(encoding='utf-8')
         self.assertIn('Start Agent Desk Setup.cmd', root)
         self.assertIn('Setup.cmd', readme)
         self.assertIn('AGENT_DESK_SETUP_MODE=choose', chooser)
-        self.assertIn(judge.CMD_NAME, chooser)
+        self.assertIn('Start Agent Desk Setup.cmd', cmd)
         self.assertIn('if "%~1"=="" goto guided', cmd)
-        self.assertIn('guided_setup.py', cmd)
+        self.assertIn('guided_setup.py', chooser)
 
     def test_retry_command_preserves_the_isolated_release_selection(self):
         args = judge.parse(['--desk', str(Path.home() / 'qa-desk'), '--compose-project', 'qa-20261130',

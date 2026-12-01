@@ -136,8 +136,10 @@ class RequirementsTest(Scratch):
 
     def test_setup_cmd_requires_64_bit_python_312_and_prefers_python(self):
         text = (REPO / 'Setup.cmd').read_text(encoding='utf-8')
-        self.assertIn('sys.version_info >= (3, 12) and sys.maxsize > 2**32', text)
-        self.assertLess(text.index('python -c "%CHECK%"'), text.index('py -3 -c "%CHECK%"'))
+        self.assertIn(r'setup\find_python.cmd" --console', text)
+        probe = (REPO / 'setup/guided_runtime.py').read_text(encoding='utf-8')
+        self.assertIn('sys.version_info < (3, 12)', probe)
+        self.assertIn('sys.maxsize <= 2**32', probe)
 
 
 class FakeHermes:

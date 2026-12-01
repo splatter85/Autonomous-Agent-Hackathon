@@ -283,7 +283,7 @@ def main():
     mode.add_argument("--port", type=int, help="explicit loopback port; no work controls")
     mode.add_argument("--check", action="store_true", help="validate evidence without serving or changing it")
     args = parser.parse_args()
-    if args.port is not None and not 1 <= args.port <= 65535:
+    if args.port is not None and not 0 <= args.port <= 65535:
         parser.error("choose a valid local port")
     bundle = Path(__file__).absolute().parents[1]
     try:
@@ -293,7 +293,8 @@ def main():
             print("Binding, release, and current stock-sample evidence verified. Nothing started.")
             return 0
         with ThreadingHTTPServer(("127.0.0.1", args.port), branded_handler(base, bridge, bundle)) as server:
-            print(f"Read-only stock Codex Viewer: http://127.0.0.1:{server.server_port}/prototype/", flush=True)
+            url = f"http://127.0.0.1:{server.server_port}/prototype/"
+            print(f"Read-only stock Codex Viewer: {url}", flush=True)
             server.serve_forever()
     except (OSError, ValueError, TypeError, KeyError):
         parser.exit(2, "Could not verify the exact release, stock sample, or current signed monitor binding. No work started.\n")

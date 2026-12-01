@@ -1,6 +1,6 @@
 """Prepare the pinned Windows Mailpit used by both guided harnesses.
 
-Acquisition caches a verified executable. A Hermes desk runs its own loopback
+Acquisition caches a verified executable. Each desk runs its own loopback
 instance with a separate database and pinned endpoints.
 """
 from __future__ import annotations
@@ -224,7 +224,7 @@ def _desk_identity(desk: Path) -> str:
     return hashlib.sha256(identity.encode()).hexdigest()
 
 
-def _ports(smtp_port, http_port):
+def reserve_ports(smtp_port, http_port):
     """Reserve two distinct loopback ports, asking Windows when Setup did not pin them."""
     with ExitStack() as stack:
         ports = {}
@@ -238,48 +238,105 @@ def _ports(smtp_port, http_port):
         return ports
 
 
-def _start_desk_mailpit(folder, executable, ports, record):
-    # Use the same native process and listener checks as the Windows Viewer launcher.
-    from launch import owns_viewer_listener, process_started
-    from local_files import write_json
-
-    def owns_ports(pid):
-        return all(owns_viewer_listener(pid, port) for port in ports.values())
-
+def owns_mailpit(record, process_started, owns_loopback_ports):
+    """Compare process creation time on both sides of the Windows listener readback."""
     pid, since = record.get('pid'), record.get('started')
-    if type(since) is int and process_started(pid) == since:
-        if owns_ports(pid) and process_started(pid) == since:
-            return
-        raise MailpitError("This desk's Mailpit process is running without its recorded loopback listeners.")
+    return (type(pid) is int and pid > 0 and type(since) is int and since > 0
+            and process_started(pid) == since
+            and owns_loopback_ports(pid, (record['http'], record['smtp']))
+            and process_started(pid) == since)
 
+
+def mailpit_command(executable, database, ports, *, recipients=None):
     env = {name: value for name, value in os.environ.items()
            if not name.upper().startswith(('MP_', 'MAILPIT_'))}
     command = [
         str(executable), '--listen', f"127.0.0.1:{ports['http']}",
-        '--smtp', f"127.0.0.1:{ports['smtp']}", '--database', str(folder / 'mailpit.db'),
+        '--smtp', f"127.0.0.1:{ports['smtp']}", '--database', str(database),
         '--disable-version-check', '--smtp-disable-rdns', '--max', '0',
     ]
+    if recipients:
+        command.extend(('--smtp-allowed-recipients', recipients))
+    return command, env
+
+
+def start_portable(executable, database, log_path, record, *,
+                   process_started, owns_loopback_ports, publish, recipients=None):
+    """Launch one retained instance with both ports verified before it is usable."""
+    if owns_mailpit(record, process_started, owns_loopback_ports):
+        return record
+    pid, since = record.get('pid'), record.get('started')
+    if type(since) is int and since > 0 and process_started(pid) == since:
+        raise MailpitError("This desk's Mailpit process is running without its recorded loopback listeners.")
+
+    command, env = mailpit_command(executable, database, record, recipients=recipients)
     flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
-    with (folder / 'mailpit.log').open('ab') as log:
-        child = subprocess.Popen(command, cwd=folder, env=env, stdin=subprocess.DEVNULL,
+    with log_path.open('ab') as log:
+        child = subprocess.Popen(command, cwd=database.parent, env=env, stdin=subprocess.DEVNULL,
                                  stdout=log, stderr=subprocess.STDOUT, creationflags=flags)
     ready = False
     try:
         since = process_started(child.pid)
         if since is None:
-            raise MailpitError('Mailpit exited before its process identity could be verified. See .start/mailpit.log.')
-        write_json(folder / 'portable-mailpit.json', dict(record, pid=child.pid, started=since), replace=True)
+            raise MailpitError(f'Mailpit exited before its process identity could be verified. See {log_path}.')
+        current = dict(record, pid=child.pid, started=since)
+        publish(current)
         deadline = time.monotonic() + 8
         while child.poll() is None and time.monotonic() < deadline:
-            if owns_ports(child.pid) and process_started(child.pid) == since:
+            if owns_mailpit(current, process_started, owns_loopback_ports):
                 ready = True
-                return
+                return current
             time.sleep(0.1)
-        raise MailpitError('Mailpit could not open both recorded loopback ports. See .start/mailpit.log.')
+        raise MailpitError(f'Mailpit could not open both recorded loopback ports. See {log_path}.')
     finally:
         if not ready and child.poll() is None:
             child.terminate()
             child.wait(timeout=5)
+
+
+def _start_desk_mailpit(folder, executable, ports, record):
+    # Use the same native process and listener checks as the Windows Viewer launcher.
+    from launch import owns_viewer_listener, process_started
+    from local_files import write_json
+
+    return start_portable(
+        executable, folder / 'mailpit.db', folder / 'mailpit.log', dict(record, **ports),
+        process_started=process_started,
+        owns_loopback_ports=lambda pid, values: all(owns_viewer_listener(pid, port) for port in values),
+        publish=lambda current: write_json(folder / 'portable-mailpit.json', current, replace=True),
+    )
+
+
+def stop_portable(record, process_started, owns_loopback_ports):
+    """Stop only the verified live process bound to this receipt and wait for exit."""
+    if not owns_mailpit(record, process_started, owns_loopback_ports):
+        raise MailpitError("Could not verify this desk's Mailpit and both loopback listeners.")
+    import ctypes
+    from ctypes import wintypes
+
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.GetProcessTimes.argtypes = (wintypes.HANDLE, *([ctypes.POINTER(wintypes.FILETIME)] * 4))
+    kernel.TerminateProcess.argtypes = (wintypes.HANDLE, wintypes.UINT)
+    kernel.WaitForSingleObject.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+    kernel.WaitForSingleObject.restype = wintypes.DWORD
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    # Query, terminate and wait on one handle so a reused PID cannot redirect termination.
+    handle = kernel.OpenProcess(0x1000 | 0x0001 | 0x100000, False, record['pid'])
+    if not handle:
+        raise MailpitError("Could not open this desk's verified Mailpit for shutdown.")
+    try:
+        created, ended, kernel_time, user_time = (wintypes.FILETIME() for _ in range(4))
+        if (not kernel.GetProcessTimes(handle, ctypes.byref(created), ctypes.byref(ended),
+                                      ctypes.byref(kernel_time), ctypes.byref(user_time))
+                or ((created.dwHighDateTime << 32) | created.dwLowDateTime) != record['started']
+                or not owns_mailpit(record, process_started, owns_loopback_ports)):
+            raise MailpitError("Mailpit process identity changed during shutdown.")
+        if not kernel.TerminateProcess(handle, 0) or kernel.WaitForSingleObject(handle, 5000) != 0:
+            raise MailpitError("Mailpit shutdown could not be confirmed.")
+    finally:
+        kernel.CloseHandle(handle)
 
 
 def ensure_desk(desk: Path, smtp_port=None, http_port=None, *, install=False) -> dict:
@@ -317,7 +374,7 @@ def ensure_desk(desk: Path, smtp_port=None, http_port=None, *, install=False) ->
             else:
                 if config_path.exists() or (desk / COMPOSE_STATE).exists():
                     raise ValueError('this desk already has a different mailbox')
-                ports = _ports(smtp_port, http_port)
+                ports = reserve_ports(smtp_port, http_port)
                 record = dict(ports, desk=identity)
             wanted = {'smtp_host': '127.0.0.1', 'smtp_port': ports['smtp'],
                       'mailpit_http': f"http://127.0.0.1:{ports['http']}"}

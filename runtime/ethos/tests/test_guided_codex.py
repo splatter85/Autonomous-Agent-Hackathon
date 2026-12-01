@@ -51,6 +51,45 @@ class CodexWizardTests(unittest.TestCase):
         self.mail = types.SimpleNamespace(ensure_mailpit=Mock(), MailpitError=ValueError)
         self.st.enter_context(patch.object(c, "_sibling", return_value=self.mail))
 
+    def enroll_fixture(self):
+        routes.save(self.root, choices())
+        c.judge.setup("fixture-cli", quiet=True)
+        record = {"version": 1, "project_id": "p", "repo": str(self.root),
+                  "permission_selection": {"profile": "fixture-profile"},
+                  "sessions": {role: {"id": role} for role in routes.ROLES}}
+        (c.judge.RUNTIME / "native-roles.json").write_text(json.dumps(record))
+
+    def test_reopen_uses_enrolled_standby_and_mailbox_ports(self):
+        self.enroll_fixture()
+        self.assertEqual(c.saved_enrollment("p"), "fixture-profile")
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            c.saved_enrollment("wrong-project")
+        from ethos import runtime
+        from contextlib import contextmanager
+        processes = []
+        @contextmanager
+        def lock(_desk, name):
+            if name == "inbox-watch.lock" and len(processes) == 2:
+                raise PermissionError("collector has the lock")
+            yield
+        def spawn(argv, **kwargs):
+            processes.append(argv)
+            return Mock(pid=8324, poll=Mock(return_value=None))
+        with (patch.object(c.judge, "check_project"),
+              patch.object(c.judge, "ensure_guided_mailpit", return_value={"http": 41002, "smtp": 41001}),
+              patch.object(c.judge, "_lock", side_effect=lock),
+              patch.object(runtime, "monitor_running", side_effect=[False, False, True]),
+              patch.object(runtime, "read_json", side_effect=[{}, {"pid": 8324, "monitor_instance": "new", "standby": True, "phase": "running"}]),
+              patch.object(c.subprocess, "Popen", side_effect=spawn)):
+            self.assertIn("collector are running", c.reopen("p", "fixture-profile"))
+        self.assertIn("--standby", processes[0])
+        self.assertIn("fixture-profile", processes[0])
+        self.assertIn("41001", processes[0])
+        self.assertIn("http://127.0.0.1:41002", processes[1])
+        with self.assertRaisesRegex(ValueError, "permission"):
+            c.reopen("p", "different-profile")
+
+
     def test_discover_readonly_and_private(self):
         result = c.discover()
         self.assertFalse(result["issues"])
@@ -91,10 +130,17 @@ class CodexWizardTests(unittest.TestCase):
 
     def test_handoff_and_native_enrollment_read_the_same_plan(self):
         val=choices()
-        with patch.dict(ROUTES, clear=False):
+        with (patch.dict(ROUTES, clear=False),
+              patch.object(c.judge, "ensure_guided_mailpit", return_value={"http": 42001, "smtp": 42002}),
+              patch.object(c.judge, "check_mailpit") as check):
             res=c.prepare(val)
             self.assertTrue(res["ready"],res)
             self.assertFalse(res["enrolled"] or res["started"])
+            self.assertEqual(res["mailpit_http"], "http://127.0.0.1:42001")
+            self.assertEqual(res["smtp_port"], 42002)
+            self.assertIn("already running at http://127.0.0.1:42001", res["prompt"])
+            self.assertIn("--stop-mailpit", res["prompt"])
+            check.assert_called_once_with(42001, 42002)
             self.assertFalse((self.home/"desk/native-roles.json").exists())
             for role, row in val.items():
                 self.assertIn(f"{role}: {row['model']}, {row['reasoning']}", res["prompt"])
@@ -124,6 +170,14 @@ class CodexWizardTests(unittest.TestCase):
         got=c.prepare(choices())
         self.assertFalse(got["ready"])
         self.assertIn("No verified archive",got["message"])
+        self.assertIsNone(routes.read(self.root))
+
+    def test_mailpit_health_blocks_a_fresh_handoff(self):
+        with (patch.object(c.judge, "ensure_guided_mailpit", return_value=c.judge.MAILPIT_DEFAULTS),
+              patch.object(c.judge, "check_mailpit", side_effect=ValueError("Mailbox contains existing mail."))):
+            got = c.prepare(choices())
+        self.assertFalse(got["ready"])
+        self.assertIn("Mailbox contains existing mail", got["message"])
         self.assertIsNone(routes.read(self.root))
 
     def mock_native_full_routes(self, permission, *, omitted_intake=False, intake_environment=(), allowed=True):
@@ -312,6 +366,98 @@ class CodexWizardTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'Dedicated Mailpit'):
                     c.judge.verify_mailpit_receipt(28025,21125)
 
+    def test_guided_mailpit_allocates_new_ports_once_and_pins_them_on_reopen(self):
+        from tools import guided_native
+        self.prepare_mailpit_fixture()
+        ports = {"http": 42001, "smtp": 42002}
+        self.mail.reserve_ports.side_effect = [OSError("default port busy"), ports, ports]
+        with (patch.object(guided_native, "process_started", return_value=None) as started,
+              patch.object(guided_native, "owns_loopback_ports", return_value=True)):
+            start = lambda: c.judge.ensure_guided_mailpit(_verified=(self.mail, "fixture-mailpit.exe"))
+            self.assertEqual(start(), ports)
+            record = c.judge._read_mailpit_receipt()
+            self.assertEqual(record["mode"], c.judge.BACKGROUND_MAILPIT)
+            self.assertEqual(c.judge.mailpit_ports(), ports)
+            started.return_value = record["started"]
+            self.assertEqual(start(), ports)
+            self.mail.start_portable.assert_called_once()
+            self.assertEqual(self.mail.start_portable.call_args.kwargs["recipients"], r"@agentware\.test$")
+            self.assertEqual(self.mail.start_portable.call_args.args[1], self.home / "mailpit.db")
+            started.return_value = None
+            self.assertEqual(start(), ports)
+            self.assertEqual(self.mail.reserve_ports.call_args.args, (42002, 42001))
+            self.assertEqual(self.mail.start_portable.call_count, 2)
+
+    def test_guided_mailpit_reuses_exact_legacy_receipt_or_holds_on_collision(self):
+        from tools import guided_native
+        self.prepare_mailpit_fixture()
+        with (patch.object(guided_native, "process_started", return_value=55) as started,
+              patch.object(guided_native, "owns_loopback_ports", return_value=True)):
+            c.judge.note_mailpit(4242, 42001, 42002)
+            before = (self.home / c.judge.MAIL_PIT_RECORD_FILE).read_bytes()
+            start = lambda: c.judge.ensure_guided_mailpit(_verified=(self.mail, "fixture-mailpit.exe"))
+            self.assertEqual(start(), {"http": 42001, "smtp": 42002})
+            self.mail.reserve_ports.assert_not_called()
+            started.return_value = 71
+            self.mail.reserve_ports.side_effect = OSError("foreign port")
+            with self.assertRaisesRegex(ValueError, "port is busy"):
+                start()
+            self.mail.reserve_ports.assert_called_once_with(42002, 42001)
+            self.mail.start_portable.assert_not_called()
+            self.assertEqual((self.home / c.judge.MAIL_PIT_RECORD_FILE).read_bytes(), before)
+
+    def test_first_failed_spawn_does_not_pin_unused_ports(self):
+        self.prepare_mailpit_fixture()
+
+        def fail(executable, database, log, record, *, publish, **_):
+            publish(dict(record, pid=4242, started=55))
+            raise self.mail.MailpitError("fixture bind collision")
+
+        self.mail.start_portable.side_effect = fail
+        with self.assertRaisesRegex(ValueError, "fixture bind collision"):
+            c.judge.ensure_guided_mailpit(_verified=(self.mail, "fixture-mailpit.exe"))
+        self.assertFalse((self.home / c.judge.MAIL_PIT_RECORD_FILE).exists())
+
+    def test_managed_mailpit_shutdown_respects_owner_run_and_leaves_receipt(self):
+        from ethos.state import ObjectiveStore
+        from tools import guided_native
+        authority = self.prepare_mailpit_fixture()
+        desk = self.home / "desk"
+        c.judge.ensure_guided_mailpit(_verified=(self.mail, "fixture-mailpit.exe"))
+        before = c.judge._read_mailpit_receipt()
+        state = ObjectiveStore(desk)
+        run = {"action": "start", "owner_revision": 0, "reason": "fixture run",
+               "objective": "fixture objective", "mode": "finite"}
+        authority.apply_run_control(state, "1", authority.sign("1", run))
+        with (patch.object(c.judge, "_guided_mailpit", return_value=self.mail),
+              patch.object(guided_native, "process_started", return_value=before["started"])):
+            with self.assertRaisesRegex(ValueError, "Record owner STOP"):
+                c.judge.stop_guided_mailpit()
+            self.mail.stop_portable.assert_not_called()
+            stop = {"action": "stop", "reason": "fixture stop", "owner_revision": 1}
+            authority.apply_run_control(state, "2", authority.sign("2", stop))
+            with c.judge._lock(desk, "inbox-watch.lock"):
+                with self.assertRaisesRegex(ValueError, "Stop the collector"):
+                    c.judge.stop_guided_mailpit()
+            self.mail.stop_portable.assert_not_called()
+            self.assertTrue(c.judge.stop_guided_mailpit())
+            self.assertEqual(self.mail.stop_portable.call_args.args[0], before)
+            self.assertTrue(state.read()["run"]["owner_stop"])
+            self.assertEqual(c.judge._read_mailpit_receipt(), before)
+
+    def prepare_mailpit_fixture(self):
+        _, authority = c.judge.setup(executable="fixture-codex.exe", quiet=True)
+        self.mail.reserve_ports = Mock(return_value={"http": 42001, "smtp": 42002})
+        self.mail.stop_portable = Mock()
+
+        def launch(executable, database, log, record, *, publish, **_):
+            current = dict(record, pid=4242, started=55)
+            publish(current)
+            return current
+
+        self.mail.start_portable = Mock(side_effect=launch)
+        return authority
+
     def test_native_start_holds_before_session_if_mailpit_check_fails(self):
         with (patch.object(c.judge,"check_mailpit",side_effect=ValueError("wrong listener")),
               patch.object(c.judge,"setup") as setup,
@@ -324,7 +470,7 @@ class CodexWizardTests(unittest.TestCase):
     def test_pagination_cycles(self):
         server=Mock();server.request.return_value={"data":[],"nextCursor":"repeats"}
         with self.assertRaisesRegex(ValueError,"incomplete"):
-            list(c._rows(server, "model/list", {}))
+            list(c.native.native_rows(server, "model/list", {}))
 
     def test_gui_open_is_supported_cli_command_not_project_creation_or_login(self):
         with (patch.object(c.native, "appx_executables",return_value=["installed"]),

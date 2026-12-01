@@ -3,9 +3,23 @@ from pathlib import Path
 import sys
 
 
-def main():
+def console_python():
+    executable = Path(sys.executable)
+    return executable.with_name('python.exe') if executable.name.lower() == 'pythonw.exe' else executable
+
+
+def powershell_python():
+    return "& '" + str(console_python()).replace("'", "''") + "'"
+
+
+def main(console=False, require_gui=False):
     pythonw = Path(sys.executable).with_name("pythonw.exe")
-    if sys.version_info < (3, 12) or sys.maxsize <= 2**32 or not pythonw.is_file():
+    if sys.version_info < (3, 12) or sys.maxsize <= 2**32:
+        return 1
+    if console and not require_gui:
+        print(console_python())
+        return 0
+    if not pythonw.is_file():
         return 1
     try:
         import tkinter
@@ -17,9 +31,10 @@ def main():
             return 1
     except (tkinter.TclError, OSError, RuntimeError):
         return 1
-    print(pythonw)
+    print(console_python() if console else pythonw)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(console=sys.argv[1:] in (["--console"], ["--guided-console"]),
+                          require_gui=sys.argv[1:] == ["--guided-console"]))

@@ -62,6 +62,10 @@ time. Editing or removing the current binding revokes the service's access to
 observations and Work links until a new binding is independently verified. An
 unpinned artifact never becomes a clickable Work link.
 
+## Open from the wizard
+
+Choose **Open verified sample Viewer** in the Codex handoff or enrolled-desk screen. Select the independently verified binding and enter both digests. The wizard uses a free loopback port and opens the read-only view in your browser. Closing the wizard stops this Viewer.
+
 ## Run the read-only check
 
 From the extracted bundle, with the two verified hexadecimal pin values:

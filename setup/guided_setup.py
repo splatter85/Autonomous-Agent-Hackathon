@@ -11,8 +11,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+from guided_runtime import console_python
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox, filedialog, simpledialog
 from pathlib import Path
 from types import SimpleNamespace
 import webbrowser
@@ -149,8 +150,13 @@ def refresh_path():
                 paths.append(os.path.expandvars(str(winreg.QueryValueEx(handle, 'Path')[0])))
         except OSError:
             pass
+    paths.append(os.environ.get('PATH', ''))
+    local = os.environ.get('LOCALAPPDATA')
+    if local:
+        paths.extend(str(folder) for folder in (Path(local) / 'hermes/bin',
+                     Path(local) / 'Programs/DockerDesktop/resources/bin') if folder.is_dir())
     os.environ['PATH'] = os.pathsep.join(dict.fromkeys(
-        p for value in (*paths, os.environ.get('PATH', '')) for p in value.split(os.pathsep) if p))
+        p for value in paths for p in value.split(os.pathsep) if p))
 
 
 def silent_run(argv, timeout=60):
@@ -309,11 +315,6 @@ def preflight(progress):
     return ('choose', model_catalog(payload))
 
 
-def console_python():
-    executable = Path(sys.executable)
-    return executable.with_name('python.exe') if executable.name.lower() == 'pythonw.exe' else executable
-
-
 def launch_setup(plan, progress, detail):
     # The backend persists only confirmed role selections and never changes existing routes.
     with tempfile.TemporaryDirectory(prefix='agent-desk-role-plan-') as scratch:
@@ -337,6 +338,7 @@ def launch_setup(plan, progress, detail):
 class Wizard:
     def __init__(self, root, hermes_only=False):
         self.root = root
+        self.codex_viewer = None
         self.hermes_only = hermes_only
         self.harness = 'Hermes'
         self.pending_harnesses = []
@@ -478,6 +480,12 @@ class Wizard:
                           ('Open Codex project', guided_codex.open_project_folder), step='codex-models')
         saved = found.get('saved_choices')
         if saved:
+            try:
+                profile = guided_codex.saved_enrollment(found["project_id"])
+            except (OSError, TypeError, ValueError) as exc:
+                raise Blocked("Check the saved enrollment", str(exc), step="codex-project") from None
+            if profile:
+                return ("enrolled-codex", (found["project_id"], profile))
             return ('existing', saved)
         preferred = next((m for m in models if 'luna' in m.lower() and 'medium' in models[m]), next(iter(models)))
         return ('choose', ('openai', models, preferred))
@@ -548,7 +556,9 @@ class Wizard:
 
     def after_check(self, result):
         kind, data = result
-        if kind == 'existing':
+        if kind == 'enrolled-codex':
+            self.codex_existing(*data)
+        elif kind == 'existing':
             self.heading('Use the saved desk settings', f'This desk already has {self.harness} routes. Setup will keep them and will not start new work.')
             ttk.Button(self.frame, text='Continue with saved settings', command=lambda: self.install(data)).grid(sticky='w')
         else:
@@ -646,6 +656,81 @@ class Wizard:
             detail(line)
         return result
 
+    def codex_existing(self, project_id, profile, status=None):
+        import guided_codex
+        self.heading('Existing Codex desk', status or
+                     f'Reopen the mailbox and collector. A stopped monitor resumes in standby '
+                     f'with the saved permission profile {profile}. An active monitor keeps its current controls.')
+        def reopen():
+            self.wait_screen('Reopening the Codex desk', 'Verifying the saved project, roles and local mailbox.')
+            def restore(update, detail):
+                try:
+                    return guided_codex.reopen(project_id, profile)
+                except (OSError, ValueError, RuntimeError) as exc:
+                    raise Blocked('Check the Codex desk', str(exc), step='codex-project') from None
+            self.run(restore, lambda result: self.codex_existing(project_id, profile, result))
+        ttk.Button(self.frame, text='Reopen with saved permissions', command=reopen).grid(sticky='w')
+        self.codex_viewer_button(self.frame)
+        ttk.Button(self.frame, text='Continue' if self.pending_harnesses else 'Finish',
+                   command=lambda: self.finish_harness(status or 'Existing enrolled Codex desk.')).grid(sticky='w')
+
+    def codex_viewer_button(self, frame):
+        ttk.Button(frame, text='Open verified sample Viewer', command=self.open_codex_viewer).grid(sticky='w')
+
+    def open_codex_viewer(self):
+        if self.busy:
+            return
+        if self.codex_viewer is not None and self.codex_viewer.poll() is None:
+            self.show_codex_viewer(self.codex_viewer_url)
+            return
+        binding = filedialog.askopenfilename(parent=self.root, title='Select the independently verified Codex binding',
+                                             filetypes=[('JSON binding', '*.json')])
+        if not binding:
+            return
+        pins = []
+        for label in ('binding', 'release manifest'):
+            value = simpledialog.askstring('Verify the Codex Viewer', f'Enter the independent SHA-256 for the {label}.',
+                                           parent=self.root)
+            if value is None:
+                return
+            if not re.fullmatch('[0-9a-fA-F]{64}', value.strip()):
+                messagebox.showerror('Invalid SHA-256', 'Use the 64 hexadecimal characters from the verification receipt.')
+                return
+            pins.append(value.strip().lower())
+        args = [str(console_python()), '-B', str(judge.REPO / 'tools/guided_codex_view.py'),
+                '--binding', binding, '--binding-sha256', pins[0], '--release-sha256', pins[1]]
+        def serve(update, detail):
+            process = subprocess.Popen([*args, '--port', '0'], cwd=judge.REPO, stdin=subprocess.DEVNULL,
+                                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, creationflags=NO_WINDOW,
+                                       encoding='utf-8', errors='replace')
+            ready = queue.Queue()
+            threading.Thread(target=lambda: ready.put(process.stdout.readline()), daemon=True).start()
+            try:
+                try:
+                    line = ready.get(timeout=30).strip()
+                except queue.Empty:
+                    line = ''
+                match = re.fullmatch(r'Read-only stock Codex Viewer: (http://127[.]0[.]0[.]1:[0-9]+/prototype/)', line)
+                if not match or process.poll() is not None:
+                    raise Blocked('Could not open Codex Viewer',
+                                  'Verify the binding, release digest and signed sample for this desk.', step='viewer')
+                self.codex_viewer = process
+                self.codex_viewer_url = match.group(1)
+                return self.codex_viewer_url
+            finally:
+                if self.codex_viewer is not process:
+                    if process.poll() is None:
+                        process.terminate()
+                    process.wait(timeout=5)
+                process.stdout.close()
+        self.run(serve, self.show_codex_viewer)
+
+    def show_codex_viewer(self, url):
+        if not webbrowser.open(url):
+            self.root.clipboard_clear()
+            self.root.clipboard_append(url)
+            messagebox.showinfo('Codex Viewer', f'Open {url} in your browser. The address was copied.')
+
     def after_codex(self, result):
         if result.get('stage') != 'ready_to_hand_off' or not result.get('prompt_path'):
             self.block(Blocked('Codex setup did not finish', '\n'.join(result.get('issues') or
@@ -664,6 +749,7 @@ class Wizard:
         ttk.Button(actions, text='Copy setup prompt', command=lambda: self.safe_action(copy_prompt)).pack(side='left', padx=(0, 10))
         from guided_codex import open_project_folder
         ttk.Button(actions, text='Open Codex project', command=lambda: self.safe_action(open_project_folder)).pack(side='left')
+        self.codex_viewer_button(self.frame)
         copied = ttk.Label(self.frame, text='')
         copied.grid(sticky='w', pady=8)
         ttk.Button(self.frame, text='Continue' if self.pending_harnesses else 'Finish',
@@ -712,6 +798,9 @@ class Wizard:
         if self.busy:
             messagebox.showinfo('Setup is running', 'Wait for the current check or setup to finish before closing.')
         else:
+            if self.codex_viewer is not None and self.codex_viewer.poll() is None:
+                self.codex_viewer.terminate()
+                self.codex_viewer.wait(timeout=5)
             self.root.destroy()
 
 
