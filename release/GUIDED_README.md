@@ -4,7 +4,7 @@
 
 ## Install on Windows
 
-1. In Explorer, right-click the ZIP, choose **Extract All**, and open the extracted folder. Don't run Setup from inside the ZIP.
+1. In Explorer, right-click the ZIP, choose **Extract All**, and open the extracted folder. Don't run Setup from inside the ZIP. Extract it somewhere you plan to keep it: the Hermes desktop shortcuts depend on that folder. Moving the original folder on the same drive can recover automatically; deleting or replacing it with a new extraction requires shortcut repair.
 2. Double-click **Start Agent Desk Setup.cmd** in that folder. Choose Hermes, Codex, or both. If setup offers an official prerequisite page, finish that install and return to the wizard. Use a 64-bit Python 3.12+ installation with Tcl/Tk.
 3. Use the harness you are already signed into. Select the model and requested thinking level for each role. If you pick both harnesses, complete the two selections separately. Never paste an API key into the wizard or a repair prompt.
 4. Follow the route-specific result. Hermes needs a responding Docker engine and its native gateway. Codex needs the exact project open locally and a working, signed-in Codex CLI; if it asks you to hand a prompt to Codex, that is **not** a running desk yet. Your harness may ask for consent. Do not approve unrelated actions.

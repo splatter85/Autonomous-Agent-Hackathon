@@ -127,3 +127,49 @@ test('attached Viewer shared music is rejected instead of mistaken for the bundl
   assert.match(music.getState().message, /standalone SIM/);
   music.dispose();
 });
+
+
+test('a native Studio reads its mode-specific slider preference without auto-starting playback', () => {
+  const saves=[];
+  let constructed=0;
+  const m=createStudioMusic({
+    nativeVolume:{value:0,save:value=>saves.push(value)},
+    createDj(){constructed++;throw new Error('must stay stopped');}
+  });
+  assert.equal(m.getState().volume,0);
+  assert.equal(constructed,0);
+  m.setVolume(.37);
+  assert.deepEqual(saves,[.37]);
+  assert.equal(m.getState().volume,.37);
+  assert.equal(constructed,0);
+  m.dispose();
+});
+
+test('native preference bridge accepts only exact standalone pages, restores mute, and sends latest volume last', async () => {
+  const {createNativePreviewVolume}=await import('./music-volume-control.mjs');
+  const origin='http://127.0.0.1:1234', token='a'.repeat(48);
+  const route=new URL(origin+'/prototype/index.html?sim=1#agentdesk-volume-v1='+token+'.0');
+  const writes=[];
+  const releases=[];
+  const post=(path,request)=>{
+    writes.push([path,JSON.parse(request.body),request.headers,request.keepalive]);
+    return new Promise(resolve=>releases.push(resolve));
+  };
+  assert.equal(createNativePreviewVolume('studio',{location:route,post}),null);
+  assert.equal(createNativePreviewVolume('sim',{location:new URL('https://example.invalid'+route.pathname+route.search+route.hash),post}),null);
+  assert.equal(createNativePreviewVolume('sim',{location:new URL(origin+route.pathname+route.hash),post}),null);
+  const pref=createNativePreviewVolume('sim',{location:route,post});
+  assert.equal(pref.value,0);
+  assert.equal(pref.storage.getItem('ignored'),'0');
+  pref.save(.12);
+  await new Promise(resolve=>setImmediate(resolve));
+  pref.save(.20); pref.save(.35);
+  assert.equal(pref.value,.35);
+  assert.equal(writes.length,1);
+  releases.shift()();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(writes.map(([path,body,heads,persist])=>[path,body,heads['X-Agent-Desk-Volume'],persist]),
+    [['/_agent-desk-sim/volume',{volume:12,sequence:1},token,true],
+     ['/_agent-desk-sim/volume',{volume:35,sequence:3},token,true]]);
+  releases.shift()();
+});

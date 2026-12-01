@@ -5,6 +5,7 @@ import ctypes as C
 from ctypes import wintypes as W
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -54,8 +55,9 @@ def find_edge():
 def window_args(exe, url, profile, mode, area=None):
     p = urlsplit(url)
     query_ok = p.query == "" or (mode == "sim" and p.query == "sim=1")
+    fragment_ok = not p.fragment or re.fullmatch(r"agentdesk-volume-v1=[0-9a-f]{48}\.(100|[0-9]{1,2})", p.fragment)
     if (p.scheme != "http" or p.hostname != "127.0.0.1" or not p.port or p.netloc != f"127.0.0.1:{p.port}"
-            or mode not in PAGES or p.path != PAGES[mode] or not query_ok or p.fragment or not profile.is_absolute()):
+            or mode not in PAGES or p.path != PAGES[mode] or not query_ok or not fragment_ok or not profile.is_absolute()):
         raise AppShellError("An exact local SIM or Studio URL and private profile are required.")
     # Edge's compatibility relaunch can exit before a window opens and lose this
     # owned process relationship. Keep the private app in its original process.
@@ -95,6 +97,55 @@ def native(dll, name, result, *args):
     fn = getattr(dll, name)
     fn.restype, fn.argtypes = result, args
     return fn
+
+
+class ModeLease:
+    """Coalesce launches per interactive Windows session and mode, not per release."""
+    def __init__(self, mode, *, namespace="MeticulateLabs.AgentDesk.Preview.v1"):
+        if mode not in APP_IDS:
+            raise AppShellError("Unknown standalone Agent Desk mode.")
+        self.prefix = rf"Local\{namespace}.{mode}"
+        self.mutex = self.event = None
+        self.owned = False
+
+    def __enter__(self):
+        k = C.WinDLL("kernel32", use_last_error=True)
+        create_mutex = native(k, "CreateMutexW", W.HANDLE, PTR, W.BOOL, W.LPCWSTR)
+        create_event = native(k, "CreateEventW", W.HANDLE, PTR, W.BOOL, W.BOOL, W.LPCWSTR)
+        self.wait = native(k, "WaitForSingleObject", W.DWORD, W.HANDLE, W.DWORD)
+        self.release = native(k, "ReleaseMutex", W.BOOL, W.HANDLE)
+        self.signal = native(k, "SetEvent", W.BOOL, W.HANDLE)
+        self.close = native(k, "CloseHandle", W.BOOL, W.HANDLE)
+        try:
+            self.event = create_event(None, False, False, self.prefix + ".focus")
+            self.mutex = create_mutex(None, False, self.prefix + ".instance")
+            if not self.event or not self.mutex:
+                raise AppShellError("Could not check for an existing Agent Desk window.")
+            outcome = self.wait(self.mutex, 0)
+            if outcome not in (0, 0x80, 0x102):
+                raise AppShellError("Could not claim ownership of the standalone window.")
+            self.owned = outcome in (0, 0x80)  # Normal or crashed previous owner.
+            return self
+        except BaseException:
+            self.__exit__(None, None, None)
+            raise
+
+    def request_focus(self):
+        if not self.signal(self.event):
+            raise AppShellError("Agent Desk already has a window; choose it from the taskbar.")
+
+    def take_focus_request(self):
+        return self.wait(self.event, 0) == 0
+
+    def __exit__(self, *_):
+        if self.mutex:
+            if self.owned:
+                self.release(self.mutex)
+            self.close(self.mutex)
+        if self.event:
+            self.close(self.event)
+        self.mutex = self.event = None
+        self.owned = False
 
 
 class Windows:
@@ -219,6 +270,19 @@ class Windows:
                 return False
         return self.properties(hwnd, pid, title, mode, icon, rerun)
 
+    def activate(self, hwnd, pid, title):
+        if not self.matches(hwnd, pid, title):
+            return False
+        iconic = native(self.user, "IsIconic", W.BOOL, W.HWND)
+        restore = native(self.user, "ShowWindowAsync", W.BOOL, W.HWND, C.c_int)
+        focus = native(self.user, "SetForegroundWindow", W.BOOL, W.HWND)
+        flash = native(self.user, "FlashWindow", W.BOOL, W.HWND, W.BOOL)
+        if iconic(hwnd):
+            restore(hwnd, 9)  # SW_RESTORE
+        if not focus(hwnd):  # Respect the Windows foreground activation policy.
+            flash(hwnd, True)
+        return True
+
     def release_icons(self):
         for handle in self.icons:
             self.destroy(handle)
@@ -269,6 +333,9 @@ class OwnedApp:
         elif self.clock() >= self.deadline:
             raise AppShellError("The expected Edge app window did not appear. No ordinary browser fallback was opened.")
         return True
+
+    def activate(self):
+        return bool(self.hwnd and self.api.activate(self.hwnd, self.process.pid, self.title))
 
     def close(self):
         if self.closed:

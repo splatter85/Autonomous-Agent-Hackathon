@@ -659,7 +659,7 @@ def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launc
                 raise NotReady('Shortcuts', result, f'check the desk folder is writable, then {rerun_text(args)}')
         if not args.no_window:
             how = opener(launch.viewer_url(args.port), desk)
-            page('      Viewer window opened' + ('' if how == 'edge' else ' in your default browser'))
+            page('      Viewer launch requested' + (' in an Edge app window' if how == 'edge' else ' in your default browser'))
     finally:
         lock.close()
     page(ready_page(desk, args, run_line, hermes_rows, clock, reused=not first))

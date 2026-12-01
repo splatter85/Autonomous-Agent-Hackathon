@@ -1,5 +1,6 @@
 // Original fixed-camera artwork for the receiving desk. Dimensions are in plate pixels.
 import {SCENE_ANCHORS,INTAKE_TRAY} from './scene.js';
+import {preloadArtwork} from './appearance.js';
 
 const point = (x, y) => Object.freeze({x, y});
 export const RECEIVING_GEOMETRY = Object.freeze({
@@ -363,7 +364,7 @@ const unit = value => Number.isFinite(value) ? Math.min(1,Math.max(0,value)) : 0
 
 // Equipment switches repaint only their fixed mounts. Actors, in-flight carriers,
 // input paper and the original status targets keep the same elements and geometry.
-export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={}) {
+export function installReceivingEquipment(svg,{idPrefix='receiving-equipment',loadPhoto=url=>preloadArtwork([url])}={}) {
   const tree=svg.querySelector('[data-scene]');
   const photoPlate=tree?.querySelector('[data-equipment-photo]');
   const before = name => {
@@ -394,7 +395,7 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
   for(const side of ['inbound','outlet']){
     mounts[side]=group(pipeFront);
   }
-  let styles={}, activity={}, received=null, parts, disposed=false, activePhoto=null;
+  let styles={}, activity={}, received=null, parts, disposed=false, activePhoto=null, requestedPhoto=null, photoTicket=0;
   function paintCount(){
     if(parts?.digits) parts.digits.textContent=Number.isSafeInteger(received)&&received>=0?
       (received>999999?'999999+':String(received).padStart(4,'0')):'—';
@@ -421,20 +422,12 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
     parts.scan.setAttribute('transform','translate(0 '+(488+scan*34).toFixed(2)+')');
     parts.scan.setAttribute('opacity',(Math.sin(scan*Math.PI)*.8).toFixed(2));
   }
-  function setStyles(changes={}) {
-    if(disposed)return;
-    const next={...styles,...changes};
-    for(const key of ['machine','inbound','outlet']){
-      if(!(key==='machine'?MACHINE_CHOICES:PIPE_CHOICES).some(o=>o.id===next[key]))
-        throw new RangeError('Unknown receiving '+key+' choice: '+next[key]);
-    }
-    const photo=photoPlate
-      ? RECEIVING_STYLE_PRESETS.find(preset=>preset.machine===next.machine&&preset.inbound===next.inbound&&preset.outlet===next.outlet)?.id??null
-      : null;
+  const photoURL=id=>photoPlate.getAttribute('data-equipment-photo-base')+id+'.webp';
+  function paintStyles(next,photo){
     const photoChanged=activePhoto!==photo;
     if(photoChanged&&photoPlate){
       photoPlate.setAttribute('display',photo?'inline':'none');
-      if(photo)photoPlate.setAttribute('href',photoPlate.getAttribute('data-equipment-photo-base')+photo+'.webp');
+      if(photo)photoPlate.setAttribute('href',photoURL(photo));
       activePhoto=photo;
     }
     const machineChanged=photoChanged||styles.machine!==next.machine;
@@ -453,6 +446,41 @@ export function installReceivingEquipment(svg,{idPrefix='receiving-equipment'}={
     if(machineChanged)paintCount();
     if(styleChanged)updateActivity(true,activity);
   }
+  function setStyles(changes={}) {
+    if(disposed)return;
+    const next={...styles,...changes};
+    for(const key of ['machine','inbound','outlet']){
+      if(!(key==='machine'?MACHINE_CHOICES:PIPE_CHOICES).some(o=>o.id===next[key]))
+        throw new RangeError('Unknown receiving '+key+' choice: '+next[key]);
+    }
+    const photo=photoPlate
+      ? RECEIVING_STYLE_PRESETS.find(preset=>preset.machine===next.machine&&preset.inbound===next.inbound&&preset.outlet===next.outlet)?.id??null
+      : null;
+    // Paint the procedural version of the *selected* equipment until the
+    // optional plate has decoded. Never prematurely remove its shells.
+    paintStyles(next,photo===activePhoto?activePhoto:null);
+    if(photo===requestedPhoto)return;
+    requestedPhoto=photo;
+    const ticket=++photoTicket;
+    photoPlate?.setAttribute('data-equipment-photo-state',photo?'loading':'vector');
+    if(!photo)return;
+    Promise.resolve().then(()=>loadPhoto(photoURL(photo))).then(()=>{
+      if(disposed||ticket!==photoTicket)return;
+      paintStyles(styles,photo);
+      photoPlate.setAttribute('data-equipment-photo-state','ready');
+    }).catch(()=>{
+      if(disposed||ticket!==photoTicket)return;
+      photoPlate.setAttribute('data-equipment-photo-state','failed');
+    });
+  }
+  // Even a decoded plate can fail on a later SVG resource request. The
+  // layer owning it still restores its vector geometry, not the room.
+  photoPlate?.addEventListener?.('error',()=>{
+    if(disposed||!activePhoto)return;
+    paintStyles(styles,null);
+    photoPlate.setAttribute('data-equipment-photo-state','failed');
+  });
+  photoPlate?.setAttribute('display','none');
   setStyles({machine:'legacy',inbound:'legacy',outlet:'legacy'});
   return {
     paperLayer,feederClip,setStyles,

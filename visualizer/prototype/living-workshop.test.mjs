@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {atlasPartyHatElbow,coffeeCupFrame,coffeePlacement,createLifePolicy,partyConfettiFrame,partyPopperAtGrip,partyPopperFrame} from './living-workshop.mjs';
+import {atlasPartyHatElbow,birthdayRetirementOpacity,coffeeCupFrame,coffeePlacement,coffeeRetirementPose,createLifePolicy,partyConfettiFrame,partyPopperAtGrip,partyPopperFrame} from './living-workshop.mjs';
 import {pixelContact} from './motion.js';
 
 const calm={enabled:true,reduced:false,hidden:false,paused:false,stopped:false,fresh:true,pressure:0,busy:false,handsFree:true,character:'pixel',room:'bright',scope:'fixture'};
@@ -51,6 +51,28 @@ test('each coffee mug stays visibly below shoulder through carry and the entire 
   assert.ok(high>7&&high<21,'held nod lasts less than half a second');
   assert.ok(tilted<60,'rising, nodding, returning is a short beat');
  }
+});
+test('retiring coffee colleagues release the support hand but take the cup with them',()=>{
+ for(const index of [0,1]){
+  const cup=coffeeCupFrame(index?.542:.322,index);
+  const near={side:index?'left':'right',mode:'grip',hand:{x:18,y:-100}};
+  const rest={x:22,y:-40},state={cup,near,index};
+  assert.deepEqual(coffeeRetirementPose(state,rest,0),{cup,near,release:0});
+  const mid=coffeeRetirementPose(state,rest,180);
+  assert.ok(mid.near.hand.y>-100&&mid.near.hand.y<-40);
+  assert.equal(mid.cup.side,cup.side);
+  assert.ok(mid.cup.lift<cup.lift&&mid.cup.lift>0);
+  const clear=coffeeRetirementPose(state,rest,600);
+  assert.deepEqual(clear.near,{side:near.side,mode:'relax',hand:rest});
+  assert.deepEqual(clear.cup,coffeeCupFrame(0,index));
+ }
+});
+test('a retired party gradually clears its physical fixtures and then owns no residual props',()=>{
+ assert.equal(birthdayRetirementOpacity(0),1);
+ assert.ok(birthdayRetirementOpacity(128)>.6);
+ assert.ok(birthdayRetirementOpacity(300)<.5);
+ assert.equal(birthdayRetirementOpacity(480),0);
+ assert.equal(birthdayRetirementOpacity(600),0);
 });
 test('one actual render trigger counts one fictional desk pop, duplicates are quiet',()=>{
  const p=createLifePolicy();p.step(0,calm);assert.equal(p.request('desk-pop','one',{preview:true}),true);
@@ -186,4 +208,28 @@ test('party confetti falls and fades all the way out before the hand routine com
  assert.equal(partyConfettiFrame(.92),null);
  assert.equal(partyConfettiFrame(1),null);
  assert.equal(partyConfettiFrame(NaN),null);
+});
+
+test('the blower inlet docks at the lips while the palm stays to camera right',async()=>{
+ const {blowerMouthGrip}=await import('./living-workshop.mjs');
+ for(const name of ['nexus','aureus']){
+  const mouth={x:777.25,y:247.75};
+  const grip=blowerMouthGrip(name,mouth);
+  assert.equal(grip.x-52,mouth.x);assert.equal(grip.y,mouth.y);
+  assert.ok(grip.angle>45&&grip.angle<90);
+  assert.deepEqual(blowerMouthGrip(name,{x:mouth.x+20,y:mouth.y-15}),{x:grip.x+20,y:grip.y-15,angle:grip.angle});
+  for(const point of [null,{x:NaN,y:233},{x:777,y:Infinity}])assert.equal(blowerMouthGrip(name,point),null);
+ }
+ for(const name of ['pixel','atlas','unknown'])assert.equal(blowerMouthGrip(name,{x:777,y:247}),null);
+});
+
+test('both head-prop gestures release ownership to incoming work',()=>{
+ for(const [kind,ms] of [['hat',3200],['blower',1900]]){
+  const p=createLifePolicy();p.step(0,calm);
+  assert.equal(p.request(kind,kind,{preview:true}),true);p.step(0,calm);
+  assert.equal(p.step(ms,calm).foreground.kind,kind);
+  p.request('arrival',kind+'-work');
+  assert.equal(p.step(ms+1,{...calm,busy:true,handsFree:false}).foreground,null);
+  assert.equal(p.step(ms+20,calm).foreground,null,'canceled head prop does not remount');
+ }
 });

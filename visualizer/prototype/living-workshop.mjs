@@ -174,7 +174,9 @@ function handTo(actor,side,world,origin,weight=1){
  const dy=(world.y-origin.y)/origin.scale-actor.bodyYOffset();
  const point={x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)};
  const rest=actor.restHand(side),w=clamp(weight);
- actor.arm(side,{x:rest.x+(point.x-rest.x)*w,y:rest.y+(point.y-rest.y)*w},w>.97?'grip':'relax');
+ const hand={x:rest.x+(point.x-rest.x)*w,y:rest.y+(point.y-rest.y)*w},mode=w>.97?'grip':'relax';
+ actor.arm(side,hand,mode);
+ return {side,hand,mode};
 }
 const OFFICE_SCALE=1.8;
 // Register the cabinet by its plinth, not by its top. The two measured ledges
@@ -201,8 +203,17 @@ export function coffeeCupFrame(t,i){
  const from=i?.515:.295,sign=i?1:-1;
  const lift=smoothstep(clamp((t-from)/.022))*(1-smoothstep(clamp((t-from-.035)/.022)));
  return {side:i?'right':'left',hand:{x:sign*((i?55:52)-4*lift),y:(i?-60:-63)-3*lift},
-  lift,headTilt:sign*6*lift};
+  lift,headTilt:lift?sign*6*lift:0};
 }
+export function coffeeRetirementPose({near,cup,index},rest,ms){
+ const release=smoothstep(clamp(ms/360));
+ const mix=(a,b)=>a+(b-a)*release;
+ const hand=(a,b)=>({x:mix(a.x,b.x),y:mix(a.y,b.y)});
+ const carry=coffeeCupFrame(0,index);
+ return {near:{side:near.side,hand:hand(near.hand,rest),mode:release<.15?near.mode:'relax'},
+  cup:{side:cup.side,hand:hand(cup.hand,carry.hand),lift:mix(cup.lift,0),headTilt:mix(cup.headTilt,0)},release};
+}
+export const birthdayRetirementOpacity=ms=>1-smoothstep(clamp(ms/480));
 const bannerSet={left:498,right:1080};
 let copierSerial=0;
 function copier(parent){
@@ -350,11 +361,12 @@ function hatReachPath(resolve,base,crown,character){
   rest.angle+=58*clamp(1-flex/35);
  }
  const sonny=character==='nexus';
+ const aureus=character==='aureus';
  const points=[rest,
   {x:crown.x+170,y:crown.y+(sonny?330:290),angle:sonny?90:100},
   {x:crown.x+(sonny?220:190),y:crown.y+(sonny?0:80),angle:sonny?80:145},
-  // Approach the brim from above and outside so Nexus keeps both eyes exposed.
-  {x:crown.x+34,y:crown.y,angle:sonny?-35:160}
+  // Approach the brim from the side: Aureus's heavier wrist stays clear of his eye.
+  {x:crown.x+34,y:crown.y,angle:sonny?-35:aureus?105:160}
  ];
  function at(progress){
   const index=Math.min(2,Math.floor(progress*3)),w=smoothstep(clamp(progress*3-index));
@@ -366,6 +378,14 @@ function hatReachPath(resolve,base,crown,character){
  const reachable=Array.from({length:25},(_,i)=>resolve('right',at(i/24))?.error)
   .every(error=>Number.isFinite(error)&&error<=2);
  return reachable?at:null;
+}
+
+const BLOWER_MOUTHPIECE_X=-52;
+export function blowerMouthGrip(character,mouth){
+ if(!['nexus','aureus'].includes(character)||![mouth?.x,mouth?.y].every(Number.isFinite))return null;
+ // The pink housing continues to register to the palm. Only its small
+ // mouthpiece touches the lips, leaving the hand outside the face.
+ return {x:mouth.x-BLOWER_MOUTHPIECE_X,y:mouth.y,angle:character==='aureus'?72:63};
 }
 
 // The Atlas arm rolls through depth as it leaves its normal desk posture.
@@ -394,24 +414,40 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  let backgroundId=null,background=null,foregroundId=null,prop=null,lastCue=null,disposed=false,latest={deskPops:0,pace:1},hatOnHead=null,hatLow=false,gesturePlan=null,exchange=null,retirement=null,lastTime=0;
  function clearRetirement(){retirement?.remove();retirement=null;}
  function placeBackgroundActor(actor,x,y,scale,from,to,angle=0){
-  actor.officePosition={x,y,scale};
+  actor.officePosition={x,y,scale,angle};
   move(actor.g,x,y,scale);
   actor.drive(x,from,to,scale,angle);
  }
- function retireOfficeActors(actors,now){
+ function retireOfficeActors({actors,banner,table,cake},now){
   const active=actors.filter(a=>a.officePosition&&a.officePosition.x>-110&&a.officePosition.x<1646);
   if(!active.length)return null;
   const group=node(scene.officeLayer,'g',{'data-life-layer':'departing','aria-hidden':'true'});
+  const props=[banner,table,cake].filter(prop=>prop&&prop.getAttribute('display')!=='none');
+  if(props.includes(banner))group.append(banner);
   for(const actor of active){
    group.append(actor.g);
-   actor.arm('left');actor.arm('right');actor.tiltHead(0);
+   if(!actor.officeCoffee){actor.arm('left');actor.arm('right');actor.tiltHead(0);}
   }
+  for(const prop of props)if(prop!==banner)group.append(prop);
   return {sample(time){
-   let following=false;
+   const ms=time-now,propAlpha=birthdayRetirementOpacity(ms);
+   let following=props.length>0&&propAlpha>0;
+   for(const prop of props){
+    if(propAlpha>0)prop.setAttribute('opacity',String(propAlpha));
+    else prop.remove();
+   }
    for(const actor of active){
-    const {x,y,scale}=actor.officePosition,f=officeEgress(x,time-now);
+    const {x,y,scale,angle}=actor.officePosition,f=officeEgress(x,ms);
     if(f.done){actor.g.remove();continue;}
-    following=true;move(actor.g,f.x,y,scale);actor.drive(f.x,x,f.wing,scale);
+    following=true;move(actor.g,f.x,y,scale);
+    const carry=actor.officeCoffee;
+    if(carry){
+     const {near,cup,release}=coffeeRetirementPose(carry,actor.restHand(carry.near.side),ms);
+     actor.drive(f.x,x,f.wing,scale,angle*(1-release));
+     actor.arm(near.side,near.hand,near.mode);
+     actor.arm(cup.side,cup.hand,'cup',cup.lift);
+     actor.tiltHead(cup.headTilt);
+    }else actor.drive(f.x,x,f.wing,scale);
    }
    return following;
   },remove:()=>group.remove()};
@@ -420,7 +456,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if((exchange&&(exchange.greet||exchange.respond)&&!exchange.finished)||background?.vehicle?.needsCancel())onCancelCue();
   exchange=null;clearRetirement();
   if(retire&&background){
-   retirement=background.vehicle?background.vehicle.retire(scene.officeLayer,lastTime):retireOfficeActors(background.actors,lastTime);
+   retirement=background.vehicle?background.vehicle.retire(scene.officeLayer,lastTime):retireOfficeActors(background,lastTime);
   }
   rear.replaceChildren();backgroundId=null;background=null;
  }
@@ -459,12 +495,14 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     placeBackgroundActor(actor,x,y,scale,enter<1?entry:mark,leave>0?entry:mark,angle);
     // The near hand settles on its own copier ledge; the other owns the cup.
     const contactSide=i?'left':'right';
+    let near={side:contactSide,hand:actor.restHand(contactSide),mode:'relax'};
     if(settled){
      const reach=smoothstep(clamp((t-.16)/.03))*(1-smoothstep(clamp((t-.80)/.03)));
-     handTo(actor,contactSide,ledge,{x,y,scale,angle},reach);
+     near=handTo(actor,contactSide,ledge,{x,y,scale,angle},reach);
     }
     else actor.arm(contactSide);
-    const {side,hand,lift,headTilt}=coffeeCupFrame(t,i);
+    const cup=coffeeCupFrame(t,i),{side,hand,lift,headTilt}=cup;
+    actor.officeCoffee={index:i,near,cup};
     actor.arm(side,hand,'cup',lift);
     actor.tiltHead(headTilt);
     actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:settled?[]:[contactSide],canStart:!settled&&(leave>0||t<=.16-1900/23000)});
@@ -513,6 +551,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    const shell=paint('raspberry-enamel',['#652237','#a52e56','#f47496','#b63d65','#632138'],'vertical');
    const release=paint('yellow-guard',['#fff3bb','#ffcc64','#d8893d'],'vertical');
    const accordion=paint('accordion',['#9c382d','#ffaf43','#ffdd6c','#ef663c','#923b38']);
+    const mouthpiece=node(g,'g',{'data-blower-mouthpiece':true,display:'none'});
+    node(mouthpiece,'path',{d:`M${BLOWER_MOUTHPIECE_X} -2.5 H-39 L-34 -4.5 H-20 Q-13 -4.5 -10 1 L-6 6 Q-5 9 -9 10 H-14 L-18 6 Q-21 4.5 -24 4.5 H-39 L-42 2.5 H${BLOWER_MOUTHPIECE_X}Z`,fill:shell,stroke:'#541d35','stroke-width':1.5});
+    node(mouthpiece,'path',{d:'M-44 -2 H-40 V3 H-44Z M-32 -3.5 H-29 V4 H-32Z',fill:release,stroke:'#753248','stroke-width':.7});
    node(g,'path',{d:'M-12 8 Q-14 13 -8 15 L31 15 Q35 15 35 11 V4 Q35 -2 40 -2 H44 V-7 H39 Q29 -7 29 3 V8Z',fill:shell,stroke:'#541d35','stroke-width':1.65});
    node(g,'path',{d:'M-9 9.5 H29 Q32 9.5 32 6.5 V3.5 Q32 -.5 35 -2.5',fill:'none',stroke:'#ffb6b3','stroke-width':1.25});
    node(g,'path',{d:'M-10.5 10.5 L-7 14 H-3 L-6.5 9Z M1 9 L4.5 14 H8.5 L5 9Z',fill:release,opacity:.94});
@@ -621,21 +662,36 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     const stable={...base,shiftX:base.shiftX||0,recline:0,lean:0};
     const pickup=solveContact('right',{x:850,y:604,angle:0},stable);
     const raised=solveContact('right',{x:866,y:414,angle:0},stable);
-    gesturePlan={pickup,raised,blower:null};
+     const mouthGrip=blowerMouthGrip(context.character,context.attachments?.mouth);
+     const mouthReach=mouthGrip&&context.resolveContact?.('right',mouthGrip);
+     gesturePlan={pickup,raised,mouthGrip:mouthReach?.error<=2?mouthGrip:null,blower:null};
+     show(prop.querySelector('[data-blower-mouthpiece]'),!!gesturePlan.mouthGrip);
    }
-   const {pickup,raised}=gesturePlan;
-   const atDesk=38, grasp=.15, up=.24, lower=.755, putDown=.868, clear=.91;
+    const {pickup,raised,mouthGrip}=gesturePlan;
+    const atDesk=38,grasp=.15,up=mouthGrip ? .31 : .24,lower=.755,
+      putDown=mouthGrip ? .914 : .868,clear=mouthGrip ? .95 : .91;
    const beforeLift=t<grasp, afterPutDown=t>=putDown;
    const ease=(begin,end)=>smoothstep(clamp((t-begin)/(end-begin)));
    const rising=ease(grasp,up),descending=ease(lower,putDown);
    const hold=ease(.10,grasp)*(1-ease(putDown,clear));
-   const open=Math.sin(Math.PI*clamp((t-.24)/.5));
+    const open=Math.sin(Math.PI*clamp((t-up)/(.74-up)));
    const keys=['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'];
    const [from,to,blend]=beforeLift?[base,pickup.pose,ease(0,.10)]:
     afterPutDown?[pickup.pose,base,ease(clear,1)]:
     t<lower?[pickup.pose,raised.pose,rising]:[raised.pose,pickup.pose,descending];
    const pose=Object.fromEntries(keys.map(key=>[key,(from[key]||0)+((to[key]||0)-(from[key]||0))*blend]));
    const owner=beforeLift||afterPutDown?'desk':'hand';
+    if(mouthGrip&&owner==='hand'){
+     const aim=blowerMouthGrip(context.character,context.attachments?.mouth)??mouthGrip;
+     const progress=t<lower?rising:1-descending;
+     const hand=pickup.contact;
+     pose.rightContact={x:hand.x+(aim.x-hand.x)*progress,y:hand.y+(aim.y-hand.y)*progress,angle:hand.angle+(aim.angle-hand.angle)*progress};
+     // Same outside elbow branch as a headwear fit. Sonny additionally
+     // turns his long upper link in depth as he bends toward the nozzle.
+     const outside=smoothstep(clamp((progress-.33)/.62));
+     pose.hatElbowOutward=outside;
+     if(context.character==='nexus')pose.rightBlowerDepth=outside;
+    }
    const rotation=t<lower?atDesk*(1-rising):atDesk*descending;
    const placement=propAtGrip(pickup.contact,{rotation:atDesk});
    gesturePlan.blower={owner,placement,rotation};
@@ -653,8 +709,8 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
    for(const ribbon of prop.querySelectorAll('[data-blower-ribbon]')){
     ribbon.setAttribute('d',shape);ribbon.setAttribute('transform','translate(42 -4.5)');
    }
-   if(t>=.24&&lastCue!==task.id){
-    lastCue=task.id;onCue('blower',{id:'life-'+task.id,x:pixelContact({...base,...pose},'right').x,decorative:true});
+    if(t>=up&&lastCue!==task.id){
+     lastCue=task.id;onCue('blower',{id:'life-'+task.id,x:pose.rightContact?.x??pixelContact({...base,...pose},'right').x,decorative:true});
    }
    return {...pose,rightGrip:hold?'capsule':'open',rightGripAmount:hold*(.30+.70*open),rightArmDepth:'front',
     ...(context.character==='aureus'?{}:{expression:'delighted',view:'front',viewWeights:{front:1}})};
@@ -700,6 +756,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     const lift=smoothstep(clamp(t/.39))*(1-smoothstep(clamp((t-.65)/.28)));
     const release=smoothstep(clamp((t-.39)/.08))*smoothstep(clamp((.65-t)/.08));
     pose.rightContact=nativeReach(lift*(1-.24*release));
+     if(context.character==='aureus')pose.hatElbowOutward=smoothstep(clamp((lift-.18)/.60));
     hatLow=pose.rightContact.y>535;
     pose.rightGrip='capsule';
     pose.rightGripAmount=weight*(1-release);

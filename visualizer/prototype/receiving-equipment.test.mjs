@@ -5,9 +5,10 @@ import {RECEIVING_GEOMETRY as G,MACHINE_CHOICES,PIPE_CHOICES,DEFAULT_RECEIVING_S
 
 // A minimal SVG tree exercises the production installer, mounts, and removals.
 class Element {
-  constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.attrs={};this.children=[];}
+  constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.attrs={};this.children=[];this.handlers={};}
   setAttribute(name,value){this.attrs[name]=String(value);}
   getAttribute(name){return this.attrs[name]??null;}
+  addEventListener(name,fn){this.handlers[name]=fn;}
   append(el){el.remove();el.parent=this;this.children.push(el);}
   remove(){
     if(this.parent){this.parent.children=this.parent.children.filter(node=>node!==this);this.parent=null;}
@@ -122,16 +123,18 @@ test('selection validation is atomic, lifecycle is idempotent, and style switche
   assert.equal(pending.parent,pendingParent);
   assert.equal(pending.nextSibling,pendingNext);
 });
-test('matched presets point at registered packaged artwork while mixed styling restores vectors',()=>{
+const tick=()=>new Promise(resolve=>setImmediate(resolve));
+test('matched presets point at registered packaged artwork while mixed styling restores vectors',async()=>{
   const {svg,tree}=workstation(),photo=svg.ownerDocument.createElementNS(null,'image');
   photo.setAttribute('data-equipment-photo','');
   photo.setAttribute('data-equipment-photo-base','../assets/equipment-photographic/');
   tree.append(photo);
-  const ui=installReceivingEquipment(svg),paper=svg.ownerDocument.createElementNS(null,'g');
+  const ui=installReceivingEquipment(svg,{loadPhoto:()=>Promise.resolve()}),paper=svg.ownerDocument.createElementNS(null,'g');
   ui.paperLayer.append(paper);
   const manifest=readFileSync(new URL('../release-files.txt',import.meta.url),'utf8').split(/\r?\n/);
   for(const {id,machine,inbound,outlet} of RECEIVING_STYLE_PRESETS){
     ui.setStyles({machine,inbound,outlet});
+    await tick();
     assert.equal(photo.getAttribute('href'),'../assets/equipment-photographic/'+id+'.webp');
     assert.equal(photo.getAttribute('display'),'inline');
     assert.equal(svg.querySelector('[data-pipe-shell="inbound"]').getAttribute('data-pipe-style'),inbound);
@@ -145,4 +148,42 @@ test('matched presets point at registered packaged artwork while mixed styling r
   assert.equal(svg.querySelector('[data-pipe-shell="inbound"]').getAttribute('data-pipe-style'),'classic');
   ui.dispose();
   assert.equal(photo.getAttribute('display'),'none');
+});
+test('an unavailable or superseded plate never takes down the registered machine or its work',async()=>{
+  const {svg,tree}=workstation(),photo=svg.ownerDocument.createElementNS(null,'image');
+  photo.setAttribute('data-equipment-photo','');
+  photo.setAttribute('data-equipment-photo-base','../assets/equipment-photographic/');
+  tree.append(photo);
+  const requests=new Map();
+  const ui=installReceivingEquipment(svg,{loadPhoto:url=>new Promise((resolve,reject)=>requests.set(url.split('/').at(-1),{resolve,reject}))});
+  const paper=svg.ownerDocument.createElementNS(null,'g');ui.paperLayer.append(paper);
+  const choice=id=>{const {machine,inbound,outlet}=RECEIVING_STYLE_PRESETS.find(p=>p.id===id);ui.setStyles({machine,inbound,outlet});};
+  const count=()=>svg.querySelector('[data-equipment-count]').textContent;
+  ui.setReceived(12);
+  ui.setActivity({scan:.5,feed:.5});
+  choice('retro');await tick();
+  assert.equal(photo.getAttribute('data-equipment-photo-state'),'loading');
+  assert.equal(photo.getAttribute('display'),'none');
+  assert.ok(svg.querySelector('[data-machine-shell="retro"]').children.length>1);
+  requests.get('retro.webp').reject(new Error('fixture 404'));await tick();
+  assert.equal(photo.getAttribute('data-equipment-photo-state'),'failed');
+  assert.equal(count(),'0012');
+  choice('industrial');await tick();
+  choice('smart');await tick();
+  requests.get('industrial.webp').resolve();requests.get('legacy.webp').resolve();await tick();
+  assert.equal(photo.getAttribute('data-equipment-photo-state'),'loading');
+  assert.ok(svg.querySelector('[data-machine-shell="smart"]'));
+  assert.equal(photo.getAttribute('display'),'none');
+  requests.get('smart.webp').resolve();await tick();
+  assert.equal(photo.getAttribute('data-equipment-photo-state'),'ready');
+  assert.match(photo.getAttribute('href'),/smart\.webp$/);
+  assert.equal(count(),'0012');
+  photo.handlers.error();
+  assert.equal(photo.getAttribute('data-equipment-photo-state'),'failed');
+  assert.equal(photo.getAttribute('display'),'none');
+  choice('retro');await tick();
+  requests.get('retro.webp').reject(new Error('still missing'));await tick();
+  assert.equal(count(),'0012');
+  assert.equal(paper.parentNode,ui.paperLayer);
+  assert.notEqual(svg.querySelector('[data-equipment-motion="scan"]').getAttribute('opacity'),'0.00');
 });

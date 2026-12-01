@@ -33,7 +33,7 @@ import {projectDeskOrders,WORK_LIST_PATH} from './desk-orders.mjs';
 import {mountDeskCalendar} from './desk-calendar.mjs';
 import {createWorkshopSound} from './sound.js';
 import {createAwareness} from './awareness.js';
-import {stageCharacter,preloadArtwork,CHARACTER_DISPLAY_NAMES as names} from './appearance.js';
+import {stageCharacter,preloadArtwork,usesLocalArtworkFallback,CHARACTER_DISPLAY_NAMES as names} from './appearance.js';
 import {installEnvironment,ROOM_CHOICES,DESK_CHOICES,TUBE_CHOICES} from './environment.js';
 import {createLivingWorkshop} from './living-workshop.mjs';
 import {readWorkerAttachments,attachmentSnapshot} from './worker-attachments.mjs';
@@ -42,7 +42,7 @@ import {createAutomaticDj} from './automatic-dj.mjs';
 import {createMusicPerformance} from './music-performance.mjs';
 import {sampleSeatedGroove} from './worker-groove.mjs';
 import {createObservationFeed,loadObservationSource} from './observation-feed.mjs';
-import {anchorMusicVolume,mountUIStyle} from './music-volume-control.mjs';
+import {anchorMusicVolume,mountUIStyle,createNativePreviewVolume} from './music-volume-control.mjs';
 import {mountSceneChoiceTiles} from './scene-menu.mjs';
 import {createSimArrivalClock} from './sim-arrival-clock.mjs';
 
@@ -280,7 +280,8 @@ let wardrobeOverlay={},wardrobeBasePose=null,studioWardrobe=null;
 const deskProps=createDeskProps({scene,onCue:(name,options)=>cue(name,options)});
 let deskOverlay={},maintenance=null,deskReturn=null,deskSerial=0,deskActionKey='';
 const idlePerformance=createIdlePerformance({scene,restingPen:A.restingPen,putPen:p=>put('pen',p),onCue:({cue:name,position,...event})=>cue(name,{...event,x:position?.x})});
-const dj=STUDIO_MODE?silentStudioDj():createAutomaticDj({onStatus(status){
+const nativeSimVolume=SIM_MODE?createNativePreviewVolume('sim'):null;
+const dj=STUDIO_MODE?silentStudioDj():createAutomaticDj({storage:nativeSimVolume?.storage,onStatus(status){
  const control=$('#music-volume');
  if(control){control.value=Math.round(status.volume*100);$('#music-volume-value').value=Math.round(status.volume*100)+'%';$('#music-status').textContent=status.message;}
  const next=$('#music-next');
@@ -782,7 +783,7 @@ listen(document,'keydown',event=>{
 // The desk's own work list (served by tools/desk_view.py only): polled while the work panel is open.
 async function pollDeskOrders(){
  clearTimeout(deskOrdersTimer);deskOrdersTimer=null;
- if(disposed||STUDIO_MODE)return;
+ if(disposed||STUDIO_MODE||SIM_MODE)return;
  const request=++deskOrdersRequest;
  let next=null,missing=false;
  try{
@@ -938,7 +939,8 @@ function renderState(){
  const c=observation||counters(state),quality=observation?.quality;
  $('#source-mode').textContent=attachedSource?`${feedLabel()} \u00b7 ${feedLabels[feedStatus]}`:observation?'Saved observations · Not live':'Demonstration · No live connection';
  const sourceButton=$('#show-source'),sourceState=attachedSource?(attachedSource.provenance==='fixture'?'Replay':'Live'):observation?'Saved':'Demo';
- $('#source-label').textContent=sourceState;
+ // Indicate a configured but noncurrent producer without claiming live data.
+ $('#source-label').textContent=sourceState==='Live'&&feedStatus!=='current'?(feedLabels[feedStatus]??'Unavailable'):sourceState;
  sourceButton.dataset.mode=sourceState.toLowerCase();
  sourceButton.dataset.freshness=feedStatus??'';
  sourceButton.title=$('#source-mode').textContent;
@@ -1935,7 +1937,7 @@ function artworkStatus(kind,selection){
 }
 listen(svg,'error',event=>{
  const image=event.target;
- if(image.localName!=='image')return;
+ if(image.localName!=='image'||usesLocalArtworkFallback(image))return;
  if(image.parentNode.localName==='defs'&&image.id&&![...svg.querySelectorAll('use')].some(use=>use.getAttribute('href')==='#'+image.id))return;
  const material=image.getAttribute('data-environment-plate');
  if(material==='desk'||material==='tube'){
@@ -2016,7 +2018,16 @@ async function selectCharacter(selected,{retryArtwork=false}={}){
   for(const choice of all('[data-character]'))choice.setAttribute('aria-pressed',String(choice===b));
   if(pendingCharacter===selected)pendingCharacter=null;
   missingActiveArtwork.delete('character');artworkStatus('character');selectionStatus();return true;
- }catch(error){if(request===appearanceRequest)artworkStatus('character',selected);return false;}
+ }catch(error){
+  if(request===appearanceRequest){
+   // A decode rejection is terminal for this selection, not an unsafe-pose
+   // deferral. Keep the old cast; only the user's next selection retries.
+   if(pendingCharacter===selected)pendingCharacter=null;
+   selectionStatus();
+   artworkStatus('character',selected);
+  }
+  return false;
+ }
  finally{candidate?.destroy();if(request===appearanceRequest)appearanceLoading=false;}
 }
 async function settleCharacterChoice(){
@@ -2424,7 +2435,8 @@ if(STUDIO_MODE)void import('./test-studio-runtime.mjs').then(({createStudioRunti
   svg,transport:studioTransport,time:()=>animationTime,snapshot,reset:resetStudio,prepare,
   ownership:()=>({performance:performanceSnapshot(),held:Object.keys(held),idlePen:idlePerformance.ownsPen,receivingPaper:receivingSample?.paper?.owner??null}),
   initialize:async()=>{
-   resetStudio();await preloadArtwork([...new Set([...svg.querySelectorAll('image')].map(node=>node.getAttribute('href')).filter(url=>url&&!url.startsWith('#')))]);
+   resetStudio();await preloadArtwork([...svg.querySelectorAll('image')]
+    .filter(node=>!usesLocalArtworkFallback(node)).map(node=>node.getAttribute('href')).filter(url=>url&&!url.startsWith('#')));
   },
   setPaused(value){++presentationClock;lastFrame=null;sound.setPaused(value);},
   idlePerformance,dance:beginStudioDance,danceFrame:frameStudioDance,

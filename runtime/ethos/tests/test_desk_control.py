@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import time
@@ -241,15 +242,23 @@ class DeskBackpressureTest(ControlBase):
         import inbox
         item = self.desk / 'inbox' / number
         item.mkdir()
-        (item / 'source.json').write_text(json.dumps({'number': number, 'source': 'desk-drop',
-                                                     'source_id': number}), encoding='utf-8')
+        source = item / 'source.json'
+        source.write_text(json.dumps({'number': number, 'source': 'desk-drop',
+                                      'source_id': number}), encoding='utf-8')
         (item / 'ticket.md').write_text('Synthetic receiving fixture', encoding='utf-8')
         self.order(number)
         attachment = self.desk / 'work-orders' / number / 'packing-slip.csv'
         attachment.write_text('part,quantity\nfixture,10\n', encoding='utf-8')
         (self.desk / 'originals').mkdir(exist_ok=True)
-        moved, _, held = inbox.complete_orders(self.desk / 'inbox', self.desk / 'work-orders',
-                                               self.desk / 'originals', self.desk / 'no-work')
+        # Simulate a completed, settled write after capture without sleeping or relying
+        # on other test modules to disable the real archive gate.
+        written_at = time.time() - inbox.ARCHIVE_SETTLE_SECONDS - 5
+        for path, mtime in ((source, written_at - 5), (attachment.with_name('order.md'), written_at),
+                            (attachment, written_at + 1)):
+            os.utime(path, (mtime, mtime))
+        with mock.patch.dict(os.environ, {inbox.SETTLE_ENV: str(inbox.ARCHIVE_SETTLE_SECONDS)}):
+            moved, _, held = inbox.complete_orders(self.desk / 'inbox', self.desk / 'work-orders',
+                                                   self.desk / 'originals', self.desk / 'no-work')
         self.assertEqual((moved, held), ([number], []))
         return attachment
 

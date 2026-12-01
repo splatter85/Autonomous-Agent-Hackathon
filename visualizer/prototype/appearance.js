@@ -3,6 +3,11 @@ import {createPixelHead} from './pixel-head.js';
 
 export const CHARACTER_DISPLAY_NAMES = Object.freeze({pixel:'Pixel', nexus:'Sonny', atlas:'Atlas', aureus:'C-3PO'});
 
+/** These decorations own a vector fallback and never invalidate the scene. */
+export function usesLocalArtworkFallback(image) {
+  return image.hasAttribute('data-copier-photo')||image.hasAttribute('data-photoreal-part')||image.hasAttribute('data-equipment-photo');
+}
+
 const layers = ['chairLayer','bodyLayer','armLayer'];
 let nextPixel = 0;
 

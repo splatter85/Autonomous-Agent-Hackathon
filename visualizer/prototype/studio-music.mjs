@@ -1,6 +1,7 @@
 import {createAutomaticDj} from './automatic-dj.mjs';
 import {isSharedDjManifest} from './automatic-dj-core.mjs';
 import {STUDIO_EVENTS} from './test-studio-catalog.mjs';
+import {createNativePreviewVolume} from './music-volume-control.mjs';
 
 const defaultVolume = .4;
 const workEntries = new Set(STUDIO_EVENTS.filter(({action,args}) =>
@@ -15,9 +16,10 @@ export function createStudioMusic({
   browserWindow = browserDocument?.defaultView,
   fetchFile = globalThis.fetch?.bind(globalThis),
   onStatus = () => {},
+  nativeVolume = createNativePreviewVolume('studio',{location:browserWindow?.location,post:fetchFile}),
 } = {}) {
   let preview = null, session = null, capture = false, disposed = false;
-  let volume = defaultVolume, sequence = 0, notice = '';
+  let volume = nativeVolume?.value ?? defaultVolume, sequence = 0, notice = '';
 
   function getState() {
     const player = session?.player?.getState();
@@ -105,6 +107,7 @@ export function createStudioMusic({
   function setVolume(value) {
     if (disposed || capture || !Number.isFinite(value)) return volume;
     volume = Math.max(0, Math.min(1, value));
+    nativeVolume?.save(volume);
     if (session) {
       session.player.setVolume(volume);
       if (volume && !browserDocument?.hidden) session.player.unlock();

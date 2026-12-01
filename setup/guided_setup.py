@@ -575,9 +575,9 @@ class Wizard:
 
     def after_install(self, code):
         if code == 0 and any(line.startswith('READY:') for line in self.log):
-            self.heading('Hermes desk is ready', 'The Viewer is open. Use Start Work when you are ready to run jobs.')
+            self.heading('Hermes desk is ready', 'Look for the Viewer window. If it did not appear, use the Launch Desk shortcut. Use Start Work when you are ready to run jobs.')
             ttk.Button(self.frame, text='Continue' if self.pending_harnesses else 'Finish',
-                       command=lambda: self.finish_harness('Ready; Viewer opened.')).grid(sticky='w')
+                       command=lambda: self.finish_harness('Desk ready; Viewer launch requested.')).grid(sticky='w')
         else:
             problem = next((line for line in reversed(self.log) if line.startswith('NOT READY')), '')
             guidance = next((line for line in reversed(self.log) if line.startswith('NEXT STEP:')), '')

@@ -10,9 +10,13 @@ On LivingRoom, use **Agent Desk SIM - Animation Test Studio** for manual event
 playback, and **Agent Desk SIM - DJ and Jobs** for automatic music plus synthetic
 workload. Both use the same pinned visual files. On Windows they open in
 dedicated, centered app windows with separate briefcase taskbar entries, not
-browser tabs. They serve only those static
-files on loopback and have no Hermes, Codex, or desk controls. Reload an older
-tab by starting the current shortcut; an already open tab keeps its own release.
+browser tabs. Each mode remembers only its own music volume across launches;
+Studio remains silent until **Start music** is clicked. Starting a second copy
+of the same mode brings the already owned window forward or flashes its taskbar
+button if Windows denies foreground focus. Both modes can run side by side.
+Close an older mode before launching a newer release.
+The standalone listener serves its allowlisted files on loopback; it has no
+Hermes, Codex, or desk controls.
 
 | Feature | Live admission and what to verify | Disconnected way to see it / deliberate limits |
 | --- | --- | --- |

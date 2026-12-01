@@ -278,7 +278,7 @@ def find_edge(env=None, which=shutil.which, is_file=os.path.isfile) -> str | Non
 
 
 def open_window(url: str, desk: Path, edge_finder=find_edge, popen=subprocess.Popen, browser=webbrowser.open) -> str:
-    """'edge' when the Viewer opened in its own Edge app window, 'browser' for the default-browser fallback."""
+    """'edge' when the app launch was requested, 'browser' when the browser fallback was requested. Neither proves a window appeared."""
     edge = edge_finder()
     if edge:
         (desk / WINDOW_DIR).mkdir(parents=True, exist_ok=True)

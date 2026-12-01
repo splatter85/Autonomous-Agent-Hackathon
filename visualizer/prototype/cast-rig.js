@@ -382,7 +382,11 @@ export function instantiateCastRig(character, {chairLayer,bodyLayer,armLayer,ass
       // as it raises, without moving the socket, wrist, or hat contact.
       const atlasHatDepth=character==='atlas'&&side==='right'&&mode==='capsule'&&Number.isFinite(next.rightAtlasPartyHatDepth)
         ?Math.max(0,Math.min(1,next.rightAtlasPartyHatDepth)):0;
-      const projectedUpper=upper-Math.max(0,upper-lower)*atlasHatDepth;
+       // Sonny's long upper arm turns through the camera plane to keep the
+       // blower elbow beside his shoulder rather than above his face.
+       const blowerDepth=character==='nexus'&&side==='right'&&mode==='capsule'&&decorative&&Number.isFinite(next.rightBlowerDepth)
+         ?Math.max(0,Math.min(1,next.rightBlowerDepth)):0;
+       const projectedUpper=upper-Math.max(0,upper-lower)*atlasHatDepth-upper*.35*blowerDepth;
       // Bent writing poses keep their calibrated grip while the elbow has room to turn.
       const reserve=character==='nexus'?.04:character==='aureus'?.06:0;
       const branch=mode==='pistol'&&decorative&&[1,-1].includes(next[side+'PistolBranch'])?next[side+'PistolBranch']:null;
