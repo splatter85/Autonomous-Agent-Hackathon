@@ -14,7 +14,7 @@ import {samplePaperInspection,sampleMaintenance,PAPER_RUSTLE_PROGRESS,MAINTENANC
 import {deskSourceEligible} from './desk-policy.mjs';
 import {characterProgress,MOTION_STYLES,createPunctuationPolicy} from './character-audio-polish.mjs';
 import {createAtmosphereDirector,createAtmosphereRenderer,ROOM_EVENTS,weatherChoices} from './atmosphere.mjs';
-import {STAMP_REST,STAMP_GRIP,stampContact,stampImpression,documentStroke,capsulePose,createMechanicalEffects,
+import {STAMP_REST,STAMP_GRIP,STAMP_INK_TRAVEL,stampContact,stampImpression,documentStroke,capsulePose,createMechanicalEffects,
  SONNY_PEN_ROTATION,SONNY_WRIST_ROTATION,SONNY_WRITING_DURATION,sonnyWriting} from './mechanical-polish.mjs';
 import {createCountTracker,createScenePolish,createMicroActing,createPreferences,createCinema,duckDuration} from './polish.mjs';
 import {mountSandboxControl} from './sandbox-control.mjs';
@@ -1351,8 +1351,9 @@ async function stampPaper(name,type,token){
  const atlasNote=name==='note'&&character==='atlas';
  const aureusNote=name==='note'&&character==='aureus';
  const down={x:target.x+STAMP_GRIP.x,y:target.y+STAMP_GRIP.y,angle:atlasNote?20:aureusNote?-40:12};
- const lift={...park,y:park.y-26},above={...down,y:down.y-30,angle:atlasNote?80:down.angle};
- const home={shiftX:30,lean:2,view:'working',rightElbowInward:0};
+ const ink={...park,y:park.y+STAMP_INK_TRAVEL};
+ const lift={...park,y:park.y-30},above={...down,y:down.y-30,angle:atlasNote?80:down.angle};
+ const home={shiftX:30,lean:4,view:'working',rightElbowInward:0};
  const liftBody={...home,rightElbowInward:atlasNote?1:0};
  const work=atlasNote?{shiftX:100,lean:5,view:'working',rightElbowInward:1}
    :aureusNote?{shiftX:80,lean:0,view:'working'}
@@ -1360,7 +1361,7 @@ async function stampPaper(name,type,token){
  // Preflight the same canonical contacts used by the established cast rigs.
  let planned={...pose};
  try{
-  for(const [point,body]of [[park,home],[lift,liftBody],[above,work],[down,work],[above,work],[lift,home],[park,home]]){
+  for(const [point,body]of [[park,home],[ink,home],[lift,liftBody],[above,work],[down,work],[above,work],[lift,home],[park,home]]){
    const solved=solveContact('right',point,{...planned,...body,recline:0},{preferElbowOut:character==='pixel'});
    if(solved.error>3)throw Error('Stamp contact outside registered reach');
    planned=solved.pose;
@@ -1370,6 +1371,9 @@ async function stampPaper(name,type,token){
  await reach({right:park},home,680,token);
  await closeGrip('right','capsule',token);
  hold('stamp','right',STAMP_GRIP,0);
+ phase('Inking the rubber stamp on the desk pad','stamp');
+ await reach({right:ink},home,170,token);
+ await tween(100,()=>{},token);
  phase('Lifting the stamp clear of the desk');
  await reach({right:lift},liftBody,320,token);
  phase('Positioning the stamp above the document');

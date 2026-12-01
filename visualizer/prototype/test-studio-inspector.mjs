@@ -27,7 +27,7 @@ export const CAPTURE_RECIPES = Object.freeze(Object.fromEntries(Object.entries({
   ...danceRecipes,
   'office.thumbs': [[400,'Raise'],[1400,'Approval'],[2200,'Lower'],[2600,'Recovery']],
   'office.hat': [[800,'Lift'],[2400,'Approach crown'],[3200,'Crown contact'],[4000,'Wearing'],[6500,'Remove'],[8000,'Stow']],
-  'office.popper': [[400,'Raise'],[1360,'Release at rim'],[1750,'Free paper flight'],[2400,'Falling paper'],[3120,'Fade'],[3320,'Recovery']],
+  'office.popper': [[400,'Reach to wrapper'],[543,'Before lift'],[545,'Lift from desk'],[1190,'Turn the wrist'],[1290,'Brace the grip'],[1360,'Release at rim'],[1750,'Free paper flight'],[2400,'Lower the tube'],[2787,'Before setdown'],[2789,'Tube back on desk'],[3120,'Withdraw the hand'],[3320,'Recovery']],
   'office.blower': [[600,'Raise'],[1500,'Bellows contact'],[2400,'Ribbon'],[3500,'Lower']],
   'office.fireworks': [[720,'Retrieve props'],[1568,'Ignition effect'],[2400,'Anticipation'],[2912,'Rocket flies'],[3312,'Sharp report'],[4160,'Return to rest']],
   'office.desk-pop': [[1880,'Flash'],[1970,'Recoil and casing'],[2250,'Falling fragments'],[3300,'Drifting dust'],

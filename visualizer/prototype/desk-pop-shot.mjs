@@ -36,16 +36,62 @@ function artFor(scene,id,character){
   add(wristRing,'circle',{r:6.7,fill:surface,stroke:finish[2],'stroke-width':1.1});
   add(wristRing,'circle',{r:2.7,fill:finish[2],stroke:palette[0],'stroke-width':.8});
   const palmPanel=add(rearHand,'path',{fill:'none',stroke:palette[0],'stroke-width':1.2,'stroke-linecap':'round',opacity:.8});
-  // Original silhouette artwork; long straight slide and a distinct wooden handle.
-  const body=add(prop,'path',{d:'M-14 -61 H5 Q8 -61 8 -58 V-12 L11 -8 V0 L16 5 L43 14 L38 36 L9 27 L-2 14 L-10 14 L-10 8 L-15 8Z',fill:'#30363a',stroke:'#15191b','stroke-width':1.8,'stroke-linejoin':'round'});
-  add(prop,'path',{d:'M-12 -59 H1 V7 H-12Z',fill:'#596269',stroke:'#171a1d','stroke-width':1});
-  add(prop,'path',{d:'M-12 -57 H-9 V5 H-12Z',fill:'#9aa3a5',opacity:.7});
-  add(prop,'path',{d:'M5 -28 L17 -25 Q27 -24 27 -15 V-6 Q27 0 17 3 L9 4 L7 -1 L17 -3 Q22 -4 22 -10 V-16 Q22 -20 17 -20 L8 -22Z',fill:'#444a4d',stroke:'#171a1d','stroke-width':1.3});
-  add(prop,'path',{d:'M8 7 L40 16 L36 33 L12 25 L3 14Z',fill:'#895739',stroke:'#39261e','stroke-width':1.3});
-  for(let i=0;i<6;i++)add(prop,'path',{d:'M-11 '+(-9+i*2.8)+' H0',stroke:'#242b2d','stroke-width':1.5});
-  for(let i=0;i<5;i++)add(prop,'path',{d:'M'+(12+i*4)+' '+(13+i*.9)+' l7 10',stroke:'#b18659','stroke-width':.8,opacity:.9});
-  add(prop,'path',{d:'M-14 -59 H6 M-15 -55 H-18 V-48 H-15 M-15 3 H-20 V8 H-15',fill:'none',stroke:'#282c2e','stroke-width':2});
-  add(prop,'circle',{cx:32,cy:25,r:1.7,fill:'#c6a67c',stroke:'#58412c','stroke-width':.7});
+  // Paint-only projection of the inert office-stage prop. Narrow the
+  // broad flat side and paint a separate trailing plane, so the raised
+  // sightline reads three-quarter from behind instead of a sideways card.
+  function paint(name,stops,bevel=false){
+    const idName='stage-pop-'+name+'-'+id;
+    const grad=add(handDefs,'linearGradient',{
+      id:idName,x1:'0%',y1:bevel?'100%':'8%',x2:'100%',y2:bevel?'0%':'25%'});
+    for(const [offset,c] of stops)add(grad,'stop',{offset,'stop-color':c});
+    return 'url(#'+idName+')';
+  }
+  const shellPaint=paint('shell',[[0,'#282c2d'],[.16,'#777b74'],[.41,'#424746'],[.75,'#2c3333'],[1,'#202625']]);
+  const edgePaint=paint('edge',[[0,'#201f1e'],[.24,'#676763'],[.55,'#46494a'],[1,'#242a2b']],true);
+  const backingPaint=paint('back',[[0,'#272c2b'],[.17,'#7c8073'],[.48,'#555c56'],[.82,'#454c4a'],[1,'#222a2b']]);
+  const varnish=paint('handle',[[0,'#38291f'],[.28,'#9c6d46'],[.58,'#825136'],[.84,'#61432e'],[1,'#372a24']]);
+  const shade=paint('hold',[[0,'#222120'],[.48,'#302820'],[1,'#191b1b']],true);
+  const body=add(prop,'path',{d:'M-15 -57 L-9 -62 L7 -62 L12 -57 L11 -12 L16 -7 L15 0 L21 5 L41 14 Q45 16 43 20 L38 35 L32 37 L8 27 L-3 15 L-11 15 L-11 9 L-15 8Z',
+    fill:'#212727',stroke:'#141918','stroke-width':1.65,'stroke-linejoin':'round'});
+  const nearShell=add(prop,'g',{'data-stage-prop-surface':'side'});
+  add(nearShell,'path',{d:'M-14 -57 L-8 -61 L3 -61 L5 -57 L5 -12 L9 -6 L8 3 L14 9 L9 16 L-4 14 L-10 8 L-14 7Z',
+    fill:shellPaint});
+  add(nearShell,'path',{d:'M-12.5 -55 V5 M-11.5 -56 H3',fill:'none',stroke:'#d4d1bd',
+    'stroke-width':.82,opacity:.5,'stroke-linecap':'round'});
+  add(nearShell,'path',{d:'M-10 -53 V2 M-8.6 3.4 L-2 5 M-8.2 -11 H2.5',
+    fill:'none',stroke:'#a6ada1','stroke-width':.64,opacity:.33,'stroke-linecap':'round'});
+  add(nearShell,'path',{d:'M-9 6 L2 6 L3.6 9 L-8 9Z',fill:'#9b9174',opacity:.52});
+  const backShell=add(prop,'g',{'data-stage-prop-surface':'rear'});
+  add(backShell,'path',{d:'M-.9 -57 L6 -61 L11 -57 L10 -12 L14.8 -7 L14 0 L19 5 L13 10 L6.5 5 L5.2 -4 L1.9 -10Z',
+    fill:backingPaint,stroke:'#262b29','stroke-width':.9,'stroke-linejoin':'round'});
+  add(backShell,'path',{d:'M-14.2 -57 L-7.8 -62 L6.5 -62 L11 -57 L6.5 -56 L2.1 -58 L-12.9 -55.8Z',
+    fill:edgePaint,stroke:'#282c2b','stroke-width':.65,'stroke-linejoin':'round'});
+  add(backShell,'path',{d:'M9.8 -54 L9.2 -13 L13.2 -7.8 M-11.5 -57.4 L-7.2 -61 L5.4 -61',
+    fill:'none',stroke:'#c6c6b6','stroke-width':.89,opacity:.49,'stroke-linecap':'round'});
+  add(backShell,'path',{d:'M4.8 -54 L4.6 -17 Q4.4 -13 8 -9',
+    fill:'none',stroke:'#1e2424','stroke-width':1.25,opacity:.66,'stroke-linecap':'round'});
+  add(backShell,'path',{d:'M1.15 -54 L2.7 -19 L3.5 -13 M4 -8 L7 -5',
+    fill:'none',stroke:'#d8d3bc','stroke-width':.6,opacity:.4,'stroke-linecap':'round'});
+  // Not drawn as mechanical controls: just molded front and back faces
+  // of the fictional prop's external silhouette and its smooth hand rest.
+  add(prop,'path',{d:'M9 -27 Q16 -27 23 -24 Q27 -21 26 -14 L25 -8 Q23 -1 15 1 L11.5 1.5 L10 -1.5 Q19 -2 21 -7 L22 -15 Q23 -21 17 -22 L10 -24Z',
+    fill:edgePaint,stroke:'#202624','stroke-width':1,'stroke-linejoin':'round'});
+  add(prop,'path',{d:'M13 -25 Q20 -26 23 -22 L23.8 -18 M13 -.7 Q21 -2.5 23 -7.2',
+    fill:'none',stroke:'#a8aba0','stroke-width':.73,opacity:.54,'stroke-linecap':'round'});
+  const gripShell='M8 8 L34 14 Q39 16 37 23 L33.5 34 L10 25 L2 15Z';
+  add(prop,'path',{d:'M15 5 L41 14 L43.2 18 L38 35 L32 37 L33.5 34 L37 22 L34 16 L8 8Z',
+    fill:edgePaint,stroke:'#242724','stroke-width':1,'stroke-linejoin':'round'});
+  add(prop,'path',{d:gripShell,fill:varnish,stroke:'#392e27','stroke-width':1,'stroke-linejoin':'round'});
+  add(prop,'path',{d:'M7 11 L32 17 Q34 18 33 21 L29 28 M12 13 Q20 17 26 18 M11 16 Q17 18 22 19',
+    fill:'none',stroke:'#cd9863','stroke-width':.72,opacity:.58,'stroke-linecap':'round'});
+  add(prop,'path',{d:'M14 24 L32 32 M34.5 33 L38 23 M38 19 L36.7 17.4',
+    fill:'none',stroke:'#261f1c','stroke-width':1.1,opacity:.76,'stroke-linecap':'round'});
+  const clipId='stage-pop-hold-'+id;
+  const contactClip=add(handDefs,'clipPath',{id:clipId});
+  add(contactClip,'path',{d:gripShell});
+  const contact=add(prop,'g',{'data-stage-prop-hand-shade':'',opacity:0,'clip-path':'url(#'+clipId+')'});
+  add(contact,'ellipse',{cx:16.5,cy:17,rx:9,ry:6.1,transform:'rotate(28 16.5 17)',fill:shade});
+  add(contact,'ellipse',{cx:26.5,cy:24,rx:10,ry:6.8,transform:'rotate(25 26.5 24)',fill:shade});
   const fingers=add(prop,'g',{'data-pistol-underside-digits':'',opacity:0});
   // Short projected knuckle plates, separated by dark hinge gaps.
   const digits=[];
@@ -76,7 +122,7 @@ function artFor(scene,id,character){
   const casing=add(scene.armLayer,'g',{'data-desk-pop-casing':'',display:'none','pointer-events':'none','aria-hidden':'true'});
   add(casing,'rect',{x:-6,y:-2.7,width:12,height:5.4,rx:1.7,fill:'#ddbd70',stroke:'#705730','stroke-width':1.1});
   add(casing,'path',{d:'M-3.8 -2.4 V2.4 M-1 -1.4 H3.7',fill:'none',stroke:'#f6dea0','stroke-width':1.0});
-  return {group,prop,body,tip,flash,smoke,smokePuffs,casing,rearHand,palm,palmInset,palmPanel,wristRing,fingers,digits,thumb,remove(){prop.remove();casing.remove();group.remove();}};
+  return {group,prop,body,nearShell,contact,tip,flash,smoke,smokePuffs,casing,rearHand,palm,palmInset,palmPanel,wristRing,fingers,digits,thumb,remove(){prop.remove();casing.remove();group.remove();}};
 }
 function solvePose(side,target,base,resolve){
   let best=null;
@@ -193,6 +239,11 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
     art.prop.setAttribute('transform','translate('+at.x+' '+at.y+') rotate('+at.rotation+') scale('+size+')');
     const lift=ramp(t,0,1100)*(1-ramp(t,2780,3840));
     const handBlend=clamp((lift-.25)/.5);
+    // Only the painted side foreshortens. The parent registration, grip,
+    // tip and the rendered effect's origin are unchanged.
+    const turn=smoothstep(lift);
+    art.nearShell.setAttribute('transform','matrix('+(1-.13*turn)+' '+(-.02*turn)+' 0 1 '+(-.5*turn)+' 0)');
+    art.contact.setAttribute('opacity',.38*handBlend);
     if(point(right.wrist)){
       const a=-at.rotation*Math.PI/180,dx=right.wrist.x-at.x,dy=right.wrist.y-at.y;
       const wx=(dx*Math.cos(a)-dy*Math.sin(a))/size,wy=(dx*Math.sin(a)+dy*Math.cos(a))/size;
@@ -204,9 +255,9 @@ export function createDeskPopPerformance({scene,svg,onCue=()=>{},onShot=()=>{},c
       art.palmPanel.setAttribute('d','M'+p(wx+nx*7,wy+ny*7)+' Q'+p((wx+gx)/2+nx*9,(wy+gy)/2+ny*9)+' '+p(gx+nx*5,gy+ny*5));
       for(const digit of art.digits){
         const curl=clamp((handBlend-.07*digit.i)/.72);
-        digit.node.setAttribute('transform','translate('+(digit.x+3*(1-curl))+' '+(digit.y+5*(1-curl))+') rotate('+(-12+24*curl+digit.i*2)+')');
+        digit.node.setAttribute('transform','translate('+(digit.x+3*(1-curl)+1.4*curl)+' '+(digit.y+5*(1-curl)-1.7*curl)+') rotate('+(-12+19*curl+digit.i*2)+')');
       }
-      art.thumb.setAttribute('transform','translate('+(gx-8-3*(1-handBlend))+' '+(gy+2)+') rotate('+(-40+18*handBlend)+')');
+      art.thumb.setAttribute('transform','translate('+(gx-8-3*(1-handBlend)+2.2*handBlend)+' '+(gy+2-5.6*handBlend)+') rotate('+(-40+27*handBlend)+')');
       art.rearHand.setAttribute('opacity',handBlend);art.fingers.setAttribute('opacity',handBlend);
     }
     if(!s.shot&&visible&&t>=DESK_POP_SHOT_MS&&t<2780){

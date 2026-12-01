@@ -131,6 +131,8 @@ test('party popper tilts with a real fist, clears the countertop, and recoils af
  const planted=partyPopperAtGrip(pixelContact(setup.pose,'right'));
  const firing=partyPopperAtGrip(pixelContact(raised.pose,'right'));
  const rebound=partyPopperAtGrip(pixelContact(kick.pose,'right'));
+ assert.ok(Math.abs(raised.pose.rightWrist)<=10,'the raised hand stays nearly aligned to its wrist socket');
+ assert.ok(raised.pose.rightElbow>45,'the forearm, not a bent wrist, carries the lifted angle');
  assert.ok(Math.abs(planted.rotation)<.01,'the tube stands on the desktop');
  assert.ok(firing.y<planted.y-60&&firing.rotation>=10&&firing.rotation<=22,'held popper aims upward and away from the face');
  assert.ok(rebound.y>firing.y&&rebound.y-firing.y<8);

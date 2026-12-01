@@ -29,10 +29,11 @@ const POPPER_RELEASE=.4, CONFETTI_END=.92;
 const POPPER_GRASP=.16, POPPER_SETDOWN=.82;
 const POPPER_JOINTS=['rightShoulder','rightElbow','rightWrist','shiftX','lean','recline'];
 const popperPose=(rightShoulder,rightElbow,rightWrist)=>({rightShoulder,rightElbow,rightWrist,shiftX:0,lean:0,recline:0});
-const POPPER_PICKUP=popperPose(-30,-23,13), POPPER_LIFT=popperPose(-73,14,35),
- POPPER_WINDUP=popperPose(-73,12,29), POPPER_PRESENT=popperPose(-75,17,34),
- POPPER_RECOIL=popperPose(-72,16,34), POPPER_SETTLE=popperPose(-75,16,33),
+const POPPER_PICKUP=popperPose(-30,-23,13), POPPER_LIFT=popperPose(-84,56,0),
+ POPPER_WINDUP=popperPose(-86,57,-1), POPPER_PRESENT=popperPose(-83,58,4),
+ POPPER_RECOIL=popperPose(-81,58,5), POPPER_SETTLE=popperPose(-83,59,3),
  POPPER_DISENGAGE=popperPose(-36,-23,17);
+// In the air the wrist turns inward and the digits carry from the near side. Keep the pickup and set-down socket unchanged.
 // The cap and wrapper are drawn on the tube's own -Y axis. This single
 // roll relative to the curled fingers lets the tube turn with the fist.
 export const partyPopperAtGrip=grip=>propAtGrip(grip,{followAngle:true,angleOffset:40});

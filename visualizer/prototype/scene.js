@@ -1,4 +1,4 @@
-import {drawStamp,drawGenericForm,createImpression,STAMP_REST} from './mechanical-polish.mjs';
+import {drawStamp,drawStampInkPad,drawGenericForm,createImpression,STAMP_REST} from './mechanical-polish.mjs';
 /** The recovered, chair-free room is the fixed camera for every scene layer. */
 import {writingPenAngles} from './motion.js';
 import {installSceneFinishing} from './scene-finishing.js';
@@ -353,6 +353,9 @@ export function createScene(svg, {assetBase='../assets/', idPrefix='scene'} = {}
     'stroke-linecap':'round','stroke-linejoin':'round'});
   const pen=node(deskPropsLayer,'g',{'data-prop':'pen'});
   penFace(pen,url('brass'),url('pen-barrel'));
+  const stampPad=node(deskPropsLayer,'g',{'data-prop':'stamp-ink-pad','pointer-events':'none','aria-hidden':'true'});
+  drawStampInkPad(stampPad);
+  positionProp(stampPad,{visible:true,...STAMP_REST});
   const stamp=node(deskPropsLayer,'g',{'data-prop':'rubber-stamp',display:'none'});
   drawStamp(stamp,{wood:url('stamp-wood'),pad:url('stamp-pad'),base:url('stamp-base')});
   const capsule=node(deskPropsLayer,'g',{'data-prop':'capsule',display:'none'});

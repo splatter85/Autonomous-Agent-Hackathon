@@ -20,7 +20,10 @@ const swing=(origin,x,y,degrees)=>{
 };
 const NS='http://www.w3.org/2000/svg';
 const TRAY=at(947,565),TRAY_GRIP=at(-14,1);
-const FILTER=-44,TIP=42,USED_TIP=32,FLAME={x:4,y:-48};
+// Offsets from the finger pinch. Move both ends outward together so mouth,
+// flame, wisp and tray calculations stay tied to the visible paper.
+const GRIP_OUTWARD=26;
+const FILTER=-44+GRIP_OUTWARD,TIP=42+GRIP_OUTWARD,USED_TIP=32+GRIP_OUTWARD,FILTER_WIDTH=28,FLAME={x:4,y:-48};
 // The same end faces the mouth while the slightly lower tip can meet the
 // tray from above. No separate spin between lighting, carrying or stubbing.
 const CARRY_ANGLE=8;
@@ -118,7 +121,10 @@ function makePlans({character,attachments,basePose={},resolveContact}){
   // Each cast keeps one wrist roll for the visible carry phases instead of
   // turning its fingers around a prop that stays in the same palm.
   drag.angle=mark.right;
-  const light=at(mark.x,mark.y,mark.right),ember=swing(light,TIP,0,CARRY_ANGLE);
+  // Keep the lighter at its calibrated point. Only the cigarette hand takes
+  // up the new offset, rather than overextending the opposite arm.
+  const newMark=swing(mark,-GRIP_OUTWARD,0,CARRY_ANGLE);
+  const light=at(newMark.x,newMark.y,mark.right),ember=swing(light,TIP,0,CARRY_ANGLE);
   // The tray's grip is left of its bowl. The stub works on the bowl's centre.
   const tray=at(TRAY.x+TRAY_GRIP.x,TRAY.y+TRAY_GRIP.y);
   const extinguish=pointFromEnd(TRAY,{x:USED_TIP,y:0},CARRY_ANGLE);
@@ -165,8 +171,9 @@ function buildArt(scene,mountBoss,id,country){
   path(tray,'M-19 -2 Q-16 0 -13 -1 M12 -5 Q16 -3 19 -3','none','#e6dfc5',1.8);
   const cigarette=group(scene.storageLayer,'cigarette');
   const paper=el(cigarette,'rect',{x:FILTER,y:-2.6,width:TIP-FILTER,height:5.2,rx:2.3,fill:'#ece1c8',stroke:'#574f45','stroke-width':1});
-  el(cigarette,'rect',{'data-story-anchor':'filter',x:FILTER,y:-2.5,width:11,height:5,rx:2.1,fill:'#ac744b'});
-  path(cigarette,'M-24 -2 V2 M-20 -2 V2','none','#d5b684',1);
+  el(cigarette,'rect',{'data-story-anchor':'filter',x:FILTER,y:-2.5,width:FILTER_WIDTH,height:5,rx:2.1,fill:'#ac744b'});
+  const seam=FILTER+FILTER_WIDTH;
+  path(cigarette,'M'+(seam-2)+' -1.9 V1.9','none','#dfbc8a',.8);
   const ember=el(cigarette,'g',{'data-story-anchor':'ember'});
   el(ember,'ellipse',{cx:0,cy:0,rx:2.4,ry:2.6,fill:'#736962'});
   const glow=el(ember,'ellipse',{cx:0,cy:0,rx:2.6,ry:2.45,fill:'#f68c46',stroke:'#b04d32','stroke-width':.75});

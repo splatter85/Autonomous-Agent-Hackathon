@@ -4,11 +4,11 @@ import {createColleagueWardrobe} from './cowboy-hats.mjs';
 const SVG = 'http://www.w3.org/2000/svg';
 const DESIGNS = {
   lark: {walk:true, hip:47, span:13, shoulder:[20,-94], neck:-111, mouth:-127, stride:44, lift:11, bob:8.5,
-    enamel:['#f2e2c1','#bec6b2','#72877c','#425c58'], trim:['#fff1c7','#b99560','#664a36'], eye:'#f9db8b'},
+    enamel:['#f6efdb','#adb6ab','#586761','#293b3a'], trim:['#fff2cf','#c09b60','#645033'], eye:'#f9d992'},
   spool: {walk:false, hip:35, span:22, shoulder:[29,-80], neck:-98, mouth:-102, stride:32, lift:0,
-    enamel:['#d7e6d9','#8ab8ae','#447e7b','#304d56'], trim:['#f1d7ae','#b68e61','#695344'], eye:'#c4efe0'},
+    enamel:['#d6e7dc','#89a99f','#386460','#243f43'], trim:['#f4e0ae','#ad8e5e','#5b4a37'], eye:'#b2ebdf'},
   pip: {walk:true, hip:34, span:17, shoulder:[23,-83], neck:-98, mouth:-103, stride:34, lift:9, bob:7,
-    enamel:['#eee0cc','#bdabb9','#89778b','#4e5063'], trim:['#ffdda1','#be9365','#6e4f3e'], eye:'#b3e4e6'}
+    enamel:['#f3e9e0','#a9a0a5','#645b68','#383e4b'], trim:['#ffdfb1','#c48a57','#785338'], eye:'#a8edf5'}
 };
 export const COLLEAGUE_DESIGNS = Object.freeze(Object.keys(DESIGNS));
 let serial=0;
@@ -30,23 +30,29 @@ function metal(parent,id,palette,stops) {
   return 'url(#'+id+')';
 }
 function dome(parent,id,palette) {
-  const grad=node(parent,'radialGradient',{id,cx:'30%',cy:'18%',r:'85%'});
-  [[0,palette[0]],[20,palette[0]],[47,palette[1]],[76,palette[2]],[100,palette[3]]].forEach(([offset,color])=>node(grad,'stop',{offset:offset+'%','stop-color':color}));
+  const grad=node(parent,'radialGradient',{id,cx:'29%',cy:'16%',r:'91%',fx:'24%',fy:'13%'});
+  [[0,palette[0]],[17,palette[0]],[37,palette[1]],[67,palette[2]],[89,palette[3]],[100,palette[2]]]
+    .forEach(([offset,color])=>node(grad,'stop',{offset:offset+'%','stop-color':color}));
   return 'url(#'+id+')';
 }
 function materials(defs,id,s) {
-  const shine=node(defs,'radialGradient',{id:id+'shine',cx:'30%',cy:'20%',r:'75%'});
-  node(shine,'stop',{offset:'0%','stop-color':'#fffef0','stop-opacity':'.74'});
-  node(shine,'stop',{offset:'45%','stop-color':'#fff7df','stop-opacity':'.25'});
-  node(shine,'stop',{offset:'100%','stop-color':'#fff7df','stop-opacity':'0'});
+  const shine=node(defs,'radialGradient',{id:id+'shine',cx:'25%',cy:'20%',r:'74%'});
+  node(shine,'stop',{offset:'0%','stop-color':'#fff9e5','stop-opacity':'.91'});
+  node(shine,'stop',{offset:'41%','stop-color':'#fff9e5','stop-opacity':'.39'});
+  node(shine,'stop',{offset:'100%','stop-color':'#fff9e5','stop-opacity':'0'});
+  const diode=node(defs,'radialGradient',{id:id+'diode',cx:'46%',cy:'48%',r:'56%'});
+  node(diode,'stop',{offset:'0%','stop-color':'#fcffed','stop-opacity':'.94'});
+  node(diode,'stop',{offset:'59%','stop-color':s.eye,'stop-opacity':'.92'});
+  node(diode,'stop',{offset:'100%','stop-color':s.eye,'stop-opacity':'.24'});
   return {
     plate:dome(defs,id+'shell',s.enamel),
-    trim:metal(defs,id+'trim',s.trim,[0,45,100]),
-    steel:metal(defs,id+'metal',['#e1e8da','#879fa1','#394e57','#23323a'],[0,33,73,100]),
-    rubber:metal(defs,id+'rubber',['#566465','#2f3f43','#1f2a30'],[0,40,100]),
-    glass:metal(defs,id+'glass',['#789393','#243f45','#101e25'],[0,36,100]),
-    ink:'#536664',edge:s.enamel[0],shine:'url(#'+id+'shine)',eye:s.eye,
+    trim:metal(defs,id+'trim',[s.trim[0],s.trim[1],s.trim[0],s.trim[2],s.trim[1]],[0,30,39,76,100]),
+    steel:metal(defs,id+'metal',['#d2dacf','#647b7c','#dbe1d2','#405557','#233238','#687777'],[0,22,32,56,79,100]),
+    rubber:metal(defs,id+'rubber',['#55615f','#273438','#111c22','#334044'],[0,28,78,100]),
+    glass:metal(defs,id+'glass',['#627979','#38555a','#13242b','#0e1920','#27373b'],[0,21,40,81,100]),
+    ink:'#536664',edge:s.enamel[0],shine:'url(#'+id+'shine)',eye:s.eye,diode:'url(#'+id+'diode)',
     rim:metal(defs,id+'rim',[s.enamel[0],s.enamel[2],s.enamel[3],'#233639'],[0,29,72,100]),
+    ceramic:metal(defs,id+'ceramic',['#faf0d5','#d6c6a1','#a78f76','#e8d5b8'],[0,38,82,100]),
     gasket:'#263731'
   };
 }
@@ -54,12 +60,12 @@ function bolt(p,x,y,r,m) {
   circle(p,x,y,r,m.rubber);circle(p,x-.25,y-.45,r*.64,m.steel);
 }
 function optic(p,x,y,r,m) {
-  circle(p,x,y,r,m.steel,m.ink,1.4);
+  circle(p,x,y,r,m.steel,m.ink,1.2);
   circle(p,x,y,r*.82,m.rubber);
   circle(p,x,y-r*.03,r*.71,m.glass);
-  circle(p,x,y,r*.49,m.eye);
-  circle(p,x+.4,y+.5,r*.28,'#24444d');
-  ellipse(p,x-r*.23,y-r*.29,r*.22,r*.12,'#fff9e9');
+  circle(p,x,y,r*.57,m.diode);
+  circle(p,x+.4,y+.5,r*.27,'#17292e');
+  ellipse(p,x-r*.23,y-r*.29,r*.23,r*.095,'#fff9e9');
   ellipse(p,x+r*.28,y+r*.25,r*.10,r*.055,'#8cd0cf');
 }
 function lark(parent,head,m){
@@ -69,6 +75,7 @@ function lark(parent,head,m){
   path(parent,'M-8 -54 L1 -50 L12 -57 L8 -50 L4 -47 L-4 -48Z',m.gasket);
   path(parent,'M-13 -91 L1 -97 L13 -96','none',m.edge,1.7).setAttribute('opacity','.64');
   path(parent,'M-19 -75 L-3 -70 L16 -77 L13 -62 L-2 -55 L-15 -61Z',m.glass,m.ink,1.2);
+  path(parent,'M-18 -74 L-3 -70 L14 -76 L11 -73 L-3 -68 L-17 -71Z',m.steel).setAttribute('opacity','.64');
   path(parent,'M-11 -66 L2 -62 L10 -65','none',m.trim,2.3);
   path(parent,'M-6 -93 L8 -97 L10 -87 L-4 -83Z',m.trim,m.ink,1);
   path(parent,'M10 -100 L17 -95 L14 -81 L10 -78Z',m.steel);
@@ -81,6 +88,7 @@ function lark(parent,head,m){
   path(head,'M-19 -151 L4 -157 L21 -151','none',m.edge,1.2).setAttribute('opacity','.8');
   path(head,'M-24 -134 L-20 -130 L2 -125 L22 -130 L19 -127 L1 -123 L-22 -130Z',m.rim);
   path(head,'M-21 -139 L0 -146 L26 -143 L25 -134 L2 -128 L-22 -132Z',m.glass,m.ink,1.3);
+  path(head,'M-20 -139 L0 -146 L24 -143 L23 -141 L0 -143 L-20 -137Z',m.steel).setAttribute('opacity','.57');
   optic(head,-9,-137,7.3,m);optic(head,13,-139.5,5,m);
   path(head,'M-17 -141 L1 -144 L11 -143','none','#d6e6d1',.95).setAttribute('opacity','.36');
   bolt(head,-21.5,-139,1.35,m);bolt(head,23,-137,1.25,m);
@@ -107,10 +115,12 @@ function spool(parent,head,m,service){
   path(head,'M-30 -122 Q-8 -130 23 -126','none',m.edge,1.2).setAttribute('opacity','.66');
   path(head,'M-22 -125 Q-10 -131 7 -130 Q14 -130 19 -128','none','#f5f5df',.8);
   path(head,'M-28 -118 Q-2 -126 29 -119 L27 -109 Q1 -103 -26 -111Z',m.glass,m.ink,1.5);
+  path(head,'M-27 -118 Q-2 -125 27 -119 L25 -117 Q-1 -122 -26 -116Z',m.steel).setAttribute('opacity','.59');
   path(head,'M-26 -115 Q-6 -121 24 -118','none','#cbeee6',.85).setAttribute('opacity','.37');
   bolt(head,-28,-112.5,1.7,m);bolt(head,29,-115,1.7,m);
-  path(head,'M-18 -115 Q-2 -119 16 -115','none',m.eye,3.2);
-  path(head,'M4 -118 L4 -113','none','#e6fff0',3);
+  path(head,'M-18 -115 Q-2 -119 16 -115','none','#315452',4.45);
+  path(head,'M-18 -115 Q-2 -119 16 -115','none',m.eye,2.65);
+  path(head,'M4 -118 L4 -113','none','#e6fff0',1.65);
   path(head,'M-13 -104 Q-3 -101 9 -104','none',m.trim,2.4);
   path(head,'M12 -105 L22 -108 L22 -104 L15 -102Z',m.rim);
   path(head,'M14 -106 l2 -.6 m1.8 -.6 l2 -.6','none',m.edge,.65);
@@ -140,6 +150,7 @@ function pip(parent,head,m){
   path(head,'M-22 -127 Q-10 -139 6 -138 L17 -135','none',m.edge,1.2).setAttribute('opacity','.75');
   circle(head,1,-118,14.8,m.gasket);
   circle(head,1,-118,13.3,m.trim);
+  path(head,'M-11 -124 Q-6 -134 6 -130 Q13 -129 16 -122','none',m.edge,1).setAttribute('opacity','.76');
   optic(head,1,-118,12,m);bolt(head,-23,-115,2.9,m);bolt(head,25,-119,2.9,m);
   path(head,'M-20 -111 L-9 -104 L1 -103 L12 -106','none',m.rim,2.2);
   bolt(head,-15.5,-115,1.45,m);
@@ -175,16 +186,23 @@ export function colleagueFeet(design,x,from,to,scale=1){
 }
 function beam(p,width,metal,m){
   const outline=path(p,'', 'none',m.rubber,width*.88);
-  const cap=path(p,'','none',metal,width*.74);
-  const glint=path(p,'','none',m.edge,width*.14);
+  const cap=path(p,'','none',metal,width*.72);
+  const glint=path(p,'','none',m.edge,width*.11);
   return (a,b)=>{
     const d='M'+round(a.x)+' '+round(a.y)+'L'+round(b.x)+' '+round(b.y);
-    outline.setAttribute('d',d);cap.setAttribute('d',d);glint.setAttribute('d',d);
+    // The tube is lit on the room-facing surface, not painted with a stripe
+    // through its centre. Only its paint moves; both actual joints stay put.
+    const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy)||1,flip=dx<0?-1:1;
+    const ox=dy/length*width*.18*flip,oy=-Math.abs(dx/length)*width*.18;
+    const from={x:a.x+dx*.13+ox,y:a.y+dy*.13+oy},to={x:b.x-dx*.15+ox,y:b.y-dy*.15+oy};
+    outline.setAttribute('d',d);cap.setAttribute('d',d);
+    glint.setAttribute('d','M'+round(from.x)+' '+round(from.y)+'L'+round(to.x)+' '+round(to.y));
   };
 }
 function bearing(p,r,m){
   const g=node(p,'g');
-  circle(g,0,0,r,m.rubber);circle(g,0,0,r*.78,m.steel);circle(g,0,0,r*.52,m.rubber);circle(g,-r*.08,-r*.10,r*.37,m.steel);circle(g,0,0,r*.18,m.ink);
+  circle(g,0,0,r,m.rubber);circle(g,0,0,r*.78,m.steel);circle(g,0,0,r*.56,m.rubber);
+  circle(g,-r*.08,-r*.10,r*.36,m.trim);circle(g,0,0,r*.17,m.gasket);
   return pos=>g.setAttribute('transform',at(pos.x,pos.y));
 }
 function leg(p,sign,s,m){
@@ -220,7 +238,7 @@ function cup(p,m){
   const g=node(p,'g',{'data-colleague-cup':'grip',display:'none'});
   path(g,'M-4 -6 Q4 -9 5 -4 Q7 2 -3 5','none',m.ink,3.2);
   path(g,'M-4 -6 Q3 -8 4 -4 Q5 2 -3 4','none','#e6d5ae',1.8);
-  path(g,'M-21 -8 Q-12 -11 -3 -8 L-5 6 Q-12 11 -18 6Z','#e7d8b8','#756b59',1.3);
+  path(g,'M-21 -8 Q-12 -11 -3 -8 L-5 6 Q-12 11 -18 6Z',m.ceramic,'#756b59',1.2);
   path(g,'M-18 -5 L-16 4 Q-15 6 -13 6','none','#fbf0d2',2.3);
   ellipse(g,-12,-8,9.4,2.9,'#f5e9d0');ellipse(g,-12,-7.9,6.8,1.6,'#6e5142');
   path(g,'M-18 4 Q-11 7 -6 3','none','#af9470',1);

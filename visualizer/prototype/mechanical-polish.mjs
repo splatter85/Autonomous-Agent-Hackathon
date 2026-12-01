@@ -2,8 +2,10 @@
 import {routePoint} from './motion.js';
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const tau=2*Math.PI;
-export const STAMP_REST=Object.freeze({x:870,y:578,rotation:0,scale:1});
+// The fixed surface origin doubles as the rubber face's ink contact.
+export const STAMP_REST=Object.freeze({x:889,y:644,rotation:0,scale:1});
 export const STAMP_GRIP=Object.freeze({x:0,y:-34});
+export const STAMP_INK_TRAVEL=2.7;
 export const STAMP_MARK=Object.freeze({x:32,y:20});
 // Exactly monotonic, with a gentle accelerating middle and braked ends.
 export function travelProgress(time){
@@ -111,6 +113,21 @@ function add(parent,tag,attrs={},text){
  for(const [key,v] of Object.entries(attrs))el.setAttribute(key,String(v));
  if(text!==undefined)el.textContent=text;
  parent.append(el);return el;
+}
+export function drawStampInkPad(parent){
+ // Separate stationary ink case: a low brass frame, inset felt and a
+ // narrow engraved front, all visible even with the stamp resting on top.
+ add(parent,'ellipse',{cx:.8,cy:9,rx:25.4,ry:6.9,fill:'#30251e',opacity:.46});
+ add(parent,'path',{d:'M-24 -5 H24 L24 7 Q24 11 19 12 H-19 Q-24 11 -24 7Z',
+  fill:'#4a2923',stroke:'#35231d','stroke-width':1.2});
+ add(parent,'path',{d:'M-24 -5 Q-23 -9 -19 -9 H18 Q23 -9 24 -5 L23 3 Q22 6 18 6 H-18 Q-23 6 -24 2Z',
+  fill:'#b99867',stroke:'#553c26','stroke-width':1.2});
+ add(parent,'path',{'data-stamp-ink-surface':true,d:'M-21 -5 Q-20 -6.5 -17 -6.5 H17 Q21 -6.5 21 -4 V1 Q20 3 17 3 H-17 Q-21 3 -21 0Z',
+  fill:'#342c36',stroke:'#714f4d','stroke-width':.7});
+ add(parent,'path',{d:'M-18 -4.7 H17 M-18 -2.3 H18 M-17 .3 H17',fill:'none',stroke:'#82747b','stroke-width':.55,opacity:.60});
+ add(parent,'path',{d:'M-21.5 5.3 Q-20 7 -17 7 H18 Q21 7 22.4 4.8',fill:'none',stroke:'#e1c99b','stroke-width':.8});
+ add(parent,'text',{x:0,y:10,'font-size':4.8,'font-family':'Arial, sans-serif','font-weight':700,
+  'text-anchor':'middle','letter-spacing':1,fill:'#dfbf91'},'INK');
 }
 export function drawStamp(parent,{wood="#a36f3c",pad="#43352e",base="#997654"}={}){
  // Local origin is the centre of the pad on the desk/paper; pinch is on its handle.

@@ -41,7 +41,7 @@ const rooms = Object.fromEntries(ROOM_CHOICES.map(({id,label}) => [id,label]));
 const intake = ['Tube or courier arrival', 'Intake prints a new assignment', 'Reach for the edge of the sheet'];
 const read = ['Lift and read','Inspect sheet: tilt, closer or flatten','Lower sheet onto mat'];
 const write = ['Pick up pen','Consider with nib clear','Write on the work sheet','Return pen'];
-const stamp = type => ['Pick up rubber stamp','Lift clear','Position over '+type,'Press impression','Lift pad','Return stamp'];
+const stamp = type => ['Pick up rubber stamp','Ink on the desk pad','Lift clear','Position over '+type,'Press impression','Lift stamp','Return stamp to pad'];
 const file = ['Take sheet by rear edge','Carry sheet to review','Release into unresolved pile'];
 const dispatch = ['Retrieve empty carrier underneath desk','Lift above desk','Unscrew cap','Set cap down',
   'Fold and roll sheet','Align with carrier','Slide result inside','Pick up cap','Close and latch carrier',
