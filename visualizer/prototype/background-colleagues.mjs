@@ -260,11 +260,24 @@ function relaxedHand(spec,sign){
   return {x:sign*(spec.shoulder[0]+7),y:spec.shoulder[1]+39};
 }
 
-function arm(p,sign,depth,s,m,cast){
+// A side-on, authored arm may foreshorten toward the camera. Keep both
+// projected links within their physical radius without forcing a flat-plane
+// elbow flip across the robot torso.
+function fitElbowGuide(shoulder,wrist,guide,plus,minus){
+  const metric=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const candidates=[guide,plus,minus].filter(p=>metric(p,shoulder)<=30.00001&&metric(p,wrist)<=30.00001);
+  for(const [a,b] of [[shoulder,wrist],[wrist,shoulder]]){
+    const d=metric(guide,a);
+    if(d>30){const f=30/d,p={x:a.x+(guide.x-a.x)*f,y:a.y+(guide.y-a.y)*f};if(metric(p,b)<=30.00001)candidates.push(p);}
+  }
+  // An unreachable endpoint retains the original straight-line behavior.
+  return candidates.sort((a,b)=>metric(a,guide)-metric(b,guide))[0]??plus;
+}
+function arm(p,sign,depth,s,m,cast,registration={}){
   const side=sign<0?'left':'right',root=node(p,'g',{'data-colleague-arm':side,'data-colleague-arm-depth':depth});
   // The far socket also recedes spatially into the shell edge. Painter
   // order alone still leaves the old whole socket exposed on thin torsos.
-  const start={x:sign*(s.shoulder[0]-(depth==='far'?6:0)),y:s.shoulder[1]};
+  const start=registration.shoulder??{x:sign*(s.shoulder[0]-(depth==='far'?6:0)),y:s.shoulder[1]};
   const upper=beam(root,11,m.steel,m,cast,'upper-arm'),lower=beam(root,9.5,m.plate,m,cast,'forearm');
   const elbow=bearing(root,5.4,m,side);
   const socket=node(root,'g',{'data-colleague-shoulder':side,transform:at(start.x,start.y)});
@@ -277,10 +290,10 @@ function arm(p,sign,depth,s,m,cast){
   const hatLayer=node(wrist,'g',{'data-colleague-held-layer':side,transform:'scale('+sign+' 1)'});
   const fingers=path(wrist,'',m.plate,m.ink,1.2);
   const thumb=path(wrist,'',m.trim,m.ink,1);
-  const rest=relaxedHand(s,sign);
+  const rest=registration.rest??relaxedHand(s,sign);
   let last='';
-  function set(point=rest,mode='relax',sip=0,bendSide=null){
-    const key=[point.x,point.y,mode,sip,bendSide].join(',');
+  function set(point=rest,mode='relax',sip=0,bendSide=null,elbowGuide=null){
+    const key=[point.x,point.y,mode,sip,bendSide,elbowGuide?.x,elbowGuide?.y].join(',');
     if(key===last)return;last=key;
     const end={x:point.x-sign*3,y:point.y-1};
     const dx=end.x-start.x,dy=end.y-start.y,len=Math.max(.001,Math.hypot(dx,dy));
@@ -292,6 +305,7 @@ function arm(p,sign,depth,s,m,cast){
     // This branch stays continuous as the low cup lifts slightly.
     const joint=mode==='cup'
       ?{x:start.x+sign*(8+6*sip),y:start.y+24-8*sip}
+      :elbowGuide?fitElbowGuide(start,end,elbowGuide,{x:mx+px,y:my+py},{x:mx-px,y:my-py})
       :{x:mx+px*outside,y:my+py*outside};
     upper(start,joint);lower(joint,end);elbow(joint);
     grip.setAttribute('transform',at(point.x,point.y));grip.setAttribute('data-grip-mode',mode);
@@ -307,13 +321,13 @@ function arm(p,sign,depth,s,m,cast){
     thumb.setAttribute('d',waving?'M-3 3 L-8 -1 L-9 -5 L-7 -6 L-2 -2Z':mode==='hat'?'M-4 1 L0 3.8 L5 1 L5 3.2 L1 6 L-4 4Z':'M-4 1 L0 4 L5 3 L4 6 L0 7 L-5 4Z');
   }
   let lift=0;
-  return {set,hatLayer,setLift(value){
+  return {set,rest,hatLayer,setLift(value){
     value=round(value);
     if(lift!==value){lift=value;root.setAttribute('transform',at(0,-lift));}
   }};
 }
 
-export function mountColleague(parent,design,{service=false,farArm='left'}={}){
+export function mountColleague(parent,design,{service=false,farArm='left',mirrorTorsoPhoto=false,armRegistration={}}={}){
   const s=DESIGNS[design];
   if(!s)throw new Error('Unknown office colleague '+design);
   if(farArm!=='left'&&farArm!=='right')throw new Error('Unknown far arm '+farArm);
@@ -332,7 +346,7 @@ export function mountColleague(parent,design,{service=false,farArm='left'}={}){
   if(!s.walk)path(body,'M-29 -36 Q-4 -42 28 -35 L33 -23 Q14 -11 -12 -17 L-32 -25Z',m.steel,m.ink,2);
   // Keep the far socket, links, hand and carried items behind the shell.
   // The near arm is painted after it so palm-to-prop contacts stay visible.
-  const arms={[farArm]:arm(body,sideSign(farArm),'far',s,m,photoKey)};
+  const arms={[farArm]:arm(body,sideSign(farArm),'far',s,m,photoKey,armRegistration[farArm])};
   const stow=node(body,'g',{'data-colleague-stow':'hip'});
   const torso=node(body,'g',{'data-colleague-torso':design}),head=node(body,'g',{'data-colleague-head':design});
   if(s.walk){
@@ -350,9 +364,10 @@ export function mountColleague(parent,design,{service=false,farArm='left'}={}){
   if(design==='lark')lark(torsoInk,headInk,m);else if(design==='spool')spool(torsoInk,headInk,m,service);else pip(torsoInk,headInk,m);
   const bodyBox={lark:[-23,-125,47,82],spool:[-35,-104,70,73],pip:[-27,-107,54,73],'service-spool':[-35,-106,70,75]}[photoKey];
   const headBox={lark:[-31,-161,64,43],spool:[-35,-137,71,42],pip:[-29,-147,61,49],'service-spool':[-35,-155,71,59]}[photoKey];
-  mountColleaguePart(torso,photoKey,'torso',bodyBox,torsoInk);
+  const torsoPlate=mirrorTorsoPhoto?node(torso,'g',{transform:'scale(-1 1)','data-colleague-torso-facing':'right'}):torso;
+  mountColleaguePart(torsoPlate,photoKey,'torso',bodyBox,torsoInk);
   mountColleaguePart(head,photoKey,'head',headBox,headInk);
-  arms[nearArm]=arm(body,sideSign(nearArm),'near',s,m,photoKey);
+  arms[nearArm]=arm(body,sideSign(nearArm),'near',s,m,photoKey,armRegistration[nearArm]);
   let previous='',bodyOffsetY=0;
   function drive(x,from,to,scale,lean=0){
     const key=[x,from,to,scale,lean].join(',');
@@ -375,7 +390,7 @@ export function mountColleague(parent,design,{service=false,farArm='left'}={}){
   }
   const requested={left:[],right:[]};
   let baseTilt=0,paintedTilt=null;
-  const restHand=side=>Object.hasOwn(arms,side)?relaxedHand(s,side==='left'?-1:1):undefined;
+  const restHand=side=>Object.hasOwn(arms,side)?{...arms[side].rest}:undefined;
   function paintTilt(value){
     const angle=round(value??baseTilt);
     if(angle===paintedTilt)return;paintedTilt=angle;

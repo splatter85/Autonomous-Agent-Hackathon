@@ -51,6 +51,36 @@ try:
             page.evaluate("""async()=>Promise.all([...document.querySelectorAll('[data-copier-incident] image')].map(n=>{
                 const im=new Image(); im.src=n.getAttribute('href');return im.decode();
             }))""")
+        mechanics=page.evaluate("""()=>{
+          const svg=document.querySelector('#workstation'),stage=svg.querySelector('[data-copier-incident]');
+          const project=(el,x=0,y=0)=>new DOMPoint(x,y)
+            .matrixTransform(svg.getScreenCTM().inverse().multiply(el.getScreenCTM()));
+          const plate=stage.querySelector('[data-photoreal-part="torso"]');
+          const near=stage.querySelector('[data-colleague-arm-depth="near"]');
+          const far=stage.querySelector('[data-colleague-arm-depth="far"]');
+          const socket=project(near.querySelector('[data-colleague-shoulder]'));
+          const paintedSocket=project(plate,469,282);
+          const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+          const check=arm=>{
+            const [upper,fore]=[...arm.querySelectorAll(':scope > path')].filter((_,i)=>i===0||i===3);
+            const geometry=p=>p.getAttribute('d').slice(1).split('L').map(q=>{
+              const [x,y]=q.split(' ').map(Number);return {x,y};});
+            const shoulder=arm.querySelector('[data-colleague-shoulder]').transform.baseVal.getItem(0).matrix;
+            const elbow=arm.querySelector('[data-colleague-elbow]').transform.baseVal.getItem(0).matrix;
+            const [up0,up1]=geometry(upper),[for0,for1]=geometry(fore);
+            return {jointGap:Math.max(gap(up0,{x:shoulder.e,y:shoulder.f}),gap(up1,{x:elbow.e,y:elbow.f}),gap(up1,for0)),
+              upperLength:gap(up0,up1),foreLength:gap(for0,for1),elbowOut:up1.x-up0.x,elbowDown:up1.y-up0.y};
+          };
+          return {socketGap:gap(socket,paintedSocket),near:check(near),far:check(far),
+             paintOrder:!!(far.compareDocumentPosition(plate)&Node.DOCUMENT_POSITION_FOLLOWING)
+                      &&!!(plate.compareDocumentPosition(near)&Node.DOCUMENT_POSITION_FOLLOWING)};
+        }""")
+        assert mechanics['socketGap']<.06 and mechanics['paintOrder'], (title,mechanics)
+        assert mechanics['near']['elbowOut']>7 and mechanics['near']['elbowDown']>13, (title,mechanics)
+        assert mechanics['far']['elbowOut']<-6, (title,mechanics)
+        for link in ('near','far'):
+            a=mechanics[link]
+            assert a['jointGap']<.02 and 8<a['upperLength']<=30.02 and 6<a['foreLength']<=30.02, (title,mechanics)
         if idx==1:
             diff=page.evaluate("""()=>{const n=document.querySelector('[data-copier-incident] [data-colleague-grip="right"]'),
             m=document.querySelector('#workstation').getScreenCTM().inverse().multiply(n.getScreenCTM()),tip=new DOMPoint(14,-7).matrixTransform(m);

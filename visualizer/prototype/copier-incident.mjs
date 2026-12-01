@@ -32,6 +32,14 @@ export const COPIER_AISLE_FLOOR=OFFICE_AISLE_FLOOR_Y;
 const FLOOR=COPIER_AISLE_FLOOR, MARK=481, BACK=413, ENTRY=-110, SCALE=1.22*BACKGROUND_COLLEAGUE_SCALE;
 // Stock resting on the tray extends toward the viewer over its lower lip.
 const copyTip=pt(SLOT.x-36,SLOT.y+23);
+// Visible pivot projected from the photographed shoulder bearing's center
+// (469, 282) through the mirrored torso crop. The far socket stays inside
+// the opposite shell edge and stays behind that plate in the SVG painter order.
+const LARK_NEAR_SOCKET=Object.freeze({x:16.18,y:-101.76});
+const COPIER_ARMS=Object.freeze({
+  right:{shoulder:LARK_NEAR_SOCKET,rest:pt(28,-55)},
+  left:{shoulder:pt(-12.4,-98),rest:pt(-37,-57)}
+});
 const burstAt=.448;
 const paperCount=16;
 const phases=[[0,'Walk to the copier'],[.235,'Press Copy'],[.309,'The first sheet feeds'],[.378,'Collect the copy'],
@@ -133,7 +141,7 @@ export function createCopierIncident({scene,onCue=()=>{},cancelCues=()=>{}}={}){
   function build(task){
     stage=node(scene.officeLayer,'g',{'data-copier-incident':'active','pointer-events':'none','aria-hidden':'true'});
     original=drawSheet(stage,{'data-copier-original':'true'});
-    actor=mountColleague(stage,'lark',{farArm:'left'});
+    actor=mountColleague(stage,'lark',{farArm:'left',mirrorTorsoPhoto:true,armRegistration:COPIER_ARMS});
     heldCopy=drawSheet(actor.g.querySelector('[data-colleague-held-layer="right"]'),{'data-copier-held':'true'});
     for(let i=0;i<paperCount;i++)sheets.push(drawSheet(stage,{'data-copier-sheet':i}));
     id=task.id??'studio';
@@ -152,11 +160,16 @@ export function createCopierIncident({scene,onCue=()=>{},cancelCues=()=>{}}={}){
     const touch=toLocal(actor,f,BUTTON);touch.x-=tip.x;touch.y-=tip.y;
     right=lerpPt(right,touch,f.contact);
     right=lerpPt(right,toLocal(actor,f,copyTip),f.grab);
-    right=lerpPt(right,pt(24,-68),f.carry*(1-f.grab));
-    right=lerpPt(right,pt(31,-86),f.shield);
-    left=lerpPt(left,pt(-39,-92),f.flinch);
-    left=lerpPt(left,pt(-18,-128),f.shield*.93);
-    actor.arm('right',right,f.contact>.03?'point':'relax',0,-1);actor.arm('left',left,f.flinch>.12?'wave':'relax',0,1);
+    right=lerpPt(right,pt(38,-67),f.carry*(1-f.grab));
+    right=lerpPt(right,pt(43,-74),f.shield);
+    left=lerpPt(left,pt(-46,-99),f.flinch);
+    left=lerpPt(left,pt(-35,-128),f.shield*.93);
+    // Keep the near elbow low and outside the torso during the entire fold.
+    // The raised far hand is a separate silhouette at screen left, not a crossed linkage.
+    const nearElbow=pt(31+8*f.contact+3*f.grab+2*f.shield+2*stride,-76+4*f.contact+3*f.carry);
+    const farElbow=pt(-31-7*f.flinch,-75-10*f.shield);
+    actor.arm('right',right,f.contact>.03?'point':'relax',0,-1,nearElbow);
+    actor.arm('left',left,f.flinch>.12?'wave':'relax',0,1,farElbow);
     // Follow the same physical sheet: printer -> grip -> carried out. Keep
     // its contact corner under the receiving hand, even during the recoil.
     const emit=rise(t,.307,.374),held=rise(t,.378,.40);
