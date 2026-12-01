@@ -20,15 +20,15 @@ export function createBellProgram(random=Math.random){
   return previous=lines.pop();};
 }
 function el(p,tag,a){const n=p.ownerDocument.createElementNS(ns,tag);for(const [k,v]of Object.entries(a??{}))n.setAttribute(k,String(v));p.append(n);return n;}
-export function createPopOfficeReaction(scene,random=Math.random){
+export function createPopOfficeReaction(scene,random=Math.random,overlay=scene.officeLayer.ownerSVGElement){
  let active=null;const next=createBellProgram(random);
- function clear(){active?.root?.remove();active=null;}
+ function clear(){active?.root?.remove();active?.bubble?.remove();active=null;}
  function trigger(event){clear();const line=next();if(!line)return;active={id:event.id,at:event.time,line,root:null};}
  function sample(time){
   if(!active)return;const e=time-active.at;
   if(e>=7800){clear();return;}if(e<1150)return;
   if(!active.root){
-   const root=el(scene.officeLayer,'g',{'data-bell-visit':'desk-pop','aria-hidden':'true'}),boss=mountBoss(root),bubble=el(root,'g',{'data-bell-line':active.line});
+   const root=el(scene.officeLayer,'g',{'data-bell-visit':'desk-pop','aria-hidden':'true'}),boss=mountBoss(root),bubble=el(overlay??scene.propsLayer??scene.officeLayer,'g',{'data-bell-line':active.line,'pointer-events':'none','aria-hidden':'true'});
    const lines=[''];for(const word of active.line.split(' ')){if((lines.at(-1)+' '+word).trim().length>27)lines.push(word);else lines[lines.length-1]=(lines.at(-1)+' '+word).trim();}
    const h=lines.length*24+16,w=Math.max(...lines.map(x=>x.length))*12+24;
    el(bubble,'rect',{x:0,y:0,width:w,height:h,rx:11,fill:'#202e35',stroke:'#e9d39d','stroke-width':2});
@@ -38,7 +38,7 @@ export function createPopOfficeReaction(scene,random=Math.random){
    Object.assign(active,{root,boss,bubble,height:h});
   }
   const enter=ease((e-1150)/1200),exit=ease((e-6100)/1620),turn=ease((e-5650)/450);
-  const x=1630-479*enter+479*exit,y=538-.5*Math.sin(x/10),talk=e>=2420&&e<5900;
+  const x=1630-652*enter+652*exit,y=538-.5*Math.sin(x/10),talk=e>=2420&&e<5900;
   active.boss.set({x,y,scale:.88,travel:x-1630,turn,point:talk?.55:0,reprimand:talk?.5+.25*Math.sin(e*.012):0,look:talk?-.6:0});
   active.bubble.setAttribute('visibility',talk?'visible':'hidden');active.bubble.setAttribute('transform','translate('+(x-36)+' '+(y-145-active.height)+')');
  }

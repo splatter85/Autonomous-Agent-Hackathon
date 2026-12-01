@@ -403,7 +403,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  let storyError=null,shotError=null,rocketError=null,lastDeskPop=null,lastSceneContext=null;
  const rocket=createRocketPerformance({scene,onCue,cancelCues:onCancelStory});
  let witnessActor=null,secondWitness=null;
- const bellReaction=createPopOfficeReaction(scene,randomFrom((seed||1)^5107));
+ const bellReaction=createPopOfficeReaction(scene,randomFrom((seed||1)^5107),svg);
  const scoreboard=createDeskPopBoard({parent:scene.officeLayer});
  const deskPop=createDeskPopPerformance({scene,svg,onCue,cancelCues:onCancelStory,onShot(event){
   const count=policy.recordDeskPop(event.id);if(count===null)return;
