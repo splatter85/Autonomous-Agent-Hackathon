@@ -15,8 +15,10 @@ function node(p,k,a){const n=p.ownerDocument.createElementNS(ns,k);for(const [x,
 function drawProp(p,kind,w){
  const path=(d,fill,stroke='#3d3731',width=2)=>node(p,'path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
  if(kind==='chair'){
-  path('M-24 -3 Q-31 -29 -13 -45 Q5 -52 18 -39 L11 -12 Z','#427875');path('M-29 -4 Q-4 -13 29 -4 L20 3 L-22 4 Z','#67958e');
-  path('M0 5 V36 M0 29 L-16 36 M0 29 L15 36','none','#797e7a',4);for(const x of [-16,0,15])node(p,'circle',{cx:x,cy:38,r:3.5,fill:'#434744'});
+  // Use the same photographic brown-and-brass chair as the seated cast;
+  // crop the original scene-sized plate via an SVG viewport, no duplicate asset.
+  const crop=node(p,'svg',{x:-36,y:-44,width:72,height:83,viewBox:'521 195 650 746',overflow:'hidden'});
+  node(crop,'image',{x:0,y:0,width:1672,height:941,href:'../assets/recovered-20261127/shared-chair-brown-brass.png'});
  }else if(kind==='tape'){
   path('M-33 0 L18 0 L22 5 L-32 4Z','#78c3dd'); node(p,'circle',{cx:24,cy:0,r:10,fill:'#4985a5',stroke:'#364450','stroke-width':2});node(p,'circle',{cx:24,cy:0,r:4,fill:'#ebe4ca'});
  }else if(kind==='tote'){
@@ -40,29 +42,39 @@ export function createOfficeScramble({scene}){
    running={id:task.id,g,a,b,object,w,variant,name,prop};
   }
   const {g,a,b,object,w,variant,prop}=running,t=clamp(task.progress),meet=r(0,.27,t),unhand=r(.69,.735,t),leave=r(.78,1,t);
-  const rhythm=Math.sin((t-.33)*Math.PI*12)*(r(.32,.38,t)*(1-r(.63,.68,t)));
-  const mark=400+(variant%2)*677, winLeft=variant%2===0, polarity=winLeft?-1:1;
-  const holdHeight=prop==='chair'?34:50,baseY=544,scale=.82;
-  const objX=mark+rhythm*(prop==='tape'?13:7)+polarity*r(.675,.75,t)*11 + polarity*leave*660;
-  const objY=baseY-holdHeight+(prop==='chair'?0:Math.sin(t*74)*1.5*r(.31,.36,t)*(1-unhand));
-  object.setAttribute('transform','translate('+objX+' '+objY+')');
+  const contest=r(.32,.38,t)*(1-r(.63,.68,t)),beats=[8,16,6,13,9];
+  const rhythm=Math.sin((t-.33)*Math.PI*beats[variant])*contest;
+  // Five different physical jokes, not only a different object color.
+  // A chair rolls away, tape stretches, a heavy tote sags, the box wobbles,
+  // and two robots disagree about which way a parking cone should point.
+  const tx=[15,7,3,4,5][variant],ty=[0,0,6,4,1][variant];
+  const ax=[0,0,6,14,23][variant]*rhythm;const stretch=prop==='tape'?1+.18*(.5+.5*rhythm)*contest:1;
+  // Open floor apron in front of the copier: side lanes are hidden by the
+  // real intake and dispatch machines even though their stage coordinates are valid.
+  const mark=550+(variant%2)*5, winLeft=variant%2===0, polarity=winLeft?-1:1;
+  const holdHeight=prop==='chair'?34:50,baseY=531,scale=.82;
+  const exitDistance=(winLeft?-105:1641)-mark;
+  const objX=mark+rhythm*tx+polarity*r(.675,.75,t)*11 + exitDistance*leave;
+  const objY=baseY-holdHeight+(prop==='chair'?0:Math.sin(t*74)*1.5*r(.31,.36,t)*(1-unhand)+ty*(.5+.5*rhythm)*contest);
+
   object.setAttribute('visibility',t<.025||t>.987?'hidden':'visible');
   // Props arrive with the eventual winner rather than appearing at center.
   const winnerFrom=winLeft?-95:1631,loserFrom=winLeft?1631:-95;
   const arrivingOffset=(winnerFrom-mark)*(1-meet);
-  object.setAttribute('transform','translate('+(objX+arrivingOffset)+' '+objY+')');
+  object.setAttribute('transform','translate('+(objX+arrivingOffset)+' '+objY+') rotate('+ax+') scale('+stretch+' 1)');
   const phase=t<.27?'Arrive':t<.34?'Both claim it':t<.68?'Tug of war':t<.77?'Give way':'Walk it off';
   g.setAttribute('data-phase',phase);
   for(const [i,actor]of [[0,a],[1,b]]){
    const sign=i===0?-1:1,winner=(i===0)===winLeft,side=i===0?'right':'left',origin=winner?winnerFrom:loserFrom;
    const target=mark+sign*(w+27),x=mix(origin,target,meet)+rhythm*5+polarity*r(.675,.75,t)*11+
-    (winner?polarity*leave*660:sign*(unhand*42+leave*(Math.abs(origin-target)+80)));
+    (winner?exitDistance*leave:sign*(unhand*42+leave*(Math.abs(origin-target)+80)));
    const lean=meet*(1-unhand)*(-sign)*(1.4+rhythm*2.6)+(!winner?sign*10*(r(.68,.716,t)-r(.72,.8,t)):0);
    actor.g.setAttribute('transform','translate('+x+' '+baseY+') scale('+scale+')');
    actor.drive(x,leave?target:origin,leave?origin:target,scale,lean);
    const reach=winner?1:r(.20,.30,t)*(1-unhand);
    const rest=actor.restHand(side);
-   const hand=[(objX+arrivingOffset+sign*w-x)/scale,(objY-baseY)/scale-actor.bodyYOffset()];
+   const angle=ax*Math.PI/180,localEdge=sign*w*stretch;
+   const hand=[(objX+arrivingOffset+localEdge*Math.cos(angle)-x)/scale,(objY+localEdge*Math.sin(angle)-baseY)/scale-actor.bodyYOffset()];
    // Undo rig lean to keep hand-to-prop contact exact in the held interval.
    const ang=-lean*Math.PI/180, hx=hand[0]*Math.cos(ang)-hand[1]*Math.sin(ang),hy=hand[0]*Math.sin(ang)+hand[1]*Math.cos(ang);
    actor.arm(side,{x:mix(rest.x,hx,reach),y:mix(rest.y,hy,reach)},reach>.6?'hold':'relax');actor.tiltHead(-sign*(3+4*rhythm)*meet*(1-leave));
