@@ -1,4 +1,4 @@
-import { performanceRearLip } from './performance-variations.mjs';
+import { OFFICE_AISLE_FLOOR_Y } from './background-colleagues.mjs';
 
 // Stage coordinates use the same 1536 x 865 artwork and rear floor as the cast.
 // The score clock is the only input to motion. The caller owns both SVG groups.
@@ -81,7 +81,7 @@ function sampleLamp(recipe, spec, index, beat, end, marks) {
   const x = right ? limit(aim, 1340, 1496) : aim;
   // Rear floor and boots share the silhouette's physical depth. The actual
   // opaque foreground desk may cover the lower rim of a projected pool.
-  const y = performanceRearLip(x) - (inner ? 2 : .95) + .25 * Math.sin(tau * beat / 16 + index * .48);
+  const y = OFFICE_AISLE_FLOOR_Y - (inner ? .75 : .35) + .25 * Math.sin(tau * beat / 16 + index * .48);
   const heading = Math.atan2(x - mounts[index], y - pivotY);
   const lensX = mounts[index] + lensOffset * Math.sin(heading);
   const lensY = pivotY + lensOffset * Math.cos(heading);
@@ -106,7 +106,7 @@ function sampleFog(spec, beat, end) {
     const life = Math.sin(Math.PI * cycle) ** 2;
     const travel = right ? (front ? 161 : 205) : (front ? 240 : 315);
     const x = (right ? 1514 : 350) + direction * travel * cycle;
-    const floor = performanceRearLip(x) - (front ? .75 : 2);
+    const floor = OFFICE_AISLE_FLOOR_Y - (front ? .75 : 2);
     const height = (front ? 8 : 11) + 7 * Math.sin(Math.PI * cycle);
     return { front, x, y: floor - 8 + 7 * cycle, radius: (front ? 91 : 116) + 73 * cycle,
       height, opacity: spec.fog * vent * life * (front ? .47 : .6), tilt: direction * (2 - 3 * cycle) };

@@ -4,6 +4,7 @@ export const DUCK_STORY = 'duck-squeak';
 export const CART_STORY = 'cart-double-take';
 export const CART_STORY_DURATION = 17000;
 
+import {OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 const clamp = value => Math.max(0, Math.min(1, value));
 const ease = (time, start, end) => smoothstep(clamp((time-start)/(end-start)));
 const hold = (time, start, rise, fall, end) => ease(time,start,rise)*(1-ease(time,fall,end));
@@ -90,7 +91,7 @@ export function cartComedyFrame(progress, variant, character, base={}) {
     ...(character==='pixel'&&doubleTake>.65?{expression:'surprised'}:{})
   } : {};
   return {
-    x,y:550,phase,variant:Number(repeat),facing:1,width:1,
+    x,y:OFFICE_AISLE_FLOOR_Y,phase,variant:Number(repeat),facing:1,width:1,
     wheel:(x+70)/10*180/Math.PI,
     visible:(x>=470&&x<=550)||(x>=1320&&x<=1500),
     complete:t>=.98,payoff:t>=seatedAt&&t<departAt,pose

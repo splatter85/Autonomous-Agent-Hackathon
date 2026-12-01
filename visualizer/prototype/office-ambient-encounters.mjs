@@ -1,6 +1,6 @@
 // Hand-authored office fiction. This renderer neither schedules scenes nor writes work state.
 import {mountBoss} from './office-boss.mjs';
-import {mountColleague,BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
+import {mountColleague,BACKGROUND_COLLEAGUE_SCALE,OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 
 const spec=(label,durationMs,variants,extra={})=>Object.freeze({
  label,durationMs,variants:Object.freeze(variants),...extra
@@ -181,7 +181,7 @@ function mountAwards(root,front,context,variant){
   const arrive=between(t,0,.23),exit=between(t,.81,1),ready=arrive*(1-exit);
   const handover=between(t,.51,.59),proud=band(t,.57,.65,.79,.86);
   const bossMark=workerWins?1040:1465;
-  const bx=mix(1655,bossMark,arrive)+(1655-bossMark)*exit,by=550,bs=.93*BACKGROUND_COLLEAGUE_SCALE;
+  const bx=mix(1655,bossMark,arrive)+(1655-bossMark)*exit,by=OFFICE_AISLE_FLOOR_Y,bs=.93*BACKGROUND_COLLEAGUE_SCALE;
   const point=.76*band(t,.33,.49,.55,.63);
   boss.set({x:bx,y:by,scale:bs,travel:bx-1655,point,look:-point,
    reprimand:.34*band(t,.23,.29,.47,.52),turn:between(t,.79,.9)});
@@ -190,12 +190,12 @@ function mountAwards(root,front,context,variant){
   const bossGripX=bx+(-40-21*point)*bs,bossGripY=by+(-52-34*point)*bs;
   const winnerX=mix(variant===0?-89:1550,1350,arrive)+((variant===0?-89:1550)-1350)*exit;
   const px=mix(bossGripX,workerWins?934:winnerX+11,handover);
-  const py=mix(bossGripY+5,workerWins?564:504-6*proud,handover);
-  transform(podium,1405,539,.86*ready);
+  const py=mix(bossGripY+5,workerWins?564:487-5*proud,handover);
+  transform(podium,1405,OFFICE_AISLE_FLOOR_Y,.86*ready);
   for(const [i,actor] of castRoster.entries()){
    const winner=i===variant,mark=winner?1350:[660,1002,1277][i];
    const start=i===0?-89:1550,leavePoint=i===0?-89:1550,x=mix(start,mark,arrive)+(leavePoint-mark)*exit;
-   const y=i===2?538:533,scale=(winner?1.03:.87)*BACKGROUND_COLLEAGUE_SCALE;
+   const y=OFFICE_AISLE_FLOOR_Y+(i===2?2:0),scale=(winner?1.03:.87)*BACKGROUND_COLLEAGUE_SCALE;
    stand(actor,x,y,scale,arrive<1?start:mark,exit>0?leavePoint:mark);
    const applaud=ready*band(t,.58,.63,.75,.81)*(i!==variant);
    for(const side of ['left','right']){
@@ -333,7 +333,7 @@ function mountTile(root){
  shape(tile,'M16 3 Q24 -4 31 4','none','#615344',3.5);
  const waves=group(root,{'data-squeaky-tile':'sound-lines'});
  shape(waves,'M-20 -10 L-29 -21 M0 -14 V-28 M17 -13 L26 -25','none','#d4a670',4);
- const stop=1328,floor=538,boardTop=floor-7;
+ const stop=1328,floor=OFFICE_AISLE_FLOOR_Y,boardTop=floor-6;
  const [stepScale,avoidScale,carryScale]=[.95,.90,1.05].map(s=>s*BACKGROUND_COLLEAGUE_SCALE);
  return (t,emit)=>{
   const x=mix(1584,stop,between(t,0,.20))+(1584-stop)*between(t,.34,.49);
@@ -414,17 +414,17 @@ function typingPose(context,t,keyboardY){
 function mountNap(root,front,context){
  const boss=mountBoss(root);
  const bellStand=group(front,{'data-nap-prop':'bell-stand'});
- rect(bellStand,-17,-45,34,46,'#8e7150','#51493c',2);
- shape(bellStand,'M-16 -44 H16 L21 -37 H-20Z','#b29a73','#665642',1.5);
+ rect(bellStand,-17,-58,34,59,'#8e7150','#51493c',2);
+ shape(bellStand,'M-16 -56 H16 L21 -49 H-20Z','#b29a73','#665642',1.5);
  const {b,cap}=serviceBell(front),keyboard=smallKeyboard(front);
  const pusher=shape(front,'','none','#a29a75',5);
  pusher.setAttribute('data-nap-prop','keyboard-pusher');
  const ripple=group(front,{'data-nap-prop':'chime'});
  shape(ripple,'M-22 -28 L-33 -39 M0 -34 V-50 M23 -29 L34 -41','none','#f0d58a',4);
- const bell={x:976,y:501},keyboardY=601;
+ const bell={x:969,y:487},keyboardY=601;
  return (t,emit)=>{
   const near=between(t,0,.25),exit=between(t,.79,1),visible=band(t,.05,.20,.79,.96);
-  const x=mix(1585,1038,near)+(1585-1038)*exit,y=543,scale=1.01*BACKGROUND_COLLEAGUE_SCALE;
+  const x=mix(1585,1038,near)+(1585-1038)*exit,y=OFFICE_AISLE_FLOOR_Y,scale=1.01*BACKGROUND_COLLEAGUE_SCALE;
   const ding=band(t,.294,.325,.351,.382),push=band(t,.52,.58,.731,.77);
   const point=.16*band(t,.16,.22,.80,.90)+ding*.32+push*.75;
   boss.set({x,y,scale,point,look:-point,reprimand:.14*ding,travel:x-1585,turn:between(t,.80,.88)});

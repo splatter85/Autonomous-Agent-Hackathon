@@ -1,3 +1,4 @@
+import {OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 // Original fixed-camera artwork for the receiving desk. Dimensions are in plate pixels.
 import {SCENE_ANCHORS,INTAKE_TRAY} from './scene.js';
 import {preloadArtwork} from './appearance.js';
@@ -12,7 +13,7 @@ export const RECEIVING_GEOMETRY = Object.freeze({
   feedDirection: point(1, 0),
   paperLength: 54,
   pinchBehindLeadingEdge: 44,
-  courierStand: point(87, 541),
+  courierStand: point(87, OFFICE_AISLE_FLOOR_Y),
   intake: Object.freeze({...SCENE_ANCHORS.intake}),
   outlet: Object.freeze({...SCENE_ANCHORS.outlet}),
   intakeRoute: Object.freeze(SCENE_ANCHORS.intakeRoute.map(pair => Object.freeze([...pair]))),

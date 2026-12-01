@@ -1,7 +1,7 @@
 // Original AV20 courier designs. World coordinates use the photographed 1536 x 865 scene.
 // This module only samples a presentation. It never creates or acknowledges a receipt.
 import {mountCourierPhoto} from "./courier-photoreal.mjs";
-import {BACKGROUND_COLLEAGUE_SCALE as CAST_SCALE} from './background-colleagues.mjs';
+import {BACKGROUND_COLLEAGUE_SCALE as CAST_SCALE,OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 export const COURIER_VARIANTS = Object.freeze({
   bolt: Object.freeze({normal:'Neat loading', 'funny-a':'Dealer slide', 'funny-b':'Impatient double tap'}),
   reginald: Object.freeze({normal:'Two-handed insertion and nod', 'funny-a':'Straighten the sheet', 'funny-b':'Wipe the feeder'}),
@@ -10,7 +10,7 @@ export const COURIER_VARIANTS = Object.freeze({
 });
 export const COURIER_DURATION_MS = 8200;
 export const COURIER_GEOMETRY = Object.freeze({
-  entryX:-106, standX:87, groundY:541, feederX:167, feederY:495,
+  entryX:-106, standX:87, groundY:OFFICE_AISLE_FLOOR_Y, feederX:167, feederY:495,
   sheetLength:54, gripOffset:44, edgeX:4.5, edgeY:11.5
 });
 const SPECS = {

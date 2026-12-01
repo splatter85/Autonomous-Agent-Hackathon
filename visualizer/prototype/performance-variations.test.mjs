@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createMusicPerformance,makePerformanceScore,samplePerformanceScore} from './music-performance.mjs';
+import {OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 import {createVariationPolicy,PERFORMANCE_VARIATIONS,performanceRearLip,routeBeat} from './performance-variations.mjs';
 
 function rng(seed){
@@ -79,7 +80,7 @@ test('every authored route keeps monotonically ordered floor lanes, walker suppo
           const visible=a.x>=0&&a.x<=1536;
           if(visible){
             const lip=performanceRearLip(a.x);
-            assert.ok(a.y>=lip-3&&a.y<=lip+.55,`${variation}: off the rear-floor strip at ${a.x}, ${a.y}`);
+            assert.ok(a.y>lip+4&&Math.abs(a.y-OFFICE_AISLE_FLOOR_Y)<3,`${variation}: foot on wall trim instead of rear floor at ${a.x}, ${a.y}`);
           }
           if(lastRoute)assert.ok(route[i]>=lastRoute[i],`${variation}: local travel reversed at ${beat}`);
           if(!a.walking){assert.ok(a.wheels.every(Number.isFinite));continue;}
@@ -123,7 +124,7 @@ test('late performer waits offstage then reaches its mark; wrong count changes t
   assert.equal(sample(wrong,14).event.phase,'rejoin');
 });
 
-test('native far-aisle sole registration meets the painted rear edge and preserves the foreground',()=>{
+test('foreground desk mask retains the photographed rear edge, independent of foot positions',()=>{
   // Decoded 1536 x 1000 UI frames place the 1536 x 865 SVG at y=67.5.
   // Measured unoccupied frame edges, independent of the route projection.
   for(const [x,edge] of [[475,597.5],[980,597.5],[1380,599.5],[1430,598.8],[1468,600.3],[1500,604.6]]){
@@ -158,8 +159,8 @@ test('Bell watches, stops the ensemble on planted supports, or joins with rollin
   const peek=score('bell-investigate'),stop=score('bell-interrupt'),join=score('bell-join');
   assert.equal(sample(peek,5).bell.visible,false);
   const stopFrame=sample(peek,11),bell=stopFrame.bell,companion=stopFrame.actors.at(-1);
-  assert.ok(Math.abs(bell.y-(performanceRearLip(bell.x)-1.1))<.001);
-  assert.ok(Math.abs(companion.y-performanceRearLip(companion.x))<2.5);
+  assert.ok(Math.abs(bell.y-OFFICE_AISLE_FLOOR_Y)<.001);
+  assert.ok(Math.abs(companion.y-OFFICE_AISLE_FLOOR_Y)<2.5);
   assert.ok(sample(peek,10).bell.visible&&sample(peek,11).bell.look<0);
   assert.equal(sample(peek,11).bell.reprimand,0);
   assert.ok(sample(stop,11.7).bell.reprimand>.7);

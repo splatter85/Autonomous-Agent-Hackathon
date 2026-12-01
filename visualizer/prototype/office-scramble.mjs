@@ -1,6 +1,6 @@
 // A mock office showdown, never attached to any real work order.
 // The object and both grippers use the same stage-space contact positions.
-import {mountColleague,BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
+import {mountColleague,BACKGROUND_COLLEAGUE_SCALE,OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 const VS=[
  ['Last swivel chair','lark','spool','chair',43],
  ['Blue-tape tug','pip','lark','tape',33],
@@ -56,7 +56,7 @@ export function createOfficeScramble({scene}){
   // Open floor apron in front of the copier: side lanes are hidden by the
   // real intake and dispatch machines even though their stage coordinates are valid.
   const mark=550+(variant%2)*5, winLeft=variant%2===0, polarity=winLeft?-1:1;
-  const holdHeight=prop==='chair'?55:50,baseY=531,scale=.82*BACKGROUND_COLLEAGUE_SCALE;
+  const holdHeight=prop==='chair'?55:50,baseY=OFFICE_AISLE_FLOOR_Y,scale=.82*BACKGROUND_COLLEAGUE_SCALE;
   const exitDistance=(winLeft?-105:1641)-mark;
   const objX=mark+rhythm*tx+polarity*r(.675,.75,t)*11 + exitDistance*leave;
   const objY=baseY-holdHeight+(prop==='chair'?0:Math.sin(t*74)*1.5*r(.31,.36,t)*(1-unhand)+ty*(.5+.5*rhythm)*contest);

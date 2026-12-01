@@ -1,3 +1,4 @@
+import {OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 // Each ordinary deck gets one score. Story decisions are made once at admission.
 export const PERFORMANCE_VARIATIONS=Object.freeze([
   'plain','late-arrival','wrong-count','solo','bell-investigate','bell-interrupt','bell-join','worker-answer'
@@ -23,7 +24,7 @@ function weighted(entries,random){
   for(const e of entries){value-=e.weight;if(value<0)return e.id;}
   return entries.at(-1).id;
 }
-// The exposed rear lip is traced by scene.js DESK_PATH. Interpolate through
+// The foreground desk lip is traced by scene.js DESK_PATH. It is not the floor. Interpolate through
 // the intake and dispatch bodies, which already occlude this part of the aisle.
 export function performanceRearLip(x){
   if(x<126)return 544-15*clamp(x/126);
@@ -220,7 +221,7 @@ export function sampleStoryBell(plan,b){
   const survey=window(b,8,9.7,13.8,15);
   const swing=join*Math.cos(Math.PI*(b-11));
   const x=start+(end-start)*approach+(start-end)*leave+7*swing;
-  return {visible:b>6.8&&b<18,x,y:performanceRearLip(x)-1.1,scale:.70,travel:x-start,
+  return {visible:b>6.8&&b<18,x,y:OFFICE_AISLE_FLOOR_Y,scale:.70,travel:x-start,
     point:.33*survey+.67*interrupt+.32*join*(1+swing)*.5,reprimand:.74*interrupt,
     look:-survey*(join?.34:1),tilt:-5*survey+6*swing,lean:5*swing,step:swing};
 }

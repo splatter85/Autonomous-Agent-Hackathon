@@ -5,7 +5,11 @@ import {mountColleaguePart,mountColleagueBone} from './colleague-photoreal.mjs';
 // Stage-space size for human-scale supporting cast. Apply at each floor anchor
 // before converting a world-space target to rig space. Never scale the parent
 // scene or the prop with the robot: their floor/counter/sheet marks are fixed.
-export const BACKGROUND_COLLEAGUE_SCALE=1.20;
+export const BACKGROUND_COLLEAGUE_SCALE=1.44;
+// The pale baseboard in the photo is wall trim, not a floor strip. Feet,
+// wheels, and footing shadows sit on the hidden aisle floor below the existing
+// desk-foreground mask. Keep the mask and the foreground Worker unchanged.
+export const OFFICE_AISLE_FLOOR_Y=550;
 const SVG = 'http://www.w3.org/2000/svg';
 const DESIGNS = {
   lark: {walk:true, hip:47, span:13, shoulder:[20,-94], neck:-111, mouth:-127, stride:44, lift:11, bob:8.5,

@@ -3,7 +3,7 @@ import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {applyObservation, applyObservationBatch, createObservationState, importObservations,
   observationView, recheckpointObservation} from './observations.js';
-import {COURIER_VARIANTS, chooseCourier} from './receiving-couriers.mjs';
+import {COURIER_VARIANTS, COURIER_GEOMETRY, chooseCourier} from './receiving-couriers.mjs';
 
 const scope={source:'authored-receiving-desk',run:'qualify-E',worker:'worker',queue:'receiving'};
 const initial=(facts={},seq=0)=>applyObservation(createObservationState(scope,2),{kind:'snapshot',seq,facts});
@@ -183,7 +183,7 @@ for(const [courier,variants] of Object.entries(COURIER_VARIANTS)){
         }
         if(f.paper.owner==='intake')assert.equal(f.paper.visible,false);
         assert.ok(f.feet.some(foot=>foot.planted),'body always has ground support');
-        assert.ok(f.feet.every(foot=>foot.y<=541+1e-9),'foot below the ground rail');
+        assert.ok(f.feet.every(foot=>foot.y<=COURIER_GEOMETRY.groundY+1e-9),'foot below the ground rail');
         if(!prior||Math.abs(f.body.hip.x-prior.body.hip.x)<.001)continue;
         movingIntervals++;
         for(let leg=0;leg<f.feet.length;leg++){

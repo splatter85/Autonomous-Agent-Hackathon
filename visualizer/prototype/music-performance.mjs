@@ -1,7 +1,7 @@
-import {mountColleague,BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
+import {mountColleague,BACKGROUND_COLLEAGUE_SCALE,OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 import {mountBoss} from './office-boss.mjs';
 import {PERFORMANCE_EFFECTS,mountPerformanceEffects,samplePerformanceEffects} from './performance-effects.mjs';
-import {PERFORMANCE_VARIATIONS,PERFORMANCE_STYLES,configureStory,createVariationPolicy,isBell,performanceRearLip,performanceSeed,
+import {PERFORMANCE_VARIATIONS,PERFORMANCE_STYLES,configureStory,createVariationPolicy,isBell,performanceSeed,
   routeBeat,sampleStoryBell,sampleWorkerCue,storyEvent,storyGaze,storyGestureKeys} from './performance-variations.mjs';
 
 export const PERFORMANCE_ROUTINES=Object.freeze({
@@ -129,10 +129,8 @@ function scoreFloorMark(plan,actor,beat){
 }
 function floorMark(plan,actor,beat){
   const mark=scoreFloorMark(plan,actor,beat);
-  // At the native 1536 x 1000 review viewport, the 865-unit scene is
-  // letterboxed by 67.5 px. Project stance, swing and tire contacts before
-  // compiling the path so the opaque desk lip can hide only their lower edge.
-  return {x:mark.x,y:performanceRearLip(mark.x)-1.1+(mark.y-505)*.05};
+  // Wheels and planted feet share the world-space aisle under the desk mask.
+  return {x:mark.x,y:OFFICE_AISLE_FLOOR_Y+(mark.y-505)*.05};
 }
 function gestureKeys(plan,actor){
   const keys=[];

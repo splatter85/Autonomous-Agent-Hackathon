@@ -45,24 +45,24 @@ test('held or replayed score beats produce identical heads, focus, density and e
         assert.ok(Math.abs(lamp.lensX - (mount - 19 * Math.sin(a))) < 1e-8);
         assert.ok(Math.abs(lamp.lensY - (17 + 19 * Math.cos(a))) < 1e-8);
         assert.ok(Math.abs((lamp.x - lamp.lensX) / (lamp.y - lamp.lensY) + Math.tan(a)) < 1e-8);
-        assert.ok(lamp.x > 250 && lamp.x <= 1496 && lamp.y >= 526.5 && lamp.y < 540);
+        assert.ok(lamp.x > 250 && lamp.x <= 1496 && lamp.y>=549 && lamp.y<=550);
         assert.ok(lamp.level > 0 && lamp.level <= 1 && lamp.radius < 96);
       }
       for (const fog of state.fog) {
-        assert.ok(fog.opacity >= 0 && fog.opacity <= .61 && fog.y >= (fog.front ? 520.2 : 519) && fog.y < (fog.front ? 540.1 : 538.85));
+        assert.ok(fog.opacity >= 0 && fog.opacity <= .61 && fog.y>=540 && fog.y<550);
         assert.ok(fog.height <= 19 && fog.radius < 190);
       }
     }
   }
 });
-test('the exposed aisle has both a converging focus and low fog across the comic partners', () => {
+test('the hidden floor has both a converging focus and low fog rising behind the comic partners', () => {
   const actors = [{x:1380,opacity:1}, {x:1463,opacity:1}];
   for (const recipe of looks) for (let b = 0; b < 40; b += .25) {
     const sample = samplePerformanceEffects(recipe, frame(b,{actors}));
     for (const lamp of sample.lamps.filter(l => l.index >= 2)) {
       assert.ok(lamp.x >= 1340 && lamp.x <= 1496);
       const edge = lamp.x <= 1455 ? 533 - 2 * (lamp.x - 1301) / 154 : 531 + 11 * (lamp.x - 1455) / 81;
-      assert.ok(lamp.y + .649 <= edge, 'hotspot stays exposed above opaque foreground lip');
+      assert.ok(lamp.y - .649 > edge, 'light pool hits real floor and can be naturally hidden by the foreground desk');
       if (b === 32) assert.ok(Math.abs(lamp.x - 1426) < 21);
     }
     for (const fog of sample.fog.filter(w => w.x > 768)) {

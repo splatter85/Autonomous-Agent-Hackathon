@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {atlasPartyHatElbow,birthdayRetirementOpacity,coffeeCupFrame,coffeePlacement,coffeeRetirementPose,createLifePolicy,partyConfettiFrame,partyPopperAtGrip,partyPopperFrame} from './living-workshop.mjs';
+import {OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 import {pixelContact} from './motion.js';
 
 const calm={enabled:true,reduced:false,hidden:false,paused:false,stopped:false,fresh:true,pressure:0,busy:false,handsFree:true,character:'pixel',room:'bright',scope:'fixture'};
@@ -17,7 +18,7 @@ test('coffee colleagues reach the taller copier ledges without stretching or ste
   const entry=coffeePlacement(0,i),atLedge=coffeePlacement(.5,i),exit=coffeePlacement(1,i);
   assert.equal(entry.y,exit.y);assert.equal(entry.x,exit.x);
   assert.ok(i===0?entry.x<=-175:entry.x>=1536+175,'whole actor clears the stage before removal');
-  assert.equal(atLedge.settled,true);assert.ok(atLedge.y<entry.y);
+  assert.equal(atLedge.settled,true);assert.equal(atLedge.y,OFFICE_AISLE_FLOOR_Y);assert.equal(entry.y,atLedge.y);
   assert.ok(i===0?atLedge.hand.x>atLedge.x:atLedge.hand.x<atLedge.x);
   assert.equal(coffeePlacement(.15,i).settled,false);
   assert.equal(coffeePlacement(.84,i).settled,false);

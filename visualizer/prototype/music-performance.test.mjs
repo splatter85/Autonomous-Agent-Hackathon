@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 import {PERFORMANCE_ROUTINES,PERFORMANCE_ENTRANCES,PERFORMANCE_FORMATIONS,makePerformanceScore,samplePerformanceScore,createMusicPerformance} from './music-performance.mjs';
 
 const clock=(beat,extra={})=>({trackId:'track',deckId:'one',genre:'boy-band',beat,position:beat*.5,bpm:120,confidence:.95,playing:true,...extra});
@@ -45,7 +46,7 @@ test('every count, entrance and formation preserves slot order and floor contact
         actors.forEach((a,i)=>{
           assert.equal(a.opacity,1,'travel never changes actor opacity');
           if(i)assert.ok(a.x-actors[i-1].x>50,`${routineId} ${formation} ${entrance} count ${count} at ${b}: slot overlap`);
-          if(b>=8&&b<plan.totalBeats-8)assert.ok(a.y>=527.5&&a.y<=530.25,'standing mark misses the painted rear floor');
+          if(b>=8&&b<plan.totalBeats-8)assert.ok(Math.abs(a.y-OFFICE_AISLE_FLOOR_Y)<2.5,'standing mark misses the floor behind the countertop');
           if(a.walking){
             assert.equal(a.wheels,null);
             assert.ok(a.feet.some(f=>f.planted));

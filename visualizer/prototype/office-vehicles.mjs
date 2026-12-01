@@ -1,5 +1,6 @@
 // Original rear-aisle actors. The existing desk mask owns floor occlusion.
 import {CART_STORY, cartComedyFrame} from './office-comedy.mjs';
+import {BACKGROUND_COLLEAGUE_SCALE,OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 const NS='http://www.w3.org/2000/svg',clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);};
 export const VEHICLE_DURATION=Object.freeze({cleaner:14000,'delivery-cart':14500});
 export const VEHICLE_KINDS=Object.freeze(Object.keys(VEHICLE_DURATION));
@@ -8,12 +9,12 @@ export function vehicleFrame(kind,progress){
  const t=clamp(progress);
  if(kind==='cleaner'){
   const out=ease((t-.05)/.33),back=ease((t-.62)/.33),turn=ease((t-.52)/.10),sweep=t>=.38&&t<.52?12*Math.sin(Math.PI*(t-.38)/.14)**2:0,x=dock+(cleaning-dock)*(out-back)+sweep;
-  return {x,y:550,phase:t<.05?'docked':t<.38?'departure':t<.52?'cleaning':t<.62?'turn':t<.95?'return':'docking',
+  return {x,y:OFFICE_AISLE_FLOOR_Y,phase:t<.05?'docked':t<.38?'departure':t<.52?'cleaning':t<.62?'turn':t<.95?'return':'docking',
    facing:turn<.5?-1:1,width:1-.36*Math.sin(Math.PI*turn),wheel:(x-dock)/8*180/Math.PI,visible:x>=1350&&x<=1500,complete:t>=.98};
  }
  if(kind!=='delivery-cart')throw RangeError('Unknown office vehicle');
  const x=entry+(stop-entry)*ease(t/.43)+(exit-stop)*ease((t-.57)/.43);
- return {x,y:550,phase:t<.43?'entry':t<.57?'stop':'exit',facing:1,width:1,wheel:(x-entry)/10*180/Math.PI,
+ return {x,y:OFFICE_AISLE_FLOOR_Y,phase:t<.43?'entry':t<.57?'stop':'exit',facing:1,width:1,wheel:(x-entry)/10*180/Math.PI,
   visible:(x>=470&&x<=550)||(x>=1320&&x<=1500),complete:t>=.98};
 }
 function n(p,tag,a={}){const e=p.ownerDocument.createElementNS(NS,tag);for(const [k,v]of Object.entries(a))e.setAttribute(k,String(v));p.append(e);return e;}
@@ -99,8 +100,8 @@ export function mountOfficeVehicle(parent,kind,{onCue=()=>{}}={}){
  if(story)actor.g.setAttribute('data-office-story',CART_STORY);
  return {sample(task,context={}){
   const f=story?cartComedyFrame(task.progress,task.variant,context.character,context.pose):vehicleFrame(kind,task.progress);
-  last=f;actor.g.setAttribute('transform','translate('+f.x+' '+f.y+')');actor.g.setAttribute('data-vehicle-phase',f.phase);actor.body.setAttribute('transform','scale('+f.width+' 1)');
-  for(const w of actor.wheels)w.setAttribute('transform','rotate('+f.wheel+')');if(actor.sensor)actor.sensor.setAttribute('cx',f.facing*5);if(actor.brush)actor.brush.setAttribute('cx',f.facing*19);
+  last=f;actor.g.setAttribute('transform','translate('+f.x+' '+f.y+') scale('+BACKGROUND_COLLEAGUE_SCALE+')');actor.g.setAttribute('data-vehicle-phase',f.phase);actor.body.setAttribute('transform','scale('+f.width+' 1)');
+  for(const w of actor.wheels)w.setAttribute('transform','rotate('+(f.wheel/BACKGROUND_COLLEAGUE_SCALE)+')');if(actor.sensor)actor.sensor.setAttribute('cx',f.facing*5);if(actor.brush)actor.brush.setAttribute('cx',f.facing*19);
   for(const [at,until,name,key,endX]of beats)if(!played.has(key)&&task.progress>=at&&task.progress<until){played.add(key);onCue(name,{id:'vehicle-'+task.id+'-'+key,x:f.x,endX:endX??f.x,intensity:.5,decorative:true});}
   if(story){
    if(f.phase==='stop'&&f.visible)stoppedInView=true;
@@ -122,8 +123,8 @@ export function mountOfficeVehicle(parent,kind,{onCue=()=>{}}={}){
   if(actor.sensor)actor.sensor.setAttribute('cx',target>x?5:-5);
   return {sample(time){
    const u=clamp((time-now)/duration),pos=x+(target-x)*ease(u);
-   actor.g.setAttribute('transform','translate('+pos+' 550)');
-   for(const w of actor.wheels)w.setAttribute('transform','rotate('+(startWheel+(pos-x)/radius*180/Math.PI)+')');
+   actor.g.setAttribute('transform','translate('+pos+' '+OFFICE_AISLE_FLOOR_Y+') scale('+BACKGROUND_COLLEAGUE_SCALE+')');
+   for(const w of actor.wheels)w.setAttribute('transform','rotate('+((startWheel+(pos-x)/radius*180/Math.PI)/BACKGROUND_COLLEAGUE_SCALE)+')');
    if(u>=1){actor.g.remove();return false;}return true;
   },remove:()=>actor.g.remove()};
  }};

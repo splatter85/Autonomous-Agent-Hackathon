@@ -1,6 +1,6 @@
 // The optional supervisor reacts only to a witnessed, existing comic beat.
 // All dialogue is ordinary office fiction; it cannot influence desk work or counts.
-import {BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
+import {BACKGROUND_COLLEAGUE_SCALE,OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 import {mountBoss} from './office-boss.mjs';
 export const BELL_LINES=Object.freeze([
  'That was not the lunch bell.','I said clear your queue, not the room.','Fantastic. My coffee has a lid now.',
@@ -39,7 +39,7 @@ export function createPopOfficeReaction(scene,random=Math.random,overlay=scene.o
    Object.assign(active,{root,boss,bubble,height:h});
   }
   const enter=ease((e-1150)/1200),exit=ease((e-6100)/1620),turn=ease((e-5650)/450);
-  const x=1630-652*enter+652*exit,y=538-.5*Math.sin(x/10),talk=e>=2420&&e<5900;
+  const x=1630-652*enter+652*exit,y=OFFICE_AISLE_FLOOR_Y,talk=e>=2420&&e<5900;
   active.boss.set({x,y,scale:.88*BACKGROUND_COLLEAGUE_SCALE,travel:x-1630,turn,point:talk?.55:0,reprimand:talk?.5+.25*Math.sin(e*.012):0,look:talk?-.6:0});
   active.bubble.setAttribute('visibility',talk?'visible':'hidden');active.bubble.setAttribute('transform','translate('+(x-36)+' '+(y-145*BACKGROUND_COLLEAGUE_SCALE-active.height)+')');
  }

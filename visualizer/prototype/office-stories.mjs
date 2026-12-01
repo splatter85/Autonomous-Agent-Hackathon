@@ -1,6 +1,6 @@
 // One optional, finite office performance. The application owns time, work facts and the rig.
 import {smoothstep} from './motion.js';
-import {BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
+import {BACKGROUND_COLLEAGUE_SCALE,OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 let storyPaintSerial=0;
 
 export const SMOKE_STORY='smoke-break';
@@ -307,7 +307,7 @@ export function createOfficeStories({scene,mountBoss,onCue=()=>{},cancelCues=()=
       const q=t-(s.voiceAt??Infinity);
       const syllable=(start,length)=>ease(q,start,start+15)*(1-ease(q,start+length-60,start+length));
       const voice=Math.max(syllable(0,173),syllable(205,173),syllable(410,280));
-      art.boss.set({x:bellX,y:536,scale:.79*BACKGROUND_COLLEAGUE_SCALE,travel:bellX-1630,
+      art.boss.set({x:bellX,y:OFFICE_AISLE_FLOOR_Y,scale:.79*BACKGROUND_COLLEAGUE_SCALE,travel:bellX-1630,
         turn:ease(t,BELL_TURN_START,BELL_DEPART),
         point:ease(t,10840,11440)*(1-ease(t,13400,14060)),reprimand:reprimand*(.32+.68*voice)});
     }
