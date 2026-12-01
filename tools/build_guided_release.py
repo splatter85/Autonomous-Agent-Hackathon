@@ -15,6 +15,8 @@ import tempfile
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 import subprocess
 
+import native_setup_builder as native
+
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = 'd7a44483416a4d617fc6b55a6d7a768f76104573'
 POLICY = 'release/guided-package.json'
@@ -85,6 +87,19 @@ def verify(path, commit, expected_archive_hash=None, required=DEFAULT_REQUIRED):
                 need(info.file_size == row['bytes'], 'Wrong size: ' + name)
                 with z.open(info) as member:
                     need(hashlib.file_digest(member, 'sha256').hexdigest() == row['sha256'], 'Wrong bytes: ' + name)
+            bootstrap = manifest.get('nativeBootstrap')
+            if bootstrap is None:
+                need(native.EXE not in names, 'Native executable lacks release metadata.')
+            else:
+                need(isinstance(bootstrap, dict) and bootstrap.get('profile') == native.PROFILE
+                     and bootstrap.get('entry') == native.EXE and bootstrap.get('generator') == native.BUILDER
+                     and bootstrap.get('signature') == 'unsigned-preview'
+                     and native.EXE in files and set(native.INPUTS) <= files.keys()
+                     and files['README.md'].get('sourcePath') == native.GUIDE
+                     and re.fullmatch('[a-f0-9]{64}', bootstrap.get('compilerSha256') or '')
+                     and bootstrap.get('inputSha256') == {name: files[name]['sha256'] for name in native.INPUTS}
+                     and native.gui_pe(z.read(native.EXE)),
+                     'Native bootstrap metadata or executable is not valid.')
             view_bytes = z.read(VIEWER)
             viewer = json.loads(view_bytes)
             need(viewer.get('profile') == 'agent-visualizer.static-release.v1' and
@@ -98,15 +113,17 @@ def verify(path, commit, expected_archive_hash=None, required=DEFAULT_REQUIRED):
                 need(all(outer[k] == row[k] for k in ('bytes', 'sha256', 'gitBlob')), 'Viewer member differs: ' + n)
     return {'status': 'verified-package-bytes', 'sourceCommit': commit, 'zipSha256': archive_hash,
             'viewerSha256': digest(view_bytes), 'fileCount': len(names),
-            'liveInstall': 'not exercised by artifact verification'}
+            'liveInstall': 'not exercised by artifact verification',
+            **({'nativeBootstrap': bootstrap['signature']} if bootstrap else {})}
 
 
-def build(commit, output):
+def build(commit, output, *, native_bootstrap=False):
     need(PIN.fullmatch(commit) and commit != FROZEN, 'Use a full post-submission commit, not the frozen tag.')
     need(git('rev-parse', 'HEAD^{commit}').decode().strip() == commit, 'Check out the selected revision first.')
     git('merge-base', '--is-ancestor', FROZEN, commit)
-    for source in ('tools/build_guided_release.py', 'tools/export_contest_release.py',
-                   'visualizer/export_viewer.py', 'tools/push_gate.py'):
+    dependencies = ('tools/build_guided_release.py', 'tools/export_contest_release.py',
+                    'visualizer/export_viewer.py', 'tools/push_gate.py')
+    for source in dependencies + ((native.BUILDER,) if native_bootstrap else ()):
         need((ROOT / source).read_bytes().replace(b'\r\n', b'\n') ==
              commit_blob(commit, source).replace(b'\r\n', b'\n'), 'Uncommitted packager dependency: ' + source)
 
@@ -121,6 +138,9 @@ def build(commit, output):
     mapping = base.selected_paths(commit, json.loads(original))
     mapping.update((p, p) for p in policy['files'])
     mapping.update(policy['mappedFiles'])
+    if native_bootstrap:
+        mapping.update((p, p) for p in native.INPUTS)
+        mapping['README.md'] = native.GUIDE
     tree = {}
     for row in git('ls-tree', '-rz', commit).split(b'\0'):
         if row:
@@ -154,6 +174,13 @@ def build(commit, output):
     manifest = {'profile': 'agentdesk.contest-release.v1', 'distribution': 'post-submission-guided',
                 'sourceCommit': commit, 'originalContestCommit': FROZEN, 'policySha256': digest(original),
                 'guidedPolicySha256': digest(extension), 'viewerManifestSha256': digest(viewer_bytes), 'files': entries}
+    if native_bootstrap:
+        native_bytes, native_meta = native.build(content)
+        need(native.EXE not in content, 'Native bootstrap path collides with an existing member.')
+        content[native.EXE] = native_bytes
+        entries[native.EXE] = {'generatedBy': native.BUILDER, 'sourceCommit': commit,
+                               'bytes': len(native_bytes), 'sha256': digest(native_bytes)}
+        manifest['nativeBootstrap'] = native_meta
     content[MANIFEST] = (json.dumps(manifest, indent=2, sort_keys=True) + '\n').encode()
     user, host = scanner.user_path_pattern(), scanner.host_pattern()
     for name, data in content.items():
@@ -189,10 +216,15 @@ if __name__ == '__main__':
     mode.add_argument('--verify', type=Path, metavar='ZIP')
     arg.add_argument('--commit', required=True, help='Expected full post-submission Git SHA')
     arg.add_argument('--sha256', help='Trusted digest for an existing ZIP; meaningful with --verify')
+    arg.add_argument('--native-bootstrap', action='store_true',
+                     help='build an opt-in unsigned Windows first-window preview')
     a = arg.parse_args()
+    if a.native_bootstrap and not a.build:
+        arg.error('--native-bootstrap is only for --build')
     if a.build and a.sha256:
         arg.error('--sha256 is only for --verify')
     try:
-        print(json.dumps(build(a.commit, a.build) if a.build else verify(a.verify, a.commit, a.sha256), indent=2))
+        print(json.dumps(build(a.commit, a.build, native_bootstrap=a.native_bootstrap)
+                         if a.build else verify(a.verify, a.commit, a.sha256), indent=2))
     except (ValueError, TypeError, KeyError, OSError, BadZipFile, subprocess.CalledProcessError) as failure:
         sys.exit('Guided package failed: ' + str(failure))

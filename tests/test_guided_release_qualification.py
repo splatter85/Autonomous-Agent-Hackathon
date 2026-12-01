@@ -37,6 +37,7 @@ class ArchiveQualification(unittest.TestCase):
         git('commit', '--allow-empty', '-qm', 'synthetic frozen baseline')
         self.freeze = git('rev-parse', 'HEAD')
         for name in ('tools/build_guided_release.py', 'tools/export_contest_release.py',
+                     'tools/native_setup_builder.py',
                      'tools/push_gate.py', 'visualizer/export_viewer.py'):
             write(name, (HERE / name).read_bytes())
         sources = sorted(set(pkg.DEFAULT_REQUIRED) - {pkg.VIEWER, 'visualizer/prototype/index.html'})
