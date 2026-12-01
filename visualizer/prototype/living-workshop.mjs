@@ -13,6 +13,7 @@ import {createRocketPerformance,ROCKET_MS} from './rocket-performance.mjs';
 import {BIRTHDAY_DISCOVERY_PROGRESS} from './entertainment-director.mjs';
 
 import {GROUNDED,createGroundedOffice,variantDeck} from './grounded-office.mjs';
+import {COPIER_ART,COPIER_ORIGIN,COPIER_PLINTH_Y} from './copier-incident.mjs';
 import {createPopOfficeReaction} from './office-pop-reaction.mjs';
 
 const NS='http://www.w3.org/2000/svg';
@@ -185,8 +186,8 @@ function handTo(actor,side,world,origin,weight=1){
 const OFFICE_SCALE=1.8;
 // Register the cabinet by its plinth, not by its top. The two measured ledges
 // use the same asset-local coordinates as the hidden coffee-grip markers.
-const copierArt={x:-58,y:-147.7,width:116,height:116*667/500};
-const coffeeSet={x:540,y:548,scale:.82*OFFICE_SCALE,people:[540-62*OFFICE_SCALE,540+60*OFFICE_SCALE],
+const copierArt=COPIER_ART;
+const coffeeSet={...COPIER_ORIGIN,travelY:548,people:[540-62*OFFICE_SCALE,540+60*OFFICE_SCALE],
  pads:[[.245,.111],[.903,.106]].map(([u,v])=>[copierArt.x+u*copierArt.width,copierArt.y+v*copierArt.height])};
 const COFFEE_ACTOR_SCALE=.69*OFFICE_SCALE*BACKGROUND_COLLEAGUE_SCALE;
 const COFFEE_OFFSTAGE=180;
@@ -197,7 +198,7 @@ export function coffeePlacement(t,i){
  const [padX,padY]=coffeeSet.pads[i];
  // The left coffee station is tucked slightly farther back, making the
  // low mug readable above the foreground intake without lifting the arm.
- return {mark,entry,x:mark+(entry-mark)*(1-enter+leave),y:coffeeSet.y-(i?30:42)*depth,
+ return {mark,entry,x:mark+(entry-mark)*(1-enter+leave),y:coffeeSet.travelY-(i?30:42)*depth,
   scale:COFFEE_ACTOR_SCALE,angle:(i?-3:4)*depth,enter,leave,settled:enter===1&&leave===0,
   hand:{x:coffeeSet.x+padX*coffeeSet.scale,y:coffeeSet.y+padY*coffeeSet.scale}};
 }
@@ -414,7 +415,8 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  }});
  // The copier belongs to the room, independently of transient colleague visits.
  const fixtures=node(scene.officeLayer,'g',{'data-life-layer':'fixtures','aria-hidden':'true'});
- const machine=copier(fixtures);move(machine,coffeeSet.x,coffeeSet.y,coffeeSet.scale);
+ node(fixtures,'ellipse',{'data-copier-plinth-shadow':'',cx:COPIER_ORIGIN.x+4,cy:COPIER_PLINTH_Y+1,rx:76,ry:2.4,fill:'#29211a',opacity:.30});
+ const machine=copier(fixtures);move(machine,COPIER_ORIGIN.x,COPIER_ORIGIN.y,COPIER_ORIGIN.scale);
  const rear=node(scene.officeLayer,'g',{'data-life-layer':'rear','aria-hidden':'true'});
  const grounded=createGroundedOffice({scene,svg,onCue,cancelCues:onCancelStory});
  const front=node(scene.propsLayer,'g',{'data-life-layer':'celebration','aria-hidden':'true'});

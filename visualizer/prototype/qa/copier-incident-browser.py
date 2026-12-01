@@ -56,6 +56,23 @@ try:
             m=document.querySelector('#workstation').getScreenCTM().inverse().multiply(n.getScreenCTM()),tip=new DOMPoint(14,-7).matrixTransform(m);
             const b=copierProof.snapshot().button;return Math.hypot(tip.x-b.x,tip.y-b.y)}""")
             assert diff<1.4, ('button registration',diff)
+            ground=page.evaluate("""()=>{
+              const svg=document.querySelector('#workstation'), stage=svg.querySelector('[data-copier-incident]');
+              const project=(el,x=0,y=0)=>new DOMPoint(x,y)
+                .matrixTransform(svg.getScreenCTM().inverse().multiply(el.getScreenCTM()));
+              const rig=stage.querySelector('[data-colleague]');
+              const soles=[...rig.querySelectorAll('[data-colleague-shoe]')].map(shoe=>project(shoe).y);
+              const shoulder=project(stage.querySelector('[data-colleague-shoulder="right"]')).y,
+                    elbow=project(stage.querySelector('[data-colleague-elbow="right"]')).y;
+              const shadow=project(stage.querySelector('[data-copier-contact-shadow]')).y;
+              const copier=svg.querySelector('[data-copier-photo]'), n=key=>Number(copier.getAttribute(key));
+              const plinth=project(copier,n('x')+.29*n('width'),n('y')+n('height')*650/667).y;
+              return {soles,shadow,plinth,elbow,shoulder,scaled:rig.getCTM().a/stage.getCTM().a};
+            }""")
+            assert all(ground['plinth']+2<sole<530 for sole in ground['soles']), ground
+            assert all(abs(sole-ground['shadow'])<.05 for sole in ground['soles']), ground
+            assert ground['elbow']>ground['shoulder']+2, ground
+            assert abs(ground['scaled']-1.22*1.20)<.005, ground
         if idx==5:
             assert s['sheets']>=8 and s['workerTurn']>.95
             assert page.locator('[data-copier-swivel=seat]').count()==1

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import {copierFrame,copierSheet,COPIER_INCIDENT} from '../copier-incident.mjs';
+import {copierFrame,copierSheet,COPIER_INCIDENT,COPIER_AISLE_FLOOR,COPIER_PLINTH_Y} from '../copier-incident.mjs';
 assert.deepEqual(COPIER_INCIDENT.variants,['overrun']);
+assert(COPIER_PLINTH_Y+2<COPIER_AISLE_FLOOR&&COPIER_AISLE_FLOOR<530,'The copier and shoes must meet the visible aisle before the foreground desk lip');
 assert.equal(copierFrame(-1),null);assert.equal(copierFrame(1),null);
 assert.equal(copierFrame(NaN),null);
 for (const t of [0,.12,.235,.275,.39,.44,.75,.99])assert.equal(copierFrame(t).turn,0, 'No chair turns for routine copy activity');
@@ -15,6 +16,7 @@ assert(copierSheet(0,.82).grounded&&copierSheet(15,.82).grounded);
 const landed=Array.from({length:16},(_,i)=>copierSheet(i,.86));
 assert(new Set(landed.map(p=>Math.round(p.x))).size>10);
 assert(landed.some(p=>p.x<470)&&landed.some(p=>p.x>630));
+assert(landed.every(p=>p.y>=COPIER_AISLE_FLOOR&&p.grounded),'No pages settle on the cabinet face');
 for(let n=0;n<1000;n++){
  const t=n/1000,f=copierFrame(t);assert(Number.isFinite(f.x+f.head+f.lean+f.turn));
  for(let i=0;i<16;i++){const p=copierSheet(i,t);if(p)assert(Number.isFinite(p.x+p.y+p.angle+p.curl+p.thickness)&&p.opacity>=0&&p.opacity<=1);}
