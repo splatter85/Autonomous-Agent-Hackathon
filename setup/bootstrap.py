@@ -41,8 +41,10 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / 'setup'))
 sys.path.insert(0, str(REPO / 'tools'))
 sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
+import guided_mailpit
 from intake_identity import intake_profile
 from shown_path import shown_path  # noqa: E402
 TESTED_HERMES = '0.23.4'
@@ -397,10 +399,12 @@ def judge_compose_project(desk: Path, *, legacy: str) -> str:
     return f'agent-desk-judge-{suffix}'
 
 
-def next_steps(desk: Path, ports, project: str = PROJECT) -> str:
+def next_steps(desk: Path, ports, project: str | None = None) -> str:
     py = py_command()
     d = desk.as_posix()
     http = f'http://{ports["http"]}' if ports else 'MAILPIT_HTTP'
+    compose_stop = (f'Stop the email sandbox: docker compose -p {project} -f "{COMPOSE.as_posix()}" down\n'
+                    if project and ports else '')
     return f"""
 Python for every step below: {sys.executable}
 Next steps, in order (run them from any folder; all paths are absolute):
@@ -427,8 +431,7 @@ Status : {py} {script('runtime/ethos/monitor.py')} --root "{d}" --status
 STOP   : {py} {script('runtime/ethos/objectives.py')} --root "{d}" stop --reason "owner stop"
 Stop the processes: {py} {script('runtime/ethos/monitor.py')} --root "{d}" --stop   and
                     {py} {script('runtime/ethos/inbox.py')} --root "{d}" stop
-Stop the email sandbox: docker compose -p {project} -f "{COMPOSE.as_posix()}" down
-Check this checkout (changes nothing): Setup.cmd --verify
+{compose_stop}Check this checkout (changes nothing): Setup.cmd --verify
 """
 
 
@@ -561,12 +564,12 @@ def main(argv=None):
                     help='desk folder (default: agentware-desk next to this checkout)')
     ap.add_argument('--cwd', default=None, help='folder a relative --desk is resolved against (Setup.cmd passes the caller folder)')
     ap.add_argument('--dry-run', action='store_true', help='check and report; create, install and start nothing')
-    ap.add_argument('--no-mailpit', action='store_true', help='skip Docker and the email sandbox')
+    ap.add_argument('--no-mailpit', action='store_true', help='skip the local email sandbox')
     ap.add_argument('--verify', action='store_true', help='check everything and run both unit suites; change nothing')
     ap.add_argument('--smtp-port', type=int, default=None,
-                    help='publish Mailpit SMTP on this loopback port (default: Docker picks a free one)')
+                    help='publish Mailpit SMTP on this loopback port (default: pick a free port)')
     ap.add_argument('--http-port', type=int, default=None,
-                    help='publish the Mailpit web/API on this loopback port (default: Docker picks a free one)')
+                    help='publish the Mailpit web/API on this loopback port (default: pick a free port)')
     ap.add_argument('--compose-project', default=None,
                     help=f'Mailpit Compose project (default {PROJECT}, or AGENTWARE_COMPOSE_PROJECT); a second desk '
                          'on this machine needs its own name and ports')
@@ -616,15 +619,22 @@ def main(argv=None):
             stream.reconfigure(errors='replace')
     step = 'Python'
     try:
-        todo = preflight(args.no_mailpit)
-        if len(todo) > 1:  # one gap is reported by its own step; several are listed together first
-            print(f'Preflight: {len(todo)} prerequisites are missing. Fix them together:')
-            for line in todo:
-                print(f'      - {line}')
         desk = Path(args.desk)
         if not desk.is_absolute():
             desk = Path(args.cwd or os.getcwd()) / desk
         desk = desk.resolve()
+        if args.explicit_project and not args.no_mailpit and (desk / guided_mailpit.PORTABLE_STATE).exists():
+            ap.error("this desk already has a portable Mailpit; omit --compose-project")
+        compose = not args.no_mailpit and guided_mailpit.uses_compose(
+            desk, requested=args.explicit_project or bool(os.environ.get('AGENTWARE_COMPOSE_PROJECT')))
+        if compose and not args.explicit_project and (desk / guided_mailpit.COMPOSE_STATE).is_file():
+            args.compose_project = judge_compose_project(desk, legacy=args.compose_project)
+            args.explicit_project = True
+        todo = preflight(not compose)
+        if len(todo) > 1:  # one gap is reported by its own step; several are listed together first
+            print(f'Preflight: {len(todo)} prerequisites are missing. Fix them together:')
+            for line in todo:
+                print(f'      - {line}')
         print(f'[1/6] Python {check_python()} ok')
         if args.verify:
             step = 'verify'
@@ -636,9 +646,11 @@ def main(argv=None):
         print(f'[3/6] Hermes {check_hermes()} ok')
         step = 'Docker'
         if args.no_mailpit:
-            print('[4/6] Docker skipped (--no-mailpit)')
+            print('[4/6] Mailpit skipped (--no-mailpit)')
+        elif compose:
+            print(f'[4/6] Docker {check_docker()} ok (existing or explicitly selected Compose mailbox)')
         else:
-            print(f'[4/6] Docker {check_docker()} ok')
+            print('[4/6] Portable Windows Mailpit selected')
         step = 'Desk'
         if desk == REPO or REPO in desk.parents:
             raise SetupError('Desk', f'{desk} is inside the repository checkout', 'choose a desk outside it with --desk')
@@ -661,12 +673,18 @@ def main(argv=None):
         ports = None
         if args.no_mailpit or args.dry_run:
             print('[6/6] Mailpit not started (%s)' % ('--no-mailpit' if args.no_mailpit else 'dry run'))
-        else:
+        elif compose:
             ports = start_mailpit(args.smtp_port, args.http_port, args.compose_project, desk,
                                   explicit_project=args.explicit_project)
             print(f'[6/6] Mailpit (Compose project {args.compose_project}) up on loopback: '
                   f'http {ports["http"]}, smtp {ports["smtp"]}')
             print(f'      Mail endpoints: {write_mail_config(desk, ports)}')
+        else:
+            try:
+                ports = guided_mailpit.ensure_desk(desk, args.smtp_port, args.http_port, install=True)
+            except guided_mailpit.MailpitError as err:
+                raise SetupError('Mailpit', str(err), 'rerun setup for this desk') from None
+            print(f'[6/6] Portable Mailpit up on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
         if args.dry_run:
             print('      Shortcuts: would make Launch Desk and Stop Desk in the desk folder'
                   + (' and on the Desktop' if args.desktop_shortcut else ''))
@@ -675,7 +693,7 @@ def main(argv=None):
         if args.start and not args.dry_run:
             print('SETUP OK: prerequisites passed and the desk is prepared. Starting the desk (--start).', flush=True)
             return start_desk(desk, args)
-        print(next_steps(desk, ports, args.compose_project))
+        print(next_steps(desk, ports, args.compose_project if compose else None))
         if args.start:
             print(start_plan(desk, args))
         if args.dry_run:

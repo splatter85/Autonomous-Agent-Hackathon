@@ -25,7 +25,7 @@ MANIFEST = 'contest-release.json'
 VIEWER = 'visualizer/viewer-release.json'
 PIN = re.compile('[0-9a-f]{40}')
 DEFAULT_REQUIRED = ('Start Agent Desk Setup.cmd', 'Setup.cmd', 'README.md', 'setup/guided_setup.py', 'setup/guided_runtime.py',
-                    'setup/guided_codex.py', 'codex/Setup.cmd', 'codex/tools/guided_native.py',
+                    'setup/guided_codex.py', 'setup/guided_mailpit.py', 'codex/Setup.cmd', 'codex/tools/guided_native.py',
                     'visualizer/prototype/index.html', VIEWER)
 
 

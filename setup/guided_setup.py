@@ -76,7 +76,7 @@ def apply_setup_icon(root):
 # excluded because it can contain local paths, authorization material or chat text.
 HELP_STEPS = {
     'setup': 'Opening the setup wizard',
-    'docker': 'Finding a responding Docker engine for Hermes',
+    'docker': 'Checking the existing desk’s Docker mailbox',
     'hermes-app': 'Finding the installed Hermes application and native command',
     'python-packages': 'Preparing the pinned Agent Desk Python dependencies',
     'hermes-gateway': 'Checking the native Hermes gateway',
@@ -274,9 +274,8 @@ def continue_plan(desk):
 
 def preflight(progress):
     refresh_path()
-    progress('Checking Docker…')
     checks = judge.Prerequisites(SimpleNamespace(allow_other_hermes=False), run=silent_run)
-    if not checks.docker():
+    if judge.guided_mailpit.uses_compose(DESK) and not checks.docker():
         _, issue, _ = checks.first_gap()
         raise Blocked('Docker is not ready', f'{issue}\n\nInstall or open Docker Desktop. When it says the engine is running, click Check again.', docker_action(), step='docker')
     progress('Checking your Hermes installation…')
@@ -366,8 +365,8 @@ class Wizard:
         self.heading('Set up Agent Desk', 'Choose where your desk will run. You can set up one or both using your existing sign-in.')
         selections = {name: tk.BooleanVar(value=(name == 'Hermes')) for name in ('Hermes', 'Codex')}
         for name, description in (
-            ('Hermes', 'Uses Hermes and Docker Desktop.'),
-            ('Codex', 'Uses the Codex app and portable Mailpit. No Docker required.'),
+            ('Hermes', 'Uses Hermes and a dedicated local mailbox.'),
+            ('Codex', 'Uses the Codex app and a dedicated local mailbox.'),
         ):
             ttk.Checkbutton(self.frame, text=name, variable=selections[name], command=lambda: update()).grid(sticky='w', pady=(6, 0))
             ttk.Label(self.frame, text=description).grid(sticky='w', padx=20, pady=(0, 10))

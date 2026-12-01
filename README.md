@@ -1,5 +1,11 @@
 # Agent Desk
 
+Open this folder with your agent and give it this request.
+
+> Get Agent Desk working. Run the included test shipment and show me the discrepancy report and the reply in the original email thread. Ask me if you need me to sign in or approve the sample.
+
+Use your existing Hermes or Codex sign-in and the local synthetic sample. For manual setup, follow the Windows steps below.
+
 A synthetic shipment lands by email or at the receiving desk. **Intake** reads it and makes a work order. The **Worker** checks the packing slip against the purchase order and dock count, writes a report and, when called for, replies in the local sandbox. **Director** advises; **Continuity** watches for stalls. The live Viewer lets you open the input and the actual finished work.
 
 ## Install on Windows
@@ -7,7 +13,7 @@ A synthetic shipment lands by email or at the receiving desk. **Intake** reads i
 **Using this post-submission branch? Extract the whole folder, then double-click `Start Agent Desk Setup.cmd` at its top level.** Do not launch the static Viewer, run an inner setup script, or copy just the launcher to the desktop. Keep the extracted folder where you plan to use it.
 
 1. **Pick Hermes, Codex, or both.** Use your already signed-in harness. Choosing both configures two separate desks with one model-selection screen per harness; it does not combine their jobs.
-2. **Follow the prerequisite screen.** The wizard needs 64-bit Python 3.12+ with Tcl/Tk. Hermes uses Docker Desktop for its local test mailbox; use **Get Docker Desktop** or **Open Docker Desktop**, wait for its engine, then **Check again**. Setup attempts to start Hermes and its gateway if needed. Codex uses portable Mailpit, not Docker. Complete any required sign-in in the harness itself, never in this installer. Live model use can count against your provider allowance.
+2. **Follow the prerequisite screen.** The wizard needs 64-bit Python 3.12+ with Tcl/Tk. New Hermes and Codex desks use the same verified portable Mailpit executable, with separate local mailboxes. Setup attempts to start Hermes and its gateway if needed. Complete any required sign-in in the harness itself, never in this installer. Live model use can count against your provider allowance.
 3. **Pick models for all four roles.** Select a cost preset or set each role’s **model** and **thinking** separately. Only use combinations offered by that harness. On Hermes, **Work Intake is a separate role** even if it isn’t in your default chat sidebar. Reopening an enrolled Hermes desk preserves its original choices.
 4. **Check a job, not just the welcome screen.** Follow the chosen harness’s readiness and approval steps. When you see **Codex is ready for handoff**, use **Copy setup prompt** and **Open Codex project**, then paste the prompt into the included `codex` subfolder opened as a **local project**, not into the outer download folder or an unrelated chat. The handoff alone does not start the desk. On a ready, isolated demo desk, start work, send **one** sample, and open its completed Work row. Check the input, receiving report, and one same-thread sandbox reply. Use **Stop Desk** when done; closing the Viewer alone does not stop work already admitted.
 

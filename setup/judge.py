@@ -48,6 +48,7 @@ sys.path.insert(0, str(REPO / 'runtime' / 'ethos'))
 sys.path.insert(0, str(REPO / 'setup'))
 import bootstrap  # noqa: E402  (standard library only: safe before the packages are checked)
 import launch  # noqa: E402
+import guided_mailpit  # noqa: E402
 from shown_path import command_path, shown_path  # noqa: E402
 
 CMD_NAME = 'Start Agent Desk (Hermes).cmd'
@@ -286,7 +287,8 @@ class Prerequisites:
     def run_all(self) -> bool:
         python = self.python()
         packages = python and self.packages()  # installs the pinned packages; the gateway probe needs them
-        docker = self.docker()
+        mailpit = (self.docker() if getattr(self.args, 'legacy_mailpit', True)
+                   else self.add('Mailpit', True, 'portable Windows executable; setup verifies it'))
         if not self.hermes():
             return False
         provider = self.provider()
@@ -295,7 +297,7 @@ class Prerequisites:
         else:
             gateway = self.add('Hermes gateway', False, 'not checked yet: '
                                + ('choose the provider first' if not provider else 'the packages are missing'))
-        return python and packages and docker and provider and gateway
+        return python and packages and mailpit and provider and gateway
 
     def lines(self) -> list[str]:
         return [f'  {"ok  " if ok else "MISS"}  {name:<16} {detail}' for name, ok, detail, _ in self.rows]
@@ -426,7 +428,9 @@ def next_action(problems: list[str], desk: Path, rerun: str) -> str:
     if 'Viewer' in first:
         return f'read {logs}/viewer.log in the desk folder, then {rerun}'
     if 'Mailpit' in first or 'mail.json' in first:
-        return f'check that Docker Desktop is running, then {rerun}'
+        if guided_mailpit.uses_compose(desk):
+            return f'check that Docker Desktop is running, then {rerun}'
+        return f'read {logs}/mailpit.log in the desk folder, then {rerun}'
     if 'access problem' in first:
         return f'fix what the role names (its chat in Hermes shows it), then {rerun}'
     if 'enrollment' in first or 'read back' in first:
@@ -504,7 +508,8 @@ def rerun_command(args) -> str:
     command = [CMD_NAME]
     if args.desk_given:
         command += ['--desk', command_path(args.desk)]
-    for flag, value in (('--compose-project', getattr(args, 'compose_project', COMPOSE_PROJECT)),
+    for flag, value in (('--compose-project', getattr(args, 'compose_project', COMPOSE_PROJECT)
+                         if getattr(args, 'legacy_mailpit', True) else None),
                         ('--port', args.port), ('--viewer', getattr(args, 'viewer', None)),
                         ('--viewer-current', getattr(args, 'viewer_current', None)),
                         ('--provider', args.provider), ('--model', args.model),
@@ -523,8 +528,9 @@ def rerun_text(args) -> str:
 
 def setup_args(args):
     """Setup's own argument shape for bootstrap.make_shortcuts and start_args."""
-    return argparse.Namespace(compose_project=getattr(args, 'compose_project', COMPOSE_PROJECT),
-                              explicit_project=True, desktop_shortcut=False,
+    legacy = getattr(args, 'legacy_mailpit', True)
+    return argparse.Namespace(compose_project=getattr(args, 'compose_project', COMPOSE_PROJECT) if legacy else bootstrap.PROJECT,
+                              explicit_project=legacy, desktop_shortcut=False,
                               permissions='full', no_mailpit=False, provider=args.provider, model=args.model,
                               reasoning=args.reasoning, role_plan=getattr(args, 'role_plan', None),
                               timeout=args.timeout, port=args.port,
@@ -532,7 +538,7 @@ def setup_args(args):
 
 
 def prepare(desk: Path, args, page: Page, clock: Clock, pull_image: bool, run=run_cmd):
-    """Setup's deterministic part: desk folders, the Mailpit image, loopback Mailpit, mail.json, shortcuts."""
+    """Prepare the desk folders and the dedicated loopback mailbox."""
     import start
     try:
         launch.refuse_live_desk(desk)  # also by the live desk's Mailpit ports in an existing mail.json
@@ -541,6 +547,15 @@ def prepare(desk: Path, args, page: Page, clock: Clock, pull_image: bool, run=ru
     with clock.step('Desk folders', 'setup'):
         made = bootstrap.prepare_desk(desk, dry_run=False)
     page(f'      desk {shown_path(desk)}: {len(made)} item(s) created, existing files kept')
+    if not getattr(args, 'legacy_mailpit', True):
+        with clock.step('Portable Mailpit', 'setup'):
+            page('      preparing the verified Windows Mailpit ...')
+            try:
+                ports = guided_mailpit.ensure_desk(desk, install=True)
+            except guided_mailpit.MailpitError as err:
+                raise NotReady('Mailpit', str(err), rerun_text(args)) from None
+            page(f'      Portable Mailpit on loopback: http {ports["http"]}, smtp {ports["smtp"]}')
+        return
     if pull_image:
         with clock.step('Mailpit image pull', 'setup'):
             page(f'      pulling {mailpit_image()} (once) ...')
@@ -677,7 +692,7 @@ def parse(argv=None):
     ap.add_argument('--timeout', type=float, default=900, help='seconds to wait for the enrollment turns')
     ap.add_argument('--port', type=int, default=launch.VIEWER_PORT, help='Viewer loopback port')
     ap.add_argument('--compose-project',
-                    help='use a specific Mailpit project; the default is isolated for each fresh desk path')
+                    help='use a legacy Docker Compose mailbox with this project name')
     viewers = ap.add_mutually_exclusive_group()
     viewers.add_argument('--viewer', help='fixed, commit-pinned Viewer export (default: this package visualizer/)')
     viewers.add_argument('--viewer-current', help='shared Viewer release root for normal development viewing')
@@ -700,6 +715,9 @@ def parse(argv=None):
         ap.error('--timeout must be a positive number of seconds')
     args.desk_given = args.desk is not None
     args.desk = Path(args.desk or DEFAULT_DESK).resolve()
+    if args.compose_project is not None and (args.desk / guided_mailpit.PORTABLE_STATE).exists():
+        ap.error("this desk already has a portable Mailpit; omit --compose-project")
+    args.legacy_mailpit = guided_mailpit.uses_compose(args.desk, requested=args.compose_project is not None)
     if args.compose_project is None:
         args.compose_project = bootstrap.judge_compose_project(args.desk, legacy=COMPOSE_PROJECT)
     if not bootstrap.PROJECT_NAME.fullmatch(args.compose_project):
@@ -728,7 +746,7 @@ def main(argv=None) -> int:
     except Exception as exc:  # noqa: BLE001 - gateway, websocket, sqlite, file: a console gets a next step, not a traceback
         outcome = 'not ready'
         page(f'\nNOT READY: {type(exc).__name__}: {exc}\nNEXT STEP: check that Hermes (`hermes gateway status`) and '
-             f'Docker Desktop are running, then {rerun_text(args)}. Details: {launch.LAUNCH_DIR}/launch.log in the '
+             f'the mailbox are ready, then {rerun_text(args)}. Details: {launch.LAUNCH_DIR}/launch.log in the '
              'desk folder.\nNothing more was started. Running it again is safe.')
         return 1
     finally:

@@ -1,5 +1,9 @@
 # Agent Desk · guided Windows setup
 
+Open this folder with your agent and give it this request.
+
+> Get Agent Desk working. Run the included test shipment and show me the discrepancy report and the reply in the original email thread. Ask me if you need me to sign in or approve the sample.
+
 **This is the post-submission installer, not the frozen contest entry.** The ZIP contains the setup files for both harnesses. You do not need a second ZIP.
 
 ## Install on Windows
@@ -7,7 +11,7 @@
 1. In Explorer, right-click the ZIP, choose **Extract All**, and open the extracted folder. Don't run Setup from inside the ZIP. Extract it somewhere you plan to keep it: the Hermes desktop shortcuts depend on that folder. Moving the original folder on the same drive can recover automatically; deleting or replacing it with a new extraction requires shortcut repair.
 2. Double-click **Start Agent Desk Setup.cmd** in that folder. Choose Hermes, Codex, or both. If setup offers an official prerequisite page, finish that install and return to the wizard. Use a 64-bit Python 3.12+ installation with Tcl/Tk. The current ZIP still uses your installed Python; it is not a self-contained Windows installer.
 3. Use the harness you are already signed into. Select the model and requested thinking level for each role. If you pick both harnesses, complete the two selections separately. Never paste an API key into the wizard or a repair prompt.
-4. Follow the route-specific result. Hermes needs a responding Docker engine and its native gateway. Codex needs the exact project open locally and a working, signed-in Codex CLI; if it asks you to hand a prompt to Codex, that is **not** a running desk yet. Your harness may ask for consent. Do not approve unrelated actions.
+4. Follow the route-specific result. Fresh Hermes and Codex desks use the same portable Mailpit executable with separate mailboxes. Hermes needs its native gateway. Codex needs the exact project open locally and a working, signed-in Codex CLI; if it asks you to hand a prompt to Codex, that is **not** a running desk yet. Your harness may ask for consent. Do not approve unrelated actions.
 5. For **Hermes**, reopen with the generated **Launch Desk** shortcut. **Stop Desk** stops new work; closing the Viewer does not. For **Codex**, follow [the native project handoff and sample check](codex/GUIDED.md). The guided Codex route does not automatically attach a live Viewer. In either case, proof is a fresh local job and its output, not an app window.
 
 **Try one Hermes job:** On your isolated test desk, authorize the signed Run shown by setup, then use the single sample command it prints. After the job completes, use its matching `--check` command and open the input and output in the Work drawer. Don't send a second sample just because the first one hasn't appeared yet.

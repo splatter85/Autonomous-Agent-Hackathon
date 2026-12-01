@@ -1,6 +1,9 @@
 import hashlib
 import io
+import json
 import os
+import shutil
+import socket
 from pathlib import Path
 import sys
 import tempfile
@@ -9,7 +12,8 @@ import unittest
 from unittest.mock import Mock, patch
 import zipfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "setup"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "setup"), str(ROOT / "runtime" / "ethos")]
 import guided_mailpit as m
 
 
@@ -112,6 +116,68 @@ class PortableMailpitTests(unittest.TestCase):
         with self.assertRaisesRegex(m.MailpitError, "timed out"):
             m._transfer(src, None, 1, "0" * 64, time.monotonic() - 1)
         src.read1.assert_not_called()
+
+
+class DeskMailboxTests(unittest.TestCase):
+    def setUp(self):
+        self.desk = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.executable = self.desk / "verified.exe"
+        self.launch = self.enterContext(patch.object(m, "_start_desk_mailpit"))
+        self.cache = self.enterContext(patch.object(m, "cached_mailpit", return_value=self.executable))
+        self.install = self.enterContext(patch.object(m, "ensure_mailpit", return_value=self.executable))
+
+    def test_first_setup_pins_two_ports_and_recovery_uses_the_cache(self):
+        self.assertFalse(m.uses_compose(self.desk))
+        first = m.ensure_desk(self.desk, install=True)
+        self.assertTrue(all(address.startswith("127.0.0.1:") for address in first.values()))
+        self.assertNotEqual(first["http"], first["smtp"])
+        self.assertEqual(json.loads((self.desk / "mail.json").read_bytes())["mailpit_http"],
+                         "http://" + first["http"])
+        self.assertEqual(m.ensure_desk(self.desk), first)
+        self.install.assert_called_once_with()
+        self.cache.assert_called_once_with()
+        self.assertFalse(m.uses_compose(self.desk, requested=True))
+
+    def test_legacy_mailbox_and_mismatched_port_records_are_never_adopted(self):
+        config = self.desk / "mail.json"
+        config.write_text("{}", encoding="utf-8")
+        self.assertTrue(m.uses_compose(self.desk))
+        with self.assertRaisesRegex(m.MailpitError, "already has a different mailbox"):
+            m.ensure_desk(self.desk, install=True)
+        self.launch.assert_not_called()
+        config.unlink()
+        m.ensure_desk(self.desk, install=True)
+        config.write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(m.MailpitError, "does not match"):
+            m.ensure_desk(self.desk)
+        self.launch.assert_called_once()
+
+    def test_copied_desk_cannot_adopt_original_mailbox(self):
+        m.ensure_desk(self.desk, install=True)
+        with tempfile.TemporaryDirectory() as directory:
+            copied = shutil.copytree(self.desk, Path(directory) / "copy")
+            with self.assertRaisesRegex(m.MailpitError, "belongs to a different desk"):
+                m.ensure_desk(copied)
+        self.launch.assert_called_once()
+
+    def test_first_failed_spawn_can_choose_new_ports_on_retry(self):
+        self.launch.side_effect = [m.MailpitError("bind collision"), None]
+        with patch.object(m, "_ports", side_effect=[
+                {"http": 42001, "smtp": 42002}, {"http": 43001, "smtp": 43002}]):
+            with self.assertRaisesRegex(m.MailpitError, "bind collision"):
+                m.ensure_desk(self.desk, install=True)
+            self.assertFalse((self.desk / m.PORTABLE_STATE).exists())
+            self.assertFalse((self.desk / "mail.json").exists())
+            self.assertEqual(m.ensure_desk(self.desk, install=True)["http"], "127.0.0.1:43001")
+
+    def test_explicit_port_owned_by_another_process_is_left_alone(self):
+        with socket.socket() as other:
+            other.bind(("127.0.0.1", 0))
+            other.listen()
+            with self.assertRaises(m.MailpitError):
+                m.ensure_desk(self.desk, smtp_port=other.getsockname()[1], install=True)
+        self.launch.assert_not_called()
+        self.assertFalse((self.desk / m.PORTABLE_STATE).exists())
 
 
 if __name__ == "__main__":

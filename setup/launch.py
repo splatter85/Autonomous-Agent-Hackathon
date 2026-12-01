@@ -10,7 +10,7 @@ checkout move, then run these commands with pythonw.
 
 Start, in order; everything already running is reused, never doubled:
   0. refuses the machine's live receiving desk (by folder name or its Mailpit ports);
-  1. Mailpit: the sandbox named by DESK/mail.json, always through setup/bootstrap.py's start_mailpit,
+  1. Mailpit: the dedicated sandbox named by DESK/mail.json, portable or from an older Compose setup,
      which reuses a running one and refuses another desk's mailbox exactly as Setup does;
   2. the Hermes gateways (`hermes [-p PROFILE] gateway ensure`), as enroll.py does;
   3. the Viewer: tools/desk_view.py --serve on loopback port VIEWER_PORT with --mailpit from mail.json;
@@ -591,10 +591,18 @@ def ensure_viewer(desk: Path, port: int, mailpit: str | None, log, spawn=None, a
 # --- Mailpit, gateways and the desk ---------------------------------------------------------------
 
 def ensure_mailpit(desk: Path, args, log) -> str | None:
-    """The Mailpit URL for the Viewer (None without one), started through bootstrap when it is down."""
+    """The desk's verified Mailpit URL for the Viewer (None without a mailbox)."""
     import desk_view
+    import guided_mailpit
     import start
     url = start.read_mail(desk).get('mailpit_http')
+    if not args.no_mailpit and (desk / guided_mailpit.PORTABLE_STATE).exists():
+        try:
+            ports = guided_mailpit.ensure_desk(desk)
+        except guided_mailpit.MailpitError as err:
+            raise LaunchError('Mailpit', str(err), 'reopen Start Agent Desk Setup.cmd to repair the mailbox') from None
+        log(f'Portable Mailpit up: http {ports["http"]}, smtp {ports["smtp"]}')
+        return f'http://{ports["http"]}'
     if args.no_mailpit or not url:
         log('no Mailpit for this desk (' + ('--no-mailpit' if args.no_mailpit else 'no mail.json') + ')')
         return None
@@ -608,8 +616,11 @@ def ensure_mailpit(desk: Path, args, log) -> str | None:
     # recreating it, and it holds the same shared-mailbox guard Setup does (another desk's Mailpit is refused).
     # The ports mail.json names are pinned, so a Mailpit started again after a reboot keeps them.
     smtp, http = mail_ports(start.read_mail(desk))
+    named = args.explicit_project or (desk / guided_mailpit.COMPOSE_STATE).is_file()
+    project = (bootstrap.judge_compose_project(desk, legacy=args.compose_project)
+               if named and not args.explicit_project else args.compose_project)
     try:
-        ports = bootstrap.start_mailpit(smtp, http, args.compose_project, desk, explicit_project=args.explicit_project)
+        ports = bootstrap.start_mailpit(smtp, http, project, desk, explicit_project=named)
     except bootstrap.SetupError as err:
         problem = err.problem
         if 'asked port' in problem:
@@ -619,7 +630,7 @@ def ensure_mailpit(desk: Path, args, log) -> str | None:
     except (OSError, subprocess.SubprocessError) as exc:
         raise LaunchError('Mailpit', f'Docker could not be asked to start Mailpit: {exc}',
                           f'start Docker Desktop, then double-click {DISPLAY_NAME} again') from None
-    log(f'Mailpit (Compose project {args.compose_project}) up: http {ports["http"]}, smtp {ports["smtp"]}')
+    log(f'Mailpit (Compose project {project}) up: http {ports["http"]}, smtp {ports["smtp"]}')
     return url
 
 
@@ -1058,8 +1069,8 @@ def main(argv=None) -> int:
                     flags=MB_OK | MB_ICONERROR)
             return 1
         log(f'FAILED: {type(exc).__name__}: {exc}')
-        notify(f'{DISPLAY_NAME} stopped: {type(exc).__name__}: {exc}\n\nNext: check that Hermes and Docker '
-                f'are running, then double-click {DISPLAY_NAME} again. Details: .launch/launch.log in the desk '
+        notify(f'{DISPLAY_NAME} stopped: {type(exc).__name__}: {exc}\n\nNext: check the Hermes and mailbox '
+                f'status, then double-click {DISPLAY_NAME} again. Details: .launch/launch.log in the desk '
                 'folder.', flags=MB_OK | MB_ICONERROR)
         return 1
 

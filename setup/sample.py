@@ -87,7 +87,7 @@ def desk_mailbox(desk: Path) -> str:
 
 
 def smtp_endpoint(desk: Path) -> tuple[str, int, str]:
-    mail = read_json(desk / 'mail.json', 'run Setup.cmd (with Docker) so it starts Mailpit and writes this file')
+    mail = read_json(desk / 'mail.json', 'run the desk setup so it starts Mailpit and writes this file')
     host, port, http = mail.get('smtp_host'), mail.get('smtp_port'), mail.get('mailpit_http', '')
     try:
         loopback = host == 'localhost' or ipaddress.ip_address(str(host)).is_loopback

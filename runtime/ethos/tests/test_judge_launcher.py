@@ -368,6 +368,16 @@ class PrerequisitesTest(unittest.TestCase):
         self.assertTrue(override.run_all())
         self.assertIn('UNVERIFIED', ' '.join(override.lines()))
 
+    def test_fresh_hermes_preflight_does_not_probe_docker(self):
+        with tempfile.TemporaryDirectory() as desk:
+            args = judge.parse(['--desk', desk])
+            calls, run = self.fake(docker=1)
+            checks = self.checks(run)
+            checks.args = args
+            self.assertTrue(checks.run_all(), checks.lines())
+            self.assertFalse(any(command[0] == 'docker' for command in calls))
+            self.assertNotIn('--compose-project', judge.rerun_command(args))
+
     def test_docker_not_running_and_a_silent_gateway_are_each_named(self):
         _, run = self.fake(docker=1)
         checks = self.checks(run, probe=lambda profile: 'TimeoutError: no answer')

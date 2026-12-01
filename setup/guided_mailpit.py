@@ -1,16 +1,20 @@
-"""Acquire the pinned Windows Mailpit binary for the optional Codex desk.
+"""Prepare the pinned Windows Mailpit used by both guided harnesses.
 
-Call only on explicit setup. Returns a file path; does not execute the file,
-edit PATH, bind a port, read sign-ins, or install a service.
+Acquisition caches a verified executable. A Hermes desk runs its own loopback
+instance with a separate database and pinned endpoints.
 """
 from __future__ import annotations
 
+from contextlib import ExitStack
 from dataclasses import dataclass
 import hashlib
 import http.client
+import json
 import os
 from pathlib import Path
 import platform
+import socket
+import subprocess
 import tempfile
 import time
 import urllib.parse
@@ -200,3 +204,139 @@ def ensure_mailpit(*, cache_dir=None, progress=None) -> Path:
             f"For offline setup, download mailpit-windows-{arch}.zip from {RELEASE}, "
             f"extract mailpit.exe to {exe}, then retry. No PATH change is needed."
         ) from error
+
+
+PORTABLE_STATE = '.start/portable-mailpit.json'
+COMPOSE_STATE = '.start/judge-compose-project.json'
+
+
+def uses_compose(desk: Path, requested: bool = False) -> bool:
+    """Keep an existing mailbox with its original backend."""
+    return not (desk / PORTABLE_STATE).exists() and (
+        requested or (desk / COMPOSE_STATE).exists() or (desk / 'mail.json').exists()
+    )
+
+
+def _desk_identity(desk: Path) -> str:
+    info = desk.stat()
+    identity = (f"{os.path.normcase(str(desk.resolve()))}|{info.st_dev}|{info.st_ino}|"
+                f"{getattr(info, 'st_birthtime_ns', '')}")
+    return hashlib.sha256(identity.encode()).hexdigest()
+
+
+def _ports(smtp_port, http_port):
+    """Reserve two distinct loopback ports, asking Windows when Setup did not pin them."""
+    with ExitStack() as stack:
+        ports = {}
+        for label, port in sorted((('smtp', smtp_port), ('http', http_port)),
+                                  key=lambda entry: entry[1] is None):
+            probe = stack.enter_context(socket.socket())
+            if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+                probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            probe.bind(('127.0.0.1', port or 0))
+            ports[label] = probe.getsockname()[1]
+        return ports
+
+
+def _start_desk_mailpit(folder, executable, ports, record):
+    # Use the same native process and listener checks as the Windows Viewer launcher.
+    from launch import owns_viewer_listener, process_started
+    from local_files import write_json
+
+    def owns_ports(pid):
+        return all(owns_viewer_listener(pid, port) for port in ports.values())
+
+    pid, since = record.get('pid'), record.get('started')
+    if type(since) is int and process_started(pid) == since:
+        if owns_ports(pid) and process_started(pid) == since:
+            return
+        raise MailpitError("This desk's Mailpit process is running without its recorded loopback listeners.")
+
+    env = {name: value for name, value in os.environ.items()
+           if not name.upper().startswith(('MP_', 'MAILPIT_'))}
+    command = [
+        str(executable), '--listen', f"127.0.0.1:{ports['http']}",
+        '--smtp', f"127.0.0.1:{ports['smtp']}", '--database', str(folder / 'mailpit.db'),
+        '--disable-version-check', '--smtp-disable-rdns', '--max', '0',
+    ]
+    flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
+    with (folder / 'mailpit.log').open('ab') as log:
+        child = subprocess.Popen(command, cwd=folder, env=env, stdin=subprocess.DEVNULL,
+                                 stdout=log, stderr=subprocess.STDOUT, creationflags=flags)
+    ready = False
+    try:
+        since = process_started(child.pid)
+        if since is None:
+            raise MailpitError('Mailpit exited before its process identity could be verified. See .start/mailpit.log.')
+        write_json(folder / 'portable-mailpit.json', dict(record, pid=child.pid, started=since), replace=True)
+        deadline = time.monotonic() + 8
+        while child.poll() is None and time.monotonic() < deadline:
+            if owns_ports(child.pid) and process_started(child.pid) == since:
+                ready = True
+                return
+            time.sleep(0.1)
+        raise MailpitError('Mailpit could not open both recorded loopback ports. See .start/mailpit.log.')
+    finally:
+        if not ready and child.poll() is None:
+            child.terminate()
+            child.wait(timeout=5)
+
+
+def ensure_desk(desk: Path, smtp_port=None, http_port=None, *, install=False) -> dict:
+    """Create or recover one Hermes mailbox, without attaching to another process."""
+    from local_files import is_redirected, local_directory, serialized, write_json
+    import sqlite3
+
+    try:
+        for port in (smtp_port, http_port):
+            if port is not None and (type(port) is not int or not 1024 <= port <= 65535):
+                raise ValueError('Mailpit ports must be between 1024 and 65535')
+        if smtp_port is not None and smtp_port == http_port:
+            raise ValueError('Mailpit SMTP and HTTP ports must differ')
+        folder = local_directory(desk / '.start', create=True)
+        record_path = desk / PORTABLE_STATE
+        config_path = desk / 'mail.json'
+        paths = [record_path, config_path, *(folder / name for name in
+                 ('mailpit.db', 'mailpit.db-wal', 'mailpit.db-shm', 'mailpit.log'))]
+        if any(is_redirected(path) for path in paths):
+            raise ValueError('redirected mailbox file')
+        with serialized(folder, 'portable-mailpit.lock'):
+            identity = _desk_identity(desk)
+            first_start = not record_path.exists()
+            if not first_start:
+                record = json.loads(record_path.read_bytes())
+                if not isinstance(record, dict) or record.get('desk') != identity:
+                    raise ValueError('Mailpit record belongs to a different desk folder')
+                ports = {name: record[name] for name in ('smtp', 'http')}
+                if (any(type(port) is not int or not 1024 <= port <= 65535 for port in ports.values())
+                        or ports['smtp'] == ports['http']):
+                    raise ValueError('invalid portable Mailpit port record')
+                if ((smtp_port is not None and smtp_port != ports['smtp'])
+                        or (http_port is not None and http_port != ports['http'])):
+                    raise ValueError('this desk already has different Mailpit ports')
+            else:
+                if config_path.exists() or (desk / COMPOSE_STATE).exists():
+                    raise ValueError('this desk already has a different mailbox')
+                ports = _ports(smtp_port, http_port)
+                record = dict(ports, desk=identity)
+            wanted = {'smtp_host': '127.0.0.1', 'smtp_port': ports['smtp'],
+                      'mailpit_http': f"http://127.0.0.1:{ports['http']}"}
+            if config_path.exists() and json.loads(config_path.read_bytes()) != wanted:
+                raise ValueError("mail.json does not match this desk's portable Mailpit")
+            executable = ensure_mailpit() if install else cached_mailpit()
+            if executable is None:
+                raise MailpitError('Verified portable Mailpit is missing. Reopen Agent Desk Setup to repair it.')
+            if first_start:
+                write_json(record_path, record, replace=True)
+            try:
+                _start_desk_mailpit(folder, executable, ports, record)
+            except (MailpitError, OSError):
+                if first_start and not config_path.exists():
+                    # A failed first spawn has no published endpoints. A retry may choose new free ports.
+                    record_path.unlink(missing_ok=True)
+                raise
+            if not config_path.exists():
+                write_json(config_path, wanted, replace=True)
+            return {name: f'127.0.0.1:{port}' for name, port in ports.items()}
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, subprocess.SubprocessError) as exc:
+        raise MailpitError(f'Could not prepare this desk’s portable Mailpit: {exc}') from None

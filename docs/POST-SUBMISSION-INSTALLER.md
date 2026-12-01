@@ -2,6 +2,10 @@
 
 The judged entry was **Agent Desk (Hermes), Open Track**. The [original release](https://github.com/splatter85/Autonomous-Agent-Hackathon/releases/tag/agent-desk-2026) and its tag (`d7a4448`) are unchanged. The Codex ZIP was an optional alternative, not a second entry. The guided installer is a **post-submission repair**, not the installer distributed with the entry.
 
+## How the two builds came about
+
+When Hermes was falling behind schedule, Rick started a parallel Codex build as a backup. Both builds used the same prompts. The installers diverged during the parallel work. Hermes ran Mailpit in Docker, while Codex ran the Windows executable. Hermes remained the judged entry, and Codex shipped as the optional alternative.
+
 ## Run the original contest download
 
 **Hermes (official entry):** Download `Agent-Desk-Hermes-Windows.zip`, choose **Extract All**, and keep the folder intact. Open Docker Desktop and wait until its engine is running. Use an installed 64-bit Python 3.12+ and a Hermes installation that can already send a normal chat through your provider. Do not send anyone a key.
@@ -24,19 +28,19 @@ The judged entry was **Agent Desk (Hermes), Open Track**. The [original release]
 
 We shipped a strict Hermes v0.23.4 version check and a generic Docker failure message. A newer patch release (v0.23.5) was refused before the desk could demonstrate whether it worked. We tested on prepared machines, and we did not catch the first-run experience in time. The original role picker was a separate preview rather than the installer's default route. On Codex, a healthy installed app could still fail CLI discovery; a prepared folder or a visible Viewer was never proof of a working sample.
 
-The [guided branch launcher](../README.md#install-on-windows) puts harness choice and model setup at the front, explains missing prerequisites, and keeps the frozen downloads separate. For a newly enrolled Hermes desk it uses a desk-specific Intake profile; an existing desk keeps its verified identity. To find the right Intake, read the profile for the intake row in that desk's `role-bindings.json`, not the default profile list. On the combined installer, a blocked harness can be skipped so the other can continue. It does not promise that every provider supports every thinking effort or that a newly opened Viewer is serving the right desk.
+The [guided branch launcher](../README.md#install-on-windows) puts harness choice and model setup at the front, explains missing prerequisites, and keeps the frozen downloads separate. For a newly enrolled Hermes desk it uses a desk-specific Intake profile; an existing desk keeps its verified identity. To find the right Intake, read the profile for the intake row in that desk's `role-bindings.json`, not the default profile list. Fresh desks on both harnesses use the same verified Windows Mailpit executable. Each desk keeps its own loopback ports, mailbox and database. On the combined installer, a blocked harness can be skipped so the other can continue. It does not promise that every provider supports every thinking effort or that a newly opened Viewer is serving the right desk.
 
 ## Recover an enrolled Hermes desk
 
 The guided setup supervises both the monitor and inbox watcher. Either can restart independently, with up to five minutes between attempts during a repeated process failure. Use `monitor.py --status` and the desk's `.start/monitor.log` to see retry state. A deliberate inbox process stop persists until `inbox.py --root DESK resume` or an explicit foreground inbox start.
 
-After Windows restarts, run the following from the same guided package, as the same Windows user. Use the existing desk path and its original Mailpit project or desk-drop-only option.
+After Windows restarts, run the following from the same guided package, as the same Windows user. Use the existing desk path. Setup records the portable mailbox’s endpoints in that desk. For a legacy Compose desk, use its original Compose project. For a desk-drop-only desk, pass `--no-mailpit`.
 
 ```powershell
 python -B setup/launch.py --desk "C:/path/to/enrolled-desk" --recover
 ```
 
-This reattaches an already qualified desk to its original Hermes roles, preserves signed STOP and deliberate process stops, and skips the Viewer, enrollment and new Start. It requires the installed Python, Hermes and, for mail desks, the Docker engine. It exits unsuccessfully if the dependencies or desk cannot be checked. To use it after a user logon, point an explicitly configured Windows logon task at the command with the same package paths and retry on failure. Setup does not register that task. Logon-task operation, a real reboot, multi-day provider outages and a long native soak require separate qualification.
+This reattaches an already qualified desk to its original Hermes roles, preserves signed STOP and deliberate process stops, and skips the Viewer, enrollment and new Start. It requires the installed Python and Hermes. Portable mail desks use the verified executable cached by Setup. Legacy Compose mailboxes still use their original Docker engine and data volume. It exits unsuccessfully if the dependencies or desk cannot be checked. To use it after a user logon, point an explicitly configured Windows logon task at the command with the same package paths and retry on failure. Setup does not register that task. Logon-task operation, a real reboot, multi-day provider outages and a long native soak require separate qualification.
 
 An actual approval, an unresolved submission, or a Worker task exhausted without progress can still need an operator. Recovery keeps the original request and approval state. It does not approve, interrupt, or blindly repeat work.
 
@@ -44,7 +48,7 @@ An actual approval, an unresolved submission, or a Worker task exhausted without
 
 Open a chat **in the exact extracted folder** and paste this; no secrets or screenshots of account settings are needed:
 
-> Diagnose Agent Desk setup in this folder. Read the root README and the launcher's first failing step. Identify whether this is the frozen Hermes ZIP, optional Codex ZIP, or post-submission guided branch. Use the existing signed-in harness; never read, copy, or request credentials. Check Python and the native route, then Docker’s server for Hermes or the portable Mailpit binary and exact local project for Codex. Locate all four roles, including Intake; report their actual enrollment state without editing another desk. Verify the Viewer points to this desk and matches its expected release. Preserve any STOP or approval hold; do not reinstall, enroll, start work, resend a job, or send outside the local sandbox without asking me first. Give me the failed step, what you verified, and the smallest next action.
+> Diagnose Agent Desk setup in this folder. Read the root README and the launcher's first failing step. Identify whether this is the frozen Hermes ZIP, optional Codex ZIP, or post-submission guided branch. Use the existing signed-in harness; never read, copy, or request credentials. Check Python, the native harness and the dedicated Mailpit endpoints. Check Docker’s server for a frozen or legacy Compose mailbox. In Codex, verify the exact local project. Locate all four roles, including Intake; report their actual enrollment state without editing another desk. Verify the Viewer points to this desk and matches its expected release. Preserve any STOP or approval hold; do not reinstall, enroll, start work, resend a job, or send outside the local sandbox without asking me first. Give me the failed step, what you verified, and the smallest next action.
 
 ## Verification scope
 
