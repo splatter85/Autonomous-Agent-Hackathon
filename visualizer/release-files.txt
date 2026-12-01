@@ -171,3 +171,12 @@ prototype/copier-incident.mjs
 prototype/grounded-office.mjs
 prototype/office-scramble.mjs
 prototype/office-pop-reaction.mjs
+assets/photoreal-office-props/giant-window-head.webp
+assets/photoreal-office-props/giant-finger.webp
+assets/photoreal-office-props/giant-keyboard.webp
+assets/photoreal-office-props/employee-trophy.webp
+assets/photoreal-office-props/oil-cooler.webp
+assets/photoreal-office-props/blue-tape.webp
+assets/photoreal-office-props/document-tote.webp
+assets/photoreal-office-props/pink-box.webp
+assets/photoreal-office-props/safety-cone.webp

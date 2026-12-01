@@ -132,39 +132,24 @@ function mountWindow(root,_,context){
   return {phase:t<.25?'lowering':t<.62?'squeegee':t<.78?'clean-glass':'raising',payoff:t>=.63};
  };
 }
-let artSerial=0;
+function officePhoto(parent,name,x,y,width,height){
+ return add(parent,'image',{x,y,width,height,preserveAspectRatio:'none','data-office-photo-prop':name,
+  href:'../assets/photoreal-office-props/'+name+'.webp'});
+}
 function mountGiant(root,_,context){
  const room=context.room,box=panes[room],outside=box&&windowAppearance(root,room);
  if(!outside)return null;
  const giant=group(outside,{'data-ambient-giant':'visitor'});
- const eye=group(giant),metal='ambient-giant-metal-'+(++artSerial);
- const gradient=add(add(eye,'defs'),'linearGradient',{id:metal,x1:'0%',y1:'2%',x2:'20%',y2:'99%'});
- for(const [offset,color] of [['0%','#a8b8a7'],['35%','#758d83'],['66%','#567169'],['100%','#364e46']])
-  add(gradient,'stop',{offset,'stop-color':color});
- shape(eye,'M-163 -52 Q0 -112 166 -50 V62 Q2 111 -160 52Z','url(#'+metal+')','#353e39',11);
- for(const x of [-142,140])for(const y of [-35,37]){
-  circle(eye,x,y,6,'#344b43','#b3b5a0');
-  shape(eye,'M'+(x-2)+' '+(y+2)+' l4 -4','none','#adaf99',1.7);
- }
- shape(eye,'M-139 -58 Q0 -103 144 -53','none','#a7b4a4',11);
- ellipse(eye,0,0,123,57,'#384e4a');
- ellipse(eye,0,0,100,40,'#c8d7b7');
- const iris=group(eye,{'data-giant-iris':''});
- circle(iris,0,0,39,'#b0d8bc','#567b68');circle(iris,0,0,24,'#364d48');
- circle(iris,-12,-11,9,'#f7f4d1');
+ officePhoto(giant,'giant-window-head',-175,-89,350,178);
  const finger=group(outside,{'data-ambient-giant':'finger'});
- shape(finger,'M-28 0 Q-27 -21 -10 -24 H123 Q153 -20 155 0 Q153 18 123 23 H-7 Q-23 20 -28 0Z',
-  '#a9a68a','#5f6c63',5);
- shape(finger,'M-15 -14 H108 Q125 -11 129 -5','none','#d1ccb0',4);
+ officePhoto(finger,'giant-finger',-29,-30,185,61);
  const keypad=group(outside,{'data-ambient-giant':'keypad'});
- shape(keypad,'M-120 0 H119 L105 32 H-104Z','#65706a','#3a4a46',5);
- for(const y of [11,21])for(let x=-95;x<=95;x+=19)rect(keypad,x,y,13,5,'#a5b0a1','none',1);
+ officePhoto(keypad,'giant-keyboard',-125,-2,250,51);
  const ghost=ellipse(outside,0,0,125,68,'#dce8dc',0);
  return (t,emit)=>{
   const x=mix(box.left,box.right,.61),y=mix(box.top,box.bottom,.40);
   const pop=between(t,.15,.36)*(1-between(t,.77,.98));
-  transform(giant,x,mix(y-190,y,pop),.93,5*Math.sin(t*9)*band(t,.33,.38,.64,.69));
-  transform(iris,mix(-36,0,between(t,.32,.58)),8);
+  transform(giant,x+mix(-14,4,between(t,.33,.59)),mix(y-190,y,pop),.93,5*Math.sin(t*9)*band(t,.33,.38,.64,.69));
   transform(finger,mix(box.right+110,x-52,between(t,.05,.2))+160*between(t,.24,.38),y+17,.95,-12);
   ghost.setAttribute('cx',x);ghost.setAttribute('cy',y);ghost.setAttribute('opacity',.29*band(t,.02,.07,.16,.28));
   transform(keypad,mix(box.right+150,x+10,between(t,.61,.72))+170*between(t,.83,.98),y+49,.94);
@@ -176,13 +161,7 @@ function mountGiant(root,_,context){
 
 function trophy(parent){
  const art=group(parent,{'data-trophy':'employee-of-month'});
- shape(art,'M-9 0 H9 L12 8 H-12Z','#66543b','#594331',1.4);
- rect(art,-14,7,28,5,'#5e4837','#3c3530');
- shape(art,'M-13 -23 Q-23 -23 -21 -15 Q-20 -10 -9 -10 M13 -23 Q23 -23 21 -15 Q20 -10 9 -10',
-  'none','#d49c46',3.2);
- shape(art,'M-13 -26 H13 Q12 -11 4 -8 L2 -2 L7 1 H-7 L-2 -2 L-4 -8 Q-12 -11 -13 -26Z',
-  '#ebbb5c','#7f632f',1.8);
- shape(art,'M-10 -24 Q-8 -13 -4 -12','none','#fff1b4',2);
+ officePhoto(art,'employee-trophy',-21,-29,42,42);
  return art;
 }
 const designs=['lark','pip','spool'], workerNames={pixel:'Pixel',nexus:'Nexus',atlas:'Atlas',aureus:'Aureus',sonny:'Nexus'};
@@ -258,23 +237,12 @@ function oilStation(parent){
  const {x,y}=OIL;
  const g=group(parent,{'data-oil-cooler':'fixture'});
  transform(g,x,y);
- ellipse(g,0,2,44,7,'#293731',.36);
- shape(g,'M-38 -94 L32 -94 L37 -5 L-40 -5Z','#526865','#324745',2.1);
- rect(g,-37,-95,69,88,'#667b72','#334444',5);
- rect(g,-31,-84,57,46,'#354b47','#233c39',3);
- rect(g,-26,-40,47,26,'#819086','#465953',2);
- rect(g,-34,-15,64,12,'#415951','#2b423c',2);
- shape(g,'M-30 -104 L-27 -153 Q-25 -164 -13 -165 H15 Q26 -163 27 -151 L30 -105Z',
-  '#9e9173','#4f5549',2.8);
- shape(g,'M-24 -108 L-22 -142 Q3 -139 23 -143 L25 -108Z','#b08550','#6a583c',1);
- shape(g,'M-23 -151 V-143 M-23 -138 V-112 M23 -152 V-108','none','#c5be97',2.8);
- rect(g,-20,-173,40,10,'#c3a56b','#615845',3);
- rect(g,-23,-117,46,24,'#e0ba75','#65553d',4);
- add(g,'text',{x:0,y:-100,'text-anchor':'middle','font-family':'system-ui,sans-serif',
-  'font-size':19,'font-weight':850,fill:'#3d372c'},'OIL');
+ ellipse(g,-9,2,37,6,'#293731',.26);
+ // Brass spout is registered to OIL.spigotX/Y. The small valve reflection
+ // moves with the original dispenser action; the stream remains procedural.
+ officePhoto(g,'oil-cooler',-47,-211,78,211);
  const lever=group(g,{'data-oil-cooler':'tap'});
- shape(lever,'M-12 -83 H2 L1 -76 H-7 V-69 H-12Z','#c9cbb5','#364640',2);
- rect(g,-27,-60,43,5,'#99a697','#334a41',2);
+ shape(lever,'M-10 -80 Q-7 -83 -4 -80','none','#f1d597',.65);
  return {g,lever};
 }
 function paperCup(parent){

@@ -13,7 +13,6 @@ const ns='http://www.w3.org/2000/svg',clamp=t=>Math.max(0,Math.min(1,t));
 const s=t=>{t=clamp(t);return t*t*(3-2*t);},r=(a,b,t)=>s((t-a)/(b-a)),mix=(a,b,p)=>a+(b-a)*p;
 function node(p,k,a){const n=p.ownerDocument.createElementNS(ns,k);for(const [x,v]of Object.entries(a??{}))n.setAttribute(x,v);p.append(n);return n;}
 function drawProp(p,kind,w){
- const path=(d,fill,stroke='#3d3731',width=2)=>node(p,'path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
  if(kind==='chair'){
   // Rear aisle floor is y=55 relative to both wheel sockets and the grab bar.
   node(p,'ellipse',{cy:54,rx:43,ry:3.8,opacity:.33,fill:'#27231c'});
@@ -21,15 +20,18 @@ function drawProp(p,kind,w){
   // crop the original scene-sized plate via an SVG viewport, no duplicate asset.
   const crop=node(p,'svg',{x:-51,y:-72,width:102,height:127,viewBox:'556 227 562 704',overflow:'hidden'});
   node(crop,'image',{x:0,y:0,width:1672,height:941,href:'../assets/recovered-20261127/shared-chair-brown-brass.png'});
- }else if(kind==='tape'){
-  path('M-33 0 L18 0 L22 5 L-32 4Z','#78c3dd'); node(p,'circle',{cx:24,cy:0,r:10,fill:'#4985a5',stroke:'#364450','stroke-width':2});node(p,'circle',{cx:24,cy:0,r:4,fill:'#ebe4ca'});
- }else if(kind==='tote'){
-  path('M-26 0 Q-25 -17 -16 1 M26 0 Q24 -17 17 1','none','#947950',3);path('M-24 -2 L24 -2 L20 21 L-18 20 Z','#be9c6c');path('M-12 1 L-7 15 M14 0 L10 16','none','#a28256',1);
- }else if(kind==='box'){
-  path('M-26 0 L-17 -9 L28 -8 L26 1 L-18 6 Z','#ffcfcb');path('M-25 1 L-18 6 L26 1 L25 14 L-17 19 L-25 13Z','#d99695');
-  node(p,'ellipse',{cx:2,cy:-4,rx:7,ry:2.8,fill:'#c88768'});
  }else{
-  path('M-22 -1 L3 -5 L23 -2 L23 2 L-20 5Z','#c56b37');path('M-13 -1 L-2 -29 L4 -29 L15 -2Z','#e88746');path('M-7 -14 L-4 -20 L6 -20 L9 -14Z','#f2e0c8');
+  // Registration keeps the two existing x=±w grips on the tangible side
+  // contact line. Object position/rotation and the hand solver share it.
+  const plates={
+   tape:['blue-tape',-w-4,-20,2*w+9,45],
+   tote:['document-tote',-w-5,-14,2*w+10,35],
+   box:['pink-box',-w-5,-12,2*w+10,34],
+   cone:['safety-cone',-w-4,-54,2*w+8,58]
+  };
+  const [name,x,y,width,height]=plates[kind];
+  node(p,'image',{x,y,width,height,preserveAspectRatio:'none','data-office-photo-prop':name,
+   href:'../assets/photoreal-office-props/'+name+'.webp'});
  }
 }
 export function createOfficeScramble({scene}){
