@@ -2172,7 +2172,7 @@ function idleFrame(now){
  const wardrobe=sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,reduced});
  const country=wantsCowboyHats();
  const planned=entertainmentDirector.step(animationTime,{
-  keepAmbientDue:true,showcase:!observation&&!attachedSource,
+  keepAmbientDue:true,showcase:!observation&&!attachedSource,dozing:idleApplied&&idleLabel==='Dozing'&&!!idleOverlay.blink,
   enabled:!STUDIO_MODE&&decorativeAllowed&&!reduced, idle:ambientIdle,handsFree,busy,hidden:document.hidden,paused,reduced,stopped:demoTransport==='stopped',
   scope:scope+'|'+room+'|'+character,room,peripheralEligible:ambientIdle&&handsFree&&!busy,deskEligible:deskAllowed()&&deskPoseSettled(),comedyEligible:deskAllowed()&&deskPoseSettled(),occupied:!!(musicPerformance.snapshot().active||wardrobe.handling||lastOffice.scoreboard?.phase!=='absent'||receivingSample||deskActive||lastOffice.foreground||lastOffice.background||lastOffice.reaction||lastWindow?.event||idlePerformance.ownsPen),
   pending:!!lastOffice.pending,windowAllowed:atmosphereEnabled&&lastWindow?.room===room,weather:lastWindow?.weather.kind,
@@ -2181,14 +2181,16 @@ function idleFrame(now){
  if(planned){
   if(planned.channel==='window')atmosphereDirector.requestEvent(planned.kind,{preview:false});
   else if(planned.channel==='desk'){if(beginDesk(planned.kind,{id:planned.occurrence,preview:false}))deskActive=sampleDesk();}
-  else life.observe(planned.kind,planned.occurrence,{variant:comedyVariant(planned.kind),preview:planned.preview});
+  else life.observe(planned.kind,planned.occurrence,{variant:planned.kind==='cart-double-take'?comedyVariant(planned.kind):undefined,preview:planned.preview});
  }
  const anchors=rig.getAnchors(),neck=anchors.sceneNeck??{x:768,y:450};
  if(life.snapshot().pending||lastOffice.foreground)clearMusicMotion({render:false});
- const lifeSample=life.sample(animationTime,{pose,character,room,resolveContact:rig.solveDecorativeContact,solveHand:solveWorkerContact,attachments:getWorkerAttachments(),country,headwearOccupied:wardrobe.state!=='absent',scope,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,...lifeEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',freshIdle,busy,stopped:demoTransport==='stopped'}),handsFree:handsFree&&!deskActive&&!wardrobe.handling,pressure:workshopPressure,automatic:false,admit:!musicPerformance.snapshot().active&&!wardrobe.handling&&!receivingSample&&!deskActive&&!lastWindow?.event&&!idlePerformance.ownsPen,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
+ const lifeSample=life.sample(animationTime,{pose,character,room,quiet:handsFree&&!busy&&!deskActive&&!receivingSample&&!paperOwnsForeground(),resolveContact:rig.solveDecorativeContact,solveHand:solveWorkerContact,attachments:getWorkerAttachments(),country,headwearOccupied:wardrobe.state!=='absent',scope,enabled:$('#office-life').checked&&!manualOverride,reduced:$('#reduced-motion').checked,hidden:document.hidden,paused,...lifeEvidence({observation,feedCurrent:!!attachedSource&&feedStatus==='current',freshIdle,busy,stopped:demoTransport==='stopped'}),handsFree:handsFree&&!deskActive&&!wardrobe.handling,pressure:workshopPressure,automatic:false,admit:!musicPerformance.snapshot().active&&!wardrobe.handling&&!receivingSample&&!deskActive&&!lastWindow?.event&&!idlePerformance.ownsPen,crown:{x:neck.x,y:neck.y-({pixel:227,nexus:150,atlas:81,aureus:106}[character])}});
  lifeOverlay=lifeSample.pose;
  if(hadLife||Object.keys(lifeOverlay).length)renderRig();
  const officeTask=lifeSample.foreground??lifeSample.background;
+ // Bell's wake-up ends this idle vignette too, not just the visitor overlay.
+ if(lastOffice.background==='boss-nap'&&officeTask?.kind!=='boss-nap'){idlePerformance.cancel();idleApplied=false;idleLabel='';idleOverlay={};}
  if(encounter.sample('office',officeDiscovery(officeTask),officeTask,animationTime)&&officeTask.kind==='birthday')
   life.recordBirthday(officeTask.id);
  const eligible=!wardrobe.handling&&!STUDIO_MODE&&$('#idle-motion').checked&&!receivingSample&&!manualOverride&&!busy&&freshIdle&&!Object.keys(held).length&&!deskActive;

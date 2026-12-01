@@ -284,7 +284,7 @@ export function createStudioRuntime(env) {
       }
       if(activeId==='office.fireworks'&&task.rocketError){fail(new Error(task.rocketError),generation);return false;}
       if(activeId==='office.smoke-break'&&task.storyError){fail(new Error(task.storyError),generation);return false;}
-      if(task.foreground||task.background||task.reaction||task.pending){seenActive=true;phase=task.story?.stage??task.rocket?.stage??task.foreground??task.background??task.reaction??task.pending;}
+      if(task.foreground||task.background||task.reaction||task.pending){seenActive=true;phase=task.occurrence?.phase??task.story?.stage??task.rocket?.stage??task.foreground??task.background??task.reaction??task.pending;}
       else if(seenActive)finish('Finished - '+registry.get(activeId).label);
     }else if(mode==='outdoor'){
       if(s.atmosphere?.event){seenActive=true;phase=s.atmosphere.event.label??s.atmosphere.event.id;}

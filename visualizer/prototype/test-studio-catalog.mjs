@@ -1,5 +1,6 @@
 // Animation Lab inventory. IDs identify user-facing cases, while actions name the
 // rehearsal adapters. A null action documents a coupled or source-owned effect.
+import {GROUNDED} from './grounded-office.mjs';
 import {SOUND_CUES} from './sound.js';
 import {ROOM_EVENTS, TIME_PRESETS, WEATHER_PRESETS, weatherChoices} from './atmosphere.mjs';
 import {ROOM_CHOICES, DESK_CHOICES, TUBE_CHOICES} from './environment.js';
@@ -178,6 +179,10 @@ for (const [variant,label,phases] of [
   [1,'Cart double take · overshoot and reverse',['Entry','Stop','Reverse','Settle','Exit']]
 ]) add('office','cart-double-take-'+variant,label,'life',{kind:'cart-double-take',variant},
   phases,free,'office-comedy.mjs#cartComedyFrame');
+
+for(const [kind,entry] of Object.entries(GROUNDED)){
+  entry.variants.forEach((variant,index)=>add('office',entry.variants.length===1?kind:kind+'-'+index,entry.label+(entry.variants.length>1?' / '+variant:''),'life',{kind,variant:index},['Enter','Meet','Payoff','Leave'],free,'grounded-office.mjs#createGroundedOffice'));
+}
 
 const storage = ['Reach','Reach behind desk','Grasp','Lift','Present'];
 const stow = ['Raise to stow','Put away','Release in storage','Withdraw empty hand','Rest'];

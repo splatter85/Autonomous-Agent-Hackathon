@@ -53,14 +53,14 @@ test('journal counts distinct rendered occurrences only, survives reload, reject
  const data=new Map();let writes=0,time=123;
  const storage={getItem:k=>data.get(k),setItem(k,v){writes++;data.set(k,v);}};
  const j=createDiscoveryJournal({storage,clock:()=>time});
- assert.equal(j.snapshot().total,28);
+ assert.equal(j.snapshot().total,DISCOVERIES.length);
  const row={id:'coffee',occurrence:'a',progress:.8};
  for(const b of [{preview:true},{visible:false},{progress:.1},{id:'fake'}])assert.equal(j.observe({...row,...b}),false);
  assert.equal(j.observe(row),true);assert.equal(j.observe(row),false);assert.equal(writes,1);time++;
  assert.equal(j.observe({...row,occurrence:'b'}),true);assert.equal(writes,2);
  assert.equal(createDiscoveryJournal({storage}).snapshot().entries.coffee.count,2);
  assert.deepEqual(decodeDiscovery('{"version":1,"entries":{"coffee":{"count":-1,"first":0,"last":0},"unknown":{"count":1,"first":0,"last":0}}}'),{});
- assert.equal(DISCOVERIES.length,28);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,28);
+ assert.equal(DISCOVERIES.length,36);assert.equal(new Set(DISCOVERIES.map(x=>x.id)).size,DISCOVERIES.length);
  assert.ok(data.get(DISCOVERY_KEY).length<24000);
 });
 test('desk moments require explicit desk eligibility and share one interruptible reservation',()=>{

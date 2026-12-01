@@ -166,3 +166,8 @@ assets/photoreal-courier/bolt-concept.png
 assets/photoreal-courier/reginald-concept.png
 assets/photoreal-courier/tank-concept.png
 assets/photoreal-courier/zip-concept.png
+prototype/office-ambient-encounters.mjs
+prototype/copier-incident.mjs
+prototype/grounded-office.mjs
+prototype/office-scramble.mjs
+prototype/office-pop-reaction.mjs

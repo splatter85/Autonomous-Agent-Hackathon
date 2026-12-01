@@ -1,4 +1,5 @@
 // Local optional-event policy. No timer, rendering loop, network, or work mutation.
+import {GROUNDED} from './grounded-office.mjs';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export const BIRTHDAY_DISCOVERY_PROGRESS=.60;
 const item=(id,label,group,threshold=.36,weight=1,rare=false)=>Object.freeze({id,label,group,threshold,weight,rare});
@@ -6,6 +7,7 @@ const deskMoment=(id,label,threshold,prop)=>Object.freeze({
  ...item(id,label,'Workshop',threshold),channel:'desk',stage:'foreground',prop,cooldownMs:210000
 });
 export const DISCOVERIES=Object.freeze([
+ ...Object.entries(GROUNDED).map(([id,e])=>Object.freeze({...item(id,e.label,'Workshop',.32,e.veryRare?.18:.8,!!e.veryRare),story:true,grounded:true,requiresWindow:!!e.requiresWindow,requiresDoze:!!e.requiresDoze,cooldownMs:e.veryRare?900000:e.requiresDoze?600000:210000})),
  item('thumbs','A job well done','Workshop',.36),item('hat','Party hat routine','Workshop',.48),
  item('popper','Confetti surprise','Workshop',.46),item('blower','Party blower','Workshop',.42),
  item('fireworks','Workshop fireworks','Workshop',.45),item('desk-pop','Desk pop','Workshop',.49),
@@ -28,7 +30,7 @@ export const DISCOVERIES=Object.freeze([
 const catalog=new Map(DISCOVERIES.map(e=>[e.id,e]));
 const roomGroup={bright:'Bright studio',study:'Teal study',observatory:'Orbit observatory',conservatory:'Glasshouse atelier'};
 const windowIds=new Set(DISCOVERIES.filter(e=>e.group!=='Workshop').map(e=>e.id));
-const officeAuto=new Set(['passer-rolling','passer-walking','coffee','birthday','cleaner','delivery-cart','cart-double-take','smoke-break']);
+const officeAuto=new Set(['passer-rolling','passer-walking','coffee','birthday','cleaner','delivery-cart','cart-double-take','smoke-break',...Object.keys(GROUNDED)]);
 const showcaseSpecials=new Set(['thumbs','hat','popper','blower','fireworks','desk-pop']);
 export const DIRECTOR_INTERVAL=250;
 export const DISCOVERY_KEY='operator-workshop.discovery.v1';
@@ -38,7 +40,7 @@ export function officeDiscovery(task){
 }
 export function createEntertainmentDirector({random=Math.random,firstGap=[10000,18000],gap=[22000,38000],rareAfter=90000}={}){
  let nextAt=Infinity,lastEvaluation=-Infinity,scope=null,safeBefore=false,wasOccupied=false,reservation=null,serial=0,evaluations=0,started=null;
- const recent=[],lastPlayed=new Map();
+ const recent=[],lastPlayed=new Map();let dozeTried=false;
  const draw=([a,b])=>a+(b-a)*clamp(random(),0,.999999);
  const rest=(now,first=false)=>{nextAt=now+draw(first?firstGap:gap);};
  function interrupt(preserveDue=false){
@@ -51,6 +53,7 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[10000,
  }
  function step(now,c={}){
   if(!Number.isFinite(now))return null;
+  if(!c.dozing)dozeTried=false;
   const safe=c.enabled===true&&c.idle===true&&c.handsFree===true&&!c.busy&&!c.hidden&&!c.paused&&!c.reduced&&!c.stopped&&!c.stale;
   const canResume=c.keepAmbientDue===true&&c.enabled&&!c.hidden&&!c.paused&&!c.reduced&&!c.stopped&&!c.stale;
   if(!safe){if(safeBefore||reservation||!canResume)interrupt(canResume);return null;}
@@ -68,10 +71,13 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[10000,
   }
   if(wasOccupied){wasOccupied=false;if(!canResume)rest(now,false);}
   if(reservation){if(now<reservation.expires)return null;reservation=null;rest(now,true);}
-  if(now<nextAt)return null;
+  const napOpportunity=c.dozing===true&&!dozeTried&&c.comedyEligible===true&&now-(lastPlayed.get('boss-nap')??-Infinity)>=600000;
+  if(now<nextAt&&!napOpportunity)return null;
   const visibleRoom=roomGroup[c.room],windowAllowed=c.windowAllowed===true&&c.weather!=='storm';
   let candidates=DISCOVERIES.filter(e=>{
    if(e.story&&c.comedyEligible!==true)return false;
+   if(e.requiresWindow&&(!windowAllowed||!visibleRoom))return false;
+   if(e.requiresDoze&&(!c.dozing||dozeTried))return false;
    if(e.channel==='desk'){
     if(c.deskEligible!==true)return false;
    }else if(e.group==='Workshop'){
@@ -87,6 +93,11 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[10000,
    if(e.rare&&now-started<rareAfter)return false;
    return !recent.slice(-2).includes(e.id)&&now-(lastPlayed.get(e.id)??-Infinity)>=(e.cooldownMs??(e.rare?480000:150000));
   });
+  if(napOpportunity){
+   dozeTried=true;
+   if(candidates.some(e=>e.id==='boss-nap')&&random()<.45)candidates=candidates.filter(e=>e.id==='boss-nap');
+   else {candidates=candidates.filter(e=>e.id!=='boss-nap');if(now<nextAt)return null;}
+  }
   if(!candidates.length){nextAt=now+10000;return null;}
   // Use the oldest eligible rendered event first in the disconnected demonstration.
   // Even a constant random value cannot starve a cameo. On observed desks only the
