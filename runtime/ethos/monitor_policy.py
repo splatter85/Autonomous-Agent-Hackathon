@@ -40,6 +40,7 @@ class Observation:
     task_waiting: bool = False  # the Worker's current task waits on a dependency while a new order is offered
     timer_draining: bool = False  # the owner's run timer passed its deadline: only work already taken continues
     intake_view_approval: bool | None = None  # visual evidence only; never changes the wake policy
+    tracked_active: bool = False  # exact started native admission for this monitor wake
 
 
 @dataclass(frozen=True)
@@ -69,6 +70,8 @@ def choose(o: Observation) -> Decision:
                             'approval')
         return Decision('wait', 'approval is open or unobserved')
     if not o.pending_known or o.delivery_unknown:
+        if o.pending_known and o.execution == 'active' and o.tracked_active and stalled(o):
+            return Decision('assess_continuity', 'running monitor wake shows no progress; do not interrupt', 'hung')
         return Decision('wait', 'reconcile native input and delivery before any action')
     if o.current_work is not True:
         if o.role == 'intake' and o.ingest_backlog:

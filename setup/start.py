@@ -194,6 +194,28 @@ def same_path(a, b) -> bool:
     return os.path.normcase(os.path.normpath(str(a))) == os.path.normcase(os.path.normpath(str(b)))
 
 
+def recovery_setup(desk: Path) -> tuple[dict, str]:
+    report = monitor.read_json(desk / REPORT_DIR / 'start-report.json', {})
+    bindings = monitor.read_json(desk / 'role-bindings.json', {})
+    if not (isinstance(report, dict) and report.get('ready') is True and
+            same_path(report.get('desk'), desk) and isinstance(bindings, dict)):
+        raise ValueError('this desk has no matching completed setup receipt')
+    previous, rows = report.get('readback'), bindings.get('roles')
+    permissions = report.get('permissions')
+    if permissions not in ('standard', 'full'):
+        raise ValueError('the saved setup receipt does not name the verified role permissions')
+    if not (isinstance(previous, dict) and isinstance(rows, dict) and set(previous) == set(rows) == set(ROLES)):
+        raise ValueError('the saved setup receipt does not qualify the four current role bindings')
+    fields = ('session_id', 'profile', 'provider', 'model')
+    for role in ROLES:
+        enrolled, observed = rows[role], previous[role]
+        if (not isinstance(enrolled, dict) or not isinstance(observed, dict) or not enrolled.get('session_id')
+                or any(enrolled.get(field) != observed.get(field) for field in fields)
+                or enrolled.get('reasoning') != observed.get('reasoning_effort')):
+            raise ValueError(f'{role} differs from the qualified setup receipt')
+    return rows, permissions
+
+
 class Start:
     """The orchestration. Every outside effect goes through a small method a test can replace."""
 
@@ -528,35 +550,69 @@ class Start:
         for key, value in perms.items():
             self.note(f'{key}: {value}')
 
-    def processes(self):
+    def processes(self, *, recovery=False):
         self.step('Inbox watcher and monitor supervisor: one each, hidden')
         directory = monitor.dir_state(self.desk)
         supervising, watching = monitor.process_owners(directory)
+        child = monitor.read_json(directory / monitor.CHILD, {})
+        if recovery and not supervising and watching and isinstance(child, dict) and child.get('supervised') is True:
+            deadline = time.monotonic() + 90  # the disconnected child's bounded native read can still return
+            while not supervising and watching and not (directory / monitor.STOP).exists():
+                if time.monotonic() >= deadline:
+                    self.fail('the previous supervised monitor has not released its guard')
+                self.sleep(0.5)
+                supervising, watching = monitor.process_owners(directory)
         watcher = inbox.watcher_state(self.desk)
+        if recovery and ((directory / monitor.STOP).exists() or (self.desk / inbox.STOP_MARKER).exists()):
+            self.fail('an explicit process stop is present')
+        if recovery and watching and not supervising:
+            self.fail('a standalone monitor still owns this desk; use the normal Launch Desk path')
         if self.fresh and (supervising or watching or watcher['live']):
             self.fail('a monitor or inbox watcher already holds this new desk\'s lock; refusing to start a second one',
                       f'stop it (monitor.py --root DESK --stop; inbox.py --root DESK stop), then run again: {self.rerun}')
         mail = read_mail(self.desk)
         started = {}
+        endpoint = mail.get('mailpit_http')
+        if endpoint is not None:
+            try:
+                if not isinstance(endpoint, str):
+                    raise ValueError
+                inbox.Mailpit(endpoint, DESK_MAILBOX)
+            except ValueError:
+                self.fail('mail.json does not name a valid local Mailpit HTTP endpoint')
+        mail_args = ['--mailpit', endpoint, '--mailbox', DESK_MAILBOX] if endpoint else []
+        supervisor = monitor.read_json(directory / monitor.SUPERVISOR, {})
+        if not isinstance(supervisor, dict):
+            self.fail('the previous supervisor record is unreadable')
         if watcher['live']:
             self.note(f'inbox watcher already running (pid {(watcher["watcher"] or {}).get("pid")}); not started again')
-        else:
-            argv = [console_python(), '-B', str(ETHOS / 'inbox.py'), '--root', str(self.desk)]
-            if mail.get('mailpit_http'):
-                argv += ['--mailpit', mail['mailpit_http'], '--mailbox', DESK_MAILBOX]
-            started['watcher'] = self.spawn('watcher', argv + ['watch'])
-            self.note(f'started the inbox watcher (pid {started["watcher"]})'
-                      + ('' if mail.get('mailpit_http') else '; no mail.json, so desk drops only (no email route)'))
+        elif (self.desk / inbox.STOP_MARKER).exists():
+            self.fail('the inbox watcher was deliberately stopped',
+                      f'run: {py()} {script("runtime/ethos/inbox.py")} --root "{desk_arg(self.desk)}" resume; '
+                      f'then run: {self.rerun}')
+        elif (supervising or watching) and not supervisor.get('manages_inbox'):
+            # An already-running legacy monitor cannot be replaced by setup. Preserve its separate spool.
+            if recovery:
+                self.fail('the existing legacy monitor has no managed inbox; use Launch Desk to reopen it')
+            started['watcher'] = self.spawn('watcher', [console_python(), '-B', str(ETHOS / 'inbox.py'),
+                                                        '--root', str(self.desk), *mail_args, 'watch'])
+            self.note(f'started the separate inbox watcher (pid {started["watcher"]}) beside the existing monitor')
+        since = time.time()
         if supervising or watching:
             self.note(f'monitor already running (supervisor pid '
-                      f'{monitor.read_json(directory / monitor.SUPERVISOR, {}).get("supervisor_pid")}); not started again')
+                      f'{supervisor.get("supervisor_pid")}); not started again')
         else:
-            started['monitor'] = self.spawn('monitor', [console_python(), '-B', str(ETHOS / 'monitor.py'), '--root',
-                                                        str(self.desk), '--hermes-home', str(self.home), '--supervise'])
-            self.note(f'started the monitor supervisor (pid {started["monitor"]})')
-        since = time.time() - 5
+            managed_args = (['--inbox-mailpit', mail['mailpit_http'], '--inbox-mailbox', DESK_MAILBOX]
+                            if mail_args else [])
+            started['monitor'] = self.spawn('monitor', [
+                console_python(), '-B', str(ETHOS / 'monitor.py'), '--root', str(self.desk),
+                '--hermes-home', str(self.home), '--supervise', '--manage-inbox', *managed_args,
+                *(['--preserve-process-stop'] if recovery else [])])
+            self.note(f'started the desk supervisor (pid {started["monitor"]}) for the monitor and inbox watcher')
         deadline = time.monotonic() + 120
         while True:
+            if recovery and ((directory / monitor.STOP).exists() or (self.desk / inbox.STOP_MARKER).exists()):
+                self.fail('an explicit process stop is present')
             supervising, watching = monitor.process_owners(directory)
             child = monitor.read_json(directory / monitor.CHILD, {})
             cycled = fresh_monitor_record(child) and (
@@ -866,6 +922,29 @@ STOP: {py()} {script("runtime/ethos/owner_controls.py")} --root "{d}"{home} sign
             return found, problems
         finally:
             await self.close_gateways()
+
+    def recover_existing(self):
+        """Verify saved setup and reattach processes without changing role enrollment or Run."""
+        self.step('Read back the existing role bindings and permissions')
+        try:
+            rows, self.args.permissions = recovery_setup(self.desk)
+            ledger_dir = owner_controls.default_ledger_dir(self.desk)
+            if owner_controls.read_ledger(self.desk, ledger_dir) is None:
+                self.fail('the existing owner ledger is missing')
+            owner_controls.load_key(owner_controls.default_key_path(self.desk, ledger_dir), self.desk, self.home)
+        except (OSError, ValueError) as exc:
+            self.fail(f'the saved enrollment or its owner controls could not be verified: {exc}')
+
+        async def verify():
+            try:
+                await self.readback(rows)
+                self.permissions(rows)
+            finally:
+                await self.close_gateways()
+
+        asyncio.run(verify())
+        self.desk_record()
+        self.processes(recovery=True)
 
     def run_all(self):
         self.owner_ledger()

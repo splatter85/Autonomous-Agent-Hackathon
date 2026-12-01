@@ -176,7 +176,7 @@ class JudgeFlowTest(unittest.TestCase):
             self.assertIn(text, out)
         self.assertEqual(self.enroll_calls, [[]])
         self.assertEqual([role for role, _, _ in self.hermes.submits], list(ROLES))
-        self.assertEqual(sorted(name for name, _ in self.procs.spawned), ['monitor', 'watcher'])
+        self.assertEqual([name for name, _ in self.procs.spawned], ['monitor'])
         self.assertEqual(self.mailpit_calls, [(None, None, judge.COMPOSE_PROJECT, True)])
         mail = json.loads((self.desk / 'mail.json').read_text(encoding='utf-8'))
         self.assertTrue(judge.loopback_only(mail))
@@ -208,7 +208,7 @@ class JudgeFlowTest(unittest.TestCase):
         self.assertEqual(self.enroll_calls, [[]])  # no second enrollment, so no second set of sessions
         self.assertEqual((self.desk / 'role-bindings.json').read_bytes(), bindings)
         self.assertEqual(len(self.hermes.submits), 4)  # no enrollment message sent twice
-        self.assertEqual(len(self.procs.spawned), 2)  # one watcher and one monitor, ever
+        self.assertEqual(len(self.procs.spawned), 1)  # one supervisor owns both processes
         self.assertIn('existing enrollment reused', out)
         self.assertIn('Viewer reused', out)
         self.assertEqual(out.count('READY:'), 1)

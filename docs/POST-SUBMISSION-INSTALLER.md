@@ -26,6 +26,20 @@ We shipped a strict Hermes v0.23.4 version check and a generic Docker failure me
 
 The [guided branch launcher](../README.md#install-on-windows) puts harness choice and model setup at the front, explains missing prerequisites, and keeps the frozen downloads separate. For a newly enrolled Hermes desk it uses a desk-specific Intake profile; an existing desk keeps its verified identity. To find the right Intake, read the profile for the intake row in that desk's `role-bindings.json`, not the default profile list. On the combined installer, a blocked harness can be skipped so the other can continue. It does not promise that every provider supports every thinking effort or that a newly opened Viewer is serving the right desk.
 
+## Recover an enrolled Hermes desk
+
+The guided setup supervises both the monitor and inbox watcher. Either can restart independently, with up to five minutes between attempts during a repeated process failure. Use `monitor.py --status` and the desk's `.start/monitor.log` to see retry state. A deliberate inbox process stop persists until `inbox.py --root DESK resume` or an explicit foreground inbox start.
+
+After Windows restarts, run the following from the same guided package, as the same Windows user. Use the existing desk path and its original Mailpit project or desk-drop-only option.
+
+```powershell
+python -B setup/launch.py --desk "C:/path/to/enrolled-desk" --recover
+```
+
+This reattaches an already qualified desk to its original Hermes roles, preserves signed STOP and deliberate process stops, and skips the Viewer, enrollment and new Start. It requires the installed Python, Hermes and, for mail desks, the Docker engine. It exits unsuccessfully if the dependencies or desk cannot be checked. To use it after a user logon, point an explicitly configured Windows logon task at the command with the same package paths and retry on failure. Setup does not register that task. Logon-task operation, a real reboot, multi-day provider outages and a long native soak require separate qualification.
+
+An actual approval, an unresolved submission, or a Worker task exhausted without progress can still need an operator. Recovery keeps the original request and approval state. It does not approve, interrupt, or blindly repeat work.
+
 ## Ask your agent for help
 
 Open a chat **in the exact extracted folder** and paste this; no secrets or screenshots of account settings are needed:

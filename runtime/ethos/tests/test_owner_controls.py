@@ -547,9 +547,40 @@ class VisualizerControls(OwnerControlsBase):
         self.reject(path, 'bad signature')
         self.assertFalse(self.run_state()['owner_hold'])
 
-    def test_stale_control_is_rejected(self):
-        path = owner_controls.sign_control(self.root, 'stop', self.home, now=time.time() - 301)
+    def test_only_a_stale_start_is_rejected(self):
+        path = owner_controls.sign_control(self.root, 'start', self.home, now=time.time() - 301)
         self.reject(path, 'stale control')
+
+    def test_signed_stop_waiting_through_a_weekend_applies_on_recovery(self):
+        path = owner_controls.sign_control(self.root, 'stop', self.home, now=time.time() - 3 * 86400)
+        self.assertEqual(self.apply()['applied'][0]['action'], 'stop')
+        self.assertTrue((self.folder / 'processed' / path.name).exists())
+        self.assertTrue(self.ledger()['stopped'])
+        self.assertTrue(self.run_state()['owner_hold'])
+
+    def test_delayed_stop_cannot_override_a_newer_applied_start(self):
+        stale = owner_controls.sign_control(self.root, 'stop', self.home, now=time.time() - 3 * 86400)
+        content = stale.read_bytes()
+        stale.unlink()
+        owner_controls.sign_control(self.root, 'stop', self.home)
+        self.apply()
+        owner_controls.sign_control(self.root, 'start', self.home)
+        self.apply()
+        stale.write_bytes(content)
+        self.reject(stale, 'superseded: a newer owner start was already applied')
+        self.assertTrue(self.run_state()['enabled'])
+
+    def test_delayed_stop_cannot_override_a_newer_start_recovered_in_the_same_pass(self):
+        self.held()
+        self.desktop('start')
+        with patch.object(owner_controls.objectives, 'owner_release', side_effect=OSError('crash')):
+            with self.assertRaises(OSError):
+                self.apply()
+        stale = owner_controls.sign_control(self.root, 'stop', self.home, now=time.time() - 3 * 86400)
+        summary = self.apply()
+        self.assertEqual([r['action'] for r in summary['applied']], ['start'])
+        self.assertTrue((self.folder / 'rejected' / stale.name).exists())
+        self.assertTrue(self.run_state()['enabled'])
 
     def test_replayed_control_is_rejected(self):
         path = owner_controls.sign_control(self.root, 'stop', self.home)

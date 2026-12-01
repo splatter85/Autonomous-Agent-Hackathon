@@ -714,7 +714,10 @@ def start_desk(desk: Path, args, log, running=desk_running) -> str:
     rerun = f'double-click "{DISPLAY_NAME}" in the desk folder again'
     runner = launcher_start_class()(desk, start_args(args), rerun, out=getattr(log, 'raw', log))
     try:
-        runner.run_all()
+        if getattr(args, 'recover', False):
+            runner.recover_existing()
+        else:
+            runner.run_all()
     except start.StartError as err:
         raise LaunchError(err.step, err.problem, err.action) from None
     return 'started'
@@ -790,6 +793,29 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
     try:
         log(f'{DISPLAY_NAME}: desk {shown_path(desk)}')
         refuse_live_desk(desk)
+        if getattr(args, 'recover', False):
+            import inbox
+            import monitor
+            import start
+            try:
+                start.recovery_setup(desk)
+            except ValueError as exc:
+                raise LaunchError('Recovery', str(exc), f'verify the existing setup with {DISPLAY_NAME} first') from None
+            if ((desk / monitor.STATE_DIR / monitor.STOP).exists() or (desk / inbox.STOP_MARKER).exists()):
+                log('Recovery left an explicit process stop in place.')
+                return 0
+            with timed(log, 'Mailpit'):
+                ensure_mailpit(desk, args, log)
+            with timed(log, 'Hermes gateways'):
+                ensure_gateways(desk, log)
+            with timed(log, 'Desk recovery'):
+                log(f'desk {start_desk(desk, args, log)}')
+            supervisor, _ = monitor.process_owners(desk / monitor.STATE_DIR)
+            child = monitor.read_json(desk / monitor.STATE_DIR / monitor.CHILD, {})
+            if not supervisor or not start.fresh_monitor_record(child):
+                log('Desk recovery has not observed a live supervisor and a recent guarded monitor cycle.')
+                return 1
+            return 0 if ready(desk, log, notify) else 1
         if not getattr(args, 'viewer_current', None):
             fixed_viewer_manifest(getattr(args, 'viewer', None) or str(REPO / 'visualizer'))
         with timed(log, 'Mailpit'):
@@ -967,7 +993,10 @@ def parse(argv=None):
                          "choice); the Worker uses enroll.py's --worker-reasoning (default medium)")
     ap.add_argument('--role-plan', type=Path, help='verified saved per-role Hermes model and reasoning plan')
     ap.add_argument('--timeout', type=float, default=None, help='seconds start.py waits (the Setup choice, default 900)')
-    ap.add_argument('--stop', action='store_true', help=f'{STOP_NAME}: ask, then sign the owner STOP')
+    action = ap.add_mutually_exclusive_group()
+    action.add_argument('--stop', action='store_true', help=f'{STOP_NAME}: ask, then sign the owner STOP')
+    action.add_argument('--recover', action='store_true',
+                        help='restart an already-qualified desk without opening the Viewer or starting a Run')
     args = ap.parse_args(argv)
     if not 1024 <= args.port <= 65535:
         ap.error('--port must be between 1024 and 65535')
@@ -990,8 +1019,13 @@ def main(argv=None) -> int:
                     'remake the shortcuts.', flags=MB_OK | MB_ICONERROR)
         return int(exc.code or 0)
     desk = Path(args.desk).resolve()
+    def notify(text, title=DISPLAY_NAME, flags=MB_OK | MB_ICONINFO, command=None):
+        if not args.recover:
+            return message(text, title, flags, command)
+        print(f'{title}: {text}', file=sys.stderr)
+
     if not desk.is_dir():
-        message(f'The desk folder {shown_path(desk)} does not exist.\n\nNext: run Setup.cmd (or Setup.cmd --start) '
+        notify(f'The desk folder {shown_path(desk)} does not exist.\n\nNext: run Setup.cmd (or Setup.cmd --start) '
                 'first; it makes the desk and this shortcut.', flags=MB_OK | MB_ICONERROR)
         return 1
     log = None
@@ -1005,24 +1039,24 @@ def main(argv=None) -> int:
             import bootstrap
             args.compose_project = os.environ.get('AGENTWARE_COMPOSE_PROJECT') or bootstrap.PROJECT
         hide_consoles()
-        return stop(desk, log) if args.stop else launch(desk, args, log)
+        return stop(desk, log) if args.stop else launch(desk, args, log, notify=notify)
     except LaunchError as err:
         if log is None:
-            message(f'{DISPLAY_NAME} stopped at "{err.step}": {err.problem}\n\nNext: {err.action}',
+            notify(f'{DISPLAY_NAME} stopped at "{err.step}": {err.problem}\n\nNext: {err.action}',
                     flags=MB_OK | MB_ICONERROR)
             return 1
         log(f'FAILED at step "{err.step}": {err.problem}\nNext: {err.action}')
-        message(f'{DISPLAY_NAME} stopped at "{err.step}": {err.problem}\n\nNext: {err.action}\n\n'
+        notify(f'{DISPLAY_NAME} stopped at "{err.step}": {err.problem}\n\nNext: {err.action}\n\n'
                 'Details: .launch/launch.log in the desk folder.', flags=MB_OK | MB_ICONERROR)
         return 1
     except Exception as exc:  # noqa: BLE001 - a double click has no console: always leave a log line and a box
         if log is None:  # the log itself could not be written
-            message(f'{DISPLAY_NAME} could not write its log in the desk folder: {type(exc).__name__}: {exc}\n\n'
+            notify(f'{DISPLAY_NAME} could not write its log in the desk folder: {type(exc).__name__}: {exc}\n\n'
                     'Next: check that the desk folder is writable, then double-click it again.',
                     flags=MB_OK | MB_ICONERROR)
             return 1
         log(f'FAILED: {type(exc).__name__}: {exc}')
-        message(f'{DISPLAY_NAME} stopped: {type(exc).__name__}: {exc}\n\nNext: check that Hermes and Docker '
+        notify(f'{DISPLAY_NAME} stopped: {type(exc).__name__}: {exc}\n\nNext: check that Hermes and Docker '
                 f'are running, then double-click {DISPLAY_NAME} again. Details: .launch/launch.log in the desk '
                 'folder.', flags=MB_OK | MB_ICONERROR)
         return 1

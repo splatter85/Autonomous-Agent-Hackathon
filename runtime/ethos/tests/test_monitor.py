@@ -31,12 +31,14 @@ INTAKE = 'local-' + 'b' * 64
 class FakeGateway:
     """Stands in for the attached connection: no socket, no turn, records what it was asked."""
 
-    def __init__(self, pending=None, open_requests=None, running=False, prompts=None, admission_id='adm-1'):
+    def __init__(self, pending=None, open_requests=None, running=False, prompts=None, admission_id='adm-1',
+                 pending_approval=None):
         self.calls = []
         self.admission_id = admission_id
         self.pending = pending or []
         self.open_requests = open_requests if open_requests is not None else []
         self.prompts = prompts if prompts is not None else []
+        self.pending_approval = pending_approval
         self.running = running
         self.resumed = set()
 
@@ -45,7 +47,8 @@ class FakeGateway:
         if method == 'session.resume':
             self.resumed.add(params['session_id'])
             return {'session_id': params['session_id'], 'running': self.running, 'pending': self.pending,
-                    'open_requests': self.open_requests, 'prompts': self.prompts, 'message_count': 1}, None
+                    'open_requests': self.open_requests, 'prompts': self.prompts,
+                    'pending_approval': self.pending_approval, 'message_count': 1}, None
         if method == 'prompt.submit':
             # Like Hermes (gateway/session_controls.py submission()): no resume on this connection, no admission.
             if params['session_id'] not in self.resumed:
@@ -179,11 +182,26 @@ class MonitorTest(unittest.TestCase):
     def test_open_approval_holds_the_wake(self):
         self.desk(run=True)
         self.item()
-        for fields in ({'open_requests': [{'id': 'r1'}]}, {'prompts': [{'kind': 'approval'}]}):
+        for fields in ({'open_requests': [{'id': 'r1'}]}, {'prompts': [{'kind': 'approval'}]},
+                       {'pending_approval': {'id': 'r2'}}, {'pending_approval': 'unreadable'}):
             with self.subTest(fields=fields):
                 gw, record = self.once('intake', gw=FakeGateway(**fields))
                 self.assertEqual(record['action'], 'wait')
                 self.assertEqual(gw.submits, [])
+
+    def test_current_approval_appearing_on_the_final_worker_readback_blocks_admission(self):
+        self.desk(task={'id': 'a', 'state': 'open'})
+        self.admission('finished', 'previous', 'terminal', 'completed', 1, session=WORKER)
+
+        class ApprovalOnRecheck(FakeGateway):
+            async def rpc(self, method, **params):
+                if self.calls and method == 'session.resume':
+                    self.pending_approval = {'id': 'r2'}
+                return await super().rpc(method, **params)
+
+        gw, record = self.once('worker', gw=ApprovalOnRecheck())
+        self.assertEqual(len(gw.calls), 2)
+        self.assertEqual((record['action'], gw.submits), ('wait', []))
 
     def test_a_pending_native_head_stays_queued_without_a_second_prompt(self):
         self.desk(run=True, task={'id': 't1', 'state': 'open'})
@@ -317,7 +335,7 @@ class MonitorTest(unittest.TestCase):
         data['receipts'][key]['at'] -= seconds
         path.write_text(json.dumps(data))
 
-    def test_unknown_wake_proven_absent_after_grace_is_settled_and_retried(self):
+    def test_unknown_wake_is_never_retried_by_age_and_reconciles_the_late_original(self):
         self.desk()
         self.item()
 
@@ -328,17 +346,48 @@ class MonitorTest(unittest.TestCase):
                     raise ConnectionError('lost before the gateway read it')
                 return await super().rpc(method, **params)
 
-        self.once('intake', gw=Lost())
-        self.age_receipt('intake:000001', monitor.UNKNOWN_GRACE_SECONDS - 30)
-        self.assertEqual(self.once('intake')[0].submits, [], 'inside the grace period it might still arrive')
-        self.age_receipt('intake:000001', 60)
-        self.assertEqual(self.once('intake')[0].submits, [], 'no session row: the readback proves nothing')
+        lost, _record = self.once('intake', gw=Lost())
+        original = lost.submits[0][1]['input_id']
+        self.age_receipt('intake:000001', 3 * 86400)
         with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute('INSERT INTO sessions VALUES (?, ?)', (INTAKE, time.time()))
         gw, record = self.once('intake')
-        self.assertTrue(record['submitted'])
+        self.assertEqual(gw.submits, [])
+        self.assertIn('original request', record['attention'][0]['issue'])
         receipt = self.receipts()['intake:000001']
-        self.assertEqual(receipt['attempts'], 1)
+        self.assertEqual((receipt['input_id'], receipt['attempts']), (original, 0))
+        self.admission('late-original', original, 'started', generation=1)
+        self.assertEqual(self.once('intake')[0].submits, [])
+        self.assertEqual(self.receipts()['intake:000001']['admission_id'], 'late-original')
+
+    def test_crash_before_the_submit_boundary_allows_a_fresh_wake(self):
+        self.desk()
+        self.item()
+        directory = monitor.dir_state(self.root)
+        monitor.write_json(directory / monitor.STATE, {'receipts': {'intake:000001': {
+            'input_id': 'never-crossed-the-boundary', 'session_id': INTAKE, 'attempts': 0,
+            'prepared': True, 'delivery_unknown': True}}})
+        gw, record = self.once('intake')
+        self.assertTrue(record['submitted'])
+        self.assertNotEqual(gw.submits[0][1]['input_id'], 'never-crossed-the-boundary')
+
+    def test_unavailable_native_route_recovers_to_the_same_intake_after_a_long_outage(self):
+        self.desk()
+        self.item()
+
+        class Offline(FakeGateway):
+            async def rpc(self, method, **params):
+                self.calls.append((method, params))
+                return None, 'gateway unavailable'
+
+        offline, record = self.once('intake', gw=Offline())
+        self.assertEqual((record['action'], offline.submits), ('wait', []))
+        self.assertFalse((self.root / '.monitor' / monitor.STATE).exists())
+        later = time.time() + 3 * 86400
+        with patch.object(monitor.time, 'time', return_value=later):
+            online, record = self.once('intake')
+        self.assertTrue(record['submitted'])
+        self.assertEqual([args['session_id'] for _method, args in online.submits], [INTAKE])
 
     def test_terminal_admission_retries_the_same_intake_item_key(self):
         self.desk()
@@ -1686,47 +1735,82 @@ class MonitorTest(unittest.TestCase):
                 self.assertEqual(len(gw.submits), 2)
                 self.assertEqual(self.once('intake', gw=FakeGateway(**gateway))[0].submits, [])
 
-    def test_supervisor_exhaustion_shows_in_monitor_json_status_and_one_note(self):
-        import io
-        from contextlib import redirect_stdout
-        directory = self.root / '.monitor'
-        directory.mkdir()
+    def test_tracked_monitor_wake_stalls_once_without_answering_or_resending(self):
+        self.desk()
+        self.item()
+        gw, _record = self.once('intake')
+        self.admission('adm-1', gw.submits[0][1]['input_id'], 'started', generation=2)
+        self.stale_session(seconds=700)
+        gw, record = self.once('intake', gw=FakeGateway(running=True))
+        self.assertEqual((record['action'], record['reference']), ('assess_continuity', 'hung'))
+        self.assertEqual({args['session_id'] for _method, args in gw.submits}, {self.DIRECTOR, self.CONTINUITY})
+        self.assertEqual(self.once('intake', gw=FakeGateway(running=True))[0].submits, [])
 
-        class Child:
-            pid = 4242
+    def test_supervisor_recovers_after_a_long_monitor_outage_and_an_independent_inbox_crash(self):
+        directory = monitor.dir_state(self.root)
+        stop = directory / monitor.STOP
+        clock = [1.0]
+        launches = {'monitor': [], 'inbox': []}
+        states = []
 
-            def __init__(self, *_args, **_kwargs):
-                pass
-
-            def wait(self):
-                return 1  # exits at once, every time
-
-        clock = [1000.0]
+        def spawn(argv, **_kwargs):
+            service = Path(argv[2]).stem
+            launches[service].append((clock[0], argv))
+            attempts = len(launches[service])
+            if service == 'monitor' and attempts == 1:
+                raise OSError('temporary failure to spawn')
+            broken = attempts < 9 if service == 'monitor' else attempts == 1
+            return SimpleNamespace(pid=123 + attempts, poll=lambda: 0 if stop.exists() else 1 if broken else None)
 
         def sleep(seconds):
+            row = monitor.read_json(directory / monitor.SUPERVISOR, {})
+            states.append(row)
+            if len(launches['monitor']) >= 9:
+                stop.touch()
+            elif len(states) > 10000:
+                self.fail('supervisor did not recover')
+            elif row.get('state') == 'cooldown' and clock[0] < 3 * 86400:
+                clock[0] += 3 * 86400
             clock[0] += seconds
 
-        with patch.object(monitor.subprocess, 'Popen', Child), patch.object(monitor.time, 'sleep', sleep), \
-                patch.object(monitor.time, 'monotonic', lambda: clock[0]):
-            self.assertEqual(monitor.supervise_locked(self.root, directory, 'worker', self.home), 4)
-        child = json.loads((directory / 'monitor.json').read_text())
-        self.assertEqual(child['reason'], 'supervisor-exhausted')
-        note = self.root / child['supervisor_exhausted']['note']
-        self.assertIn('stopped restarting', note.read_text(encoding='utf-8'))
-        out = io.StringIO()
-        with redirect_stdout(out):
-            monitor.status(self.root)
-        self.assertIn('supervisor restart limit', json.loads(out.getvalue())['attention'][0]['issue'])
-        # A redirected review pile: no note, no exception, note_failed shown.
-        note.unlink()
-        note.parent.rmdir()
-        target = self.junction_review_pile()
-        with patch.object(monitor.subprocess, 'Popen', Child), patch.object(monitor.time, 'sleep', sleep), \
-                patch.object(monitor.time, 'monotonic', lambda: clock[0]):
-            self.assertEqual(monitor.supervise_locked(self.root, directory, 'worker', self.home), 4)
-        exhausted = json.loads((directory / 'monitor.json').read_text())['supervisor_exhausted']
-        self.assertEqual((exhausted['note'], exhausted['note_failed']), (None, True))
-        self.assertEqual(list(target.iterdir()), [])
+        with (patch.object(monitor.subprocess, 'Popen', side_effect=spawn),
+              patch.object(monitor.time, 'sleep', side_effect=sleep),
+              patch.object(monitor.time, 'monotonic', side_effect=lambda: clock[0])):
+            self.assertEqual(monitor.supervise_locked(self.root, directory, 'worker', self.home,
+                                                     ['--mailpit', 'http://127.0.0.1:9876']), 0)
+        self.assertTrue(any(row.get('state') == 'cooldown' and row.get('note') for row in states))
+        self.assertEqual(len(list((self.root / 'review-pile').glob('monitor-restart-cooldown-*.md'))), 1)
+        self.assertEqual(len(launches['inbox']), 2)
+        self.assertEqual(launches['inbox'][0][1], launches['inbox'][1][1])
+        self.assertGreater(launches['monitor'][-1][0], 3 * 86400)
+        self.assertEqual(monitor.read_json(directory / monitor.SUPERVISOR, {})['state'], 'stopped')
+
+    def test_recovery_does_not_clear_a_monitor_stop_that_arrived_before_spawn(self):
+        directory = monitor.dir_state(self.root)
+        flag = directory / monitor.STOP
+        flag.touch()
+        with patch.object(monitor.subprocess, 'Popen') as spawn:
+            self.assertEqual(monitor.supervise(self.root, 'worker', self.home, [], True), 0)
+        self.assertTrue(flag.is_file())
+        spawn.assert_not_called()
+
+    def test_orphaned_managed_monitor_exits_without_opening_gateway(self):
+        directory = monitor.dir_state(self.root)
+        with patch.object(monitor.Gateway, 'open') as open_gateway:
+            self.assertEqual(asyncio.run(monitor.watch_locked(self.root, directory, 'worker', self.home,
+                                                             supervised=True)), 0)
+        open_gateway.assert_not_called()
+
+    def test_cooldown_record_without_a_live_supervisor_is_not_retrying(self):
+        import io
+        from contextlib import redirect_stdout
+        directory = monitor.dir_state(self.root)
+        monitor.write_json(directory / monitor.SUPERVISOR, {'guarded': True, 'state': 'cooldown'})
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(monitor.status(self.root), 1)
+        status = json.loads(out.getvalue())
+        self.assertEqual(status['state'], 'not-running')
+        self.assertEqual(status['attention'], [])
 
     def test_dry_run_submits_nothing_and_writes_no_state(self):
         self.desk(run=True)

@@ -17,6 +17,12 @@ See [LivingRoom install evidence](../../GUIDED-LIVINGROOM-VERIFICATION.md), [qua
 
 See [branch reconciliation](RECONCILIATION.md) for the old worktree inventory, the intentionally deferred branches, and the selected Codex recovery work.
 
+## Hermes unattended recovery
+
+The post-submission runtime supervises both the monitor and inbox watcher, backs off through repeated process failures, and reattaches a qualified desk headlessly using its saved role identities and permissions. A signed STOP survives downtime, and an unresolved native submission stays held under its original request ID. An open approval still needs an authorized decision. See [the recovery runbook](../../POST-SUBMISSION-INSTALLER.md#recover-an-enrolled-hermes-desk).
+
+A disposable Windows fixture captured one desk drop, lost its supervisor, and relaunched both children with the same single capture and the owner hold intact. The inbox paused and resumed independently. Simulated outages and signed-control regressions exercise a three-day gap. Native provider outages, automatic Windows logon recovery, and a multi-day model-backed soak remain open. This work does not close a PS stage.
+
 ## Remaining work in order
 
 Start PS-01 first. PS-02 and PS-04 can begin independently; PS-03 depends on a real Codex run and its evidence. PS-05 qualifies the integrated scope before any PS-06 action.

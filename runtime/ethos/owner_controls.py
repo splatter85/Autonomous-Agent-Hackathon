@@ -347,7 +347,7 @@ def sign_control(root: Path, action: str, hermes_home: Path, key_path: Path | No
 
 
 def verify_control(data, key: bytes | None, desk: str, ledger: dict, now: float) -> str | None:
-    """Return a refusal reason, or None when the control is authentic, fresh and unused."""
+    """Authenticate controls; only START expires while waiting for a desk to come back."""
     if not isinstance(data, dict) or set(data) not in (CONTROL_KEYS, TIMED_KEYS):
         return 'not an owner control record'
     action, issued, nonce, mac = data['action'], data['issued_at'], data['nonce'], data['mac']
@@ -369,7 +369,7 @@ def verify_control(data, key: bytes | None, desk: str, ledger: dict, now: float)
     if not re.fullmatch(r'[0-9a-f]{64}', mac) or not hmac.compare_digest(
             control_mac(key, action, desk, issued, nonce, duration), mac):
         return 'bad signature'
-    if now - issued > STALE_SECONDS:
+    if action == 'start' and now - issued > STALE_SECONDS:
         return 'stale control'
     if issued - now > FUTURE_SKEW:
         return 'control issued in the future'
@@ -593,6 +593,12 @@ def apply_owner_inputs(root: Path, hermes_home: Path, ledger_dir: Path | None = 
                     or receipt.get('nonce'))
         if action and identity in done:
             action, refusal = None, None  # never apply one admission twice; nothing new to record
+        if action == 'stop' and receipt['channel'] == VISUALIZER_CHANNEL and any(
+            row.get('action') == 'start' and (given := owner_time(row)) is not None and given > event['time']
+            for row in ledger['applied'] if isinstance(row, dict)
+        ):
+            # Recheck here: a newer pending start may just have been recovered above.
+            action, refusal = None, 'superseded: a newer owner start was already applied'
         if action == 'start' and 'reason' in summary:
             action, refusal = None, summary['reason']  # spent, not silently re-played on recovery
         unheld_start = action == 'start' and not ledger['stopped']
