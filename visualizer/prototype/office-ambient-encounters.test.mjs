@@ -79,3 +79,23 @@ test('behind-glass clips are used and unknown rooms, replay drags and invalid ta
  assert.equal(r.sample(task('not-a-scene',.5),ctx).visible,false);
  assert.equal(r.sample(task('boss-nap',NaN),ctx).visible,false);
 }));
+
+test('oil cabinet and visiting cast share the real aisle floor and the pour stays registered to the enlarged spout',()=>fixture()(({r,scene})=>{
+ const fixture=r.installCooler();
+ assert.equal(fixture.g.attrs.transform,'translate(1009 550) rotate(0) scale(1.26)');
+ assert.equal(fixture.g.children.length,2,'the cabinet has no shadow painted onto the trim');
+ const f=r.sample(task('oil-cooler',.41,0),{...ctx,silent:true});
+ assert.equal(f.phase,'fill');
+ const ink=scene.officeLayer.children.at(-1);
+ const visitor=ink.children.find(el=>el.attrs['data-colleague']==='pip');
+ assert.match(visitor.attrs.transform,/^translate\(955 550\)/);
+ const x=1009-8*1.26,y=550-77*1.26;
+ const [stream]=ink.children.filter(el=>el.attrs['data-oil-cooler']==='stream');
+ const cup=ink.children.find(el=>el.attrs['data-oil-cooler']==='cup');
+ assert.equal(stream.attrs.d,'M'+x+' '+(y+1)+' V'+(y+28));
+ assert.equal(stream.attrs.opacity,'1');
+ assert.match(cup.attrs.transform,new RegExp('^translate\\('+x+' '+(y+27)+'\\)'));
+ r.clear();
+ assert.equal(fixture.lever.attrs.transform,undefined);
+ assert.equal(scene.officeLayer.children.length,1);
+}));

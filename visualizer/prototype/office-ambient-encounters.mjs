@@ -232,14 +232,14 @@ function mountAwards(root,front,context,variant){
  };
 }
 
-const OIL={x:1394,y:534,spigotX:1385,spigotY:456};
+const OIL=Object.freeze({x:1009,y:OFFICE_AISLE_FLOOR_Y,scale:1.26,tapX:-8,tapY:-77});
+const oilTap={x:OIL.x+OIL.tapX*OIL.scale,y:OIL.y+OIL.tapY*OIL.scale};
 function oilStation(parent){
- const {x,y}=OIL;
+ const {x,y,scale}=OIL;
  const g=group(parent,{'data-oil-cooler':'fixture'});
- transform(g,x,y);
- ellipse(g,-9,2,37,6,'#293731',.26);
- // Brass spout is registered to OIL.spigotX/Y. The small valve reflection
- // moves with the original dispenser action; the stream remains procedural.
+ // Boot the cabinet into the aisle floor behind the shared foreground desk
+ // mask. The room plate owns the contact area; a shadow on the trim would float.
+ transform(g,x,y,scale);
  officePhoto(g,'oil-cooler',-47,-211,78,211);
  const lever=group(g,{'data-oil-cooler':'tap'});
  shape(lever,'M-10 -80 Q-7 -83 -4 -80','none','#f1d597',.65);
@@ -261,17 +261,18 @@ function mountCooler(root,_,context,variant,fixture){
  // Stream is painted in front of the dispenser and above the rim. The cup
  // stays low enough to leave both the lever and actual pouring readable.
  const dribble=shape(root,'','none','#d8964d',3.6),gloss=shape(root,'','none','#f4c78b',1);
- const mark=1343,scale=.88*BACKGROUND_COLLEAGUE_SCALE,y=531,underTap=OIL.spigotY+32;
+ dribble.setAttribute('data-oil-cooler','stream');
+ const mark=955,scale=.88*BACKGROUND_COLLEAGUE_SCALE,y=OIL.y,underTap=oilTap.y+27;
  return (t,emit)=>{
   const arrive=between(t,0,.24),leave=between(t,variant===0?.64:.81,1);
-  const from=variant%2===0?1625:584,x=mix(from,mark,arrive)+(from-mark)*leave;
+  const from=variant%2===0?1635:399,x=mix(from,mark,arrive)+(from-mark)*leave;
   const stable=arrive*(1-leave);
   stand(actor,x,y,scale,arrive<1?from:mark,leave>0?from:mark);
   const fill=band(t,.25,.35,.48,.54),drink=variant===2?band(t,.53,.63,.71,.78):0;
   const leftRest=actor.restHand('left'),rightRest=actor.restHand('right');
   const fromX=x+(rightRest.x+6)*scale,fromY=y+rightRest.y*scale+(actor.bodyYOffset?.()??0)*scale-9;
   const transfer=second?between(t,.48,.57):0,leftX=x+(leftRest.x-5)*scale;
-  const rimX=mix(mix(mix(fromX,OIL.spigotX,fill),x+34,drink),leftX,transfer);
+  const rimX=mix(mix(mix(fromX,oilTap.x,fill),x+34,drink),leftX,transfer);
   const rimY=mix(mix(fromY,underTap,fill),y+actor.mouthY*scale+21,drink);
   const rotate=-30*drink;
   const gripAt=(rimX,rimY,rotate,side)=>{
@@ -283,7 +284,7 @@ function mountCooler(root,_,context,variant,fixture){
   transform(cup,rimX,rimY,1,rotate);
   const secondPour=second?band(t,.57,.62,.70,.76):0;
   if(second&&t>=.557){
-   const sx=mix(fromX,OIL.spigotX,secondPour),sy=mix(fromY,underTap,secondPour);
+   const sx=mix(fromX,oilTap.x,secondPour),sy=mix(fromY,underTap,secondPour);
    transform(second,sx,sy);
    const g=gripAt(sx,sy,0,'right');
    reach(actor,'right',g.x,g.y,{x,y,scale},between(t,.554,.585));
@@ -298,23 +299,23 @@ function mountCooler(root,_,context,variant,fixture){
   }
   const opened=Math.max(fill,secondPour);
   fixture.lever.setAttribute('transform','rotate('+(-13*opened)+' -8 -78)');
-  const stream=shapePath(OIL.spigotX,OIL.spigotY+4,underTap+1);
+  const stream=shapePath(oilTap.x,oilTap.y+1,underTap+1);
   const flowing=Math.max(band(t,.354,.378,.464,.485),second?band(t,.623,.644,.681,.701):0);
   for(const [line,opacity] of [[dribble,flowing],[gloss,flowing*.85]]){
    line.setAttribute('d',stream);line.setAttribute('opacity',opacity);
   }
   gloss.setAttribute('transform','translate(-1 0)');
   if(partner){
-   const w=band(t,.09,.31,.78,1),qx=mix(1635,1480,w),qscale=.84*BACKGROUND_COLLEAGUE_SCALE;
-   stand(partner,qx,532,qscale,w<1?1635:1480,w<1?1480:qx);
+   const w=band(t,.09,.31,.78,1),partnerMark=1066,qx=mix(1635,partnerMark,w),qscale=.84*BACKGROUND_COLLEAGUE_SCALE;
+   stand(partner,qx,y,qscale,w<1?1635:partnerMark,w<1?partnerMark:qx);
    const emphasis=band(t,.50,.54,.70,.74),rest=partner.restHand('right'),
-    qy=532+(rest.y-7*emphasis)*qscale;
-   reach(partner,'right',qx+(rest.x-5*emphasis)*qscale,qy,{x:qx,y:532,scale:qscale},1);
+    qy=y+(rest.y-7*emphasis)*qscale;
+   reach(partner,'right',qx+(rest.x-5*emphasis)*qscale,qy,{x:qx,y,scale:qscale},1);
    transform(otherCup,qx+(rest.x-5*emphasis)*qscale+10,qy-10);
    partner.tiltHead(emphasis*8*Math.cos(t*39));
    actor.tiltHead(-emphasis*7*Math.sin(t*37));
    emit('chat-one','wake-soft',.54,mark,.34);
-   emit('chat-two','thought',.62,1480,.37);
+   emit('chat-two','thought',.62,partnerMark,.37);
   }
   emit('dispense','valve-hiss',.37,OIL.x,.25);
   if(second)emit('refill','valve-hiss',.64,OIL.x,.21);
