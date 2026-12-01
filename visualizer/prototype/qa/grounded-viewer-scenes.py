@@ -57,4 +57,3 @@ async def run(out, chosen=()):
     finally: server.shutdown()
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('output',type=Path);parser.add_argument('--cases',nargs='*',choices=CASES);args=parser.parse_args();asyncio.run(run(args.output,args.cases))
-
