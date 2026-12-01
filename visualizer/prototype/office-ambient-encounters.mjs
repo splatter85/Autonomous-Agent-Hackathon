@@ -45,7 +45,7 @@ const circle=(p,x,y,r,fill,stroke='none')=>add(p,'circle',{cx:x,cy:y,r,fill,stro
 const ellipse=(p,x,y,rx,ry,fill,opacity=1)=>add(p,'ellipse',{cx:x,cy:y,rx,ry,fill,opacity});
 function caption(p,x,y,words,{size=18,ink='#fcf2d0'}={}){
  const placed=group(p,{'data-ambient-caption':words,'aria-hidden':'true'});
- const w=words.length*size*.55+24;
+ const w=words.length*size*.63+34;
  rect(placed,x-w/2,y-size-5,w,size+13,'#253c3a','#9ea58b',7).setAttribute('opacity','.96');
  add(placed,'text',{x,y,fill:ink,'text-anchor':'middle','font-family':'system-ui,sans-serif',
   'font-size':size,'font-weight':700,'letter-spacing':'.45'},words);
@@ -91,14 +91,20 @@ function mountWindow(root,_,context){
  shape(tray,'M-92 -5 L91 -5 L85 13 L-87 13Z','#7b7553','#303b36',3);
  shape(tray,'M-88 13 H85 M-86 -25 H88 M-84 -25 V9 M83 -25 V9','none','#bcaa76',4);
  for(const x of [-65,-28,10,48])shape(tray,'M'+x+' -14 v24','none','#6e7d69',3);
- const cleaner=cast(scaffold,'lark'),scale=.69;
- stand(cleaner,-12,-6,scale);
+ const scale=.76,cleanerX=-14,shoeDeck=-6;
+ // Draw the rear deck, then the tool and planted actor, then the near lip.
+ const deck=shape(scaffold,'M-88 -9 H88 L93 1 H-93Z','#a59059','#514e3b',2);
+ deck.setAttribute('data-window-cleaner','planted-deck');
  const tool=group(scaffold,{'data-window-cleaner':'squeegee'});
- shape(tool,'M0 12 L19 -49','none','#efa953',5.5);
+ shape(tool,'M0 12 L19 -49','none','#d69f58',5.5);
+ shape(tool,'M-1 12 L1 5','none','#476052',8);
  shape(tool,'M0 -51 H38','none','#3f5657',10);
  shape(tool,'M0 -56 H38','none','#e5e5cb',2.8);
+ const cleaner=cast(scaffold,'lark');
+ stand(cleaner,cleanerX,shoeDeck,scale);
+ shape(scaffold,'M-91 -5 L91 -5 L86 4 H-86Z','#9a8259','#4d503d',2);
  const bucket=group(scaffold);
- transform(bucket,64,-12);
+ transform(bucket,64,shoeDeck);
  shape(bucket,'M-12 -20 Q0 -40 12 -20','none','#d1c4a4',2);
  shape(bucket,'M-14 -21 H14 L10 2 H-9Z','#b46e42','#45483a',2.5);
  shape(bucket,'M-10 -19 H10 L8 -12 H-8Z','#a9c2be');
@@ -109,10 +115,11 @@ function mountWindow(root,_,context){
   transform(scaffold,x,y);
   ropes.forEach((rope,i)=>rope.setAttribute('d','M'+(x+(i?84:-84))+' -35 V'+(y-26)));
   const wipe=band(t,.30,.37,.67,.79);
-  const move=Math.sin((t-.3)*Math.PI*9)*wipe,wx=22+move*24,wy=-47+move*15;
+  const move=Math.sin((t-.3)*Math.PI*9)*wipe,wx=17+move*18,wy=-53+move*13;
   transform(tool,wx,wy,1,-move*13);
-  const angle=-move*13*Math.PI/180,handX=wx-12*Math.sin(angle),handY=wy+12*Math.cos(angle);
-  reach(cleaner,'right',handX,handY,{x:-12,y:-6,scale},1);
+  const angle=-move*13*Math.PI/180,handX=wx-11*Math.sin(angle),handY=wy+11*Math.cos(angle);
+  reach(cleaner,'right',handX-4,handY,{x:cleanerX,y:shoeDeck,scale},1);
+  reach(cleaner,'left',cleanerX-34,-20,{x:cleanerX,y:shoeDeck,scale},.62);
   cleaner.tiltHead(-7*wipe);
   for(const [i,bubble] of bubbles.entries()){
    const gone=between(t,.35+i*.019,.42+i*.02);
@@ -125,12 +132,20 @@ function mountWindow(root,_,context){
   return {phase:t<.25?'lowering':t<.62?'squeegee':t<.78?'clean-glass':'raising',payoff:t>=.63};
  };
 }
+let artSerial=0;
 function mountGiant(root,_,context){
  const room=context.room,box=panes[room],outside=box&&windowAppearance(root,room);
  if(!outside)return null;
  const giant=group(outside,{'data-ambient-giant':'visitor'});
- const eye=group(giant);
- shape(eye,'M-163 -52 Q0 -112 166 -50 V62 Q2 111 -160 52Z','#6c7f78','#353e39',11);
+ const eye=group(giant),metal='ambient-giant-metal-'+(++artSerial);
+ const gradient=add(add(eye,'defs'),'linearGradient',{id:metal,x1:'0%',y1:'2%',x2:'20%',y2:'99%'});
+ for(const [offset,color] of [['0%','#a8b8a7'],['35%','#758d83'],['66%','#567169'],['100%','#364e46']])
+  add(gradient,'stop',{offset,'stop-color':color});
+ shape(eye,'M-163 -52 Q0 -112 166 -50 V62 Q2 111 -160 52Z','url(#'+metal+')','#353e39',11);
+ for(const x of [-142,140])for(const y of [-35,37]){
+  circle(eye,x,y,6,'#344b43','#b3b5a0');
+  shape(eye,'M'+(x-2)+' '+(y+2)+' l4 -4','none','#adaf99',1.7);
+ }
  shape(eye,'M-139 -58 Q0 -103 144 -53','none','#a7b4a4',11);
  ellipse(eye,0,0,123,57,'#384e4a');
  ellipse(eye,0,0,100,40,'#c8d7b7');
@@ -178,50 +193,63 @@ function mountAwards(root,front,context,variant){
  rect(podium,-36,-37,72,37,'#82654b','#4e4437',2);
  rect(podium,-28,-30,56,24,'#a47b54','#65523d',2);
  rect(podium,-16,-22,32,8,'#dbb46a','#6f5b3e',1);
- const boss=mountBoss(root);
- const castRoster=designs.map(name=>cast(root,name));
- // The real desk worker is never cloned; Bell presents that variant toward the desk.
+ const boss=mountBoss(root),castRoster=designs.map(name=>cast(root,name));
  const workerWins=variant===3;
  const winnerName=workerWins?(workerNames[context.character]??'Desk worker'):['Lark','Pip','Spool'][variant];
  const title=caption(front,1095,276,winnerName+' wins!',{size:20});
- const prize=trophy(front),glint=shiny(front,0,0);
+ const prize=trophy(workerWins?front:root),glint=shiny(workerWins?front:root,0,0);
  return (t,emit)=>{
-  const arrive=between(t,0,.23),exit=between(t,.81,1),ready=arrive*(1-exit),
-   handover=between(t,.48,.59),proud=band(t,.56,.65,.77,.86);
-  // Work surfaces and status legends stay still; the ceremony gets a compact back-right mark.
+  const arrive=between(t,0,.23),exit=between(t,.81,1),ready=arrive*(1-exit);
+  const handover=between(t,.51,.59),proud=band(t,.57,.65,.79,.86);
+  const bossMark=workerWins?1040:1465;
+  const bx=mix(1655,bossMark,arrive)+(1655-bossMark)*exit,by=550,bs=.93;
+  const point=.76*band(t,.33,.49,.55,.63);
+  boss.set({x:bx,y:by,scale:bs,travel:bx-1655,point,look:-point,
+   reprimand:.34*band(t,.23,.29,.47,.52),turn:between(t,.79,.9)});
+  // Pin the prop to Bell's pointing grip until he actually passes it; the two
+  // recipient wrists meet the base rather than the bowl or face.
+  const bossGripX=bx+(-40-21*point)*bs,bossGripY=by+(-52-34*point)*bs;
+  const winnerX=mix(variant===0?-89:1550,1350,arrive)+((variant===0?-89:1550)-1350)*exit;
+  const px=mix(bossGripX,workerWins?934:winnerX+11,handover);
+  const py=mix(bossGripY+5,workerWins?564:504-6*proud,handover);
   transform(podium,1405,539,.86*ready);
   for(const [i,actor] of castRoster.entries()){
    const winner=i===variant,mark=winner?1350:[660,1002,1277][i];
-   const start=i===0?-89:1550,leavePoint=i===0?-89:1550, x=mix(start,mark,arrive)+(leavePoint-mark)*exit;
+   const start=i===0?-89:1550,leavePoint=i===0?-89:1550,x=mix(start,mark,arrive)+(leavePoint-mark)*exit;
    const y=i===2?538:533,scale=winner?1.03:.87;
    stand(actor,x,y,scale,arrive<1?start:mark,exit>0?leavePoint:mark);
    const applaud=ready*band(t,.58,.63,.75,.81)*(i!==variant);
    for(const side of ['left','right']){
-    if(applaud>.01){
-     const sign=side==='left'?-1:1;
+    const sign=side==='left'?-1:1;
+    if(winner&&t>=.50){
+     const taking=between(t,.51,.59);
+     // Before the prize enters the actor's reach, hands meet it at the
+     // final handoff mark rather than pulling a limb across the room.
+     const reachX=mix(x+sign*16,px+sign*11,taking);
+     reach(actor,side,reachX,py+5,{x,y,scale},taking);
+    }else if(applaud>.01){
      const s=actor.restHand(side);
      actor.arm(side,{x:mix(s.x,sign*(10+5*Math.abs(Math.sin(t*101))),applaud),y:mix(s.y,-88,applaud)},'open');
     }else actor.arm(side);
    }
-   actor.tiltHead(winner?proud*-11:applaud*4);
-   if(winner&&t>=.50&&t<=.87)reach(actor,'right',1380,456,{x,y,scale},band(t,.49,.56,.80,.87));
+   actor.tiltHead(winner?proud*-5:applaud*4);
   }
-  const bossMark=workerWins?1040:1465;
-  const bx=mix(1655,bossMark,arrive)+(1655-bossMark)*exit;
-  const point=band(t,.35,.48,.64,.71);
-  boss.set({x:bx,y:550,scale:.93,travel:bx-1655,point,look:-point,
-   reprimand:.38*band(t,.23,.29,.47,.52),turn:between(t,.79,.9)});
-  const lift=band(t,.33,.47,.79,.88);
-  const px=mix(bx-42,workerWins?942:1380,handover),py=mix(502,workerWins?558:456,lift);
-  transform(prize,px,py,1.38,7*between(t,.8,.88));
-  show(prize,t>.10&&t<.9);
-  transform(glint,px+19,py-32,17*proud);
+  transform(prize,px,py,1.24);
+  show(prize,t>.09&&(!workerWins||t<.90));
+  transform(glint,px+15,py-34,13*proud);
   banner.setAttribute('opacity',band(t,.18,.26,.78,.89));
   title.setAttribute('opacity',band(t,.55,.60,.76,.87));
-  emit('address','office-boss',.26,1145,.65);
-  emit('award','motif-success',.60,1030,.50);
-  return {phase:t<.23?'gathering':t<.49?'announcing':t<.80?'trophy-handoff':'dispersing',payoff:t>=.59,
-   pose:workerWins&&t>.53&&t<.83?{expression:'happy',gazeX:.48,gazeY:.35,tilt:4*proud}:{}};
+  emit('address','office-boss',.26,bossMark,.60);
+  emit('award','motif-success',.60,px,.50);
+  const pose=workerWins&&t>.53&&t<.85?{expression:'happy',gazeX:.48,gazeY:.35,tilt:4*proud}:{};
+  if(workerWins&&t>.54&&t<.84){
+   const target={x:926,y:567,angle:-8};
+   const solved=context.solveHand?.('right',target,context.basePose??context.pose)??context.resolveContact?.('right',target);
+   if(solved?.pose&&(!Number.isFinite(solved.error)||solved.error<=5))Object.assign(pose,solved.pose);
+   else if(solved?.contact)pose.rightContact=solved.contact;
+   if(solved){pose.rightArmDepth='front';pose.rightGrip='open';}
+  }
+  return {phase:t<.23?'gathering':t<.51?'announcing':t<.81?'trophy-handoff':'dispersing',payoff:t>=.59,pose};
  };
 }
 
@@ -262,52 +290,71 @@ function mountCooler(root,_,context,variant,fixture){
  const partner=variant===1?cast(root,'spool'):null;
  const otherCup=partner?paperCup(root):null;
  const cup=paperCup(root),second=variant===3?paperCup(root):null;
- const dribble=shape(root,'','none','#c28546',3);
- const side='right';
- const mark=1343,scale=.88,y=531;
+ // Stream is painted in front of the dispenser and above the rim. The cup
+ // stays low enough to leave both the lever and actual pouring readable.
+ const dribble=shape(root,'','none','#d8964d',3.6),gloss=shape(root,'','none','#f4c78b',1);
+ const mark=1343,scale=.88,y=531,underTap=OIL.spigotY+32;
  return (t,emit)=>{
   const arrive=between(t,0,.24),leave=between(t,variant===0?.64:.81,1);
-  const from=variant%2===0?1625:584, x=mix(from,mark,arrive)+(from-mark)*leave;
+  const from=variant%2===0?1625:584,x=mix(from,mark,arrive)+(from-mark)*leave;
   const stable=arrive*(1-leave);
   stand(actor,x,y,scale,arrive<1?from:mark,leave>0?from:mark);
   const fill=band(t,.25,.35,.48,.54),drink=variant===2?band(t,.53,.63,.71,.78):0;
-  const aim=actor.restHand(side);
-  const restX=x+aim.x*scale,restY=y+aim.y*scale+(actor.bodyYOffset?.()??0)*scale;
-  const px=mix(mix(restX,OIL.spigotX,fill),x+(side==='left'?-12:12),drink);
-  const py=mix(mix(restY-8,OIL.spigotY+15,fill),y+actor.mouthY*scale+3,drink);
-  reach(actor,side,px,py+8,{x,y,scale});
-  actor.tiltHead(drink*8+stable*3*Math.sin(t*27));
-  transform(cup,px,py,1,drink*-23);
-  fixture.lever.setAttribute('transform','rotate('+(-16*fill)+' -8 -78)');
-  dribble.setAttribute('d','M'+OIL.spigotX+' '+(OIL.spigotY+5)+' V'+(OIL.spigotY+15));
-  dribble.setAttribute('opacity',band(t,.35,.375,.47,.51));
+  const leftRest=actor.restHand('left'),rightRest=actor.restHand('right');
+  const fromX=x+(rightRest.x+6)*scale,fromY=y+rightRest.y*scale+(actor.bodyYOffset?.()??0)*scale-9;
+  const transfer=second?between(t,.48,.57):0,leftX=x+(leftRest.x-5)*scale;
+  const rimX=mix(mix(mix(fromX,OIL.spigotX,fill),x+34,drink),leftX,transfer);
+  const rimY=mix(mix(fromY,underTap,fill),y+actor.mouthY*scale+21,drink);
+  const rotate=-30*drink;
+  const gripAt=(rimX,rimY,rotate,side)=>{
+   const a=rotate*Math.PI/180,gx=side==='left'?10:-10;
+   return {x:rimX+gx*Math.cos(a)-10*Math.sin(a),y:rimY+gx*Math.sin(a)+10*Math.cos(a)};
+  };
+  const stableView=variant===2?3*drink:0;
+  actor.tiltHead(stableView+stable*2*Math.sin(t*27));
+  transform(cup,rimX,rimY,1,rotate);
+  const secondPour=second?band(t,.57,.62,.70,.76):0;
+  if(second&&t>=.557){
+   const sx=mix(fromX,OIL.spigotX,secondPour),sy=mix(fromY,underTap,secondPour);
+   transform(second,sx,sy);
+   const g=gripAt(sx,sy,0,'right');
+   reach(actor,'right',g.x,g.y,{x,y,scale},between(t,.554,.585));
+  }else{
+   const g=gripAt(rimX,rimY,rotate,'right');
+   reach(actor,'right',g.x,g.y,{x,y,scale},second?1-between(t,.52,.565):1);
+  }
+  if(second){
+   show(second,t>=.560);
+   const g=gripAt(rimX,rimY,rotate,'left');
+   reach(actor,'left',g.x,g.y,{x,y,scale},between(t,.49,.565));
+  }
+  const opened=Math.max(fill,secondPour);
+  fixture.lever.setAttribute('transform','rotate('+(-13*opened)+' -8 -78)');
+  const stream=shapePath(OIL.spigotX,OIL.spigotY+4,underTap+1);
+  const flowing=Math.max(band(t,.354,.378,.464,.485),second?band(t,.623,.644,.681,.701):0);
+  for(const [line,opacity] of [[dribble,flowing],[gloss,flowing*.85]]){
+   line.setAttribute('d',stream);line.setAttribute('opacity',opacity);
+  }
+  gloss.setAttribute('transform','translate(-1 0)');
   if(partner){
    const w=band(t,.09,.31,.78,1),qx=mix(1635,1480,w),qscale=.84;
    stand(partner,qx,532,qscale,w<1?1635:1480,w<1?1480:qx);
-   const emphasis=band(t,.50,.54,.70,.74),rest=partner.restHand('right');
-   const qy=532+(rest.y-20*emphasis)*qscale;
-   reach(partner,'right',qx+(rest.x-5*emphasis)*qscale,qy,{x:qx,y:532,scale:qscale},1,'grip');
-   transform(otherCup,qx+(rest.x-5*emphasis)*qscale,qy-8);
+   const emphasis=band(t,.50,.54,.70,.74),rest=partner.restHand('right'),
+    qy=532+(rest.y-7*emphasis)*qscale;
+   reach(partner,'right',qx+(rest.x-5*emphasis)*qscale,qy,{x:qx,y:532,scale:qscale},1);
+   transform(otherCup,qx+(rest.x-5*emphasis)*qscale+10,qy-10);
    partner.tiltHead(emphasis*8*Math.cos(t*39));
    actor.tiltHead(-emphasis*7*Math.sin(t*37));
    emit('chat-one','wake-soft',.54,mark,.34);
    emit('chat-two','thought',.62,1480,.37);
   }
-  if(second){
-   const pop=band(t,.56,.58,.79,.87),plug=band(t,.60,.65,.77,.86);
-   show(second,pop>.01);
-   const sx=mix(OIL.spigotX,x-36,plug),sy=mix(OIL.spigotY+14,y-83,plug);
-   transform(second,sx,sy);
-   const opposite=side==='right'?'left':'right';
-   reach(actor,opposite,sx,sy+9,{x,y,scale},plug);
-   dribble.setAttribute('opacity',Math.max(band(t,.35,.375,.47,.51),band(t,.555,.57,.63,.65)));
-  }
   emit('dispense','valve-hiss',.37,OIL.x,.25);
-  if(variant===3)emit('refill','valve-hiss',.58,OIL.x,.21);
+  if(second)emit('refill','valve-hiss',.64,OIL.x,.21);
   const linger=['departing','chatting','sipping','taking-an-extra-cup'][variant];
   return {phase:t<.25?'approach':t<.53?'fill':t<.82?linger:'depart',payoff:t>=.55};
  };
 }
+const shapePath=(x,y,end)=>'M'+x+' '+y+' V'+end;
 
 function mountTile(root){
  const first=cast(root,'pip'),second=cast(root,'lark'),keeper=cast(root,'spool');
@@ -315,25 +362,31 @@ function mountTile(root){
  shape(tile,'M-35 -3 L24 -3 L36 5 L-26 7Z','#ae9073','#51483d',2);
  shape(tile,'M-26 7 L36 5 L35 11 L-25 13Z','#695646','#51483d',1.6);
  shape(tile,'M-28 0 L22 0','none','#d9b78c',1);
+ shape(tile,'M16 3 Q24 -4 31 4','none','#615344',3.5);
  const waves=group(root,{'data-squeaky-tile':'sound-lines'});
  shape(waves,'M-20 -10 L-29 -21 M0 -14 V-28 M17 -13 L26 -25','none','#d4a670',4);
- const stop=1352,y=525;
+ const stop=1328,floor=538,boardTop=floor-7;
  return (t,emit)=>{
-  let x=mix(1565,stop,between(t,0,.20))+(1565-stop)*between(t,.34,.49);
+  const x=mix(1584,stop,between(t,0,.20))+(1584-stop)*between(t,.34,.49);
   const wobble=Math.sin(t*165)*band(t,.185,.205,.23,.245);
-  stand(first,x,y,.95,t<.20||t>.34?1565:stop,stop,wobble*8);
+  stand(first,x,floor-7*band(t,.18,.20,.34,.365),.95,t<.20||t>.34?1584:stop,stop,wobble*8);
   first.tiltHead(10*band(t,.205,.24,.32,.36)+wobble*4);
-  let next=mix(1570,stop+60,between(t,.24,.45));
-  next-=125*between(t,.45,.55);next-=540*between(t,.56,.70);
-  const skip=band(t,.446,.489,.51,.551);
-  stand(second,next,y-skip*34,.90,t<.45?1570:stop+60,stop-70,skip*12);
-  second.tiltHead(skip*-9);
-  const enter=between(t,.56,.72),exit=between(t,.83,1),carry=band(t,.715,.77,.99,1);
-  const kx=mix(1665,1400,enter)+(1665-1400)*exit;
-  stand(keeper,kx,y,1.05,enter<1?1665:1400,exit>0?1665:1400);
-  const tx=mix(stop,kx-39,carry),ty=mix(y,y-56,carry);
-  transform(tile,tx,ty,1,wobble*5+carry*-17);
-  reach(keeper,'left',tx+11,ty+3,{x:kx,y,scale:1.05},carry);
+  // The avoiding colleague steps around the same board, then returns out
+  // toward the right. Its feet don't sweep behind the loaded dispatch tube.
+  const approach=between(t,.24,.45),around=between(t,.45,.552),leave=between(t,.565,.735);
+  const next=mix(1590,stop+67,approach)-89*around+(1670-stop+22)*leave;
+  const step=band(t,.446,.489,.51,.556);
+  stand(second,next,floor-step*16,.90,t<.45?1590:t<.552?stop+67:stop-22,
+   t<.45?stop+67:t<.552?stop-22:1670,step*12);
+  second.tiltHead(step*-9);
+  const enter=between(t,.55,.72),exit=between(t,.84,1),carry=between(t,.706,.77);
+  const kx=mix(1665,1385,enter)+(1665-1385)*exit;
+  stand(keeper,kx,floor,1.05,enter<1?1665:1385,exit>0?1665:1385);
+  const tx=mix(stop,kx-54,carry),ty=mix(boardTop,floor-55,carry),rotate=wobble*5-carry*13;
+  transform(tile,tx,ty,1,rotate);
+  const angle=rotate*Math.PI/180,gx=24,gy=4;
+  reach(keeper,'left',tx+gx*Math.cos(angle)-gy*Math.sin(angle),ty+gx*Math.sin(angle)+gy*Math.cos(angle),
+   {x:kx,y:floor,scale:1.05},between(t,.69,.733));
   const creak=Math.max(band(t,.185,.203,.224,.25),band(t,.848,.858,.87,.89),band(t,.920,.929,.94,.956));
   transform(waves,tx,ty,1+creak*.12);
   waves.setAttribute('opacity',creak);
@@ -343,6 +396,7 @@ function mountTile(root){
   return {phase:t<.19?'approaching':t<.44?'squeak-and-inspect':t<.70?'big-step':t<.82?'lift-tile':'squeak-follows',payoff:t>=.86};
  };
 }
+
 function serviceBell(host){
  const b=group(host,{'data-nap-prop':'service-bell'});
  ellipse(b,0,2,24,6,'#292f2c',.32);
@@ -370,15 +424,17 @@ function typingPose(context,t,keyboardY){
   recline:0,lean:1.25+2.4*type,tilt:-4*wake};
  if(type>0){
   const base={...(context.basePose??context.pose??{}),...overlay};
-  for(const [i,side] of ['left','right'].entries()){
-   const cadence=Math.sin(t*154+i*Math.PI),x=(i?855:795)+cadence*3;
-   const y=keyboardY-1-4*type*(.5+.5*cadence);
+  // The left hand remains planted as a brace. Using both hands put a grip
+  // outside the small keypad on the photoreal rigs. One obvious tap reads.
+  for(const side of ['right']){
+   const cadence=Math.sin(t*154),x=854+cadence*4;
+   const y=keyboardY-5-12*type*(.5+.5*cadence);
    const solution=context.solveHand?.(side,{x,y,angle:-5},base)??context.resolveContact?.(side,{x,y,angle:-5});
    if(solution?.pose&&(!Number.isFinite(solution.error)||solution.error<=5))Object.assign(overlay,solution.pose);
    else if(solution?.contact){overlay[side+'Contact']=solution.contact;overlay[side+'ArmDepth']='front';}
    else{
-    overlay[side+'Shoulder']=(base[side+'Shoulder']??0)-type*(i?14:12);
-    overlay[side+'Elbow']=(base[side+'Elbow']??0)+type*(i?26:22)+4*type*cadence;
+    overlay[side+'Shoulder']=(base[side+'Shoulder']??0)-type*14;
+    overlay[side+'Elbow']=(base[side+'Elbow']??0)+type*26+4*type*cadence;
     overlay[side+'Wrist']=(base[side+'Wrist']??0)+type*cadence*8;
    }
    overlay[side+'Grip']='open';
@@ -387,19 +443,24 @@ function typingPose(context,t,keyboardY){
  return overlay;
 }
 function mountNap(root,front,context){
- const boss=mountBoss(root),{b,cap}=serviceBell(front),keyboard=smallKeyboard(front);
+ const boss=mountBoss(root);
+ const bellStand=group(front,{'data-nap-prop':'bell-stand'});
+ rect(bellStand,-17,-33,34,34,'#8e7150','#51493c',2);
+ shape(bellStand,'M-16 -32 H16 L21 -25 H-20Z','#b29a73','#665642',1.5);
+ const {b,cap}=serviceBell(front),keyboard=smallKeyboard(front);
  const pusher=shape(front,'','none','#a29a75',5);
  pusher.setAttribute('data-nap-prop','keyboard-pusher');
  const ripple=group(front,{'data-nap-prop':'chime'});
  shape(ripple,'M-22 -28 L-33 -39 M0 -34 V-50 M23 -29 L34 -41','none','#f0d58a',4);
- const bell={x:976,y:545},keyboardY=589;
+ const bell={x:976,y:514},keyboardY=601;
  return (t,emit)=>{
   const near=between(t,0,.25),exit=between(t,.79,1),visible=band(t,.05,.20,.79,.96);
   const x=mix(1585,1038,near)+(1585-1038)*exit,y=543,scale=1.01;
   const ding=band(t,.294,.325,.351,.382),push=band(t,.52,.58,.731,.77);
   const point=.16*band(t,.16,.22,.80,.90)+ding*.32+push*.75;
   boss.set({x,y,scale,point,look:-point,reprimand:.14*ding,travel:x-1585,turn:between(t,.80,.88)});
-  const startKeyboard=mix(966,919,between(t,.18,.27)),trayX=mix(startKeyboard,826,between(t,.575,.706));
+  const startKeyboard=mix(990,949,between(t,.18,.27)),trayX=mix(startKeyboard,850,between(t,.575,.706));
+  transform(bellStand,bell.x,545);bellStand.setAttribute('opacity',visible);
   transform(b,bell.x,bell.y);
   b.setAttribute('opacity',visible);
   cap.setAttribute('transform','translate(0 '+(4*ding)+')');

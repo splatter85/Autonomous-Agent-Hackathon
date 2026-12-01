@@ -60,7 +60,8 @@ test('nap is visually sleepy before the chime, then types and accepts real hand 
  assert.equal(awake.phase,'wake');
  const type=r.sample(task('boss-nap',.51),context);
  assert.equal(type.phase,'typing-bare-wood');
- assert.ok(type.pose.leftContact&&type.pose.rightContact);
+ assert.ok(type.pose.rightContact);
+ assert.equal(type.pose.leftContact,undefined,'the left hand remains the resting brace');
  assert.deepEqual(sound.map(([id])=>id),['wake-alarm','surprise','pen-tap','pen-tap']);
  r.sample(task('boss-nap',.51),context);
  assert.equal(sound.length,4);
