@@ -140,7 +140,9 @@ hermes_case('repeat keeps selected model plan',docker=0,version='0.23.5',saved=T
 exe=root/'fixture native appx'/'app/resources/codex.exe'
 exe.parent.mkdir(parents=True); exe.touch()
 with (patch.object(c.native,'appx_executables',return_value=[str(exe)]),
-      patch.object(c.native.shutil,'which',return_value=None),
+      patch.object(c.native.os,'get_exec_path',return_value=[]),
+      patch.object(c.native,'_managed_standalone',return_value=iter(())),
+      patch.dict(c.native.os.environ, {'CODEX_INSTALL_DIR':''}),
       patch.object(c.native.subprocess,'run',return_value=Row(stdout='codex-cli 0.171.0-alpha.13.2')) as process):
     assert c.native.find_cli()==(str(exe),'0.171.0-alpha.13.2')
     assert process.call_args.args[0]==[str(exe),'--version']
@@ -221,6 +223,19 @@ def run(artifact: Path, commit: str):
                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=20)
             assert p.returncode==1 and all(fragment in p.stdout for fragment in fragments),(batch,p.returncode,p.stdout,p.stderr)
             checks.append(batch+' in missing-Python cli mode')
+        gui_probe = [env['COMSPEC'], '/d', '/c', 'call',
+                     'Start Agent Desk (Hermes).cmd', '--check-guided-runtime']
+        missing = subprocess.run(gui_probe, cwd=app, env=env, stdin=subprocess.DEVNULL,
+                                 capture_output=True, text=True, timeout=20)
+        assert missing.returncode == 1 and 'GUI runtime missing' in missing.stdout, missing
+        checks.append('guided bootstrap identifies missing Python/Tk without launching a window')
+        # Add only the matrix interpreter to PATH; keep the temporary fake home.
+        # No binary is moved and no wizard is opened.
+        gui_env = dict(env, PATH=str(Path(sys.executable).parent) + os.pathsep + env['PATH'])
+        present = subprocess.run(gui_probe, cwd=app, env=gui_env, stdin=subprocess.DEVNULL,
+                                 capture_output=True, text=True, timeout=20)
+        assert present.returncode == 0 and 'GUI runtime ready' in present.stdout, present
+        checks.append('guided bootstrap detects usable Python/Tk and pythonw together')
         fixture=Path(scratch)/'synthetic_boundaries.py'
         fixture.write_text(SCRIPT,encoding='utf8')
         try:

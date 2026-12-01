@@ -12,7 +12,7 @@ import sys
 import tempfile
 import threading
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
 from pathlib import Path
 from types import SimpleNamespace
 import webbrowser
@@ -24,6 +24,7 @@ import monitor
 
 DOCKER_URL = 'https://docs.docker.com/desktop/setup/install/windows-install/'
 HERMES_URL = 'https://hermes-agent.nousresearch.com/docs/getting-started/quickstart'
+CODEX_URL = 'https://learn.chatgpt.com/docs/windows/windows-app#download-the-chatgpt-desktop-app'
 ROLES = {
     'intake': ('Intake', 'Reads incoming items and decides which ones need a work order.'),
     'worker': ('Worker', 'Completes the order and produces the report or reply.'),
@@ -71,10 +72,68 @@ def apply_setup_icon(root):
         pass  # A missing or unreadable icon must not prevent setup.
 
 
+# Only fixed setup labels go into shareable help. Actual error/CLI output is deliberately
+# excluded because it can contain local paths, authorization material or chat text.
+HELP_STEPS = {
+    'setup': 'Opening the setup wizard',
+    'docker': 'Finding a responding Docker engine for Hermes',
+    'hermes-app': 'Finding the installed Hermes application and native command',
+    'python-packages': 'Preparing the pinned Agent Desk Python dependencies',
+    'hermes-gateway': 'Checking the native Hermes gateway',
+    'hermes-signin': 'Confirming the signed-in Hermes provider and model list',
+    'codex-app': 'Finding the installed Codex application and native command',
+    'codex-project': 'Confirming the existing Codex sign-in and exact local project',
+    'codex-models': 'Confirming the selectable models and thinking levels in Codex',
+    'codex-handoff': 'Preparing the Codex workspace and portable Mailpit',
+    'hermes-startup': 'Preparing the local Hermes desk',
+    'viewer': 'Checking that the live Viewer belongs to this exact desk and build',
+}
+
+
 class Blocked(Exception):
-    def __init__(self, title, detail, action=None):
+    def __init__(self, title, detail, action=None, *, step='setup'):
         super().__init__(detail)
-        self.title, self.action = title, action
+        self.title, self.action, self.step = title, action, step
+
+
+def agent_help_prompt(harness, step, bundle):
+    # No raw diagnostics, absolute paths, private account details, or arbitrary commands.
+    lane = harness if harness in ('Hermes', 'Codex') else 'not chosen yet'
+    revision = 'not recorded (development checkout)'
+    try:
+        with (bundle / 'contest-release.json').open('rb') as stream:
+            edition = json.loads(stream.read(4_000_001))
+        candidate = edition.get('sourceCommit') if isinstance(edition, dict) else None
+        if isinstance(candidate, str) and re.fullmatch(r'[0-9a-f]{40}', candidate):
+            revision = candidate
+    except (OSError, ValueError):
+        pass
+    task = HELP_STEPS.get(step, HELP_STEPS['setup'])
+    return (
+        'Help me finish this Agent Desk Windows setup in the extracted Agent Desk folder.\n'
+        f'Build: {revision}\nHarness: {lane}\nStopped at: {task}\n\n'
+        'Read README.md in this folder first (and codex/GUIDED.md only for Codex). '
+        'Diagnose and recheck this setup step using its own helpers. '
+        'Help me use my already signed-in native harness. '
+        'Do not read or ask for passwords, API keys, session contents or credentials. '
+        'Preserve existing desks, model settings and any STOP. '
+        'Pause for my sign-in, Windows elevation, vendor terms, changes to other tools, or any live/paid test. '
+        'Do not share logs or start jobs. Tell me what you checked, what passed and the next owner action.\n'
+    )
+
+
+def open_packaged_sim(bundle):
+    # The sibling launcher checks the single local release manifest and uses its own
+    # window/port. Do not reuse a live desk, attach a harness or open an ordinary tab.
+    bundle = bundle.resolve(strict=True)
+    script = bundle / 'tools' / 'standalone_sim.py'
+    viewer = bundle / 'visualizer'
+    if not script.is_file() or not (viewer / 'viewer-release.json').is_file():
+        raise FileNotFoundError('This package does not include a complete Sim export.')
+    return subprocess.Popen(
+        [str(sys.executable), '-I', '-B', str(script), '--viewer', str(viewer), '--demo'],
+        cwd=bundle, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL, creationflags=NO_WINDOW)
 
 
 def refresh_path():
@@ -159,12 +218,12 @@ def model_catalog(payload):
     provider = payload.get('provider') if isinstance(payload, dict) else None
     if not isinstance(provider, str) or not role_plan.PROVIDER.fullmatch(provider):
         raise Blocked('Set up Hermes sign-in', 'Choose a provider and confirm a chat in Hermes, then try again.',
-                      hermes_help(True))
+                      hermes_help(True), step='hermes-signin')
     row = next((r for r in (payload.get('providers') or []) if isinstance(r, dict)
                 and r.get('slug') == provider and r.get('authenticated') is True), None)
     if row is None:
         raise Blocked('Set up Hermes sign-in', 'The selected provider is not signed in. Sign in inside Hermes and retry.',
-                      hermes_help(True))
+                      hermes_help(True), step='hermes-signin')
     caps = row.get('capabilities') or {}
     models = {}
     for model in row.get('models') or []:
@@ -179,7 +238,7 @@ def model_catalog(payload):
             models[model] = tuple(e for e in enroll.REASONING_LEVELS
                                   if e != 'none' or cap.get('can_disable_reasoning') is not False)
     if not models:
-        raise Blocked('No models found', 'Choose a working model in Hermes, then check again.', hermes_help(True))
+        raise Blocked('No models found', 'Choose a working model in Hermes, then check again.', hermes_help(True), step='hermes-signin')
     current = payload.get('model')
     return provider, models, current if isinstance(current, str) and current in models else next(iter(models))
 
@@ -219,11 +278,11 @@ def preflight(progress):
     checks = judge.Prerequisites(SimpleNamespace(allow_other_hermes=False), run=silent_run)
     if not checks.docker():
         _, issue, _ = checks.first_gap()
-        raise Blocked('Docker is not ready', f'{issue}\n\nInstall or open Docker Desktop. When it says the engine is running, click Check again.', docker_action())
+        raise Blocked('Docker is not ready', f'{issue}\n\nInstall or open Docker Desktop. When it says the engine is running, click Check again.', docker_action(), step='docker')
     progress('Checking your Hermes installation…')
     if not checks.hermes():
         _, issue, next_step = checks.first_gap()
-        raise Blocked('Hermes is not ready', f'{issue}\n\n{next_step}.', hermes_help(bool(shutil.which('hermes'))))
+        raise Blocked('Hermes is not ready', f'{issue}\n\n{next_step}.', hermes_help(bool(shutil.which('hermes'))), step='hermes-app')
     old_plan = continue_plan(DESK)
     if not checks.packages(install=False):
         progress('Installing the pinned Python dependencies…')
@@ -234,12 +293,12 @@ def preflight(progress):
             installed = None
         if not installed or installed.returncode or not judge.bootstrap.requirements() or judge.bootstrap.missing_packages(judge.bootstrap.requirements()):
             raise Blocked('Python dependencies are not ready',
-                          'Setup could not install its pinned dependencies. Check your internet connection, then click Check again.')
+                          'Setup could not install its pinned dependencies. Check your internet connection, then click Check again.', step='python-packages')
     progress('Starting Hermes if needed…')
     open_hermes_desktop()
     if not checks.gateway():
         _, issue, _ = checks.first_gap()
-        raise Blocked('Hermes did not start', f'{issue}\n\nOpen Hermes and confirm you can send a normal chat, then try again.', hermes_help(True))
+        raise Blocked('Hermes did not start', f'{issue}\n\nOpen Hermes and confirm you can send a normal chat, then try again.', hermes_help(True), step='hermes-gateway')
     if old_plan:
         return ('existing', old_plan)
     progress('Getting models from your signed-in Hermes…')
@@ -247,7 +306,7 @@ def preflight(progress):
         payload = asyncio.run(catalog_rpc())
     except (OSError, RuntimeError, TimeoutError):
         raise Blocked('Could not read Hermes models', 'Open Hermes, confirm a normal chat works, and click Check again.',
-                      hermes_help(True)) from None
+                      hermes_help(True), step='hermes-signin') from None
     return ('choose', model_catalog(payload))
 
 
@@ -323,6 +382,7 @@ class Wizard:
             self.next_harness()
         proceed = ttk.Button(self.frame, text='Continue', command=begin)
         proceed.grid(sticky='w', pady=15)
+        self.optional_setup_actions('setup')
 
     def next_harness(self):
         if not self.pending_harnesses:
@@ -402,7 +462,7 @@ class Wizard:
         found = guided_codex.discover()
         if not found.get('executable'):
             raise Blocked('Codex was not found', 'Install or update Codex, then click Check again.',
-                          ('Get Codex', lambda: webbrowser.open('https://chatgpt.com/download/')))
+                          ('Get Codex', lambda: webbrowser.open(CODEX_URL)), step='codex-app')
         if not found.get('signed_in') or not found.get('project_id'):
             if not self.codex_launch_requested:
                 self.codex_launch_requested = True
@@ -412,11 +472,11 @@ class Wizard:
                     pass  # explicit Open Codex project remains available for follow-up
             raise Blocked('Open the Agent Desk project in Codex',
                           '\n'.join(found.get('issues') or ['Sign in to Codex and open the Agent Desk project.']),
-                          ('Open Codex project', guided_codex.open_project_folder))
+                          ('Open Codex project', guided_codex.open_project_folder), step='codex-project')
         models = {model: tuple(efforts) for model, efforts in (found.get('models') or {}).items() if efforts}
         if not models:
             raise Blocked('No Codex models found', 'Sign in to Codex and check whether a normal chat works.',
-                          ('Open Codex project', guided_codex.open_project_folder))
+                          ('Open Codex project', guided_codex.open_project_folder), step='codex-models')
         saved = found.get('saved_choices')
         if saved:
             return ('existing', saved)
@@ -432,9 +492,54 @@ class Wizard:
             ttk.Button(actions, text=label, command=lambda: self.safe_action(call)).pack(side='left', padx=(0, 10))
         ttk.Button(actions, text='Check again', command=self.check).pack(side='left', padx=(0, 10))
         ttk.Button(actions, text='Show details', command=self.details).pack(side='left')
+        self.optional_setup_actions(exc.step)
         if self.results or self.pending_harnesses:
             ttk.Button(self.frame, text=f'Skip {self.harness} for now',
                        command=lambda: self.finish_harness('Skipped; setup did not finish.')).grid(sticky='w', pady=12)
+
+    def optional_setup_actions(self, step):
+        row = ttk.Frame(self.frame)
+        row.grid(sticky='w', pady=(10, 0))
+        ttk.Button(row, text='Ask my agent', command=lambda: self.agent_help(step)).pack(side='left', padx=(0, 10))
+        bundled = judge.REPO / 'visualizer' / 'viewer-release.json'
+        if bundled.is_file():
+            ttk.Button(row, text='Open offline Sim',
+                       command=lambda: self.safe_action(lambda: open_packaged_sim(judge.REPO))).pack(side='left')
+
+    def agent_help(self, step):
+        prompt = agent_help_prompt(self.harness, step, judge.REPO)
+        popup = tk.Toplevel(self.root)
+        popup.title('Ask my agent')
+        popup.transient(self.root)
+        ttk.Label(popup, text='Choose Copy prompt or save it for later. Nothing is sent automatically.',
+                  padding=(12, 10)).pack(anchor='w')
+        body = tk.Text(popup, width=72, height=13, wrap='word')
+        body.pack(fill='both', expand=True, padx=12)
+        body.insert('end', prompt)
+        body.configure(state='disabled')
+        row = ttk.Frame(popup, padding=12)
+        row.pack(fill='x')
+        def copy():
+            self.root.clipboard_clear()
+            self.root.clipboard_append(prompt)
+            copied.configure(text='Copied. Paste into your agent when ready.')
+        def save():
+            path = filedialog.asksaveasfilename(parent=popup, title='Save Agent Desk help',
+                                                initialfile='Agent Desk setup help.txt',
+                                                defaultextension='.txt',
+                                                filetypes=[('Text documents', '*.txt')])
+            if not path:
+                return
+            try:
+                Path(path).write_text(prompt, encoding='utf-8')
+            except OSError:
+                messagebox.showerror('Could not save help', 'Choose a writable folder or copy the prompt.', parent=popup)
+            else:
+                copied.configure(text='Saved. Share the file only if you choose.')
+        ttk.Button(row, text='Copy prompt', command=copy).pack(side='left', padx=(0, 10))
+        ttk.Button(row, text='Save help file', command=save).pack(side='left')
+        copied = ttk.Label(row, text='')
+        copied.pack(side='left', padx=10)
 
     def safe_action(self, call):
         try:
@@ -543,20 +648,12 @@ class Wizard:
         return result
 
     def after_codex(self, result):
-        if not result.get('ready'):
+        if result.get('stage') != 'ready_to_hand_off' or not result.get('prompt_path'):
             self.block(Blocked('Codex setup did not finish', '\n'.join(result.get('issues') or
-                               [result.get('message') or 'Read the details below and retry.'])))
-            if result.get('prompt_path'):
-                path = Path(result['prompt_path'])
-                def copy_recovery():
-                    self.root.clipboard_clear()
-                    self.root.clipboard_append(path.read_text(encoding='utf-8'))
-                    recovery.configure(text='Copied. Paste into the Agent Desk Codex project.')
-                recovery = ttk.Button(self.frame, text='Copy recovery prompt', command=lambda: self.safe_action(copy_recovery))
-                recovery.grid(sticky='w', pady=12)
+                               [result.get('message') or 'Read the details below and retry.']), step='codex-handoff'))
             return
         path = Path(result['prompt_path'])
-        self.heading('Codex is ready for handoff',
+        self.heading('Codex prepared. Enrollment required.',
                      'The workspace, models, and Mailpit passed preflight. The desk is not running yet. Continue the native enrollment in the exact Codex project using its setup prompt.')
         actions = ttk.Frame(self.frame)
         actions.grid(sticky='w')
@@ -571,7 +668,7 @@ class Wizard:
         copied = ttk.Label(self.frame, text='')
         copied.grid(sticky='w', pady=8)
         ttk.Button(self.frame, text='Continue' if self.pending_harnesses else 'Finish',
-                   command=lambda: self.finish_harness('Ready for handoff; enrollment still needs to finish in Codex.')).grid(sticky='w')
+                   command=lambda: self.finish_harness('Prepared only; native enrollment and Viewer binding not verified.')).grid(sticky='w')
 
     def after_install(self, code):
         if code == 0 and any(line.startswith('READY:') for line in self.log):
@@ -591,7 +688,7 @@ class Wizard:
                     'without replacing your old window or changing live work. It cannot start jobs.' if mismatch else
                     '\n\n'.join(x for x in (problem, guidance) if x)
                     or 'Another instance may be running. Open Show details before retrying.')
-            self.block(Blocked('Viewer build differs' if mismatch else 'Setup did not finish', body, action))
+            self.block(Blocked('Viewer build differs' if mismatch else 'Setup did not finish', body, action, step='viewer' if mismatch else 'hermes-startup'))
 
     def open_preview(self):
         old = getattr(self, 'preview_process', None)
