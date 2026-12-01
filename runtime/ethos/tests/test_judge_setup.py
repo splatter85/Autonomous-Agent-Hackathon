@@ -85,17 +85,26 @@ class SetupOutputTest(Scratch):
         self.assertEqual(len(made), len([p for p in self.desk.rglob('*') if p.is_file()]) + len(bootstrap.DESK_DIRS))
         self.assertEqual(bootstrap.prepare_desk(self.desk, dry_run=False), [])
 
-    def test_preflight_lists_every_missing_prerequisite_before_the_first_failure(self):
-        out = io.StringIO()
-        with mock.patch.object(bootstrap.shutil, 'which', return_value=None),                 mock.patch.object(bootstrap, 'missing_packages', return_value=['tzdata']),                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = bootstrap.main(['--desk', str(self.desk), '--dry-run'])
-        text = out.getvalue()
-        self.assertNotEqual(code, 0)
-        self.assertIn('Preflight: 3 prerequisites are missing', text)
-        for needed in ('packages tzdata', 'Hermes: install Hermes Agent', 'Docker: install Docker Desktop'):
-            self.assertIn(needed, text)
-        self.assertLess(text.index('Preflight'), text.index('[1/6]'))
-        self.assertIn('the hermes command was not found on PATH', text)  # the per-step failure is unchanged
+    def test_preflight_lists_only_prerequisites_for_the_selected_mailbox(self):
+        for compose in (False, True):
+            with self.subTest(compose=compose):
+                args = ['--desk', str(self.desk), '--dry-run']
+                if compose:
+                    args += ['--compose-project', 'legacy-fixture']
+                out = io.StringIO()
+                with (mock.patch.dict(os.environ, {'AGENTWARE_COMPOSE_PROJECT': ''}),
+                      mock.patch.object(bootstrap.shutil, 'which', return_value=None),
+                      mock.patch.object(bootstrap, 'missing_packages', return_value=['tzdata']),
+                      contextlib.redirect_stdout(out), contextlib.redirect_stderr(out)):
+                    code = bootstrap.main(args)
+                text = out.getvalue()
+                self.assertNotEqual(code, 0)
+                self.assertIn(f'Preflight: {3 if compose else 2} prerequisites are missing', text)
+                self.assertIn('packages tzdata', text)
+                self.assertIn('Hermes: install Hermes Agent', text)
+                self.assertEqual('Docker: install Docker Desktop' in text, compose)
+                self.assertLess(text.index('Preflight'), text.index('[1/6]'))
+                self.assertIn('the hermes command was not found on PATH', text)
 
     def test_preflight_is_quiet_for_one_gap_or_none(self):
         with mock.patch.object(bootstrap, 'missing_packages', return_value=[]),                 mock.patch.object(bootstrap.shutil, 'which', side_effect=lambda n: None if n == 'docker' else n):
