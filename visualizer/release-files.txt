@@ -155,3 +155,14 @@ prototype/music/local-bpOm32mj8-dLc51yEc5e0tPwvFz-ljoAm3FaiuDAnWo.mp3
 prototype/music/local-HU7KumoACe2bErx5q_oCIRoVZVpD4W6EeuNlAmf1K4k.mp3
 prototype/music/local-W7Q18GGmS2KHY1TaIoS4Ts4DZ53QaJTjR5qpZe306ws.mp3
 prototype/music/local-DnFygLdcp9T1lxnJPwZuXm7qlu_Z-F14NLDj_SrMxNs.mp3
+prototype/colleague-photoreal.mjs
+prototype/courier-photoreal.mjs
+assets/photoreal-background/bell.webp
+assets/photoreal-background/lark.webp
+assets/photoreal-background/spool.webp
+assets/photoreal-background/pip.webp
+assets/photoreal-background/service-spool.webp
+assets/photoreal-courier/bolt-concept.png
+assets/photoreal-courier/reginald-concept.png
+assets/photoreal-courier/tank-concept.png
+assets/photoreal-courier/zip-concept.png

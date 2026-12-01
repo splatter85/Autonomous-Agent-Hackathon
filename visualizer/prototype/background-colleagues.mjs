@@ -1,4 +1,5 @@
 import {createColleagueWardrobe} from './cowboy-hats.mjs';
+import {mountColleaguePart,mountColleagueBone} from './colleague-photoreal.mjs';
 
 // Original rear-room colleagues. Coordinates are local to the floor between their feet.
 const SVG = 'http://www.w3.org/2000/svg';
@@ -184,10 +185,11 @@ export function colleagueGait(design,x,from,to,scale=1){
 export function colleagueFeet(design,x,from,to,scale=1){
   return colleagueGait(design,x,from,to,scale).feet;
 }
-function beam(p,width,metal,m){
+function beam(p,width,metal,m,cast,part){
   const outline=path(p,'', 'none',m.rubber,width*.88);
   const cap=path(p,'','none',metal,width*.72);
   const glint=path(p,'','none',m.edge,width*.11);
+  const photo=mountColleagueBone(p,cast,part,width*.94);
   return (a,b)=>{
     const d='M'+round(a.x)+' '+round(a.y)+'L'+round(b.x)+' '+round(b.y);
     // The tube is lit on the room-facing surface, not painted with a stripe
@@ -197,6 +199,7 @@ function beam(p,width,metal,m){
     const from={x:a.x+dx*.13+ox,y:a.y+dy*.13+oy},to={x:b.x-dx*.15+ox,y:b.y-dy*.15+oy};
     outline.setAttribute('d',d);cap.setAttribute('d',d);
     glint.setAttribute('d','M'+round(from.x)+' '+round(from.y)+'L'+round(to.x)+' '+round(to.y));
+    photo?.(a,b);
   };
 }
 function bearing(p,r,m){
@@ -205,8 +208,8 @@ function bearing(p,r,m){
   circle(g,-r*.08,-r*.10,r*.36,m.trim);circle(g,0,0,r*.17,m.gasket);
   return pos=>g.setAttribute('transform',at(pos.x,pos.y));
 }
-function leg(p,sign,s,m){
-  const upper=beam(p,8,m.steel,m),lower=beam(p,s.hip>40?8.4:10.5,m.plate,m),knee=bearing(p,4.9,m);
+function leg(p,sign,s,m,cast){
+  const upper=beam(p,8,m.steel,m,cast,'upper-leg'),lower=beam(p,s.hip>40?8.4:10.5,m.plate,m,cast,'shin'),knee=bearing(p,4.9,m);
   const shoe=node(p,'g',{'data-colleague-shoe':true});
   path(shoe,'M-7 -8 Q-3 -12 3 -10 L7 -7 L13 -4 L13 -1 Q3 1 -7 -1Z',m.plate,m.ink,1.5);
   path(shoe,'M-7 -2 Q2 0 13 -2 L12 0 H-7Z',m.rubber);
@@ -219,7 +222,7 @@ function leg(p,sign,s,m){
     shoe.setAttribute('transform','rotate('+round(foot.angle)+' 0 -2)');
   };
 }
-function wheel(p,sign,m){
+function wheel(p,sign,m,cast){
   const r=sign>0?14:11,x=sign*(sign>0?20:22);
   p.setAttribute('transform',at(x,-r));
   circle(p,0,0,r,m.rubber,m.ink,1.3);
@@ -231,6 +234,7 @@ function wheel(p,sign,m){
     path(g,'M0 -3 L1 -7','none',m.trim,2);
   }
   circle(hub,0,0,2.4,m.trim);
+  mountColleaguePart(hub,cast,'wheel',[-r*.72,-r*.72,r*1.44,r*1.44]);
   path(p,'M-7 -6 Q-3 -12 4 -11','none',m.edge,1.4);
   return distance=>hub.setAttribute('transform','rotate('+round(distance/r*180/Math.PI)+')');
 }
@@ -248,10 +252,10 @@ function relaxedHand(spec,sign){
   return {x:sign*(spec.shoulder[0]+7),y:spec.shoulder[1]+39};
 }
 
-function arm(p,sign,s,m){
+function arm(p,sign,s,m,cast){
   const side=sign<0?'left':'right',root=node(p,'g',{'data-colleague-arm':side});
   const start={x:sign*s.shoulder[0],y:s.shoulder[1]};
-  const upper=beam(root,11,m.steel,m),lower=beam(root,9.5,m.plate,m);
+  const upper=beam(root,11,m.steel,m,cast,'upper-arm'),lower=beam(root,9.5,m.plate,m,cast,'forearm');
   const elbow=bearing(root,5.4,m);bolt(root,start.x,start.y,6.5,m);
   const grip=node(root,'g',{'data-colleague-grip':side});
   const wrist=node(grip,'g',{transform:'scale('+sign+' 1)'});
@@ -295,6 +299,7 @@ function arm(p,sign,s,m){
 export function mountColleague(parent,design,{service=false}={}){
   const s=DESIGNS[design];
   if(!s)throw new Error('Unknown office colleague '+design);
+  const photoKey=design==='spool'&&service?'service-spool':design;
   const g=node(parent,'g',{'data-office-extra':s.walk?'walking':'rolling','data-colleague':design,
     'data-colleague-build':service?'service':'standard'});
   const footing=node(g,'g',{'data-colleague-shadow':'floor','pointer-events':'none'});
@@ -303,7 +308,7 @@ export function mountColleague(parent,design,{service=false}={}){
   // The two immediate support groups follow the shadow in paint order.
   const supports=[-1,1].map(sign=>node(g,'g',{'data-colleague-support':sign<0?'far':'near'}));
   const m=materials(node(g,'defs'),'office-cast-'+(++serial)+'-',s);
-  const support=supports.map((p,i)=>s.walk?leg(p,i?1:-1,s,m):wheel(p,i?1:-1,m));
+  const support=supports.map((p,i)=>s.walk?leg(p,i?1:-1,s,m,photoKey):wheel(p,i?1:-1,m,photoKey));
   const body=node(g,'g',{'data-colleague-body':design});
   if(!s.walk)path(body,'M-29 -36 Q-4 -42 28 -35 L33 -23 Q14 -11 -12 -17 L-32 -25Z',m.steel,m.ink,2);
   const stow=node(body,'g',{'data-colleague-stow':'hip'});
@@ -319,8 +324,13 @@ export function mountColleague(parent,design,{service=false}={}){
       bolt(torso,sign*s.span,y,3.7,m);
     }
   }
-  if(design==='lark')lark(torso,head,m);else if(design==='spool')spool(torso,head,m,service);else pip(torso,head,m);
-  const arms={left:arm(body,-1,s,m),right:arm(body,1,s,m)};
+  const torsoInk=node(torso,'g'),headInk=node(head,'g');
+  if(design==='lark')lark(torsoInk,headInk,m);else if(design==='spool')spool(torsoInk,headInk,m,service);else pip(torsoInk,headInk,m);
+  const bodyBox={lark:[-23,-125,47,82],spool:[-35,-104,70,73],pip:[-27,-107,54,73],'service-spool':[-35,-106,70,75]}[photoKey];
+  const headBox={lark:[-31,-161,64,43],spool:[-35,-137,71,42],pip:[-29,-147,61,49],'service-spool':[-35,-155,71,59]}[photoKey];
+  mountColleaguePart(torso,photoKey,'torso',bodyBox,torsoInk);
+  mountColleaguePart(head,photoKey,'head',headBox,headInk);
+  const arms={left:arm(body,-1,s,m,photoKey),right:arm(body,1,s,m,photoKey)};
   let previous='',bodyOffsetY=0;
   function drive(x,from,to,scale,lean=0){
     const key=[x,from,to,scale,lean].join(',');

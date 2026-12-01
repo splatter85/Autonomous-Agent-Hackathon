@@ -1,5 +1,6 @@
 // Original AV20 courier designs. World coordinates use the photographed 1536 x 865 scene.
 // This module only samples a presentation. It never creates or acknowledges a receipt.
+import {mountCourierPhoto} from "./courier-photoreal.mjs";
 export const COURIER_VARIANTS = Object.freeze({
   bolt: Object.freeze({normal:'Neat loading', 'funny-a':'Dealer slide', 'funny-b':'Impatient double tap'}),
   reginald: Object.freeze({normal:'Two-handed insertion and nod', 'funny-a':'Straighten the sheet', 'funny-b':'Wipe the feeder'}),
@@ -436,6 +437,9 @@ export function mountCourier({actorLayer,handLayer=actorLayer,feederClip=null,ge
   path(cloth,'M-2 2 L1 6 L5 3 L9 4 L12 -.5','none','#f5b578',1.4);
   path(cloth,'M-2 -3 L5 1 L3 4','none','#9a493f',1.15);
   const arms=[farArm,nearArm];
+  const photo=mountCourierPhoto({actor,overlay,defs,id,courier,beforeNear:cloth,
+    fallbackRear:[...legs.map(leg=>leg.g.parentNode),hipChassis,farArm.hand.parentNode,torso,neck,head],
+    fallbackNear:[nearArm.hand.parentNode]});
   const transform=(el,x,y,rotation,scale=1)=>el.setAttribute('transform','translate('+x+' '+y+') rotate('+rotation+') scale('+scale+' 1)');
   return {
     sample(progress) {
@@ -444,7 +448,7 @@ export function mountCourier({actorLayer,handLayer=actorLayer,feederClip=null,ge
       actor.setAttribute('data-courier-phase',f.phase);actor.setAttribute('data-courier-beat',f.beat);
       if(!f.visible)return f;
       const b=f.body, direction=b.facing>=0?1:-1;
-      const front=Math.sin(b.turn*Math.PI);
+      const front=Math.sin(b.turn*Math.PI), photoJoints=[];
       for(let i=0;i<2;i++) {
         const foot=f.feet[i],leg=legs[i],ankle={x:foot.x-1.5*direction,y:foot.y-6};
         const knee=limbJoint(b.hips[i],ankle,s.hip*.51,-b.facing);
@@ -455,6 +459,7 @@ export function mountCourier({actorLayer,handLayer=actorLayer,feederClip=null,ge
         leg.g.setAttribute('data-planted',String(foot.planted));
         const grip=f.hands[i],arm=arms[i],wrist={x:grip.x-6.7*arm.size*b.facing,y:grip.y-1.4};
         const elbow=limbJoint(b.shoulders[i],wrist,i===0?s.shoulder*.405:s.shoulder*.36,b.facing);
+        photoJoints.push({ankle,knee,wrist,elbow});
         segmentPose(arm.upper,b.shoulders[i],elbow);segmentPose(arm.lower,elbow,wrist);
         transform(arm.hand,grip.x,grip.y,0,b.facing);
         arm.hand.setAttribute('data-pinch',String(grip.pinch));
@@ -473,9 +478,10 @@ export function mountCourier({actorLayer,handLayer=actorLayer,feederClip=null,ge
       sheet.setAttribute('transform','translate('+f.paper.tip.x+' '+f.paper.tip.y+') rotate('+f.paper.angle+')');
       sheet.setAttribute('display',f.paper.visible?'inline':'none');sheet.setAttribute('data-owner',f.paper.owner);
       cloth.setAttribute('display',f.cloth?'inline':'none');
+      photo.sample({frame:f,joints:photoJoints,frontFacing:front,floorY:geometry.groundY});
       if(f.cloth)cloth.setAttribute('transform','translate('+f.hands[1].x+' '+f.hands[1].y+') rotate(6) scale('+f.clothProgress+')');
       return f;
     },
-    dispose(){overlay.remove();actor.remove();}
+    dispose(){photo.dispose();overlay.remove();actor.remove();}
   };
 }
