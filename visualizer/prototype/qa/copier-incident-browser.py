@@ -61,18 +61,36 @@ try:
               const project=(el,x=0,y=0)=>new DOMPoint(x,y)
                 .matrixTransform(svg.getScreenCTM().inverse().multiply(el.getScreenCTM()));
               const rig=stage.querySelector('[data-colleague]');
-              const soles=[...rig.querySelectorAll('[data-colleague-shoe]')].map(shoe=>project(shoe).y);
+              const soles=[...rig.querySelectorAll('[data-colleague-shoe]')].map(shoe=>project(shoe));
               const shoulder=project(stage.querySelector('[data-colleague-shoulder="right"]')).y,
                     elbow=project(stage.querySelector('[data-colleague-elbow="right"]')).y;
-              const shadow=project(stage.querySelector('[data-copier-contact-shadow]')).y;
               const copier=svg.querySelector('[data-copier-photo]'), n=key=>Number(copier.getAttribute(key));
-              const plinth=project(copier,n('x')+.29*n('width'),n('y')+n('height')*650/667).y;
-              return {soles,shadow,plinth,elbow,shoulder,scaled:rig.getCTM().a/stage.getCTM().a};
+              const plinth=project(copier,n('x')+.29*n('width'),n('y')+n('height')*650/667);
+              const desk=svg.querySelector('[data-layer="desk-foreground"]');
+              const mask=svg.querySelector('clipPath[id$="-desk"] path');
+              const covers=[plinth,...soles].every(pt=>mask.isPointInFill(pt));
+              const inFront=!!(stage.parentNode.compareDocumentPosition(desk)&Node.DOCUMENT_POSITION_FOLLOWING);
+              const falseShadow=!!svg.querySelector('[data-copier-contact-shadow],[data-copier-plinth-shadow]');
+              const mappedButton=project(copier,n('x')+.772*n('width'),n('y')+.179*n('height'));
+              const b=copierProof.snapshot().button;
+              return {soles:soles.map(s=>s.y),plinth:plinth.y,elbow,shoulder,covers,inFront,falseShadow,
+                assetGap:Math.hypot(b.x-mappedButton.x,b.y-mappedButton.y),scaled:rig.getCTM().a/stage.getCTM().a};
             }""")
-            assert all(ground['plinth']+2<sole<530 for sole in ground['soles']), ground
-            assert all(abs(sole-ground['shadow'])<.05 for sole in ground['soles']), ground
-            assert ground['elbow']>ground['shoulder']+2, ground
-            assert abs(ground['scaled']-1.22*1.20)<.005, ground
+            assert ground['plinth']>530 and all(abs(sole-ground['plinth'])<.05 for sole in ground['soles']), ground
+            assert ground['covers'] and ground['inFront'] and not ground['falseShadow'], ground
+            assert ground['assetGap']<.05 and ground['elbow']>ground['shoulder']+2, ground
+            assert abs(ground['scaled']-1.22*1.44)<.005, ground
+        if idx==3:
+            transfer=page.evaluate("""()=>{
+              const svg=document.querySelector('#workstation'),stage=svg.querySelector('[data-copier-incident]');
+              const sweep=(el,x=0,y=0)=>new DOMPoint(x,y)
+                .matrixTransform(svg.getScreenCTM().inverse().multiply(el.getScreenCTM()));
+              const held=stage.querySelector('[data-copier-held]'), original=stage.querySelector('[data-copier-original]');
+              const edge=Math.abs(Number(held.querySelector('path').getAttribute('d').slice(1).split(' ')[0]));
+              const paper=sweep(held,edge), hand=sweep(stage.querySelector('[data-colleague-grip="right"]'));
+              return {contactGap:Math.hypot(paper.x-hand.x,paper.y-hand.y),oldSheetHidden:original.getAttribute('display')==='none'};
+            }""")
+            assert transfer['contactGap']<.08 and transfer['oldSheetHidden'], transfer
         if idx==5:
             assert s['sheets']>=8 and s['workerTurn']>.95
             assert page.locator('[data-copier-swivel=seat]').count()==1

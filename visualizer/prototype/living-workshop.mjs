@@ -13,7 +13,7 @@ import {createRocketPerformance,ROCKET_MS} from './rocket-performance.mjs';
 import {BIRTHDAY_DISCOVERY_PROGRESS} from './entertainment-director.mjs';
 
 import {GROUNDED,createGroundedOffice,variantDeck} from './grounded-office.mjs';
-import {COPIER_ART,COPIER_ORIGIN,COPIER_PLINTH_Y} from './copier-incident.mjs';
+import {COPIER_ART,COPIER_ORIGIN} from './copier-incident.mjs';
 import {createPopOfficeReaction} from './office-pop-reaction.mjs';
 
 const NS='http://www.w3.org/2000/svg';
@@ -414,7 +414,6 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
  }});
  // The copier belongs to the room, independently of transient colleague visits.
  const fixtures=node(scene.officeLayer,'g',{'data-life-layer':'fixtures','aria-hidden':'true'});
- node(fixtures,'ellipse',{'data-copier-plinth-shadow':'',cx:COPIER_ORIGIN.x+4,cy:COPIER_PLINTH_Y+1,rx:76,ry:2.4,fill:'#29211a',opacity:.30});
  const machine=copier(fixtures);move(machine,COPIER_ORIGIN.x,COPIER_ORIGIN.y,COPIER_ORIGIN.scale);
  const rear=node(scene.officeLayer,'g',{'data-life-layer':'rear','aria-hidden':'true'});
  const grounded=createGroundedOffice({scene,svg,onCue,cancelCues:onCancelStory});

@@ -1,6 +1,6 @@
 // A rear-room vignette. All times, contacts, sheets and poses can be sampled
 // from a Studio bookmark; no timers, random draws or job/ledger writes here.
-import {BACKGROUND_COLLEAGUE_SCALE,colleagueGait,mountColleague} from './background-colleagues.mjs';
+import {BACKGROUND_COLLEAGUE_SCALE,OFFICE_AISLE_FLOOR_Y,mountColleague} from './background-colleagues.mjs';
 
 export const COPIER_INCIDENT=Object.freeze({
   label:'Copier revolt',durationMs:14400,variants:Object.freeze(['overrun'])
@@ -15,19 +15,20 @@ const n2=n=>Math.round(n*100)/100;
 const pt=(x,y)=>({x,y});
 const lerpPt=(a,b,q)=>pt(mix(a.x,b.x,q),mix(a.y,b.y,q));
 function node(parent,tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el;}
-// The unchanged foreground desk lip across this aisle is at y=530. Place
-// the photographic plinth (last opaque pixels at source row 649) below the
-// back-wall toe-kick but above the lip. Both soles can read on the same narrow
-// visible floor strip without painting over the desk or copier's vertical face.
+// The visible strip above the foreground desk is decorative wall paneling,
+// not a walking surface. Register the bottom of the copier's photographed
+// plinth to the same hidden floor as both soles. The nearer desk masks them.
 export const COPIER_ART=Object.freeze({x:-58,y:-147.7,width:116,height:116*667/500});
-export const COPIER_ORIGIN=Object.freeze({x:540,y:518,scale:1.476});
+const PLINTH_SOURCE_ROW=650, COPIER_STAGE_SCALE=1.476;
+const plinthOffset=COPIER_STAGE_SCALE*(COPIER_ART.y+COPIER_ART.height*PLINTH_SOURCE_ROW/667);
+export const COPIER_ORIGIN=Object.freeze({x:540,y:OFFICE_AISLE_FLOOR_Y-plinthOffset,scale:COPIER_STAGE_SCALE});
 export function copierFixturePoint(u,v){
   const a=COPIER_ART,o=COPIER_ORIGIN;
   return pt(o.x+o.scale*(a.x+a.width*u),o.y+o.scale*(a.y+a.height*v));
 }
 const BUTTON=copierFixturePoint(.772,.179), SLOT=copierFixturePoint(.624,.320);
-export const COPIER_PLINTH_Y=copierFixturePoint(.29,650/667).y;
-export const COPIER_AISLE_FLOOR=526;
+export const COPIER_PLINTH_Y=copierFixturePoint(.29,PLINTH_SOURCE_ROW/667).y;
+export const COPIER_AISLE_FLOOR=OFFICE_AISLE_FLOOR_Y;
 const FLOOR=COPIER_AISLE_FLOOR, MARK=481, BACK=413, ENTRY=-110, SCALE=1.22*BACKGROUND_COLLEAGUE_SCALE;
 // Stock resting on the tray extends toward the viewer over its lower lip.
 const copyTip=pt(SLOT.x-36,SLOT.y+23);
@@ -122,21 +123,17 @@ function createSwivel(scene){
   }};
 }
 export function createCopierIncident({scene,onCue=()=>{},cancelCues=()=>{}}={}){
-  let stage=null,actor=null,contactShadow=null,footShadows=[],sheets=[],original=null,heldCopy=null,swivel=createSwivel(scene),id=null,lastT=null,disposed=false;
+  let stage=null,actor=null,sheets=[],original=null,heldCopy=null,swivel=createSwivel(scene),id=null,lastT=null,disposed=false;
   let state={visible:false,phase:null,pose:{},sheets:0,workerTurn:0,payoff:false};
   function clear(){
     if(id!==null)cancelCues('copier-incident:'+id+':');
-    swivel.clear();stage?.remove();stage=null;actor=null;contactShadow=null;id=null;lastT=null;sheets=[];footShadows=[];original=null;heldCopy=null;
+    swivel.clear();stage?.remove();stage=null;actor=null;id=null;lastT=null;sheets=[];original=null;heldCopy=null;
     state={visible:false,phase:null,pose:{},sheets:0,workerTurn:0,payoff:false};
   }
   function build(task){
     stage=node(scene.officeLayer,'g',{'data-copier-incident':'active','pointer-events':'none','aria-hidden':'true'});
-    contactShadow=node(stage,'g',{'data-copier-contact-shadow':'aisle'});
-    node(contactShadow,'ellipse',{cx:2,cy:1,rx:36,ry:2.9,fill:'#291f1c',opacity:.22});
-    footShadows=[0,1].map(()=>node(contactShadow,'ellipse',{cx:0,cy:.65,rx:15.3,ry:1.4,fill:'#221b15',opacity:.26}));
     original=drawSheet(stage,{'data-copier-original':'true'});
     actor=mountColleague(stage,'lark',{farArm:'left'});
-    actor.g.querySelector('[data-colleague-shadow]').setAttribute('display','none');
     heldCopy=drawSheet(actor.g.querySelector('[data-colleague-held-layer="right"]'),{'data-copier-held':'true'});
     for(let i=0;i<paperCount;i++)sheets.push(drawSheet(stage,{'data-copier-sheet':i}));
     id=task.id??'studio';
@@ -147,12 +144,6 @@ export function createCopierIncident({scene,onCue=()=>{},cancelCues=()=>{}}={}){
     if(!stage||id!==(task.id??'studio')){clear();build(task);}
     const t=f.t,[from,to]=f.walk;
     actor.g.setAttribute('transform',`translate(${n2(f.x)} ${FLOOR}) scale(${SCALE})`);
-    contactShadow.setAttribute('transform','translate('+n2(f.x)+' '+FLOOR+')');
-    const {feet}=colleagueGait('lark',f.x,from,to,SCALE);
-    feet.forEach((foot,i)=>{
-      footShadows[i].setAttribute('cx',n2((foot.x+2)*SCALE));
-      footShadows[i].setAttribute('opacity',foot.planted ? .34 : n2(.19+.09*(1+foot.y/11)));
-    });
     actor.drive(f.x,from,to,SCALE,f.lean);actor.tiltHead(f.head);
     let right=actor.restHand('right'), left=actor.restHand('left');
     const stride=Math.abs(to-from)>1?Math.sin((f.x-from)/(SCALE*14))*Math.min(1,Math.abs(f.x-from)/35,Math.abs(to-f.x)/35):0;

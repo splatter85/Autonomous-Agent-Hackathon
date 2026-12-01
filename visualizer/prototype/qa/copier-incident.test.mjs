@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {copierFrame,copierSheet,COPIER_INCIDENT,COPIER_AISLE_FLOOR,COPIER_PLINTH_Y} from '../copier-incident.mjs';
 assert.deepEqual(COPIER_INCIDENT.variants,['overrun']);
-assert(COPIER_PLINTH_Y+2<COPIER_AISLE_FLOOR&&COPIER_AISLE_FLOOR<530,'The copier and shoes must meet the visible aisle before the foreground desk lip');
+assert(Math.abs(COPIER_PLINTH_Y-COPIER_AISLE_FLOOR)<.001&&COPIER_AISLE_FLOOR>530,'The plinth and feet share the actual floor hidden beneath the foreground desk lip');
 assert.equal(copierFrame(-1),null);assert.equal(copierFrame(1),null);
 assert.equal(copierFrame(NaN),null);
 for (const t of [0,.12,.235,.275,.39,.44,.75,.99])assert.equal(copierFrame(t).turn,0, 'No chair turns for routine copy activity');
