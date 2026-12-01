@@ -99,7 +99,8 @@ const armRange={bolt:[46,9,27,6.5],reginald:[58,11,38,6],tank:[57,9,29,8.5],zip:
 // authored pinch, wipe, stumble, tap or feeder contact. Once no longer engaged
 // at the counter, the loose arms hang and swing with the opposing feet.
 export function courierPhotoArmPose(f,i){
-  const [reach,fold,drop,palm]=armRange[f.courier];
+  const scale=f.scale??1;
+  const [reach,fold,drop,palm]=armRange[f.courier].map(x=>x*scale);
   const {body:b,progress:t}=f,{x:sx,y:sy}=b.shoulders[i],authored=f.hands[i];
   const tapping=f.courier==='bolt'&&f.variant==='funny-b';
   const rest=smooth01((t-(tapping?.728:.645))/(tapping?.037:.072));
@@ -180,7 +181,7 @@ export function mountCourierPhoto({actor,overlay,defs,id,courier,beforeNear,fall
   // Rendering-only: all world coordinates and paper authority still come
   // from receiving-couriers.mjs. No material code can advance a receipt.
   function sample({frame:f,joints,frontFacing,floorY}){
-    const {body:b}=f;
+    const {body:b}=f,scale=f.scale??1;
     const direction=b.facing>=0?1:-1;
     for(let i=0;i<2;i++){
       const leg=c.legs[i],armSource=c.arms[i],l=legs[i],a=arms[i],j=joints[i];
@@ -191,14 +192,14 @@ export function mountCourierPhoto({actor,overlay,defs,id,courier,beforeNear,fall
       const vs=.35+.39*Math.max(0,Math.min(1,strideLift/7));
       const mid={x:(b.hips[i].x+j.ankle.x)/2,y:(b.hips[i].y+j.ankle.y)/2};
       const knee={x:mid.x+(j.knee.x-mid.x)*vs,y:mid.y+(j.knee.y-mid.y)*vs};
-      fitLink(l[0],b.hips[i],knee,leg[0][0],leg[0][1],c.limb*.91);
-      fitLink(l[1],knee,j.ankle,leg[1][0],leg[1][1],c.limb*.86);
-      fitPlate(l[2],foot,leg[2][0],foot.angle,direction*c.limb*(.94+.06*frontFacing)*(courier==='tank'?.83:1),c.limb*.86);
+      fitLink(l[0],b.hips[i],knee,leg[0][0],leg[0][1],c.limb*.91*scale);
+      fitLink(l[1],knee,j.ankle,leg[1][0],leg[1][1],c.limb*.86*scale);
+      fitPlate(l[2],foot,leg[2][0],foot.angle,direction*c.limb*scale*(.94+.06*frontFacing)*(courier==='tank'?.83:1),c.limb*.86*scale);
       l[2].setAttribute('data-photo-planted',String(foot.planted));
-      fitLink(a.upper,arm.shoulder,arm.elbow,armSource[0][0],armSource[0][1],c.limb);
-      fitLink(a.lower,arm.elbow,arm.wrist,armSource[1][0],armSource[1][1],c.limb);
-      fitLink(a.palm,arm.wrist,hand,armSource[2][0],armSource[2][1],c.limb*.88);
-      fitLink(a.digits,arm.wrist,hand,armSource[2][0],armSource[2][1],c.limb*.88);
+      fitLink(a.upper,arm.shoulder,arm.elbow,armSource[0][0],armSource[0][1],c.limb*scale);
+      fitLink(a.lower,arm.elbow,arm.wrist,armSource[1][0],armSource[1][1],c.limb*scale);
+      fitLink(a.palm,arm.wrist,hand,armSource[2][0],armSource[2][1],c.limb*.88*scale);
+      fitLink(a.digits,arm.wrist,hand,armSource[2][0],armSource[2][1],c.limb*.88*scale);
       // Derive the release from the authoritative presentation time, so
       // replay/scrubbing never holds fabric over a page already in the rollers.
       const clothHeld=i===1&&f.cloth;
@@ -213,11 +214,11 @@ export function mountCourierPhoto({actor,overlay,defs,id,courier,beforeNear,fall
     const h=c.head, headFacing=courierPhotoHeadFacing(f), yaw=1-.22*frontFacing-.12*headFacing.glance;
     const bodyAt={x:b.hip.x+1.5*b.facing,y:b.hip.y},headAt={x:b.head.x+3*b.facing,y:b.head.y};
     const [neckA,neckB,headBase,collarTop]=c.neck;
-    const low={x:bodyAt.x+(neckB[0]-c.shell[0][0])*c.bulk,y:bodyAt.y+(collarTop-c.shell[0][1])*c.bulk+1.6};
-    const high={x:headAt.x,y:headAt.y+(headBase-h[1])*h[3]-2.0};
-    fitPlate(body,bodyAt,c.shell[0],b.lean,c.bulk*(.92+.08*frontFacing),c.bulk);
-    fitLink(collar,high,low,neckA,neckB,c.bulk*.83);
-    fitPlate(head,headAt,h,b.headAngle-3*b.facing,(c.nativeFacing??1)*headFacing.direction*h[2]*yaw,h[3]);
+    const low={x:bodyAt.x+(neckB[0]-c.shell[0][0])*c.bulk*scale,y:bodyAt.y+(collarTop-c.shell[0][1])*c.bulk*scale+1.6};
+    const high={x:headAt.x,y:headAt.y+(headBase-h[1])*h[3]*scale-2.0};
+    fitPlate(body,bodyAt,c.shell[0],b.lean,c.bulk*scale*(.92+.08*frontFacing),c.bulk*scale);
+    fitLink(collar,high,low,neckA,neckB,c.bulk*.83*scale);
+    fitPlate(head,headAt,h,b.headAngle-3*b.facing,(c.nativeFacing??1)*headFacing.direction*h[2]*yaw*scale,h[3]*scale);
     head.setAttribute('data-photo-head-facing',String(headFacing.direction));
     if(ready)rear.setAttribute('data-photo-facing',String(direction));
   }

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
 import {COURIER_VARIANTS,COURIER_GEOMETRY,chooseCourier,courierFrame,mountCourier} from './receiving-couriers.mjs';
 
 const frame=(courier,variant,progress,options={})=>courierFrame({courier,variant,progress,...options});
@@ -105,5 +106,17 @@ test('the mounted courier keeps one identifiable sheet through seeking, clipping
     assert.equal(paper.parent.attrs['clip-path'],'url(#entry)');
     for(const p of [.4,.6,.65,.72,.2,.9]){const f=rig.sample(p);assert.equal(paper.attrs['data-owner'],f.paper.owner);assert.equal(paper.attrs.display,f.paper.visible?'inline':'none');}
     rig.dispose();assert.equal(rear.children.length,0);assert.equal(front.children.length,0);
+  }
+});
+
+test('the taller courier cast keeps both floor marks and the delivery lip in world space',()=>{
+  const authoredHead={bolt:84,reginald:109,tank:94,zip:73};
+  for(const [courier,head] of Object.entries(authoredHead)){
+    const f=frame(courier,'normal',.60,{reducedMotion:true});
+    assert.equal(f.scale,BACKGROUND_COLLEAGUE_SCALE);
+    assert.ok(Math.abs(COURIER_GEOMETRY.groundY-f.body.head.y-head*BACKGROUND_COLLEAGUE_SCALE)<.01,courier);
+    assert.deepEqual(f.feet.map(p=>[p.y,p.planted]),[[COURIER_GEOMETRY.groundY-3,true],[COURIER_GEOMETRY.groundY,true]]);
+    assert.deepEqual(f.paper.tip,{x:COURIER_GEOMETRY.feederX,y:COURIER_GEOMETRY.feederY});
+    assert.ok(samePoint(f.paper.nearGrip,f.hands[1]));
   }
 });

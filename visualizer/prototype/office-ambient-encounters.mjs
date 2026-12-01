@@ -1,6 +1,6 @@
 // Hand-authored office fiction. This renderer neither schedules scenes nor writes work state.
 import {mountBoss} from './office-boss.mjs';
-import {mountColleague} from './background-colleagues.mjs';
+import {mountColleague,BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
 
 const spec=(label,durationMs,variants,extra={})=>Object.freeze({
  label,durationMs,variants:Object.freeze(variants),...extra
@@ -91,7 +91,7 @@ function mountWindow(root,_,context){
  shape(tray,'M-92 -5 L91 -5 L85 13 L-87 13Z','#7b7553','#303b36',3);
  shape(tray,'M-88 13 H85 M-86 -25 H88 M-84 -25 V9 M83 -25 V9','none','#bcaa76',4);
  for(const x of [-65,-28,10,48])shape(tray,'M'+x+' -14 v24','none','#6e7d69',3);
- const scale=.76,cleanerX=-14,shoeDeck=-6;
+ const scale=.76*BACKGROUND_COLLEAGUE_SCALE,cleanerX=-14,shoeDeck=-6;
  // Draw the rear deck, then the tool and planted actor, then the near lip.
  const deck=shape(scaffold,'M-88 -9 H88 L93 1 H-93Z','#a59059','#514e3b',2);
  deck.setAttribute('data-window-cleaner','planted-deck');
@@ -202,7 +202,7 @@ function mountAwards(root,front,context,variant){
   const arrive=between(t,0,.23),exit=between(t,.81,1),ready=arrive*(1-exit);
   const handover=between(t,.51,.59),proud=band(t,.57,.65,.79,.86);
   const bossMark=workerWins?1040:1465;
-  const bx=mix(1655,bossMark,arrive)+(1655-bossMark)*exit,by=550,bs=.93;
+  const bx=mix(1655,bossMark,arrive)+(1655-bossMark)*exit,by=550,bs=.93*BACKGROUND_COLLEAGUE_SCALE;
   const point=.76*band(t,.33,.49,.55,.63);
   boss.set({x:bx,y:by,scale:bs,travel:bx-1655,point,look:-point,
    reprimand:.34*band(t,.23,.29,.47,.52),turn:between(t,.79,.9)});
@@ -216,7 +216,7 @@ function mountAwards(root,front,context,variant){
   for(const [i,actor] of castRoster.entries()){
    const winner=i===variant,mark=winner?1350:[660,1002,1277][i];
    const start=i===0?-89:1550,leavePoint=i===0?-89:1550,x=mix(start,mark,arrive)+(leavePoint-mark)*exit;
-   const y=i===2?538:533,scale=winner?1.03:.87;
+   const y=i===2?538:533,scale=(winner?1.03:.87)*BACKGROUND_COLLEAGUE_SCALE;
    stand(actor,x,y,scale,arrive<1?start:mark,exit>0?leavePoint:mark);
    const applaud=ready*band(t,.58,.63,.75,.81)*(i!==variant);
    for(const side of ['left','right']){
@@ -293,7 +293,7 @@ function mountCooler(root,_,context,variant,fixture){
  // Stream is painted in front of the dispenser and above the rim. The cup
  // stays low enough to leave both the lever and actual pouring readable.
  const dribble=shape(root,'','none','#d8964d',3.6),gloss=shape(root,'','none','#f4c78b',1);
- const mark=1343,scale=.88,y=531,underTap=OIL.spigotY+32;
+ const mark=1343,scale=.88*BACKGROUND_COLLEAGUE_SCALE,y=531,underTap=OIL.spigotY+32;
  return (t,emit)=>{
   const arrive=between(t,0,.24),leave=between(t,variant===0?.64:.81,1);
   const from=variant%2===0?1625:584,x=mix(from,mark,arrive)+(from-mark)*leave;
@@ -337,7 +337,7 @@ function mountCooler(root,_,context,variant,fixture){
   }
   gloss.setAttribute('transform','translate(-1 0)');
   if(partner){
-   const w=band(t,.09,.31,.78,1),qx=mix(1635,1480,w),qscale=.84;
+   const w=band(t,.09,.31,.78,1),qx=mix(1635,1480,w),qscale=.84*BACKGROUND_COLLEAGUE_SCALE;
    stand(partner,qx,532,qscale,w<1?1635:1480,w<1?1480:qx);
    const emphasis=band(t,.50,.54,.70,.74),rest=partner.restHand('right'),
     qy=532+(rest.y-7*emphasis)*qscale;
@@ -366,27 +366,28 @@ function mountTile(root){
  const waves=group(root,{'data-squeaky-tile':'sound-lines'});
  shape(waves,'M-20 -10 L-29 -21 M0 -14 V-28 M17 -13 L26 -25','none','#d4a670',4);
  const stop=1328,floor=538,boardTop=floor-7;
+ const [stepScale,avoidScale,carryScale]=[.95,.90,1.05].map(s=>s*BACKGROUND_COLLEAGUE_SCALE);
  return (t,emit)=>{
   const x=mix(1584,stop,between(t,0,.20))+(1584-stop)*between(t,.34,.49);
   const wobble=Math.sin(t*165)*band(t,.185,.205,.23,.245);
-  stand(first,x,floor-7*band(t,.18,.20,.34,.365),.95,t<.20||t>.34?1584:stop,stop,wobble*8);
+  stand(first,x,floor-7*band(t,.18,.20,.34,.365),stepScale,t<.20||t>.34?1584:stop,stop,wobble*8);
   first.tiltHead(10*band(t,.205,.24,.32,.36)+wobble*4);
   // The avoiding colleague steps around the same board, then returns out
   // toward the right. Its feet don't sweep behind the loaded dispatch tube.
   const approach=between(t,.24,.45),around=between(t,.45,.552),leave=between(t,.565,.735);
   const next=mix(1590,stop+67,approach)-89*around+(1670-stop+22)*leave;
   const step=band(t,.446,.489,.51,.556);
-  stand(second,next,floor-step*16,.90,t<.45?1590:t<.552?stop+67:stop-22,
+  stand(second,next,floor-step*16,avoidScale,t<.45?1590:t<.552?stop+67:stop-22,
    t<.45?stop+67:t<.552?stop-22:1670,step*12);
   second.tiltHead(step*-9);
   const enter=between(t,.55,.72),exit=between(t,.84,1),carry=between(t,.706,.77);
   const kx=mix(1665,1385,enter)+(1665-1385)*exit;
-  stand(keeper,kx,floor,1.05,enter<1?1665:1385,exit>0?1665:1385);
+  stand(keeper,kx,floor,carryScale,enter<1?1665:1385,exit>0?1665:1385);
   const tx=mix(stop,kx-54,carry),ty=mix(boardTop,floor-55,carry),rotate=wobble*5-carry*13;
   transform(tile,tx,ty,1,rotate);
   const angle=rotate*Math.PI/180,gx=24,gy=4;
   reach(keeper,'left',tx+gx*Math.cos(angle)-gy*Math.sin(angle),ty+gx*Math.sin(angle)+gy*Math.cos(angle),
-   {x:kx,y:floor,scale:1.05},between(t,.69,.733));
+   {x:kx,y:floor,scale:carryScale},between(t,.69,.733));
   const creak=Math.max(band(t,.185,.203,.224,.25),band(t,.848,.858,.87,.89),band(t,.920,.929,.94,.956));
   transform(waves,tx,ty,1+creak*.12);
   waves.setAttribute('opacity',creak);
@@ -445,17 +446,17 @@ function typingPose(context,t,keyboardY){
 function mountNap(root,front,context){
  const boss=mountBoss(root);
  const bellStand=group(front,{'data-nap-prop':'bell-stand'});
- rect(bellStand,-17,-33,34,34,'#8e7150','#51493c',2);
- shape(bellStand,'M-16 -32 H16 L21 -25 H-20Z','#b29a73','#665642',1.5);
+ rect(bellStand,-17,-45,34,46,'#8e7150','#51493c',2);
+ shape(bellStand,'M-16 -44 H16 L21 -37 H-20Z','#b29a73','#665642',1.5);
  const {b,cap}=serviceBell(front),keyboard=smallKeyboard(front);
  const pusher=shape(front,'','none','#a29a75',5);
  pusher.setAttribute('data-nap-prop','keyboard-pusher');
  const ripple=group(front,{'data-nap-prop':'chime'});
  shape(ripple,'M-22 -28 L-33 -39 M0 -34 V-50 M23 -29 L34 -41','none','#f0d58a',4);
- const bell={x:976,y:514},keyboardY=601;
+ const bell={x:976,y:501},keyboardY=601;
  return (t,emit)=>{
   const near=between(t,0,.25),exit=between(t,.79,1),visible=band(t,.05,.20,.79,.96);
-  const x=mix(1585,1038,near)+(1585-1038)*exit,y=543,scale=1.01;
+  const x=mix(1585,1038,near)+(1585-1038)*exit,y=543,scale=1.01*BACKGROUND_COLLEAGUE_SCALE;
   const ding=band(t,.294,.325,.351,.382),push=band(t,.52,.58,.731,.77);
   const point=.16*band(t,.16,.22,.80,.90)+ding*.32+push*.75;
   boss.set({x,y,scale,point,look:-point,reprimand:.14*ding,travel:x-1585,turn:between(t,.80,.88)});

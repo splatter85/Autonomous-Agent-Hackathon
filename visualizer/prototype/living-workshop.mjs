@@ -1,7 +1,7 @@
 // Original fixed-camera office fiction. This module never writes work facts.
 import {solveContact,pixelContact,propAtGrip,smoothstep} from './motion.js';
 import {birthdayOfficeRoute,colleagueFrame,officeEgress} from './colleague-exchange.mjs';
-import {mountColleague} from './background-colleagues.mjs';
+import {mountColleague,BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
 import {planHatDressing,mountDressingClip} from './hat-dressing.mjs';
 import {createOfficeStories,SMOKE_STORY,SMOKE_DURATION_MS} from './office-stories.mjs';
 import {mountBoss} from './office-boss.mjs';
@@ -188,7 +188,7 @@ const OFFICE_SCALE=1.8;
 const copierArt={x:-58,y:-147.7,width:116,height:116*667/500};
 const coffeeSet={x:540,y:548,scale:.82*OFFICE_SCALE,people:[540-62*OFFICE_SCALE,540+60*OFFICE_SCALE],
  pads:[[.245,.111],[.903,.106]].map(([u,v])=>[copierArt.x+u*copierArt.width,copierArt.y+v*copierArt.height])};
-const COFFEE_ACTOR_SCALE=.69*OFFICE_SCALE;
+const COFFEE_ACTOR_SCALE=.69*OFFICE_SCALE*BACKGROUND_COLLEAGUE_SCALE;
 const COFFEE_OFFSTAGE=180;
 export function coffeePlacement(t,i){
  const enter=smoothstep(clamp(t/.16)),leave=smoothstep(clamp((t-.83)/.17));
@@ -486,7 +486,7 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   const {actors,banner,cake,table}=background,t=task.progress;
   if(task.kind==='passer'){
    const actor=actors[0],f=colleagueFrame(t,context.character,actor.walking,context.pose);
-   placeBackgroundActor(actor,f.x,550,.69*OFFICE_SCALE,f.from,f.to);
+   placeBackgroundActor(actor,f.x,550,.69*OFFICE_SCALE*BACKGROUND_COLLEAGUE_SCALE,f.from,f.to);
    actor.tiltHead(f.headTilt);
    actor.arm('right',{x:f.waveX,y:f.waveY},f.waveY<-78?'wave':'relax');
    actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:['left']});
@@ -526,14 +526,14 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   actors.forEach((actor,i)=>{
    const {x,from,to}=birthdayOfficeRoute(t,i);
    // The last holder stands one pace behind the cake, keeping the eye above the candle line.
-   const floor=i===3?533:548,scale=(i===3?.63:.65)*OFFICE_SCALE;
+   const floor=i===3?533:548,scale=(i===3?.63:.65)*OFFICE_SCALE*BACKGROUND_COLLEAGUE_SCALE;
    placeBackgroundActor(actor,x,floor,scale,from,to);
    if(i===0||i===3){
     if(t>=.18&&t<=.83)handTo(actor,'right',{x:i===0?bannerSet.left:bannerSet.right,y:489},{x,y:floor,scale,angle:0});
     else actor.arm('right');
    }
    if(i===2){
-    if(t<.20||t>.82)handTo(actor,'left',{x:946+cakeTravel,y:484.5},{x,y:548,scale:.65*OFFICE_SCALE,angle:0});
+    if(t<.20||t>.82)handTo(actor,'left',{x:946+cakeTravel,y:484.5},{x,y:548,scale,angle:0});
     else actor.arm('left');
    }
    actor.countryHat({time:lastTime,wanted:!!context.country,freeHands:i===2?['right']:['left']});
@@ -630,8 +630,8 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
     // Sprint off only after the witnessed surprise, not a predicted animation timestamp.
     const enter=smoothstep(clamp(elapsed/900)),leave=age<0?0:smoothstep(clamp((age-130)/780));
     const left=task.variant===1,mark=left?530:1030,entry=left?-80:1616;
-    const x=mark+(entry-mark)*(1-enter+leave),direction=left?-1:1;
-    move(witnessActor.g,x,550-25*flinch,.83);witnessActor.drive(x,enter<1?entry:mark,leave>0?entry:mark,.83,flinch*12*direction);
+    const x=mark+(entry-mark)*(1-enter+leave),direction=left?-1:1,size=.83*BACKGROUND_COLLEAGUE_SCALE;
+    move(witnessActor.g,x,550-25*flinch,size);witnessActor.drive(x,enter<1?entry:mark,leave>0?entry:mark,size,flinch*12*direction);
     witnessActor.tiltHead(direction*(flinch*25-stare*11+(left?0:stare*5*Math.sin(age*.021))));
     for(const side of ['left','right']){
       const home=witnessActor.restHand(side),sign=side==='right'?1:-1;
@@ -645,9 +645,9 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
      if(!secondWitness){secondWitness=mountColleague(rear,'pip');secondWitness.g.setAttribute('data-startled-visitor','pip');}
      const start=-92,spot=422,arrive=smoothstep(clamp(elapsed/1200)),escape=age<0?0:smoothstep(clamp((age-225)/940));
      const hop=age<0?0:Math.sin(Math.PI*clamp((age-60)/275));
-     const walk=spot+(start-spot)*(1-arrive+escape);
-     move(secondWitness.g,walk,540-18*hop,.80);
-     secondWitness.drive(walk,arrive<1?start:spot,escape>0?start:spot,.80,-6*hop);
+     const walk=spot+(start-spot)*(1-arrive+escape),pipSize=.80*BACKGROUND_COLLEAGUE_SCALE;
+     move(secondWitness.g,walk,540-18*hop,pipSize);
+     secondWitness.drive(walk,arrive<1?start:spot,escape>0?start:spot,pipSize,-6*hop);
      secondWitness.tiltHead(15*hop);
      for(const side of ['left','right']){
       const home=secondWitness.restHand(side);if(hop>.001)secondWitness.arm(side,{x:home.x+(side==='right'?9:-9)*hop,y:home.y-18*hop},'wave');else secondWitness.arm(side);

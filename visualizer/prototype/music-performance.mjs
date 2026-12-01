@@ -1,4 +1,4 @@
-import {mountColleague} from './background-colleagues.mjs';
+import {mountColleague,BACKGROUND_COLLEAGUE_SCALE} from './background-colleagues.mjs';
 import {mountBoss} from './office-boss.mjs';
 import {PERFORMANCE_EFFECTS,mountPerformanceEffects,samplePerformanceEffects} from './performance-effects.mjs';
 import {PERFORMANCE_VARIATIONS,PERFORMANCE_STYLES,configureStory,createVariationPolicy,isBell,performanceRearLip,performanceSeed,
@@ -236,7 +236,7 @@ export function makePerformanceScore(genre,options={},random=seeded(1),bpm=120){
   plan.actors=cast.map((design,slot)=>{
     const fromLeft=entrance==='left'||entrance==='split'&&slot<Math.ceil(count/2);
     const wing={x:fromLeft?-80-(count-1-slot)*82:1616+slot*82,y:512+(slot%2)*9};
-    return {...design,slot,wing,scale:.70,role:count===1?'solo':routineId==='corner-answer'?(slot%2?'answer':'call'):routineId==='prism-relay'?'ripple-'+(slot+1):'ensemble'};
+    return {...design,slot,wing,scale:.70*BACKGROUND_COLLEAGUE_SCALE,role:count===1?'solo':routineId==='corner-answer'?(slot%2?'answer':'call'):routineId==='prism-relay'?'ripple-'+(slot+1):'ensemble'};
   });
   configureStory(plan,random);
   for(const actor of plan.actors){
@@ -353,7 +353,7 @@ function mountStage(parent,plan){
     }
     if(bell){
       bell.node.setAttribute('display',state.bell.visible?'inline':'none');
-      if(state.bell.visible)bell.set(state.bell);
+      if(state.bell.visible)bell.set({...state.bell,scale:state.bell.scale*BACKGROUND_COLLEAGUE_SCALE});
     }
     effects?.render(state.effects);
     const order=state.actors.slice().sort((a,b)=>a.y-b.y||a.slot-b.slot);

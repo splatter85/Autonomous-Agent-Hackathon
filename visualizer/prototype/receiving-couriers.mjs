@@ -1,6 +1,7 @@
 // Original AV20 courier designs. World coordinates use the photographed 1536 x 865 scene.
 // This module only samples a presentation. It never creates or acknowledges a receipt.
 import {mountCourierPhoto} from "./courier-photoreal.mjs";
+import {BACKGROUND_COLLEAGUE_SCALE as CAST_SCALE} from './background-colleagues.mjs';
 export const COURIER_VARIANTS = Object.freeze({
   bolt: Object.freeze({normal:'Neat loading', 'funny-a':'Dealer slide', 'funny-b':'Impatient double tap'}),
   reginald: Object.freeze({normal:'Two-handed insertion and nod', 'funny-a':'Straighten the sheet', 'funny-b':'Wipe the feeder'}),
@@ -52,7 +53,7 @@ function walk(from,to,count,progress,spec,ground) {
   const q=clamp(progress)*count, index=Math.min(count-1,Math.floor(q)), f=clamp(q-index);
   const direction=Math.sign(to-from)||1;
   const pos=(i,foot)=>{
-    const stance=foot===0?-5:5;
+    const stance=(foot===0?-5:5)*CAST_SCALE;
     if(i<0) return from+stance;
     if(i>=count-2) return to+stance;
     return lerp(from,to,(i+1.45)/count)+stance;
@@ -61,7 +62,7 @@ function walk(from,to,count,progress,spec,ground) {
     const moving=index%2===foot, previous=moving?index-2:index-1;
     const x=moving?lerp(pos(previous,foot),pos(index,foot),smooth(f)):pos(previous,foot);
     const arc=moving?Math.sin(Math.PI*f)**2:0;
-    return {x,y:ground-(foot===0?3:0)-spec.lift*arc,planted:!moving||f===0||f===1,angle:direction*(moving?-11*Math.sin(2*Math.PI*f):0)};
+    return {x,y:ground-(foot===0?3:0)-spec.lift*CAST_SCALE*arc,planted:!moving||f===0||f===1,angle:direction*(moving?-11*Math.sin(2*Math.PI*f):0)};
   });
   return {x:lerp(from,to,progress),feet,bob:Math.sin(Math.PI*f)**2,step:index+(f===1?1:0)};
 }
@@ -137,20 +138,20 @@ export function courierFrame({courier,variant='normal',progress=0,geometry=COURI
   if(reducedMotion) {pose.head=0;pose.beat='steady';}
   const turn=reducedMotion?0:ease(t,.717,.765);
   const facing=Math.cos(Math.PI*turn)*(1-.48*pose.depart);
-  const shoulderSpread=spec.width*(courier==='tank'?16:10);
-  const bob=reducedMotion?0:motion.bob*(courier==='tank'?2.4:3.2);
-  const hip={x:motion.x,y:g.groundY-spec.hip-bob+pose.bend};
+  const shoulderSpread=spec.width*(courier==='tank'?16:10)*CAST_SCALE;
+  const bob=reducedMotion?0:motion.bob*(courier==='tank'?2.4:3.2)*CAST_SCALE;
+  const hip={x:motion.x,y:g.groundY-(spec.hip-pose.bend)*CAST_SCALE-bob};
   const lean=pose.lean+(reducedMotion?0:3*bell(t,.01,.05,.20,.27)-4*bell(t,.765,.81,.94,.99));
   const shoulderWidth=1-.18*Math.sin(Math.PI*turn)-.16*pose.depart;
   const torsoPoint=(x,y)=>local(x*shoulderWidth,y,hip,lean);
-  const shoulders=[torsoPoint(-shoulderSpread,spec.hip-spec.shoulder),torsoPoint(shoulderSpread,spec.hip-spec.shoulder+1.8)];
-  const body={hip,shoulders,head:torsoPoint(0,spec.hip-spec.head),lean,headAngle:lean+pose.head,facing,turn,look:pose.look,hips:[torsoPoint(-5,0),torsoPoint(5,1)]};
+  const shoulders=[torsoPoint(-shoulderSpread,(spec.hip-spec.shoulder)*CAST_SCALE),torsoPoint(shoulderSpread,(spec.hip-spec.shoulder+1.8)*CAST_SCALE)];
+  const body={hip,shoulders,head:torsoPoint(0,(spec.hip-spec.head)*CAST_SCALE),lean,headAngle:lean+pose.head,facing,turn,look:pose.look,hips:[torsoPoint(-5*CAST_SCALE,0),torsoPoint(5*CAST_SCALE,CAST_SCALE)]};
 
   const insertionStart=courier==='bolt'&&variant==='funny-a'?.488:.492;
   const insertionBase=ease(t,insertionStart,.58);
   const insertion=courier==='bolt'&&variant==='funny-a'?insertionBase**2.4:insertionBase;
   const feed=ease(t,.62,.71);
-  const tipAtCarry={x:motion.x+50+pose.dx,y:g.groundY-spec.carry-bob+pose.dy};
+  const tipAtCarry={x:motion.x+50+pose.dx,y:g.groundY-(spec.carry-pose.dy)*CAST_SCALE-bob};
   const entry={x:g.feederX,y:g.feederY};
   const tip=mix(tipAtCarry,entry,insertion);
   tip.x+=(g.sheetLength+2*g.edgeX+1)*feed;
@@ -158,7 +159,7 @@ export function courierFrame({courier,variant='normal',progress=0,geometry=COURI
   const owner=t<.62?'courier':t<.71?'rollers':'intake';
   const nearGrip=local(-g.gripOffset+.65*g.edgeX,.65*g.edgeY,tip,angle);
   const farGrip=local(-g.gripOffset-.65*g.edgeX,-.65*g.edgeY,tip,angle);
-  const palmRest=i=>({x:shoulders[i].x+(i?3:-3)*facing,y:shoulders[i].y+(courier==='reginald'?35:25)});
+  const palmRest=i=>({x:shoulders[i].x+(i?3:-3)*facing,y:shoulders[i].y+(courier==='reginald'?35:25)*CAST_SCALE});
   const withdrawal=ease(t,.62,.695);
   // Pinch points stop at the lip on release. The rollers alone own subsequent travel.
   const releaseGrip=i=>local(-g.gripOffset+(i?.65:-.65)*g.edgeX,(i?.65:-.65)*g.edgeY,entry);
@@ -166,7 +167,7 @@ export function courierFrame({courier,variant='normal',progress=0,geometry=COURI
     let h=t<.62?grip:mix(releaseGrip(i),palmRest(i),withdrawal);
     let pinch=owner==='courier';
     if(courier==='reginald'&&variant==='funny-b'&&i===1&&t>=.272&&t<.492){
-      const pocket=torsoPoint(5,-30);
+      const pocket=torsoPoint(5*CAST_SCALE,-30*CAST_SCALE);
       const polishing={x:g.feederX-7+5*Math.sin(range(t,.345,.44)*4*Math.PI),y:g.feederY-8+3*Math.sin(range(t,.345,.44)*4*Math.PI)};
       const outOfPocket=bell(t,.305,.345,.44,.467);
       h=mix(h,mix(pocket,polishing,outOfPocket),bell(t,.272,.295,.475,.492));
@@ -183,13 +184,13 @@ export function courierFrame({courier,variant='normal',progress=0,geometry=COURI
       h=mix(h,{x:g.feederX-24,y:g.feederY-20+11*pose.tap},ready);
     }
     if(t>.765&&!reducedMotion) {
-      const stride=motion.feet[1-i].x-motion.x-(i?-5:5);
+      const stride=motion.feet[1-i].x-motion.x-(i?-5:5)*CAST_SCALE;
       h={x:h.x+Math.max(-10,Math.min(10,stride*.65)),y:h.y-3*motion.bob};
     }
     return {...h,pinch,delicate:i===1?pose.delicate:0};
   });
   const phase=t<.27?'entry':t<insertionStart?'carry':t<.58?'insert':t<.62?'contact':t<.71?'release':t<.765?'turn':'exit';
-  return {courier,variant,phase,beat:pose.beat,progress:t,body,feet:motion.feet,hands,
+  return {scale:CAST_SCALE,courier,variant,phase,beat:pose.beat,progress:t,body,feet:motion.feet,hands,
     paper:{owner,tip,angle,visible:owner!=='intake',feed,nearGrip,farGrip},
     cloth:pose.cloth,clothProgress:bell(t,.297,.316,.461,.475),contact:t>=.58&&t<.62,gripped:t>=.58,released:t>=.62,
     stepIndex:motion.stepIndex,reaction:t>=.22&&t<.63,visible:t<1&&(!reducedMotion||t>=.05&&t<.84)};
@@ -440,7 +441,7 @@ export function mountCourier({actorLayer,handLayer=actorLayer,feederClip=null,ge
   const photo=mountCourierPhoto({actor,overlay,defs,id,courier,beforeNear:cloth,
     fallbackRear:[...legs.map(leg=>leg.g.parentNode),hipChassis,farArm.hand.parentNode,torso,neck,head],
     fallbackNear:[nearArm.hand.parentNode]});
-  const transform=(el,x,y,rotation,scale=1)=>el.setAttribute('transform','translate('+x+' '+y+') rotate('+rotation+') scale('+scale+' 1)');
+  const transform=(el,x,y,rotation,scale=1)=>el.setAttribute('transform','translate('+x+' '+y+') rotate('+rotation+') scale('+scale*CAST_SCALE+' '+CAST_SCALE+')');
   return {
     sample(progress) {
       const f=courierFrame({courier,variant,progress,geometry,reducedMotion});
@@ -450,15 +451,15 @@ export function mountCourier({actorLayer,handLayer=actorLayer,feederClip=null,ge
       const b=f.body, direction=b.facing>=0?1:-1;
       const front=Math.sin(b.turn*Math.PI), photoJoints=[];
       for(let i=0;i<2;i++) {
-        const foot=f.feet[i],leg=legs[i],ankle={x:foot.x-1.5*direction,y:foot.y-6};
-        const knee=limbJoint(b.hips[i],ankle,s.hip*.51,-b.facing);
+        const foot=f.feet[i],leg=legs[i],ankle={x:foot.x-1.5*direction*CAST_SCALE,y:foot.y-6*CAST_SCALE};
+        const knee=limbJoint(b.hips[i],ankle,s.hip*.51*CAST_SCALE,-b.facing);
         knee.x+=(i?4:-4)*front;
         segmentPose(leg.upper,b.hips[i],knee);segmentPose(leg.lower,knee,ankle);
         transform(leg.toe,foot.x,foot.y,0);leg.toe.setAttribute('opacity',String(front));
         transform(leg.g,foot.x,foot.y,foot.angle,b.facing);
         leg.g.setAttribute('data-planted',String(foot.planted));
-        const grip=f.hands[i],arm=arms[i],wrist={x:grip.x-6.7*arm.size*b.facing,y:grip.y-1.4};
-        const elbow=limbJoint(b.shoulders[i],wrist,i===0?s.shoulder*.405:s.shoulder*.36,b.facing);
+        const grip=f.hands[i],arm=arms[i],wrist={x:grip.x-6.7*arm.size*b.facing*CAST_SCALE,y:grip.y-1.4*CAST_SCALE};
+        const elbow=limbJoint(b.shoulders[i],wrist,(i===0?s.shoulder*.405:s.shoulder*.36)*CAST_SCALE,b.facing);
         photoJoints.push({ankle,knee,wrist,elbow});
         segmentPose(arm.upper,b.shoulders[i],elbow);segmentPose(arm.lower,elbow,wrist);
         transform(arm.hand,grip.x,grip.y,0,b.facing);
