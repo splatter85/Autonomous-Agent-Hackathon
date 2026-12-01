@@ -180,7 +180,7 @@ class StopHonesty(unittest.TestCase):
                 def __init__(self, *_args, **_kwargs):
                     pass
 
-                def wait(self):
+                def poll(self):
                     seconds = child_seconds[len(runs)] if len(runs) < len(child_seconds) else None
                     runs.append(seconds)
                     if seconds is None:
@@ -202,9 +202,9 @@ class StopHonesty(unittest.TestCase):
         code, children = self.run_supervisor([monitor.HEALTHY_SECONDS + 1] * 9)
         self.assertEqual((code, children), (0, 10), 'long-lived children never exhaust the supervisor')
 
-    def test_supervisor_still_gives_up_on_quick_repeated_failures(self):
+    def test_supervisor_keeps_trying_after_quick_repeated_failures(self):
         code, children = self.run_supervisor([1] * 9)
-        self.assertEqual((code, children), (4, monitor.MAX_RESTARTS + 1))
+        self.assertEqual((code, children), (0, 10))
 
     def test_supervisor_dry_run_flag_is_rejected_before_start(self):
         from unittest.mock import patch

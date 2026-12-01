@@ -124,10 +124,12 @@ class Processes:
         self.spawned.append((name, argv))
         if name == 'monitor':
             self.monitor_live = True
+            if '--manage-inbox' in argv:
+                self.watcher_live = True
             directory = monitor.dir_state(self.desk)
             owner = owner_controls.apply_safely(self.desk, Path(os.environ['HERMES_HOME']))
             start.write_json(directory / monitor.SUPERVISOR, {'supervisor_pid': 4242, 'child_pid': 4343,
-                                                               'state': 'running'}, replace=True)
+                              'manages_inbox': '--manage-inbox' in argv, 'state': 'running'}, replace=True)
             start.write_json(directory / monitor.CHILD, {'state': 'running', 'guarded': True, 'at': time.time(), 'records': {},
                                                           'owner_controls': owner}, replace=True)
         else:
@@ -223,7 +225,8 @@ class StartTest(unittest.TestCase):
         self.assertEqual([s.split()[0].rstrip(':') for s in steps],
                          ['Owner', 'Enroll', 'Owner', 'Run', 'Read', 'Permissions', 'Inbox', 'Send', 'Ready'])
         self.assertEqual(self.enroll_calls, [[]])
-        self.assertEqual(sorted(name for name, _ in self.procs.spawned), ['monitor', 'watcher'])
+        self.assertEqual([name for name, _ in self.procs.spawned], ['monitor'])
+        self.assertIn('--manage-inbox', self.procs.spawned[0][1])
         monitor_argv = dict(self.procs.spawned)['monitor']
         self.assertIn('--supervise', monitor_argv)
         self.assertEqual([role for role, _, _ in self.hermes.submits], list(ROLES))
@@ -239,6 +242,60 @@ class StartTest(unittest.TestCase):
         self.assertIn('not applied to this desk', report['permissions_readback']['role_guard'])
         # The monitor's first owner-controls pass adopted the setup hold into the external ledger.
         self.assertTrue(owner_controls.ledger_stopped(self.desk))
+
+    def test_recovery_waits_for_managed_orphan_and_preserves_the_process_stop_boundary(self):
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        directory = monitor.dir_state(self.desk)
+        monitor.write_json(directory / monitor.CHILD, {'supervised': True}, replace=True)
+        runner = start.Start(self.desk, self.args(), 'again')
+        self.procs.spawned.clear()
+        original = (self.desk / 'role-bindings.json').read_bytes()
+        with (mock.patch.object(runner, 'sleep') as sleep,
+              mock.patch.object(runner, 'spawn', side_effect=self.procs.spawn),
+              mock.patch.object(monitor, 'process_owners', side_effect=[(False, True), (False, False), (True, True)]),
+              mock.patch.object(start.inbox, 'watcher_state', side_effect=self.procs.watcher)):
+            runner.processes(recovery=True)
+        sleep.assert_called_once_with(0.5)
+        self.assertIn('--preserve-process-stop', self.procs.spawned[0][1])
+        self.assertEqual((self.desk / 'role-bindings.json').read_bytes(), original)
+        self.assertTrue(owner_controls.ledger_stopped(self.desk))
+
+    def test_recovery_refuses_a_role_replacement_or_a_report_for_another_desk(self):
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        rows, permissions = start.recovery_setup(self.desk)
+        self.assertEqual((rows['worker']['session_id'], permissions), (SIDS['worker'], 'full'))
+        report_path = self.desk / '.start' / 'start-report.json'
+        report = self.report()
+        monitor.write_json(report_path, dict(report, desk=(self.desk.parent / 'other').as_posix()), replace=True)
+        with self.assertRaisesRegex(ValueError, 'matching completed setup receipt'):
+            start.recovery_setup(self.desk)
+        monitor.write_json(report_path, report, replace=True)
+        bindings = self.desk / 'role-bindings.json'
+        rows = json.loads(bindings.read_bytes())
+        rows['roles']['worker']['session_id'] = SIDS['director']
+        monitor.write_json(bindings, rows, replace=True)
+        with self.assertRaisesRegex(ValueError, 'worker differs'):
+            start.recovery_setup(self.desk)
+
+    def test_recovery_rechecks_saved_permission_mode_without_enrolling_or_starting_run(self):
+        code, out = self.run_start()
+        self.assertEqual(code, 0, out)
+        report_path = self.desk / '.start' / 'start-report.json'
+        monitor.write_json(report_path, dict(self.report(), permissions='standard'), replace=True)
+        runner = start.Start(self.desk, self.args(permissions='full'), 'again')
+        before = (self.desk / 'current-objectives.json').read_bytes()
+        with (mock.patch.object(runner, 'readback', new_callable=mock.AsyncMock),
+              mock.patch.object(runner, 'permissions') as verify,
+              mock.patch.object(runner, 'processes') as processes,
+              mock.patch.object(runner, 'enroll') as enroll):
+            runner.recover_existing()
+        self.assertEqual(runner.args.permissions, 'standard')
+        verify.assert_called_once()
+        processes.assert_called_once_with(recovery=True)
+        enroll.assert_not_called()
+        self.assertEqual((self.desk / 'current-objectives.json').read_bytes(), before)
 
     def test_the_owner_key_is_created_outside_the_desk_and_never_printed(self):
         code, out = self.run_start()
@@ -298,7 +355,7 @@ class StartTest(unittest.TestCase):
         self.assertEqual(self.run_start()[0], 0)
         code, out = self.run_start()
         self.assertEqual(code, 0, out)
-        self.assertEqual(len(self.procs.spawned), 2)
+        self.assertEqual(len(self.procs.spawned), 1)
         self.assertIn('monitor already running', out)
         self.assertIn('inbox watcher already running', out)
         self.assertEqual(self.enroll_calls, [[]])

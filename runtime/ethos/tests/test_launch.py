@@ -258,6 +258,41 @@ class LauncherTest(unittest.TestCase):
         cls.return_value.assert_called_once()
         cls.return_value.return_value.run_all.assert_called_once_with()
 
+    def test_a_headless_restart_uses_recovery_without_enrollment_or_a_viewer(self):
+        import monitor
+        import start
+        now = time.time()
+        opener = mock.Mock()
+        with (mock.patch.object(start, 'recovery_setup') as qualified,
+              mock.patch.object(launch, 'ensure_mailpit'),
+              mock.patch.object(launch, 'ensure_gateways'),
+              mock.patch.object(launch, 'ensure_viewer') as viewer,
+              mock.patch.object(launch, 'launcher_start_class') as cls,
+              mock.patch.object(launch, 'ready', return_value=True),
+              mock.patch.object(monitor, 'process_owners', return_value=(True, True)),
+              mock.patch.object(monitor, 'read_json', return_value={'state': 'running', 'guarded': True,
+                                                                  'at': now})):
+            self.assertEqual(launch.launch(self.desk, launch_args(recover=True), self.log, opener=opener), 0)
+        qualified.assert_called_once_with(self.desk)
+        cls.return_value.return_value.recover_existing.assert_called_once_with()
+        cls.return_value.return_value.run_all.assert_not_called()
+        viewer.assert_not_called()
+        opener.assert_not_called()
+
+    def test_headless_restart_leaves_a_process_stop_and_skips_dependencies(self):
+        import start
+        directory = self.desk / '.monitor'
+        directory.mkdir()
+        stop = directory / 'stop.flag'
+        stop.touch()
+        with (mock.patch.object(start, 'recovery_setup'),
+              mock.patch.object(launch, 'ensure_mailpit') as mailpit,
+              mock.patch.object(launch, 'ensure_gateways') as gateway):
+            self.assertEqual(launch.launch(self.desk, launch_args(recover=True), self.log), 0)
+        self.assertTrue(stop.is_file())
+        mailpit.assert_not_called()
+        gateway.assert_not_called()
+
     def test_a_second_launcher_while_one_is_starting_starts_nothing(self):
         held = launch.acquire_lock(self.desk)
         try:
