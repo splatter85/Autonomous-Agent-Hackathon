@@ -10,6 +10,8 @@
 
 ## What is missing now
 
+**Private pilot change (not installed):** `Open Agent Desk.cmd` opens the three choices from the same package. Setup saves only per-user, per-package harness selections, separately from enrollment. Real rechecks the enrolled project/roles at display and on click. Prepared, missing and stale paths show repair. Existing native Codex stays in its own project; no fake Viewer is substituted. Hermes uses its existing qualified recovery/Stop controls; this first increment supports the default guided portable-mailbox desk only. Old custom and Compose shortcuts remain intact. Bundled Python, a clean-VM end-to-end run and public release remain separate work.
+
 The guided setup already offers Hermes, Codex or both. That is **setup-time selection**, not a persistent combined launcher. The installed Splatter shortcuts currently provide Real (bound to its existing Hermes desk), Stop, Sim and Studio. They now point at the same verified release. Opening the old Real shortcut must not be presented as an automatic Codex test. Guided Codex can reopen an already enrolled desk with its saved permissions; the test workspace only reached *prepared*. The released stock-sample Viewer also requires a verified current binding.
 
 ## First visit and the next visit

@@ -293,6 +293,23 @@ class LauncherTest(unittest.TestCase):
         mailpit.assert_not_called()
         gateway.assert_not_called()
 
+    def test_chooser_opens_pinned_viewer_only_after_qualified_recovery(self):
+        import monitor
+        import start
+        opener=mock.Mock(); args=launch_args(recover=True,show_recovered_viewer=True, viewer="fixture-export")
+        with (mock.patch.object(start,'recovery_setup'), mock.patch.object(launch,'fixed_viewer_manifest') as pin,
+              mock.patch.object(launch,'ensure_mailpit',return_value='fixture-mail'),
+              mock.patch.object(launch,'ensure_gateways'), mock.patch.object(launch,'ensure_viewer') as viewer,
+              mock.patch.object(launch,'start_desk'), mock.patch.object(launch,'ready',side_effect=[False,True]),
+              mock.patch.object(monitor,'process_owners',return_value=(True,True)),
+              mock.patch.object(monitor,'read_json',return_value={'state':'running','guarded':True,'at':time.time()})):
+            self.assertEqual(launch.launch(self.desk,args,self.log,opener=opener),1)
+            viewer.assert_not_called(); opener.assert_not_called()
+            self.assertEqual(launch.launch(self.desk,args,self.log,opener=opener),0)
+            pin.assert_called_with("fixture-export")
+            viewer.assert_called_once_with(self.desk,args.port,'fixture-mail',self.log,viewer="fixture-export")
+            opener.assert_called_once_with(launch.viewer_url(args.port),self.desk)
+
     def test_a_second_launcher_while_one_is_starting_starts_nothing(self):
         held = launch.acquire_lock(self.desk)
         try:

@@ -2,6 +2,8 @@
 
 Open this folder with your agent and give it this request.
 
+**Just want to see the desk?** Open **Open Agent Desk.cmd**, then choose **Sim** (a sample workday) or **Studio** (scenes and animations). Both run locally with no AI account. Use **Manage desks** to opt into Hermes, Codex or both. Next time, **Real Desk** offers only your selected, verified enrolled options for this copy. A missing or incomplete desk shows a repair instruction rather than starting jobs. Legacy Compose installations keep their original shortcut.
+
 > Get Agent Desk working. Run the included test shipment and show me the discrepancy report and the reply in the original email thread. Ask me if you need me to sign in or approve the sample.
 
 **This is the post-submission installer, not the frozen contest entry.** The ZIP contains the setup files for both harnesses. You do not need a second ZIP.

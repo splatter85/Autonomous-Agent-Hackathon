@@ -815,8 +815,11 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
             if ((desk / monitor.STATE_DIR / monitor.STOP).exists() or (desk / inbox.STOP_MARKER).exists()):
                 log('Recovery left an explicit process stop in place.')
                 return 0
+            show_recovered = getattr(args, 'show_recovered_viewer', False)
+            if show_recovered:
+                fixed_viewer_manifest(args.viewer or str(REPO / 'visualizer'))
             with timed(log, 'Mailpit'):
-                ensure_mailpit(desk, args, log)
+                mailpit = ensure_mailpit(desk, args, log)
             with timed(log, 'Hermes gateways'):
                 ensure_gateways(desk, log)
             with timed(log, 'Desk recovery'):
@@ -826,7 +829,12 @@ def launch(desk: Path, args, log, opener=open_window, notify=message) -> int:
             if not supervisor or not start.fresh_monitor_record(child):
                 log('Desk recovery has not observed a live supervisor and a recent guarded monitor cycle.')
                 return 1
-            return 0 if ready(desk, log, notify) else 1
+            if not ready(desk, log, notify):
+                return 1
+            if show_recovered:
+                ensure_viewer(desk, args.port, mailpit, log, viewer=args.viewer)
+                opener(viewer_url(args.port), desk)
+            return 0
         if not getattr(args, 'viewer_current', None):
             fixed_viewer_manifest(getattr(args, 'viewer', None) or str(REPO / 'visualizer'))
         with timed(log, 'Mailpit'):
@@ -1008,7 +1016,11 @@ def parse(argv=None):
     action.add_argument('--stop', action='store_true', help=f'{STOP_NAME}: ask, then sign the owner STOP')
     action.add_argument('--recover', action='store_true',
                         help='restart an already-qualified desk without opening the Viewer or starting a Run')
+    ap.add_argument('--show-recovered-viewer', action='store_true',
+                    help='after qualified recovery only, open the verified packaged Viewer')
     args = ap.parse_args(argv)
+    if args.show_recovered_viewer and (not args.recover or args.stop or args.viewer_current):
+        ap.error('--show-recovered-viewer requires --recover and one pinned local Viewer, not Stop or shared current')
     if not 1024 <= args.port <= 65535:
         ap.error('--port must be between 1024 and 65535')
     if args.timeout is not None and not (args.timeout > 0 and args.timeout != float('inf')):

@@ -103,9 +103,12 @@ class CombinedFlowTests(unittest.TestCase):
             self.skipTest('Tk display unavailable')
         root.withdraw()
         try:
-            with patch.object(wizard.Wizard, 'check', autospec=True) as check:
+            with (patch.object(wizard.Wizard, 'check', autospec=True) as check,
+                  patch('desk_modes.load_choices',return_value=()),
+                  patch('desk_modes.save_choices') as save):
                 app = wizard.Wizard(root)
                 controls = app.frame.winfo_children()
+                next(c for c in controls if isinstance(c, wizard.ttk.Checkbutton) and c['text'] == 'Hermes').invoke()
                 next(c for c in controls if isinstance(c, wizard.ttk.Checkbutton) and c['text'] == 'Codex').invoke()
                 next(c for c in controls if isinstance(c, wizard.ttk.Button) and c['text'] == 'Continue').invoke()
                 self.assertEqual(app.harness, 'Hermes')
@@ -115,6 +118,7 @@ class CombinedFlowTests(unittest.TestCase):
                 app.finish_harness('Handoff pending')
                 self.assertEqual(app.results, [('Hermes', 'Ready'), ('Codex', 'Handoff pending')])
                 self.assertEqual(check.call_count, 2)
+                self.assertEqual(save.call_args.args[2], ('Hermes','Codex'))
         finally:
             root.destroy()
 

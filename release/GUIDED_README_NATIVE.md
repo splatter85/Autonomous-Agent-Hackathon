@@ -2,6 +2,8 @@
 
 Open this folder with your agent and give it this request.
 
+After Python is ready, **Open Agent Desk.cmd** is the reusable launcher: **Real Desk**, **Sim** or **Studio**. Offline modes do not probe any AI accounts. Real Desk only checks the harnesses you enabled in setup; missing or incomplete desks show a repair path.
+
 > Get Agent Desk working. Run the included test shipment and show me the discrepancy report and the reply in the original email thread. Ask me if you need me to sign in or approve the sample.
 
 This is the **post-submission** guided setup. It does not replace the contest ZIP. This native bootstrap preview is **unsigned**, not a production download. Do not bypass Windows security warnings to run an untrusted copy.

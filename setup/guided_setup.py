@@ -365,7 +365,12 @@ class Wizard:
     def select_harnesses(self):
         self.harness = ''
         self.heading('Set up Agent Desk', 'Choose where your desk will run. You can set up one or both using your existing sign-in.')
-        selections = {name: tk.BooleanVar(value=(name == 'Hermes')) for name in ('Hermes', 'Codex')}
+        import desk_modes
+        try:
+            previous = desk_modes.load_choices(os.environ.get('LOCALAPPDATA'), judge.REPO)
+        except (OSError, ValueError):
+            previous = ()
+        selections = {name: tk.BooleanVar(value=(name in previous)) for name in ('Hermes', 'Codex')}
         for name, description in (
             ('Hermes', 'Uses Hermes and a dedicated local mailbox.'),
             ('Codex', 'Uses the Codex app and a dedicated local mailbox.'),
@@ -378,17 +383,39 @@ class Wizard:
             selected = [name for name, chosen in selections.items() if chosen.get()]
             if not selected:
                 return
+            try:
+                desk_modes.save_choices(os.environ.get('LOCALAPPDATA'), judge.REPO, tuple(selected))
+            except (OSError, ValueError):
+                messagebox.showerror('Desk choices not saved', 'Windows could not save these choices. Setup did not start; check access to your local application data.')
+                return
             self.results = []
             self.pending_harnesses = selected
             self.next_harness()
         proceed = ttk.Button(self.frame, text='Continue', command=begin)
         proceed.grid(sticky='w', pady=15)
+        update()
+        def offline_only():
+            try:
+                desk_modes.save_choices(os.environ.get('LOCALAPPDATA'), judge.REPO, ())
+            except (OSError, ValueError):
+                messagebox.showerror('Desk choices not saved', 'Could not change the launcher selection.')
+                return
+            self.heading('Offline modes only', 'No real desk is selected for this launcher. Existing desks, their work, and Stop settings were not changed.')
+            ttk.Button(self.frame, text='Open Agent Desk', command=lambda: self.safe_action(self.open_mode_chooser)).grid(sticky='w')
+        ttk.Button(self.frame, text='Save offline-only preference', command=offline_only).grid(sticky='w')
+        ttk.Button(self.frame, text='Open Agent Desk · Sim or Studio without setup',
+                   command=lambda: self.safe_action(self.open_mode_chooser)).grid(sticky='w')
         self.optional_setup_actions('setup')
+
+    def open_mode_chooser(self):
+        subprocess.Popen([str(sys.executable), '-B', str(judge.REPO/'setup/desk_modes.py')],
+                         cwd=judge.REPO, stdin=subprocess.DEVNULL, creationflags=NO_WINDOW)
 
     def next_harness(self):
         if not self.pending_harnesses:
             self.harness = ''
             self.heading('Setup summary', '\n\n'.join(f'{h}: {result}' for h, result in self.results))
+            ttk.Button(self.frame, text='Open Agent Desk', command=lambda: self.safe_action(self.open_mode_chooser)).grid(sticky='w')
             ttk.Button(self.frame, text='Close setup', command=self.close).grid(sticky='w')
             return
         self.harness = self.pending_harnesses.pop(0)

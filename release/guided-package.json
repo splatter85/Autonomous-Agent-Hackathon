@@ -2,6 +2,8 @@
   "profile": "agentdesk.guided-package-policy.v1",
   "extends": "release/contest-package.json",
   "files": [
+    "Open Agent Desk.cmd",
+    "setup/desk_modes.py",
     "setup/guided_runtime.py",
     "codex/.env.example",
     "codex/.gitignore",
@@ -70,6 +72,8 @@
     "README.md": "release/GUIDED_README.md"
   },
   "required": [
+    "Open Agent Desk.cmd",
+    "setup/desk_modes.py",
     "Setup.cmd",
     "Start Agent Desk Setup.cmd",
     "setup/guided_runtime.py",
