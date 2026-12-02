@@ -34,3 +34,17 @@ python -I -B tools/check_offline_desk_modes.py "$env:LOCALAPPDATA/Agentware/Agen
 ```
 
 For an actual clean-VM walkthrough and real Codex acceptance criteria, see the [three-mode contract](THREE-MODE-LAUNCHER.md). Do not reuse another computer's credentials, fabricate an enrollment, or treat a fixture report as a native one.
+
+## New private three-mode candidate, after the installed baseline
+
+Build `369d6ae575fe968fa8bc7863c0f7c7c15d6063ee` includes the new chooser and qualified native reattachment gates. This was **not** installed on Splatter or the VM. No public release or active shortcut was changed.
+
+| Private artifact | Source + bytes | Purpose |
+|---|---|---|
+| Agent-Desk-ThreeMode-Native-369d6ae57.zip | 448 entries; 174,074,837 bytes; SHA-256 `4fa34960c3b66c4955842eb2bcfa245b5101287ea2db5b337c347f21c31326e8` | Intended private VM candidate. Existing first-window native bootstrap; unsigned, no bundled Python. |
+| Agent-Desk-ThreeMode-369d6ae57.zip | 447 entries; 174,006,786 bytes; SHA-256 `8869dc0e2ed262d15bc793764efbd9b39a2df056c63cfcb3a5c6171a66223643` | Same source, reference packaging check without the optional native bootstrap. Not a separate product or release. |
+
+- The release builders verified both archives. The native-preview archive was independently rehashed, then extracted into a disposable folder. Its manifest SHA is `31f43efc85a7015e4d381cf921331b0b8a8537619f1491b12281f33892bc0fb2`; its Viewer manifest SHA is `390d6c1d2ab5f903a1565b8b8efbf902fcfc2be8a7dbaf744dc08b8661ebb2d6`.
+- The actual **packaged** Tk chooser constructed the four top-level buttons: Real Desk, Sim, Studio, Manage desks. Invoking the two offline buttons dispatched the expected real packaged paths/arguments under a process-launch spy. A separate direct no-open smoke from the same extracted files launched the **real** two loopback servers sequentially. Sim returned 200 and 30,982 bytes; Studio returned 200 and 15,626 bytes; both closed. No visible Windows or real ML model job was exercised.
+- On the source candidate, 7 three-mode route tests, 12 guided setup tests, 2 focused qualified recovery tests and 4 installer-recovery tests passed. The original offline Codex wizard and Viewer qualification results are above. Wrong release pin refused execution. An extra broader `test_judge_launcher.py` invocation did not produce a completion receipt and was stopped; do not report a full integration-suite pass.
+- Remaining: clean VM under actual Windows security policy; visually inspect the first-click wizard and menu; test four-role Codex reattachment with legitimately granted scope; prove one real local report, one same-thread reply, signed Stop and relaunch; qualify Hermes and the clean/upgrade matrix. Nothing here establishes native Codex end-to-end acceptance or public installer readiness.
