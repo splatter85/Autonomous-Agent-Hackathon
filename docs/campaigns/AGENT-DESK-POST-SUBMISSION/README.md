@@ -19,7 +19,7 @@ See [branch reconciliation](RECONCILIATION.md) for the old worktree inventory, t
 
 Local Dec 2 checkpoint: [Splatter shared installation, package/Viewer checks and isolated Codex enrollment gate](SPLATTER-ACCEPTANCE-20261202.md). A prepared desk is not a completed job.
 
-Next packaging decision: [one installer, three launcher modes and per-desk harness selection](THREE-MODE-LAUNCHER.md). The [offline pilot](THREE-MODE-OFFLINE-PILOT-20261202.md) records what can be verified on the installed candidate without signing in, and what still requires a genuine VM or Codex test.
+Next packaging decision: [one installer, three launcher modes and per-desk harness selection](THREE-MODE-LAUNCHER.md). The [offline pilot](THREE-MODE-OFFLINE-PILOT-20261202.md) records what can be verified on the installed candidate without signing in, and what still requires a genuine VM or Codex test. The [prerequisite and Hermes isolation plan](WINDOWS-PREREQUISITE-AND-HERMES-ISOLATION.md) records the next clean Windows installer acceptance work.
 
 ## Hermes unattended recovery
 
