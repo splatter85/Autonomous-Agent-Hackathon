@@ -19,6 +19,8 @@ See [branch reconciliation](RECONCILIATION.md) for the old worktree inventory, t
 
 Local Dec 2 checkpoint: [Splatter shared installation, package/Viewer checks and isolated Codex enrollment gate](SPLATTER-ACCEPTANCE-20261202.md). A prepared desk is not a completed job.
 
+Next packaging decision: [one installer, three launcher modes and per-desk harness selection](THREE-MODE-LAUNCHER.md). The [offline pilot](THREE-MODE-OFFLINE-PILOT-20261202.md) records what can be verified on the installed candidate without signing in, and what still requires a genuine VM or Codex test.
+
 ## Hermes unattended recovery
 
 The post-submission runtime supervises both the monitor and inbox watcher, backs off through repeated process failures, and reattaches a qualified desk headlessly using its saved role identities and permissions. A signed STOP survives downtime, and an unresolved native submission stays held under its original request ID. An open approval still needs an authorized decision. See [the recovery runbook](../../POST-SUBMISSION-INSTALLER.md#recover-an-enrolled-hermes-desk).
