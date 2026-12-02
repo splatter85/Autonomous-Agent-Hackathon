@@ -23,6 +23,7 @@ class GuidedRecoveryTests(unittest.TestCase):
             self.assertIn('abcde' * 8, prompt)
             self.assertIn('exact local project', prompt)
             self.assertIn('signed-in native harness', prompt)
+            self.assertIn('installer in this same release', prompt)
             self.assertIn('Preserve existing desks, model settings and any STOP', prompt)
             self.assertIn('sign-in, Windows elevation, vendor terms', prompt)
             self.assertNotIn(d, prompt)
@@ -75,6 +76,15 @@ class GuidedRecoveryTests(unittest.TestCase):
                 factory.side_effect = tkinter.TclError('broken runtime')
                 self.assertEqual(runtime.main(), 1)
                 factory.assert_called_once()
+                factory.side_effect = None
+                factory.return_value.eval.return_value = '9.0.4'
+                with patch.object(tkinter, 'Tk', side_effect=tkinter.TclError('Tk missing')):
+                    self.assertEqual(runtime.main(), 1)
+                with patch.object(tkinter, 'Tk') as hidden:
+                    hidden.return_value.tk.call.return_value = '9.0.4'
+                    self.assertEqual(runtime.main(), 0)
+                    hidden.return_value.withdraw.assert_called_once()
+                    hidden.return_value.destroy.assert_called_once()
 
 
 if __name__ == '__main__':

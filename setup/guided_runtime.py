@@ -1,4 +1,4 @@
-"""Report the path to a usable Python GUI process; never open a window."""
+"""Report a usable Python GUI interpreter without a visible window."""
 from pathlib import Path
 import sys
 
@@ -29,6 +29,15 @@ def main(console=False, require_gui=False):
         interpreter = tkinter.Tcl()  # Initialize Tcl without displaying a window.
         if not interpreter.eval("info patchlevel"):
             return 1
+        # Tcl-only installs can pass Tcl() while missing Tk's own runtime files.
+        # Create, withdraw and destroy a root before entering an event loop.
+        gui = tkinter.Tk()
+        try:
+            gui.withdraw()
+            if not gui.tk.call("package", "present", "Tk"):
+                return 1
+        finally:
+            gui.destroy()
     except (tkinter.TclError, OSError, RuntimeError):
         return 1
     print(console_python() if console else pythonw)

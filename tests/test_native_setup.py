@@ -42,3 +42,5 @@ class NativeBuildTests(TestCase):
             output = subprocess.run([str(assembly), str(folder)], capture_output=True, check=True,
                                     timeout=20, text=True).stdout
             self.assertIn("first-form checks passed", output)
+            if os.environ.get("AGENT_DESK_VERIFY_OFFICIAL_PYTHON_ONLY"):
+                self.assertIn("Official Python runtime artifact validated; not executed.", output)

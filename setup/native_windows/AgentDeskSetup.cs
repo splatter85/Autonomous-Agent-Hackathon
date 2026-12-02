@@ -5,6 +5,9 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Security.Cryptography;
+using System.Text;
 using System.Security;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -23,9 +26,9 @@ namespace AgentDeskNative
             "Help me continue Agent Desk setup from the extracted Agent Desk folder. " +
             "The first window checks for 64-bit Python 3.12 or newer with Tcl/Tk and pythonw. " +
             "Read README.md. Reuse an installed runtime if it passes the check. " +
-            "If it is missing or damaged, guide me to the official python.org Windows installer " +
-            "and ask before installing software, approving Windows elevation or starting live work. " +
-            "Then reopen Agent Desk Setup and choose Check again. Never request or read keys or passwords. " +
+            "If Python is missing, open this same extracted Agent Desk Setup.exe and use its Install Python button. " +
+            "Stop at dependency review for my approval; do not substitute scripts, exercise elevated privileges, or start live work. Use Official download page for manual repair if setup detects an existing copy. " +
+            "After the installer exits, Check again in this same window and continue. Never request or read keys or passwords. " +
             "Do not touch other desks or bypass an existing STOP.";
 
         [STAThread]
@@ -98,6 +101,8 @@ namespace AgentDeskNative
 
         internal static IEnumerable<string> KnownRuntimes()
         {
+            var owned = PythonAssist.Home();
+            if (owned != null) yield return Path.Combine(PythonAssist.Target(owned), "python.exe");
             foreach (var hive in new[] { RegistryHive.CurrentUser, RegistryHive.LocalMachine })
                 foreach (var path in RegisteredRuntimes(hive, RegistryView.Registry64))
                     yield return path;
@@ -181,12 +186,230 @@ namespace AgentDeskNative
         }
     }
 
+    internal enum PythonAssistStatus { Ready, NeedsReview, Canceled, Unsupported, ExistingSetup, Busy, DownloadFailed, Untrusted, SetupFailed, RestartNeeded, RecheckNeeded }
+
+    internal static class PythonAssist
+    {
+        // Exact x64 full installer from https://www.python.org/downloads/release/python-31410/.
+        internal const string Version = "3.14.10";
+        internal const string Url = "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe";
+        internal const string Sha256 = "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965";
+        internal const string Publisher = "Python Software Foundation";
+        internal const string FileName = "python-3.14.10-amd64.exe";
+        private const long MaxBytes = 36000000;
+
+        internal static string Home()
+        {
+            var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            return String.IsNullOrEmpty(local) ? null : Path.Combine(local, "Agentware", "AgentDeskPrerequisites");
+        }
+
+        internal static string Target(string home) { return Path.Combine(home, "Python314"); }
+
+        private static bool OwnedDirectory(string folder)
+        {
+            // Don't install into a redirected tree or use a shared/remote location.
+            if (String.IsNullOrEmpty(folder) || !Path.IsPathRooted(folder)) return false;
+            var full = Path.GetFullPath(folder);
+            if (full.Length < 4 || full[1] != ':' || full[2] != '\\') return false;
+            for (var current = new DirectoryInfo(full); current.Parent != null; current = current.Parent)
+            {
+                if (current.Exists && (current.Attributes & FileAttributes.ReparsePoint) != 0) return false;
+            }
+            return true;
+        }
+
+        private static bool Supported()
+        {
+            // Use the host architecture (not the executing process if it is emulated).
+            var architecture = Environment.GetEnvironmentVariable("PROCESSOR_ARCHITEW6432");
+            if (String.IsNullOrEmpty(architecture)) architecture = Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE");
+            return String.Equals(architecture, "AMD64", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool Existing314(string home)
+        {
+            var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            if (Directory.Exists(Target(home)) ||
+                Directory.Exists(Path.Combine(local, "Programs", "Python", "Python314"))) return true;
+            // Python's installer upgrades an already-installed Python of the same series.
+            // Do not let this path repair/upgrade any existing install as a side effect.
+            foreach (var hive in new[] { RegistryHive.CurrentUser, RegistryHive.LocalMachine })
+                foreach (var view in new[] { RegistryView.Registry32, RegistryView.Registry64 })
+                    using (var key = RegistryKey.OpenBaseKey(hive, view))
+                    {
+                        foreach (var tag in new[] { "3.14", "3.14-32", "3.14-arm64", "3.14t" })
+                            using (var installed = key.OpenSubKey(@"Software\Python\PythonCore\" + tag + @"\InstallPath"))
+                                if (installed != null) return true;
+                    }
+            return false;
+        }
+
+        internal static string InstallerArgs(string target)
+        {
+            return "/passive /norestart InstallAllUsers=0 Include_launcher=0 InstallLauncherAllUsers=0 " +
+                   "PrependPath=0 AppendPath=0 AssociateFiles=0 Shortcuts=0 Include_tcltk=1 Include_exe=1 " +
+                   "Include_pip=1 Include_test=0 Include_doc=0 TargetDir=\"" + target + "\"";
+        }
+
+        private static void Fetch(string file, Action<string> progress)
+        {
+            var clock = Stopwatch.StartNew();
+            var request = (HttpWebRequest)WebRequest.Create(Url);
+            request.AllowAutoRedirect = false;
+            request.Timeout = 30000;
+            request.ReadWriteTimeout = 15000;
+            // This setting is local to this bootstrap process; do not alter machine TLS configuration.
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+            using (var response = (HttpWebResponse)request.GetResponse())
+            {
+                if (response.StatusCode != HttpStatusCode.OK || response.ContentLength > MaxBytes)
+                    throw new IOException("Unexpected Python download response.");
+                using (var input = response.GetResponseStream())
+                using (var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    byte[] buffer = new byte[65536];
+                    long done = 0;
+                    int count, shown = -1;
+                    while ((count = input.Read(buffer, 0, buffer.Length)) != 0)
+                    {
+                        done += count;
+                        if (done > MaxBytes || clock.Elapsed.TotalMinutes > 2) throw new IOException("Python download exceeded its bound.");
+                        output.Write(buffer, 0, count);
+                        int mb = (int)(done / 1000000);
+                        if (mb != shown && mb % 2 == 0) { progress("Downloading Python (" + mb + " MB)…"); shown = mb; }
+                    }
+                    output.Flush(true);
+                    if (done == 0 || (response.ContentLength >= 0 && response.ContentLength != done))
+                        throw new IOException("Incomplete Python download.");
+                }
+            }
+        }
+
+        internal static string Hash(Stream stream)
+        {
+            using (var sha = SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        }
+
+        internal static bool WindowsTrust(string path)
+        {
+            var command = @"$ErrorActionPreference='Stop';" +
+                @"$s=Microsoft.PowerShell.Security\Get-AuthenticodeSignature -LiteralPath $env:AGENT_DESK_PREREQ_FILE;" +
+                @"if($s.Status -eq 'Valid' -and $s.SignerCertificate -and " +
+                @"$s.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false) -ceq 'Python Software Foundation'){exit 0};exit 1";
+            var system = Environment.SystemDirectory;
+            var ps = Bootstrap.CheckedFile(Path.Combine(system, "WindowsPowerShell", "v1.0", "powershell.exe"));
+            if (ps == null) return false;
+            var info = Bootstrap.LocalProcess(ps, "-NoLogo -NoProfile -NonInteractive -EncodedCommand " +
+                Convert.ToBase64String(Encoding.Unicode.GetBytes(command)), Path.GetDirectoryName(ps));
+            // LiteralPath comes only through a private environment variable, not command construction.
+            info.EnvironmentVariables["AGENT_DESK_PREREQ_FILE"] = path;
+            info.EnvironmentVariables["PSModulePath"] = Path.Combine(Path.GetDirectoryName(ps), "Modules");
+            using (var proc = Process.Start(info))
+            {
+                if (proc == null) return false;
+                if (proc.WaitForExit(30000)) return proc.ExitCode == 0;
+                try { proc.Kill(); } catch (InvalidOperationException) { }
+                return false;
+            }
+        }
+
+        internal static bool IsPinnedAndTrusted(Stream locked, string path, Func<string, bool> verify)
+        {
+            return Hash(locked) == Sha256 && verify(path);
+        }
+
+        private static int RunInstaller(string file, string target)
+        {
+            var opts = new ProcessStartInfo(file, InstallerArgs(target)) {
+                WorkingDirectory = Path.GetDirectoryName(file), UseShellExecute = false
+            };
+            using (var proc = Process.Start(opts))
+            {
+                if (proc == null) return 1;
+                // Preserve vendor progress/cancel; don't terminate an in-flight MSI transaction.
+                proc.WaitForExit();
+                return proc.ExitCode;
+            }
+        }
+
+        internal static PythonAssistStatus Run(bool consent, Func<string> resolve, Func<bool> supported,
+            Func<bool> existing, Action download, Func<bool> verified, Func<int> install)
+        {
+            if (resolve() != null) return PythonAssistStatus.Ready;  // No changes if working.
+            if (!supported()) return PythonAssistStatus.Unsupported;
+            if (existing()) return PythonAssistStatus.ExistingSetup;
+            if (!consent) return PythonAssistStatus.NeedsReview;
+            try { download(); }
+            catch (Exception err)
+            {
+                if (!(err is IOException || err is UnauthorizedAccessException || err is WebException)) throw;
+                return PythonAssistStatus.DownloadFailed;
+            }
+            if (!verified()) return PythonAssistStatus.Untrusted;
+            if (resolve() != null) return PythonAssistStatus.Ready;
+            if (existing()) return PythonAssistStatus.ExistingSetup;
+            var exit = install();
+            if (exit == 1223 || exit == 1602 || unchecked((uint)exit) == 0x80070642 ||
+                unchecked((uint)exit) == 0x800704C7) return PythonAssistStatus.Canceled;
+            if (exit == 3010 || exit == 1641) return PythonAssistStatus.RestartNeeded;
+            if (exit != 0) return PythonAssistStatus.SetupFailed;
+            return resolve() != null ? PythonAssistStatus.Ready : PythonAssistStatus.RecheckNeeded;
+        }
+
+        internal static PythonAssistStatus Start(string bundle, Action<string> progress)
+        {
+            var home = Home();
+            if (!OwnedDirectory(home) || !Supported()) return PythonAssistStatus.Unsupported;
+            var target = Target(home);
+            if (!OwnedDirectory(target)) return PythonAssistStatus.ExistingSetup;
+            Directory.CreateDirectory(home);
+            using (var lockFile = TryLock(home))
+            {
+                if (lockFile == null) return PythonAssistStatus.Busy;
+                var scratch = Path.Combine(home, "download-" + Guid.NewGuid().ToString("n"));
+                var file = Path.Combine(scratch, FileName);
+                FileStream locked = null;
+                try
+                {
+                    return Run(true, () => Bootstrap.ResolvePython(bundle), Supported, () => Existing314(home),
+                        delegate { Directory.CreateDirectory(scratch); Fetch(file, progress); },
+                        delegate {
+                            progress("Verifying Python's exact release and Windows signature…");
+                            if (Bootstrap.CheckedFile(file) == null) return false;
+                            locked = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read);
+                            // Deny writes/deletes between verification and running these exact bytes.
+                            return IsPinnedAndTrusted(locked, file, WindowsTrust);
+                        },
+                        delegate { progress("Installing Python for this Windows user…"); return RunInstaller(file, target); });
+                }
+                finally
+                {
+                    if (locked != null) locked.Dispose();
+                    try { if (File.Exists(file)) File.Delete(file); if (Directory.Exists(scratch)) Directory.Delete(scratch); }
+                    catch (IOException) { } catch (UnauthorizedAccessException) { }
+                }
+            }
+        }
+
+        private static FileStream TryLock(string home)
+        {
+            var file = Path.Combine(home, "python-setup.lock");
+            if (File.Exists(file) && (File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0)
+                return null;
+            try { return new FileStream(file, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+            catch (IOException) { return null; }
+        }
+    }
+
     internal sealed class FirstWindow : Form
     {
         private readonly string root;
         private readonly Label status;
         private readonly Button retry, next, get;
         private string gui, state = "waiting";
+        private bool installing;
 
         internal FirstWindow(string root)
         {
@@ -216,17 +439,13 @@ namespace AgentDeskNative
             next = ButtonOf("Continue", async delegate { await OpenWizard(); });
             next.Enabled = false;
             AcceptButton = next;
-            get = ButtonOf("Get Python", delegate {
-                try { Process.Start(new ProcessStartInfo(Bootstrap.PythonPage) { UseShellExecute = true }); }
-                catch (Exception error)
-                {
-                    if (!(error is System.ComponentModel.Win32Exception || error is InvalidOperationException)) throw;
-                    MessageBox.Show(this, "Open this official page in your browser:\r\n" + Bootstrap.PythonPage,
-                                    "Could not open the download page");
-                }
-            });
+            get = ButtonOf("Install Python", async delegate { await ReviewAndInstall(); });
             get.Enabled = false;
-            actions.Controls.AddRange(new Control[] { next, retry, get });
+            var manual = ButtonOf("Official download page", delegate { OfficialDownload(); });
+            actions.Controls.AddRange(new Control[] { next, retry, get, manual });
+            FormClosing += delegate(object sender, FormClosingEventArgs args) {
+                if (installing && args.CloseReason == CloseReason.UserClosing) args.Cancel = true;
+            };
             var help = ButtonOf("Ask my agent", delegate { OpenHelp(); });
             help.Anchor = AnchorStyles.Left;
             layout.Controls.Add(help);
@@ -239,6 +458,86 @@ namespace AgentDeskNative
             button.Click += click;
             return button;
         }
+
+        private void OfficialDownload()
+        {
+            if (installing) return;
+            try { Process.Start(new ProcessStartInfo(Bootstrap.PythonPage) { UseShellExecute = true }); }
+            catch (Exception error)
+            {
+                if (!(error is System.ComponentModel.Win32Exception || error is InvalidOperationException)) throw;
+                MessageBox.Show(this, "Open this official page in your browser:\r\n" + Bootstrap.PythonPage,
+                                "Could not open the download page");
+            }
+        }
+
+        private async Task ReviewAndInstall()
+        {
+            if (state != "missing" || installing) return;
+            var choice = MessageBox.Show(this,
+                "Agent Desk needs Python and Tcl/Tk to open its windows.\r\n\r\n" +
+                "Download and install Python " + PythonAssist.Version + " (32 MB) for this Windows user only? " +
+                "Agent Desk verifies the publisher and exact download before running it. " +
+                "It won't ask for administrator access, change PATH, or replace an existing Python.\r\n\r\n" +
+                "Choose No if you prefer to install or repair Python yourself.",
+                "Review Python installation", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
+            if (choice != DialogResult.Yes)
+            {
+                status.Text = "No changes made. Choose Install Python whenever you're ready, or use the official download page.";
+                return;
+            }
+            installing = true;
+            next.Enabled = retry.Enabled = get.Enabled = false;
+            var progress = new Progress<string>(text => { if (!IsDisposed && installing) status.Text = text; });
+            status.Text = "Checking that the Python install won't overlap anything already installed…";
+            var result = PythonAssistStatus.SetupFailed;
+            try
+            {
+                result = await Task.Run(() => PythonAssist.Start(root, ((IProgress<string>)progress).Report));
+            }
+            catch (Exception error)
+            {
+                if (!(error is IOException || error is UnauthorizedAccessException || error is InvalidOperationException ||
+                    error is SecurityException || error is System.ComponentModel.Win32Exception)) throw;
+            }
+            finally { installing = false; }
+            if (IsDisposed) return;
+            if (result == PythonAssistStatus.Ready) { await Inspect(); return; }
+            state = "missing";
+            retry.Enabled = get.Enabled = true;
+            switch (result)
+            {
+                case PythonAssistStatus.ExistingSetup:
+                    status.Text = "Another Python 3.14 install may be incomplete. Agent Desk left it alone. Repair Python with the official installer (include Tcl/Tk), then Check again.";
+                    break;
+                case PythonAssistStatus.Canceled:
+                    status.Text = "Python installation was canceled. You can choose Install Python again, or repair any partial install through the official download page.";
+                    break;
+                case PythonAssistStatus.Unsupported:
+                    status.Text = "Automatic setup is available on standard 64-bit (x64) Windows only. Use the official download page to get the right Python, then Check again.";
+                    break;
+                case PythonAssistStatus.Busy:
+                    status.Text = "Another Agent Desk window is setting up Python. Finish there, then Check again here.";
+                    break;
+                case PythonAssistStatus.DownloadFailed:
+                    status.Text = "Python could not be downloaded. No installer ran. Check your connection and try again, or use the official download page.";
+                    break;
+                case PythonAssistStatus.Untrusted:
+                    status.Text = "The Python download did not match the expected hash or Windows signature. Nothing was run. Try again or use the official download page.";
+                    break;
+                case PythonAssistStatus.RestartNeeded:
+                    status.Text = "Windows says Python needs a restart. Agent Desk will not restart your PC. Once ready, reopen Setup and choose Check again.";
+                    break;
+                case PythonAssistStatus.RecheckNeeded:
+                    status.Text = "Python reported success, but Agent Desk couldn't verify Tcl/Tk yet. Check again. If it still fails, use Ask my agent or the official download page.";
+                    break;
+                default:
+                    status.Text = "Python setup didn't complete. Check again or open Ask my agent for the next step. Existing Python installations were not intentionally modified.";
+                    break;
+            }
+        }
+
 
         private async Task Inspect()
         {
@@ -264,9 +563,9 @@ namespace AgentDeskNative
                 status.Text = gui == null
                     ? "Install or repair 64-bit Python 3.12 or newer from python.org. Choose an install with " +
                       "Tcl/Tk and the windowed launcher. Come back here and click Check again. " +
-                      "Agent Desk won't install it or request elevation for you."
+                      "Choose Install Python for a guided install that won't ask for administrator access."
                     : "Python and Tcl/Tk are ready. Continue to pick Hermes, Codex, or both. " +
-                      "You can also open Sim without signing into either harness.";
+                      "You can also open Sim or Studio without signing into either harness.";
             }
             get.Enabled = state == "missing";
             retry.Enabled = true;

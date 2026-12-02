@@ -114,7 +114,7 @@ def agent_help_prompt(harness, step, bundle):
         'Help me finish this Agent Desk Windows setup in the extracted Agent Desk folder.\n'
         f'Build: {revision}\nHarness: {lane}\nStopped at: {task}\n\n'
         'Read README.md in this folder first (and codex/GUIDED.md only for Codex). '
-        'Diagnose and recheck this setup step using its own helpers. '
+        'Diagnose and recheck this setup step using the installer in this same release. Do not substitute another installer. '
         'Help me use my already signed-in native harness. '
         'Do not read or ask for passwords, API keys, session contents or credentials. '
         'Preserve existing desks, model settings and any STOP. '

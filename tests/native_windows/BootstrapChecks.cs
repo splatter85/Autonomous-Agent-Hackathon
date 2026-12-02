@@ -10,15 +10,97 @@ internal static class BootstrapChecks
         if (!check) throw new Exception(why);
     }
 
+    private static void PythonFlow()
+    {
+        var current = false;
+        var supported = true;
+        var existing = false;
+        var trusted = true;
+        var downloadThrows = false;
+        var becomesReady = false;
+        var installs = 0;
+        var downloads = 0;
+        var exit = 0;
+        Func<bool, PythonAssistStatus> attempt = consent => PythonAssist.Run(consent,
+            () => current ? "pythonw.exe" : null, () => supported, () => existing,
+            delegate { downloads++; if (downloadThrows) throw new IOException("offline"); },
+            () => trusted, delegate { installs++; current = becomesReady; return exit; });
+        current = true;
+        Require(attempt(true) == PythonAssistStatus.Ready && downloads == 0 && installs == 0,
+                "Reuse a working existing Python, without a download");
+        current = false;
+        supported = false;
+        Require(attempt(true) == PythonAssistStatus.Unsupported && downloads == 0, "Non-x64 is manual");
+        supported = true;
+        existing = true;
+        Require(attempt(true) == PythonAssistStatus.ExistingSetup && downloads == 0, "Do not repair or replace an existing 3.14");
+        existing = false;
+        Require(attempt(false) == PythonAssistStatus.NeedsReview && downloads == 0 && installs == 0,
+                "No or canceled dependency review does nothing");
+        downloadThrows = true;
+        Require(attempt(true) == PythonAssistStatus.DownloadFailed && downloads == 1 && installs == 0,
+                "Download failure can be retried without executing");
+        downloadThrows = false;
+        trusted = false;
+        Require(attempt(true) == PythonAssistStatus.Untrusted && downloads == 2 && installs == 0,
+                "Bad digest/signature is never executed");
+        trusted = true;
+        exit = 1602;
+        Require(attempt(true) == PythonAssistStatus.Canceled && installs == 1, "Vendor cancel result");
+        exit = unchecked((int)0x80070642);
+        Require(attempt(true) == PythonAssistStatus.Canceled && installs == 2, "Wrapped vendor cancel result");
+        exit = 3010;
+        Require(attempt(true) == PythonAssistStatus.RestartNeeded && installs == 3, "Do not restart machine in bootstrap");
+        exit = 1;
+        Require(attempt(true) == PythonAssistStatus.SetupFailed && installs == 4, "Installer failure leaves retry/manual path");
+        exit = 0;
+        Require(attempt(true) == PythonAssistStatus.RecheckNeeded && installs == 5,
+                "A successful exit without usable Tk does not pass");
+        becomesReady = true;
+        Require(attempt(true) == PythonAssistStatus.Ready && installs == 6, "Successful retry rechecks same interpreter probe");
+        current = false;
+        Require(PythonAssist.Run(true, () => null, () => true, () => existing,
+            () => { }, () => { existing = true; return true; },
+            () => { throw new Exception("installer ran after shared state changed"); }) == PythonAssistStatus.ExistingSetup,
+            "Detect a competing Python install before start");
+        Require(PythonAssist.Url == "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe" &&
+                PythonAssist.Sha256 == "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965",
+                "Use one exact official artifact");
+        var target = @"C:\sample user\AgentDeskPrerequisites\Python314";
+        var args = PythonAssist.InstallerArgs(target);
+        Require(args.Contains("/passive /norestart") && args.Contains("InstallAllUsers=0") &&
+                args.Contains("PrependPath=0") && args.Contains("AppendPath=0") &&
+                args.Contains("Include_launcher=0") && args.Contains("AssociateFiles=0") &&
+                args.Contains("Include_tcltk=1") && args.Contains("TargetDir=\"" + target + "\""),
+                "The only changes are the reviewed per-user runtime");
+        using (var wrong = new MemoryStream(new byte[] {1,2,3}))
+            Require(!PythonAssist.IsPinnedAndTrusted(wrong, "not a real installer", _ => {
+                throw new Exception("Unpinned payload must not reach Windows signature probe");
+            }), "Mismatched payload bytes refuse verification");
+    }
+
+
     [STAThread]
     private static int Main(string[] args)
     {
         // The owning Python test creates and deletes an exclusive temporary directory.
+        PythonFlow();
         var root = args[0];
+        // Optional verification-only check of the independently acquired upstream installer.
+        // No network, execution, or install occurs in the test.
+        var signedArtifact = Environment.GetEnvironmentVariable("AGENT_DESK_VERIFY_OFFICIAL_PYTHON_ONLY");
+        if (!String.IsNullOrEmpty(signedArtifact))
+        {
+            using (var input = new FileStream(signedArtifact, FileMode.Open, FileAccess.Read, FileShare.Read))
+                Require(PythonAssist.IsPinnedAndTrusted(input, signedArtifact, PythonAssist.WindowsTrust),
+                        "Exact upstream Python installer must verify while opened read-only");
+            Console.WriteLine("Official Python runtime artifact validated; not executed.");
+        }
         var help = Bootstrap.HelpFor(root);
         Require(!help.Contains(root) && help.Contains("Never request or read keys"),
                 "Help must expose only allowlisted diagnostics");
         Require(Bootstrap.HelpFor("package").Contains("incomplete"), "Incomplete extraction help");
+        Require(help.Contains("this same extracted Agent Desk Setup.exe") && help.Contains("dependency review"), "Agent help must use the same approval flow");
         Require(Bootstrap.CheckedFile(@"\\not-a-local-host\python.exe") == null, "UNC path must not be probed");
         Require(Bootstrap.CheckedFile("not rooted") == null, "Relative path must not be probed");
         var testProbes = 0;
