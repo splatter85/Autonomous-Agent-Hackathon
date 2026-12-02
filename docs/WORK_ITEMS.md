@@ -4,12 +4,6 @@
 {
   "items": [
     {
-      "id": "agent-desk-post-submission",
-      "type": "campaign",
-      "status": "active",
-      "title": "Agent Desk post-submission release",
-      "summary": "Finish the guided dual-harness installer and Viewer without changing the frozen Agentware submission.",
-      "next_action": "PS-01: complete and verify one native Codex sample from the guided ZIP.",
       "evidence_refs": [
         {
           "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
@@ -17,91 +11,131 @@
         {
           "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/RECONCILIATION.md"
         }
-      ]
+      ],
+      "extensions": {
+        "checkpoint": {
+          "checks": [
+            "445 ZIP members verified; 444 extracted hashes match. Actual Sim/Studio entry HTTP 200. Two rendered passes each nine complete cycles and four audio resets. 15 plus 36 fixture checks passed. New route checker accepted live shortcuts and rejected old set. Native signed-in discovery and dedicated loopback prep verified."
+          ],
+          "date": "2026-12-02",
+          "result": "One shared installed release on Splatter; no whole stage closed.",
+          "what": "Partial PS-05 package and local-use verification; PS-01/03 native approval gate still open.",
+          "why": "Mixed old launcher and viewer copies concealed tested fixes."
+        },
+        "last_work_request": "2fc864c88509334ed48792ad80a367c8f36a59949b8d403cb68caba2ff076943",
+        "progress": {
+          "basis": "Remaining independent install, native run and acceptance effort are unknown.",
+          "percent": null,
+          "updated_on": "2026-12-02"
+        }
+      },
+      "id": "agent-desk-post-submission",
+      "next_action": "PS-01: complete and verify one native Codex sample from the guided ZIP.",
+      "status": "active",
+      "summary": "Finish the guided dual-harness installer and Viewer without changing the frozen Agentware submission.",
+      "title": "Agent Desk post-submission release",
+      "type": "campaign"
     },
     {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ],
       "id": "agent-desk-post-submission-01",
-      "type": "stage",
+      "next_action": "Build a fresh private candidate with explicit Codex Full parity. Verify native Full for Worker, Director and Continuity and scoped Intake writes; verify the selected models and effort. Require separate signed Run for one synthetic shipment before verifying the report, single reply, signed Stop and relaunch.",
       "parent_id": "agent-desk-post-submission",
       "status": "blocked",
-      "title": "PS-01: Finish the native Codex run",
       "summary": "The exact new ZIP opened the wizard. An earlier guided ZIP reached Codex handoff with the exact native project, existing sign-in, and verified Mailpit. No native job is proven for the guided release.",
-      "next_action": "Build a fresh private candidate with explicit Codex Full parity. Verify native Full for Worker, Director and Continuity and scoped Intake writes; verify the selected models and effort. Require separate signed Run for one synthetic shipment before verifying the report, single reply, signed Stop and relaunch.",
+      "title": "PS-01: Finish the native Codex run",
+      "type": "stage"
+    },
+    {
       "evidence_refs": [
         {
           "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
         }
-      ]
-    },
-    {
+      ],
       "id": "agent-desk-post-submission-02",
-      "type": "stage",
-      "parent_id": "agent-desk-post-submission",
-      "status": "active",
-      "title": "PS-02: Qualify setup and upgrades on clean Windows",
-      "summary": "Hermes v0.23.5 passed on a new isolated desk on LivingRoom; the PC already had its prerequisites. A truly clean Windows user or VM has not run the complete setup.",
       "next_action": "Run Hermes-only, Codex-only and both from the extracted ZIP with no dev checkout or inherited environment. Cover missing Python/Docker, Docker installed but stopped, Hermes absent/stopped/current/newer/unsupported, Codex Store install off PATH, project confirmation, missing Mailpit and interrupted or repeated setup. Verify clear recovery, no credential copies, no duplicate desks, and no unsupported hard version lock. Verify an existing desk upgrades to a pinned Viewer without disrupting work, or explicitly report that only read-only preview is safe.",
-      "evidence_refs": [
-        {
-          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
-        }
-      ]
-    },
-    {
-      "id": "agent-desk-post-submission-03",
-      "type": "stage",
       "parent_id": "agent-desk-post-submission",
       "status": "active",
-      "title": "PS-03: Connect Codex to the live Viewer",
-      "summary": "The Hermes Viewer opened the input, report and reply from a real completed sample. The guided Codex path has no portable, verified live Viewer binding.",
+      "summary": "Hermes v0.23.5 passed on a new isolated desk on LivingRoom; the PC already had its prerequisites. A truly clean Windows user or VM has not run the complete setup.",
+      "title": "PS-02: Qualify setup and upgrades on clean Windows",
+      "type": "stage"
+    },
+    {
+      "evidence_refs": [
+        {
+          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
+        }
+      ],
+      "id": "agent-desk-post-submission-03",
       "next_action": "Use the real Codex observation source and a new desk-specific binding with source and Viewer pins, exact project, freshness and current signed Run. Confirm input and output links throughout restart and Stop; stale/cross-desk bindings must fail closed. If safe parity is not possible, label Codex clearly as headless and keep its report/reply path independent.",
+      "parent_id": "agent-desk-post-submission",
+      "status": "active",
+      "summary": "The Hermes Viewer opened the input, report and reply from a real completed sample. The guided Codex path has no portable, verified live Viewer binding.",
+      "title": "PS-03: Connect Codex to the live Viewer",
+      "type": "stage"
+    },
+    {
       "evidence_refs": [
         {
           "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
         }
-      ]
-    },
-    {
+      ],
       "id": "agent-desk-post-submission-04",
-      "type": "stage",
-      "parent_id": "agent-desk-post-submission",
-      "status": "planned",
-      "title": "PS-04: Finish the Viewer and demo experience",
-      "summary": "Exact packaged Viewer passed nine rendered print-to-dispatch runs at three sizes and audio reset checks. Simulated 20-minute coverage exercised eight cameos, six celebrations and four desk moments; not a live visual soak or owner acceptance.",
       "next_action": "Run a real 20-minute idle/busy/hold/resume soak and save clips for the important beats. Demo shows email, courier, calendar, review and rare scenes; live animations follow work and never fabricate results. Verify room/track gates, DJ, background cadence, normal window placement and pause/resume. If K-pop is wanted, use an approved tagged track, not a fallback. Get Rick’s visual/audio sign-off.",
+      "parent_id": "agent-desk-post-submission",
+      "status": "planned",
+      "summary": "Exact packaged Viewer passed nine rendered print-to-dispatch runs at three sizes and audio reset checks. Simulated 20-minute coverage exercised eight cameos, six celebrations and four desk moments; not a live visual soak or owner acceptance.",
+      "title": "PS-04: Finish the Viewer and demo experience",
+      "type": "stage"
+    },
+    {
       "evidence_refs": [
         {
           "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
         }
-      ]
-    },
-    {
+      ],
+      "extensions": {
+        "checkpoint": {
+          "checks": [
+            "445 ZIP members verified; 444 extracted hashes match. Actual Sim/Studio entry HTTP 200. Two rendered passes each nine complete cycles and four audio resets. 15 plus 36 fixture checks passed. New route checker accepted live shortcuts and rejected old set. Native signed-in discovery and dedicated loopback prep verified."
+          ],
+          "date": "2026-12-02",
+          "result": "One tested package; all four desktop shortcuts repaired and verified, private native Codex setup prepared, authentic live sample unverified.",
+          "what": "One tested package; all four desktop shortcuts repaired and verified, private native Codex setup prepared, authentic live sample unverified.",
+          "why": "Mixed old launcher and viewer copies concealed tested fixes."
+        },
+        "last_work_request": "19ea23e5e3a62adf52270ac1d01d9a190343abcd9a5c2b757798fc1a3c084087",
+        "progress": {
+          "basis": "Archive and rerouting accepted locally; independent native run and clean-setup gates remain. Remaining effort is unknown.",
+          "percent": null,
+          "updated_on": "2026-12-02"
+        }
+      },
       "id": "agent-desk-post-submission-05",
-      "type": "stage",
+      "next_action": "Confirm workspace-only enrollment, verify four roles, then separately authorize the synthetic localhost sample and signed Stop.",
       "parent_id": "agent-desk-post-submission",
-      "status": "planned",
-      "title": "PS-05: Prove and package the release someone actually downloads",
+      "status": "active",
       "summary": "2618336 was verified as a 403-file ZIP; its actual launcher opened, and the exact Hermes path ran one isolated job with Viewer links and signed Stop. Do not carry that proof to a later commit.",
-      "next_action": "Build the immutable candidate; verify archive contents and hashes, then have a second operator follow only the packaged quick-start from download through output and Stop. Save commit, SHA, environment, elapsed time, and separate pass/fail receipts for every route. Block broad readiness wording if any claimed route fails.",
-      "evidence_refs": [
-        {
-          "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
-        }
-      ]
+      "title": "PS-05: Prove and package the release someone actually downloads",
+      "type": "stage"
     },
     {
-      "id": "agent-desk-post-submission-06",
-      "type": "stage",
-      "parent_id": "agent-desk-post-submission",
-      "status": "planned",
-      "title": "PS-06: Publish separately and tell the story",
-      "summary": "The README-only setup amendment and guided work already have separate local branches. The contest entry remains unchanged.",
-      "next_action": "After Rick approves the exact release and destination, publish a clearly labeled post-submission preview or release. Keep the official tag, assets and contest submission unchanged. The walkthrough, dashboard tour and buzzer-beater write-up are optional follow-ons, not blockers for a working installer.",
       "evidence_refs": [
         {
           "path": "docs/campaigns/AGENT-DESK-POST-SUBMISSION/README.md"
         }
-      ]
+      ],
+      "id": "agent-desk-post-submission-06",
+      "next_action": "After Rick approves the exact release and destination, publish a clearly labeled post-submission preview or release. Keep the official tag, assets and contest submission unchanged. The walkthrough, dashboard tour and buzzer-beater write-up are optional follow-ons, not blockers for a working installer.",
+      "parent_id": "agent-desk-post-submission",
+      "status": "planned",
+      "summary": "The README-only setup amendment and guided work already have separate local branches. The contest entry remains unchanged.",
+      "title": "PS-06: Publish separately and tell the story",
+      "type": "stage"
     },
     {
       "extensions": {
@@ -3934,5 +3968,5 @@
 
 
 ```tokenslang-ram-links
-{"links":[{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json","RAM/record-43e1f6fa752c0e05f9ad679e1e0cfc2dc144676128b42b088d10c4ea6d30a691.json"],"work_id":"ethos-convergence-hardening-4"},{"memories":["RAM/record-8033184dd75b90575667a2cd82ccadcbcd18d1e296b26d176a8e29d48ff697bd.json","RAM/record-6a80999427b040e48eea54d5e5f21daf14665f2ab125618027bbd9837c833abb.json"],"work_id":"ethos-convergence-hardening-5"},{"memories":["RAM/record-6345023f0772076cc8093f05363ea4c5bd935e986ed717be29b28653a21193db.json","RAM/record-144fb69b6418cfc2b9a54ebc31b3069d933256a9c8dc903ea635a1f4a687aeaa.json"],"work_id":"ethos-convergence-hardening-6"},{"memories":["RAM/record-e6bd75171bfc778549f6e9fd2ac40c23ca48ec7e962d706690a519fe3909af98.json","RAM/record-c552fc3e452b5552f2ace64b9245c32ab280f8299866f55e66b9f321cd422e03.json"],"work_id":"ethos-convergence-hardening-7"},{"memories":["RAM/record-68be24fc72d5d50dd6234689e58ede28d3a75e449f3bbfe0e814d12844ca51c5.json"],"work_id":"test-desk-responsiveness-20261130"}],"profile":"eutonos.tokenslang.ram-links.v2"}
+{"links":[{"memories":["RAM/record-b0c0dfceb072385a7ef21e25d66f0d956b198a885b2bee67af6fd98cdbac945f.json"],"work_id":"agent-desk-post-submission-05"},{"memories":["RAM/record-6106fc1a5ac2c97122280fd9ce6f9f4f6866645c962e744c6473dcc0cfef5dbd.json","RAM/record-00c26a26e7ee8778031eb9ff21f3c15a6e7210a8c9089f4cf4c33803ad7a873f.json","RAM/record-1be567dbb716cea5bb8d3b3f340da1f3945a049774da51d20a313279ac926aa7.json","RAM/record-f00f4a8e4ab2803a1e1756152f55dd078f1311412ff54701c44db186ddc4b5b5.json","RAM/record-5665f30d39fac56a00931e8ba317115d2b8cdf30677122a2262659acb21ef743.json","RAM/record-13315a2346aa384bfcf2582431ba45003478e174833fa3e31596ed01fa511926.json"],"work_id":"agent-visualizer"},{"memories":["RAM/record-12eca2ff7fc9914ed6d125ba0e57ba87333240e147c774be1ebee97b63d8928d.json"],"work_id":"agentware-contest-stage-1"},{"memories":["RAM/record-10675fcd1df1ffd2c48d74fbc64e6e3aa8e618f92f50568b62167a2808f69d65.json","RAM/record-6d2e281711447b4dcd40c337866815c79d078be708980afb3c868495fda43070.json"],"work_id":"agentware-contest-stage-2"},{"memories":["RAM/record-c68d3d922a469af5e69b6e799cc2678f7d7531da4604378ef38e4a39a251b998.json","RAM/record-33c01ddbc0a7918d0bbccf62214c2ce065fe6159a7cdbae7da682c4f7caffdcc.json"],"work_id":"ethos-convergence-hardening-1"},{"memories":["RAM/record-eed5ad342c5c3952a9e599c38807f3b7e7edd5d90612d12f9dd7da0097ea61f0.json","RAM/record-c6bb67679bdd26992e04778a3f88ed7cf75ad1249b822a59297fd9d2d21ff032.json"],"work_id":"ethos-convergence-hardening-2"},{"memories":["RAM/record-40107fe731f88145d01db01c337f35f82821f6d41f03c8ef8f9ca79047d4036d.json","RAM/record-cd0b9ac096a2b9d992c8584a7839f4f46c1036818ef8ba906ecea2f24446f534.json"],"work_id":"ethos-convergence-hardening-3"},{"memories":["RAM/record-2bf91bd5276858872ff9119cbce6368e9a3cfb076b5f538f6041ff1e3492e80f.json","RAM/record-43e1f6fa752c0e05f9ad679e1e0cfc2dc144676128b42b088d10c4ea6d30a691.json"],"work_id":"ethos-convergence-hardening-4"},{"memories":["RAM/record-8033184dd75b90575667a2cd82ccadcbcd18d1e296b26d176a8e29d48ff697bd.json","RAM/record-6a80999427b040e48eea54d5e5f21daf14665f2ab125618027bbd9837c833abb.json"],"work_id":"ethos-convergence-hardening-5"},{"memories":["RAM/record-6345023f0772076cc8093f05363ea4c5bd935e986ed717be29b28653a21193db.json","RAM/record-144fb69b6418cfc2b9a54ebc31b3069d933256a9c8dc903ea635a1f4a687aeaa.json"],"work_id":"ethos-convergence-hardening-6"},{"memories":["RAM/record-e6bd75171bfc778549f6e9fd2ac40c23ca48ec7e962d706690a519fe3909af98.json","RAM/record-c552fc3e452b5552f2ace64b9245c32ab280f8299866f55e66b9f321cd422e03.json"],"work_id":"ethos-convergence-hardening-7"},{"memories":["RAM/record-68be24fc72d5d50dd6234689e58ede28d3a75e449f3bbfe0e814d12844ca51c5.json"],"work_id":"test-desk-responsiveness-20261130"}],"profile":"eutonos.tokenslang.ram-links.v2"}
 ```

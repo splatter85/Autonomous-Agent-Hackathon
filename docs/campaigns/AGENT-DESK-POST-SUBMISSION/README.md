@@ -17,6 +17,8 @@ See [LivingRoom install evidence](../../GUIDED-LIVINGROOM-VERIFICATION.md), [qua
 
 See [branch reconciliation](RECONCILIATION.md) for the old worktree inventory, the intentionally deferred branches, and the selected Codex recovery work.
 
+Local Dec 2 checkpoint: [Splatter shared installation, package/Viewer checks and isolated Codex enrollment gate](SPLATTER-ACCEPTANCE-20261202.md). A prepared desk is not a completed job.
+
 ## Hermes unattended recovery
 
 The post-submission runtime supervises both the monitor and inbox watcher, backs off through repeated process failures, and reattaches a qualified desk headlessly using its saved role identities and permissions. A signed STOP survives downtime, and an unresolved native submission stays held under its original request ID. An open approval still needs an authorized decision. See [the recovery runbook](../../POST-SUBMISSION-INSTALLER.md#recover-an-enrolled-hermes-desk).

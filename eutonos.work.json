@@ -3,7 +3,8 @@
     "agentware-contest-build",
     "agent-visualizer",
     "ethos-convergence-hardening",
-    "agent-desk-contest-release-20261130"
+    "agent-desk-contest-release-20261130",
+    "agent-desk-post-submission"
   ],
   "next": [],
   "profile": "eutonos.work-order.v1"
