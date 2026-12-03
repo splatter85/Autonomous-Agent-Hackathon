@@ -216,6 +216,14 @@ def recovery_setup(desk: Path) -> tuple[dict, str]:
     return rows, permissions
 
 
+def live_shared_guard(listing,error,name):
+    plugins=listing.get('plugins') if isinstance(listing,dict) else None
+    if error is not None or not isinstance(plugins,list): return False
+    rows=[p for p in plugins if isinstance(p,dict) and p.get('name')==name]
+    return (len(rows)==1 and rows[0].get('enabled') is True and rows[0].get('tools')==1
+            and rows[0].get('hooks')==1 and rows[0].get('commands')==0 and rows[0].get('error')=='')
+
+
 class Start:
     """The orchestration. Every outside effect goes through a small method a test can replace."""
 
@@ -266,6 +274,9 @@ class Start:
         """Keep token controls on the dedicated Intake profile; leave the owner's default config unchanged."""
         changed = []
         profile = intake_profile(self.desk)
+        if profile == 'default':
+            self.note('Shared Intake: leaving profile-wide context and approvals unchanged')
+            return
         guard = self.hermes_json(profile, 'plugins.entries.ethos-intake-scope.settings')
         sid = self.bindings()['intake']['session_id']
         if not (isinstance(guard, dict) and same_path(guard.get('desk_root') or '', self.desk)
@@ -414,6 +425,12 @@ class Start:
         held = any(p.is_file() and 'Remain in standby' in p.read_text(encoding='utf-8', errors='replace') for p in notes)
         complete = all(p.is_file() for p in notes) and receipt.is_file()
         if complete and not held:
+            from intake_identity import shared_key,guard_name
+            if shared_key(self.desk) and not self.enabled('default',guard_name(self.desk)):
+                data=self.desk_record()
+                if data['run'].get('enabled') is not False or data.get('current_task') is not None:
+                    self.fail('Intake file access needs repair. No job was restarted.','Stop this desk, then reopen Setup.')
+                self.shared_files(repair=True)
             self.note('existing enrollment reused (role-bindings.json, qualified notes and task boundary present)')
             self.context_limits()
             if enroll.write_runtime_pointer(self.desk):
@@ -494,8 +511,16 @@ class Start:
             if not same_path(info.get('cwd') or '', row.get('cwd') or ''):
                 problems.append(f'cwd is {info.get("cwd")!r}, enrolled {row.get("cwd")!r}')
             tools = sorted({t for group in (info.get('tools') or {}).values() for t in group})
-            if role == 'intake' and tools != INTAKE_TOOLS:
-                problems.append(f'Intake tools are {tools}, wanted only the file toolset')
+            from intake_identity import shared_key, guard_name
+            shared=shared_key(self.desk) if role == 'intake' else None
+            expected=['desk_files_'+shared] if shared else INTAKE_TOOLS
+            if role == 'intake' and tools != expected:
+                problems.append(f'Intake tools are {tools}, expected only {expected}')
+            if shared:
+                listing, error = await gw.rpc('plugins.list')
+                if not live_shared_guard(listing,error,guard_name(self.desk)):
+                    self.fail('Hermes is not running the verified file broker for this desk. No work was started.',
+                              'Reopen Hermes, then use Check again. Do not enable unrestricted file tools.')
             if role != 'intake' and not set(FULL_TOOLS) <= set(tools):
                 problems.append(f'{role} lacks {sorted(set(FULL_TOOLS) - set(tools))}; the owner-selected access '
                                 'needs the terminal and file tools')
@@ -517,11 +542,26 @@ class Start:
         off = self.hermes_json(profile, 'plugins.disabled') or []
         return isinstance(on, list) and name in on and not (isinstance(off, list) and name in off)
 
+    def shared_files(self, repair=False):
+        from types import SimpleNamespace
+        try:
+            setup=enroll.Enrollment(SimpleNamespace(desk=self.desk,dry_run=False,role_guard=False,resume=False))
+            setup.shared_plugin(verify_only=not repair)
+        except (OSError, ValueError, enroll.EnrollError) as exc:
+            self.fail(f'Desk-specific file broker cannot be verified: {exc}',
+                      'Restore this desk-owned plugin from the matching package and reopen Setup; no work was started.')
+
     def permissions(self, rows):
         sid = {role: rows[role]['session_id'] for role in ROLES}
         profile = intake_profile(self.desk)
-        intake = self.hermes_json(profile, 'plugins.entries.ethos-intake-scope.settings')
-        if not (isinstance(intake, dict) and same_path(intake.get('desk_root') or '', self.desk)
+        intake = None if profile == 'default' else self.hermes_json(profile, 'plugins.entries.ethos-intake-scope.settings')
+        if profile == 'default':
+            from intake_identity import guard_name
+            self.shared_files()
+            if not self.enabled(profile, guard_name(self.desk)):
+                self.fail('The session-specific Intake guard is not enabled. No enrollment message was sent.',
+                          f'Rerun the same setup to resume: {self.rerun}')
+        elif not (isinstance(intake, dict) and same_path(intake.get('desk_root') or '', self.desk)
                 and intake.get('session_id') == sid['intake'] and self.enabled(profile, 'ethos-intake-scope')):
             self.fail('the Intake guard ethos-intake-scope is not enabled for this desk\'s Intake session',
                       f'run: {py()} {script("setup/enroll.py")} --desk "{desk_arg(self.desk)}" --resume '
@@ -896,7 +936,7 @@ class Start:
         self.out(f"""
 {headline}, read back and idle; {messages_line}; approvals clear.
 One inbox watcher and one monitor supervisor are running. {run_line}
-Find Intake in Hermes: select profile {intake_profile(self.desk)}, then chat "ETHOS Work Intake (v15)".
+Find Intake in Hermes: select profile {intake_profile(self.desk)}, then chat "{self.bindings()['intake'].get('title', 'ETHOS Work Intake (v15)')}".
 Exact Intake session: {self.bindings()['intake']['session_id']}
 {problem_line}
 Next (copy these lines):

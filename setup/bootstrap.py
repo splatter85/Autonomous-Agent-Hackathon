@@ -64,7 +64,7 @@ DESK_MAILBOX = 'receiving-desk@agentware.local'  # the address the inbox watcher
 REPO_PIECES = (
     'runtime/ethos/inbox.py', 'runtime/ethos/intake_step.py', 'runtime/ethos/monitor.py', 'runtime/ethos/monitor_policy.py',
     'runtime/ethos/objectives.py', 'runtime/ethos/owner_controls.py', 'runtime/ethos/peer_send.py',
-    'runtime/ethos/intake_identity.py', 'runtime/ethos/peer_inspection.py', 'runtime/ethos/role_notes.py', 'runtime/ethos/local_files.py',
+    'runtime/ethos/intake_identity.py', 'runtime/ethos/shared_intake_plugin.py', 'runtime/ethos/peer_inspection.py', 'runtime/ethos/role_notes.py', 'runtime/ethos/local_files.py',
     'runtime/ethos/role-routes.json', 'runtime/ethos/compose.yaml',
     'runtime/ethos/plugins/ethos-intake-scope/plugin.yaml', 'runtime/ethos/plugins/ethos-intake-scope/__init__.py',
     'runtime/ethos/plugins/ethos-intake-scope/order_notice.py',
@@ -400,6 +400,10 @@ def judge_compose_project(desk: Path, *, legacy: str) -> str:
 
 
 def next_steps(desk: Path, ports, project: str | None = None) -> str:
+    from intake_identity import shared_key
+    if shared_key(desk):
+        return ('Continue in Agent Desk Setup to verify your four Hermes sessions and this desk\'s file-only Intake. '
+                'If interrupted, reopen the same Setup and keep your saved choices. Do not start a monitor by hand.')
     py = py_command()
     d = desk.as_posix()
     http = f'http://{ports["http"]}' if ports else 'MAILPIT_HTTP'
