@@ -26,7 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import desk_view  # noqa: E402
@@ -115,6 +115,23 @@ def scan(source: Path) -> tuple[list[Path], list[Path]]:
     code, assets, missing = set(), set(), []
     pool = [f for f in source.rglob('*') if f.is_file() and f.suffix.lower() in ASSET_EXT
             and not excluded(f.relative_to(source))]
+    # A bare extension is not an asset reference. Where the runtime builds URLs
+    # from enum names, use the same reviewed asset list as the shipped Viewer;
+    # never copy every file of that extension from the checkout.
+    declared = source / 'release-files.txt'
+    suffixes = set()
+    if declared.is_file():
+        pool_by_name = {f.relative_to(source).as_posix(): f for f in pool}
+        for line in declared.read_text(encoding='utf-8').splitlines():
+            if not line.startswith('assets/'):
+                continue
+            rel = PurePosixPath(line)
+            candidate = pool_by_name.get(line)
+            if (rel.as_posix() != line or '..' in rel.parts or candidate is None
+                    or not _within(candidate.resolve(), source)):
+                raise BundleError(f'missing or excluded release asset: {line}')
+            suffixes.add(candidate.suffix.lower())
+            assets.add(candidate.resolve())
     while queue:
         path = queue.pop().resolve()
         if path in code:
@@ -135,7 +152,9 @@ def scan(source: Path) -> tuple[list[Path], list[Path]]:
                 continue
             if not value.split('?')[0].lower().endswith(ASSET_EXT) or '://' in value or value.startswith('data:'):
                 continue
-            if len(value) == len(Path(value).suffix):  # a bare extension, e.g. an accept list entry
+            if value == '/favicon.ico':  # served by desk_view.py, not copied from source
+                continue
+            if value.lower() in ASSET_EXT and value.lower() in suffixes:
                 continue
             found = asset_matches(source, path.parent, value, pool)
             if not found:
