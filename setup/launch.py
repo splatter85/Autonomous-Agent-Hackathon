@@ -1147,10 +1147,10 @@ def shortcut_plan(desk: Path, desktop: bool = False, desktop_dir=desktop_folder,
 
 
 PS_SHORTCUTS = ('$shell = New-Object -ComObject WScript.Shell; '
-                '$ErrorActionPreference="Stop"; $items=@($env:DESK_SHORTCUTS | ConvertFrom-Json); '
+                '$ErrorActionPreference="Stop"; $items=ConvertFrom-Json -InputObject $env:DESK_SHORTCUTS; '
                 'foreach ($i in $items) { if (Test-Path -LiteralPath $i.path) { '
                 '$f=Get-Item -LiteralPath $i.path; if ($f.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Redirected shortcut; not changed" }; '
-                '$old=$shell.CreateShortcut($i.path); if ($old.WorkingDirectory -ne $i.cwd -or $old.Arguments -cne $i.arguments) '
+                '$old=$shell.CreateShortcut($i.path); if ($old.WorkingDirectory -ne $i.cwd -or $old.TargetPath -ne $i.target -or $old.Arguments -cne $i.arguments) '
                 '{ throw ("A different shortcut already exists: "+$f.Name+". Rename it before trying again.") } } }; '
                 'foreach ($i in $items) { '
                 '$s = $shell.CreateShortcut($i.path); $s.TargetPath = $i.target; $s.Arguments = $i.arguments; '

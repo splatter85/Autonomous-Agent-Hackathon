@@ -9,6 +9,7 @@ class DeskFiles:
         self.scope, self.regular, self.block = scope, regular, block
         self.root, self.key = Path(root), generation
         self.name = 'desk_files_' + generation
+        self._sid = None  # Once confirmed, ignore unrelated owner calls without touching the disk.
 
     def row(self):
         # Validate parent chains before opening receipts; no ambient profile or model-supplied IDs.
@@ -26,10 +27,16 @@ class DeskFiles:
                 or row['route'] not in {f'agent:{p}:local:dm:{sid}' for p in ('main','default')}
                 or os.path.normcase(os.path.normpath(row['cwd']))!=os.path.normcase(str(self.root/'roles/intake'))):
             raise ValueError('changed native identity')
+        if self._sid and self._sid != sid: raise ValueError('desk session changed; repair enrollment')
+        self._sid = sid
         return row
 
     def hook(self, *, session_id='', conversation_id='', tool_name='', **_):
         own = tool_name == self.name
+        if self._sid and not own:
+            if self._sid in (session_id,conversation_id): return self.block('Intake has only its desk tool')
+            return None
+        if not own and not (session_id or conversation_id): return None
         try:
             sid = self.row()['session_id']
             if sid not in (session_id,conversation_id) and not own: return None
