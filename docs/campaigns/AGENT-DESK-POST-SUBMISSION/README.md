@@ -1,6 +1,6 @@
 # Agent Desk post-submission campaign
 
-Native work ID: `agent-desk-post-submission`. Created 2026-11-30. Local target: `post-submission/guided-installer`. PS-01 to PS-03 in progress. Stop before the PS-04 viewing session. No publishing in this pass.
+Native work ID: `agent-desk-post-submission`. Created 2026-11-30. Delivery target: `post-submission/guided-installer`. Rick authorized merging and pushing this post-contest branch only. Keep `main`, the contest tag, submission and release assets frozen; a branch push is not a GitHub Release. Original PS-01 to PS-03 notes below are historical, not a ban on post-contest branch pushes.
 
 ## Goal and boundaries
 
