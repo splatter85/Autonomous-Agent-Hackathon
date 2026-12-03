@@ -1360,8 +1360,28 @@ class Bundle(DeskViewBase):
         # Every image the reachable code names is present.
         self.assertIn('assets/recovered-20261127/pixel-arm-viewer-left.png', files)
         self.assertIn('assets/continuation-20261127/cast-and-room/aureus-parts.png', files)
+        for name in ('photoreal-office-props/employee-trophy.webp', 'photoreal-office-props/oil-cooler.webp',
+                     'photoreal-background/lark.webp', 'equipment-photographic/copier.webp'):
+            self.assertIn('assets/' + name, manifest['files'])
         with self.assertRaises(make_viewer_bundle.BundleError):
             make_viewer_bundle.build(REPO / 'visualizer', out)  # not empty
+
+    def test_dynamic_suffix_uses_reviewed_assets_not_sibling_files(self):
+        source = self.tmp / 'visualizer'
+        put(source / 'prototype' / 'index.html', '<img src="/favicon.ico"><script src="app.js"></script>')
+        put(source / 'prototype' / 'app.js', "const p = '../assets/' + kind + '.webp';")
+        put(source / 'assets' / 'trophy.webp', 'used')
+        put(source / 'assets' / 'unused.webp', 'not approved for distribution')
+        listing = source / 'release-files.txt'
+        put(listing, 'assets/trophy.webp\n')
+        with_assets = self.tmp / 'valid'
+        make_viewer_bundle.build(source, with_assets)
+        self.assertTrue((with_assets / 'assets' / 'trophy.webp').is_file())
+        self.assertFalse((with_assets / 'assets' / 'unused.webp').exists())
+        for bad in ('assets/missing.webp', 'assets/../orphan.webp'):
+            put(listing, bad+'\n')
+            with self.assertRaises(make_viewer_bundle.BundleError):
+                make_viewer_bundle.build(source, self.tmp / 'invalid')
 
     def test_missing_referenced_asset_fails_loudly(self):
         source = self.tmp / 'visualizer'

@@ -1,4 +1,5 @@
 // Hand-authored office fiction. This renderer neither schedules scenes nor writes work state.
+import {CHARACTER_DISPLAY_NAMES} from './appearance.js';
 import {mountBoss} from './office-boss.mjs';
 import {mountColleague,BACKGROUND_COLLEAGUE_SCALE,OFFICE_AISLE_FLOOR_Y} from './background-colleagues.mjs';
 
@@ -14,7 +15,7 @@ export const AMBIENT_OFFICE_EVENTS=Object.freeze({
  'squeaky-tile':spec('The squeaky floor tile',8900,['The squeak moves'])
 });
 
-// Coordinates share the 1536 × 865 workshop plate, not the HTML viewport.
+// Coordinates share the 1536 Ã— 865 workshop plate, not the HTML viewport.
 const panes={
  bright:{left:610,right:930,top:70,bottom:272},
  study:{left:578,right:954,top:126,bottom:336},
@@ -150,9 +151,11 @@ function mountGiant(root,_,context){
   const x=mix(box.left,box.right,.61),y=mix(box.top,box.bottom,.40);
   const pop=between(t,.15,.36)*(1-between(t,.77,.98));
   transform(giant,x+mix(-14,4,between(t,.33,.59)),mix(y-190,y,pop),.93,5*Math.sin(t*9)*band(t,.33,.38,.64,.69));
-  transform(finger,mix(box.right+110,x-52,between(t,.05,.2))+160*between(t,.24,.38),y+17,.95,-12);
+  const fingerPark=box.right+110;
+  transform(finger,mix(fingerPark,x-52,between(t,.05,.2)*(1-between(t,.24,.38))),y+17,.95,-12);
   ghost.setAttribute('cx',x);ghost.setAttribute('cy',y);ghost.setAttribute('opacity',.29*band(t,.02,.07,.16,.28));
-  transform(keypad,mix(box.right+150,x+10,between(t,.61,.72))+170*between(t,.83,.98),y+49,.94);
+  const keypadPark=box.right+150;
+  transform(keypad,mix(keypadPark,x+10,between(t,.61,.72)*(1-between(t,.83,.98))),y+49,.94);
   emit('wipe','paper',.20,x,.27);emit('typing','counter-click',.74,x,.27);
   return {phase:t<.24?'wipe':t<.61?'look-through':t<.83?'caught-at-window':'return-to-work',
    payoff:t>=.72,pose:t>.29&&t<.64?{gazeX:.54,gazeY:-.64,tilt:3}:{}};
@@ -164,7 +167,7 @@ function trophy(parent){
  officePhoto(art,'employee-trophy',-21,-29,42,42);
  return art;
 }
-const designs=['lark','pip','spool'], workerNames={pixel:'Pixel',nexus:'Nexus',atlas:'Atlas',aureus:'Aureus',sonny:'Nexus'};
+const designs=['lark','pip','spool'];
 function mountAwards(root,front,context,variant){
  const banner=caption(front,1095,246,'EMPLOYEE OF THE MONTH',{size:23});
  const podium=group(root,{'data-awards-podium':''});
@@ -174,7 +177,7 @@ function mountAwards(root,front,context,variant){
  rect(podium,-16,-22,32,8,'#dbb46a','#6f5b3e',1);
  const boss=mountBoss(root),castRoster=designs.map(name=>cast(root,name));
  const workerWins=variant===3;
- const winnerName=workerWins?(workerNames[context.character]??'Desk worker'):['Lark','Pip','Spool'][variant];
+ const winnerName=workerWins?(CHARACTER_DISPLAY_NAMES[context.character]??'Desk worker'):['Lark','Pip','Spool'][variant];
  const title=caption(front,1095,276,winnerName+' wins!',{size:20});
  const prize=trophy(workerWins?front:root),glint=shiny(workerWins?front:root,0,0);
  return (t,emit)=>{
@@ -265,7 +268,8 @@ function mountCooler(root,_,context,variant,fixture){
  const mark=955,scale=.88*BACKGROUND_COLLEAGUE_SCALE,y=OIL.y,underTap=oilTap.y+27;
  return (t,emit)=>{
   const arrive=between(t,0,.24),leave=between(t,variant===0?.64:.81,1);
-  const from=variant%2===0?1635:399,x=mix(from,mark,arrive)+(from-mark)*leave;
+  // Both wings lie beyond the full 1536-unit plate, not just the foreground desk.
+  const from=variant%2===0?1635:-110,x=mix(from,mark,arrive)+(from-mark)*leave;
   const stable=arrive*(1-leave);
   stand(actor,x,y,scale,arrive<1?from:mark,leave>0?from:mark);
   const fill=band(t,.25,.35,.48,.54),drink=variant===2?band(t,.53,.63,.71,.78):0;
@@ -461,7 +465,7 @@ export function createAmbientOfficeEncounters({scene,svg,onCue=()=>{},cancelCues
  let active=null,disposed=false,fixture=null,roots=[],outsideHost=null;
  const calm={visible:false,payoff:false,phase:'absent',pose:{}};
  function clear(){
-  if(active?.heard)cancelCues();
+  if(active?.heard)cancelCues(active.cuePrefix);
   if(fixture)fixture.lever.removeAttribute('transform');
   for(const root of roots)root.remove();
   roots=[];active=null;
@@ -500,7 +504,8 @@ export function createAmbientOfficeEncounters({scene,svg,onCue=()=>{},cancelCues
    roots=front===rear?[rear]:[rear,front];
    const draw=factories[task.kind](rear,front,context,variant,fixture);
    if(!draw){clear();return calm;}
-   active={id:task.id,kind:task.kind,room:context.room,variant,draw,previous:0,sent:new Set(),heard:false,frame:null};
+   active={id:task.id,kind:task.kind,room:context.room,variant,draw,previous:0,sent:new Set(),heard:false,frame:null,
+    cuePrefix:'ambient:'+task.id.length+':'+task.id+':'};
   }
   const emit=(tag,cue,at,x,intensity)=>{
    // A drag-scrub or long resumed frame cannot play missed sounds late.
@@ -508,7 +513,7 @@ export function createAmbientOfficeEncounters({scene,svg,onCue=()=>{},cancelCues
    active.sent.add(tag);
    if(context.silent||context.scrubbing)return;
    active.heard=true;
-   onCue(cue,{id:'ambient-'+task.id+'-'+tag,x,character:context.character,intensity,decorative:true});
+   onCue(cue,{id:active.cuePrefix+tag,x,character:context.character,intensity,decorative:true});
   };
   const frame={visible:true,pose:{},...active.draw(t,emit)};
   active.previous=t;
