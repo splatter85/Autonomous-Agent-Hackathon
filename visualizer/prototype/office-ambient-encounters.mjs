@@ -15,7 +15,7 @@ export const AMBIENT_OFFICE_EVENTS=Object.freeze({
  'squeaky-tile':spec('The squeaky floor tile',8900,['The squeak moves'])
 });
 
-// Coordinates share the 1536 Ã— 865 workshop plate, not the HTML viewport.
+// Coordinates share the 1536 Ãƒâ€” 865 workshop plate, not the HTML viewport.
 const panes={
  bright:{left:610,right:930,top:70,bottom:272},
  study:{left:578,right:954,top:126,bottom:336},
@@ -148,7 +148,8 @@ function mountGiant(root,_,context){
  officePhoto(keypad,'giant-keyboard',-125,-2,250,51);
  const ghost=ellipse(outside,0,0,125,68,'#dce8dc',0);
  return (t,emit)=>{
-  const x=mix(box.left,box.right,.61),y=mix(box.top,box.bottom,.40);
+  // Keep the visiting eye alongside the seated worker rather than directly behind their face.
+  const x=mix(box.left,box.right,.79),y=mix(box.top,box.bottom,.38);
   const pop=between(t,.15,.36)*(1-between(t,.77,.98));
   transform(giant,x+mix(-14,4,between(t,.33,.59)),mix(y-190,y,pop),.93,5*Math.sin(t*9)*band(t,.33,.38,.64,.69));
   const fingerPark=box.right+110;
@@ -192,8 +193,8 @@ function mountAwards(root,front,context,variant){
   // recipient wrists meet the base rather than the bowl or face.
   const bossGripX=bx+(-40-21*point)*bs,bossGripY=by+(-52-34*point)*bs;
   const winnerX=mix(variant===0?-89:1550,1350,arrive)+((variant===0?-89:1550)-1350)*exit;
-  const px=mix(bossGripX,workerWins?934:winnerX+11,handover);
-  const py=mix(bossGripY+5,workerWins?564:487-5*proud,handover);
+  const px=mix(bossGripX,workerWins?946:winnerX+11,handover);
+  const py=mix(bossGripY+5,workerWins?554:487-5*proud,handover);
   transform(podium,1405,OFFICE_AISLE_FLOOR_Y,.86*ready);
   for(const [i,actor] of castRoster.entries()){
    const winner=i===variant,mark=winner?1350:[660,1002,1277][i];
@@ -499,8 +500,11 @@ export function createAmbientOfficeEncounters({scene,svg,onCue=()=>{},cancelCues
    }
    if(task.kind==='oil-cooler')installCooler();
    const marker={'data-ambient-encounter':task.kind,'pointer-events':'none','aria-hidden':'true'};
+   // The worker's photograph includes the entire hand: drawn below that plane,
+   // even a loaded trophy is almost entirely occluded by the solid palm.
+   const fore=task.kind==='boss-awards'&&variant===3?(scene.armLayer??propsFront(scene)):propsFront(scene);
    const rear=group(parent,marker),front=def.requiresWindow||!['boss-nap','boss-awards'].includes(task.kind)?
-    rear:group(propsFront(scene),{'data-ambient-encounter-front':task.kind,'pointer-events':'none','aria-hidden':'true'});
+    rear:group(fore,{'data-ambient-encounter-front':task.kind,'pointer-events':'none','aria-hidden':'true'});
    roots=front===rear?[rear]:[rear,front];
    const draw=factories[task.kind](rear,front,context,variant,fixture);
    if(!draw){clear();return calm;}
