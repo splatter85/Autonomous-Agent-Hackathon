@@ -17,7 +17,7 @@ function fixture(){
  const atmosphere=new Element(),outside=new Element();
  atmosphere.after=el=>outside.append(el);
  const scene={officeLayer:new Element(),propsLayer:new Element()},sound=[],clears=[];
- const r=createAmbientOfficeEncounters({scene,svg,onCue:(...args)=>sound.push(args),cancelCues:()=>clears.push(true)});
+ const r=createAmbientOfficeEncounters({scene,svg,onCue:(...args)=>sound.push(args),cancelCues:prefix=>clears.push(prefix)});
  function run(fn){
   const old=globalThis.document;
   globalThis.document=doc;
@@ -98,4 +98,48 @@ test('oil cabinet and visiting cast share the real aisle floor and the pour stay
  r.clear();
  assert.equal(fixture.lever.attrs.transform,undefined);
  assert.equal(scene.officeLayer.children.length,1);
+}));
+
+test('Employee of the Month uses the name the worker picker actually displays',()=>fixture()(({r,scene})=>{
+ for(const [id,display] of Object.entries({pixel:'Pixel',nexus:'Sonny',aureus:'C-3PO',atlas:'Atlas'})){
+  r.clear();
+  r.sample(task('boss-awards',.66,3),{...ctx,character:id});
+  assert.ok(attrs(scene.propsLayer,'data-ambient-caption').includes(display+' wins!'),id);
+ }
+}));
+
+test('oil visitors enter from and return to the wings, with no center-stage spawn or pop-out',()=>fixture()(({r,scene})=>{
+ for(const variant of [0,1,2,3]){
+  r.clear();
+  for(const t of [0,.999]){
+   r.sample(task('oil-cooler',t,variant),ctx);
+   const actor=scene.officeLayer.children.at(-1).children.find(el=>el.attrs['data-colleague']);
+   const x=Number(actor.attrs.transform.match(/^translate\(([-.\d]+)/)[1]);
+   assert.ok(x < -65 || x > 1601,'visible visitor at scene boundary: '+variant+': '+x);
+  }
+ }
+}));
+
+test('giant props leave the window between beats rather than popping off at the end',()=>fixture()(({r,outside})=>{
+ const all=(n,k,v)=>[...(n.attrs[k]===v?[n]:[]),...n.children.flatMap(c=>all(c,k,v))];
+ for(const t of [.56,.999]){
+  r.sample(task('giant-window',t),ctx);
+  const paneRight=930;
+  for(const [prop,margin] of [['finger',50],['keypad',124]]){
+   const [node]=all(outside,'data-ambient-giant',prop);
+   const x=Number(node.attrs.transform.match(/^translate\(([-.\d]+)/)[1]);
+   assert.ok(x>paneRight+margin,prop+' remains over window at '+t+': '+x);
+  }
+ }
+}));
+
+test('interruption cancels only sounds emitted by this exact ambient occurrence',()=>fixture()(({r,sound,clears})=>{
+ const run=id=>r.sample({...task('boss-nap',.35),id},ctx);
+ run('desk');run('desk:2');
+ const [first,second]=sound.map(([,opts])=>opts.id);
+ assert.equal(clears.length,1);
+ assert.ok(first.startsWith(clears[0]));
+ assert.ok(!second.startsWith(clears[0]));
+ assert.ok(!('receiving-session'.startsWith(clears[0])));
+ r.clear();assert.ok(second.startsWith(clears[1]));
 }));
