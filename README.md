@@ -1,33 +1,17 @@
 # Agent Desk
 
-Open this folder with your agent and give it this request.
-
-> Get Agent Desk working. Run the included test shipment and show me the discrepancy report and the reply in the original email thread. Ask me if you need me to sign in or approve the sample.
-
-Use your existing Hermes or Codex sign-in and the local synthetic sample. For manual setup, follow the Windows steps below.
-
-A synthetic shipment lands by email or at the receiving desk. **Intake** reads it and makes a work order. The **Worker** checks the packing slip against the purchase order and dock count, writes a report and, when called for, replies in the local sandbox. **Director** advises; **Continuity** watches for stalls. The live Viewer lets you open the input and the actual finished work.
+Agent Desk turns a local shipment email or receiving-desk drop into a work order. Intake reads it, the Worker checks the packing slip against the order and dock count, Director advises, and Continuity watches for stalls. The Viewer shows the work and links to its result.
 
 ## Install on Windows
 
-**Using this post-submission branch? Extract the whole folder, then double-click `Start Agent Desk Setup.cmd` at its top level.** Do not launch the static Viewer, run an inner setup script, or copy just the launcher to the desktop. Keep the extracted folder where you plan to use it.
+**Downloaded a ZIP?** In Explorer choose **Extract All**, keep the folder together, then follow the **README in that folder**. For the native guided package double-click **Agent Desk Setup.exe**. The command-launcher package and this source checkout use **Start Agent Desk Setup.cmd**. You do not need Git, Docker or an AI chat just to explore the packaged Sim and Studio.
 
-1. **Pick Hermes, Codex, or both.** Use your already signed-in harness. Choosing both configures two separate desks with one model-selection screen per harness; it does not combine their jobs.
-2. **Follow the prerequisite screen.** The wizard needs 64-bit Python 3.12+ with Tcl/Tk. New Hermes and Codex desks use the same verified portable Mailpit executable, with separate local mailboxes. Setup attempts to start Hermes and its gateway if needed. Complete any required sign-in in the harness itself, never in this installer. Live model use can count against your provider allowance.
-3. **Pick models for all four roles.** Select a cost preset or set each role’s **model** and **thinking** separately. Only use combinations offered by that harness. On Hermes, **Work Intake is a separate role** even if it isn’t in your default chat sidebar. Reopening an enrolled Hermes desk preserves its original choices.
-4. **Check a job, not just the welcome screen.** Follow the chosen harness’s readiness and approval steps. When you see **Codex prepared. Enrollment required.**, use **Copy setup prompt** and **Open Codex project**, then paste the prompt into the included `codex` subfolder opened as a **local project**, not into the outer download folder or an unrelated chat. Codex Prepare starts the dedicated mailbox. For an enrolled desk, choose **Reopen with saved permissions**. To view a verified Codex sample, choose **Open verified sample Viewer** and supply its independent binding and pins. On a ready, isolated demo desk, start work, send **one** sample, and open its completed Work row. Check the input, receiving report, and one same-thread sandbox reply. For Hermes, use **Stop Desk** when done. For Codex, use the signed shutdown and mailbox stop in [the Codex guide](codex/GUIDED.md).
+- **Try it without a model:** From the extracted guided package choose **Open Agent Desk**. **Sim** runs a fictional workday; **Studio** lets you choose specific scenes. Neither enrolls a desk or runs an AI model.
+- **Run a real desk:** In Setup choose Hermes, Codex, or both. Use your existing harness sign-in and select models for the four roles. The wizard guides you through Python/Tk, a dedicated local mailbox and any provider-specific enrollment. For Codex, **Prepared** is not **enrolled**; continue in the [included local project](codex/GUIDED.md). A real run can spend model credits.
+- **Return or recover:** Open **Open Agent Desk.cmd** from the same extracted guided package. Use **Real Desk** for the selected, enrolled harness or **Manage desks** for setup. Reopen setup after interruptions. Do not delete an existing desk or approve a duplicate job to recover. **Ask my agent** copies a setup-only prompt; nothing is sent on your behalf.
+- **Test one real job when ready:** Follow the selected harness's approval and sample steps. Check its receiving report and same-thread reply in the local mailbox. A role list or visible robot alone does not prove the full flow. On Hermes **Stop Desk** stops new work; closing the Viewer does not. For Codex see [the native guide](codex/GUIDED.md).
 
-**Downloaded a contest ZIP instead?** The files and launchers are different. [Open the original ZIP instructions and known workarounds](docs/POST-SUBMISSION-INSTALLER.md#run-the-original-contest-download). You need **one** ZIP for the route you want, not one inside the other. [Frozen contest release](https://github.com/splatter85/Autonomous-Agent-Hackathon/releases/tag/agent-desk-2026).
-
-**Hit a blocker?** [Copy the short diagnostic prompt](docs/POST-SUBMISSION-INSTALLER.md#ask-your-agent-for-help). It tells your agent to check this exact folder, use your existing sign-in, and stop before touching another desk. [What was actually verified](docs/POST-SUBMISSION-INSTALLER.md#verification-scope).
-
-## Explore without running a model
-
-For a preview only, run the following in the extracted repository root and open <http://127.0.0.1:8765/prototype/>. Choose **Preview → Inspect saved observations → Load synthetic example**. This does not use your harness or produce new work. Press Ctrl+C in the terminal to stop the preview.
-
-```powershell
-python -m http.server 8765 --bind 127.0.0.1 --directory visualizer
-```
+See the [native Windows walkthrough](release/GUIDED_README_NATIVE.md), [command-launcher walkthrough](release/GUIDED_README.md), or [original contest ZIP instructions](docs/POST-SUBMISSION-INSTALLER.md#run-the-original-contest-download). The frozen contest downloads are separate from this guided version.
 
 ## Runtime, safeguards and build evidence
 
