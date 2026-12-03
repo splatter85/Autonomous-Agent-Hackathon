@@ -6,12 +6,13 @@ import {createIntakeLamp,paintIntakeLamp} from './intake-lamp.mjs';
 import {observedDispatchFrame} from './observed-dispatch.mjs';
 import {COURIER_VARIANTS} from './receiving-couriers.mjs';
 import {createEntertainmentDirector,createDiscoveryJournal,createEncounterTracker,mountDiscoveryJournal,officeDiscovery} from './entertainment-director.mjs';
+import {GROUNDED} from './grounded-office.mjs';
 import {createDeskProps} from './desk-props.mjs';
 import {createPresentationCamera} from './presentation-camera.mjs';
 import {createPhysicalStatus} from './physical-status.mjs';
 import {selectPresentationShot} from './presentation-shots.mjs';
 import {samplePaperInspection,sampleMaintenance,PAPER_RUSTLE_PROGRESS,MAINTENANCE_DURATION_MS,MAINTENANCE_CUE_PROGRESS} from './desk-gestures.mjs';
-import {deskSourceEligible} from './desk-policy.mjs';
+import {deskSourceEligible,groundedOfficeSourceEligible,groundedOfficeCutEligible} from './desk-policy.mjs';
 import {characterProgress,MOTION_STYLES,createPunctuationPolicy} from './character-audio-polish.mjs';
 import {createAtmosphereDirector,createAtmosphereRenderer,ROOM_EVENTS,weatherChoices} from './atmosphere.mjs';
 import {STAMP_REST,STAMP_GRIP,STAMP_INK_TRAVEL,stampContact,stampImpression,documentStroke,capsulePose,createMechanicalEffects,
@@ -520,6 +521,10 @@ function sampleWardrobe({ambientIdle,handsFree,deskActive,lastOffice,lastWindow,
  return countryWardrobe.snapshot();
 }
 function deskSourceReady(){return !paperOwnsForeground()&&deskSourceEligible({observation,attached:!!attachedSource,feedCurrent:feedStatus==='current',demoState:state});}
+function groundedSourceReady(){return !paperOwnsForeground()&&groundedOfficeSourceEligible({observation,attached:!!attachedSource,feedCurrent:feedStatus==='current',demoState:state});}
+function interruptGrounded(){
+ if(life.interruptGrounded()){lifeOverlay={};encounter.sample('office',null,null,animationTime);renderRig();}
+}
 function choreographyRolesQuiet(){
  return observation?['director','continuity'].every(key=>observation.quality[key]==='current'&&observation[key]===false):!state.director&&!state.continuity;
 }
@@ -977,6 +982,7 @@ function record(type,extra={}){
  state=applyPreviewEvent(state,event);if(state!==previous&&(type==='intake'||type==='work.started'||type==='role'&&event.active))interruptDesk();renderState();trace('event',{event:{...event}});
  if(state===previous)return;
  if(type==='intake'||type==='work.started'||type==='role'&&event.active){clearDance('accepted-work');interruptPresentation('accepted-work');}
+ if(!groundedSourceReady())interruptGrounded();
  if(type==='idle')demoTransport='idle';
  updateWorkload();
  if(type==='intake'&&!previous.received.includes(event.item)){
@@ -1792,6 +1798,11 @@ async function connectObservationSource(){
    }
   }
   // Accepted source cuts preempt optional stories before the next render tick.
+  if(!groundedSourceReady()||paperCuts.some(cut=>!groundedOfficeCutEligible({...cut,queueCount:cut.pending?.length}))){
+   // A role/review can begin and clear within one poll. Never carry an old
+   // performance across an intervening authoritative cut, or replay its payoff.
+   interruptGrounded();
+  }
   if(!deskSourceReady()){
    interruptPresentation('source-priority');
    if(deskSnapshot())interruptDesk();
@@ -2175,7 +2186,7 @@ function idleFrame(now){
   keepAmbientDue:true,showcase:!observation&&!attachedSource,dozing:idleApplied&&idleLabel==='Dozing'&&!!idleOverlay.blink,
   enabled:!STUDIO_MODE&&decorativeAllowed&&!reduced, idle:ambientIdle,handsFree,busy,hidden:document.hidden,paused,reduced,stopped:demoTransport==='stopped',
   scope:scope+'|'+room+'|'+character,room,peripheralEligible:ambientIdle&&handsFree&&!busy,deskEligible:deskAllowed()&&deskPoseSettled(),comedyEligible:deskAllowed()&&deskPoseSettled(),occupied:!!(musicPerformance.snapshot().active||wardrobe.handling||lastOffice.scoreboard?.phase!=='absent'||receivingSample||deskActive||lastOffice.foreground||lastOffice.background||lastOffice.reaction||lastWindow?.event||idlePerformance.ownsPen),
-  pending:!!lastOffice.pending,windowAllowed:atmosphereEnabled&&lastWindow?.room===room,weather:lastWindow?.weather.kind,
+  groundedEligible:groundedSourceReady()&&deskPoseSettled(),pending:!!lastOffice.pending,windowAllowed:atmosphereEnabled&&lastWindow?.room===room,weather:lastWindow?.weather.kind,
   night:lastWindow?.light.night,daylight:lastWindow?.light.daylight,birthdayUsed:lastOffice.birthdayUsed,nextPasserWalking:lastOffice.nextPasserWalking
  });
  if(planned){
@@ -2283,7 +2294,13 @@ function updateWorkload(){
 listen($('#music-volume'),'input',event=>{const value=dj.setVolume(Number(event.target.value)/100);if(value===0){clearDance('muted');clearMusicMotion();renderRig();}$('#music-volume-value').value=Math.round(value*100)+'%';if(value>0)dj.unlock();});
 listen($('#music-next'),'click',()=>dj.requestNextTrack());
 listen($('#office-life'),'change',()=>{cancelLife();sound.cancelDecorative();sound.setAmbientRoom(null);if(!$('#office-life').checked)clearAtmosphere();microOverlay={};renderRig();});
-listen($('#preview-life'),'click',()=>{if(deskSnapshot()){$('#life-preview-status').textContent='Let this desk moment finish, or use Stop to put it away.';return;}if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;cancelLife();sound.cancelDecorative();const kind=$('#life-kind').value;if(['desk-top','desk-keepsake','wrist-check','duck-squeak'].includes(kind)){if(!beginDesk(kind,{preview:true})){$('#life-preview-status').textContent='Desk play waits for a clear, quiet idle desk. Reset the sample to preview.';return;}}else life.preview(kind);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged; previews do not unlock discoveries.';});
+// Use the same registry as Studio and the live director. New office encounters
+// otherwise existed in the shipped engine but were missing from Sim's preview picker.
+const lifeKind=$('#life-kind');
+for(const [kind,{label}] of Object.entries(GROUNDED)){
+ if(![...lifeKind.options].some(option=>option.value===kind))lifeKind.add(new Option(label,kind));
+}
+listen($('#preview-life'),'click',()=>{if(deskSnapshot()){$('#life-preview-status').textContent='Let this desk moment finish, or use Stop to put it away.';return;}if(observation||busy||paused||demoTransport==='stopped'||Object.keys(held).length){$('#life-preview-status').textContent='Finish or reset the sample before a decorative preview.';return;}manualOverride=false;cancelLife();sound.cancelDecorative();const kind=lifeKind.value;if(GROUNDED[kind]?.requiresWindow&&!$('#atmosphere-enabled').checked){$('#life-preview-status').textContent='Enable Animated sunlight and weather to preview this window scene.';return;}if(['desk-top','desk-keepsake','wrist-check','duck-squeak'].includes(kind)){if(!beginDesk(kind,{preview:true})){$('#life-preview-status').textContent='Desk play waits for a clear, quiet idle desk. Reset the sample to preview.';return;}}else life.preview(kind);$('#life-preview-status').textContent='Decorative demonstration only. Work facts stay unchanged; previews do not unlock discoveries.';});
 function dispose(){if(disposed)return;if(STUDIO_MODE)studioRuntime?.api.command('stop');clearMusicMotion();clearDance('disposed');studioDance=null;receiving.dispose();receivingEquipment.dispose();statusResizeObserver?.disconnect();interruptPresentation('disposed',{force:true});cancelDesk();deskProps.dispose();clearAtmosphere();atmosphere.dispose();mechanical.dispose();polish.dispose();sandboxControl.dispose();idlePerformance.cancel();disposed=true;++epoch;++appearanceRequest;++roomRequest;++importRequest;uiLifetime.abort();observationFeed?.stop();unsubscribeSound();life.dispose();countryWardrobe.dispose();dj.dispose();sound.dispose();}
 listen(globalThis.window,'pagehide',event=>{clearMusicMotion();if(STUDIO_MODE)studioRuntime?.api.command('stop');if(!event.persisted)dispose();else{clearReceiving('pagehide');interruptPresentation('pagehide',{force:true});observationFeed?.stop();idlePerformance.cancel();cancelLife();clearAtmosphere();sound.setHidden(true);}});
 listen(globalThis.window,'pageshow',()=>{
