@@ -32,11 +32,19 @@ namespace AgentDeskNative
             "Do not touch other desks or bypass an existing STOP.";
 
         [STAThread]
-        private static void Main()
+        private static int Main(string[] args)
         {
+            var root = AppDomain.CurrentDomain.BaseDirectory;
+            if (args.Length == 1 && args[0] == "--check-guided-runtime")
+                return ResolvePython(root) != null ? 0 : 1;
+            if (args.Length > 1 || (args.Length == 1 && args[0] != "--open-desk" && args[0] != "--hermes"))
+                return 2;
+            var desk = args.Length == 1 && args[0] == "--open-desk";
+            var hermes = args.Length == 1 && args[0] == "--hermes";
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FirstWindow(AppDomain.CurrentDomain.BaseDirectory));
+            Application.Run(new FirstWindow(root, desk, hermes));
+            return 0;
         }
 
         internal static string HelpFor(string code)
@@ -177,16 +185,16 @@ namespace AgentDeskNative
             return ResolvePython(root, KnownRuntimes(), TestPython);
         }
 
-        internal static ProcessStartInfo GuidedWizard(string gui, string script, string root)
+        internal static ProcessStartInfo GuidedWizard(string gui, string script, string root, bool hermes = false)
         {
             var options = LocalProcess(gui, "-E -B \"" + script + "\"", root);
             options.WindowStyle = ProcessWindowStyle.Normal;
-            options.EnvironmentVariables["AGENT_DESK_SETUP_MODE"] = "choose";
+            options.EnvironmentVariables["AGENT_DESK_SETUP_MODE"] = hermes ? "hermes" : "choose";
             return options;
         }
     }
 
-    internal enum PythonAssistStatus { Ready, NeedsReview, Canceled, Unsupported, ExistingSetup, Busy, DownloadFailed, Untrusted, SetupFailed, RestartNeeded, RecheckNeeded }
+    internal enum PythonAssistStatus { Ready, NeedsReview, Canceled, Unsupported, ExistingSetup, Busy, AccessDenied, DownloadFailed, Untrusted, SetupFailed, RestartNeeded, RecheckNeeded }
 
     internal static class PythonAssist
     {
@@ -232,6 +240,11 @@ namespace AgentDeskNative
             var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             if (Directory.Exists(Target(home)) ||
                 Directory.Exists(Path.Combine(local, "Programs", "Python", "Python314"))) return true;
+            return Registered314();
+        }
+
+        private static bool Registered314()
+        {
             // Python's installer upgrades an already-installed Python of the same series.
             // Do not let this path repair/upgrade any existing install as a side effect.
             foreach (var hive in new[] { RegistryHive.CurrentUser, RegistryHive.LocalMachine })
@@ -243,6 +256,28 @@ namespace AgentDeskNative
                                 if (installed != null) return true;
                     }
             return false;
+        }
+
+        internal static bool RemoveEmptyOwnFailedTarget(string target, Func<bool> registered)
+        {
+            // Called only after a just-started vendor install failed, when its target
+            // did not exist before launch. Never recurse or alter a registration.
+            try
+            {
+                if (!OwnedDirectory(target) || !Directory.Exists(target) || registered() ||
+                    Directory.EnumerateFileSystemEntries(target).Any()) return false;
+                Directory.Delete(target, false);
+                return true;
+            }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
+            catch (SecurityException) { return false; }
+        }
+
+        internal static bool IsRebootExit(int code)
+        {
+            return code == 3010 || code == 1641 ||
+                   unchecked((uint)code) == 0x80070BC2 || unchecked((uint)code) == 0x80070669;
         }
 
         internal static string InstallerArgs(string target)
@@ -344,7 +379,8 @@ namespace AgentDeskNative
             try { download(); }
             catch (Exception err)
             {
-                if (!(err is IOException || err is UnauthorizedAccessException || err is WebException)) throw;
+                if (err is UnauthorizedAccessException) return PythonAssistStatus.AccessDenied;
+                if (!(err is IOException || err is WebException)) throw;
                 return PythonAssistStatus.DownloadFailed;
             }
             if (!verified()) return PythonAssistStatus.Untrusted;
@@ -353,7 +389,7 @@ namespace AgentDeskNative
             var exit = install();
             if (exit == 1223 || exit == 1602 || unchecked((uint)exit) == 0x80070642 ||
                 unchecked((uint)exit) == 0x800704C7) return PythonAssistStatus.Canceled;
-            if (exit == 3010 || exit == 1641) return PythonAssistStatus.RestartNeeded;
+            if (IsRebootExit(exit)) return PythonAssistStatus.RestartNeeded;
             if (exit != 0) return PythonAssistStatus.SetupFailed;
             return resolve() != null ? PythonAssistStatus.Ready : PythonAssistStatus.RecheckNeeded;
         }
@@ -361,7 +397,8 @@ namespace AgentDeskNative
         internal static PythonAssistStatus Start(string bundle, Action<string> progress)
         {
             var home = Home();
-            if (!OwnedDirectory(home) || !Supported()) return PythonAssistStatus.Unsupported;
+            if (!Supported()) return PythonAssistStatus.Unsupported;
+            if (!OwnedDirectory(home)) return PythonAssistStatus.AccessDenied;
             var target = Target(home);
             if (!OwnedDirectory(target)) return PythonAssistStatus.ExistingSetup;
             Directory.CreateDirectory(home);
@@ -382,7 +419,13 @@ namespace AgentDeskNative
                             // Deny writes/deletes between verification and running these exact bytes.
                             return IsPinnedAndTrusted(locked, file, WindowsTrust);
                         },
-                        delegate { progress("Installing Python for this Windows user…"); return RunInstaller(file, target); });
+                        delegate {
+                            progress("Installing Python for this Windows user…");
+                            var result = RunInstaller(file, target);
+                            if (result != 0 && !IsRebootExit(result))
+                                RemoveEmptyOwnFailedTarget(target, Registered314);
+                            return result;
+                        });
                 }
                 finally
                 {
@@ -408,12 +451,16 @@ namespace AgentDeskNative
         private readonly string root;
         private readonly Label status;
         private readonly Button retry, next, get;
+        private readonly bool desk, hermes;
         private string gui, state = "waiting";
-        private bool installing;
+        private Process pendingWizard;
+        private bool installing, opening;
 
-        internal FirstWindow(string root)
+        internal FirstWindow(string root, bool desk = false, bool hermes = false)
         {
             this.root = root;
+            this.desk = desk;
+            this.hermes = hermes;
             Text = "Agent Desk Setup";
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             StartPosition = FormStartPosition.CenterScreen;
@@ -436,7 +483,7 @@ namespace AgentDeskNative
             var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
             layout.Controls.Add(actions);
             retry = ButtonOf("Check again", async delegate { await Inspect(); });
-            next = ButtonOf("Continue", async delegate { await OpenWizard(); });
+            next = ButtonOf(desk ? "Open Agent Desk" : "Continue", async delegate { await OpenWizard(); });
             next.Enabled = false;
             AcceptButton = next;
             get = ButtonOf("Install Python", async delegate { await ReviewAndInstall(); });
@@ -444,12 +491,18 @@ namespace AgentDeskNative
             var manual = ButtonOf("Official download page", delegate { OfficialDownload(); });
             actions.Controls.AddRange(new Control[] { next, retry, get, manual });
             FormClosing += delegate(object sender, FormClosingEventArgs args) {
-                if (installing && args.CloseReason == CloseReason.UserClosing) args.Cancel = true;
+                if ((installing || opening) && args.CloseReason == CloseReason.UserClosing) args.Cancel = true;
             };
             var help = ButtonOf("Ask my agent", delegate { OpenHelp(); });
             help.Anchor = AnchorStyles.Left;
             layout.Controls.Add(help);
-            Shown += async delegate { await Inspect(); };
+            FormClosed += delegate {
+                if (!opening) ReleaseWizard();
+            };
+            Shown += async delegate {
+                await Inspect();
+                if (desk && state == "ready" && !IsDisposed) await OpenWizard();
+            };
         }
 
         private static Button ButtonOf(string caption, EventHandler click)
@@ -496,10 +549,16 @@ namespace AgentDeskNative
             {
                 result = await Task.Run(() => PythonAssist.Start(root, ((IProgress<string>)progress).Report));
             }
+            catch (UnauthorizedAccessException) { result = PythonAssistStatus.AccessDenied; }
+            catch (SecurityException) { result = PythonAssistStatus.AccessDenied; }
+            catch (System.ComponentModel.Win32Exception error)
+            {
+                result = error.NativeErrorCode == 5 || error.NativeErrorCode == 740
+                    ? PythonAssistStatus.AccessDenied : PythonAssistStatus.SetupFailed;
+            }
             catch (Exception error)
             {
-                if (!(error is IOException || error is UnauthorizedAccessException || error is InvalidOperationException ||
-                    error is SecurityException || error is System.ComponentModel.Win32Exception)) throw;
+                if (!(error is IOException || error is InvalidOperationException)) throw;
             }
             finally { installing = false; }
             if (IsDisposed) return;
@@ -520,6 +579,9 @@ namespace AgentDeskNative
                 case PythonAssistStatus.Busy:
                     status.Text = "Another Agent Desk window is setting up Python. Finish there, then Check again here.";
                     break;
+                case PythonAssistStatus.AccessDenied:
+                    status.Text = "Windows did not allow setup in this user profile. Agent Desk will not ask for administrator access. Try a permitted profile or use the official download page, then Check again.";
+                    break;
                 case PythonAssistStatus.DownloadFailed:
                     status.Text = "Python could not be downloaded. No installer ran. Check your connection and try again, or use the official download page.";
                     break;
@@ -539,15 +601,36 @@ namespace AgentDeskNative
         }
 
 
+        private string WizardScript()
+        {
+            return Path.Combine(root, "setup", desk ? "desk_modes.py" : "guided_setup.py");
+        }
+
         private async Task Inspect()
         {
+            if (pendingWizard != null)
+            {
+                if (pendingWizard.HasExited) ReleaseWizard();
+                else
+                {
+                    pendingWizard.Refresh();
+                    if (pendingWizard.MainWindowHandle != IntPtr.Zero)
+                    {
+                        ReleaseWizard();
+                        Close();
+                    }
+                    else
+                        status.Text = "Agent Desk is still opening. Look for the existing window before trying again.";
+                    return;
+                }
+            }
             retry.Enabled = false;
             next.Enabled = false;
             get.Enabled = false;
             state = "waiting";
             status.Text = "Checking your installed Python and window components...";
             gui = null;
-            if (Bootstrap.CheckedFile(Path.Combine(root, "setup", "guided_setup.py")) == null ||
+            if (Bootstrap.CheckedFile(WizardScript()) == null ||
                 Bootstrap.CheckedFile(Path.Combine(root, "setup", "guided_runtime.py")) == null)
             {
                 state = "package";
@@ -564,8 +647,9 @@ namespace AgentDeskNative
                     ? "Install or repair 64-bit Python 3.12 or newer from python.org. Choose an install with " +
                       "Tcl/Tk and the windowed launcher. Come back here and click Check again. " +
                       "Choose Install Python for a guided install that won't ask for administrator access."
-                    : "Python and Tcl/Tk are ready. Continue to pick Hermes, Codex, or both. " +
-                      "You can also open Sim or Studio without signing into either harness.";
+                    : desk ? "Python and Tcl/Tk are ready. Open Agent Desk to choose Real Desk, Sim or Studio."
+                           : "Python and Tcl/Tk are ready. Continue to pick Hermes, Codex, or both. " +
+                             "You can also open Sim or Studio without signing into either harness.";
             }
             get.Enabled = state == "missing";
             retry.Enabled = true;
@@ -574,7 +658,8 @@ namespace AgentDeskNative
 
         private async Task OpenWizard()
         {
-            var script = Bootstrap.CheckedFile(Path.Combine(root, "setup", "guided_setup.py"));
+            if (pendingWizard != null || opening) return;
+            var script = Bootstrap.CheckedFile(WizardScript());
             var exe = Bootstrap.CheckedFile(gui);
             if (exe == null || script == null)
             {
@@ -584,32 +669,52 @@ namespace AgentDeskNative
                 return;
             }
             next.Enabled = retry.Enabled = false;
-            status.Text = "Opening the Agent Desk setup wizard...";
+            opening = true;
+            status.Text = desk ? "Opening Agent Desk..." : "Opening the Agent Desk setup wizard...";
             try
             {
-                using (var child = Process.Start(Bootstrap.GuidedWizard(exe, script, root)))
+                pendingWizard = Process.Start(Bootstrap.GuidedWizard(exe, script, root, hermes));
+                if (pendingWizard == null) throw new InvalidOperationException("No wizard process");
+                var child = pendingWizard;
+                var shown = await Task.Run(() => ObserveWindow(child));
+                if (IsDisposed) return;
+                if (shown)
                 {
-                    if (child == null) throw new InvalidOperationException("No wizard process");
-                    var shown = await Task.Run(() => ObserveWindow(child));
-                    if (IsDisposed) return;
-                    if (shown)
-                    {
-                        Close();
-                        return;
-                    }
-                    state = "launch";
-                    status.Text = child.HasExited
-                        ? "The setup wizard exited before opening. Recheck Python or choose Ask my agent."
-                        : "Setup was launched, but its window was not confirmed. Look for Agent Desk before reopening it.";
+                    ReleaseWizard();
+                    opening = false;
+                    Close();
+                    return;
                 }
+                state = "launch";
+                if (child.HasExited)
+                {
+                    ReleaseWizard();
+                    status.Text = "Agent Desk exited before opening. Recheck Python or choose Ask my agent.";
+                }
+                else
+                    status.Text = "Agent Desk is still opening. Check again will look for the same window, not launch another copy.";
             }
             catch (Exception error)
             {
                 if (!(error is System.ComponentModel.Win32Exception || error is InvalidOperationException)) throw;
+                ReleaseWizard();
                 state = "launch";
-                status.Text = "Could not open the setup wizard. Recheck Python, or choose Ask my agent.";
+                status.Text = "Could not open Agent Desk. Recheck Python, or choose Ask my agent.";
             }
-            retry.Enabled = true;
+            finally
+            {
+                opening = false;
+                if (IsDisposed) ReleaseWizard();
+            }
+            if (!IsDisposed) retry.Enabled = true;
+        }
+
+        private void ReleaseWizard()
+        {
+            // Disposing the process handle does not terminate the user's wizard.
+            if (pendingWizard == null) return;
+            pendingWizard.Dispose();
+            pendingWizard = null;
         }
 
         private static bool ObserveWindow(Process child)
