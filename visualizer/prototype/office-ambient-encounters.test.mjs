@@ -143,3 +143,14 @@ test('interruption cancels only sounds emitted by this exact ambient occurrence'
  assert.ok(!('receiving-session'.startsWith(clears[0])));
  r.clear();assert.ok(second.startsWith(clears[1]));
 }));
+
+test('seat winner trophy paints above photographic foreground hands, others stay in the aisle',()=>fixture()(({r,scene})=>{
+ scene.armLayer=new scene.officeLayer.constructor();
+ r.sample(task('boss-awards',.66,3),ctx);
+ assert.deepEqual(attrs(scene.armLayer,'data-trophy'),['employee-of-month']);
+ assert.deepEqual(attrs(scene.officeLayer,'data-trophy'),[]);
+ r.clear();assert.deepEqual(attrs(scene.armLayer,'data-trophy'),[]);
+ r.sample(task('boss-awards',.66,1),ctx);
+ assert.deepEqual(attrs(scene.officeLayer,'data-trophy'),['employee-of-month']);
+ assert.deepEqual(attrs(scene.armLayer,'data-trophy'),[]);
+}));
