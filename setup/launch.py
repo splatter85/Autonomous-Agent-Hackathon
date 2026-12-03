@@ -669,7 +669,7 @@ def ensure_gateways(desk: Path, log, run=subprocess.run, hermes=None):
     except ValueError as exc:
         raise LaunchError('Hermes gateway', 'the Intake profile does not match this desk',
                           'reopen guided setup to inspect its role bindings; no gateway was started') from exc
-    for profile in profiles:
+    for profile in dict.fromkeys(profiles):
         argv = [hermes, '-p', profile, 'gateway', 'ensure', '--json']
         try:
             done = run(argv, capture_output=True, encoding='utf-8', errors='replace', timeout=240)
@@ -1147,7 +1147,12 @@ def shortcut_plan(desk: Path, desktop: bool = False, desktop_dir=desktop_folder,
 
 
 PS_SHORTCUTS = ('$shell = New-Object -ComObject WScript.Shell; '
-                'foreach ($i in ($env:DESK_SHORTCUTS | ConvertFrom-Json)) { '
+                '$ErrorActionPreference="Stop"; $items=@($env:DESK_SHORTCUTS | ConvertFrom-Json); '
+                'foreach ($i in $items) { if (Test-Path -LiteralPath $i.path) { '
+                '$f=Get-Item -LiteralPath $i.path; if ($f.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Redirected shortcut; not changed" }; '
+                '$old=$shell.CreateShortcut($i.path); if ($old.WorkingDirectory -ne $i.cwd -or $old.Arguments -cne $i.arguments) '
+                '{ throw ("A different shortcut already exists: "+$f.Name+". Rename it before trying again.") } } }; '
+                'foreach ($i in $items) { '
                 '$s = $shell.CreateShortcut($i.path); $s.TargetPath = $i.target; $s.Arguments = $i.arguments; '
                 '$s.WorkingDirectory = $i.cwd; $s.IconLocation = $i.icon; $s.Description = $i.description; $s.Save() }')
 

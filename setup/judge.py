@@ -335,6 +335,12 @@ def judge_start_class(page: Page):
             return await super().messages(rows)
 
         async def intake_key(self, rows):
+            if rows['intake']['profile']=='default':
+                from intake_identity import shared_key
+                if not shared_key(self.desk):
+                    self.fail('No valid shared Intake receipt; no credentials or profile settings were changed.')
+                self.note('Using your existing signed-in Hermes account. No second Intake sign-in.')
+                return
             entry = self.load_state()['roles'].get('intake') or {}
             if (self.working() or entry.get('native_outcome') == 'completed'
                     or self.progress().get('intake_key_confirmed')):
@@ -645,6 +651,10 @@ def judge(args, page: Page, clock: Clock, checks=None, run=run_cmd, opener=launc
                 args.role_plan = role_plan.remember(desk, args.role_settings, enroll.REASONING_LEVELS)
             except (OSError, ValueError) as exc:
                 raise NotReady('Role plan', str(exc), 'verify the desk is writable or choose a new desk') from None
+        if getattr(args, 'shared_intake', False) and not args.legacy_mailpit:
+            launch.refuse_live_desk(desk)
+            import intake_identity
+            intake_identity.select_guided_profile(desk)
         prepare(desk, args, page, clock, checks.image_missing, run=run)
         import start
         runner = judge_start_class(page)(desk, bootstrap.start_args(setup_args(args)), rerun_text(args), out=page)
@@ -713,6 +723,7 @@ def parse(argv=None):
         ap.error('--port must be between 1024 and 65535')
     if not (args.timeout > 0 and args.timeout != float('inf')):
         ap.error('--timeout must be a positive number of seconds')
+    args.shared_intake = True  # guided installs; never migrate legacy desks
     args.desk_given = args.desk is not None
     args.desk = Path(args.desk or DEFAULT_DESK).resolve()
     if args.compose_project is not None and (args.desk / guided_mailpit.PORTABLE_STATE).exists():

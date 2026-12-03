@@ -278,7 +278,7 @@ def continue_plan(desk):
     return {r: {k: data[r][k] for k in ('provider', 'model', 'reasoning')} for r in ROLES}
 
 
-def preflight(progress):
+def preflight(progress, *, approve_dependencies=False):
     refresh_path()
     checks = judge.Prerequisites(SimpleNamespace(allow_other_hermes=False), run=silent_run)
     if judge.guided_mailpit.uses_compose(DESK) and not checks.docker():
@@ -288,8 +288,18 @@ def preflight(progress):
     if not checks.hermes():
         _, issue, next_step = checks.first_gap()
         raise Blocked('Hermes is not ready', f'{issue}\n\n{next_step}.', hermes_help(bool(shutil.which('hermes'))), step='hermes-app')
-    old_plan = continue_plan(DESK)
+    try:
+        old_plan = continue_plan(DESK)
+    except (OSError, ValueError, TypeError, KeyError):
+        raise Blocked('Cannot read the saved roles', 'No roles were replaced. Restore the saved settings or open the original desk.', step='saved-roles') from None
+    if old_plan and (DESK / '.start/start-report.json').is_file() and not judge.guided_mailpit.uses_compose(DESK):
+        import desk_modes
+        state=desk_modes.assess(('Hermes',),desk_modes.probe_harness)[0]
+        if state.status=='verified':
+            return ('enrolled-hermes',state)
     if not checks.packages(install=False):
+        if not approve_dependencies:
+            return ('python-dependencies',str(console_python()))
         progress('Installing the pinned Python dependencies…')
         try:
             installed = silent_run([str(console_python()), '-m', 'pip', '--disable-pip-version-check',
@@ -344,6 +354,7 @@ class Wizard:
         self.pending_harnesses = []
         self.results = []
         self.codex_launch_requested = False
+        self.approve_dependencies = False
         self.events = queue.Queue()
         self.log = []
         self.busy = False
@@ -483,7 +494,7 @@ class Wizard:
 
     def preflight_selected(self, update):
         if self.harness != 'Codex':
-            return preflight(update)
+            return preflight(update,approve_dependencies=getattr(self,'approve_dependencies',False))
         import guided_codex
         refresh_path()
         update('Locating Codex and checking the existing sign-in.')
@@ -527,6 +538,8 @@ class Wizard:
         ttk.Button(actions, text='Check again', command=self.check).pack(side='left', padx=(0, 10))
         ttk.Button(actions, text='Show details', command=self.details).pack(side='left')
         self.optional_setup_actions(exc.step)
+        if not self.hermes_only:
+            ttk.Button(self.frame,text='Choose another harness',command=self.select_harnesses).grid(sticky='w',pady=4)
         if self.results or self.pending_harnesses:
             ttk.Button(self.frame, text=f'Skip {self.harness} for now',
                        command=lambda: self.finish_harness('Skipped; setup did not finish.')).grid(sticky='w', pady=12)
@@ -583,10 +596,28 @@ class Wizard:
 
     def after_check(self, result):
         kind, data = result
-        if kind == 'enrolled-codex':
+        if kind == 'python-dependencies':
+            pins=', '.join(f'{n} {v}' for n,v in judge.bootstrap.requirements().items())
+            self.heading('Add two Python libraries for Hermes?',
+                         f'The real Hermes desk needs {pins}. Install them from PyPI into {data}? Other apps using this Python may see those versions. This is not needed for offline Sim or Studio.')
+            def consent():
+                self.approve_dependencies=True
+                self.check()
+            ttk.Button(self.frame,text='Install libraries and continue',command=consent).grid(sticky='w')
+            ttk.Button(self.frame,text='Not now',command=self.select_harnesses).grid(sticky='w')
+            self.optional_setup_actions('python-packages')
+        elif kind == 'enrolled-hermes':
+            import desk_modes
+            self.heading('Your Hermes desk is already set up','Reopen the same four roles. Prior work, model choices and the Stop switch stay as they are.')
+            def reopen():
+                self.wait_screen('Reopening your Hermes desk','Checking the same roles and mailbox; not enrolling again.')
+                self.run(lambda update,detail: desk_modes.checked_open(data,('Hermes',),desk_modes.probe_harness,desk_modes.open_real),self.finish_harness)
+            ttk.Button(self.frame,text='Reopen existing desk',command=reopen).grid(sticky='w')
+            ttk.Button(self.frame,text='Keep desk as it is',command=lambda:self.finish_harness('Already enrolled; unchanged.')).grid(sticky='w')
+        elif kind == 'enrolled-codex':
             self.codex_existing(*data)
         elif kind == 'existing':
-            self.heading('Use the saved desk settings', f'This desk already has {self.harness} routes. Setup will keep them and will not start new work.')
+            self.heading('Resume setup with saved choices', f'Keep this desk and its {self.harness} roles and models. Setup will not send a sample or replay a job.')
             ttk.Button(self.frame, text='Continue with saved settings', command=lambda: self.install(data)).grid(sticky='w')
         else:
             self.choose(*data)

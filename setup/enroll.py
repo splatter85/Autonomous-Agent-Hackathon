@@ -144,12 +144,14 @@ class Enrollment:
         self.desk = Path(args.desk).resolve()
         self.hermes = shutil.which('hermes') or 'hermes'
         self.intake = intake_identity.intake_profile(self.desk)
+        self.shared = intake_identity.shared_key(self.desk)
+        self.guard = intake_identity.guard_name(self.desk)
         self.titles = dict(TITLES)
         if self.intake != INTAKE_PROFILE:
             # Hermes resolves titled creates in a profile by title BEFORE cwd. Three roles
             # share default, so their titles must be unique even when a sibling desk is off.
-            for role in ('director', 'continuity', 'worker'):
-                self.titles[role] += ' [' + self.intake.removeprefix('desk-intake-') + ']'
+            for role in (ROLES if self.shared else ('director', 'continuity', 'worker')):
+                self.titles[role] += ' [' + (self.shared or self.intake.removeprefix('desk-intake-')) + ']'
         if args.resume:
             saved = self.saved_rows()
             if saved:
@@ -165,7 +167,7 @@ class Enrollment:
         self.step_no = 0
         self.current = 'Start'
         self.intake_exists = False
-        self.guards = ((ROLE_GUARD,) if args.role_guard else ()) + ((self.intake, INTAKE_GUARD_NAME),)
+        self.guards = ((ROLE_GUARD,) if args.role_guard else ()) + ((self.intake, self.guard),)
 
     # --- small helpers ----------------------------------------------------------------------------
 
@@ -260,10 +262,17 @@ class Enrollment:
     def check_existing_hermes_state(self):
         """Never silently reuse an Intake profile or overwrite guard settings that belong to another desk."""
         reuse = self.args.reuse_existing
-        self.intake_exists = self.probe(self.hermes_cmd(None, 'profile', 'show', self.intake)).returncode == 0
+        self.intake_exists = self.probe(self.hermes_cmd('default','config','path') if self.shared else self.hermes_cmd(None, 'profile', 'show', self.intake)).returncode == 0
         if not self.intake_exists and (self.desk / 'role-bindings.json').is_file():
             raise EnrollError('Existing Hermes state', f'the bound Hermes profile {self.intake} was not found',
                               'restore access to the original Hermes home; its existing sessions will not be replaced')
+        if self.shared:
+            if not self.intake_exists:
+                raise EnrollError('Existing Hermes state', 'your normal Hermes profile is not available', 'open your signed-in Hermes and retry')
+            if self.args.role_guard:
+                raise EnrollError('Permissions', 'the legacy role guard is profile-wide', 'use the guided default: only Intake is restricted')
+            self.note('Using your current Hermes account. No new profile or account settings.')
+            return
         ok_to_resume = False
         for profile, name in self.guards:
             if profile != 'default' and not self.intake_exists:
@@ -382,6 +391,9 @@ class Enrollment:
 
     def intake_profile(self):
         self.step(f'Intake profile {self.intake}')
+        if self.shared:
+            self.note('same signed-in profile; leaving your approvals and model defaults untouched')
+            return
         if self.intake_exists:
             self.note('profile exists; reusing it')
         else:
@@ -405,10 +417,10 @@ class Enrollment:
         # id never changes, so bindings and guards are untouched. Set before the gateways start, so they load it.
         # Intake has a desk-owned profile. The user's default config may serve unrelated chats;
         # never tune it globally from Setup. The default gateway only hosts fresh role sessions.
-        for profile in (self.intake,):
+        for profile in (() if self.shared else (self.intake,)):
             for key, value in CONTEXT_LIMITS:
                 self.run(self.hermes_cmd(profile, 'config', 'set', key, value), step='Context limits', quiet=True)
-        for profile in ('default', self.intake):
+        for profile in dict.fromkeys(('default', self.intake)):
             self.run(self.hermes_cmd(profile, 'gateway', 'ensure', '--json'), step='Gateway', quiet=True, timeout=240)
 
     def reasoning_for(self, role) -> str:
@@ -444,6 +456,16 @@ class Enrollment:
         self.step('Create the four role sessions over the gateway and read them back')
         sys.path.insert(0, str(ETHOS))
         saved = self.saved_rows() if self.args.resume else None
+        if self.shared and not self.dry:
+            import monitor, start
+            gw=await monitor.Gateway.open('default')
+            try:
+                listing,error=await gw.rpc('plugins.list')
+            finally:
+                await gw.close()
+            if not start.live_shared_guard(listing,error,self.guard):
+                raise EnrollError('Desk file access','Hermes did not confirm loading this desk-specific file tool',
+                                  'close and reopen Hermes, then click Check again; no unrestricted fallback or role messages')
         rows = {}
         for role in ROLES:
             profile, cwd = self.profiles[role], self.cwd(role)
@@ -451,7 +473,7 @@ class Enrollment:
                       **self.settings_for(role),
                       'request_id': uuid.uuid4().hex}
             if role == 'intake':
-                params['toolsets'] = INTAKE_TOOLSETS
+                params['toolsets'] = ['desk_files_' + self.shared] if self.shared else INTAKE_TOOLSETS
             attach = shown(self.hermes_cmd(profile, 'gateway', 'attach', '--json'))
             sid = saved[role].get('session_id') if saved else None
             if sid:
@@ -493,8 +515,9 @@ class Enrollment:
         if not same_path(info.get('cwd') or '', cwd):
             problems.append(f'cwd is {info.get("cwd")!r}, wanted {cwd.as_posix()!r}')
         tools = sorted({name for group in (info.get('tools') or {}).values() for name in group})
-        if role == 'intake' and tools != ['patch', 'read_file', 'search_files', 'write_file']:
-            problems.append(f'Intake tools are {tools}, wanted only the file toolset')
+        expected_intake = ['desk_files_' + self.shared] if self.shared else ['patch', 'read_file', 'search_files', 'write_file']
+        if role == 'intake' and tools != expected_intake:
+            problems.append(f'Intake tools are {tools}, expected {expected_intake}')
         if message_count not in (0, None):
             problems.append(f'the session already has {message_count} message(s): a session with this title existed')
         home = self.profile_home(profile)
@@ -537,6 +560,26 @@ class Enrollment:
         self.write_new(self.desk / 'role-bindings.json', (json.dumps(bindings, indent=2) + '\n').encode(), step='Bindings')
         self.note('DESK/role-routes.json is the route authority for this desk')
 
+    def shared_plugin(self, verify_only=False):
+        if not self.shared: return
+        name=self.guard
+        home=self.profile_home('default')
+        target=(home/'plugins'/name) if home else Path('<Hermes profile home>/plugins')/name
+        with tempfile.TemporaryDirectory(prefix='desk-broker-') as temp:
+            package=Path(temp)/name
+            shutil.copytree(PLUGINS/INTAKE_GUARD_NAME,package,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+            manifest=package/'plugin.yaml'
+            manifest.write_text(manifest.read_text('utf-8').replace('name: '+INTAKE_GUARD_NAME,'name: '+name),'utf-8')
+            broker=(ETHOS/'shared_intake_plugin.py').read_text('utf-8').replace('PIN = None','PIN = '+repr((self.desk.as_posix(),self.shared)))
+            (package/'desk_files.py').write_text(broker,'utf-8')
+            with (package/'__init__.py').open('a',encoding='utf-8') as mod:
+                mod.write("\nfrom .desk_files import register_desk\ndef register(ctx):\n    register_desk(ctx, IntakeScope, _regular, _block)\n")
+            if verify_only and not target.is_dir():
+                raise EnrollError('Desk file access','this desk-specific plugin is missing','reopen the same setup to repair it')
+            self.install_plugin(package,target)
+        if not verify_only:
+            self.run(self.hermes_cmd('default','plugins','enable',name,'--no-allow-tool-override'),step='Desk file access')
+
     def plugins(self, rows):
         self.step('Install, configure and enable the Intake guard plugin'
                   + (' and the optional role guard' if self.args.role_guard else ''))
@@ -551,6 +594,8 @@ class Enrollment:
         for profile, name in self.guards:
             home = self.profile_home(profile)
             target = (home / 'plugins' / name) if home else Path(f'<{profile} profile home>/plugins/{name}')
+            if self.shared and name == self.guard:
+                continue  # verified and installed before creating Intake's one-tool session
             self.install_plugin(PLUGINS / name, target)
             for key, value in settings[name].items():
                 self.run(self.hermes_cmd(profile, 'config', 'set', f'plugins.entries.{name}.settings.{key}', value),
@@ -559,10 +604,17 @@ class Enrollment:
 
     def install_plugin(self, source: Path, target: Path):
         files = sorted(p.relative_to(source) for p in source.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-        print(f'      {"would copy" if self.dry else "copy"}: {source.relative_to(REPO).as_posix()} -> {shown_path(target, self.desk)}')
+        print(f'      {"would copy" if self.dry else "copy"}: {source.name} -> {shown_path(target, self.desk)}')
         if self.dry:
             return
+        from local_files import is_redirected,local_directory
+        local_directory(target.parent,create=True)
+        if is_redirected(target):
+            raise EnrollError('Plugins','refusing a redirected plugin directory','restore this desk-owned directory before retrying')
         if target.exists():
+            actual={p.relative_to(target) for p in target.rglob('*') if p.is_file() and '__pycache__' not in p.parts}
+            if actual != set(files) or any(is_redirected(p) for p in target.rglob('*')):
+                raise EnrollError('Plugins','existing plugin has unexpected files','restore the desk-owned plugin from this release before retrying')
             same = all((target / rel).is_file() and (target / rel).read_bytes() == (source / rel).read_bytes() for rel in files)
             if not same:
                 raise EnrollError('Plugins', f'{target} exists with other content',
@@ -625,7 +677,7 @@ DESK/role-routes.json is the route authority for the four native model/reasoning
 Find Intake in Hermes: select profile {self.intake}, then chat "{self.titles["intake"]}".
 The exact session ID is in {d}/role-bindings.json under roles.intake.
 Next:
-  1. Verify the Intake route {self.settings_for('intake')['provider']} in the separate Intake profile.
+  1. Verify the Intake route {self.settings_for('intake')['provider']} on the indicated profile.
      Reuse a signed-in supported route where available. Do not give setup a password or key:
        hermes -p {self.intake} model
   2. Turn the desk on:
@@ -637,6 +689,7 @@ Next:
         self.desk_files()
         self.intake_profile()
         self.gateways()
+        self.shared_plugin()
         rows = asyncio.run(self.sessions())
         self.write_bindings(rows)
         self.plugins(rows)

@@ -45,7 +45,9 @@ def validate_bindings(root: Path, routes: dict, bindings: dict) -> dict[str, Pat
         raise ValueError('require exact bindings for the four ETHOS roles')
     profiles = {role: spec['profile'] for role, spec in routes['roles'].items()}
     if profiles['intake'] in {profiles[role] for role in ROLE_CONTRACTS if role != 'intake'}:
-        raise ValueError('Intake must use a separate profile')
+        from intake_identity import shared_key
+        if not (profiles['intake'] == 'default' and shared_key(root)):
+            raise ValueError('Intake needs the matching shared-account receipt or its original separate profile')
     dest = {}
     seen_ids = set()
     for role, spec in routes['roles'].items():
@@ -209,6 +211,11 @@ def _render(root: Path, role: str, bindings: dict, recipe: Path, *, qualified: b
         lines += ['### Desk folders', '', f'- Work orders: `{folder}/work-orders`.',
                   f'- Inbox: `{folder}/inbox`. Originals: `{folder}/originals`.']
         if role == 'intake':
+            if own['profile']=='default':
+                from intake_identity import shared_key
+                tool='desk_files_'+str(shared_key(root))
+                if set(tool_names)!={tool}: raise ValueError('Shared Intake must have only its scoped desk file tool')
+                lines += [f'- Use only {tool}. Use op=read for current-objectives.json or captured inbox text; op=list for inbox entries; op=write for a work order or review note. Paths can start at the desk. There is no shell, patch, outgoing send or general filesystem tool. The monitor routes a completed order; do not try to send it.']
             lines += [f'- Review pile: `{folder}/review-pile`.',
                       '- The owner’s list is reproduced from its source below. Do not use terminal or shell tools.',
                       '- Begin `order.md` with `# Work order NNNNNN` using the exact inbox number, a blank line, '
