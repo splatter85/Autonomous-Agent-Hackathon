@@ -2,7 +2,7 @@
 No real workspace, account, GPU, external URL or mutation. The optional output is a JSON receipt.
 The browser owns the DOM, asset loading, event loop and HTTP poller. Only its RAF clock is
 stepped in observed mode; this is functional coverage, never a wall-time benchmark.
-Usage: python visualizer/prototype/qa/scene-entrypoints.py [--mode studio|observed|both]
+Usage: python visualizer/prototype/qa/scene-entrypoints.py [--mode studio|sim|observed|all]
 """
 import argparse
 from datetime import datetime, timedelta, timezone
@@ -99,6 +99,29 @@ def browser_studio(browser, origin):
     return {"through":"public Launch Grid -> event button -> iframe Viewer rig",
             "variantRuns":report,"replacementStopCleared":True,"consoleErrors":errors}
 
+def browser_sim(browser, origin):
+    ctx=browser.new_context(viewport={"width":1280,"height":900})
+    ctx.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") else r.abort())
+    page=ctx.new_page();errors=[]
+    page.on("pageerror",lambda ex:errors.append(str(ex)))
+    page.goto(origin+"/prototype/index.html?sim=1")
+    page.wait_for_function("window.pixelPreview && !pixelPreview.getIdle().appearanceLoading")
+    before=page.evaluate("()=>[pixelPreview.getState().queued.length,pixelPreview.getDiscoveries().discovered]")
+    page.locator("#show-scene").click()
+    page.get_by_text("Preview an office scene",exact=True).click()
+    for kind in CASES:
+        page.locator("#life-kind").select_option(kind)
+        page.locator("#preview-life").click()
+        page.wait_for_function("""([k,sel])=>pixelPreview.getLife().grounded?.kind===k
+           && document.querySelectorAll(sel).length===1""",arg=[kind,MARKERS],timeout=7000)
+    # Unlike the rapid replacement cases above, wait for this last one to retire naturally.
+    page.wait_for_function("sel=>!pixelPreview.getLife().grounded && !document.querySelector(sel)",arg=MARKERS,timeout=30000)
+    assert page.evaluate("()=>[pixelPreview.getState().queued.length,pixelPreview.getDiscoveries().discovered]")==before
+    assert not errors,errors
+    ctx.close()
+    return {"through":"Sim -> Scene -> Preview an office scene -> Preview decoration",
+            "scenes":list(CASES),"lastSceneRetiredNaturally":True,"discoveryAndQueueUnchanged":True}
+
 # Manually step RAF callbacks only within this private tab, preserving native HTTP
 # and wall-time timers. No direct calls to any app renderer, Director or handler.
 CLOCK = """
@@ -165,7 +188,7 @@ def observed(browser,origin,feed):
             "ordinaryRest":active,"newReviewInterrupted":True,"roleInBatchInterrupted":True,"resumedWithoutReplay":True,"ownerStop":stopped,"workCountsUnchanged":saved_counts,"consoleErrors":errors}
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--mode",choices=["observed","studio","both"],default="both")
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--mode",choices=["observed","studio","sim","all"],default="all")
     ap.add_argument("--receipt",type=Path);args=ap.parse_args()
     srv=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
     srv.fixture=Feed();thread=Thread(target=srv.serve_forever,daemon=True);thread.start()
@@ -174,8 +197,9 @@ def main():
         with sync_playwright() as pw:
             browser=pw.chromium.launch(headless=True,args=["--disable-gpu","--mute-audio"])
             result={}
-            if args.mode in ("studio","both"): result["studio"]=browser_studio(browser,origin)
-            if args.mode in ("observed","both"): result["observed"]=observed(browser,origin,srv.fixture)
+            if args.mode in ("studio","all"): result["studio"]=browser_studio(browser,origin)
+            if args.mode in ("sim","all"): result["sim"]=browser_sim(browser,origin)
+            if args.mode in ("observed","all"): result["observed"]=observed(browser,origin,srv.fixture)
             browser.close()
         text=json.dumps(result,indent=2)
         if args.receipt: args.receipt.write_text(text+"\n",encoding="utf-8")
