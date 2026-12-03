@@ -66,6 +66,12 @@ internal static class BootstrapChecks
         Require(PythonAssist.Url == "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe" &&
                 PythonAssist.Sha256 == "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965",
                 "Use one exact official artifact");
+        Require(PythonAssist.IsRebootExit(3010) &&
+                PythonAssist.IsRebootExit(unchecked((int)0x80070BC2)) &&
+                !PythonAssist.IsRebootExit(1602), "Recognize raw and wrapped restart-required exit codes");
+        Require(PythonAssist.Run(true, () => null, () => true, () => false,
+            () => { throw new UnauthorizedAccessException("fixture"); }, () => true, () => 0)
+            == PythonAssistStatus.AccessDenied, "Distinguish access denied from a network failure");
         var target = @"C:\sample user\AgentDeskPrerequisites\Python314";
         var args = PythonAssist.InstallerArgs(target);
         Require(args.Contains("/passive /norestart") && args.Contains("InstallAllUsers=0") &&
@@ -96,6 +102,17 @@ internal static class BootstrapChecks
                         "Exact upstream Python installer must verify while opened read-only");
             Console.WriteLine("Official Python runtime artifact validated; not executed.");
         }
+        var partial = Path.Combine(root, "Partial private prerequisite");
+        Directory.CreateDirectory(partial);
+        Require(!PythonAssist.RemoveEmptyOwnFailedTarget(partial, () => true) && Directory.Exists(partial),
+                "Even an empty target with a registration is retained");
+        var file = Path.Combine(partial, "preserve.txt");
+        File.WriteAllText(file, "preserve");
+        Require(!PythonAssist.RemoveEmptyOwnFailedTarget(partial, () => false) && File.Exists(file),
+                "Never delete a populated target");
+        File.Delete(file);
+        Require(PythonAssist.RemoveEmptyOwnFailedTarget(partial, () => false) && !Directory.Exists(partial),
+                "Only remove the owned, failed, empty and unregistered target to make retry work");
         var help = Bootstrap.HelpFor(root);
         Require(!help.Contains(root) && help.Contains("Never request or read keys"),
                 "Help must expose only allowlisted diagnostics");
@@ -134,6 +151,8 @@ internal static class BootstrapChecks
                 !launch.UseShellExecute && launch.CreateNoWindow &&
                 launch.EnvironmentVariables["AGENT_DESK_SETUP_MODE"] == "choose",
                 "Guide launches exact local windowed interpreter with no terminal or shell");
+        Require(Bootstrap.GuidedWizard(gui, script, root, true).EnvironmentVariables["AGENT_DESK_SETUP_MODE"] == "hermes",
+                "Preserve the explicit Hermes setup route");
         using (var form = new FirstWindow(root))
         {
             Require(form.Handle != IntPtr.Zero && form.Text == "Agent Desk Setup" && !form.Visible,
