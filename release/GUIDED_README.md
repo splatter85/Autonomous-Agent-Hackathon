@@ -1,27 +1,28 @@
-# Agent Desk · guided Windows setup
+# Agent Desk for Windows
 
-Open this folder with your agent and give it this request.
+**First time? Extract the whole ZIP, open the extracted folder, and double-click `Start Agent Desk Setup.cmd`.** Keep the files together in a folder you plan to keep. This is the guided command-launcher package, not the original contest download. If your copy includes **Agent Desk Setup.exe** instead, start there.
 
-**Just want to see the desk?** Open **Open Agent Desk.cmd**, then choose **Sim** (a sample workday) or **Studio** (scenes and animations). Both run locally with no AI account. Use **Manage desks** to opt into Hermes, Codex or both. Next time, **Real Desk** offers only your selected, verified enrolled options for this copy. A missing or incomplete desk shows a repair instruction rather than starting jobs. Legacy Compose installations keep their original shortcut.
+1. Setup checks for 64-bit Python 3.12+ with Tcl/Tk, which draws the setup windows. If it isn’t available, follow the official Python download/repair offered by setup, then reopen **Start Agent Desk Setup.cmd**. The command-launcher package does not bundle Python or install it automatically.
+2. To explore without signing in, choose **Open Agent Desk** and open **Sim** or **Studio**. To configure a real desk, choose **Hermes**, **Codex**, or both.
 
-> Get Agent Desk working. Run the included test shipment and show me the discrepancy report and the reply in the original email thread. Ask me if you need me to sign in or approve the sample.
+## What opens after setup?
 
-**This is the post-submission installer, not the frozen contest entry.** The ZIP contains the setup files for both harnesses. You do not need a second ZIP.
+Double-click **Open Agent Desk.cmd** in this same folder.
 
-## Install on Windows
+- **Sim** plays a fictional workday. **Studio** lets you choose individual scenes. Neither signs in to Hermes or Codex, starts a real desk, or spends model credits.
+- **Real Desk** uses the Hermes or Codex desk you chose during setup. **Manage desks** changes that choice or returns you to setup. Selecting both configures two separate desks, each with its own local mailbox.
+- Sign in only in the harness you already use. A fresh desk uses portable Mailpit, not Docker. Keep any older Docker/Compose desk and its mailbox separate.
 
-1. In Explorer, right-click the ZIP, choose **Extract All**, and open the extracted folder. Don't run Setup from inside the ZIP. Extract it somewhere you plan to keep it: the Hermes desktop shortcuts depend on that folder. Moving the original folder on the same drive can recover automatically; deleting or replacing it with a new extraction requires shortcut repair.
-2. Double-click **Start Agent Desk Setup.cmd** in that folder. Choose Hermes, Codex, or both. If setup offers an official prerequisite page, finish that install and return to the wizard. Use a 64-bit Python 3.12+ installation with Tcl/Tk. The current ZIP still uses your installed Python; it is not a self-contained Windows installer.
-3. Use the harness you are already signed into. Select the model and requested thinking level for each role. If you pick both harnesses, complete the two selections separately. Never paste an API key into the wizard or a repair prompt.
-4. Follow the route-specific result. Fresh Hermes and Codex desks use the same portable Mailpit executable with separate mailboxes. Hermes needs its native gateway. Codex needs the exact project open locally and a working, signed-in Codex CLI; if it asks you to hand a prompt to Codex, that is **not** a running desk yet. Your harness may ask for consent. Do not approve unrelated actions.
-5. For **Hermes**, reopen with the generated **Launch Desk** shortcut. **Stop Desk** stops new work; closing the Viewer does not. For **Codex**, follow [the native project handoff and sample check](codex/GUIDED.md). For an enrolled Codex desk, reopen the wizard and choose **Reopen with saved permissions**. **Open verified sample Viewer** accepts the independent stock-sample binding and its release pins. In either case, proof is a fresh local job and its output, not an app window.
+## If something stops
 
-**Try one Hermes job:** On your isolated test desk, authorize the signed Run shown by setup, then use the single sample command it prints. After the job completes, use its matching `--check` command and open the input and output in the Work drawer. Don't send a second sample just because the first one hasn't appeared yet.
+Use the action named on screen, then **Check again**. If you closed setup, reopen it from this same folder. You can try Sim or Studio before finishing a real desk. If you moved or extracted a second copy and the launcher no longer lists your desk, reopen the previous folder or use **Manage desks** in the intended copy. A blank selection is not a reason to delete work, create replacement roles, or send the sample twice.
 
-**Can't find Intake?** It is a fourth role, not the Worker. On Hermes it may be in a dedicated profile rather than the default sidebar. Use the specific location shown for your desk; don't delete or overwrite another desk's profile to make it appear.
+**Want help from an agent?** Use **Ask my agent**, or open a chat in the extracted folder and paste:
 
-**Stuck?** Use the suggested action and **Check again**. **Ask my agent** gives you a setup-only prompt you can copy or save, including if you haven't installed a harness. Nothing is sent automatically. **Open offline Sim** in the wizard uses the same packaged Viewer and does not touch either harness. It still needs the Python/Windows prerequisites above.
+> Read the README in this folder and help me get Agent Desk set up using its included installer. Use my existing sign-in; do not read or copy credentials. Show me the first blocker and what to click. Ask before installing dependencies, changing another desk, starting live work, or sending a sample.
 
-**Looking for the original?** [Original ZIP instructions, what went wrong, and an agent repair prompt](docs/POST-SUBMISSION-INSTALLER.md). [Qualification checklist and limits](docs/GUIDED-SETUP-QUALIFICATION.md).
+## When you want to try a real job
 
-[Viewer feature and timing checks](docs/GUIDED-VIEWER-FEATURES.md) | [What actually passed on LivingRoom](docs/GUIDED-LIVINGROOM-VERIFICATION.md)
+Hermes: choose your model settings for the four roles and follow the readiness screen. Use **Launch Desk** to reopen and **Stop Desk** to stop new work; closing the Viewer is not Stop. Codex: **Prepared** does not mean enrolled. Follow [the Codex project handoff](codex/GUIDED.md) in the included local project. Once you choose to run one synthetic shipment, verify the receiving report and the reply in the original **local** email thread. A real harness run can use model credits.
+
+[What has been tested](docs/GUIDED-SETUP-QUALIFICATION.md) · [Original contest download and legacy setup](docs/POST-SUBMISSION-INSTALLER.md)
