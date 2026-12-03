@@ -28,6 +28,7 @@ export const DISCOVERIES=Object.freeze([
  Object.freeze({...item('smoke-break','Bell catches a smoke break','Workshop',.58,.45,true),story:true,cooldownMs:600000})
 ]);
 const catalog=new Map(DISCOVERIES.map(e=>[e.id,e]));
+const storyAllowed=(e,c)=>e?.grounded?(c.groundedEligible??c.comedyEligible)===true:c.comedyEligible===true;
 const roomGroup={bright:'Bright studio',study:'Teal study',observatory:'Orbit observatory',conservatory:'Glasshouse atelier'};
 const windowIds=new Set(DISCOVERIES.filter(e=>e.group!=='Workshop').map(e=>e.id));
 const officeAuto=new Set(['passer-rolling','passer-walking','coffee','birthday','cleaner','delivery-cart','cart-double-take','smoke-break',...Object.keys(GROUNDED)]);
@@ -59,7 +60,7 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[10000,
   if(!safe){if(safeBefore||reservation||!canResume)interrupt(canResume);return null;}
   if(scope!==c.scope){interrupt();scope=c.scope;}
   if(reservation?.channel==='desk'&&c.deskEligible!==true)interrupt();
-  if(catalog.get(reservation?.id)?.story&&c.comedyEligible!==true)interrupt();
+  if(catalog.get(reservation?.id)?.story&&!storyAllowed(catalog.get(reservation.id),c))interrupt();
   // Immediate invalidation; selection and history scans at most four times/sec.
   if(now-lastEvaluation<DIRECTOR_INTERVAL)return null;
   lastEvaluation=now;evaluations++;
@@ -71,11 +72,11 @@ export function createEntertainmentDirector({random=Math.random,firstGap=[10000,
   }
   if(wasOccupied){wasOccupied=false;if(!canResume)rest(now,false);}
   if(reservation){if(now<reservation.expires)return null;reservation=null;rest(now,true);}
-  const napOpportunity=c.dozing===true&&!dozeTried&&c.comedyEligible===true&&now-(lastPlayed.get('boss-nap')??-Infinity)>=600000;
+  const napOpportunity=c.dozing===true&&!dozeTried&&storyAllowed(catalog.get('boss-nap'),c)&&now-(lastPlayed.get('boss-nap')??-Infinity)>=600000;
   if(now<nextAt&&!napOpportunity)return null;
   const visibleRoom=roomGroup[c.room],windowAllowed=c.windowAllowed===true&&c.weather!=='storm';
   let candidates=DISCOVERIES.filter(e=>{
-   if(e.story&&c.comedyEligible!==true)return false;
+   if(e.story&&!storyAllowed(e,c))return false;
    if(e.requiresWindow&&(!windowAllowed||!visibleRoom))return false;
    if(e.requiresDoze&&(!c.dozing||dozeTried))return false;
    if(e.channel==='desk'){

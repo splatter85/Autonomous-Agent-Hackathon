@@ -164,7 +164,14 @@ export function createLifePolicy({seed=14741}={}){
      now-background.start>=DURATIONS.birthday)return false;
   birthdayUsed=true;return true;
  }
- return {request,step,recordDeskPop,recordBirthday,resetDeskPops(){deskPops=0;},cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
+ function interruptGrounded(){
+  // Never discard a queued real completion just because a background cameo lost its turn.
+  const active=!!background&&Object.hasOwn(GROUNDED,background.kind);
+  if(active)background=null;
+  if(pending&&Object.hasOwn(GROUNDED,pending.kind))pending=null;
+  return active;
+ }
+ return {request,step,interruptGrounded,recordDeskPop,recordBirthday,resetDeskPops(){deskPops=0;},cancel(){finish();lastContext=null;},dispose(){disposed=true;finish();seen.clear();},snapshot:()=>({deskPops,birthdayUsed,seen:seen.size,pending:pending?.kind??null,nextPasserWalking:Boolean(passers%2)})};
 }
 
 function node(parent,tag,attrs={},text){
@@ -962,6 +969,11 @@ export function createLivingWorkshop({scene,svg,onCue=()=>{},onCancelCue=()=>{},
   if(front.parentNode!==target)target.append(front);
  }
  return {sample,observe:policy.request,recordBirthday:policy.recordBirthday,updateContacts,
+  interruptGrounded(){
+   const active=policy.interruptGrounded();
+   if(active){clearRear();latest={...latest,background:null};}
+   return active;
+  },
   preview(kind,{variant,walking}={}){storyError=null;shotError=null;rocketError=null;return policy.request(kind,'preview-'+Date.now()+'-'+Math.random(),{preview:true,variant,walking});},
   resetDeskPops(){scoreboard.cancel();lastDeskPop=null;policy.resetDeskPops();latest.deskPops=0;},
   cancel({retire=false}={}){if(disposed)return;storyError=null;shotError=null;rocketError=null;scoreboard.cancel();bellReaction.clear();lastDeskPop=null;lastSceneContext=null;policy.cancel();clearRear({retire});clearFront();latest={...latest,foreground:null,background:null,reaction:null};},
