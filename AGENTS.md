@@ -1,6 +1,9 @@
-<!-- eutonos:delegation:start -->
+## Agent Desk delivery rule
 
 **Owner direction (2026-12-03): Agent Desk post-contest delivery.** Leave `main`, the `agent-desk-2026` tag, the contest submission and all contest release assets untouched. Use topic branches for work, and integrate reviewed changes into `post-submission/guided-installer`, the post-contest handoff branch. The integration owner can push that branch to `origin` after checking the exact packaged entry points. Do not merge or push to `main`; do not publish a GitHub Release or deploy by implication. A worker branch, commit, or open PR alone is not delivery.
+
+<!-- eutonos:delegation:start -->
+
 ## EUTONOS delegation
 
 This repository enables instruction-based delegation through the agent host's
