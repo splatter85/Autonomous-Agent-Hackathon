@@ -615,7 +615,9 @@ export function applyObservationBatch(previous, packets, {collectCues = false, o
         activeItem:facts.activity?.item ?? null,
         pending:facts.workerQueue ? [...facts.workerQueue.pending.values()] : null,
         completedItems:facts.completed instanceof Set ? [...facts.completed] : null,
-        quality:{activity:quality.activity, workerQueue:quality.workerQueue, completed:quality.completed}});
+        reviewCount:facts.reviews?.size??null, director:facts.director, continuity:facts.continuity,
+        quality:{activity:quality.activity, workerQueue:quality.workerQueue, completed:quality.completed,
+          reviews:quality.reviews, director:quality.director, continuity:quality.continuity}});
     }
   }
   checkQueueHistory(state);
